@@ -70,5 +70,4 @@
 </header>
 
 <% if (locals.rail) { %><%- include('rail') %><% } %>
-<% const railCat = locals.rail ? sections.findIndex((sec) => sec.pages.some((p) => slug === p.slug || (p.slug === 'parts' && slug.startsWith('parts/')))) : -1; %>
-<div class="page<%= railCat < 0 ? '' : ' cat-' + sections[railCat].id %>">
+<div class="page">

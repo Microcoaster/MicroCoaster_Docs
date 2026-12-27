@@ -297,6 +297,8 @@
         heads.forEach(function (head) {
           if (list.ids.indexOf(head.id) >= 0 && head.getBoundingClientRect().top < line) current = head.id;
         });
+        // En bas de page, les dernières sections sont trop courtes pour atteindre la ligne.
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = list.ids[list.ids.length - 1];
         list.links.forEach(function (a, i) {
           var on = list.ids[i] === current;
           if (on && !a.classList.contains('on') && !body.classList.contains('nav-open')) reveal(a);

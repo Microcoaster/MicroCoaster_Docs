@@ -122,10 +122,10 @@ Pas de grain, de lueur qui suit la souris, d'animation d'apparition au défileme
 
 La barre du haut et l'accueil ne changent pas. Sur les pages de documentation, le catalogue et les fiches de pièce :
 
-- **Un seul sommaire**, à gauche, sous la barre du haut (`views/partials/rail.ejs`, `assets/css/rail.css`). Il porte un filtre, les rubriques, les pages, les titres de la page ouverte, et les liens vers le forum, la Web App et la boutique. Pas de colonne à droite, pas de panneau qui s'ouvre par-dessus la page.
-- **Trois niveaux** : la rubrique (numéro en chasse fixe, nom en Bricolage Grotesque), la page, la section de la page (plus petite, sur un fil).
-- **Une couleur par rubrique** (`--cat-start`, `--cat-parts`, `--cat-legacy`…) : numéro, page ouverte (aplat, texte noir), titre en cours.
-- **Le sommaire est sombre dans les deux thèmes** (`--rail-*`).
+- **Un seul sommaire**, à gauche, sous la barre du haut (`views/partials/rail.ejs`, `assets/css/rail.css`) : un filtre, les rubriques, les pages, les titres de la page ouverte, puis les liens vers le forum, la Web App et la boutique. Pas de colonne à droite, pas de panneau par-dessus la page.
+- **Sobre** : les couleurs du site, pas de numéros ni de couleur par rubrique. La page ouverte a un fond discret et le repère caramel (`--marker`) ; le titre en cours est en texte plein sur un fil.
+- **Pas de pied de page** sur ces pages (`noFooter` passé à `partials/foot`). Il reste sur l'accueil, la recherche et la page d'erreur.
+- **Le contenu part du sommaire et occupe la page** (jusqu'à 1240 px, 1480 px pour le catalogue), au lieu d'une colonne étroite centrée.
 - **Comportements** (`assets/js/docs.js`) : rubriques dépliables, état retenu dans `localStorage` (`rail-open`) ; le filtre réduit la liste à la frappe et Entrée cherche dans tout le site ; flèches haut et bas d'une entrée à l'autre, droite et gauche pour déplier et replier ; le titre en cours suit le défilement.
 - Sous 900 px, le sommaire devient un tiroir qui glisse depuis la gauche, ouvert par le bouton « Sommaire ».
 - Sans JavaScript, toutes les rubriques restent dépliées.

@@ -1,8 +1,7 @@
 <%
-  // Le seul sommaire du site : rubriques numérotées, pages, puis titres de la page ouverte.
+  // Le seul sommaire des pages de documentation : rubriques, pages, puis titres de la page ouverte.
   const railHere = (p) => slug === p.slug || (p.slug === 'parts' && slug.startsWith('parts/'));
   const railHeads = Array.isArray(locals.toc) ? locals.toc : locals.page && Array.isArray(page.toc) ? page.toc : [];
-  const railNo = (i) => String(i + 1).padStart(2, '0');
   const STATES = ['dev', 'prototype', 'paused', 'soon', 'spec'];
 %>
 <div class="mbar">
@@ -20,9 +19,9 @@
   </form>
 
   <nav class="rail-nav" aria-label="<%= t('nav.contents') %>" data-rail-nav>
-    <% sections.forEach((section, i) => { const open = section.pages.some(railHere); %>
-      <section class="cat cat-<%= section.id %><%= open ? ' is-open is-current' : '' %>" data-cat="<%= section.id %>">
-        <h2 class="cat-h"><button class="cat-head" type="button" aria-expanded="<%= open %>" aria-controls="cat-<%= section.id %>" data-rail-item><span class="cat-no"><%= railNo(i) %></span><span class="cat-name"><%= section.title %></span><span class="cat-count"><%= section.pages.length %></span></button></h2>
+    <% sections.forEach((section) => { const open = section.pages.some(railHere); %>
+      <section class="cat<%= open ? ' is-open is-current' : '' %>" data-cat="<%= section.id %>">
+        <h2 class="cat-h"><button class="cat-head" type="button" aria-expanded="<%= open %>" aria-controls="cat-<%= section.id %>" data-rail-item><span class="cat-name"><%= section.title %></span><span class="cat-chev" aria-hidden="true"></span></button></h2>
         <div class="cat-body" id="cat-<%= section.id %>">
           <ul class="cat-pages">
             <% section.pages.forEach((p) => { const on = railHere(p); %>
