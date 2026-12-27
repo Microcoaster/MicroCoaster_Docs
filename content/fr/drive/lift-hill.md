@@ -1,6 +1,6 @@
 ---
 title: Lift
-description: Comment le lift à chaîne fonctionne et s'alimente, combien de segments utiliser et à quel angle, que faire quand la chaîne se bloque ou lâche le train, et ce qu'apportera le lift connecté.
+description: Comment le lift à chaîne fonctionne et s'alimente, combien de segments utiliser et à quel angle, que faire quand la chaîne se bloque ou lâche le train.
 forum: propulsion
 photo: lifthill
 updated: 2026-12-27
@@ -12,7 +12,7 @@ Le bloc du lift entraîne une chaîne qui circule dans une rainure au-dessus et 
 
 Un potentiomètre sur le bloc du lift règle la vitesse de la chaîne. Plus de vitesse de chaîne donne plus de vitesse à tout le circuit.
 
-Le lift vendu avec les kits n'a aucune liaison avec la Web App. La version connectée est décrite [plus bas](#lift-connecte).
+Le lift vendu avec les kits n'a aucune liaison avec la Web App.
 
 ## Caractéristiques
 
@@ -99,42 +99,8 @@ Le train perd trop de vitesse avant la fin du tour. La réponse de l'équipe est
 
 Vérifiez que les segments du lift sont vissés avec des vis M2x4 et non M2x5.
 
-## Lift connecté
-
-Une version connectée du lift, pilotée depuis la Web App, est en cours de développement. Elle pilote le moteur de la chaîne, surveille la vitesse réelle et détecte l'arrivée au sommet.
-
-::diagram lift
-
-### Broches du squelette
-
-| Fonction | Broche ESP32 |
-| --- | --- |
-| PWM du moteur, vitesse de chaîne | GPIO 25 |
-| Sens du moteur | GPIO 26 |
-| Activation du moteur | GPIO 27 |
-| Capteur Hall, une impulsion par tour d'arbre | GPIO 34 |
-| Capteur bas, train au pied | GPIO 35 |
-| Capteur de crête, train au sommet | GPIO 32 |
-| LED marche | GPIO 2 |
-| LED défaut | GPIO 4 |
-
-### Réglages du squelette
-
-| Réglage | Valeur | Rôle |
-| --- | --- | --- |
-| `LIFT_SPEED_PERCENT` | 60 | Vitesse de montée. Trop basse, la chaîne patine sous la charge |
-| `RAMP_MS` | 500 | Durée des rampes de départ et d'arrêt. Un départ sec fait claquer la chaîne |
-| `STALL_TIMEOUT_MS` | 800 | Silence du capteur Hall toléré avant de déclarer un blocage |
-| `LIFT_TIMEOUT_MS` | 20 000 | Montée la plus longue avant un défaut |
-
-### Règles écrites dans la spécification
-
-- L'anti-retour est mécanique. Le firmware le surveille et ne le remplace jamais.
-- Une perte de liaison pendant une montée ne coupe pas le moteur. La montée se termine, puis le module attend. Un train arrêté sur la pente redescendrait.
-
 ## Sources
 
 - Forum MicroCoaster, section Propulsion : réponses de l'équipe entre mai 2024 et février 2026 sur l'accu, les segments, l'angle, la chaîne et le calage au pied du lift. Les conseils de propriétaires sont donnés comme tels.
 - Manuel du Legacy Kit : la chaîne, sa pose et les vis des segments du lift.
-- Dépôt `Lift-Hill`, `src/main.cpp` et README, version 0.1.0 : broches, états, réglages et règles du lift connecté.
 - Catalogue des pièces de ce site, d'après la boutique officielle : les segments et les extensions.

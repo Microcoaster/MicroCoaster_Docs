@@ -85,9 +85,9 @@ Téléchargées le 27 décembre 2026 depuis les publications publiques, converti
 | Fichier | Publication | Date | Page |
 | --- | --- | --- | --- |
 | `legacy-unboxing` | instagram.com/reel/DPes9H7DCbU | 6 octobre 2025 | Kits |
-| `legacy-chapter-1` | instagram.com/reel/DPhdQIBjLm6 | 7 octobre 2025 | Manuel 1, étape 1 |
-| `legacy-chapter-2` | instagram.com/reel/DPmVDm2DDp1 | 9 octobre 2025 | Manuel 1, étape 2 |
-| `legacy-chapter-3` | instagram.com/reel/DPtynSMDIZJ | 12 octobre 2025 | Manuel 2, étape 7 |
+| `legacy-chapter-1` | instagram.com/reel/DPhdQIBjLm6 | 7 octobre 2025 | Manuel, étape 1 |
+| `legacy-chapter-2` | instagram.com/reel/DPmVDm2DDp1 | 9 octobre 2025 | Manuel, étapes 2 à 6 (vu image par image) |
+| `legacy-chapter-3` | instagram.com/reel/DPtynSMDIZJ | 12 octobre 2025 | Manuel, étapes 7 à 9 et 11 (vu image par image) |
 | `python-coach-assembly` | instagram.com/reel/DQE-D4YjGJB | 21 octobre 2025 | Le train |
 | `starter-kit-lite` | instagram.com/reel/DIem9EcIFhm | 15 avril 2025 | Kits, fiche du Starter Kit Lite (quatre images) |
 

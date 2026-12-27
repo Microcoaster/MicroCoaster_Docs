@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: The problems owners meet most often, with their cause and their fix. Train, lift, track, structure, modules and Web App.
+description: The problems owners meet most often, with their cause and their fix. Train, lift, track and structure.
 forum: entraide
 updated: 2026-12-27
 ---
@@ -55,20 +55,6 @@ Details on [The train](/legacy/train#when-something-is-wrong).
 | One beam B missing, one beam C left over | Misprint in the manual | Use the C |
 | Crossties loose on a rail that was on the lift or the brake run | The lift and brake crossties have widened the groove of the rail | Corrected in later production. Open a ticket if it blocks your build |
 | The whole layout slides on the table (owners) | Smooth table | Rubber drawer liner under the platforms |
-
-## Modules and Web App
-
-| Symptom | Likely cause | Fix |
-| --- | --- | --- |
-| The module does not create its access point | No power | Check the power supply |
-| The setup page does not open | The phone stays on mobile data, or the browser forces `https` | Type `http://192.168.4.1` by hand. Turn mobile data off |
-| The module does not join the Wi-Fi | Wrong key, or 5 GHz network | Hold the button 5 seconds to erase the network and start again on a 2.4 GHz network |
-| The network has changed | The module keeps looking for the old one | Hold the button 2 to 5 seconds to reopen the setup page |
-| The module is shown offline | No power, no Wi-Fi, or server unreachable | Check the power and the Wi-Fi. If the Web App says the server is unavailable, wait: it reconnects by itself |
-| "Wrong module code" or "Unknown module ID" | Typing error | Check the ID and the code that came with the module |
-| "Already claimed by another user" | The module is on another account | [Contact support](/help/support) |
-
-See [Wi-Fi setup](/firmware/wifi-setup) and [Adding and controlling modules](/app/modules).
 
 ## Still stuck?
 

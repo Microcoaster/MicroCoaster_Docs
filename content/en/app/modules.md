@@ -40,7 +40,7 @@ Each module shows its name, its type, its ID and whether it is online or offline
 
 The search field filters by name. **Online only** hides the modules that are not connected.
 
-A module shown offline is not reachable: it has no power, it has lost the Wi-Fi, or the server cannot be reached. See [Troubleshooting](/help/troubleshooting#modules-and-web-app).
+A module shown offline is not reachable: it has no power, it has lost the Wi-Fi, or the server cannot be reached. See [Troubleshooting](/modules/troubleshooting).
 
 ## Controls by type
 

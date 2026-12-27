@@ -84,7 +84,7 @@ Le module répond par un `command_response` qui reprend la commande et donne un 
 | --- | --- | --- |
 | Switch Track 2.0.0 | `switch_left`, `switch_right`, `get_position` | [Switch Track](/modules/switch-track#commandes) |
 | Module audio 0.0.0 | `audio_list_request`, `audio_play`, `audio_pause`, `audio_stop`, `audio_volume` | [Audio Module](/modules/audio-module#commandes) |
-| Lift 0.1.0 | Pas encore définies | [Lift](/drive/lift-hill#lift-connecte) |
+| Lift 0.1.0 | Pas encore définies | [Lift](/drive/smart-lift-hill) |
 | Launch Track 0.1.0 | Pas encore définies | [Launch Track](/drive/launch-track) |
 | Smoke Machine 0.1.0-alpha | `STATUS`, `SET_DURATION`, `SMOKE`, dans une autre forme de message | [Smoke Machine](/modules/smoke-machine#commandes) |
 

@@ -20,7 +20,7 @@ The modules are in development. This section documents them as they are today, s
 | [Switch Track](/modules/switch-track) | Moves a section of track left or right | Firmware 2.0.0 works. Mechanical part ready. Project paused | Interactive |
 | [Switch Track board](/modules/switch-track-board) | The dedicated control board of the switch | Version 1.0 designed and reviewed, not manufactured | Power chain, board map |
 | [Launch Track](/drive/launch-track) | Accelerates the train with a toothed belt | Working prototype. Firmware skeleton 0.1.0 | Interactive |
-| [Lift hill](/drive/lift-hill#smart-lift-hill) | Drives the chain motor and detects the crest | Firmware skeleton 0.1.0 | Interactive |
+| [Lift hill](/drive/smart-lift-hill) | Drives the chain motor and detects the crest | Firmware skeleton 0.1.0 | Interactive |
 | [Smoke Machine](/modules/smoke-machine) | Fires a smoke effect for a set time | Working prototype. Specification 0.1.0-alpha, firmware to be written | Interactive |
 | [Audio Module](/modules/audio-module) | Plays sounds from a microSD card | Firmware 0.0.0. Playback and link work | Wiring |
 | [LED](/modules/led) | Lighting | No specification yet | None |

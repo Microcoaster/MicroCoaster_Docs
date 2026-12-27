@@ -1,13 +1,13 @@
 ---
 title: Batteries et alimentation
-description: Quel accu prend le lift, la capacité conseillée par l'équipe, l'alimentation par USB-C, ce qu'il faut aux modules, et les précautions de base avec les accus lithium.
+description: Quel accu prend le lift, la capacité conseillée par l'équipe, l'alimentation par USB-C, et les précautions de base avec les accus lithium.
 forum: propulsion
 updated: 2026-12-27
 ---
 
 ## Fonctionnement
 
-Deux choses ont besoin de courant sur un circuit : le bloc du lift du kit, et les modules connectés. Ils ne prennent pas les mêmes accus et ne suivent pas les mêmes règles.
+Sur un circuit, c'est le bloc du lift du kit qui a besoin de courant.
 
 ## Caractéristiques
 
@@ -23,24 +23,6 @@ Deux choses ont besoin de courant sur un circuit : le bloc du lift du kit, et le
 
 Le conseil de l'équipe est d'acheter un bon accu, qui servira aussi pour de futures constructions.
 
-### Les modules
-
-| Module | Alimentation | État |
-| --- | --- | --- |
-| [Carte Switch Track v1.0](/modules/switch-track-board#alimentation) | USB-C en 5 V, et deux accus 18650 en série que la carte recharge elle-même | Valeurs de conception, carte non fabriquée |
-| [Smoke Machine](/modules/smoke-machine) | La machine a sa propre alimentation. L'ESP32 la commute seulement | Non publié |
-| Autres modules | | Non publié |
-
-## Compatibilité et variantes
-
-Le bloc du lift et la carte Switch Track prennent tous deux des accus 18650, mais pas du même type ni en même nombre.
-
-| | Bloc du lift | Carte Switch Track v1.0 |
-| --- | --- | --- |
-| Nombre d'accus | Un | Deux, en série, tête-bêche |
-| Circuit de protection dans l'accu | Non précisé | Sans. La carte a sa propre protection |
-| Appairage | | Même modèle, même état de charge, chacun au-dessus de 3,0 V à l'insertion |
-
 ## Utilisation
 
 Ces règles valent pour tout accu lithium.
@@ -50,8 +32,6 @@ Ces règles valent pour tout accu lithium.
 - Ne laissez pas un accu en charge sans surveillance, et ne le chargez pas sur un support inflammable.
 - Ne transportez pas d'accus en vrac dans une poche ou un sac avec des objets métalliques.
 - Déposez les accus usagés dans un point de collecte.
-
-La carte Switch Track a des règles plus strictes : lisez [sa section sécurité](/modules/switch-track-board#securite) avant d'y monter des accus.
 
 ## Problèmes courants
 
@@ -64,5 +44,3 @@ Pour le reste, posez la question dans le forum Propulsion, dont le lien est en b
 ## Sources
 
 - Forum MicroCoaster, section Propulsion : l'accu 18650, la capacité conseillée et le fonctionnement sur USB, septembre et novembre 2025. L'accu non fourni est confirmé par des propriétaires et par la boutique.
-- Manuel technique de la carte Switch Track v1.0, référence MC-ST-MAN-001 révision A : les accus de la carte.
-- Dépôt `Smoke-Machine`, README : l'alimentation séparée de la machine.

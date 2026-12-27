@@ -40,7 +40,7 @@ Chaque module affiche son nom, son type, son ID et s'il est en ligne ou hors lig
 
 Le champ de recherche filtre par nom. **Online only** (en ligne seulement) masque les modules qui ne sont pas connectés.
 
-Un module affiché hors ligne n'est pas joignable : il n'est pas alimenté, il a perdu le Wi-Fi, ou le serveur est injoignable. Voir [Dépannage](/help/troubleshooting#modules-et-web-app).
+Un module affiché hors ligne n'est pas joignable : il n'est pas alimenté, il a perdu le Wi-Fi, ou le serveur est injoignable. Voir [Dépannage](/modules/troubleshooting).
 
 ## Commandes par type
 

@@ -22,7 +22,7 @@ Each module has its own repository in the [MicroCoaster organisation on GitHub](
 | `Switch-Track` | The [switch](/modules/switch-track), version 2.0.0 |
 | `ESP-32-led` | Test bench of the switch, with two LEDs in place of the actuator |
 | `Launch-Track` | The [launch](/drive/launch-track). Skeleton 0.1.0 |
-| `Lift-Hill` | The [connected lift](/drive/lift-hill#smart-lift-hill). Skeleton 0.1.0 |
+| `Lift-Hill` | The [connected lift](/drive/smart-lift-hill). Skeleton 0.1.0 |
 | `Module-Audio` | The [audio player](/modules/audio-module), version 0.0.0 |
 | `Smoke-Machine` | The [smoke machine](/modules/smoke-machine). Specification only |
 | `MicroCoasterWebApp` | The Web App |
