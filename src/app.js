@@ -157,6 +157,7 @@ function create() {
       forumName: (key) => typo(lang, (FORUMS[key] || FORUMS.entraide)[lang]),
       asset,
       icon: view.icon,
+      glyph: view.glyph,
       photo: view.photo,
       photoFrame: view.frame,
       cat: catalog,

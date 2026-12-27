@@ -25,6 +25,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@phosphor-icons/core": "^2.1.1",
     "compression": "^1.8.2",
     "ejs": "^7.0.2",
     "express": "^4.22.3",
