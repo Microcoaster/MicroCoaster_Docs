@@ -1371,17 +1371,6 @@ input[type='search']::-webkit-search-cancel-button {
 .pager a:hover .pager-pic img {
   transform: scale(1.04);
 }
-.pager-pic-icon {
-  display: grid;
-  place-items: center;
-  background: var(--accent-soft);
-  color: var(--accent-text);
-}
-.pager-pic-icon .icon {
-  width: 32px;
-  height: 32px;
-  stroke-width: 1.4;
-}
 .pager-text {
   display: grid;
   flex: 1;

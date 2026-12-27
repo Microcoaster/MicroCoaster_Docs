@@ -26,22 +26,16 @@
         const name = sections.find((s) => s.id === p.section).title;
         return p.section === page.section || p.title.includes(name) ? '' : ' · ' + name;
       };
-      // Chaque bandeau porte une image : la photo de la page visée, sinon une photo de la marque choisie pour elle,
-      // sinon la première image de son contenu.
-      const BANNERS = {
-        'start/before-you-build': 'workshop', 'legacy/manual-track': 'legacy-curve', 'legacy/tips': 'screws',
-        'drive/batteries': 'launch-close', 'modules/smoke-machine': 'station', 'modules/audio-module': 'legacy-loop', 'modules/led': 'cover-blue',
-        'app/getting-started': 'w-overview', 'app/modules': 'switch-b', 'app/timelines': 'coaster-orange',
-        'firmware/wifi-setup': 'model', 'firmware/flashing': 'launch-dark', 'firmware/protocol': 't-tracks',
-        'help/troubleshooting': 'bridge', 'help/support': 'banner',
-      };
+      // Un bandeau ne porte une image que si elle montre le sujet de la page visée : sa photo de tête,
+      // une photo choisie pour elle, ou la première image de son contenu. Sinon, pas d'image.
+      const BANNERS = { 'start/before-you-build': 'workshop', 'legacy/manual-track': 'legacy-curve', 'legacy/tips': 'screws' };
       const thumb = (p) => {
         const name = p.photo || BANNERS[p.slug];
         if (name && name.startsWith('cat:')) return `<span class="pager-pic"><img src="/img/catalogue/${name.slice(4)}-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>`;
         const pic = name ? photo(name, { sizes: '160px' }) : '';
         if (pic) return `<span class="pager-pic">${pic}</span>`;
         const first = (p.html || '').match(/<img[^>]+src="([^"]+)"/);
-        return first ? `<span class="pager-pic"><img src="${first[1]}" alt="" loading="lazy" decoding="async"></span>` : `<span class="pager-pic pager-pic-icon">${icon(sections.find((s) => s.id === p.section).icon)}</span>`;
+        return first ? `<span class="pager-pic"><img src="${first[1]}" alt="" loading="lazy" decoding="async"></span>` : '';
       };
     %>
     <nav class="pager" aria-label="<%= t('nav.previous') %> / <%= t('nav.next') %>">
