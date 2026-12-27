@@ -606,12 +606,12 @@ input[type='search']::-webkit-search-cancel-button {
 
 /* Des colonnes, pas des rangées : chaque carte garde la hauteur de sa liste */
 .guides {
-  columns: 3;
-  column-gap: var(--sp-5);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
 }
+/* Grille régulière : les cartes d'une même rangée ont la même hauteur */
 .guide {
-  break-inside: avoid;
-  margin-bottom: var(--sp-5);
   padding: var(--sp-5) var(--sp-5) var(--sp-4);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -621,7 +621,9 @@ input[type='search']::-webkit-search-cancel-button {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  margin-bottom: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--line);
   font: 700 var(--fs-h3) / 1.2 var(--display);
   letter-spacing: -0.02em;
 }
@@ -632,18 +634,30 @@ input[type='search']::-webkit-search-cancel-button {
   display: grid;
   place-items: center;
   flex: none;
-  width: var(--control-m);
-  height: var(--control-m);
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-s);
-  background: var(--sunken);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
   color: var(--accent-text);
 }
-[data-theme='dark'] .guide-icon {
-  background: var(--raised);
-  color: var(--mint-bright);
+.guide-icon .icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.6;
 }
 .guide ul {
   list-style: none;
+}
+/* Une rubrique longue range ses pages sur deux colonnes, pour garder la hauteur de ses voisines */
+@media (min-width: 1200px) {
+  .guide-long ul {
+    columns: 2;
+    column-gap: var(--sp-5);
+  }
+  .guide-long li {
+    break-inside: avoid;
+  }
 }
 .guide li a {
   display: flex;
@@ -2003,7 +2017,7 @@ mark {
     aspect-ratio: 5 / 4;
   }
   .guides {
-    columns: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 /* Colonne de texte étroite : les deux boutons remplissent la largeur du champ, côte à côte ou empilés */
@@ -2215,11 +2229,8 @@ mark {
     width: 100%;
   }
   .guides {
-    columns: auto;
-    margin-bottom: calc(-1 * var(--sp-4));
-  }
-  .guide {
-    margin-bottom: var(--sp-4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
   }
   .guide li a {
     min-height: 44px;

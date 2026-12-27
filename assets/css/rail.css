@@ -251,14 +251,23 @@
 /* Pied du sommaire : les autres sites */
 .rail-out {
   display: flex;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 12px;
   padding: 14px 24px;
   border-top: 1px solid var(--line);
 }
 .rail-out a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: var(--muted);
   font-size: var(--fs-small);
   transition: color 0.15s;
+}
+.rail-out .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
 }
 .rail-out a:hover {
   color: var(--text);

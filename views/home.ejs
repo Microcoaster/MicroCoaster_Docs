@@ -56,7 +56,7 @@
         const guides = sections.filter((s) => !['founders', 'zephyr'].includes(s.id)).sort((a, b) => rank(a) - rank(b));
       %>
       <% guides.forEach((section) => { %>
-        <div class="guide">
+        <div class="guide<%= section.pages.length > 6 ? ' guide-long' : '' %>">
           <h3 class="guide-title"><span class="guide-icon"><%- icon(section.icon) %></span><a href="<%= url(section.pages[0].slug) %>"><%= section.title %></a></h3>
           <ul>
             <% section.pages.forEach((p) => { %><li><a href="<%= url(p.slug) %>"><span><%= p.nav %></span><%- icon('arrow-right') %></a></li><% }) %>

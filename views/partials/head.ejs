@@ -64,7 +64,6 @@
           <% langs.forEach((l) => { %><a href="<%= l.url %>" lang="<%= l.code %>" hreflang="<%= l.code %>" class="<%= lang === l.code ? 'on' : '' %>"<%- lang === l.code ? ' aria-current="true"' : '' %>><span class="langpick-code"><%= l.code.toUpperCase() %></span><span class="langpick-name"><%= l.name %></span></a><% }) %>
         </div>
       </details>
-      <a class="btn btn-accent btn-sm" href="<%= links.forum %>" rel="noopener"><%= t('nav.forum') %></a>
     </div>
   </div>
 </header>
