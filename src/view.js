@@ -44,29 +44,6 @@ function icon(name, cls = '') {
   return `<svg class="${klass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lucide(name)}</svg>`;
 }
 
-/* Pictogrammes des rubriques : Phosphor, style bicolore (licence MIT), lus dans @phosphor-icons/core.
-   L'aplat du fond porte la classe « duo », teinté par la feuille de style. */
-const phosphorDir = path.join(root, 'node_modules', '@phosphor-icons', 'core', 'assets', 'duotone');
-const GLYPHS = {
-  start: 'book-open', parts: 'puzzle-piece', legacy: 'train-simple', founders: 'medal', zephyr: 'wind',
-  layout: 'bezier-curve', drive: 'lightning', modules: 'circuitry', app: 'app-window', firmware: 'cpu',
-  help: 'lifebuoy', forum: 'chats-circle', shop: 'shopping-bag',
-};
-const glyphCache = new Map();
-function glyph(id) {
-  if (glyphCache.has(id)) return glyphCache.get(id);
-  let out = '';
-  try {
-    const svg = fs.readFileSync(path.join(phosphorDir, `${GLYPHS[id]}-duotone.svg`), 'utf8');
-    const inner = svg.replace(/<svg[\s\S]*?>/, '').replace('</svg>', '').replace(/ opacity="0\.2"/g, ' class="duo"');
-    out = `<svg class="icon glyph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${inner}</svg>`;
-  } catch (e) {
-    console.warn(`Pictogramme introuvable : ${id}`);
-  }
-  glyphCache.set(id, out);
-  return out;
-}
-
 const esc = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -97,4 +74,4 @@ function photo(name, { alt = '', sizes = '100vw', lazy = true, cls = '' } = {}) 
 const FRAMES = { lifthill: 'top', 'cat:legacy-python-coach-photo-1': 'upper', 't-pcb': 'full', 'switch-b': 'full', kit: 'low' };
 const frame = (name) => (FRAMES[name] ? ` doc-photo-${FRAMES[name]}` : '');
 
-module.exports = { icon, glyph, photo, frame, esc, PHOTOS };
+module.exports = { icon, photo, frame, esc, PHOTOS };

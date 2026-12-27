@@ -21,7 +21,7 @@
   <nav class="rail-nav" aria-label="<%= t('nav.contents') %>" data-rail-nav>
     <% sections.forEach((section) => { const open = section.pages.some(railHere); %>
       <section class="cat<%= open ? ' is-open is-current' : '' %>" data-cat="<%= section.id %>">
-        <h2 class="cat-h"><button class="cat-head" type="button" aria-expanded="<%= open %>" aria-controls="cat-<%= section.id %>" data-rail-item><span class="cat-icon"><%- glyph(section.id) %></span><span class="cat-name"><%= section.title %></span><span class="cat-chev" aria-hidden="true"></span></button></h2>
+        <h2 class="cat-h"><button class="cat-head" type="button" aria-expanded="<%= open %>" aria-controls="cat-<%= section.id %>" data-rail-item><span class="cat-icon"><%- icon(section.icon) %></span><span class="cat-name"><%= section.title %></span><span class="cat-chev" aria-hidden="true"></span></button></h2>
         <div class="cat-body" id="cat-<%= section.id %>">
           <ul class="cat-pages">
             <% section.pages.forEach((p) => { const on = railHere(p); %>
@@ -42,9 +42,9 @@
   </nav>
 
   <div class="rail-out">
-    <a href="<%= links.forum %>" rel="noopener"><%- glyph('forum') %><span><%= t('nav.forum') %></span></a>
-    <a href="<%= links.app %>" rel="noopener"><%- glyph('app') %><span><%= t('nav.app') %></span></a>
-    <a href="<%= links.site %>" rel="noopener"><%- glyph('shop') %><span><%= t('nav.shop') %></span></a>
+    <a href="<%= links.forum %>" rel="noopener"><%- icon('messages-square') %><span><%= t('nav.forum') %></span></a>
+    <a href="<%= links.app %>" rel="noopener"><%- icon('app-window') %><span><%= t('nav.app') %></span></a>
+    <a href="<%= links.site %>" rel="noopener"><%- icon('shopping-bag') %><span><%= t('nav.shop') %></span></a>
   </div>
 </aside>
 <div class="rail-veil" data-nav-close hidden></div>

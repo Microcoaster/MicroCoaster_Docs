@@ -124,23 +124,21 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 24px;
-  height: 24px;
-  color: var(--text);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  background: var(--sunken);
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
 }
 .cat-icon .icon {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
 }
-/* Pictogramme bicolore : le trait prend la couleur du texte, l'aplat le caramel de la marque */
-.glyph .duo {
-  fill: var(--accent);
-  opacity: 0.45;
-  transition: opacity 0.15s;
-}
-.cat-head:hover .glyph .duo,
-.cat.is-current .glyph .duo {
-  opacity: 0.9;
+.cat.is-current .cat-icon {
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 .cat-name {
   flex: 1;
