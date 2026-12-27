@@ -21,7 +21,7 @@
   <nav class="rail-nav" aria-label="<%= t('nav.contents') %>" data-rail-nav>
     <% sections.forEach((section) => { const open = section.pages.some(railHere); %>
       <section class="cat<%= open ? ' is-open is-current' : '' %>" data-cat="<%= section.id %>">
-        <h2 class="cat-h"><button class="cat-head" type="button" aria-expanded="<%= open %>" aria-controls="cat-<%= section.id %>" data-rail-item><span class="cat-icon"><%- icon(section.icon) %></span><span class="cat-name"><%= section.title %></span><span class="cat-chev" aria-hidden="true"></span></button></h2>
+        <h2 class="cat-h"><button class="cat-head" type="button" aria-expanded="<%= open %>" aria-controls="cat-<%= section.id %>" data-rail-item><span class="cat-icon tint tint-<%= section.id %>"><%- icon(section.icon) %></span><span class="cat-name"><%= section.title %></span><span class="cat-chev" aria-hidden="true"></span></button></h2>
         <div class="cat-body" id="cat-<%= section.id %>">
           <ul class="cat-pages">
             <% section.pages.forEach((p) => { const on = railHere(p); %>
