@@ -21,29 +21,6 @@
     </article>
 
     <%
-      // « Cette étape » n'a de sens que dans un manuel ; ailleurs la question porte sur la page.
-      const helpTitle = t(page.slug.startsWith('legacy/manual-') ? 'doc.help_title' : 'doc.help_title_page');
-    %>
-    <section class="helpcards" aria-label="<%= helpTitle %>">
-      <a class="helpcard helpcard-forum" href="<%= forumUrl(page.forum) %>" rel="noopener">
-        <span class="helpcard-icon"><%- icon('messages-square') %></span>
-        <span class="helpcard-body">
-          <strong><%= helpTitle %></strong>
-          <span><%= t('doc.help_text') %></span>
-          <span class="helpcard-go"><%= t('doc.help_forum') %> <b><%= forumName(page.forum) %></b>&nbsp;<%- icon('arrow-up-right') %></span>
-        </span>
-      </a>
-      <% if (page.slug !== 'help/support') { %><a class="helpcard" href="<%= url('help/support') %>">
-        <span class="helpcard-icon"><%- icon('shield-check') %></span>
-        <span class="helpcard-body">
-          <strong><%= t('doc.help_support_title') %></strong>
-          <span><%= t('doc.help_support_text') %></span>
-          <span class="helpcard-go"><%= t('doc.help_support') %>&nbsp;<%- icon('arrow-right') %></span>
-        </span>
-      </a><% } %>
-    </section>
-
-    <%
       // Hors du menu, le nom court d'une page ne suffit pas : on écrit son titre, et sa rubrique quand on en change.
       const rubric = (p) => {
         const name = sections.find((s) => s.id === p.section).title;

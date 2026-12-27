@@ -203,16 +203,6 @@
       </div>
     </article>
 
-    <section class="helpcards" aria-label="<%= t('doc.help_title_page') %>">
-      <a class="helpcard helpcard-forum" href="<%= forumUrl(item.edition) %>" rel="noopener">
-        <span class="helpcard-icon"><%- icon('messages-square') %></span>
-        <span class="helpcard-body"><strong><%= t('doc.help_title_page') %></strong><span><%= t('doc.help_text') %></span><span class="helpcard-go"><span><%= t('doc.help_forum') %> <b><%= forumName(item.edition) %></b></span>&nbsp;<%- icon('arrow-up-right') %></span></span>
-      </a>
-      <a class="helpcard" href="<%= url('help/support') %>">
-        <span class="helpcard-icon"><%- icon('shield-check') %></span>
-        <span class="helpcard-body"><strong><%= t('doc.help_support_title') %></strong><span><%= t('doc.help_support_text') %></span><span class="helpcard-go"><%= t('doc.help_support') %>&nbsp;<%- icon('arrow-right') %></span></span>
-      </a>
-    </section>
     <nav class="pager"><a class="pager-prev" href="<%= url('parts') %>"><%- icon('arrow-left') %><span><small><%= t('parts.nav') %></small><b><%= t('parts.back') %></b></span></a></nav>
   </main>
 
