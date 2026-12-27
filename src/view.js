@@ -51,6 +51,12 @@ function icon(name, cls = '') {
   return `<svg class="${klass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lucide(name)}</svg>`;
 }
 
+/* Vignette d'une rubrique : une vraie photo ou un dessin officiel de la marque (assets/img/nav).
+   Une rubrique sans image qui lui corresponde garde son icône au trait. */
+const navDir = path.join(root, 'assets', 'img', 'nav');
+const NAV_PICS = new Set(fs.existsSync(navDir) ? fs.readdirSync(navDir).map((f) => f.replace(/\.webp$/, '')) : []);
+const navPic = (id) => (NAV_PICS.has(id) ? `/img/nav/${id}.webp` : '');
+
 const esc = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -81,4 +87,4 @@ function photo(name, { alt = '', sizes = '100vw', lazy = true, cls = '' } = {}) 
 const FRAMES = { lifthill: 'top', 'cat:legacy-python-coach-photo-1': 'upper', 't-pcb': 'full', 'switch-b': 'full', kit: 'low' };
 const frame = (name) => (FRAMES[name] ? ` doc-photo-${FRAMES[name]}` : '');
 
-module.exports = { icon, photo, frame, esc, PHOTOS };
+module.exports = { icon, navPic, photo, frame, esc, PHOTOS };

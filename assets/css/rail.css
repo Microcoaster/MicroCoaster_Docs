@@ -124,8 +124,8 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-xs);
   background: var(--sunken);
   color: var(--muted);
@@ -136,27 +136,24 @@
   height: 16px;
   stroke-width: 1.75;
 }
-/* Une teinte par rubrique : fond léger, icône dans la teinte. Lisible en clair comme en sombre. */
-.tint {
-  --tint: var(--accent);
-  background: color-mix(in srgb, var(--tint) 16%, transparent);
-  box-shadow: none;
-  color: color-mix(in srgb, var(--tint) 78%, var(--text));
+.cat.is-current .cat-icon {
+  color: var(--text);
 }
-.tint-start { --tint: #3b82f6; }
-.tint-parts { --tint: #8b5cf6; }
-.tint-legacy { --tint: #e0892f; }
-.tint-founders { --tint: #d4a017; }
-.tint-zephyr { --tint: #06b6d4; }
-.tint-layout { --tint: #22a55b; }
-.tint-drive { --tint: #ef4444; }
-.tint-modules { --tint: #6366f1; }
-.tint-app { --tint: #ec4899; }
-.tint-firmware { --tint: #14b8a6; }
-.tint-help { --tint: #f43f5e; }
-.cat-head:hover .tint,
-.cat.is-current .tint {
-  background: color-mix(in srgb, var(--tint) 28%, transparent);
+/* Vignette : photo ou dessin de la marque, sur fond blanc dans les deux thèmes */
+.cat-icon img,
+.guide-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  background: #fff;
+}
+.cat-icon:has(img),
+.guide-icon:has(img) {
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
 }
 .cat-name {
   flex: 1;

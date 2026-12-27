@@ -57,7 +57,7 @@
       %>
       <% guides.forEach((section) => { %>
         <div class="guide<%= section.pages.length > 6 ? ' guide-long' : '' %>">
-          <h3 class="guide-title"><span class="guide-icon tint tint-<%= section.id %>"><%- icon(section.icon) %></span><a href="<%= url(section.pages[0].slug) %>"><%= section.title %></a></h3>
+          <h3 class="guide-title"><span class="guide-icon"><% if (navPic(section.id)) { %><img src="<%= navPic(section.id) %>" alt="" width="132" height="132" loading="lazy" decoding="async"><% } else { %><%- icon(section.icon) %><% } %></span><a href="<%= url(section.pages[0].slug) %>"><%= section.title %></a></h3>
           <ul>
             <% section.pages.forEach((p) => { %><li><a href="<%= url(p.slug) %>"><span><%= p.nav %></span><%- icon('arrow-right') %></a></li><% }) %>
           </ul>
@@ -68,7 +68,6 @@
 
   <section class="helpband">
     <%- photo('station', { sizes: '(max-width: 760px) 100vw, 720px', cls: 'when-light' }) %>
-    <%- photo('banner', { sizes: '(max-width: 1280px) 100vw, 1232px', cls: 'when-dark' }) %>
     <div class="helpband-in">
       <h2><%= t('home.help_title') %></h2>
       <p><%= t('home.help_text') %></p>
