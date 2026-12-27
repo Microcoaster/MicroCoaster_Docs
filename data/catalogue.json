@@ -1,0 +1,6040 @@
+{
+ "meta": {
+  "currency": "EUR",
+  "priced": "2026-12-27",
+  "source": "https://microcoaster.com",
+  "credit": "MicroCoaster",
+  "counts": {
+   "foundersCollection": 31,
+   "legacySpareParts": 26,
+   "legacyExpansions": 7,
+   "products": 62
+  }
+ },
+ "types": {
+  "support": {
+   "en": "Support beams",
+   "fr": "Poutres de support"
+  },
+  "joint": {
+   "en": "Joints",
+   "fr": "Joints"
+  },
+  "platform": {
+   "en": "Platforms",
+   "fr": "Plateformes"
+  },
+  "foot": {
+   "en": "Feet",
+   "fr": "Pieds déportés"
+  },
+  "base": {
+   "en": "Fundament",
+   "fr": "Fundament"
+  },
+  "track": {
+   "en": "Track and crossties",
+   "fr": "Voie et traverses"
+  },
+  "rail": {
+   "en": "Rails and spine",
+   "fr": "Rails et spine"
+  },
+  "lift": {
+   "en": "Lift segments",
+   "fr": "Segments de lift"
+  },
+  "chain": {
+   "en": "Chain",
+   "fr": "Chaîne"
+  },
+  "fastener": {
+   "en": "Fasteners",
+   "fr": "Visserie"
+  },
+  "bundle": {
+   "en": "Bundles",
+   "fr": "Lots"
+  },
+  "expansion": {
+   "en": "Expansions",
+   "fr": "Extensions"
+  },
+  "train": {
+   "en": "Trains",
+   "fr": "Trains"
+  },
+  "kit": {
+   "en": "Kits",
+   "fr": "Kits"
+  },
+  "catwalk": {
+   "en": "Catwalk",
+   "fr": "Passerelle"
+  },
+  "display": {
+   "en": "Display models",
+   "fr": "Modèles d'exposition"
+  }
+ },
+ "items": [
+  {
+   "id": "founders-tube-a",
+   "edition": "founders",
+   "kind": "part",
+   "type": "support",
+   "name": "Tube-A",
+   "handle": "tube-a",
+   "url": "https://microcoaster.com/products/tube-a",
+   "shopTitle": "Tube-A",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.6,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-tube-a-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-A_ShopAsset.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Round tube that makes the legs and braces of the structure.",
+    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+   },
+   "place": {
+    "en": "Between two joints. A joint goes into each end of the tube.",
+    "fr": "Entre deux joints. Un joint entre dans chaque extrémité du tube."
+   },
+   "notes": [
+    {
+     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
+     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+    }
+   ],
+   "twin": "legacy-support-beams"
+  },
+  {
+   "id": "founders-tube-b",
+   "edition": "founders",
+   "kind": "part",
+   "type": "support",
+   "name": "Tube-B",
+   "handle": "tube-b",
+   "url": "https://microcoaster.com/products/tube-b",
+   "shopTitle": "Tube-B",
+   "variants": [
+    {
+     "name": null,
+     "price": 1.2,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-tube-b-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-B_ShopAsset.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Round tube that makes the legs and braces of the structure.",
+    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+   },
+   "place": {
+    "en": "Between two joints. A joint goes into each end of the tube.",
+    "fr": "Entre deux joints. Un joint entre dans chaque extrémité du tube."
+   },
+   "notes": [
+    {
+     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
+     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+    }
+   ],
+   "twin": "legacy-support-beams"
+  },
+  {
+   "id": "founders-tube-c",
+   "edition": "founders",
+   "kind": "part",
+   "type": "support",
+   "name": "Tube-C",
+   "handle": "tube-c",
+   "url": "https://microcoaster.com/products/tube-c",
+   "shopTitle": "Tube-C",
+   "variants": [
+    {
+     "name": null,
+     "price": 1.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-tube-c-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-C_ShopAsset.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Round tube that makes the legs and braces of the structure.",
+    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+   },
+   "place": {
+    "en": "Between two joints. A joint goes into each end of the tube.",
+    "fr": "Entre deux joints. Un joint entre dans chaque extrémité du tube."
+   },
+   "notes": [
+    {
+     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
+     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+    }
+   ],
+   "twin": "legacy-support-beams"
+  },
+  {
+   "id": "founders-tube-d",
+   "edition": "founders",
+   "kind": "part",
+   "type": "support",
+   "name": "Tube-D",
+   "handle": "tube-d",
+   "url": "https://microcoaster.com/products/tube-d",
+   "shopTitle": "Tube-D",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-tube-d-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-D_ShopAsset.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Round tube that makes the legs and braces of the structure.",
+    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+   },
+   "place": {
+    "en": "Between two joints. A joint goes into each end of the tube.",
+    "fr": "Entre deux joints. Un joint entre dans chaque extrémité du tube."
+   },
+   "notes": [
+    {
+     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
+     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+    }
+   ],
+   "twin": "legacy-support-beams"
+  },
+  {
+   "id": "founders-tube-e",
+   "edition": "founders",
+   "kind": "part",
+   "type": "support",
+   "name": "Tube-E",
+   "handle": "tube-e",
+   "url": "https://microcoaster.com/products/tube-e",
+   "shopTitle": "Tube-E",
+   "variants": [
+    {
+     "name": null,
+     "price": 4.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-tube-e-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-E_ShopAsset.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Round tube that makes the legs and braces of the structure.",
+    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+   },
+   "place": {
+    "en": "Between two joints. A joint goes into each end of the tube.",
+    "fr": "Entre deux joints. Un joint entre dans chaque extrémité du tube."
+   },
+   "notes": [
+    {
+     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
+     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+    }
+   ],
+   "twin": "legacy-support-beams"
+  },
+  {
+   "id": "founders-joint-a",
+   "edition": "founders",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-A",
+   "handle": "joint-a",
+   "url": "https://microcoaster.com/products/joint-a",
+   "shopTitle": "Joint-A",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-joint-a-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_A_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-joint-a-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339180360.png"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "End piece of a support beam: a plug on one side, an eye for a bolt on the other.",
+    "fr": "Embout de poutre de support : un tenon d'un côté, un œil pour un boulon de l'autre."
+   },
+   "place": {
+    "en": "Pushed into the end of a beam. The eye is bolted to the eye of another joint with an M3x10 bolt and nut.",
+    "fr": "Enfoncé dans l'extrémité d'une poutre. L'œil se boulonne à l'œil d'un autre joint avec un boulon M3x10 et son écrou."
+   },
+   "twin": "legacy-joint-a"
+  },
+  {
+   "id": "founders-joint-b",
+   "edition": "founders",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-B",
+   "handle": "joint-b",
+   "url": "https://microcoaster.com/products/joint-b",
+   "shopTitle": "Joint-B",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-joint-b-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_B_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-joint-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339606344.png"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Collar with an eye on its side. It gives a beam a point where a brace can be bolted.",
+    "fr": "Collier avec un œil sur le côté. Il donne à une poutre un point où boulonner un contreventement."
+   },
+   "place": {
+    "en": "Slid over a beam, then bolted to a Joint-A through the eye.",
+    "fr": "Glissé sur une poutre, puis boulonné à un Joint-A par l'œil."
+   },
+   "twin": "legacy-joint-b"
+  },
+  {
+   "id": "founders-joint-c",
+   "edition": "founders",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-C",
+   "handle": "joint-c",
+   "url": "https://microcoaster.com/products/joint-c",
+   "shopTitle": "Joint-C",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-joint-c-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_C_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-joint-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647340458312.png"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Coupler with a plug on each side and a flange in the middle. It joins two beams end to end to make a longer leg.",
+    "fr": "Raccord avec un tenon de chaque côté et une collerette au milieu. Il réunit deux poutres bout à bout pour faire une jambe plus longue."
+   },
+   "place": {
+    "en": "Between two beams, one plug in each tube.",
+    "fr": "Entre deux poutres, un tenon dans chaque tube."
+   },
+   "twin": "legacy-joint-c"
+  },
+  {
+   "id": "founders-joint-d",
+   "edition": "founders",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-D",
+   "handle": "joint-d",
+   "url": "https://microcoaster.com/products/joint-d",
+   "shopTitle": "Joint-D",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": false
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-joint-d-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_D_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-joint-d-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647341048136.png",
+     "note": {
+      "en": "This render shows the clip collar that the Legacy shop calls Joint-D, not the part in the drawing. The shop reuses the Legacy render filed under the same letter.",
+      "fr": "Ce rendu montre le collier à pince que la boutique Legacy appelle Joint-D, pas la pièce du dessin. La boutique réutilise le rendu Legacy classé sous la même lettre."
+     }
+    }
+   ],
+   "basis": "unknown",
+   "role": {
+    "en": "Flat link with a hexagonal seat at each end. Its use is not documented by MicroCoaster in any source found.",
+    "fr": "Biellette plate avec un logement hexagonal à chaque bout. Son usage n'est documenté par MicroCoaster dans aucune source trouvée."
+   },
+   "place": {
+    "en": "Not documented.",
+    "fr": "Non documenté."
+   },
+   "notes": [
+    {
+     "en": "Drawing and 3D render do not show the same part. Ask on the forum before ordering if you need one of the two.",
+     "fr": "Le dessin et le rendu 3D ne montrent pas la même pièce. Demandez sur le forum avant de commander si vous avez besoin de l'une des deux."
+    }
+   ]
+  },
+  {
+   "id": "founders-joint-e",
+   "edition": "founders",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-E",
+   "handle": "joint-e",
+   "url": "https://microcoaster.com/products/joint-e",
+   "shopTitle": "Joint-E",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [],
+   "images": [
+    {
+     "file": "founders-joint-e-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_E_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-joint-e-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647341441352.png",
+     "note": {
+      "en": "This render shows the collar with a side plug that the Legacy shop calls Joint-E, not the part in the drawing. The shop reuses the Legacy render filed under the same letter.",
+      "fr": "Ce rendu montre le collier à tenon latéral que la boutique Legacy appelle Joint-E, pas la pièce du dessin. La boutique réutilise le rendu Legacy classé sous la même lettre."
+     }
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Collar with an open clip on top. The Legacy part of the same shape appears in the Legacy Kit manual only in the lift steps, where the structure carries the lift segments.",
+    "fr": "Collier surmonté d'une pince ouverte. La pièce Legacy de même forme n'apparaît dans le manuel du Legacy Kit que dans les étapes du lift, là où la structure porte les segments de lift."
+   },
+   "place": {
+    "en": "Slid over a beam at the lift. What exactly the clip holds is not written anywhere: it is deduced from the drawing.",
+    "fr": "Glissé sur une poutre au niveau du lift. Ce que la pince tient exactement n'est écrit nulle part : c'est déduit du dessin."
+   },
+   "notes": [
+    {
+     "en": "This product exists on the shop but is not listed in the Founders Edition collection. It is reached by its direct address only.",
+     "fr": "Ce produit existe sur la boutique mais n'est pas listé dans la collection Founders Edition. On n'y accède que par son adresse directe."
+    },
+    {
+     "en": "Drawing and 3D render do not show the same part.",
+     "fr": "Le dessin et le rendu 3D ne montrent pas la même pièce."
+    }
+   ],
+   "twin": "legacy-joint-d"
+  },
+  {
+   "id": "founders-joint-f",
+   "edition": "founders",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-F",
+   "handle": "joint-f",
+   "url": "https://microcoaster.com/products/joint-f",
+   "shopTitle": "Joint-F",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2024-02-28",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-joint-f-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-F_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Collar with a plug sticking out sideways. It lets a beam branch off another beam.",
+    "fr": "Collier avec un tenon qui sort sur le côté. Il permet de faire partir une poutre d'une autre poutre."
+   },
+   "place": {
+    "en": "Slid over a beam; the side plug goes into the end of a second beam.",
+    "fr": "Glissé sur une poutre ; le tenon latéral entre dans l'extrémité d'une seconde poutre."
+   },
+   "twin": "legacy-joint-e"
+  },
+  {
+   "id": "founders-platform-a",
+   "edition": "founders",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-A",
+   "handle": "platfrom-a",
+   "url": "https://microcoaster.com/products/platfrom-a",
+   "shopTitle": "Platform-A",
+   "variants": [
+    {
+     "name": null,
+     "price": 3.3,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-platform-a-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-A_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-platform-a-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647274758472.png"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Ground plate with 1 socket. Platforms link to each other, a ring at one end over a disc at the other, and make the base on which the whole layout stands.",
+    "fr": "Plaque de sol à 1 emplacement. Les plateformes s'enchaînent, un anneau à un bout sur un disque à l'autre, et forment la base sur laquelle tout le circuit repose."
+   },
+   "place": {
+    "en": "On the table, chained to the next platform. A Fundament sits in each socket that carries a support.",
+    "fr": "Sur la table, enchaînée à la plateforme suivante. Un Fundament se place dans chaque emplacement qui porte un support."
+   },
+   "twin": "legacy-platform-a"
+  },
+  {
+   "id": "founders-platform-b",
+   "edition": "founders",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-B",
+   "handle": "platfrom-b",
+   "url": "https://microcoaster.com/products/platfrom-b",
+   "shopTitle": "Platform-B",
+   "variants": [
+    {
+     "name": null,
+     "price": 3.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-platform-b-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-B_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-platform-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647276265800.png"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Ground plate with 2 sockets. Platforms link to each other, a ring at one end over a disc at the other, and make the base on which the whole layout stands.",
+    "fr": "Plaque de sol à 2 emplacements. Les plateformes s'enchaînent, un anneau à un bout sur un disque à l'autre, et forment la base sur laquelle tout le circuit repose."
+   },
+   "place": {
+    "en": "On the table, chained to the next platform. A Fundament sits in each socket that carries a support.",
+    "fr": "Sur la table, enchaînée à la plateforme suivante. Un Fundament se place dans chaque emplacement qui porte un support."
+   },
+   "twin": "legacy-platform-b"
+  },
+  {
+   "id": "founders-platform-c",
+   "edition": "founders",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-C",
+   "handle": "platfrom-c",
+   "url": "https://microcoaster.com/products/platfrom-c",
+   "shopTitle": "Platform-C",
+   "variants": [
+    {
+     "name": null,
+     "price": 4.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-platform-c-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-C_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-platform-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647277183304.png"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Ground plate with 3 sockets. Platforms link to each other, a ring at one end over a disc at the other, and make the base on which the whole layout stands.",
+    "fr": "Plaque de sol à 3 emplacements. Les plateformes s'enchaînent, un anneau à un bout sur un disque à l'autre, et forment la base sur laquelle tout le circuit repose."
+   },
+   "place": {
+    "en": "On the table, chained to the next platform. A Fundament sits in each socket that carries a support.",
+    "fr": "Sur la table, enchaînée à la plateforme suivante. Un Fundament se place dans chaque emplacement qui porte un support."
+   },
+   "twin": "legacy-platform-c"
+  },
+  {
+   "id": "founders-platform-d",
+   "edition": "founders",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-D",
+   "handle": "platfrom-d",
+   "url": "https://microcoaster.com/products/platfrom-d",
+   "shopTitle": "Platform-D",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.5,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-platform-d-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-D_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-platform-d-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647306608968.png",
+     "note": {
+      "en": "This render shows the closed end piece that the Legacy shop calls Platform-D, not the part in the drawing. The shop reuses the Legacy render filed under the same letter.",
+      "fr": "Ce rendu montre la pièce d'extrémité fermée que la boutique Legacy appelle Platform-D, pas la pièce du dessin. La boutique réutilise le rendu Legacy classé sous la même lettre."
+     }
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Short end piece of the base, with a ring. It closes a line of platforms on the disc side.",
+    "fr": "Petite pièce d'extrémité de la base, avec un anneau. Elle termine une ligne de plateformes du côté du disque."
+   },
+   "place": {
+    "en": "At the end of a line of platforms.",
+    "fr": "Au bout d'une ligne de plateformes."
+   },
+   "notes": [
+    {
+     "en": "Drawing and 3D render do not show the same part: the drawing is the ring, the render is the closed disc.",
+     "fr": "Le dessin et le rendu 3D ne montrent pas la même pièce : le dessin est l'anneau, le rendu est le disque fermé."
+    }
+   ],
+   "twin": "legacy-platform-e"
+  },
+  {
+   "id": "founders-platform-e",
+   "edition": "founders",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-E",
+   "handle": "platfrom-e",
+   "url": "https://microcoaster.com/products/platfrom-e",
+   "shopTitle": "Platform-E",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.5,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-platform-e-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-E_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-platform-e-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647307821384.png",
+     "note": {
+      "en": "This render shows the ring end piece that the Legacy shop calls Platform-E, not the part in the drawing. The shop reuses the Legacy render filed under the same letter.",
+      "fr": "Ce rendu montre la pièce d'extrémité à anneau que la boutique Legacy appelle Platform-E, pas la pièce du dessin. La boutique réutilise le rendu Legacy classé sous la même lettre."
+     }
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Short end piece of the base, with a closed disc. It closes a line of platforms on the ring side.",
+    "fr": "Petite pièce d'extrémité de la base, avec un disque fermé. Elle termine une ligne de plateformes du côté de l'anneau."
+   },
+   "place": {
+    "en": "At the end of a line of platforms.",
+    "fr": "Au bout d'une ligne de plateformes."
+   },
+   "notes": [
+    {
+     "en": "Drawing and 3D render do not show the same part: the drawing is the closed disc, the render is the ring.",
+     "fr": "Le dessin et le rendu 3D ne montrent pas la même pièce : le dessin est le disque fermé, le rendu est l'anneau."
+    }
+   ],
+   "twin": "legacy-platform-d"
+  },
+  {
+   "id": "founders-platform-extension-a",
+   "edition": "founders",
+   "kind": "part",
+   "type": "foot",
+   "name": "Platform-Extension-A",
+   "handle": "platfrom-extension-a",
+   "url": "https://microcoaster.com/products/platfrom-extension-a",
+   "shopTitle": "Platform-Extension-A",
+   "variants": [
+    {
+     "name": null,
+     "price": 1.9,
+     "available": false
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-platform-extension-a-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_A_ShopAsset_fb436d7e-b0c5-4b19-b609-a213fb169d43.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Arm with a socket at its end. It carries a support away from the line of platforms, to brace a leg sideways.",
+    "fr": "Bras terminé par un emplacement. Il porte un support à l'écart de la ligne de plateformes, pour étayer une jambe sur le côté."
+   },
+   "place": {
+    "en": "Its square end goes into the side of a platform; a Fundament and a support sit on the round end.",
+    "fr": "Son bout carré entre dans le côté d'une plateforme ; un Fundament et un support se posent sur le bout rond."
+   },
+   "notes": [
+    {
+     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+    }
+   ],
+   "twin": "legacy-feet-a"
+  },
+  {
+   "id": "founders-platform-extension-b",
+   "edition": "founders",
+   "kind": "part",
+   "type": "foot",
+   "name": "Platform-Extension-B",
+   "handle": "platfrom-extension-b",
+   "url": "https://microcoaster.com/products/platfrom-extension-b",
+   "shopTitle": "Platform-Extension-B",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.2,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-platform-extension-b-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_B_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Arm with a socket at its end. It carries a support away from the line of platforms, to brace a leg sideways.",
+    "fr": "Bras terminé par un emplacement. Il porte un support à l'écart de la ligne de plateformes, pour étayer une jambe sur le côté."
+   },
+   "place": {
+    "en": "Its square end goes into the side of a platform; a Fundament and a support sit on the round end.",
+    "fr": "Son bout carré entre dans le côté d'une plateforme ; un Fundament et un support se posent sur le bout rond."
+   },
+   "notes": [
+    {
+     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+    }
+   ],
+   "twin": "legacy-feet-b"
+  },
+  {
+   "id": "founders-platform-extension-c",
+   "edition": "founders",
+   "kind": "part",
+   "type": "foot",
+   "name": "Platform-Extension-C",
+   "handle": "platfrom-extension-c",
+   "url": "https://microcoaster.com/products/platfrom-extension-c",
+   "shopTitle": "Platform-Extension-C",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.6,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-platform-extension-c-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_C_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Arm with a socket at its end. It carries a support away from the line of platforms, to brace a leg sideways.",
+    "fr": "Bras terminé par un emplacement. Il porte un support à l'écart de la ligne de plateformes, pour étayer une jambe sur le côté."
+   },
+   "place": {
+    "en": "Its square end goes into the side of a platform; a Fundament and a support sit on the round end.",
+    "fr": "Son bout carré entre dans le côté d'une plateforme ; un Fundament et un support se posent sur le bout rond."
+   },
+   "notes": [
+    {
+     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+    }
+   ],
+   "twin": "legacy-feet-c"
+  },
+  {
+   "id": "founders-platform-extension-d",
+   "edition": "founders",
+   "kind": "part",
+   "type": "foot",
+   "name": "Platform-Extension-D",
+   "handle": "platfrom-extension-d",
+   "url": "https://microcoaster.com/products/platfrom-extension-d",
+   "shopTitle": "Platform-Extension-D",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-platform-extension-d-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_D_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Arm with a socket at its end. It carries a support away from the line of platforms, to brace a leg sideways.",
+    "fr": "Bras terminé par un emplacement. Il porte un support à l'écart de la ligne de plateformes, pour étayer une jambe sur le côté."
+   },
+   "place": {
+    "en": "Its square end goes into the side of a platform; a Fundament and a support sit on the round end.",
+    "fr": "Son bout carré entre dans le côté d'une plateforme ; un Fundament et un support se posent sur le bout rond."
+   },
+   "notes": [
+    {
+     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+    }
+   ],
+   "twin": "legacy-feet-d"
+  },
+  {
+   "id": "founders-fundament",
+   "edition": "founders",
+   "kind": "part",
+   "type": "base",
+   "name": "Fundament",
+   "handle": "fundamnet",
+   "url": "https://microcoaster.com/products/fundamnet",
+   "shopTitle": "Fundament",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.4,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-fundament-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Fundament_ShopAsset.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Hexagonal seat with six pins. The manual shows it pressed down onto a socket, under the foot of a support.",
+    "fr": "Embase hexagonale à six picots. Le manuel la montre pressée sur un emplacement, sous le pied d'un support."
+   },
+   "place": {
+    "en": "On a socket of a platform or of a foot. One per support that touches the ground.",
+    "fr": "Sur un emplacement de plateforme ou de pied. Une par support qui touche le sol."
+   },
+   "twin": "legacy-fundament"
+  },
+  {
+   "id": "founders-crosstie-a-pack",
+   "edition": "founders",
+   "kind": "bundle",
+   "type": "track",
+   "name": "Crosstie-A-Pack X100",
+   "handle": "crosstie-pack-x100",
+   "url": "https://microcoaster.com/products/crosstie-pack-x100",
+   "shopTitle": "Crosstie-A-Pack X100",
+   "variants": [
+    {
+     "name": null,
+     "price": 9.9,
+     "available": false
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-crosstie-a-pack-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_A_ShopAsset.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "The crosstie. It clips onto the spine and holds the two rails at the right gauge. Sold in packs of 100.",
+    "fr": "La traverse. Elle se clipse sur la spine et tient les deux rails au bon écartement. Vendue par lots de 100."
+   },
+   "place": {
+    "en": "All along the spine, one after the other.",
+    "fr": "Tout le long de la spine, l'une après l'autre."
+   },
+   "notes": [
+    {
+     "en": "The name says 100 crossties. The page has no description.",
+     "fr": "Le nom annonce 100 traverses. La page n'a pas de description."
+    }
+   ]
+  },
+  {
+   "id": "founders-crosstie-b",
+   "edition": "founders",
+   "kind": "part",
+   "type": "track",
+   "name": "Crosstie-B",
+   "handle": "crosstie-b",
+   "url": "https://microcoaster.com/products/crosstie-b",
+   "shopTitle": "Crosstie-B",
+   "variants": [
+    {
+     "name": null,
+     "price": 1.2,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-crosstie-b-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_B_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "A crosstie fixed on a round base. It is where the track rests on the structure.",
+    "fr": "Une traverse fixée sur une embase ronde. C'est par elle que la voie repose sur la structure."
+   },
+   "place": {
+    "en": "At the top of a support, under the spine.",
+    "fr": "En haut d'un support, sous la spine."
+   },
+   "twin": "legacy-track-b"
+  },
+  {
+   "id": "founders-crosstie-c",
+   "edition": "founders",
+   "kind": "part",
+   "type": "track",
+   "name": "Crosstie-C",
+   "handle": "crosstie-c",
+   "url": "https://microcoaster.com/products/crosstie-c",
+   "shopTitle": "Crosstie-C",
+   "variants": [
+    {
+     "name": null,
+     "price": 1.2,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-crosstie-c-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_C_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "A crosstie fixed on a round base. It is where the track rests on the structure.",
+    "fr": "Une traverse fixée sur une embase ronde. C'est par elle que la voie repose sur la structure."
+   },
+   "place": {
+    "en": "At the top of a support, under the spine.",
+    "fr": "En haut d'un support, sous la spine."
+   },
+   "twin": "legacy-track-c"
+  },
+  {
+   "id": "founders-lift-segment-b",
+   "edition": "founders",
+   "kind": "part",
+   "type": "lift",
+   "name": "FE Lift-Segment-B + Chain",
+   "handle": "lift-segment-b",
+   "url": "https://microcoaster.com/products/lift-segment-b",
+   "shopTitle": "FE Lift-Segment-B + Chain",
+   "variants": [
+    {
+     "name": null,
+     "price": 3.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2024-02-20",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "shopText": "Includes:\n1 x Lift-Segment-B\n4 x Chain-Link with Hook\n8 x Chain-Link Flat\n4 x M2x4 Screws",
+   "images": [
+    {
+     "file": "founders-lift-segment-b-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-B_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+   },
+   "place": {
+    "en": "On the lift, screwed to the next segment with M2x4 screws.",
+    "fr": "Sur le lift, vissé au segment suivant avec des vis M2x4."
+   },
+   "includes": [
+    {
+     "qty": 1,
+     "label": "Lift-Segment-B"
+    },
+    {
+     "qty": 4,
+     "part": "founders-chain-link-hook"
+    },
+    {
+     "qty": 8,
+     "part": "founders-chain-link-flat"
+    },
+    {
+     "qty": 4,
+     "label": "M2x4"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The shortest Founders segment, with brackets at one end.",
+     "fr": "Le segment Founders le plus court, avec des pattes à un bout."
+    }
+   ]
+  },
+  {
+   "id": "founders-lift-segment-c",
+   "edition": "founders",
+   "kind": "part",
+   "type": "lift",
+   "name": "FE Lift-Segment-C + Chain",
+   "handle": "lift-segment-c",
+   "url": "https://microcoaster.com/products/lift-segment-c",
+   "shopTitle": "FE Lift-Segment-C + Chain",
+   "variants": [
+    {
+     "name": null,
+     "price": 14.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-17",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "shopText": "Includes:\n1 x Lift-Segment-C\n18 x Chain-Link with Hook\n36 x Chain-Link Flat\n4x M2x4 Fasteners",
+   "images": [
+    {
+     "file": "founders-lift-segment-c-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-C_Chain_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+   },
+   "place": {
+    "en": "On the lift, screwed to the next segment with M2x4 screws.",
+    "fr": "Sur le lift, vissé au segment suivant avec des vis M2x4."
+   },
+   "includes": [
+    {
+     "qty": 1,
+     "label": "Lift-Segment-C"
+    },
+    {
+     "qty": 18,
+     "part": "founders-chain-link-hook"
+    },
+    {
+     "qty": 36,
+     "part": "founders-chain-link-flat"
+    },
+    {
+     "qty": 4,
+     "label": "M2x4"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The long straight segment.",
+     "fr": "Le long segment droit."
+    }
+   ]
+  },
+  {
+   "id": "founders-lift-segment-d",
+   "edition": "founders",
+   "kind": "part",
+   "type": "lift",
+   "name": "FE Lift-Segment-D + Chain",
+   "handle": "lift-segment-d",
+   "url": "https://microcoaster.com/products/lift-segment-d",
+   "shopTitle": "FE Lift-Segment-D + Chain",
+   "variants": [
+    {
+     "name": null,
+     "price": 8.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2024-02-20",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "shopText": "Includes:\n1 x Lift-Segment-D\n8 x Chain-Link with Hook\n16 x Chain-Link Flat\n4 x M2x4 Screws",
+   "images": [
+    {
+     "file": "founders-lift-segment-d-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-D_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+   },
+   "place": {
+    "en": "On the lift, screwed to the next segment with M2x4 screws.",
+    "fr": "Sur le lift, vissé au segment suivant avec des vis M2x4."
+   },
+   "includes": [
+    {
+     "qty": 1,
+     "label": "Lift-Segment-D"
+    },
+    {
+     "qty": 8,
+     "part": "founders-chain-link-hook"
+    },
+    {
+     "qty": 16,
+     "part": "founders-chain-link-flat"
+    },
+    {
+     "qty": 4,
+     "label": "M2x4"
+    }
+   ],
+   "notes": [
+    {
+     "en": "A curved segment.",
+     "fr": "Un segment courbe."
+    }
+   ]
+  },
+  {
+   "id": "founders-chain-link-hook",
+   "edition": "founders",
+   "kind": "part",
+   "type": "chain",
+   "name": "Chain-Link with Hook",
+   "handle": "chain-link-with-hook",
+   "url": "https://microcoaster.com/products/chain-link-with-hook",
+   "shopTitle": "Chain-Link with Hook",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.35,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-chain-link-hook-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chainlink_Hook_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-chain-link-hook-dimensions",
+     "view": "dimensions",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chain-Link_8df1d4f8-2466-4603-9f77-f56011692ee7.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Chain link with a hook. The hooks are what catch the train and pull it up the lift.",
+    "fr": "Maillon de chaîne avec un crochet. Ce sont les crochets qui accrochent le train et le tirent en haut du lift."
+   },
+   "place": {
+    "en": "In the lift chain, between flat links. The kits ship four flat links for one link with hook.",
+    "fr": "Dans la chaîne du lift, entre des maillons plats. Les lots livrent quatre maillons plats pour un maillon à crochet."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "Marked on the drawing",
+      "fr": "Cotes du dessin"
+     },
+     "v": "6 · 3,49 · 5,7 · 9,4"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The second image is a dimensioned drawing. It shows one link from the side and one from above, and the same drawing is used for both chain links. It does not print the unit.",
+     "fr": "La seconde image est un dessin coté. Il montre un maillon de côté et un de dessus, et le même dessin sert aux deux maillons. Il n'indique pas l'unité."
+    }
+   ]
+  },
+  {
+   "id": "founders-chain-link-flat",
+   "edition": "founders",
+   "kind": "part",
+   "type": "chain",
+   "name": "Chain-Link Flat",
+   "handle": "chain-link-flat",
+   "url": "https://microcoaster.com/products/chain-link-flat",
+   "shopTitle": "Chain-Link Flat",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.3,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-16",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-chain-link-flat-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chainlink_Flat_ShopAsset.jpg"
+    },
+    {
+     "file": "founders-chain-link-flat-dimensions",
+     "view": "dimensions",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chain-Link.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Plain chain link, without hook. It makes up most of the lift chain.",
+    "fr": "Maillon de chaîne simple, sans crochet. Il compose l'essentiel de la chaîne du lift."
+   },
+   "place": {
+    "en": "In the lift chain, between two links with hook.",
+    "fr": "Dans la chaîne du lift, entre deux maillons à crochet."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "Marked on the drawing",
+      "fr": "Cotes du dessin"
+     },
+     "v": "6 · 3,49 · 5,7 · 9,4"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The second image is a dimensioned drawing. It shows one link from the side and one from above, and the same drawing is used for both chain links. It does not print the unit.",
+     "fr": "La seconde image est un dessin coté. Il montre un maillon de côté et un de dessus, et le même dessin sert aux deux maillons. Il n'indique pas l'unité."
+    }
+   ]
+  },
+  {
+   "id": "founders-track-spine",
+   "edition": "founders",
+   "kind": "part",
+   "type": "rail",
+   "name": "Anthracite Track-Spine 16,4ft / 5m",
+   "handle": "anthracite-track-spine",
+   "url": "https://microcoaster.com/products/anthracite-track-spine",
+   "shopTitle": "Anthracite Track-Spine 16,4ft / 5m",
+   "variants": [
+    {
+     "name": null,
+     "price": 14.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-17",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-track-spine-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Spine_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "The spine: the central tube of the track, on which the crossties clip. Anthracite, 5 m (16.4 ft).",
+    "fr": "La spine : le tube central de la voie, sur lequel les traverses se clipsent. Anthracite, 5 m (16,4 ft)."
+   },
+   "place": {
+    "en": "In the middle of the track, under the rails.",
+    "fr": "Au milieu de la voie, sous les rails."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "Length",
+      "fr": "Longueur"
+     },
+     "v": "5 m (16.4 ft)"
+    }
+   ]
+  },
+  {
+   "id": "founders-rails",
+   "edition": "founders",
+   "kind": "part",
+   "type": "rail",
+   "name": "2x Snow-Gray Rails 19,6ft / 6m",
+   "handle": "snow-gray-rail",
+   "url": "https://microcoaster.com/products/snow-gray-rail",
+   "shopTitle": "2x Snow-Gray Rails 19,6ft / 6m",
+   "variants": [
+    {
+     "name": null,
+     "price": 19.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2023-11-17",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-rails-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Rail_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "The two running rails, snow grey, 6 m (19.6 ft) each according to the product name.",
+    "fr": "Les deux rails de roulement, gris neige, 6 m (19,6 ft) chacun d'après le nom du produit."
+   },
+   "place": {
+    "en": "On each side of the crossties. The wheels of the train run on them.",
+    "fr": "De chaque côté des traverses. Les roues du train roulent dessus."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "Length",
+      "fr": "Longueur"
+     },
+     "v": "6 m (19.6 ft)"
+    },
+    {
+     "k": {
+      "en": "Quantity",
+      "fr": "Quantité"
+     },
+     "v": "2"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The label on the image reads \"16,4ft / 5m\" while the product name says 19,6 ft / 6 m. The two do not agree.",
+     "fr": "L'étiquette de l'image indique « 16,4ft / 5m » alors que le nom du produit dit 19,6 ft / 6 m. Les deux ne concordent pas."
+    }
+   ]
+  },
+  {
+   "id": "founders-track-bundles",
+   "edition": "founders",
+   "kind": "bundle",
+   "type": "bundle",
+   "name": "Track-Bundles",
+   "handle": "track-bunbles",
+   "url": "https://microcoaster.com/products/track-bunbles",
+   "shopTitle": "Track-Bundles",
+   "variants": [
+    {
+     "name": "Spine: 16.4ft / Rails: 19,6ft / Crosstie-A: 500",
+     "price": 49,
+     "available": true,
+     "was": 59
+    },
+    {
+     "name": "Spine: 8.2ft / Rails 9,8ft / Crosstie-A: 250",
+     "price": 24,
+     "available": true,
+     "was": 34
+    }
+   ],
+   "listedSince": "2024-02-24",
+   "collections": [
+    "founders-edition-parts-collection"
+   ],
+   "images": [
+    {
+     "file": "founders-track-bundles-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bundles.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Everything needed to lay more Founders track: spine, rails and Crosstie-A, in two sizes.",
+    "fr": "Tout ce qu'il faut pour poser plus de voie Founders : spine, rails et Crosstie-A, en deux tailles."
+   },
+   "place": {
+    "en": "Anywhere you extend the layout.",
+    "fr": "Partout où vous prolongez le circuit."
+   },
+   "notes": [
+    {
+     "en": "The label on the image reads \"16,4 ft // 8,2 ft\".",
+     "fr": "L'étiquette de l'image indique « 16,4 ft // 8,2 ft »."
+    }
+   ]
+  },
+  {
+   "id": "legacy-support-beams",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "support",
+   "name": "Support-Beams A / B / C / D / E",
+   "handle": "tube-a-1",
+   "url": "https://microcoaster.com/products/tube-a-1",
+   "shopTitle": "Support-Beams A / B / C / D",
+   "variants": [
+    {
+     "name": "Support-Beam-A / 23mm",
+     "price": 0.9,
+     "available": true
+    },
+    {
+     "name": "Support-Beam-B / 37mm",
+     "price": 1.2,
+     "available": true
+    },
+    {
+     "name": "Support-Beam-C / 59mm",
+     "price": 1.9,
+     "available": true
+    },
+    {
+     "name": "Support-Beam-D / 96mm",
+     "price": 2.9,
+     "available": true
+    },
+    {
+     "name": "Support-Beam-E / 155mm",
+     "price": 4.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-support-beams-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Support-Beams.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Round tube that makes the legs and braces of the structure. The Legacy Kit manual lists them in the components of every structural step, from the lift to the final curve.",
+    "fr": "Tube rond qui forme les jambes et les contreventements de la structure. Le manuel du Legacy Kit les liste dans les composants de chaque étape de structure, du lift à la courbe finale."
+   },
+   "place": {
+    "en": "Between two joints. A joint goes into each end of the tube.",
+    "fr": "Entre deux joints. Un joint entre dans chaque extrémité du tube."
+   },
+   "specs": [
+    {
+     "k": "Support-Beam-A",
+     "v": "23 mm"
+    },
+    {
+     "k": "Support-Beam-B",
+     "v": "37 mm"
+    },
+    {
+     "k": "Support-Beam-C",
+     "v": "59 mm"
+    },
+    {
+     "k": "Support-Beam-D",
+     "v": "96 mm"
+    },
+    {
+     "k": "Support-Beam-E",
+     "v": "155 mm"
+    }
+   ],
+   "notes": [
+    {
+     "en": "One product, five lengths. The title says \"A / B / C / D\" but the page offers five variants, A to E.",
+     "fr": "Un seul produit, cinq longueurs. Le titre dit « A / B / C / D » mais la page propose cinq variantes, de A à E."
+    }
+   ],
+   "alias": "Support-A … Support-E"
+  },
+  {
+   "id": "legacy-joint-a",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-A",
+   "handle": "joint-a-1",
+   "url": "https://microcoaster.com/products/joint-a-1",
+   "shopTitle": "Joint-A",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-joint-a-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-A.png"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "End piece of a support beam: a plug on one side, an eye for a bolt on the other. It is the most used joint in the Legacy Kit.",
+    "fr": "Embout de poutre de support : un tenon d'un côté, un œil pour un boulon de l'autre. C'est le joint le plus utilisé du Legacy Kit."
+   },
+   "place": {
+    "en": "Pushed into the end of a beam. The eye is bolted to the eye of another joint with an M3x10 bolt and nut.",
+    "fr": "Enfoncé dans l'extrémité d'une poutre. L'œil se boulonne à l'œil d'un autre joint avec un boulon M3x10 et son écrou."
+   },
+   "alias": "Joint-A",
+   "twin": "founders-joint-a"
+  },
+  {
+   "id": "legacy-joint-b",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-B",
+   "handle": "joint-b-1",
+   "url": "https://microcoaster.com/products/joint-b-1",
+   "shopTitle": "Joint-B",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-joint-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-B.png"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Collar with an eye on its side. It gives a beam a point where a brace can be bolted.",
+    "fr": "Collier avec un œil sur le côté. Il donne à une poutre un point où boulonner un contreventement."
+   },
+   "place": {
+    "en": "Slid over a beam, then bolted to a Joint-A through the eye.",
+    "fr": "Glissé sur une poutre, puis boulonné à un Joint-A par l'œil."
+   },
+   "alias": "Joint-B",
+   "twin": "founders-joint-b"
+  },
+  {
+   "id": "legacy-joint-c",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-C",
+   "handle": "joint-c-1",
+   "url": "https://microcoaster.com/products/joint-c-1",
+   "shopTitle": "Joint-C",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-joint-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-C.png"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Coupler with a plug on each side and a flange in the middle. It joins two beams end to end to make a longer leg.",
+    "fr": "Raccord avec un tenon de chaque côté et une collerette au milieu. Il réunit deux poutres bout à bout pour faire une jambe plus longue."
+   },
+   "place": {
+    "en": "Between two beams, one plug in each tube.",
+    "fr": "Entre deux poutres, un tenon dans chaque tube."
+   },
+   "alias": "Joint-C",
+   "twin": "founders-joint-c"
+  },
+  {
+   "id": "legacy-joint-d",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-D",
+   "handle": "joint-e-1",
+   "url": "https://microcoaster.com/products/joint-e-1",
+   "shopTitle": "Joint-D",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-joint-d-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-D.png"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Collar with an open clip on top. In the Legacy Kit manual it appears only in the lift steps, where the lift segments are carried by the structure.",
+    "fr": "Collier surmonté d'une pince ouverte. Dans le manuel du Legacy Kit, il n'apparaît que dans les étapes du lift, là où la structure porte les segments de lift."
+   },
+   "place": {
+    "en": "Slid over a beam at the lift. What exactly the clip holds is not written anywhere: it is deduced from the drawing.",
+    "fr": "Glissé sur une poutre au niveau du lift. Ce que la pince tient exactement n'est écrit nulle part : c'est déduit du dessin."
+   },
+   "notes": [
+    {
+     "en": "The source files of the Legacy Kit manual call this part \"Joint-E\", the letter it has in the Founders Edition.",
+     "fr": "Les fichiers source du manuel du Legacy Kit appellent cette pièce « Joint-E », la lettre qu'elle porte en Founders Edition."
+    }
+   ],
+   "alias": "Joint-E",
+   "twin": "founders-joint-e"
+  },
+  {
+   "id": "legacy-joint-e",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "joint",
+   "name": "Joint-E",
+   "handle": "joint-f-1",
+   "url": "https://microcoaster.com/products/joint-f-1",
+   "shopTitle": "Joint-E",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-joint-e-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-E.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Collar with a plug sticking out sideways. It lets a beam branch off another beam.",
+    "fr": "Collier avec un tenon qui sort sur le côté. Il permet de faire partir une poutre d'une autre poutre."
+   },
+   "place": {
+    "en": "Slid over a beam; the side plug goes into the end of a second beam.",
+    "fr": "Glissé sur une poutre ; le tenon latéral entre dans l'extrémité d'une seconde poutre."
+   },
+   "notes": [
+    {
+     "en": "The source files of the Legacy Kit manual call this part \"Joint-F\", the letter it has in the Founders Edition.",
+     "fr": "Les fichiers source du manuel du Legacy Kit appellent cette pièce « Joint-F », la lettre qu'elle porte en Founders Edition."
+    }
+   ],
+   "alias": "Joint-F",
+   "twin": "founders-joint-f"
+  },
+  {
+   "id": "legacy-platform-a",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-A",
+   "handle": "platfrom-a-1",
+   "url": "https://microcoaster.com/products/platfrom-a-1",
+   "shopTitle": "Platform-A",
+   "variants": [
+    {
+     "name": null,
+     "price": 3.3,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-platform-a-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-A.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Ground plate with 1 socket. Platforms link to each other, a ring at one end over a disc at the other, and make the base on which the whole layout stands.",
+    "fr": "Plaque de sol à 1 emplacement. Les plateformes s'enchaînent, un anneau à un bout sur un disque à l'autre, et forment la base sur laquelle tout le circuit repose."
+   },
+   "place": {
+    "en": "On the table, chained to the next platform. A Fundament sits in each socket that carries a support.",
+    "fr": "Sur la table, enchaînée à la plateforme suivante. Un Fundament se place dans chaque emplacement qui porte un support."
+   },
+   "alias": "Platform-A",
+   "twin": "founders-platform-a"
+  },
+  {
+   "id": "legacy-platform-b",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-B",
+   "handle": "platfrom-b-1",
+   "url": "https://microcoaster.com/products/platfrom-b-1",
+   "shopTitle": "Platform-B",
+   "variants": [
+    {
+     "name": null,
+     "price": 3.9,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-platform-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-B.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Ground plate with 2 sockets. Platforms link to each other, a ring at one end over a disc at the other, and make the base on which the whole layout stands.",
+    "fr": "Plaque de sol à 2 emplacements. Les plateformes s'enchaînent, un anneau à un bout sur un disque à l'autre, et forment la base sur laquelle tout le circuit repose."
+   },
+   "place": {
+    "en": "On the table, chained to the next platform. A Fundament sits in each socket that carries a support.",
+    "fr": "Sur la table, enchaînée à la plateforme suivante. Un Fundament se place dans chaque emplacement qui porte un support."
+   },
+   "alias": "Platform-B",
+   "twin": "founders-platform-b"
+  },
+  {
+   "id": "legacy-platform-c",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-C",
+   "handle": "platfrom-c-1",
+   "url": "https://microcoaster.com/products/platfrom-c-1",
+   "shopTitle": "Platform-C",
+   "variants": [
+    {
+     "name": null,
+     "price": 4.9,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-platform-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-C.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Ground plate with 3 sockets. Platforms link to each other, a ring at one end over a disc at the other, and make the base on which the whole layout stands.",
+    "fr": "Plaque de sol à 3 emplacements. Les plateformes s'enchaînent, un anneau à un bout sur un disque à l'autre, et forment la base sur laquelle tout le circuit repose."
+   },
+   "place": {
+    "en": "On the table, chained to the next platform. A Fundament sits in each socket that carries a support.",
+    "fr": "Sur la table, enchaînée à la plateforme suivante. Un Fundament se place dans chaque emplacement qui porte un support."
+   },
+   "alias": "Platform-C",
+   "twin": "founders-platform-c"
+  },
+  {
+   "id": "legacy-platform-d",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-D",
+   "handle": "platfrom-e-1",
+   "url": "https://microcoaster.com/products/platfrom-e-1",
+   "shopTitle": "Platform-D",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.5,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-platform-d-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-D.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Short end piece of the base, with a closed disc. It closes a line of platforms on the ring side.",
+    "fr": "Petite pièce d'extrémité de la base, avec un disque fermé. Elle termine une ligne de plateformes du côté de l'anneau."
+   },
+   "place": {
+    "en": "At the end of a line of platforms.",
+    "fr": "Au bout d'une ligne de plateformes."
+   },
+   "notes": [
+    {
+     "en": "The letters D and E are swapped between sources. The Legacy shop calls the closed disc \"Platform-D\"; the Founders drawings and the source files of the manual call it \"Platform-E\".",
+     "fr": "Les lettres D et E sont inversées selon les sources. La boutique Legacy appelle le disque fermé « Platform-D » ; les dessins Founders et les fichiers source du manuel l'appellent « Platform-E »."
+    }
+   ],
+   "alias": "Platform-E",
+   "twin": "founders-platform-e"
+  },
+  {
+   "id": "legacy-platform-e",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "platform",
+   "name": "Platform-E",
+   "handle": "platfrom-d-1",
+   "url": "https://microcoaster.com/products/platfrom-d-1",
+   "shopTitle": "Platform-E",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.5,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-platform-e-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-E.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Short end piece of the base, with a ring. It closes a line of platforms on the disc side.",
+    "fr": "Petite pièce d'extrémité de la base, avec un anneau. Elle termine une ligne de plateformes du côté du disque."
+   },
+   "place": {
+    "en": "At the end of a line of platforms.",
+    "fr": "Au bout d'une ligne de plateformes."
+   },
+   "notes": [
+    {
+     "en": "The letters D and E are swapped between sources. The Legacy shop calls the ring \"Platform-E\"; the Founders drawings and the source files of the manual call it \"Platform-D\".",
+     "fr": "Les lettres D et E sont inversées selon les sources. La boutique Legacy appelle l'anneau « Platform-E » ; les dessins Founders et les fichiers source du manuel l'appellent « Platform-D »."
+    }
+   ],
+   "alias": "Platform-D",
+   "twin": "founders-platform-d"
+  },
+  {
+   "id": "legacy-feet-a",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "foot",
+   "name": "Feet-A",
+   "handle": "feet-a",
+   "url": "https://microcoaster.com/products/feet-a",
+   "shopTitle": "Feet-A",
+   "variants": [
+    {
+     "name": null,
+     "price": 1.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-feet-a-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-A.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Arm with a socket at its end. It carries a support away from the line of platforms, to brace a leg sideways.",
+    "fr": "Bras terminé par un emplacement. Il porte un support à l'écart de la ligne de plateformes, pour étayer une jambe sur le côté."
+   },
+   "place": {
+    "en": "Its square end goes into the side of a platform; a Fundament and a support sit on the round end.",
+    "fr": "Son bout carré entre dans le côté d'une plateforme ; un Fundament et un support se posent sur le bout rond."
+   },
+   "notes": [
+    {
+     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+    }
+   ],
+   "alias": "Platform-Ext-A",
+   "twin": "founders-platform-extension-a"
+  },
+  {
+   "id": "legacy-feet-b",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "foot",
+   "name": "Feet-B",
+   "handle": "feet-b-1",
+   "url": "https://microcoaster.com/products/feet-b-1",
+   "shopTitle": "Feet-B",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.2,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-feet-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-B_aaa93a67-d23a-4b27-9222-c367c7212eca.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Arm with a socket at its end. It carries a support away from the line of platforms, to brace a leg sideways.",
+    "fr": "Bras terminé par un emplacement. Il porte un support à l'écart de la ligne de plateformes, pour étayer une jambe sur le côté."
+   },
+   "place": {
+    "en": "Its square end goes into the side of a platform; a Fundament and a support sit on the round end.",
+    "fr": "Son bout carré entre dans le côté d'une plateforme ; un Fundament et un support se posent sur le bout rond."
+   },
+   "notes": [
+    {
+     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+    }
+   ],
+   "alias": "Platform-Ext-B",
+   "twin": "founders-platform-extension-b"
+  },
+  {
+   "id": "legacy-feet-c",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "foot",
+   "name": "Feet-C",
+   "handle": "feet-c",
+   "url": "https://microcoaster.com/products/feet-c",
+   "shopTitle": "Feet-C",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.6,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-feet-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-C.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Arm with a socket at its end. It carries a support away from the line of platforms, to brace a leg sideways.",
+    "fr": "Bras terminé par un emplacement. Il porte un support à l'écart de la ligne de plateformes, pour étayer une jambe sur le côté."
+   },
+   "place": {
+    "en": "Its square end goes into the side of a platform; a Fundament and a support sit on the round end.",
+    "fr": "Son bout carré entre dans le côté d'une plateforme ; un Fundament et un support se posent sur le bout rond."
+   },
+   "notes": [
+    {
+     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+    }
+   ],
+   "alias": "Platform-Ext-C",
+   "twin": "founders-platform-extension-c"
+  },
+  {
+   "id": "legacy-feet-d",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "foot",
+   "name": "Feet-D",
+   "handle": "feet-d",
+   "url": "https://microcoaster.com/products/feet-d",
+   "shopTitle": "Feet-D",
+   "variants": [
+    {
+     "name": null,
+     "price": 2.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-feet-d-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-D.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Arm with a socket at its end. It carries a support away from the line of platforms, to brace a leg sideways.",
+    "fr": "Bras terminé par un emplacement. Il porte un support à l'écart de la ligne de plateformes, pour étayer une jambe sur le côté."
+   },
+   "place": {
+    "en": "Its square end goes into the side of a platform; a Fundament and a support sit on the round end.",
+    "fr": "Son bout carré entre dans le côté d'une plateforme ; un Fundament et un support se posent sur le bout rond."
+   },
+   "notes": [
+    {
+     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+    }
+   ],
+   "alias": "Platform-Ext-D",
+   "twin": "founders-platform-extension-d"
+  },
+  {
+   "id": "legacy-fundament",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "base",
+   "name": "Fundament",
+   "handle": "fundament",
+   "url": "https://microcoaster.com/products/fundament",
+   "shopTitle": "Fundament",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.4,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-fundament-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Fundament_310be20c-3c8a-49bc-a06a-4e94bb56a337.jpg"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Hexagonal seat with six pins. The manual shows it pressed down onto a socket, under the foot of a support.",
+    "fr": "Embase hexagonale à six picots. Le manuel la montre pressée sur un emplacement, sous le pied d'un support."
+   },
+   "place": {
+    "en": "On a socket of a platform or of a foot. One per support that touches the ground.",
+    "fr": "Sur un emplacement de plateforme ou de pied. Une par support qui touche le sol."
+   },
+   "alias": "Fundament",
+   "twin": "founders-fundament"
+  },
+  {
+   "id": "legacy-track-b",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "track",
+   "name": "Track-B",
+   "handle": "crosstie-b-1",
+   "url": "https://microcoaster.com/products/crosstie-b-1",
+   "shopTitle": "Track-B",
+   "variants": [
+    {
+     "name": null,
+     "price": 1.2,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-track-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-B_350324d2-b140-4ab7-888a-dd7c26d24357.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "A crosstie fixed on a round base. It is where the track rests on the structure.",
+    "fr": "Une traverse fixée sur une embase ronde. C'est par elle que la voie repose sur la structure."
+   },
+   "place": {
+    "en": "At the top of a support, under the spine.",
+    "fr": "En haut d'un support, sous la spine."
+   },
+   "notes": [
+    {
+     "en": "The image labels it \"Female\": its base is a socket.",
+     "fr": "L'image l'étiquette « Female » : son embase est femelle."
+    }
+   ],
+   "alias": "Crosstie-B",
+   "twin": "founders-crosstie-b"
+  },
+  {
+   "id": "legacy-track-c",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "track",
+   "name": "Track-C",
+   "handle": "track-c",
+   "url": "https://microcoaster.com/products/track-c",
+   "shopTitle": "Track-C",
+   "variants": [
+    {
+     "name": null,
+     "price": 1.2,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "images": [
+    {
+     "file": "legacy-track-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-C.jpg"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "A crosstie fixed on a round base. It is where the track rests on the structure.",
+    "fr": "Une traverse fixée sur une embase ronde. C'est par elle que la voie repose sur la structure."
+   },
+   "place": {
+    "en": "At the top of a support, under the spine.",
+    "fr": "En haut d'un support, sous la spine."
+   },
+   "notes": [
+    {
+     "en": "The image labels it \"Male\": its base ends in a plug and is taller than Track-B.",
+     "fr": "L'image l'étiquette « Male » : son embase se termine par un tenon et elle est plus haute que Track-B."
+    }
+   ],
+   "alias": "Crosstie-C",
+   "twin": "founders-crosstie-c"
+  },
+  {
+   "id": "legacy-lift-segment-a",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "lift",
+   "name": "Lift-Segment-A + Chain",
+   "handle": "lift-segment-a-chain",
+   "url": "https://microcoaster.com/products/lift-segment-a-chain",
+   "shopTitle": "Lift-Segment-A + Chain",
+   "variants": [
+    {
+     "name": null,
+     "price": 8.9,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "shopText": "Includes:\n1 x Lift-Segment-A\n5 x Chain-Link with Hook\n20 x Chain-Link Flat\n4 x M2x4 Screws",
+   "images": [
+    {
+     "file": "legacy-lift-segment-a-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-B_0d1a00c1-d316-47a9-986e-11b5368183a6.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+   },
+   "place": {
+    "en": "On the lift, screwed to the next segment with M2x4 screws.",
+    "fr": "Sur le lift, vissé au segment suivant avec des vis M2x4."
+   },
+   "includes": [
+    {
+     "qty": 1,
+     "label": "Lift-Segment-A"
+    },
+    {
+     "qty": 5,
+     "label": "Chain-Link with Hook"
+    },
+    {
+     "qty": 20,
+     "label": "Chain-Link Flat"
+    },
+    {
+     "qty": 4,
+     "label": "M2x4",
+     "part": "legacy-m2-screws"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The curved segment at the foot of the lift.",
+     "fr": "Le segment courbe du pied du lift."
+    }
+   ],
+   "alias": "Lift-Segment-B"
+  },
+  {
+   "id": "legacy-lift-segment-b",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "lift",
+   "name": "Lift-Segment-B + Chain",
+   "handle": "lift-segment-c-chain-copy",
+   "url": "https://microcoaster.com/products/lift-segment-c-chain-copy",
+   "shopTitle": "Lift-Segment-B + Chain",
+   "variants": [
+    {
+     "name": null,
+     "price": 14.9,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "shopText": "Includes:\n1 x Lift-Segment-B\n12 x Chain-Link with Hook\n48 x Chain-Link Flat\n4x M2x4 Fasteners",
+   "images": [
+    {
+     "file": "legacy-lift-segment-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-C.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+   },
+   "place": {
+    "en": "On the lift, screwed to the next segment with M2x4 screws.",
+    "fr": "Sur le lift, vissé au segment suivant avec des vis M2x4."
+   },
+   "includes": [
+    {
+     "qty": 1,
+     "label": "Lift-Segment-B"
+    },
+    {
+     "qty": 12,
+     "label": "Chain-Link with Hook"
+    },
+    {
+     "qty": 48,
+     "label": "Chain-Link Flat"
+    },
+    {
+     "qty": 4,
+     "label": "M2x4",
+     "part": "legacy-m2-screws"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The long straight segment. Adding one makes the lift higher: the Starter Kit has one, the Legacy Kit two.",
+     "fr": "Le long segment droit. En ajouter un rehausse le lift : le Starter Kit en a un, le Legacy Kit deux."
+    }
+   ],
+   "alias": "Lift-Segment-C"
+  },
+  {
+   "id": "legacy-lift-segment-c",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "lift",
+   "name": "Lift-Segment-C + Chain",
+   "handle": "lift-segment-c-chain",
+   "url": "https://microcoaster.com/products/lift-segment-c-chain",
+   "shopTitle": "Lift-Segment-C + Chain",
+   "variants": [
+    {
+     "name": null,
+     "price": 8.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "shopText": "Includes:\n1 x Lift-Segment-C\n5 x Chain-Link with Hook\n20 x Chain-Link Flat\n4 x M2x4 Screws",
+   "images": [
+    {
+     "file": "legacy-lift-segment-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-D_94ea6059-58a5-4eee-9fc9-38f83da3c44f.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+   },
+   "place": {
+    "en": "On the lift, screwed to the next segment with M2x4 screws.",
+    "fr": "Sur le lift, vissé au segment suivant avec des vis M2x4."
+   },
+   "includes": [
+    {
+     "qty": 1,
+     "label": "Lift-Segment-C"
+    },
+    {
+     "qty": 5,
+     "label": "Chain-Link with Hook"
+    },
+    {
+     "qty": 20,
+     "label": "Chain-Link Flat"
+    },
+    {
+     "qty": 4,
+     "label": "M2x4",
+     "part": "legacy-m2-screws"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The curved segment at the crest of the lift.",
+     "fr": "Le segment courbe de la crête du lift."
+    }
+   ],
+   "alias": "Lift-Segment-D"
+  },
+  {
+   "id": "legacy-bolt-nut",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "fastener",
+   "name": "Bolt & Nut Fastener M3",
+   "handle": "bolt-nut",
+   "url": "https://microcoaster.com/products/bolt-nut",
+   "shopTitle": "Bolt & Nut Fastener M3",
+   "variants": [
+    {
+     "name": null,
+     "price": 0.1,
+     "available": true
+    }
+   ],
+   "listedSince": "2024-03-02",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "shopText": "M3x10 Bolt with Nut for Joints",
+   "images": [
+    {
+     "file": "legacy-bolt-nut-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Screws.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "M3x10 bolt with its nut. It is the bolt of the joints: one per connection between two joints.",
+    "fr": "Boulon M3x10 avec son écrou. C'est le boulon des joints : un par liaison entre deux joints."
+   },
+   "place": {
+    "en": "Through the eyes of two joints.",
+    "fr": "À travers les œils de deux joints."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "Size",
+      "fr": "Taille"
+     },
+     "v": "M3 x 10"
+    }
+   ]
+  },
+  {
+   "id": "legacy-rails-spine",
+   "edition": "legacy",
+   "kind": "part",
+   "type": "rail",
+   "name": "Rails&Spine Replacement",
+   "handle": "rails-spine-replacement",
+   "url": "https://microcoaster.com/products/rails-spine-replacement",
+   "shopTitle": "Rails&Spine Replacement",
+   "variants": [
+    {
+     "name": "2m",
+     "price": 4.9,
+     "available": true
+    },
+    {
+     "name": "5m",
+     "price": 8.9,
+     "available": true
+    },
+    {
+     "name": "12m",
+     "price": 20,
+     "available": true
+    },
+    {
+     "name": "30m",
+     "price": 29,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-12-19",
+   "collections": [
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "shopText": "Need fresh new rails and spine? \nThis item includes:\n2x Grey Rails\n1x Black Spine\nRails & Spine Replacement Swap out worn rails and spines with this essential upgrade component. Perfect for refreshing your coaster kit's structural integrity.\nWhether you're maintaining a Legacy setup or boosting performance on an existing track, this replacement keeps your ride smooth and reliable. Drop it in, tighten up, and get back to the fun—because the best coasters are the ones that keep running.",
+   "images": [
+    {
+     "file": "legacy-rails-spine-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Rails.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Replacement rails and spine, cut to the length you choose: two grey rails and one black spine.",
+    "fr": "Rails et spine de remplacement, à la longueur choisie : deux rails gris et une spine noire."
+   },
+   "place": {
+    "en": "The spine in the middle of the crossties, one rail on each side.",
+    "fr": "La spine au milieu des traverses, un rail de chaque côté."
+   },
+   "includes": [
+    {
+     "qty": 2,
+     "label": "Grey Rails"
+    },
+    {
+     "qty": 1,
+     "label": "Black Spine"
+    }
+   ]
+  },
+  {
+   "id": "legacy-track-bundles",
+   "edition": "legacy",
+   "kind": "bundle",
+   "type": "bundle",
+   "name": "Track-Bundles",
+   "handle": "track-bundles",
+   "url": "https://microcoaster.com/products/track-bundles",
+   "shopTitle": "Track-Bundles",
+   "variants": [
+    {
+     "name": "400cm / ≈ 200 Track-A",
+     "price": 29,
+     "available": true
+    },
+    {
+     "name": "200cm / ≈ 100 Track-A",
+     "price": 19,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-expansions",
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "shopText": "Rails, spine and track-A",
+   "images": [
+    {
+     "file": "legacy-track-bundles-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bundles_3dcaa7d1-db37-469c-88b0-3c6fd1028f19.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Rails, spine and Track-A crossties to lay more track, in two sizes.",
+    "fr": "Rails, spine et traverses Track-A pour poser plus de voie, en deux tailles."
+   },
+   "place": {
+    "en": "Anywhere you extend the layout.",
+    "fr": "Partout où vous prolongez le circuit."
+   },
+   "notes": [
+    {
+     "en": "The label on the image reads \"13,12 ft // 6,8 ft\", that is 400 cm and about 200 cm.",
+     "fr": "L'étiquette de l'image indique « 13,12 ft // 6,8 ft », soit 400 cm et environ 200 cm."
+    }
+   ]
+  },
+  {
+   "id": "legacy-track-bridges",
+   "edition": "legacy",
+   "kind": "bundle",
+   "type": "track",
+   "name": "Track-Bridges Bundle",
+   "handle": "track-bridges-bundle",
+   "url": "https://microcoaster.com/products/track-bridges-bundle",
+   "shopTitle": "Track-Bridges Bundle",
+   "variants": [
+    {
+     "name": null,
+     "price": 6.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-03-12",
+   "collections": [
+    "legacy-series-expansions",
+    "legacy-series-shop",
+    "legacy-series-spare-parts"
+   ],
+   "shopText": "Used to connect rails and spines between track extensions. If you cut the rails in half, gaps form between segments—these need to be filled with rigid connectors to ensure rail stability.\nIncludes:\n1x Up-Curved Bridge\n1x Straight-Bridge\n1x Down-Curved Bridge",
+   "images": [
+    {
+     "file": "legacy-track-bridges-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bridge-Bundle.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Rigid connectors that fill the gap where rails and spine have been cut between two sections of track. Three shapes: up-curved, straight and down-curved.",
+    "fr": "Raccords rigides qui comblent le vide là où les rails et la spine ont été coupés entre deux tronçons de voie. Trois formes : courbé vers le haut, droit et courbé vers le bas."
+   },
+   "place": {
+    "en": "At a cut in the track, in place of a few crossties.",
+    "fr": "À une coupe de la voie, à la place de quelques traverses."
+   },
+   "includes": [
+    {
+     "qty": 1,
+     "label": "Up-Curved Bridge"
+    },
+    {
+     "qty": 1,
+     "label": "Straight-Bridge"
+    },
+    {
+     "qty": 1,
+     "label": "Down-Curved Bridge"
+    }
+   ]
+  },
+  {
+   "id": "legacy-python-coach",
+   "edition": "legacy",
+   "kind": "train",
+   "type": "train",
+   "name": "Python Coach (V-Track-System)",
+   "handle": "coaster-python-for-v-track-system",
+   "url": "https://microcoaster.com/products/coaster-python-for-v-track-system",
+   "shopTitle": "Python Coach (V-Track-System) Display-Track is not Included",
+   "variants": [
+    {
+     "name": "Single coach / Assembled",
+     "price": 139.9,
+     "available": false
+    },
+    {
+     "name": "Single coach / Spare parts with build guide",
+     "price": 79.9,
+     "available": false
+    },
+    {
+     "name": "3 Coaches / Standart / Assembled",
+     "price": 239.9,
+     "available": false
+    },
+    {
+     "name": "3 Coaches / Standart / Spare parts with build guide",
+     "price": 179.9,
+     "available": false
+    },
+    {
+     "name": "4 Coaches / Assembled",
+     "price": 324.9,
+     "available": false
+    },
+    {
+     "name": "4 Coaches / Spare parts with build guide",
+     "price": 234.9,
+     "available": false
+    },
+    {
+     "name": "5 Coaches / Assembled",
+     "price": 399.9,
+     "available": false
+    },
+    {
+     "name": "5 Coaches / Spare parts with build guide",
+     "price": 284.9,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-03-22",
+   "collections": [
+    "legacy-series-expansions",
+    "legacy-series-spare-parts"
+   ],
+   "shopText": "High-performance, precision-crafted train for your MicroCoaster\nThe Python Train is the heart of every MicroCoaster build — engineered for smooth rides, high realism, and uncompromising durability. Designed and manufactured with professional-grade components, it brings miniature roller coasters to life with unmatched detail and performance.\nKey Features\n24 Precision-Machined Stainless Steel Wheels\nEach train features 6 mirror polished wheels per car, delivering ultra-smooth rolling.\nCNC-machined for perfect alignment and maximum contact.\nFront chassis with dual ball bearings\nThe first car’s front axle includes 2 high-quality ball bearings, allowing it to pivot freely and absorb tight curves.\nEnables fluid, realistic movement even through rapid transitions.\nFunctional seat belt restraints\nEvery seat features miniature seat belt restraints that can be manually opened and closed.\nAdds a realistic, interactive detail — perfect for display or adding H0 figures.\nThree-Car configuration\nThe train consists of 3 interlinked cars for a balanced ride experience.\nEach car is connected with flexible yet secure joints, mimicking real coaster dynamics.\nLow center of gravity\nCarefully weighted and engineered for maximum stability at high speeds.\nPrevents derailments and enhances realism during launches, hills, and inversions.\nPOM (Polyoxymethylene) Injection-Molded wheel assemblies\nThe base of each car is molded from high-performance POM plastic.\nOffers excellent wear resistance and structural integrity, even after hundreds of cycles.\nMagnetic compatibility\nReady for future magnetic braking and launch features in upcoming expansion packs.\nMaintenance-Friendly design\nBuilt to be modular, so parts can be swapped or upgraded as MicroCoaster evolves.\nFriction-Optimized wheel geometry\nSlightly profiled wheels minimize rolling resistance while maintaining high grip on curves.\nHand-Assembled Option\nWe offer a hand-assembled and quality-checked for flawless operation.\nPrecision alignment ensures the train glides perfectly — right out of the box.",
+   "images": [
+    {
+     "file": "legacy-python-coach-photo-1",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1025.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-2",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1029.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-3",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1030.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-4",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1032.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-5",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1034.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-6",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1038.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-7",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1040.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-8",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1042.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-9",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1046.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-10",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1052.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-11",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1044.jpg"
+    },
+    {
+     "file": "legacy-python-coach-photo-12",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1054.jpg"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "The train of the Legacy Series. Sold alone, from one to five coaches, assembled or as spare parts with a build guide. The display track in the photos is not included.",
+    "fr": "Le train de la Legacy Series. Vendu seul, d'un à cinq wagons, assemblé ou en pièces avec un guide de montage. La voie de présentation des photos n'est pas incluse."
+   },
+   "place": {
+    "en": "On any V-Track layout.",
+    "fr": "Sur tout circuit V-Track."
+   },
+   "notes": [
+    {
+     "en": "The shop text says both \"24 precision-machined stainless steel wheels\" and \"6 mirror polished wheels per car\". Six wheels on each of three cars makes 18, not 24. The shop does not explain the difference.",
+     "fr": "Le texte de la boutique dit à la fois « 24 roues en acier inoxydable » et « 6 roues polies par wagon ». Six roues sur chacun des trois wagons font 18, pas 24. La boutique n'explique pas l'écart."
+    }
+   ]
+  },
+  {
+   "id": "legacy-brake-run-expansion",
+   "edition": "legacy",
+   "kind": "expansion",
+   "type": "expansion",
+   "name": "Brake-Run Expansion",
+   "handle": "brake-run",
+   "url": "https://microcoaster.com/products/brake-run",
+   "shopTitle": "Brake-Run Expansion",
+   "variants": [
+    {
+     "name": "With Catwalk",
+     "price": 49.9,
+     "available": false
+    },
+    {
+     "name": "Only Brake-Run",
+     "price": 44.9,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-03-16",
+   "collections": [
+    "legacy-series-expansions",
+    "legacy-series-shop"
+   ],
+   "shopText": "Brake-Run Expansion\nThe Friction Brake-Run Expansion gives you full control over your MicroCoaster’s deceleration. Designed for precision braking, this expansion slows down your train smoothly without abrupt stops, ensuring a realistic roller coaster experience.\nKey Features:\nAdjustable Braking Strength – Fine-tune the friction level to achieve the perfect slowdown.\nSeamless Integration – Compatible with both the Starter-Kit and Legacy-Kit for effortless installation.\nDurable, High-Quality Material – Manufactured with Nylon\nRealistic Functionality – Simulates the friction-based brake systems found in real roller coasters.\nWhether you want a controlled stop at the station or just a slight reduction in speed before a final drop, this expansion puts the power in your hands.\nIncluded in this Kit:\n1 x Brake-Run-Segment\n3 x Platform-B\n4 x Feet-A\n4 x Support-A\n4 x Support-B\n16 x Joint-A\n4 x Joint-C\n8 x M3 Bolt&Nut\n4 x Fundament",
+   "images": [
+    {
+     "file": "legacy-brake-run-expansion-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake-Run.jpg"
+    },
+    {
+     "file": "legacy-brake-run-expansion-photo-1",
+     "view": "photo",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Station_solo.webp"
+    },
+    {
+     "file": "legacy-brake-run-expansion-photo-2",
+     "view": "photo",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Run_Catwalk_34408f54-657d-4c4e-b597-85e2fd3ace8b.webp"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "A friction brake run with its own supports. The braking strength is adjustable. The shop says it fits both the Starter Kit and the Legacy Kit, and that it is made of nylon.",
+    "fr": "Une zone de freinage à friction avec ses propres supports. La force de freinage est réglable. La boutique indique qu'elle va sur le Starter Kit comme sur le Legacy Kit, et qu'elle est en nylon."
+   },
+   "place": {
+    "en": "On a straight stretch before the station or before a final drop.",
+    "fr": "Sur une portion droite avant la gare ou avant une dernière descente."
+   },
+   "includes": [
+    {
+     "qty": 1,
+     "label": "Brake-Run-Segment",
+     "part": "legacy-brake-run-segment"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 16,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-bolt-nut"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-fundament"
+    }
+   ]
+  },
+  {
+   "id": "legacy-height-expansion",
+   "edition": "legacy",
+   "kind": "expansion",
+   "type": "expansion",
+   "name": "Height-Expansion",
+   "handle": "height-expansion-package",
+   "url": "https://microcoaster.com/products/height-expansion-package",
+   "shopTitle": "Height-Expansion",
+   "variants": [
+    {
+     "name": null,
+     "price": 59,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-03-14",
+   "collections": [
+    "legacy-series-expansions",
+    "legacy-series-shop"
+   ],
+   "shopText": "2 x Platform-C\n4 x Fundament\n20 x Joint-A\n4 x Joint-B\n6x Joint-C\n2 x Joint-D\n1 x Lift-Segment-B\n60 x Chain pieces (12/48)\n12 x M3 Fastener & Nut\n4 x M2 Fasteners\n2 x Feet-B\n2 x Feet-C\n4 x Support-B\n1 x Support-C\n3 x Support-D\n6 x Support-E",
+   "images": [
+    {
+     "file": "legacy-height-expansion-photo-1",
+     "view": "photo",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Bonus_Height_Pack_clean_1x1_26e6b2bf-435a-4d40-9d75-862dfaea6fa6.webp"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "Makes the lift one straight segment higher: a Lift-Segment-B, its chain and the taller supports that go under it.",
+    "fr": "Rehausse le lift d'un segment droit : un Lift-Segment-B, sa chaîne et les supports plus hauts qui vont dessous."
+   },
+   "place": {
+    "en": "In the lift hill, between the foot curve and the crest.",
+    "fr": "Dans le lift, entre la courbe du pied et la crête."
+   },
+   "includes": [
+    {
+     "qty": 2,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 20,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-joint-d"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-lift-segment-b",
+     "label": "Lift-Segment-B"
+    },
+    {
+     "qty": 60,
+     "label": "Chain pieces (12/48)"
+    },
+    {
+     "qty": 12,
+     "part": "legacy-bolt-nut"
+    },
+    {
+     "qty": 4,
+     "label": "M2 Fasteners",
+     "part": "legacy-m2-screws"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-support-beams",
+     "label": "Support-E"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The shop gives no dimension for the height gained.",
+     "fr": "La boutique ne donne pas la hauteur gagnée."
+    }
+   ]
+  },
+  {
+   "id": "legacy-length-expansion",
+   "edition": "legacy",
+   "kind": "expansion",
+   "type": "expansion",
+   "name": "Length-Expansion",
+   "handle": "length-expansion",
+   "url": "https://microcoaster.com/products/length-expansion",
+   "shopTitle": "Length-Expansion",
+   "variants": [
+    {
+     "name": null,
+     "price": 59,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-03-14",
+   "collections": [
+    "legacy-series-expansions",
+    "legacy-series-shop"
+   ],
+   "shopText": "6 x Platform-A\n2 x Platform-B\n1 x Platform-C\n8 x Fundament\n≈ 60 x Track-A\n4 x Track-B\n4 x Track-D\n1x Track-Bridge Up-curved\n16 x M3 Fastener & Nut\nRail: 240cm\nSpine: 120cm\n2 x Feet-A\n2 x Feet-B\n2 x Feet-C\n28 x Joint-A\n4 x Joint-B\n4 x Joint-C\n2 x Support-A\n4 x Support-B\n4 x Support-C\n4 x Support-D",
+   "images": [
+    {
+     "file": "legacy-length-expansion-photo-1",
+     "view": "photo",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/BonusLengthPackclean1x1_c4e4e64a-d821-479c-a9c2-5fc0008c6a70.webp"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "An extra stretch of track with its base and supports: 240 cm of rail, which is 120 cm of track, and 120 cm of spine.",
+    "fr": "Un tronçon de voie supplémentaire avec sa base et ses supports : 240 cm de rail, soit 120 cm de voie, et 120 cm de spine."
+   },
+   "place": {
+    "en": "Spliced into the layout with the track bridge supplied.",
+    "fr": "Inséré dans le circuit avec le pont de voie fourni."
+   },
+   "includes": [
+    {
+     "qty": 6,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 60,
+     "label": "Track-A (≈)",
+     "part": "legacy-track-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 4,
+     "label": "Track-D"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-bridges",
+     "label": "Track-Bridge Up-curved"
+    },
+    {
+     "qty": 16,
+     "part": "legacy-bolt-nut"
+    },
+    {
+     "qty": 1,
+     "label": "Rail: 240 cm",
+     "part": "legacy-rails-spine"
+    },
+    {
+     "qty": 1,
+     "label": "Spine: 120 cm",
+     "part": "legacy-rails-spine"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 28,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    }
+   ],
+   "notes": [
+    {
+     "en": "The list names a \"Track-D\". No product, drawing or manual page found shows a part with that name.",
+     "fr": "La liste cite un « Track-D ». Aucun produit, dessin ou page du manuel trouvé ne montre une pièce de ce nom."
+    },
+    {
+     "en": "That \"240 cm of rail\" means two rails of 120 cm is our reading: the shop only writes \"Rail: 240cm\".",
+     "fr": "Que « 240 cm de rail » signifie deux rails de 120 cm est notre lecture : la boutique écrit seulement « Rail: 240cm »."
+    }
+   ]
+  },
+  {
+   "id": "legacy-lift-catwalk",
+   "edition": "legacy",
+   "kind": "expansion",
+   "type": "catwalk",
+   "name": "Catwalk for Lift-Hill",
+   "handle": "new-catwalk-for-lift-hill",
+   "url": "https://microcoaster.com/products/new-catwalk-for-lift-hill",
+   "shopTitle": "Catwalk for Lift-Hill",
+   "variants": [
+    {
+     "name": "1 Segments // Starter-Kit",
+     "price": 29.9,
+     "available": true
+    },
+    {
+     "name": "2 Segments // Legacy-Kit",
+     "price": 32.9,
+     "available": true
+    },
+    {
+     "name": "3 Segments // Legacy-Plus-Kit",
+     "price": 34.9,
+     "available": true
+    },
+    {
+     "name": "4 Segments",
+     "price": 38.9,
+     "available": true
+    },
+    {
+     "name": "5 Segments",
+     "price": 39.9,
+     "available": true
+    }
+   ],
+   "listedSince": "2025-02-01",
+   "collections": [
+    "legacy-series-expansions",
+    "legacy-series-shop"
+   ],
+   "shopText": "The new Catwalk design for the lift-Hill is complete.\nIncludes:\nTop-Section-Platform with fences\nBeginning-slope steps with fences\nLong steps with fences\nShiny Metal Texture.\nGreat Quality.\nHighly detailed.",
+   "images": [
+    {
+     "file": "legacy-lift-catwalk-photo-1",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Catwalk-Lifthill.png"
+    },
+    {
+     "file": "legacy-lift-catwalk-guide-1",
+     "view": "guide",
+     "w": 1104,
+     "h": 1104,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-Starter-Kit.webp"
+    },
+    {
+     "file": "legacy-lift-catwalk-guide-2",
+     "view": "guide",
+     "w": 1104,
+     "h": 1104,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-Legacy-Kit.webp"
+    },
+    {
+     "file": "legacy-lift-catwalk-guide-3",
+     "view": "guide",
+     "w": 1104,
+     "h": 1104,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-Legacy-Plus_c272966c-c4b3-4269-a0af-76b93b619227.webp"
+    },
+    {
+     "file": "legacy-lift-catwalk-guide-4",
+     "view": "guide",
+     "w": 1104,
+     "h": 1104,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-4_7a516e2e-272d-491c-9229-a0fc6a4c4e35.webp"
+    },
+    {
+     "file": "legacy-lift-catwalk-guide-5",
+     "view": "guide",
+     "w": 1104,
+     "h": 1104,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-5_c05f148c-2124-4740-b8a1-d7f736fc3f0b.webp"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "The maintenance catwalk of the lift hill, with fences: a platform at the top, steps on the foot curve and long steps along the slope. It is chosen by the number of lift segments of your layout.",
+    "fr": "La passerelle de maintenance du lift, avec garde-corps : une plateforme au sommet, des marches sur la courbe du pied et de longues marches le long de la pente. Elle se choisit selon le nombre de segments de lift de votre circuit."
+   },
+   "place": {
+    "en": "Along one side of the lift hill.",
+    "fr": "Le long d'un côté du lift."
+   },
+   "notes": [
+    {
+     "en": "The guide images tie each size to a kit: 1 segment for the Starter Kit, 2 for the Legacy Kit, 3 for the Legacy Plus Kit, 4 and 5 for \"Creator-Mode\".",
+     "fr": "Les images guides relient chaque taille à un kit : 1 segment pour le Starter Kit, 2 pour le Legacy Kit, 3 pour le Legacy Plus Kit, 4 et 5 pour le « Creator-Mode »."
+    }
+   ]
+  },
+  {
+   "id": "legacy-track-a",
+   "edition": "legacy",
+   "kind": "kitpart",
+   "type": "track",
+   "name": "Track-A",
+   "alias": "Crosstie-A",
+   "images": [
+    {
+     "file": "crosstie-a",
+     "view": "manual",
+     "dir": "parts"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "The crosstie. It clips onto the spine and holds the two rails at the right gauge. The Legacy Kit uses 281 of them.",
+    "fr": "La traverse. Elle se clipse sur la spine et tient les deux rails au bon écartement. Le Legacy Kit en utilise 281."
+   },
+   "place": {
+    "en": "All along the spine, one after the other.",
+    "fr": "Tout le long de la spine, l'une après l'autre."
+   },
+   "notes": [
+    {
+     "en": "Not sold alone on the Legacy shop: it comes in the Track-Bundles and in the Length-Expansion. The manual sources call it \"Crosstie-A\".",
+     "fr": "Non vendue seule sur la boutique Legacy : elle vient dans les Track-Bundles et dans la Length-Expansion. Les sources du manuel l'appellent « Crosstie-A »."
+    }
+   ]
+  },
+  {
+   "id": "legacy-spine-clip",
+   "edition": "legacy",
+   "kind": "kitpart",
+   "type": "track",
+   "name": "Spine clip",
+   "alias": "Crosstie-Clib",
+   "images": [
+    {
+     "file": "crosstie-clib",
+     "view": "manual",
+     "dir": "parts"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Crosstie with a clamp in place of the plain clip. Step 7 of the manual uses 20 of them to connect the spine to the structure.",
+    "fr": "Traverse avec une pince à la place du simple clip. L'étape 7 du manuel en utilise 20 pour relier la spine à la structure."
+   },
+   "place": {
+    "en": "On the spine, at each point where the structure holds the track.",
+    "fr": "Sur la spine, à chaque point où la structure tient la voie."
+   },
+   "notes": [
+    {
+     "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
+     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+    }
+   ]
+  },
+  {
+   "id": "legacy-brake-run-segment",
+   "edition": "legacy",
+   "kind": "kitpart",
+   "type": "lift",
+   "name": "Brake-Run segment",
+   "alias": "Brake-Run",
+   "images": [
+    {
+     "file": "brake-run",
+     "view": "manual",
+     "dir": "parts"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "The friction brake of the kit: a straight channel that slows the train. Step 5 of the manual installs one.",
+    "fr": "Le frein à friction du kit : un canal droit qui ralentit le train. L'étape 5 du manuel en installe un."
+   },
+   "place": {
+    "en": "On the brake run, before the final curve.",
+    "fr": "Sur la zone de freinage, avant la courbe finale."
+   },
+   "notes": [
+    {
+     "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
+     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+    }
+   ]
+  },
+  {
+   "id": "legacy-lift-top",
+   "edition": "legacy",
+   "kind": "kitpart",
+   "type": "lift",
+   "name": "Lift end bracket",
+   "alias": "Lift-Segment-E",
+   "images": [
+    {
+     "file": "lift-segment-e",
+     "view": "manual",
+     "dir": "parts"
+    }
+   ],
+   "basis": "shape",
+   "role": {
+    "en": "Small bracket listed with the lift segments in step 1 of the manual. Its exact function is not written.",
+    "fr": "Petite pièce listée avec les segments de lift à l'étape 1 du manuel. Sa fonction exacte n'est pas écrite."
+   },
+   "place": {
+    "en": "On the lift.",
+    "fr": "Sur le lift."
+   },
+   "notes": [
+    {
+     "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
+     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+    }
+   ]
+  },
+  {
+   "id": "legacy-catwalk-bracket",
+   "edition": "legacy",
+   "kind": "kitpart",
+   "type": "catwalk",
+   "name": "Catwalk bracket",
+   "alias": "L-Segment",
+   "images": [
+    {
+     "file": "l-segment",
+     "view": "manual",
+     "dir": "parts"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Bracket that carries the catwalk. The manual uses 2 for the brake-run catwalk and 38 for the lift catwalk.",
+    "fr": "Console qui porte la passerelle. Le manuel en utilise 2 pour la passerelle de freinage et 38 pour celle du lift."
+   },
+   "place": {
+    "en": "Screwed to the side of the lift or of the brake run with M2 screws.",
+    "fr": "Vissée sur le côté du lift ou du frein avec des vis M2."
+   },
+   "notes": [
+    {
+     "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
+     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+    }
+   ]
+  },
+  {
+   "id": "legacy-catwalk-link",
+   "edition": "legacy",
+   "kind": "kitpart",
+   "type": "catwalk",
+   "name": "Catwalk link",
+   "alias": "Catwalk-Link",
+   "images": [
+    {
+     "file": "catwalk-link",
+     "view": "manual",
+     "dir": "parts"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "Small plate with two holes that joins two catwalk sections. Two versions exist: the manual uses 1 at the top and 3 along the catwalk, and warns to tell them apart.",
+    "fr": "Petite plaque à deux trous qui réunit deux sections de passerelle. Deux versions existent : le manuel en utilise 1 au sommet et 3 le long de la passerelle, et demande de ne pas les confondre."
+   },
+   "place": {
+    "en": "Between two sections of the lift catwalk.",
+    "fr": "Entre deux sections de la passerelle du lift."
+   },
+   "notes": [
+    {
+     "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
+     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+    }
+   ]
+  },
+  {
+   "id": "legacy-m2-screws",
+   "edition": "legacy",
+   "kind": "kitpart",
+   "type": "fastener",
+   "name": "M2x4 and M2x5 screws",
+   "alias": "M2",
+   "images": [
+    {
+     "file": "m2",
+     "view": "manual",
+     "dir": "parts"
+    }
+   ],
+   "basis": "manual",
+   "role": {
+    "en": "The two small screws of the kit. M2x4 for the lift segments, M2x5 for the catwalk brackets. They look alike: the manual warns to tell them apart.",
+    "fr": "Les deux petites vis du kit. M2x4 pour les segments de lift, M2x5 pour les consoles de passerelle. Elles se ressemblent : le manuel demande de ne pas les confondre."
+   },
+   "place": {
+    "en": "Lift segments and catwalk.",
+    "fr": "Segments de lift et passerelle."
+   },
+   "notes": [
+    {
+     "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
+     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+    }
+   ]
+  },
+  {
+   "id": "kit-starter-kit",
+   "edition": "legacy",
+   "kind": "kit",
+   "type": "kit",
+   "name": "Starter Kit",
+   "handle": "legacy-series-starter-kit",
+   "url": "https://microcoaster.com/products/legacy-series-starter-kit",
+   "tier": "entry",
+   "variants": [
+    {
+     "name": "3-coach-train / Non-Assembled",
+     "price": 499,
+     "available": false
+    },
+    {
+     "name": "3-coach-train / Pre-Assembled",
+     "price": 558,
+     "available": false
+    },
+    {
+     "name": "5-coach-train / Non-Assembled",
+     "price": 639,
+     "available": false
+    },
+    {
+     "name": "5-coach-train / Pre-Assembled",
+     "price": 698,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-10-07",
+   "images": [
+    {
+     "file": "kit-starter-kit-photo-1",
+     "view": "photo",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/StarterKitFullProduct.webp"
+    },
+    {
+     "file": "kit-starter-kit-photo-2",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Starter_Kit_Shopify_Image_1.webp"
+    },
+    {
+     "file": "kit-starter-kit-photo-3",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Starter_Kit_Shopify_Image_2.webp"
+    },
+    {
+     "file": "kit-starter-kit-photo-4",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Starter_Kit_Shopify_Image_3.webp"
+    },
+    {
+     "file": "kit-starter-kit-photo-5",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Starter_Kit_Shopify_Image_4.webp"
+    },
+    {
+     "file": "kit-starter-kit-photo-6",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Starter_Kit_Shopify_Image_5.webp"
+    },
+    {
+     "file": "kit-starter-kit-photo-7",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Starter_Kit_Shopify_Image_7.webp"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "The entry kit of the Legacy Series: a compact layout with a lift of one straight segment, a lift unit and a Python coach.",
+    "fr": "Le kit d'entrée de la Legacy Series : un circuit compact avec un lift d'un segment droit, un bloc moteur de lift et un Python coach."
+   },
+   "place": {
+    "en": "A complete layout on its own.",
+    "fr": "Un circuit complet à lui seul."
+   },
+   "notes": [
+    {
+     "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection and the shop redirects visitors to the Legacy Series page. The prices are the last ones the page carries: they are prices of the time, not a current offer.",
+     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series. Les prix sont les derniers que la page porte : ce sont des prix d'époque, pas une offre actuelle."
+    },
+    {
+     "en": "The platform count changes with the source: 308 pieces in the launch newsletter, 304 on the product page, 335 and 355 on the landing page.",
+     "fr": "Le nombre de pièces de plateforme change selon la source : 308 dans la lettre de lancement, 304 sur la page produit, 335 et 355 sur la page de présentation."
+    }
+   ],
+   "specs": [
+    {
+     "k": {
+      "en": "V-Track",
+      "fr": "V-Track"
+     },
+     "v": "1.5 m"
+    },
+    {
+     "k": {
+      "en": "Lift",
+      "fr": "Lift"
+     },
+     "v": {
+      "en": "1 segment, motorised",
+      "fr": "1 segment, motorisé"
+     }
+    },
+    {
+     "k": {
+      "en": "Platform system",
+      "fr": "Système de plateformes"
+     },
+     "v": {
+      "en": "308 pieces at launch",
+      "fr": "308 pièces au lancement"
+     }
+    },
+    {
+     "k": {
+      "en": "Brake run",
+      "fr": "Zone de freinage"
+     },
+     "v": {
+      "en": "No",
+      "fr": "Non"
+     }
+    },
+    {
+     "k": {
+      "en": "Train",
+      "fr": "Train"
+     },
+     "v": {
+      "en": "3 coaches, 5 as an option",
+      "fr": "3 wagons, 5 en option"
+     }
+    },
+    {
+     "k": {
+      "en": "Layout size",
+      "fr": "Taille du circuit"
+     },
+     "v": "80 × 30 × 24 cm"
+    },
+    {
+     "k": {
+      "en": "Track length given on the forum",
+      "fr": "Longueur de voie donnée sur le forum"
+     },
+     "v": "6.39 ft"
+    }
+   ],
+   "period": {
+    "en": "Pre-orders from 13 March 2025",
+    "fr": "Précommandes à partir du 13 mars 2025"
+   },
+   "priceHistory": [
+    {
+     "date": "2025-01-18",
+     "what": {
+      "en": "Announced at €399, or $439 with customs",
+      "fr": "Annoncé à 399 €, ou 439 $ douane comprise"
+     },
+     "source": {
+      "en": "Announcement by Tom on the MicroCoaster Discord, 18 January 2025",
+      "fr": "Annonce de Tom sur le Discord MicroCoaster, 18 janvier 2025"
+     }
+    },
+    {
+     "date": "2025-03-13",
+     "what": {
+      "en": "Pre-orders open at €399. The price was to drop to €299 once 1,500 pre-orders were reached",
+      "fr": "Ouverture des précommandes à 399 €. Le prix devait passer à 299 € une fois 1 500 précommandes atteintes"
+     },
+     "source": {
+      "en": "MicroCoaster newsletter of 13 March 2025",
+      "fr": "Lettre d'information MicroCoaster du 13 mars 2025"
+     }
+    },
+    {
+     "date": "2025-03-16",
+     "what": {
+      "en": "€399 on the product page",
+      "fr": "399 € sur la page produit"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20250316181152/https://microcoaster.com/products/starter-kit-pre-order"
+    },
+    {
+     "date": "2025-04-22",
+     "what": {
+      "en": "€499, shown against a struck €529",
+      "fr": "499 €, affiché face à un prix barré de 529 €"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20250422182554/https://microcoaster.com/pages/legacy-series-lp"
+    },
+    {
+     "date": "2025-10-07",
+     "what": {
+      "en": "New listing: €499 to €698 depending on the train and its assembly",
+      "fr": "Nouvelle annonce : 499 € à 698 € selon le train et son montage"
+     },
+     "source": {
+      "en": "Official shop, read on 27 December 2026",
+      "fr": "Boutique officielle, relevée le 27 décembre 2026"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kit-legacy-kit",
+   "edition": "legacy",
+   "kind": "kit",
+   "type": "kit",
+   "name": "Legacy Kit",
+   "handle": "legacy-kit",
+   "url": "https://microcoaster.com/products/legacy-kit",
+   "tier": "mid",
+   "variants": [
+    {
+     "name": "3-coach-train / Non-Assembled",
+     "price": 699,
+     "available": false
+    },
+    {
+     "name": "3-coach-train / Pre-Assembled",
+     "price": 759,
+     "available": false
+    },
+    {
+     "name": "5-coach-train / Non-Assembled",
+     "price": 838,
+     "available": false
+    },
+    {
+     "name": "5-coach-train / Pre-Assembled",
+     "price": 897,
+     "available": false
+    }
+   ],
+   "listedSince": "2025-02-20",
+   "images": [
+    {
+     "file": "kit-legacy-kit-photo-1",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Product-Image-Legacy-Kit.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-2",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_11.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-3",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_6.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-4",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_5.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-5",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_10.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-6",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_9.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-7",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_8.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-8",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_13.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-9",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_14.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-10",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_15.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-11",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_7.webp"
+    },
+    {
+     "file": "kit-legacy-kit-photo-12",
+     "view": "photo",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_shopify_images_12.webp"
+    },
+    {
+     "file": "kit-options-photo-1",
+     "view": "guide",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Choose_your_train_size_03.webp"
+    },
+    {
+     "file": "kit-options-photo-2",
+     "view": "guide",
+     "w": 1000,
+     "h": 1000,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Choose_your_assembly.webp"
+    }
+   ],
+   "basis": "shop",
+   "role": {
+    "en": "The reference kit of the Legacy Series: 610 pieces, a lift of two straight segments, an Immelmann, a corkscrew, a flat helix, a brake run and a final curve.",
+    "fr": "Le kit de référence de la Legacy Series : 610 pièces, un lift de deux segments droits, un Immelmann, un corkscrew, une hélice à plat, une zone de freinage et une courbe finale."
+   },
+   "place": {
+    "en": "A complete layout on its own. Its manual is on this site, step by step.",
+    "fr": "Un circuit complet à lui seul. Son manuel est sur ce site, étape par étape."
+   },
+   "notes": [
+    {
+     "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection and the shop redirects visitors to the Legacy Series page. The prices are the last ones the page carries: they are prices of the time, not a current offer.",
+     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series. Les prix sont les derniers que la page porte : ce sont des prix d'époque, pas une offre actuelle."
+    },
+    {
+     "en": "The piece count changes with the source: 469 platform pieces in the launch newsletter, 520 on the product page, 610 on the landing page and on the manual cover.",
+     "fr": "Le nombre de pièces change selon la source : 469 pièces de plateforme dans la lettre de lancement, 520 sur la page produit, 610 sur la page de présentation et sur la couverture du manuel."
+    }
+   ],
+   "specs": [
+    {
+     "k": {
+      "en": "V-Track",
+      "fr": "V-Track"
+     },
+     "v": "3.5 m"
+    },
+    {
+     "k": {
+      "en": "Lift",
+      "fr": "Lift"
+     },
+     "v": {
+      "en": "2 segments, motorised",
+      "fr": "2 segments, motorisé"
+     }
+    },
+    {
+     "k": {
+      "en": "Platform system",
+      "fr": "Système de plateformes"
+     },
+     "v": {
+      "en": "469 pieces at launch",
+      "fr": "469 pièces au lancement"
+     }
+    },
+    {
+     "k": {
+      "en": "Brake run",
+      "fr": "Zone de freinage"
+     },
+     "v": {
+      "en": "Yes",
+      "fr": "Oui"
+     }
+    },
+    {
+     "k": {
+      "en": "Train",
+      "fr": "Train"
+     },
+     "v": {
+      "en": "3 coaches, 5 as an option",
+      "fr": "3 wagons, 5 en option"
+     }
+    },
+    {
+     "k": {
+      "en": "Layout size",
+      "fr": "Taille du circuit"
+     },
+     "v": "150 × 65 × 35.5 cm"
+    },
+    {
+     "k": {
+      "en": "Reference",
+      "fr": "Référence"
+     },
+     "v": "140325"
+    },
+    {
+     "k": {
+      "en": "Pieces on the manual cover",
+      "fr": "Pièces sur la couverture du manuel"
+     },
+     "v": "610"
+    },
+    {
+     "k": {
+      "en": "Age",
+      "fr": "Âge"
+     },
+     "v": "8+"
+    },
+    {
+     "k": {
+      "en": "Track length given on the forum",
+      "fr": "Longueur de voie donnée sur le forum"
+     },
+     "v": "13.12 ft (4 m)"
+    }
+   ],
+   "steps": true,
+   "period": {
+    "en": "Pre-orders from 13 March 2025",
+    "fr": "Précommandes à partir du 13 mars 2025"
+   },
+   "priceHistory": [
+    {
+     "date": "2025-01-31",
+     "what": {
+      "en": "Announced at €799 for pre-orders, with €100 off if 1,500 orders were reached",
+      "fr": "Annoncé à 799 € en précommande, avec 100 € de moins si 1 500 commandes étaient atteintes"
+     },
+     "source": {
+      "en": "Announcement by Tom on the MicroCoaster Discord, 31 January 2025",
+      "fr": "Annonce de Tom sur le Discord MicroCoaster, 31 janvier 2025"
+     }
+    },
+    {
+     "date": "2025-03-13",
+     "what": {
+      "en": "Pre-orders open at €799",
+      "fr": "Ouverture des précommandes à 799 €"
+     },
+     "source": {
+      "en": "MicroCoaster newsletter of 13 March 2025",
+      "fr": "Lettre d'information MicroCoaster du 13 mars 2025"
+     }
+    },
+    {
+     "date": "2025-03-16",
+     "what": {
+      "en": "€799 on the product page",
+      "fr": "799 € sur la page produit"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20250316190118/https://microcoaster.com/products/legacy-kit"
+    },
+    {
+     "date": "2025-08-05",
+     "what": {
+      "en": "€699 on the product page",
+      "fr": "699 € sur la page produit"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20250805195339/https://microcoaster.com/products/legacy-kit"
+    },
+    {
+     "date": "2026-02-19",
+     "what": {
+      "en": "\"Final 10 Legacy-Kits\": orders from new customers close until November",
+      "fr": "« Final 10 Legacy-Kits » : les commandes des nouveaux clients ferment jusqu'en novembre"
+     },
+     "source": {
+      "en": "MicroCoaster newsletter of 19 February 2026",
+      "fr": "Lettre d'information MicroCoaster du 19 février 2026"
+     }
+    },
+    {
+     "date": "2026-12-27",
+     "what": {
+      "en": "Last prices on the page: €699 to €897 depending on the train and its assembly. Sold out",
+      "fr": "Derniers prix de la page : 699 € à 897 € selon le train et son montage. Épuisé"
+     },
+     "source": {
+      "en": "Official shop",
+      "fr": "Boutique officielle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kit-starter-kit-lite",
+   "edition": "legacy",
+   "kind": "kit",
+   "type": "kit",
+   "tier": "lite",
+   "name": "Starter Kit Lite",
+   "alias": "Legacy-Lite",
+   "variants": [
+    {
+     "name": "Pre-order",
+     "price": 299,
+     "available": false,
+     "was": 385
+    }
+   ],
+   "images": [
+    {
+     "file": "kit-starter-kit-lite-photo-2",
+     "view": "photo",
+     "w": 900,
+     "h": 1600,
+     "src": "https://www.instagram.com/reel/DIem9EcIFhm/",
+     "caption": {
+      "en": "The whole layout, with the three-coach train.",
+      "fr": "Le circuit entier, avec le train de trois wagons."
+     }
+    },
+    {
+     "file": "kit-starter-kit-lite-photo-3",
+     "view": "photo",
+     "w": 900,
+     "h": 1600,
+     "src": "https://www.instagram.com/reel/DIem9EcIFhm/",
+     "caption": {
+      "en": "The hand crank of the manual lift unit.",
+      "fr": "La manivelle du lift manuel."
+     }
+    },
+    {
+     "file": "kit-starter-kit-lite-photo-4",
+     "view": "photo",
+     "w": 900,
+     "h": 1600,
+     "src": "https://www.instagram.com/reel/DIem9EcIFhm/",
+     "caption": {
+      "en": "The layout seen from the side.",
+      "fr": "Le circuit vu de côté."
+     }
+    },
+    {
+     "file": "kit-starter-kit-lite-photo-5",
+     "view": "photo",
+     "w": 900,
+     "h": 1600,
+     "src": "https://www.instagram.com/reel/DIem9EcIFhm/",
+     "caption": {
+      "en": "The train coming down from the lift.",
+      "fr": "Le train à la descente du lift."
+     }
+    },
+    {
+     "file": "kit-starter-kit-lite-photo-1",
+     "view": "guide",
+     "compare": true,
+     "w": 1254,
+     "h": 1254
+    },
+    {
+     "file": "kit-starter-kit-lite-teaser-1",
+     "view": "teaser",
+     "w": 1024,
+     "h": 1024,
+     "note": {
+      "en": "Teaser posted by Tom on Discord on 1 April 2025. It shows a box, not the kit.",
+      "fr": "Image d'annonce publiée par Tom sur Discord le 1er avril 2025. Elle montre une boîte, pas le kit."
+     }
+    }
+   ],
+   "basis": "shop",
+   "period": {
+    "en": "Pre-orders from 12 April 2025, withdrawn on 23 October 2025",
+    "fr": "Précommandes à partir du 12 avril 2025, retiré le 23 octobre 2025"
+   },
+   "role": {
+    "en": "The smallest and cheapest kit of the Legacy Series: one metre of V-Track, a three-coach train and a lift that you turn by hand with a crank instead of a motor.",
+    "fr": "Le plus petit et le moins cher des kits de la Legacy Series : un mètre de V-Track, un train de trois wagons et un lift que l'on tourne à la main avec une manivelle au lieu d'un moteur."
+   },
+   "place": {
+    "en": "A complete small layout. It takes every Legacy expansion, and the free Length Expansion offered with pre-orders brought it to the size of the Starter Kit.",
+    "fr": "Un petit circuit complet. Il accepte toutes les extensions Legacy, et la Length Expansion offerte en précommande l'amenait à la taille du Starter Kit."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "V-Track",
+      "fr": "V-Track"
+     },
+     "v": "1 m"
+    },
+    {
+     "k": {
+      "en": "Lift",
+      "fr": "Lift"
+     },
+     "v": {
+      "en": "1 segment, manual (hand crank)",
+      "fr": "1 segment, manuel (manivelle)"
+     }
+    },
+    {
+     "k": {
+      "en": "Platform system",
+      "fr": "Système de plateformes"
+     },
+     "v": {
+      "en": "165 pieces",
+      "fr": "165 pièces"
+     }
+    },
+    {
+     "k": {
+      "en": "Brake run",
+      "fr": "Zone de freinage"
+     },
+     "v": {
+      "en": "No",
+      "fr": "Non"
+     }
+    },
+    {
+     "k": {
+      "en": "Train",
+      "fr": "Train"
+     },
+     "v": {
+      "en": "3 coaches",
+      "fr": "3 wagons"
+     }
+    },
+    {
+     "k": {
+      "en": "Platforms",
+      "fr": "Plateformes"
+     },
+     "v": "45"
+    },
+    {
+     "k": {
+      "en": "Feet",
+      "fr": "Pieds"
+     },
+     "v": "4"
+    },
+    {
+     "k": {
+      "en": "Joints",
+      "fr": "Joints"
+     },
+     "v": "46"
+    },
+    {
+     "k": {
+      "en": "Supports",
+      "fr": "Supports"
+     },
+     "v": "11"
+    },
+    {
+     "k": {
+      "en": "Track pieces",
+      "fr": "Pièces de voie"
+     },
+     "v": "107"
+    },
+    {
+     "k": {
+      "en": "Rail",
+      "fr": "Rail"
+     },
+     "v": {
+      "en": "4 m in total, two rails of 2 m",
+      "fr": "4 m au total, deux rails de 2 m"
+     }
+    },
+    {
+     "k": {
+      "en": "Scale",
+      "fr": "Échelle"
+     },
+     "v": "1:78"
+    }
+   ],
+   "priceHistory": [
+    {
+     "date": "2025-04-01",
+     "what": {
+      "en": "Teased under the name Legacy-Lite: \"Your entry to the MicroCoaster world\"",
+      "fr": "Annoncé sous le nom Legacy-Lite : « Your entry to the MicroCoaster world »"
+     },
+     "source": {
+      "en": "Announcement by Tom on the MicroCoaster Discord, 1 April 2025",
+      "fr": "Annonce de Tom sur le Discord MicroCoaster, 1er avril 2025"
+     }
+    },
+    {
+     "date": "2025-04-12",
+     "what": {
+      "en": "Revealed as the Starter Kit Lite, with a manual lift unit and a slimmer layout. Free Length Expansion for pre-orders before 3 May",
+      "fr": "Présenté comme le Starter Kit Lite, avec un lift manuel et un circuit plus fin. Length Expansion offerte pour les précommandes avant le 3 mai"
+     },
+     "source": {
+      "en": "MicroCoaster newsletter of 12 April 2025",
+      "fr": "Lettre d'information MicroCoaster du 12 avril 2025"
+     }
+    },
+    {
+     "date": "2025-04-22",
+     "what": {
+      "en": "€299, shown against a struck €385",
+      "fr": "299 €, affiché face à un prix barré de 385 €"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20250422182554/https://microcoaster.com/pages/legacy-series-lp"
+    },
+    {
+     "date": "2025-08-05",
+     "what": {
+      "en": "Still listed at €299",
+      "fr": "Toujours affiché à 299 €"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20250805193141/https://microcoaster.com/products/starter-kit-lite-pre-order"
+    },
+    {
+     "date": "2025-10-23",
+     "what": {
+      "en": "Withdrawn from sale",
+      "fr": "Retiré de la vente"
+     },
+     "source": {
+      "en": "MicroCoaster forum, Legacy Series",
+      "fr": "Forum MicroCoaster, Legacy Series"
+     }
+    }
+   ],
+   "notes": [
+    {
+     "en": "This product is no longer on sale. Its prices are prices of the time.",
+     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
+    },
+    {
+     "en": "The photos are frames from the reel Tom posted on 15 April 2025, where he runs the kit and turns the crank. The product photos of the shop are no longer online.",
+     "fr": "Les photos sont des images tirées du réel que Tom a publié le 15 avril 2025, où il fait tourner le kit et actionne la manivelle. Les photos produit de la boutique ne sont plus en ligne."
+    },
+    {
+     "en": "The archived page mixes two part lists. One is the Lite list given here. The other is a copy of the Starter Kit list, with a motorised lift and 161 crossties. The layout size it gives, 80 × 30 × 24 cm, is the one of the Starter Kit, so it is not repeated here.",
+     "fr": "La page archivée mélange deux listes de pièces. L'une est la liste du Lite donnée ici. L'autre est une copie de celle du Starter Kit, avec un lift motorisé et 161 traverses. La taille de circuit qu'elle donne, 80 × 30 × 24 cm, est celle du Starter Kit : elle n'est donc pas reprise ici."
+    }
+   ],
+   "shopText": "",
+   "sources": [
+    {
+     "label": {
+      "en": "Reel posted by Tom on Instagram, 15 April 2025",
+      "fr": "Réel publié par Tom sur Instagram, 15 avril 2025"
+     },
+     "url": "https://www.instagram.com/reel/DIem9EcIFhm/"
+    }
+   ]
+  },
+  {
+   "id": "kit-legacy-plus-kit",
+   "edition": "legacy",
+   "kind": "kit",
+   "type": "kit",
+   "tier": "top",
+   "name": "Legacy Plus Kit",
+   "alias": "Legacy+ Kit, Legacy+ Edition",
+   "handle": "legacy-kit-pre-order",
+   "url": "https://microcoaster.com/products/legacy-kit-pre-order",
+   "listedSince": "2025-04-04",
+   "variants": [
+    {
+     "name": "3-coach-train / Non-Assembled",
+     "price": 799,
+     "available": false
+    },
+    {
+     "name": "3-coach-train / Pre-Assembled",
+     "price": 859,
+     "available": false
+    },
+    {
+     "name": "5-coach-train / Non-Assembled",
+     "price": 938,
+     "available": false
+    },
+    {
+     "name": "5-coach-train / Pre-Assembled",
+     "price": 997,
+     "available": false
+    }
+   ],
+   "images": [
+    {
+     "file": "kit-legacy-plus-kit-photo-1",
+     "view": "photo",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Legacy_Kit_Hero_Product_Image.webp"
+    },
+    {
+     "file": "kit-legacy-plus-kit-photo-2",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/9420839256392.webp"
+    }
+   ],
+   "basis": "shop",
+   "period": {
+    "en": "Pre-orders from 12 April 2025",
+    "fr": "Précommandes à partir du 12 avril 2025"
+   },
+   "role": {
+    "en": "The largest kit of the Legacy Series: the Legacy Kit with the Length Expansion and the Height Expansion in the box.",
+    "fr": "Le plus grand kit de la Legacy Series : le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte."
+   },
+   "place": {
+    "en": "A complete layout on its own, built from the Legacy Kit manual, then raised and lengthened with the two extensions.",
+    "fr": "Un circuit complet à lui seul, monté d'après le manuel du Legacy Kit, puis rehaussé et allongé avec les deux extensions."
+   },
+   "includes": [
+    {
+     "qty": 1,
+     "part": "kit-legacy-kit"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-length-expansion"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-height-expansion"
+    }
+   ],
+   "specs": [
+    {
+     "k": {
+      "en": "V-Track",
+      "fr": "V-Track"
+     },
+     "v": {
+      "en": "3.5 m, plus the Length Expansion",
+      "fr": "3,5 m, plus la Length Expansion"
+     }
+    },
+    {
+     "k": {
+      "en": "Lift",
+      "fr": "Lift"
+     },
+     "v": {
+      "en": "2 segments, motorised, plus the segment of the Height Expansion",
+      "fr": "2 segments, motorisé, plus le segment de la Height Expansion"
+     }
+    },
+    {
+     "k": {
+      "en": "Platform system",
+      "fr": "Système de plateformes"
+     },
+     "v": {
+      "en": "That of the Legacy Kit, plus the two extensions",
+      "fr": "Celui du Legacy Kit, plus les deux extensions"
+     }
+    },
+    {
+     "k": {
+      "en": "Brake run",
+      "fr": "Zone de freinage"
+     },
+     "v": {
+      "en": "Yes",
+      "fr": "Oui"
+     }
+    },
+    {
+     "k": {
+      "en": "Train",
+      "fr": "Train"
+     },
+     "v": {
+      "en": "3 coaches, 5 as an option",
+      "fr": "3 wagons, 5 en option"
+     }
+    }
+   ],
+   "priceHistory": [
+    {
+     "date": "2025-04-12",
+     "what": {
+      "en": "Announced as the Legacy+ Kit: the Legacy Kit plus two expansion packs",
+      "fr": "Annoncé sous le nom Legacy+ Kit : le Legacy Kit plus deux lots d'extension"
+     },
+     "source": {
+      "en": "MicroCoaster newsletter of 12 April 2025",
+      "fr": "Lettre d'information MicroCoaster du 12 avril 2025"
+     }
+    },
+    {
+     "date": "2025-04-17",
+     "what": {
+      "en": "Early European pre-orders of the Legacy Kit are upgraded to the Legacy+ Edition at no cost, after prices rose by 20 % in the United States",
+      "fr": "Les premières précommandes européennes du Legacy Kit passent en Legacy+ Edition sans supplément, après une hausse de 20 % des prix aux États-Unis"
+     },
+     "source": {
+      "en": "Message from Tom to pre-order customers, 17 April 2025",
+      "fr": "Message de Tom aux clients en précommande, 17 avril 2025"
+     }
+    },
+    {
+     "date": "2025-04-22",
+     "what": {
+      "en": "€799 on the product page",
+      "fr": "799 € sur la page produit"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20250422191041/https://microcoaster.com/products/legacy-kit-pre-order"
+    },
+    {
+     "date": "2026-12-27",
+     "what": {
+      "en": "Last prices on the page: €799 to €997 depending on the train and its assembly. Sold out",
+      "fr": "Derniers prix de la page : 799 € à 997 € selon le train et son montage. Épuisé"
+     },
+     "source": {
+      "en": "Official shop",
+      "fr": "Boutique officielle"
+     }
+    }
+   ],
+   "notes": [
+    {
+     "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection. The prices are the last ones the page carries: they are prices of the time, not a current offer.",
+     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection. Les prix sont les derniers que la page porte : ce sont des prix d'époque, pas une offre actuelle."
+    },
+    {
+     "en": "The shop matches this kit with the catwalk for three lift segments. A third segment comes with the Height Expansion: that link is our deduction, the shop does not state it.",
+     "fr": "La boutique associe ce kit à la passerelle pour trois segments de lift. Un troisième segment vient avec la Height Expansion : ce lien est notre déduction, la boutique ne l'écrit pas."
+    }
+   ],
+   "shopText": ""
+  },
+  {
+   "id": "collector-edition",
+   "edition": "collector",
+   "kind": "collector",
+   "type": "display",
+   "name": "Collectors Edition",
+   "alias": "Collectors-Edition, Collector's Edition",
+   "variants": [
+    {
+     "name": "Straight track",
+     "price": 54.9,
+     "available": false
+    },
+    {
+     "name": "Curved track",
+     "price": 54.9,
+     "available": false
+    }
+   ],
+   "images": [
+    {
+     "file": "collector-edition-3d-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 900,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Model_A0278.png"
+    },
+    {
+     "file": "collector-edition-3d-2",
+     "view": "3d",
+     "w": 1600,
+     "h": 900,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Model_B0278_099664ac-01d6-4c9e-94d0-a76fcdcaaae0.png"
+    }
+   ],
+   "basis": "shop",
+   "period": {
+    "en": "17 November 2024 to January 2025",
+    "fr": "Du 17 novembre 2024 à janvier 2025"
+   },
+   "role": {
+    "en": "A display model, not a running train: a train on a short piece of track fixed to a base marked MicroCoaster, everything in the same black nylon. It was sold to finance the injection moulded trains of the kits.",
+    "fr": "Un modèle d'exposition, pas un train roulant : un train sur un court tronçon de voie fixé à un socle marqué MicroCoaster, le tout dans le même nylon noir. Il a été vendu pour financer les trains moulés par injection des kits."
+   },
+   "place": {
+    "en": "On a shelf. It does not run on a layout.",
+    "fr": "Sur une étagère. Il ne roule pas sur un circuit."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "Material",
+      "fr": "Matière"
+     },
+     "v": {
+      "en": "Solid nylon, laser sintered (SLS)",
+      "fr": "Nylon plein, fritté par laser (SLS)"
+     }
+    },
+    {
+     "k": {
+      "en": "Size",
+      "fr": "Dimensions"
+     },
+     "v": "154 × 60 × 60 mm"
+    },
+    {
+     "k": {
+      "en": "Edition",
+      "fr": "Édition"
+     },
+     "v": {
+      "en": "980 numbered units",
+      "fr": "980 exemplaires numérotés"
+     }
+    },
+    {
+     "k": {
+      "en": "Track",
+      "fr": "Voie"
+     },
+     "v": {
+      "en": "Straight or curved",
+      "fr": "Droite ou courbe"
+     }
+    }
+   ],
+   "priceHistory": [
+    {
+     "date": "2024-11-17",
+     "what": {
+      "en": "Launch",
+      "fr": "Lancement"
+     },
+     "source": {
+      "en": "Announcement by Tom on the MicroCoaster Discord, 17 November 2024",
+      "fr": "Annonce de Tom sur le Discord MicroCoaster, 17 novembre 2024"
+     }
+    },
+    {
+     "date": "2024-11-30",
+     "what": {
+      "en": "First deliveries planned for 9 and 10 December, in a carton box",
+      "fr": "Premières livraisons prévues les 9 et 10 décembre, dans une boîte en carton"
+     },
+     "source": {
+      "en": "Message from Tom to owners, 30 November 2024",
+      "fr": "Message de Tom aux acheteurs, 30 novembre 2024"
+     }
+    },
+    {
+     "date": "2024-12-03",
+     "what": {
+      "en": "€54.90, straight or curved track",
+      "fr": "54,90 €, voie droite ou courbe"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20241203072322/https://microcoaster.com/products/collectors-edition"
+    },
+    {
+     "date": "2025-01-06",
+     "what": {
+      "en": "\"Your last chance to own a Collector's Edition\"",
+      "fr": "« Your last chance to own a Collector's Edition »"
+     },
+     "source": {
+      "en": "MicroCoaster newsletter of 6 January 2025",
+      "fr": "Lettre d'information MicroCoaster du 6 janvier 2025"
+     }
+    }
+   ],
+   "twin": "collector-edition-steel-wheels",
+   "notes": [
+    {
+     "en": "This product is no longer on sale. Its prices are prices of the time.",
+     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
+    },
+    {
+     "en": "The product page says 980 numbered units. With the 20 units of the steel-wheel version that makes 1,000, the figure given on the home page of the time.",
+     "fr": "La page produit annonce 980 exemplaires numérotés. Avec les 20 exemplaires de la version à roues en acier, cela fait 1 000, le chiffre donné sur la page d'accueil de l'époque."
+    },
+    {
+     "en": "The photos of the real object that were on the page are no longer online. The images here are the official renders.",
+     "fr": "Les photos de l'objet réel qui figuraient sur la page ne sont plus en ligne. Les images ici sont les rendus officiels."
+    }
+   ],
+   "shopText": "Laser Sintered Details\nSolid Nylon Material\nDimensions: 154x60x60mm\nStep into the future of model engineering with the Collectors-Edition, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 980 numbered units, this Collectors-Edition is your chance to join a select group of enthusiasts who help turn dreams into reality."
+  },
+  {
+   "id": "collector-edition-steel-wheels",
+   "edition": "collector",
+   "kind": "collector",
+   "type": "display",
+   "name": "Collectors Edition with Steel-Wheels",
+   "variants": [
+    {
+     "name": "Straight track",
+     "price": 100,
+     "available": false
+    },
+    {
+     "name": "Curved track",
+     "price": 100,
+     "available": false
+    }
+   ],
+   "images": [
+    {
+     "file": "collector-edition-steel-wheels-3d-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 900,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Model_B0280.png"
+    },
+    {
+     "file": "collector-edition-steel-wheels-3d-2",
+     "view": "3d",
+     "w": 1600,
+     "h": 900,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Model_A0280.png"
+    },
+    {
+     "file": "collector-edition-steel-wheels-3d-3",
+     "view": "3d",
+     "w": 1600,
+     "h": 900,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Model_B0279.png"
+    }
+   ],
+   "basis": "shop",
+   "period": {
+    "en": "November 2024, sold out by 3 December 2024",
+    "fr": "Novembre 2024, épuisé dès le 3 décembre 2024"
+   },
+   "role": {
+    "en": "The rare version of the Collectors Edition: the same black display train, fitted with steel wheels, in 20 numbered units.",
+    "fr": "La version rare de la Collectors Edition : le même train d'exposition noir, équipé de roues en acier, en 20 exemplaires numérotés."
+   },
+   "place": {
+    "en": "On a shelf. It does not run on a layout.",
+    "fr": "Sur une étagère. Il ne roule pas sur un circuit."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "Material",
+      "fr": "Matière"
+     },
+     "v": {
+      "en": "Nylon, laser sintered (SLS), steel wheels",
+      "fr": "Nylon fritté par laser (SLS), roues en acier"
+     }
+    },
+    {
+     "k": {
+      "en": "Edition",
+      "fr": "Édition"
+     },
+     "v": {
+      "en": "20 numbered units",
+      "fr": "20 exemplaires numérotés"
+     }
+    },
+    {
+     "k": {
+      "en": "Track",
+      "fr": "Voie"
+     },
+     "v": {
+      "en": "Straight or curved",
+      "fr": "Droite ou courbe"
+     }
+    }
+   ],
+   "priceHistory": [
+    {
+     "date": "2024-12-03",
+     "what": {
+      "en": "€100.00, already out of stock",
+      "fr": "100,00 €, déjà épuisé"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20241203074712/https://microcoaster.com/products/collectors-edition-with-steel-wheels"
+    }
+   ],
+   "twin": "collector-edition",
+   "notes": [
+    {
+     "en": "This product is no longer on sale. Its prices are prices of the time.",
+     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
+    },
+    {
+     "en": "The renders on the listing show the black model. No image found shows the steel wheels themselves.",
+     "fr": "Les rendus de l'annonce montrent le modèle noir. Aucune image trouvée ne montre les roues en acier elles-mêmes."
+    }
+   ],
+   "shopText": "Step into the future of model engineering with the Collectors-Edition with Steel-Wheels, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 20 numbered units.",
+   "alias": "Collectors-Edition with Steel-Wheels"
+  },
+  {
+   "id": "founders-kit",
+   "edition": "founders",
+   "kind": "kit",
+   "type": "kit",
+   "name": "MicroCoaster Founders Edition",
+   "tier": "founders",
+   "variants": [
+    {
+     "name": "Golden Yellow",
+     "price": 1200,
+     "available": false
+    },
+    {
+     "name": "Classic Grey",
+     "price": 1200,
+     "available": false
+    }
+   ],
+   "images": [
+    {
+     "file": "founders-kit-photo-1",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/IMG_1380_1511e94e-cece-44e3-af2f-7caa6f2e0b24.jpg"
+    },
+    {
+     "file": "founders-kit-photo-2",
+     "view": "photo",
+     "w": 1200,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/IMG_6717_f7fb5234-0a86-46ba-a0b6-8777f30a15e6.jpg"
+    },
+    {
+     "file": "founders-kit-photo-3",
+     "view": "photo",
+     "w": 1067,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Dual-Curve_909c8d95-5ac8-41b1-8a2d-f3cbc26517ba.jpg"
+    },
+    {
+     "file": "founders-kit-photo-4",
+     "view": "photo",
+     "w": 1143,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/IMG_1411_1f1a9e3d-35f3-4e6f-8ce9-982069d2c8ce.jpg"
+    },
+    {
+     "file": "founders-kit-photo-5",
+     "view": "photo",
+     "w": 1067,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/IMG_1468_6f3578ba-fb18-4acb-b451-e0a84acdcae1.jpg"
+    },
+    {
+     "file": "founders-kit-photo-6",
+     "view": "photo",
+     "w": 1143,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tight-Banked_85ee9fc3-e8ac-4076-b0cd-466453d86962.jpg"
+    },
+    {
+     "file": "founders-kit-photo-7",
+     "view": "photo",
+     "w": 1600,
+     "h": 1067,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/IMG_1475_935e4024-f25c-462a-8f51-80d3c6a83b9b.jpg"
+    },
+    {
+     "file": "founders-kit-photo-8",
+     "view": "photo",
+     "w": 1600,
+     "h": 1066,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/IMG_1476_a20e4874-b07a-4131-91ed-8b710409398d.jpg"
+    }
+   ],
+   "basis": "shop",
+   "period": {
+    "en": "Vouchers in May 2023, pre-orders from 1 June 2023, still listed in mid 2024",
+    "fr": "Bons de réservation en mai 2023, précommandes à partir du 1er juin 2023, encore affiché mi-2024"
+   },
+   "role": {
+    "en": "The first MicroCoaster kit, limited to 100 units: 1,270 pieces, 19 ft of track according to the shop, an electric lift unit whose chain speed is set with a knob, and a train printed in yellow or grey.",
+    "fr": "Le premier kit MicroCoaster, limité à 100 exemplaires : 1 270 pièces, 19 ft de voie d'après la boutique, un lift électrique dont la vitesse de chaîne se règle avec un bouton, et un train imprimé en jaune ou en gris."
+   },
+   "place": {
+    "en": "A complete layout on its own. Its spare parts are the Founders Edition parts of this catalogue.",
+    "fr": "Un circuit complet à lui seul. Ses pièces détachées sont les pièces Founders Edition de ce catalogue."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "Reference",
+      "fr": "Référence"
+     },
+     "v": "210423"
+    },
+    {
+     "k": {
+      "en": "Pieces",
+      "fr": "Pièces"
+     },
+     "v": {
+      "en": "1,270",
+      "fr": "1 270"
+     }
+    },
+    {
+     "k": {
+      "en": "Age",
+      "fr": "Âge"
+     },
+     "v": "10+"
+    },
+    {
+     "k": {
+      "en": "Track",
+      "fr": "Voie"
+     },
+     "v": "19 ft"
+    },
+    {
+     "k": {
+      "en": "Lift",
+      "fr": "Lift"
+     },
+     "v": {
+      "en": "Electric Lift-Unit-1, speed set with a potentiometer, one 18650 cell, USB charging",
+      "fr": "Lift-Unit-1 électrique, vitesse réglée par potentiomètre, une cellule 18650, recharge USB"
+     }
+    },
+    {
+     "k": {
+      "en": "Train colours",
+      "fr": "Couleurs du train"
+     },
+     "v": "Golden Yellow, Classic Grey"
+    },
+    {
+     "k": {
+      "en": "Warranty",
+      "fr": "Garantie"
+     },
+     "v": {
+      "en": "2 years on all parts",
+      "fr": "2 ans sur toutes les pièces"
+     }
+    },
+    {
+     "k": {
+      "en": "Edition",
+      "fr": "Édition"
+     },
+     "v": {
+      "en": "100 units",
+      "fr": "100 exemplaires"
+     }
+    }
+   ],
+   "priceHistory": [
+    {
+     "date": "2023-05-17",
+     "what": {
+      "en": "Voucher on sale: \"With this you get the Microcoaster for €590 instead of €690\"",
+      "fr": "Bon de réservation en vente : « With this you get the Microcoaster for €590 instead of €690 »"
+     },
+     "source": {
+      "en": "Archived product list of the shop. One source only",
+      "fr": "Liste des produits de la boutique archivée. Une seule source"
+     },
+     "url": "https://web.archive.org/web/20230526060533/https://microcoaster.com/sitemap_products_1.xml?from=8410871562568&to=8410871562568"
+    },
+    {
+     "date": "2023-05-26",
+     "what": {
+      "en": "Home page: \"Only 100 coasters available\", 900+ parts, 19 ft of track, a train with 30 steel wheels",
+      "fr": "Page d'accueil : « Only 100 coasters available », plus de 900 pièces, 19 ft de voie, un train à 30 roues en acier"
+     },
+     "source": {
+      "en": "Archived home page",
+      "fr": "Page d'accueil archivée"
+     },
+     "url": "https://web.archive.org/web/20230526060418/https://microcoaster.com/"
+    },
+    {
+     "date": "2024-05-29",
+     "what": {
+      "en": "€1,200.00, in Golden Yellow or Classic Grey, with a free brake station for early adopters",
+      "fr": "1 200,00 €, en Golden Yellow ou Classic Grey, avec une zone de freinage offerte aux premiers acheteurs"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20240529001657/https://microcoaster.com/products/microcoaster-founders-edition"
+    }
+   ],
+   "notes": [
+    {
+     "en": "This product is no longer on sale. Its prices are prices of the time.",
+     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
+    },
+    {
+     "en": "Two prices exist for this kit: €690, or €590 with a voucher, in May 2023, then €1,200 on the page of 2024, which also says \"new parts and more supports than originally sold\". Nothing found explains the change in so many words.",
+     "fr": "Deux prix existent pour ce kit : 690 €, ou 590 € avec un bon, en mai 2023, puis 1 200 € sur la page de 2024, qui précise aussi « new parts and more supports than originally sold ». Aucune source trouvée n'explique ce changement."
+    },
+    {
+     "en": "The team has said on the forum that 80 orders were shipped.",
+     "fr": "L'équipe a indiqué sur le forum que 80 commandes ont été expédiées."
+    }
+   ],
+   "shopText": "MICROCOASTER – Founders Edition\n210423 | 1270 pcs | Age 10+\nEngineering performance train.\nMovable platform for quick adjustments.\nFlexible track for every shape imaginable.\n+ New parts and more supports than originally sold.\n+ 2 Year guarantee on all parts.\nIntroducing the Electrical Lift-Unit-1. Seamlessly elevate your train with pinpoint precision, by controlling the chain speed with a potentiometer.\nEarly-Adopters earn more! + free Brake-Station"
+  },
+  {
+   "id": "founders-train-maveriq",
+   "edition": "founders",
+   "kind": "collector",
+   "type": "train",
+   "name": "Coasters: Maveriq train",
+   "alias": "MicroCoasters // Coaster Trains",
+   "variants": [
+    {
+     "name": "Golden Yellow",
+     "price": 89.9,
+     "available": false
+    },
+    {
+     "name": "Classic Grey",
+     "price": 89.9,
+     "available": false
+    }
+   ],
+   "images": [
+    {
+     "file": "founders-train-maveriq-photo-1",
+     "view": "photo",
+     "w": 1600,
+     "h": 1600,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/IMG_1382.jpg"
+    },
+    {
+     "file": "founders-train-maveriq-drawing-1",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Maveriq.jpg"
+    },
+    {
+     "file": "founders-train-maveriq-drawing-2",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Train-Box_ShopAsset.jpg"
+    }
+   ],
+   "basis": "shop",
+   "period": {
+    "en": "Listed from December 2023 to September 2024",
+    "fr": "Affiché de décembre 2023 à septembre 2024"
+   },
+   "role": {
+    "en": "The train of the Founders Edition, sold on its own: four coaches, 3D printed in one colour, yellow or grey, delivered in a transport box with a foam insert.",
+    "fr": "Le train de la Founders Edition, vendu seul : quatre wagons, imprimés en 3D dans une seule couleur, jaune ou gris, livrés dans une boîte de transport garnie de mousse."
+   },
+   "place": {
+    "en": "On Founders Edition track.",
+    "fr": "Sur la voie Founders Edition."
+   },
+   "specs": [
+    {
+     "k": {
+      "en": "Colours",
+      "fr": "Couleurs"
+     },
+     "v": "Golden Yellow, Classic Grey"
+    },
+    {
+     "k": {
+      "en": "Delivered in",
+      "fr": "Livré dans"
+     },
+     "v": {
+      "en": "A protective case",
+      "fr": "Une boîte de protection"
+     }
+    }
+   ],
+   "priceHistory": [
+    {
+     "date": "2024-05-28",
+     "what": {
+      "en": "€89.90",
+      "fr": "89,90 €"
+     },
+     "source": {
+      "en": "Archived shop page",
+      "fr": "Page de la boutique archivée"
+     },
+     "url": "https://web.archive.org/web/20240528224113/https://microcoaster.com/products/coasters"
+    }
+   ],
+   "notes": [
+    {
+     "en": "This product is no longer on sale. Its prices are prices of the time.",
+     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
+    },
+    {
+     "en": "The drawing on the listing is labelled Maveriq. The home page of 2023 describes the train as inspired by Maverick, with 30 steel wheels.",
+     "fr": "Le dessin de l'annonce porte le nom Maveriq. La page d'accueil de 2023 décrit le train comme inspiré de Maverick, avec 30 roues en acier."
+    }
+   ],
+   "shopText": "Comes in a protective case"
+  }
+ ],
+ "legacyKitSteps": [
+  {
+   "n": 1,
+   "title": {
+    "en": "Assembling the lift",
+    "fr": "Monter le lift"
+   },
+   "pages": "6–11",
+   "parts": [
+    {
+     "qty": 1,
+     "part": "legacy-lift-segment-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-joint-d"
+    },
+    {
+     "qty": 20,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 16,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-joint-e"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-e"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-E"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-lift-segment-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-lift-segment-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-lift-top"
+    },
+    {
+     "qty": 48,
+     "part": "legacy-m2-screws",
+     "label": "M2x4"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": {
+    "en": "Constructing the Immelmann",
+    "fr": "Construire l'Immelmann"
+   },
+   "pages": "12–15",
+   "parts": [
+    {
+     "qty": 20,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-feet-d"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-c"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": {
+    "en": "Building the corkscrew inversion",
+    "fr": "Construire le corkscrew"
+   },
+   "pages": "16–17",
+   "parts": [
+    {
+     "qty": 18,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-joint-e"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-c"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": {
+    "en": "Building the flat helix",
+    "fr": "Construire l'hélice à plat"
+   },
+   "pages": "18–19",
+   "parts": [
+    {
+     "qty": 10,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-track-c"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 12,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-d"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-e"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": {
+    "en": "Building the brake run",
+    "fr": "Construire la zone de freinage"
+   },
+   "pages": "20–23",
+   "parts": [
+    {
+     "qty": 23,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 10,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-brake-run-segment"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": {
+    "en": "Building the final curve",
+    "fr": "Construire la courbe finale"
+   },
+   "pages": "24–25",
+   "parts": [
+    {
+     "qty": 4,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-c"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": {
+    "en": "Connecting the track spine",
+    "fr": "Relier la spine"
+   },
+   "pages": "26–27",
+   "parts": [
+    {
+     "qty": 20,
+     "part": "legacy-spine-clip"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-rails-spine",
+     "label": "Spine"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": {
+    "en": "Spine adjustment at the brake run",
+    "fr": "Ajuster la spine au frein"
+   },
+   "pages": "28–29",
+   "parts": []
+  },
+  {
+   "n": 9,
+   "title": {
+    "en": "Building the track",
+    "fr": "Poser la voie"
+   },
+   "pages": "30–32",
+   "parts": [
+    {
+     "qty": 281,
+     "part": "legacy-track-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-bridges",
+     "label": "Track-Bridge"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": {
+    "en": "Install the brake-run catwalk",
+    "fr": "Poser la passerelle de freinage"
+   },
+   "pages": "33",
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-catwalk-bracket"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-m2-screws",
+     "label": "M2x5"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": {
+    "en": "Install the rails",
+    "fr": "Poser les rails"
+   },
+   "pages": "34–35",
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-rails-spine",
+     "label": "Rail"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": {
+    "en": "Build and install the chain",
+    "fr": "Monter et poser la chaîne"
+   },
+   "pages": "36–37",
+   "parts": [
+    {
+     "qty": 150,
+     "label": "Chain links"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": {
+    "en": "Install the lift-hill catwalk",
+    "fr": "Poser la passerelle du lift"
+   },
+   "pages": "38–39",
+   "parts": [
+    {
+     "qty": 38,
+     "part": "legacy-catwalk-bracket"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-catwalk-link"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-m2-screws",
+     "label": "M2x4"
+    },
+    {
+     "qty": 56,
+     "part": "legacy-m2-screws",
+     "label": "M2x5"
+    }
+   ]
+  }
+ ],
+ "legacyKitStepTotal": 954,
+ "timeline": [
+  {
+   "date": "2022-05-31",
+   "what": {
+    "en": "First video of a prototype on the MicroCoaster YouTube channel",
+    "fr": "Première vidéo d'un prototype sur la chaîne YouTube MicroCoaster"
+   },
+   "url": "https://www.youtube.com/watch?v=jcKnnzlBRiE"
+  },
+  {
+   "date": "2023-05",
+   "what": {
+    "en": "Founders Edition: vouchers on sale, then pre-orders from 1 June. 100 units",
+    "fr": "Founders Edition : bons de réservation en vente, puis précommandes à partir du 1er juin. 100 exemplaires"
+   },
+   "part": "founders-kit"
+  },
+  {
+   "date": "2023-12",
+   "what": {
+    "en": "The Maveriq train is listed on its own, in yellow or grey",
+    "fr": "Le train Maveriq est proposé seul, en jaune ou en gris"
+   },
+   "part": "founders-train-maveriq"
+  },
+  {
+   "date": "2024-11-17",
+   "what": {
+    "en": "Collectors Edition: a black display train, 980 units, and 20 more with steel wheels",
+    "fr": "Collectors Edition : un train d'exposition noir, 980 exemplaires, et 20 de plus à roues en acier"
+   },
+   "part": "collector-edition"
+  },
+  {
+   "date": "2025-02-28",
+   "what": {
+    "en": "Survey sent to the community before the public launch. 80 early adopters have a MicroCoaster at that date",
+    "fr": "Sondage envoyé à la communauté avant le lancement public. 80 premiers acheteurs ont un MicroCoaster à cette date"
+   }
+  },
+  {
+   "date": "2025-03-13",
+   "what": {
+    "en": "Legacy Series: pre-orders open for the Starter Kit (€399) and the Legacy Kit (€799)",
+    "fr": "Legacy Series : ouverture des précommandes du Starter Kit (399 €) et du Legacy Kit (799 €)"
+   },
+   "part": "kit-legacy-kit"
+  },
+  {
+   "date": "2025-03-22",
+   "what": {
+    "en": "The Python coach is listed on its own",
+    "fr": "Le Python coach est proposé seul"
+   },
+   "part": "legacy-python-coach"
+  },
+  {
+   "date": "2025-04-12",
+   "what": {
+    "en": "Starter Kit Lite (€299) and Legacy+ Kit (€799) are revealed",
+    "fr": "Présentation du Starter Kit Lite (299 €) et du Legacy+ Kit (799 €)"
+   },
+   "part": "kit-starter-kit-lite"
+  },
+  {
+   "date": "2025-04-17",
+   "what": {
+    "en": "Early Legacy Kit pre-orders in Europe are upgraded to Legacy+",
+    "fr": "Les premières précommandes européennes du Legacy Kit passent en Legacy+"
+   },
+   "part": "kit-legacy-plus-kit"
+  },
+  {
+   "date": "2025-10",
+   "what": {
+    "en": "Kits ship to pre-order customers. The Starter Kit Lite is withdrawn on 23 October",
+    "fr": "Les kits partent chez les clients en précommande. Le Starter Kit Lite est retiré le 23 octobre"
+   }
+  },
+  {
+   "date": "2025-11-01",
+   "what": {
+    "en": "Pre-orders reopen, 100 kits",
+    "fr": "Réouverture des précommandes, 100 kits"
+   }
+  },
+  {
+   "date": "2026-02-19",
+   "what": {
+    "en": "\"Final 10 Legacy-Kits\": new customer orders close",
+    "fr": "« Final 10 Legacy-Kits » : fermeture des commandes des nouveaux clients"
+   },
+   "part": "kit-legacy-kit"
+  },
+  {
+   "date": "2026-12-10",
+   "what": {
+    "en": "Python Signature Ride: a display model in an edition of 9, on the new N-Track system, announced by newsletter. No product page or price found",
+    "fr": "Python Signature Ride : un modèle d'exposition en 9 exemplaires, sur le nouveau système N-Track, annoncé par lettre d'information. Ni page produit ni prix trouvés"
+   }
+  }
+ ]
+}

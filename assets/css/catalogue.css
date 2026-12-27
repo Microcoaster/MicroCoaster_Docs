@@ -1,0 +1,2083 @@
+/* Catalogue des pièces : index visuel, fiches, et blocs tirés du catalogue dans les pages.
+   Couleurs, rayons, tailles et espacements viennent des variables de docs.css. Voir DESIGN.md. */
+
+.doc-wide {
+  grid-column: 2 / -1;
+  max-width: none;
+  justify-self: stretch;
+}
+.doc-wide .doc-head .lede {
+  max-width: 760px;
+}
+.faint {
+  color: var(--faint);
+}
+
+/* ---------- Images : un même fond pour toutes ----------
+   Les images officielles ont des fonds différents (gris uni, dégradé violet, transparent). Dans les grilles
+   les listes et la visionneuse, `data-tone` (src/catalogue.js) les ramène sur --media-bg. Seul l'agrandissement
+   montre l'image d'origine. En sombre, elles restent telles quelles. */
+
+.pcard-img,
+.pthumb,
+.pgallery a,
+.kits-img,
+.pview-fig a,
+.pview-thumbs a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--media-bg);
+}
+/* Filet intérieur : une photo claire garde un bord, sans cadre */
+.pgallery a::after,
+.kits-img::after,
+.pview-fig a::after,
+.pview-thumbs a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--media-line);
+  pointer-events: none;
+}
+img[data-tone='render'] {
+  filter: brightness(1.34);
+  mix-blend-mode: multiply;
+}
+/* À l'inverse, multiplier ces pièces en métal clair les efface : on renforce leur trait */
+img[data-tone='render'][src*='bolt-nut'] {
+  filter: brightness(1.18) contrast(1.6);
+}
+/* Tous les dessins Founders ont le même dégradé en fond. Une luminosité assez forte pour l'effacer mange aussi le bord
+   des tubes : on divise donc l'image par ce fond. La trame de 20 px en est le négatif, étiré à la taille de la case, et
+   « color-dodge » fait la division. Il reste un trait sur blanc : le second calque le renforce, le blanc restant blanc,
+   puis lui donne la teinte exacte de --media-bg, par un voile à 8 % calculé sur elle.
+   Jusqu'à 64 px, un trait d'un pixel n'y survit pas : les vignettes gardent le dessin et ses gris, voir plus bas. */
+img[data-tone='drawing'] {
+  filter: grayscale(1);
+}
+:root:not([data-theme='dark']) :is(.pcard-img, .pview-fig a):has(img[data-tone='drawing'])::before,
+:root:not([data-theme='dark']) :is(.pcard-img, .pview-fig a):has(img[data-tone='drawing'])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+:root:not([data-theme='dark']) :is(.pcard-img, .pview-fig a):has(img[data-tone='drawing'])::before {
+  z-index: 1;
+  background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAAAAACo4kLRAAAAp0lEQVR42lXQMW7EQBADQTbJGTm8/39WF6xkwxNsUOhgQT7oHBIIhMpLwHlQ9YYYgwF6Msv4HFaPGdtJHBtVAmw7bZKDCBOn7aOo6FQzbdMEVHDSmWuTNjGoOJnZ+bnqxDFSj+1O106MUO2Z3d2d1MFCatrd3Wva2AJJTWdmr5nGAJLkzszuP6NJZ6atH5LkNJ2e7l2s58uvId26+w6m3+5+VkJ/JvQFNMcGbbkx6jUAAAAASUVORK5CYII=') center / 100% 100% no-repeat;
+  mix-blend-mode: color-dodge;
+}
+:root:not([data-theme='dark']) :is(.pcard-img, .pview-fig a):has(img[data-tone='drawing'])::after {
+  z-index: 2;
+  background: rgb(from var(--media-bg) calc((r - 234.6) / 0.08) calc((g - 234.6) / 0.08) calc((b - 234.6) / 0.08) / 0.08);
+  -webkit-backdrop-filter: brightness(0.7) contrast(2.5);
+  backdrop-filter: brightness(0.7) contrast(2.5);
+}
+/* Un tube n'a qu'un contour : un flou d'un demi-pixel le rend continu et ôte l'ombre grise restée à un bout */
+:root:not([data-theme='dark']) .pcard[data-type='support'] .pcard-img:has(img[data-tone='drawing'])::after {
+  -webkit-backdrop-filter: blur(0.5px) brightness(0.72) contrast(3.2);
+  backdrop-filter: blur(0.5px) brightness(0.72) contrast(3.2);
+}
+img[data-tone='cutout'] {
+  object-fit: contain;
+}
+[data-theme='dark'] img[data-tone] {
+  filter: none;
+  mix-blend-mode: normal;
+}
+[data-theme='dark'] .pcard-img img[data-tone] {
+  filter: brightness(0.9);
+}
+/* Pièces noires détourées : en sombre, il leur faut un fond clair pour se voir */
+[data-theme='dark'] .pcard-img:has(img[data-tone='cutout']),
+[data-theme='dark'] .pthumb:has(img[data-tone='cutout']) {
+  background: color-mix(in srgb, var(--text) 86%, var(--bg));
+}
+
+/* Vignette d'une liste ou d'un lien : la même case pour toutes les pièces */
+.pthumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-xs);
+}
+.pthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pthumb img[data-tone='cutout'] {
+  padding: 10%;
+  object-fit: contain;
+}
+/* L'étiquette imprimée en bas des images officielles n'est plus qu'une poussière à cette taille. Sous un rendu, on ne
+   montre pas cette bande, que rien ne sépare du fond de la case ; un dessin est agrandi autour de la pièce. */
+:root:not([data-theme='dark']) .pthumb img[data-tone='render'] {
+  clip-path: inset(0 0 14% 0);
+}
+/* À la même échelle, une petite pièce n'est qu'une tache et une grande touche les bords : chacune remplit sa case */
+:root:not([data-theme='dark']) .pthumb img:is([src*='platform-e-3d'], [src*='feet-a-3d'], [src*='feet-b-3d'], [src*='bolt-nut']) {
+  transform: scale(1.9);
+}
+:root:not([data-theme='dark']) .pthumb img[src*='feet-c-3d'] {
+  transform: scale(1.4);
+}
+:root:not([data-theme='dark']) .pthumb img[src*='platform-c-3d'] {
+  transform: scale(0.88);
+}
+/* Dessin réduit à 64 px ou moins : pas de division, l'image telle quelle en gris, posée sur le fond de la case et
+   resserrée sur la pièce, qui n'en occupe que le milieu. */
+:root:not([data-theme='dark']) :is(.pthumb, .pview-thumbs a) img[data-tone='drawing'] {
+  filter: grayscale(1) brightness(1.15);
+  mix-blend-mode: multiply;
+  transform: scale(2);
+}
+/* Pièce sans image, dans une liste qui en montre : la case reste, avec un repère discret */
+.pthumb-none {
+  display: none;
+  color: var(--line-control);
+}
+.plist:has(.pthumb img) .pthumb-none {
+  display: grid;
+  place-items: center;
+}
+.pthumb-none .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Filtres ---------- */
+
+.pfilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-4) var(--sp-3);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+.pfilter-more {
+  display: contents;
+}
+.pfilter-toggle {
+  display: none;
+}
+[data-theme='dark'] .pfilter {
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.pfilter label {
+  position: relative;
+  display: grid;
+  gap: var(--sp-2);
+  font: 500 var(--fs-small) / 1.2 var(--font);
+  color: var(--muted);
+}
+.pfilter select,
+.pfilter input {
+  width: 100%;
+  height: var(--control-m);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-s);
+  background-color: var(--surface);
+  color: var(--text);
+  font: 500 var(--fs-ui) / 1.2 var(--font);
+  transition: border-color 0.15s;
+}
+.pfilter select {
+  min-width: 148px;
+  padding: 0 36px 0 var(--sp-3);
+  appearance: none;
+  cursor: pointer;
+}
+.pfilter option {
+  background: var(--raised);
+  color: var(--text);
+}
+.pfilter input::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+[data-theme='dark'] .pfilter select,
+[data-theme='dark'] .pfilter input {
+  background-color: var(--bg);
+}
+.pfilter select:hover,
+.pfilter input:hover {
+  border-color: var(--text);
+}
+/* Une liste qui filtre se distingue d'une liste sur « Toutes » */
+.pfilter select:has(option:checked:not([value=''])) {
+  border-color: var(--text);
+  background-color: var(--accent-soft);
+}
+/* En sombre, un bord presque blanc passerait pour un anneau de focus */
+[data-theme='dark'] .pfilter select:not(:hover, :focus):has(option:checked:not([value=''])) {
+  border-color: var(--accent-line);
+}
+/* Chevron Lucide à la place du triangle du navigateur */
+.pfilter label:not(.pfilter-search)::after,
+.pfold summary::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.pfilter label:not(.pfilter-search)::after {
+  position: absolute;
+  right: var(--sp-3);
+  bottom: 12px;
+  pointer-events: none;
+}
+.pfilter-search {
+  flex: 1 1 220px;
+}
+.pfilter-search .icon {
+  position: absolute;
+  left: var(--sp-3);
+  bottom: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--faint);
+  pointer-events: none;
+}
+.pfilter-search input {
+  padding: 0 var(--sp-3) 0 36px;
+}
+.pfilter-count {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  color: var(--muted);
+}
+.pfilter-count b {
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.pfilter-count a {
+  display: inline-block;
+  margin: calc(-1 * var(--sp-2)) 0 calc(-1 * var(--sp-2)) var(--sp-1);
+  padding: var(--sp-2);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Aller à une famille : le sommaire de cette page, en une ligne. Sous 900 px, il est dans la barre collante. */
+.pjump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  margin-top: var(--sp-4);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+}
+.pjump a {
+  padding: var(--sp-1) 0;
+  color: var(--muted);
+}
+.pjump a:hover {
+  color: var(--text);
+}
+/* Une seule famille : rien à parcourir */
+.pjump:not(:has(a:not([hidden]) ~ a:not([hidden]))),
+.doc-wide .doctoc:not(:has(li:not([hidden]) ~ li:not([hidden]))) {
+  display: none;
+}
+.pjump i,
+.doctoc li a i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+.doctoc li a i {
+  margin-left: auto;
+  padding-left: var(--sp-3);
+}
+.pempty {
+  margin: var(--sp-7) 0;
+  color: var(--muted);
+}
+
+/* ---------- Groupes et cartes ---------- */
+
+.pgroup {
+  margin-top: var(--sp-7);
+}
+/* Vue du menu à une seule famille : le titre de la page suffit, celui du groupe n'est que lu */
+.pgroup:has(> h2.sr-only) {
+  margin-top: var(--sp-5);
+}
+.pgroup h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-4);
+  font: 700 var(--fs-h2) / 1.2 var(--display);
+  letter-spacing: -0.025em;
+}
+.pgroup h2 i {
+  font: 500 var(--fs-ui) / 1 var(--font);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--sp-4);
+}
+/* Une seule carte : à l'horizontale, à la largeur des autres blocs, téléphone compris */
+.pgrid.pgrid-one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pgrid-one .pcard {
+  flex-direction: row;
+}
+.pgrid-one .pcard-img {
+  flex: none;
+  width: 136px;
+}
+.pgrid-one .pcard-body {
+  padding: var(--sp-4);
+}
+.pcard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pcard[hidden] {
+  display: none;
+}
+.prose a.pcard {
+  color: inherit;
+  text-decoration: none;
+}
+.pcard:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-2);
+  text-decoration: none;
+}
+.pcard:active {
+  box-shadow: none;
+}
+.pcard-img {
+  aspect-ratio: 1;
+}
+.pcard-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pcard-img img[data-tone='cutout'] {
+  padding: 16%;
+  object-fit: contain;
+}
+/* L'étiquette imprimée répète le nom écrit dessous, parfois avec une faute : hors du cadre, comme dans les listes. Une
+   pièce dessinée seule n'occupe que le milieu de l'image : on l'agrandit avec sa trame, et l'étiquette sort d'elle-même. */
+:root:not([data-theme='dark']) .pcard-img img:is([data-tone='render'], [data-tone='drawing']) {
+  clip-path: inset(0 0 14% 0);
+}
+/* Cette pièce descend à côté de l'étiquette : seul le coin de l'étiquette part */
+:root:not([data-theme='dark']) .pcard-img img[data-tone='render'][src*='brake-run-expansion'] {
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 60% 86%, 60% 100%, 0 100%);
+}
+:root:not([data-theme='dark']) .pcard:is([data-type='support'], [data-type='joint'], [data-type='platform'], [data-type='foot'], [data-type='base'], [data-type='chain']) .pcard-img:has(img[data-tone='drawing'])::before,
+:root:not([data-theme='dark']) .pcard:is([data-type='support'], [data-type='joint'], [data-type='platform'], [data-type='foot'], [data-type='base'], [data-type='chain']) .pcard-img img[data-tone='drawing'] {
+  transform: scale(1.4);
+}
+/* Trois étages : surtitre, nom, puis prix et stock calés en bas, à la même hauteur d'une carte à l'autre */
+.pcard-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-3) var(--sp-3) var(--sp-4);
+}
+.pcard-ed {
+  font: 400 var(--fs-micro) / 1.4 var(--font);
+  /* À 12 px, l'espace de la police colle le point médian aux mots */
+  word-spacing: 0.12em;
+  color: var(--faint);
+}
+.pcard-ed b {
+  font-weight: 500;
+  color: var(--muted);
+}
+.pcard-type-s {
+  display: none;
+}
+[data-theme='dark'] .pcard-ed b {
+  font-weight: inherit;
+  color: inherit;
+}
+[data-theme='dark'] .pcard-ed-founders {
+  color: var(--accent);
+}
+.pcard-body strong {
+  text-wrap: balance;
+  font: 600 var(--fs-table) / 1.25 var(--display);
+  letter-spacing: -0.01em;
+}
+.pcard-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Sans prix, l'état reste à la hauteur de celui des autres cartes */
+  justify-content: flex-end;
+  gap: var(--sp-1);
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+}
+/* D'une carte à l'autre d'une rangée, le surtitre, le nom et le prix tombent aux mêmes hauteurs, même quand l'un d'eux
+   prend deux lignes. Les cartes partagent les rangées de la grille ; leur écart devient une marge. */
+@supports (grid-template-rows: subgrid) {
+  .pgrid:not(.pgrid-one) {
+    row-gap: 0;
+    margin-bottom: calc(-1 * var(--sp-4));
+  }
+  .pgrid:not(.pgrid-one) .pcard {
+    grid-row: span 4;
+    margin-bottom: var(--sp-4);
+  }
+  .pgrid:not(.pgrid-one) .pcard-body {
+    grid-row: span 3;
+  }
+  .pgrid:not(.pgrid-one) :is(.pcard:not([hidden]), .pcard-body) {
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .pgrid:not(.pgrid-one) .pcard-body strong {
+    margin-top: var(--sp-1);
+  }
+  .pgrid:not(.pgrid-one) .pcard-meta {
+    margin-top: var(--sp-1);
+  }
+}
+.pcard-price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pcard-price small {
+  font-weight: 400;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+/* Un prix qui n'est plus une offre ne pèse pas autant qu'un prix de vente */
+.pcard[data-avail='retired'] .pcard-price {
+  font-weight: 500;
+  color: var(--muted);
+}
+.pcard-noimg img {
+  opacity: 0;
+}
+.pcard-noimg i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  font: 400 var(--fs-small) / 1.4 var(--font);
+  text-align: center;
+  color: var(--faint);
+}
+
+/* État de stock */
+.stock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font: 400 var(--fs-small) / 1.4 var(--font);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.stock::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--faint);
+  /* Posée sur la ligne de base du texte, à mi-hauteur des minuscules */
+  transform: translateY(-1px);
+}
+.stock-available::before {
+  background: var(--ok);
+  box-shadow: none;
+}
+.stock-partial::before {
+  background: var(--warn);
+  box-shadow: none;
+}
+.stock-soldout::before {
+  background: var(--danger);
+  box-shadow: none;
+}
+.pnote {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--faint);
+}
+.prose > .table-wrap + .pnote,
+.prose > .plist + .pnote,
+.prose > .pgrid + .pnote {
+  margin-top: var(--sp-3);
+}
+.doc-wide > .pnote {
+  margin-top: var(--sp-7);
+}
+
+/* ---------- Fiche : image, vues et faits ----------
+   La scène a une taille fixe par fiche : la page ne saute pas d'une image à l'autre. */
+
+.pview {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(232px, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'stage facts'
+    'stage views';
+  gap: var(--sp-5);
+  align-items: start;
+}
+.pview + .prose {
+  margin-top: var(--sp-7);
+}
+/* L'état, sous le titre : sur téléphone, il passe avant l'image */
+.part-state {
+  display: none;
+  margin-top: var(--sp-2);
+}
+.part-state .stock {
+  font-size: var(--fs-ui);
+}
+/* Deux ou trois vues : les onglets restent sous l'image qu'ils changent */
+.pview:has(.pview-tabs) {
+  grid-template-areas:
+    'stage facts'
+    'views facts';
+  row-gap: var(--sp-3);
+}
+.pview-stage {
+  grid-area: stage;
+  min-width: 0;
+}
+.pview-thumbs,
+.pview-tabs {
+  grid-area: views;
+}
+.pfacts {
+  grid-area: facts;
+}
+.pview-tall {
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+.pview.pview-wide {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-template-areas:
+    'stage'
+    'views'
+    'facts';
+  gap: var(--sp-3);
+}
+/* Quand le script montre une image à la fois, le sélecteur touche celle qu'il change et la légende passe dessous */
+.js .pview.is-ready:has(.pview-tabs) {
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'stage facts'
+    'views facts'
+    'cap facts';
+}
+.js .pview.pview-wide.is-ready {
+  grid-template-rows: none;
+  grid-template-areas:
+    'stage'
+    'views'
+    'cap'
+    'facts';
+}
+.js .pview.is-ready:is(.pview-wide, :has(.pview-tabs)) .pview-stage,
+.js .pview.is-ready:is(.pview-wide, :has(.pview-tabs)) .pview-fig.is-on {
+  display: contents;
+}
+.pview.is-ready .pview-fig a {
+  grid-area: stage;
+}
+.pview.is-ready .pview-fig figcaption {
+  grid-area: cap;
+}
+.pview.is-ready:is(.pview-wide, :has(.pview-tabs)) .pview-fig figcaption {
+  margin-top: 0;
+}
+/* Sous une image large : le prix et l'action à gauche, les faits à droite */
+.pview-wide .pfacts {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--sp-5);
+  align-items: start;
+  margin-top: var(--sp-3);
+}
+.pview-wide .pfacts > * {
+  grid-column: 1;
+}
+.pview-wide .pfacts > dl {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+/* Les deux colonnes partent du même filet */
+.pview-wide .pfacts-price {
+  margin-bottom: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+/* Sans bouton, le prix serait seul dans sa colonne : il passe au-dessus des faits */
+.pview-wide .pfacts:not(:has(.btn)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  row-gap: var(--sp-4);
+}
+.pview-wide .pfacts:not(:has(.btn)) > dl {
+  grid-column: 1;
+  grid-row: auto;
+}
+.pview-wide .pfacts:not(:has(.btn)) .pfacts-price {
+  padding-top: 0;
+  border-top: 0;
+}
+.pview-fig {
+  margin: 0;
+}
+.pview-fig + .pview-fig {
+  margin-top: var(--sp-4);
+}
+.js .pview-fig[data-rest] {
+  display: none;
+}
+.js .pview-fig.is-on {
+  display: block;
+}
+.js .pview.is-ready .pview-fig:not(.is-on) {
+  display: none;
+}
+.js .pview-fig + .pview-fig {
+  margin-top: 0;
+}
+.pview-fig a {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+.pview-tall .pview-fig a {
+  aspect-ratio: 9 / 16;
+}
+.pview-wide .pview-fig a {
+  aspect-ratio: 16 / 9;
+}
+.pview-fig img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Le bord gauche de deux dessins porte le reste d'une image voisine */
+:root:not([data-theme='dark']) .pview-fig img[data-tone='drawing'] {
+  clip-path: inset(0 0 0 1.5%);
+}
+.pview-fig figcaption {
+  display: grid;
+  gap: var(--sp-1);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--faint);
+}
+.pview-fig figcaption > span {
+  word-spacing: 0.12em;
+}
+.pview-cap {
+  font-style: normal;
+  color: var(--text);
+}
+/* Réserve sur une image : un filet en marge, comme les notes du site */
+.pview-warn {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+  padding: 2px 0 2px var(--sp-4);
+  border-left: 3px solid var(--warn);
+  font-weight: 500;
+  font-size: var(--fs-ui);
+  color: var(--text);
+}
+.pview-warn .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--warn);
+}
+
+/* Vues : onglets jusqu'à trois images, vignettes au-delà */
+.pview-tabs {
+  display: inline-flex;
+  justify-self: start;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+.pview-tabs button {
+  height: var(--control-s);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font: 600 var(--fs-small) / 1 var(--font);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.pview-tabs button:hover {
+  background: var(--sunken);
+  color: var(--text);
+}
+.pview-tabs button:active {
+  background: var(--line);
+}
+.pview-tabs button[aria-selected='true'] {
+  background: var(--btn);
+  color: var(--btn-ink);
+}
+.pview-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: var(--sp-2);
+}
+.pview-tall .pview-thumbs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.pview-wide .pview-thumbs {
+  grid-template-columns: repeat(auto-fill, 112px);
+}
+.pview-thumbs a {
+  aspect-ratio: 1;
+  border-radius: var(--radius-s);
+}
+.pview-wide .pview-thumbs a {
+  aspect-ratio: 16 / 9;
+}
+.pview-thumbs a:hover::after {
+  box-shadow: inset 0 0 0 2px var(--line-control);
+}
+/* L'anneau se détache de l'image : sur une photo sombre, il s'y perdrait */
+.pview-thumbs a[aria-current='true'] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text);
+}
+/* L'anneau de focus entoure celui de la vignette choisie au lieu de le recouvrir */
+.pview-thumbs a[aria-current='true']:focus-visible {
+  outline-offset: 4px;
+}
+.pview-thumbs img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pview-thumbs img[data-tone='cutout'] {
+  padding: 10%;
+  object-fit: contain;
+}
+[data-theme='dark'] .pview-thumbs a {
+  opacity: 0.88;
+}
+[data-theme='dark'] .pview-thumbs a:hover {
+  opacity: 1;
+}
+[data-theme='dark'] .pview-thumbs a[aria-current='true'] {
+  box-shadow: 0 0 0 2px var(--accent);
+  opacity: 1;
+}
+
+/* Faits : prix, stock, période, édition */
+.pfacts-price {
+  display: grid;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-4);
+}
+.pfacts-price small {
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.pfacts-price b {
+  font: 700 var(--fs-h2) / var(--lh-tight) var(--display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pfacts-price b span {
+  font: 500 var(--fs-table) / 1 var(--font);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.pfacts dl {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+}
+.pfacts dl > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.pfacts dt {
+  color: var(--muted);
+}
+.pfacts dd {
+  margin: 0;
+}
+.pfacts dd .stock {
+  font-size: inherit;
+  color: inherit;
+}
+.pfacts .pnote {
+  margin-top: var(--sp-3);
+}
+.pfacts .btn {
+  width: 100%;
+  margin-top: var(--sp-4);
+}
+.pview-wide .pfacts .btn,
+.pview-tall .pfacts .btn {
+  width: auto;
+}
+.pnoimage {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+.pnoimage .icon {
+  width: 28px;
+  height: 28px;
+}
+.pnoimage p {
+  margin: 0;
+  font-size: var(--fs-table);
+  line-height: var(--lh-ui);
+}
+.pnoimage strong {
+  color: var(--text);
+}
+
+/* ---------- Fiche : texte et tableaux ---------- */
+
+.basis {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  color: var(--muted);
+}
+.basis .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--mint);
+}
+.basis-shape .icon,
+.basis-unknown .icon {
+  color: var(--warn);
+}
+.prose .ptable .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.prose .ptable td.num {
+  font-weight: 600;
+}
+.ptable s {
+  margin-right: var(--sp-1);
+  font-weight: 400;
+  color: var(--faint);
+}
+/* Rien n'est en vente dans le tableau ou sur la ligne : l'état ne distingue rien, la pastille reste neutre */
+:root:not([data-theme='dark']) :is(.pprice, .ptable:not(:has(.stock-available))) .stock-soldout::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line-control);
+}
+/* Un seul prix, sur une ligne */
+.pprice {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  font-size: var(--fs-table);
+  line-height: var(--lh-ui);
+}
+.pprice b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pprice .stock,
+.ptable .stock {
+  font-size: inherit;
+  line-height: inherit;
+}
+/* Renvoi vers la fiche : au bout de la ligne de prix, ou sur la sienne */
+.prose a.pgo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font: 600 var(--fs-ui) / var(--lh-ui) var(--font);
+  color: var(--accent-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.prose a.pgo:hover {
+  text-decoration: underline;
+}
+.pgo .icon {
+  width: 16px;
+  height: 16px;
+}
+.pprice .pgo {
+  margin-left: auto;
+}
+.prose > .pgo-line {
+  line-height: 1;
+}
+.prose > .table-wrap + .pgo-line {
+  margin-top: var(--sp-3);
+}
+/* Le prix suit le nom de près : l'œil ne traverse pas la carte */
+.pprices th:first-child {
+  width: 45%;
+}
+.prose .pprices .num {
+  text-align: left;
+}
+.prose .pprices .num ~ * {
+  white-space: nowrap;
+}
+.prose .pspecs tbody th {
+  width: 34%;
+}
+/* Historique : la date tient sur une ligne, en chiffres alignés */
+.ptable .pdate {
+  width: 1%;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.phistory td:last-child {
+  width: 36%;
+  color: var(--muted);
+}
+.prose h3 small {
+  margin-left: var(--sp-1);
+  font: 400 var(--fs-small) / 1 var(--font);
+  letter-spacing: 0;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* ---------- Listes de pièces ----------
+   Un seul cadre, des filets à l'intérieur : pas de carte dans une carte. */
+
+.prose .plist,
+.prose .pused {
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  list-style: none;
+  overflow: hidden;
+}
+/* Ce qu'est la liste, quand aucun titre ne le dit */
+.prose .plist-title {
+  margin-top: var(--sp-5);
+  font: 600 var(--fs-ui) / var(--lh-ui) var(--font);
+  color: var(--muted);
+}
+.prose .plist-title + .plist {
+  margin-top: var(--sp-2);
+}
+.prose .plist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+}
+.prose .plist li,
+.prose .pused li {
+  position: relative;
+  margin: 0;
+  padding: var(--sp-1) 0;
+}
+.prose .plist li {
+  padding-right: var(--sp-4);
+}
+/* Quatre pièces : deux par deux, pas une seule sur sa rangée */
+@media (min-width: 621px) {
+  .prose .plist:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Un filet au-dessus de chaque rangée, d'un bord à l'autre même si la dernière est incomplète */
+.plist li::before,
+.pused li::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: calc(-1 * var(--sp-3));
+  width: 100vw;
+  height: 1px;
+  background: var(--line);
+}
+.prose .plist a,
+.prose .pused a,
+.plist-plain {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 52px;
+  padding: var(--sp-1);
+  border-radius: var(--radius-s);
+  color: inherit;
+  font-size: var(--fs-ui);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.prose .pused a {
+  min-height: 40px;
+}
+.pused a:active small {
+  color: var(--muted);
+}
+.plist a:hover,
+.pused a:hover {
+  background: var(--sunken);
+}
+.plist a:active,
+.pused a:active {
+  background: var(--line);
+}
+.pused a .icon {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--faint);
+}
+.pused a:hover .icon {
+  color: var(--text);
+}
+.plist b + span {
+  text-wrap: balance;
+}
+.plist b,
+.pused b {
+  flex: none;
+  min-width: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* « 281 × » : trois chiffres ne décalent pas le nom */
+.plist b {
+  min-width: 36px;
+}
+.ref {
+  white-space: nowrap;
+}
+.pused small {
+  font-size: var(--fs-small);
+  color: var(--faint);
+}
+
+/* Liste repliable sous une étape du manuel */
+.pfold {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.pfold summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: calc(var(--radius) - 1px);
+  font: 600 var(--fs-ui) / 1.3 var(--font);
+  list-style: none;
+  cursor: pointer;
+}
+.pfold summary:hover {
+  background: var(--sunken);
+}
+.pfold summary::-webkit-details-marker {
+  display: none;
+}
+.pfold summary::before {
+  flex: none;
+  transform: rotate(-90deg);
+  transition: transform 0.15s var(--ease-out);
+}
+.pfold[open] summary::before {
+  transform: none;
+}
+.pfold[open] summary {
+  border-bottom: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+.prose .pfold .plist {
+  border: 0;
+  background: none;
+}
+
+/* Description officielle, citée telle quelle */
+.prose blockquote.pshop {
+  padding: 2px 0 2px var(--sp-4);
+  border: 0;
+  border-left: 2px solid var(--line-strong);
+  background: none;
+  color: var(--muted);
+  font-style: normal;
+}
+.pshop > * + * {
+  margin-top: var(--sp-3);
+}
+
+/* ---------- Dans les pages ---------- */
+
+/* Lien vers une fiche, avec sa vignette */
+.prose a.partlink {
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* Dans une phrase, un lien vers une pièce est un lien comme les autres */
+.prose :is(p, li) a.partlink {
+  font-weight: inherit;
+}
+.partlink .pthumb {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin: -3px 6px 0 2px;
+  box-shadow: 0 0 0 1px var(--line);
+  vertical-align: middle;
+}
+td > .partlink:first-child .pthumb {
+  margin-left: 0;
+}
+/* Dans une phrase ou une puce, une image de 22 px n'est qu'une tache : le nom suffit */
+.prose :is(p, li) .partlink .pthumb {
+  display: none;
+}
+
+/* Comparatif des kits */
+.kits-table {
+  table-layout: fixed;
+  min-width: 680px;
+}
+.kits-table tr > :first-child {
+  width: 18%;
+}
+.prose .kits-table thead th {
+  padding-top: var(--sp-4);
+  font: 600 var(--fs-table) / 1.25 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--text);
+  vertical-align: top;
+}
+.prose .kits-table thead a {
+  color: inherit;
+}
+.kits-table a:focus-visible {
+  outline-offset: -2px;
+}
+.kits-price {
+  white-space: nowrap;
+}
+/* Le tableau déborde sur téléphone : une phrase le dit au-dessus */
+.kits-hint {
+  display: none;
+}
+/* Tant qu'il reste des colonnes à droite (assets/js/catalogue.js), une ombre de bord passe sur les photos et le texte coupé */
+.prose > :where(.kits-box),
+.prose > :where(.kits-box) + * {
+  margin-top: var(--sp-5);
+}
+.kits-box {
+  position: relative;
+}
+.kits-box .table-wrap {
+  background: var(--surface);
+}
+.kits-box.has-more::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 1px 1px 1px auto;
+  width: var(--sp-3);
+  border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
+  background: linear-gradient(270deg, var(--edge), transparent);
+  pointer-events: none;
+}
+/* Le nom est un lien et se voit comme tel ; l'image au-dessus n'est pas soulignée */
+.prose .kits-table thead a {
+  text-decoration: none;
+}
+.kits-name {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-graphic);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.kits-table a:hover .kits-name {
+  text-decoration-color: currentColor;
+}
+[data-theme='dark'] .prose .kits-table thead td {
+  background: var(--sunken);
+}
+.prose .kits-table thead td {
+  border-bottom-color: var(--line-strong);
+}
+.kits-table thead small {
+  display: block;
+  margin-top: 2px;
+  font: 400 var(--fs-small) / 1.4 var(--font);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.kits-table tbody small {
+  font-size: var(--fs-small);
+  color: var(--faint);
+}
+.kits-img,
+.kits-noimg {
+  margin-bottom: var(--sp-3);
+}
+.kits-img {
+  max-width: 220px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-s);
+}
+.kits-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kits-noimg {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-s);
+  font: 400 var(--fs-small) / 1.4 var(--font);
+  text-align: center;
+  color: var(--faint);
+}
+.kits-table a:hover .kits-noimg {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+/* Galerie d'images officielles */
+.pgallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.pgallery-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pgallery-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pgallery a {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+.pgallery-1 a {
+  aspect-ratio: 3 / 2;
+}
+.pgallery-wide a {
+  aspect-ratio: 16 / 9;
+}
+.pgallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pgallery a:hover::after,
+.kits-table a:hover .kits-img::after,
+.pview-fig a:hover::after {
+  box-shadow: inset 0 0 0 1px var(--line-control);
+}
+/* Vues larges (::shots) : format panoramique, la première en pleine largeur si leur nombre est impair */
+.pshots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pshots a {
+  aspect-ratio: 21 / 9;
+}
+.pshots a:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+.prose > .pgallery + .pcredit {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--faint);
+  text-wrap: pretty;
+}
+.pcredit span {
+  color: var(--muted);
+}
+
+/* Planche du manuel : le repère qui dit qu'elle s'agrandit. Permanent au doigt, au survol et au focus sinon. */
+.plate a {
+  position: relative;
+}
+/* Une planche blanche se perdrait dans la page presque blanche : son filet est plus marqué que celui d'une photo */
+:root:not([data-theme='dark']) .plate a:not(:hover) {
+  --plate-line: var(--line-strong);
+}
+.plate-zoom {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  display: grid;
+  place-items: center;
+  width: var(--control-s);
+  height: var(--control-s);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--muted);
+}
+.plate-zoom .icon {
+  width: 16px;
+  height: 16px;
+}
+@media (min-width: 901px) and (hover: hover) {
+  .plate-zoom {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .plate a:hover .plate-zoom,
+  .plate a:focus-visible .plate-zoom {
+    opacity: 1;
+  }
+}
+
+/* Vidéo de montage hébergée sur le site. Les réels sont verticaux : lecteur étroit au milieu d'un creux, légende en face :
+   le titre en haut, au niveau de l'image, et le lien en bas. */
+.pvideo {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.pvideo::before {
+  content: '';
+  grid-area: 1 / 1;
+  align-self: stretch;
+  border-right: 1px solid var(--line);
+  background: var(--sunken);
+}
+.pvideo video {
+  grid-area: 1 / 1;
+  display: block;
+  width: 200px;
+  margin: var(--sp-5);
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-s);
+  background: var(--ink);
+}
+.pvideo figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  font-size: var(--fs-table);
+  line-height: var(--lh-ui);
+  color: var(--muted);
+}
+.pvideo figcaption strong {
+  max-width: 24ch;
+  text-wrap: balance;
+  font: 700 var(--fs-h3) / var(--lh-snug) var(--display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.prose .pvideo figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: auto 0 calc(-1 * var(--sp-3));
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.prose .pvideo figcaption a:hover {
+  text-decoration: underline;
+}
+.pvideo figcaption .icon {
+  width: 16px;
+  height: 16px;
+}
+/* En sombre, le cadre se fond dans la page comme avant */
+[data-theme='dark'] .pvideo {
+  border-color: transparent;
+  background: var(--ink);
+}
+[data-theme='dark'] .pvideo::before {
+  display: none;
+}
+[data-theme='dark'] .prose .pvideo figcaption a {
+  color: var(--accent);
+}
+
+/* Chronologie */
+.prose .ptimeline {
+  margin-left: 4px;
+  padding: 0;
+  border-left: 1px solid var(--line-strong);
+  list-style: none;
+}
+.prose .ptimeline li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 var(--sp-5) var(--sp-5);
+}
+.prose .ptimeline li:last-child {
+  padding-bottom: 0;
+}
+.ptimeline li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.ptimeline time {
+  display: block;
+  font: 500 var(--fs-small) / 1.5 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.ptimeline p {
+  margin-top: 2px;
+}
+/* Le renvoi a sa propre ligne : collé à la phrase, il s'y lisait comme la suite */
+.ptimeline p > a {
+  display: block;
+  width: fit-content;
+  margin-top: 2px;
+  font-size: var(--fs-ui);
+}
+
+/* Coloration du JSON, en clair seulement : le code sombre garde son encre unique */
+.tk-key {
+  color: var(--accent-text);
+}
+.tk-str {
+  color: var(--mint);
+}
+.tk-num {
+  color: var(--info);
+}
+.tk-note {
+  color: var(--code-mute);
+}
+[data-theme='dark'] [class^='tk-'] {
+  color: inherit;
+}
+
+/* Tableaux à trois colonnes ou plus (src/markdown.js) */
+.prose table.stack .src {
+  display: block;
+  margin-top: 2px;
+  font: 400 var(--fs-small) / 1.4 var(--font);
+  letter-spacing: 0;
+  color: var(--faint);
+}
+@media (min-width: 681px) {
+  .prose td.solo a {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Largeurs ---------- */
+
+/* Les filtres tombent sur les colonnes de cartes, juste en dessous */
+@media (min-width: 901px) {
+  :root:not([data-theme='dark']) .pindex {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--sp-4);
+  }
+  :root:not([data-theme='dark']) .pindex .pfilter {
+    display: contents;
+  }
+  :root:not([data-theme='dark']) .pfilter select {
+    min-width: 0;
+  }
+  /* Sous 1300 px, trois colonnes : le nom en prend deux, et les deux rangées de filtres sont pleines */
+  @media (max-width: 1300px) {
+    :root:not([data-theme='dark']) .pindex {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    :root:not([data-theme='dark']) .pfilter-search {
+      grid-column: span 2;
+    }
+  }
+  /* Un seul filet, puis le compte et le sommaire sur la même ligne */
+  :root:not([data-theme='dark']) .pindex::after {
+    content: '';
+    order: 1;
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+  }
+  :root:not([data-theme='dark']) .pindex :is(.pfilter-count, .pjump) {
+    order: 2;
+    align-self: start;
+    margin-top: 0;
+    padding: var(--sp-1) 0;
+  }
+  :root:not([data-theme='dark']) .pfilter-count {
+    grid-column: 1;
+    white-space: nowrap;
+  }
+  :root:not([data-theme='dark']) .pjump {
+    grid-column: 2 / -1;
+    justify-content: flex-end;
+  }
+  :root:not([data-theme='dark']) .pjump a {
+    padding: 0;
+    color: var(--text);
+  }
+  :root:not([data-theme='dark']) .pjump a:hover {
+    color: var(--accent-text);
+  }
+  .doc-wide > .docbar:has(.doctoc) {
+    display: none;
+  }
+}
+
+/* Quatre cartes dans une page : une rangée de quatre, ou deux de deux, jamais une carte seule */
+.prose .pgrid:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 621px) {
+  .prose .pgrid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .doc-wide {
+    grid-column: 1 / -1;
+  }
+  .pjump {
+    display: none;
+  }
+  /* Le nom sur sa rangée, les quatre listes sur la suivante : aucune ne reste seule */
+  .pfilter-search {
+    flex-basis: 100%;
+  }
+  .pfilter label:not(.pfilter-search) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .pfilter select {
+    min-width: 0;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 760px) {
+  .pview.pview,
+  .pview:has(.pview-tabs) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'stage'
+      'views'
+      'facts';
+    gap: var(--sp-4);
+  }
+  /* Une seule image : pas de rangée vide entre elle et les faits */
+  .pview.pview:not(:has(.pview-thumbs, .pview-tabs)) {
+    grid-template-areas:
+      'stage'
+      'facts';
+    gap: var(--sp-5);
+  }
+  .js .pview.pview.is-ready {
+    grid-template-rows: none;
+    grid-template-areas:
+      'stage'
+      'views'
+      'cap'
+      'facts';
+    row-gap: var(--sp-2);
+  }
+  .js .pview.pview.is-ready :is(.pview-stage, .pview-fig.is-on) {
+    display: contents;
+  }
+  .js .pview.pview.is-ready .pview-fig figcaption {
+    margin-top: 0;
+  }
+  /* La légende tient à l'image, pas au prix */
+  .pview.is-ready .pfacts {
+    margin-top: var(--sp-4);
+  }
+  .part-state {
+    display: block;
+  }
+  .pfacts dl > .pfacts-state {
+    display: none;
+  }
+  /* Une photo de téléphone remplit le cadre au lieu d'y flotter ; entière, elle est dans l'agrandissement */
+  .pview-fig.is-tall a {
+    aspect-ratio: 3 / 4;
+  }
+  .pview-fig.is-tall img {
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+  .pview-tall .pview-fig:not(.is-tall) a {
+    aspect-ratio: 1;
+  }
+  .pview-wide .pfacts {
+    display: block;
+    margin-top: 0;
+  }
+  .pview-wide .pfacts-price {
+    margin-bottom: var(--sp-4);
+    padding-top: 0;
+    border-top: 0;
+  }
+  .pfacts .btn,
+  .pview-wide .pfacts .btn,
+  .pview-tall .pfacts .btn {
+    width: 100%;
+    height: var(--control-l);
+  }
+  /* Une seule rangée de vignettes, qui défile du bout du doigt */
+  .pview-thumbs,
+  .pview-tall .pview-thumbs {
+    display: flex;
+    gap: var(--sp-2);
+    margin: 0 -20px;
+    padding: 6px 20px;
+    overflow-x: auto;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .pview-thumbs a {
+    flex: none;
+    width: 64px;
+  }
+  .pview-wide .pview-thumbs a {
+    width: 112px;
+  }
+  .pview-tabs button {
+    height: 44px;
+    padding: 0 20px;
+  }
+  .pfilter select,
+  .pfilter input,
+  .pfilter-toggle {
+    height: 44px;
+    /* 16 px : en dessous, Safari agrandit la page à la prise de focus */
+    font-size: 16px;
+  }
+  .pfilter-search .icon,
+  .pfilter label:not(.pfilter-search)::after {
+    bottom: 14px;
+  }
+  .prose .pused a {
+    min-height: 44px;
+  }
+}
+/* Les listes de filtres attendent sous un bouton : la première rangée de cartes tient à l'écran. Sans script, elles restent ouvertes. */
+@media (max-width: 620px) and (scripting: enabled) {
+  .pfilter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    color: var(--text);
+    font: 600 var(--fs-ui) / 1 var(--font);
+  }
+  .pfilter-toggle:hover {
+    border-color: var(--text);
+  }
+  .pfilter-toggle:active {
+    background: var(--sunken);
+  }
+  .pfilter-toggle .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+  }
+  .pfilter-toggle[aria-expanded='true'] .icon:last-child {
+    transform: rotate(180deg);
+  }
+  .pfilter:has(select option:checked:not([value=''])) .pfilter-toggle {
+    border-color: var(--text);
+    background: var(--accent-soft);
+  }
+  [data-theme='dark'] .pfilter:has(select option:checked:not([value=''])) .pfilter-toggle:not(:hover) {
+    border-color: var(--accent-line);
+  }
+  .pfilter-more:not(.is-open) {
+    display: none;
+  }
+  .pfilter-more:not(.is-open) ~ .pfilter-count {
+    flex: 1;
+    align-self: center;
+  }
+}
+@media (max-width: 620px) {
+  .pfilter-more {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: inherit;
+  }
+  .doc-wide .doc-head .lede {
+    font-size: var(--fs-body);
+  }
+  .prose a.partlink {
+    white-space: normal;
+  }
+  .prose h3 small {
+    display: block;
+    margin: var(--sp-1) 0 0;
+    line-height: var(--lh-ui);
+  }
+  .pfilter-search {
+    flex-basis: 100%;
+  }
+  .pfilter label:not(.pfilter-search) {
+    flex: 1 1 calc(50% - var(--sp-3));
+    min-width: 0;
+  }
+  .pfilter select {
+    min-width: 0;
+    padding: 0 var(--sp-6) 0 var(--sp-3);
+    text-overflow: ellipsis;
+  }
+  .pgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-3);
+  }
+  /* Un surtitre tient sur une ligne : sur deux, il creusait un trou dans la carte voisine */
+  .pcard-type {
+    display: none;
+  }
+  .pcard-type-s {
+    display: inline;
+  }
+  /* Des rangées de 44 px : la liste reste ouverte sans prendre deux écrans. Le contenu s'aligne sur celui des tableaux. */
+  .prose .plist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prose .plist,
+  .prose .pused {
+    padding-inline: var(--sp-2);
+  }
+  .plist li::before,
+  .pused li::before {
+    left: calc(-1 * var(--sp-2));
+  }
+  .prose .plist li {
+    padding-block: 0;
+  }
+  .prose .plist a,
+  .plist-plain {
+    min-height: 44px;
+  }
+  .plist .pthumb {
+    width: 36px;
+    height: 36px;
+  }
+  .pvideo {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--sp-4);
+  }
+  .pvideo::before {
+    display: none;
+  }
+  /* En 9:16, le lecteur dépasserait l'écran ; le plein écran montre l'image entière */
+  .pvideo video {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .pvideo figcaption {
+    gap: var(--sp-1);
+    padding: var(--sp-4) 0 0;
+  }
+  .prose .pvideo figcaption a {
+    margin: 0;
+  }
+  .pgallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+  .pgallery-1,
+  .pgallery-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* La dernière image d'une galerie impaire prend toute la largeur au lieu de laisser un trou */
+  .pgallery:not(.pshots, .pgallery-1, .pgallery-wide) a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 2 / 1;
+  }
+
+  /* Comparatif des kits : l'intitulé de ligne reste en place, puis deux kits et un tiers du troisième, quelle que soit la
+     largeur de l'écran. La colonne coupée, son ombre et la phrase disent qu'il y en a d'autres. */
+  .prose > .kits-hint {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-small);
+    line-height: var(--lh-ui);
+    color: var(--muted);
+  }
+  .kits-hint .icon {
+    width: 16px;
+    height: 16px;
+  }
+  .kits-hint + .kits-box {
+    margin-top: var(--sp-2);
+  }
+  .kits-box .table-wrap {
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 96px;
+  }
+  .kits-table thead th {
+    scroll-snap-align: start;
+  }
+  .prose .kits-table {
+    min-width: calc(174% - 71px);
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .prose .kits-table tr > * {
+    padding: var(--sp-3) var(--sp-1) var(--sp-3) var(--sp-2);
+    font-size: var(--fs-ui);
+    overflow-wrap: break-word;
+  }
+  .prose .kits-table tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 96px;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+  }
+  /* Sur un petit écran, deux colonnes couperaient les mots : un kit, et plus de la moitié du suivant */
+  @media (max-width: 383px) {
+    .prose .kits-table {
+      min-width: calc(250% - 144px);
+    }
+  }
+
+  /* Tableaux larges : une rangée devient un bloc, chaque valeur sous le nom de sa colonne */
+  .prose :is(table.stack, .phistory),
+  .prose :is(table.stack, .phistory) :is(tbody, tr, td) {
+    display: block;
+    width: auto;
+  }
+  .prose :is(table.stack, .phistory) thead {
+    display: none;
+  }
+  .prose :is(table.stack, .phistory) tr {
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--line);
+  }
+  .prose :is(table.stack, .phistory) tr:last-child {
+    border-bottom: 0;
+  }
+  .prose :is(table.stack, .phistory) td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .prose table.stack td:empty {
+    display: none;
+  }
+  /* L'intitulé à gauche, la valeur à droite : les lignes d'une fiche se comparent d'un coup d'œil. La colonne des
+     intitulés suit le plus long (src/markdown.js) : ni trou, ni intitulé coupé. */
+  .prose table.stack {
+    --label: 116px;
+  }
+  .prose table.stack-s {
+    --label: 88px;
+  }
+  .prose table.stack-l {
+    --label: 140px;
+  }
+  .prose table.stack td + td {
+    display: flow-root;
+    margin-top: var(--sp-2);
+    padding-left: var(--label);
+  }
+  .prose table.stack td + td[data-label]::before {
+    content: attr(data-label);
+    float: left;
+    width: calc(var(--label) - var(--sp-2));
+    margin-left: calc(-1 * var(--label));
+    font-weight: 600;
+    font-size: var(--fs-small);
+    line-height: 22.5px;
+    color: var(--muted);
+  }
+  .prose table.stack td:first-child[data-label]::before {
+    content: attr(data-label) ' ';
+    color: var(--muted);
+  }
+  .prose .phistory td + td {
+    margin-top: var(--sp-1);
+  }
+  .prose .phistory :is(.pdate, td:last-child) {
+    font-size: var(--fs-small);
+  }
+  .prose .pspecs tbody th {
+    width: 42%;
+  }
+  /* Le nom de la version garde la largeur : le stock passe sous le prix */
+  .prose .pprices,
+  .prose .pprices tbody {
+    display: block;
+  }
+  .prose .pprices thead {
+    display: none;
+  }
+  .prose .pprices tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sp-4);
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--line);
+  }
+  .prose .pprices tr:last-child {
+    border-bottom: 0;
+  }
+  .prose .pprices td {
+    padding: 0;
+    border: 0;
+  }
+  .prose .pprices td:first-child {
+    grid-row: 1 / span 2;
+  }
+  .prose .pprices .num ~ td {
+    padding: 0;
+    justify-self: end;
+    font-size: var(--fs-small);
+  }
+}
+
+/* Variante à télécharger : image officielle à gauche, nom et précisions à droite */
+.pmodel {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: center;
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.pmodel + .pmodel {
+  margin-top: var(--sp-3);
+}
+.pmodel a {
+  display: block;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  background: var(--media-bg);
+}
+.pmodel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.pmodel-body {
+  display: grid;
+  gap: var(--sp-1);
+  justify-items: start;
+}
+.pmodel-body strong {
+  font: 700 var(--fs-h3) / var(--lh-snug) var(--display);
+  letter-spacing: -0.015em;
+}
+.pmodel-spec {
+  font: 500 var(--fs-micro) / 1 var(--mono);
+  color: var(--accent-text);
+}
+.pmodel-body p {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-table);
+  line-height: var(--lh-ui);
+  color: var(--muted);
+}
+.pmodel-body small {
+  font-size: var(--fs-small);
+  color: var(--faint);
+}
+@media (max-width: 520px) {
+  .pmodel {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+}

@@ -1,0 +1,2755 @@
+{
+ "fetched": "2026-12-27T13:36:08.433Z",
+ "currency": "EUR",
+ "collections": {
+  "founders-edition-parts-collection": {
+   "title": "Founders Edition Collection",
+   "desc": "",
+   "handles": [
+    "lift-segment-d",
+    "lift-segment-c",
+    "track-bunbles",
+    "lift-segment-b",
+    "joint-c",
+    "crosstie-b",
+    "joint-a",
+    "joint-b",
+    "tube-e",
+    "crosstie-c",
+    "tube-d",
+    "tube-a",
+    "joint-d",
+    "snow-gray-rail",
+    "platfrom-extension-c",
+    "platfrom-e",
+    "platfrom-d",
+    "platfrom-b",
+    "tube-c",
+    "tube-b",
+    "fundamnet",
+    "platfrom-extension-a",
+    "platfrom-c",
+    "platfrom-extension-b",
+    "joint-f",
+    "crosstie-pack-x100",
+    "chain-link-with-hook",
+    "chain-link-flat",
+    "platfrom-a",
+    "platfrom-extension-d",
+    "anthracite-track-spine"
+   ]
+  },
+  "legacy-series-expansions": {
+   "title": "Legacy Series Expansion Collection",
+   "desc": "",
+   "handles": [
+    "brake-run",
+    "new-catwalk-for-lift-hill",
+    "height-expansion-package",
+    "length-expansion",
+    "coaster-python-for-v-track-system",
+    "track-bridges-bundle",
+    "track-bundles"
+   ]
+  },
+  "legacy-series-kits": {
+   "title": "Legacy Series Kits",
+   "desc": "",
+   "handles": []
+  },
+  "legacy-series-shop": {
+   "title": "Legacy Series Shop",
+   "desc": "",
+   "handles": [
+    "tube-a-1",
+    "new-catwalk-for-lift-hill",
+    "track-bundles",
+    "length-expansion",
+    "track-bridges-bundle",
+    "height-expansion-package",
+    "crosstie-b-1",
+    "bolt-nut",
+    "rails-spine-replacement",
+    "joint-c-1",
+    "track-c",
+    "platfrom-d-1",
+    "joint-a-1",
+    "joint-f-1",
+    "platfrom-b-1",
+    "platfrom-e-1",
+    "platfrom-c-1",
+    "brake-run",
+    "lift-segment-c-chain",
+    "platfrom-a-1",
+    "feet-b-1",
+    "joint-b-1",
+    "lift-segment-c-chain-copy",
+    "lift-segment-a-chain",
+    "feet-a",
+    "fundament",
+    "feet-c",
+    "feet-d",
+    "joint-e-1"
+   ]
+  },
+  "legacy-series-spare-parts": {
+   "title": "Legacy Series Spare Parts",
+   "desc": "",
+   "handles": [
+    "tube-a-1",
+    "track-bundles",
+    "coaster-python-for-v-track-system",
+    "track-bridges-bundle",
+    "crosstie-b-1",
+    "bolt-nut",
+    "rails-spine-replacement",
+    "joint-c-1",
+    "track-c",
+    "platfrom-d-1",
+    "platfrom-e-1",
+    "platfrom-b-1",
+    "joint-f-1",
+    "joint-a-1",
+    "platfrom-c-1",
+    "platfrom-a-1",
+    "lift-segment-c-chain",
+    "lift-segment-c-chain-copy",
+    "joint-b-1",
+    "feet-b-1",
+    "lift-segment-a-chain",
+    "fundament",
+    "feet-a",
+    "feet-c",
+    "feet-d",
+    "joint-e-1"
+   ]
+  }
+ },
+ "products": [
+  {
+   "handle": "rails-spine-replacement",
+   "title": "Rails&Spine Replacement",
+   "type": "",
+   "tags": [],
+   "created": "2025-12-19T14:43:44+01:00",
+   "published": "2025-12-19T14:43:45+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Need fresh new rails and spine? \nThis item includes:\n2x Grey Rails\n1x Black Spine\nRails & Spine Replacement Swap out worn rails and spines with this essential upgrade component. Perfect for refreshing your coaster kit's structural integrity.\nWhether you're maintaining a Legacy setup or boosting performance on an existing track, this replacement keeps your ride smooth and reliable. Drop it in, tighten up, and get back to the fun—because the best coasters are the ones that keep running.",
+   "options": [
+    [
+     "Meter",
+     [
+      "2m",
+      "5m",
+      "12m",
+      "30m"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "2m",
+     "p": "4.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 0,
+     "img": null
+    },
+    {
+     "t": "5m",
+     "p": "8.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 0,
+     "img": null
+    },
+    {
+     "t": "12m",
+     "p": "20.00",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 0,
+     "img": null
+    },
+    {
+     "t": "30m",
+     "p": "29.00",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 0,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Rails.jpg?v=1766151288",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "coaster-python-for-v-track-system",
+   "title": "Python Coach (V-Track-System) Display-Track is not Included",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-22T11:52:14+01:00",
+   "published": "2025-03-22T11:52:14+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "High-performance, precision-crafted train for your MicroCoaster\nThe Python Train is the heart of every MicroCoaster build — engineered for smooth rides, high realism, and uncompromising durability. Designed and manufactured with professional-grade components, it brings miniature roller coasters to life with unmatched detail and performance.\nKey Features\n24 Precision-Machined Stainless Steel Wheels\nEach train features 6 mirror polished wheels per car, delivering ultra-smooth rolling.\nCNC-machined for perfect alignment and maximum contact.\nFront chassis with dual ball bearings\nThe first car’s front axle includes 2 high-quality ball bearings, allowing it to pivot freely and absorb tight curves.\nEnables fluid, realistic movement even through rapid transitions.\nFunctional seat belt restraints\nEvery seat features miniature seat belt restraints that can be manually opened and closed.\nAdds a realistic, interactive detail — perfect for display or adding H0 figures.\nThree-Car configuration\nThe train consists of 3 interlinked cars for a balanced ride experience.\nEach car is connected with flexible yet secure joints, mimicking real coaster dynamics.\nLow center of gravity\nCarefully weighted and engineered for maximum stability at high speeds.\nPrevents derailments and enhances realism during launches, hills, and inversions.\nPOM (Polyoxymethylene) Injection-Molded wheel assemblies\nThe base of each car is molded from high-performance POM plastic.\nOffers excellent wear resistance and structural integrity, even after hundreds of cycles.\nMagnetic compatibility\nReady for future magnetic braking and launch features in upcoming expansion packs.\nMaintenance-Friendly design\nBuilt to be modular, so parts can be swapped or upgraded as MicroCoaster evolves.\nFriction-Optimized wheel geometry\nSlightly profiled wheels minimize rolling resistance while maintaining high grip on curves.\nHand-Assembled Option\nWe offer a hand-assembled and quality-checked for flawless operation.\nPrecision alignment ensures the train glides perfectly — right out of the box.",
+   "options": [
+    [
+     "Coaches",
+     [
+      "Single coach",
+      "3 Coaches / Standart",
+      "4 Coaches",
+      "5 Coaches"
+     ]
+    ],
+    [
+     "Shipping",
+     [
+      "Assembled",
+      "Spare parts with build guide"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Single coach / Assembled",
+     "p": "139.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 50,
+     "img": null
+    },
+    {
+     "t": "Single coach / Spare parts with build guide",
+     "p": "79.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 50,
+     "img": null
+    },
+    {
+     "t": "3 Coaches / Standart / Assembled",
+     "p": "239.90",
+     "cmp": null,
+     "a": false,
+     "sku": "",
+     "g": 50,
+     "img": null
+    },
+    {
+     "t": "3 Coaches / Standart / Spare parts with build guide",
+     "p": "179.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 50,
+     "img": null
+    },
+    {
+     "t": "4 Coaches / Assembled",
+     "p": "324.90",
+     "cmp": null,
+     "a": false,
+     "sku": "",
+     "g": 50,
+     "img": null
+    },
+    {
+     "t": "4 Coaches / Spare parts with build guide",
+     "p": "234.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 50,
+     "img": null
+    },
+    {
+     "t": "5 Coaches / Assembled",
+     "p": "399.90",
+     "cmp": null,
+     "a": false,
+     "sku": "",
+     "g": 50,
+     "img": null
+    },
+    {
+     "t": "5 Coaches / Spare parts with build guide",
+     "p": "284.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 50,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1025.jpg?v=1760976009",
+     "w": 2683,
+     "h": 2683
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1029.jpg?v=1760976010",
+     "w": 3696,
+     "h": 3696
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1030.jpg?v=1760976012",
+     "w": 3663,
+     "h": 3663
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1032.jpg?v=1760976009",
+     "w": 3318,
+     "h": 3318
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1034.jpg?v=1760976010",
+     "w": 3701,
+     "h": 3701
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1038.jpg?v=1760976010",
+     "w": 3252,
+     "h": 3252
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1040.jpg?v=1760976010",
+     "w": 3364,
+     "h": 3364
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1042.jpg?v=1760976009",
+     "w": 3465,
+     "h": 3465
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1046.jpg?v=1760976009",
+     "w": 2100,
+     "h": 2100
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1052.jpg?v=1760976010",
+     "w": 3115,
+     "h": 3115
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1044.jpg?v=1760976010",
+     "w": 3215,
+     "h": 3215
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/MG_1054.jpg?v=1760976023",
+     "w": 3744,
+     "h": 3744
+    }
+   ]
+  },
+  {
+   "handle": "brake-run",
+   "title": "Brake-Run Expansion",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-16T16:29:25+01:00",
+   "published": "2025-03-18T15:11:35+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Brake-Run Expansion\nThe Friction Brake-Run Expansion gives you full control over your MicroCoaster’s deceleration. Designed for precision braking, this expansion slows down your train smoothly without abrupt stops, ensuring a realistic roller coaster experience.\nKey Features:\nAdjustable Braking Strength – Fine-tune the friction level to achieve the perfect slowdown.\nSeamless Integration – Compatible with both the Starter-Kit and Legacy-Kit for effortless installation.\nDurable, High-Quality Material – Manufactured with Nylon\nRealistic Functionality – Simulates the friction-based brake systems found in real roller coasters.\nWhether you want a controlled stop at the station or just a slight reduction in speed before a final drop, this expansion puts the power in your hands.\nIncluded in this Kit:\n1 x Brake-Run-Segment\n3 x Platform-B\n4 x Feet-A\n4 x Support-A\n4 x Support-B\n16 x Joint-A\n4 x Joint-C\n8 x M3 Bolt&Nut\n4 x Fundament",
+   "options": [
+    [
+     "Accessory ",
+     [
+      "With Catwalk",
+      "Only Brake-Run"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "With Catwalk",
+     "p": "49.90",
+     "cmp": null,
+     "a": false,
+     "sku": "",
+     "g": 100,
+     "img": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake-Run.jpg?v=1742306985"
+    },
+    {
+     "t": "Only Brake-Run",
+     "p": "44.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 100,
+     "img": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Station_solo.webp?v=1742307415"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake-Run.jpg?v=1742306985",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Station_solo.webp?v=1742307415",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Run_Catwalk_34408f54-657d-4c4e-b597-85e2fd3ace8b.webp?v=1742307401",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "height-expansion-package",
+   "title": "Height-Expansion",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-14T09:59:53+01:00",
+   "published": "2025-03-14T13:29:16+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "2 x Platform-C\n4 x Fundament\n20 x Joint-A\n4 x Joint-B\n6x Joint-C\n2 x Joint-D\n1 x Lift-Segment-B\n60 x Chain pieces (12/48)\n12 x M3 Fastener & Nut\n4 x M2 Fasteners\n2 x Feet-B\n2 x Feet-C\n4 x Support-B\n1 x Support-C\n3 x Support-D\n6 x Support-E",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "59.00",
+     "cmp": null,
+     "a": false,
+     "sku": "",
+     "g": 400,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Bonus_Height_Pack_clean_1x1_26e6b2bf-435a-4d40-9d75-862dfaea6fa6.webp?v=1742028765",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "length-expansion",
+   "title": "Length-Expansion",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-14T10:29:29+01:00",
+   "published": "2025-03-14T13:11:06+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "6 x Platform-A\n2 x Platform-B\n1 x Platform-C\n8 x Fundament\n≈ 60 x Track-A\n4 x Track-B\n4 x Track-D\n1x Track-Bridge Up-curved\n16 x M3 Fastener & Nut\nRail: 240cm\nSpine: 120cm\n2 x Feet-A\n2 x Feet-B\n2 x Feet-C\n28 x Joint-A\n4 x Joint-B\n4 x Joint-C\n2 x Support-A\n4 x Support-B\n4 x Support-C\n4 x Support-D",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "59.00",
+     "cmp": null,
+     "a": false,
+     "sku": "",
+     "g": 400,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/BonusLengthPackclean1x1_c4e4e64a-d821-479c-a9c2-5fc0008c6a70.webp?v=1742028746",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "track-bridges-bundle",
+   "title": "Track-Bridges Bundle",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T18:54:01+01:00",
+   "published": "2025-03-13T18:30:26+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Used to connect rails and spines between track extensions. If you cut the rails in half, gaps form between segments—these need to be filled with rigid connectors to ensure rail stability.\nIncludes:\n1x Up-Curved Bridge\n1x Straight-Bridge\n1x Down-Curved Bridge",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "6.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 2,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bridge-Bundle.jpg?v=1741802028",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "tube-a-1",
+   "title": "Support-Beams A / B / C / D",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T18:18:55+01:00",
+   "published": "2025-03-13T18:30:25+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Length",
+     [
+      "Support-Beam-A / 23mm",
+      "Support-Beam-B / 37mm",
+      "Support-Beam-C / 59mm",
+      "Support-Beam-D / 96mm",
+      "Support-Beam-E / 155mm"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Support-Beam-A / 23mm",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    },
+    {
+     "t": "Support-Beam-B / 37mm",
+     "p": "1.20",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    },
+    {
+     "t": "Support-Beam-C / 59mm",
+     "p": "1.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    },
+    {
+     "t": "Support-Beam-D / 96mm",
+     "p": "2.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    },
+    {
+     "t": "Support-Beam-E / 155mm",
+     "p": "4.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Support-Beams.jpg?v=1741799981",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "track-c",
+   "title": "Track-C",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T18:13:58+01:00",
+   "published": "2025-03-13T18:30:25+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "1.20",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 3,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-C.jpg?v=1741799656",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/9377240744264.png?v=1767616363",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "crosstie-b-1",
+   "title": "Track-B",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T18:08:15+01:00",
+   "published": "2025-03-13T18:30:24+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "1.20",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-B_350324d2-b140-4ab7-888a-dd7c26d24357.jpg?v=1742028181",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/9377232814408.png?v=1767616363",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-e-1",
+   "title": "Platform-D",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T18:02:48+01:00",
+   "published": "2025-03-13T18:30:23+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.50",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 2,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-D.jpg?v=1741798917",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-d-1",
+   "title": "Platform-E",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T18:01:33+01:00",
+   "published": "2025-03-13T18:30:23+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.50",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 2,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-E.jpg?v=1741799012",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-c-1",
+   "title": "Platform-C",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T18:00:28+01:00",
+   "published": "2025-03-13T18:30:22+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "4.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 19,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-C.jpg?v=1741798844",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-b-1",
+   "title": "Platform-B",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:59:31+01:00",
+   "published": "2025-03-13T18:30:22+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "3.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 17,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-B.jpg?v=1741798790",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-a-1",
+   "title": "Platform-A",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:58:28+01:00",
+   "published": "2025-03-13T18:30:21+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "3.30",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 17,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-A.jpg?v=1741798729",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "feet-d",
+   "title": "Feet-D",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:56:31+01:00",
+   "published": "2025-03-13T18:30:20+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 6,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-D.jpg?v=1741798645",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/9377226522952.webp?v=1767616356",
+     "w": 600,
+     "h": 600
+    }
+   ]
+  },
+  {
+   "handle": "feet-c",
+   "title": "Feet-C",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:55:42+01:00",
+   "published": "2025-03-13T18:30:20+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.60",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 5,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-C.jpg?v=1741798564",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/9377226031432.png?v=1767616356",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "feet-b-1",
+   "title": "Feet-B",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:48:17+01:00",
+   "published": "2025-03-13T18:30:19+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.20",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 4,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-B_aaa93a67-d23a-4b27-9222-c367c7212eca.jpg?v=1741798370",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/9377220821320.png?v=1767616356",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "feet-a",
+   "title": "Feet-A",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:44:24+01:00",
+   "published": "2025-03-13T18:30:18+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "1.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 4,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-A.jpg?v=1741797881",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/9377212301640.png?v=1767616355",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-e-1",
+   "title": "Joint-D",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:39:36+01:00",
+   "published": "2025-03-13T18:30:18+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-D.png?v=1758556736",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-c-1",
+   "title": "Joint-C",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:37:24+01:00",
+   "published": "2025-03-13T18:30:17+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-C.png?v=1741797485",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-b-1",
+   "title": "Joint-B",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:35:36+01:00",
+   "published": "2025-03-13T18:30:16+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-B.png?v=1741797378",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-a-1",
+   "title": "Joint-A",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:33:31+01:00",
+   "published": "2025-03-13T18:30:16+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": "Joint-A",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-A.png?v=1741797273",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "lift-segment-c-chain",
+   "title": "Lift-Segment-C + Chain",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:29:22+01:00",
+   "published": "2025-03-13T18:30:15+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Includes:\n1 x Lift-Segment-C\n5 x Chain-Link with Hook\n20 x Chain-Link Flat\n4 x M2x4 Screws",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "8.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 3,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-D_94ea6059-58a5-4eee-9fc9-38f83da3c44f.jpg?v=1741796982",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "lift-segment-c-chain-copy",
+   "title": "Lift-Segment-B + Chain",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:27:17+01:00",
+   "published": "2025-03-13T18:30:15+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Includes:\n1 x Lift-Segment-B\n12 x Chain-Link with Hook\n48 x Chain-Link Flat\n4x M2x4 Fasteners",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "14.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 21,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-C.jpg?v=1741796490",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "lift-segment-a-chain",
+   "title": "Lift-Segment-A + Chain",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T17:25:25+01:00",
+   "published": "2025-03-13T18:30:14+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Includes:\n1 x Lift-Segment-A\n5 x Chain-Link with Hook\n20 x Chain-Link Flat\n4 x M2x4 Screws",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "8.90",
+     "cmp": null,
+     "a": false,
+     "sku": null,
+     "g": 3,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-B_0d1a00c1-d316-47a9-986e-11b5368183a6.jpg?v=1741796758",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-f-1",
+   "title": "Joint-E",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T16:56:39+01:00",
+   "published": "2025-03-13T18:30:13+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-E.jpg?v=1758556699",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "fundament",
+   "title": "Fundament",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T16:54:58+01:00",
+   "published": "2025-03-13T18:30:12+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.40",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Fundament_310be20c-3c8a-49bc-a06a-4e94bb56a337.jpg?v=1742028213",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "track-bundles",
+   "title": "Track-Bundles",
+   "type": "",
+   "tags": [],
+   "created": "2025-03-12T16:41:22+01:00",
+   "published": "2025-03-13T18:30:11+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Rails, spine and track-A",
+   "options": [
+    [
+     "Length",
+     [
+      "400cm /  ≈ 200 Track-A",
+      "200cm / ≈ 100 Track-A"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "400cm /  ≈ 200 Track-A",
+     "p": "29.00",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 200,
+     "img": null
+    },
+    {
+     "t": "200cm / ≈ 100 Track-A",
+     "p": "19.00",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 200,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bundles_3dcaa7d1-db37-469c-88b0-3c6fd1028f19.jpg?v=1760872489",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "new-catwalk-for-lift-hill",
+   "title": "Catwalk for Lift-Hill",
+   "type": "",
+   "tags": [],
+   "created": "2025-02-01T20:27:23+01:00",
+   "published": "2025-02-01T20:27:23+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "The new Catwalk design for the lift-Hill is complete.\nIncludes:\nTop-Section-Platform with fences\nBeginning-slope steps with fences\nLong steps with fences\nShiny Metal Texture.\nGreat Quality.\nHighly detailed.",
+   "options": [
+    [
+     "Choose model or more",
+     [
+      "1 Segments // Starter-Kit",
+      "2 Segments // Legacy-Kit",
+      "3 Segments // Legacy-Plus-Kit",
+      "4 Segments",
+      "5 Segments"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "1 Segments // Starter-Kit",
+     "p": "29.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 40,
+     "img": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-Starter-Kit.webp?v=1763213925"
+    },
+    {
+     "t": "2 Segments // Legacy-Kit",
+     "p": "32.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 40,
+     "img": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-Legacy-Kit.webp?v=1763213944"
+    },
+    {
+     "t": "3 Segments // Legacy-Plus-Kit",
+     "p": "34.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 40,
+     "img": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-Legacy-Plus_c272966c-c4b3-4269-a0af-76b93b619227.webp?v=1763213984"
+    },
+    {
+     "t": "4 Segments",
+     "p": "38.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 40,
+     "img": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-4_7a516e2e-272d-491c-9229-a0fc6a4c4e35.webp?v=1763214047"
+    },
+    {
+     "t": "5 Segments",
+     "p": "39.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 40,
+     "img": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-5_c05f148c-2124-4740-b8a1-d7f736fc3f0b.webp?v=1763214059"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Catwalk-Lifthill.png?v=1738437748",
+     "w": 1761,
+     "h": 1761
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-Starter-Kit.webp?v=1763213925",
+     "w": 1104,
+     "h": 1104
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-Legacy-Kit.webp?v=1763213944",
+     "w": 1104,
+     "h": 1104
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-Legacy-Plus_c272966c-c4b3-4269-a0af-76b93b619227.webp?v=1763213984",
+     "w": 1104,
+     "h": 1104
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-4_7a516e2e-272d-491c-9229-a0fc6a4c4e35.webp?v=1763214047",
+     "w": 1104,
+     "h": 1104
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-5_c05f148c-2124-4740-b8a1-d7f736fc3f0b.webp?v=1763214059",
+     "w": 1104,
+     "h": 1104
+    }
+   ]
+  },
+  {
+   "handle": "bolt-nut",
+   "title": "Bolt & Nut Fastener M3",
+   "type": "",
+   "tags": [],
+   "created": "2024-03-02T12:40:17+01:00",
+   "published": "2025-02-01T19:59:56+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "M3x10 Bolt with Nut for Joints",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.10",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Screws.jpg?v=1741801749",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-f",
+   "title": "Joint-F",
+   "type": "",
+   "tags": [],
+   "created": "2024-02-28T09:00:13+01:00",
+   "published": "2025-02-01T19:59:56+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-F_ShopAsset.jpg?v=1709107217",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "track-bunbles",
+   "title": "Track-Bundles",
+   "type": "",
+   "tags": [],
+   "created": "2024-02-24T15:55:00+01:00",
+   "published": "2025-02-01T19:59:55+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Size",
+     [
+      "Spine: 16.4ft / Rails: 19,6ft / Crosstie-A: 500",
+      "Spine: 8.2ft / Rails 9,8ft / Crosstie-A: 250"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Spine: 16.4ft / Rails: 19,6ft / Crosstie-A: 500",
+     "p": "49.00",
+     "cmp": "59.00",
+     "a": true,
+     "sku": "",
+     "g": 200,
+     "img": null
+    },
+    {
+     "t": "Spine: 8.2ft / Rails 9,8ft / Crosstie-A: 250",
+     "p": "24.00",
+     "cmp": "34.00",
+     "a": true,
+     "sku": "",
+     "g": 200,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bundles.jpg?v=1708786503",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "lift-segment-d",
+   "title": "FE Lift-Segment-D + Chain",
+   "type": "",
+   "tags": [],
+   "created": "2024-02-20T11:58:49+01:00",
+   "published": "2025-02-01T19:59:54+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Includes:\n1 x Lift-Segment-D\n8 x Chain-Link with Hook\n16 x Chain-Link Flat\n4 x M2x4 Screws",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "8.90",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 3,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-D_ShopAsset.jpg?v=1708427470",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "lift-segment-b",
+   "title": "FE Lift-Segment-B + Chain",
+   "type": "",
+   "tags": [],
+   "created": "2024-02-20T11:57:47+01:00",
+   "published": "2025-02-01T19:59:54+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Includes:\n1 x Lift-Segment-B\n4 x Chain-Link with Hook\n8 x Chain-Link Flat\n4 x M2x4 Screws",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "3.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 3,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-B_ShopAsset.jpg?v=1708426671",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "anthracite-track-spine",
+   "title": "Anthracite Track-Spine 16,4ft / 5m",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-17T19:31:03+01:00",
+   "published": "2025-02-01T19:59:53+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "14.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 200,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Spine_ShopAsset.jpg?v=1700245866",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "snow-gray-rail",
+   "title": "2x Snow-Gray Rails 19,6ft / 6m",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-17T19:26:23+01:00",
+   "published": "2025-02-01T19:59:53+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "19.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 350,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Rail_ShopAsset.jpg?v=1700245585",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "lift-segment-c",
+   "title": "FE Lift-Segment-C + Chain",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-17T19:17:35+01:00",
+   "published": "2025-02-01T19:59:53+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "Includes:\n1 x Lift-Segment-C\n18 x Chain-Link with Hook\n36 x Chain-Link Flat\n4x M2x4 Fasteners",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "14.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 21,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-C_Chain_ShopAsset.jpg?v=1708371681",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "fundamnet",
+   "title": "Fundament",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T18:37:42+01:00",
+   "published": "2025-02-01T19:59:52+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.40",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Fundament_ShopAsset.jpg?v=1700156281",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "tube-e",
+   "title": "Tube-E",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T18:27:15+01:00",
+   "published": "2025-02-01T19:59:52+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "4.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 16,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-E_ShopAsset.jpg?v=1700155639",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "tube-d",
+   "title": "Tube-D",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T18:25:36+01:00",
+   "published": "2025-02-01T19:59:51+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 9,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-D_ShopAsset.jpg?v=1700155541",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "tube-c",
+   "title": "Tube-C",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T18:24:09+01:00",
+   "published": "2025-02-01T19:59:51+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "1.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 5,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-C_ShopAsset.jpg?v=1700155452",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "tube-b",
+   "title": "Tube-B",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T18:15:52+01:00",
+   "published": "2025-02-01T19:59:50+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "1.20",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 2,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-B_ShopAsset.jpg?v=1700155772",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "tube-a",
+   "title": "Tube-A",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T18:15:32+01:00",
+   "published": "2025-02-01T19:59:50+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.60",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-A_ShopAsset.jpg?v=1700154936",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "crosstie-c",
+   "title": "Crosstie-C",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T18:00:43+01:00",
+   "published": "2025-02-01T19:59:49+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "1.20",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 3,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_C_ShopAsset.jpg?v=1700154046",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "crosstie-b",
+   "title": "Crosstie-B",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T17:39:16+01:00",
+   "published": "2025-02-01T19:59:49+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "1.20",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_B_ShopAsset.jpg?v=1700152759",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "crosstie-pack-x100",
+   "title": "Crosstie-A-Pack X100",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T17:24:12+01:00",
+   "published": "2025-02-01T19:59:48+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "9.90",
+     "cmp": null,
+     "a": false,
+     "sku": "",
+     "g": 180,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_A_ShopAsset.jpg?v=1700151987",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-e",
+   "title": "Joint-E",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T15:37:22+01:00",
+   "published": "2025-02-01T19:59:48+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_E_ShopAsset.jpg?v=1700145446",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647341441352.png?v=1767616359",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-d",
+   "title": "Joint-D",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T15:36:57+01:00",
+   "published": "2025-02-01T19:59:48+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": false,
+     "sku": "",
+     "g": 2,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_D_ShopAsset.jpg?v=1700145420",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647341048136.png?v=1767616359",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-c",
+   "title": "Joint-C",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T15:35:47+01:00",
+   "published": "2025-02-01T19:59:47+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_C_ShopAsset.jpg?v=1700145350",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647340458312.png?v=1767616358",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-b",
+   "title": "Joint-B",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T15:33:02+01:00",
+   "published": "2025-02-01T19:59:47+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_B_ShopAsset.jpg?v=1700145185",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339606344.png?v=1767616358",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "joint-a",
+   "title": "Joint-A",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T15:31:49+01:00",
+   "published": "2025-02-01T19:59:46+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 1,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_A_ShopAsset.jpg?v=1700145968",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339180360.png?v=1767616358",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-extension-c",
+   "title": "Platform-Extension-C",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T15:00:12+01:00",
+   "published": "2025-02-01T19:59:46+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.60",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 5,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_C_ShopAsset.jpg?v=1700144284",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-extension-b",
+   "title": "Platform-Extension-B",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T14:59:04+01:00",
+   "published": "2025-02-01T19:59:45+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.20",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 4,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_B_ShopAsset.jpg?v=1700144296",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-extension-d",
+   "title": "Platform-Extension-D",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T14:58:15+01:00",
+   "published": "2025-02-01T19:59:45+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 6,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_D_ShopAsset.jpg?v=1700144347",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-extension-a",
+   "title": "Platform-Extension-A",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T14:49:55+01:00",
+   "published": "2025-02-01T19:59:44+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "1.90",
+     "cmp": null,
+     "a": false,
+     "sku": "",
+     "g": 4,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_A_ShopAsset_fb436d7e-b0c5-4b19-b609-a213fb169d43.jpg?v=1741797826",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-e",
+   "title": "Platform-E",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T14:40:49+01:00",
+   "published": "2025-02-01T19:59:44+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.50",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 2,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-E_ShopAsset.jpg?v=1700156747",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647307821384.png?v=1767616360",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-d",
+   "title": "Platform-D",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T14:39:14+01:00",
+   "published": "2025-02-01T19:59:43+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "2.50",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 2,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-D_ShopAsset.jpg?v=1700141957",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647306608968.png?v=1767616361",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-c",
+   "title": "Platform-C",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T14:12:46+01:00",
+   "published": "2025-02-01T19:59:43+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "4.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 19,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-C_ShopAsset.jpg?v=1700140368",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647277183304.png?v=1767616360",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-b",
+   "title": "Platform-B",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T14:11:12+01:00",
+   "published": "2025-02-01T19:59:42+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "3.90",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 17,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-B_ShopAsset.jpg?v=1700140275",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647276265800.png?v=1767616360",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "platfrom-a",
+   "title": "Platform-A",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T14:08:49+01:00",
+   "published": "2025-02-01T19:59:42+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "3.30",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 17,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-A_ShopAsset.jpg?v=1700140132",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647274758472.png?v=1767616360",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "chain-link-with-hook",
+   "title": "Chain-Link with Hook",
+   "type": "",
+   "tags": [],
+   "created": "2023-11-16T12:29:05+01:00",
+   "published": "2025-02-01T19:59:42+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.35",
+     "cmp": null,
+     "a": true,
+     "sku": null,
+     "g": 90,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chainlink_Hook_ShopAsset.jpg?v=1700134155",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chain-Link_8df1d4f8-2466-4603-9f77-f56011692ee7.jpg?v=1709229921",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "handle": "chain-link-flat",
+   "title": "Chain-Link Flat",
+   "type": "Rollercoaster Model",
+   "tags": [],
+   "created": "2023-11-16T12:28:48+01:00",
+   "published": "2025-02-01T19:59:41+01:00",
+   "updated": "2026-12-27T14:35:21+01:00",
+   "body": "",
+   "options": [
+    [
+     "Title",
+     [
+      "Default Title"
+     ]
+    ]
+   ],
+   "variants": [
+    {
+     "t": "Default Title",
+     "p": "0.30",
+     "cmp": null,
+     "a": true,
+     "sku": "",
+     "g": 0,
+     "img": null
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chainlink_Flat_ShopAsset.jpg?v=1700134131",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chain-Link.jpg?v=1709229854",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  }
+ ]
+}

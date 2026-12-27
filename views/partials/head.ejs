@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? title + ' · ' : '' %>MicroCoaster Docs</title>
+  <meta name="description" content="<%= description || t('site.description') %>">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:site_name" content="MicroCoaster Docs">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= title || 'MicroCoaster Docs' %>">
+  <meta property="og:description" content="<%= description || t('site.description') %>">
+  <meta property="og:image" content="<%= origin %>/img/photos/kit-1600.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <% langs.forEach((l) => { %><link rel="alternate" hreflang="<%= l.code %>" href="<%= origin %><%= l.url %>">
+  <% }) %><meta name="theme-color" content="#131416">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="<%= asset('css/docs.css') %>">
+  <link rel="stylesheet" href="<%= asset('css/bar.css') %>">
+  <link rel="stylesheet" href="<%= asset('css/catalogue.css') %>">
+  <link rel="stylesheet" href="<%= asset('css/diagrams.css') %>">
+  <link rel="icon" href="/img/emblem-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/img/emblem-192.png">
+  <script src="<%= asset('js/theme.js') %>"></script>
+  <script src="<%= asset('js/docs.js') %>" defer></script>
+  <script src="<%= asset('js/catalogue.js') %>" defer></script>
+  <script src="<%= asset('js/diagrams.js') %>" defer></script>
+</head>
+<body data-lang="<%= lang %>" data-t-copied="<%= t('md.copied') %>" data-t-copy="<%= t('md.copy') %>" data-t-close="<%= t('site.close') %>">
+<a class="skip" href="#main"><%= t('site.skip') %></a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="<%= url() %>" aria-label="MicroCoaster Docs">
+      <img class="brand-logo" src="<%= asset('img/logo.svg') %>" alt="MicroCoaster" width="243" height="18">
+      <span class="brand-tag">Docs</span>
+    </a>
+
+    <nav class="mainnav" aria-label="<%= t('nav.sections') %>">
+      <a href="<%= url('start/generations') %>" <%- /^(start|legacy|founders|zephyr)\//.test(slug) ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.products') %></span></a>
+      <a href="<%= url('parts') %>" <%- slug.startsWith('parts') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.catalogue') %></span></a>
+      <a href="<%= url('modules/overview') %>" <%- /^(modules|drive|firmware)\//.test(slug) ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.modules') %></span></a>
+      <a href="<%= url('app/getting-started') %>" <%- slug.startsWith('app/') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.app') %></span></a>
+      <a href="<%= url('help/troubleshooting') %>" <%- slug.startsWith('help/') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.help') %></span></a>
+    </nav>
+
+    <form class="searchbox" action="<%= url('search') %>" role="search">
+      <%- icon('search') %>
+      <input type="search" name="q" placeholder="<%= t('search.placeholder') %>" aria-label="<%= t('nav.search') %>" value="<%= q %>" maxlength="100" autocomplete="off">
+      <kbd>/</kbd>
+    </form>
+
+    <div class="topbar-end">
+      <a class="iconbtn show-s" href="<%= url('search') %>" aria-label="<%= t('nav.search') %>"><%- icon('search') %></a>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="<%= t('site.theme') %>" title="<%= t('site.theme') %>">
+        <%- icon('sun', 'when-dark') %><%- icon('moon', 'when-light') %>
+      </button>
+      <details class="menu langpick" data-menu>
+        <summary class="langpick-btn" aria-label="<%= lang.toUpperCase() %>, <%= t('site.language') %>" title="<%= t('site.language') %>"><%- icon('globe') %><span><%= lang.toUpperCase() %></span></summary>
+        <div class="menu-pop langpick-pop">
+          <p class="langpick-title"><%= t('site.language') %></p>
+          <% langs.forEach((l) => { %><a href="<%= l.url %>" lang="<%= l.code %>" hreflang="<%= l.code %>" class="<%= lang === l.code ? 'on' : '' %>"<%- lang === l.code ? ' aria-current="true"' : '' %>><span class="langpick-code"><%= l.code.toUpperCase() %></span><span class="langpick-name"><%= l.name %></span></a><% }) %>
+        </div>
+      </details>
+      <a class="btn btn-accent btn-sm" href="<%= links.forum %>" rel="noopener"><%= t('nav.forum') %></a>
+    </div>
+  </div>
+</header>
+

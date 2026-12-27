@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<main id="main" class="plain lost">
+  <p class="kicker">404</p>
+  <h1><%= t('error.title') %></h1>
+  <p class="plain-note"><%= t('error.text') %></p>
+  <form class="bigsearch" action="<%= url('search') %>" role="search">
+    <%- icon('search') %>
+    <input type="search" name="q" placeholder="<%= t('search.placeholder') %>" aria-label="<%= t('nav.search') %>" maxlength="100">
+    <button class="btn"><span><%= t('nav.search') %></span><%- icon('arrow-right') %></button>
+  </form>
+  <a class="btn btn-ghost btn-lg" href="<%= url() %>"><%- icon('arrow-left') %><%= t('error.back') %></a>
+  <h2 class="goto-title"><%= t('search.start') %></h2>
+  <ul class="goto">
+    <% shortcuts.forEach((s) => { %><li><a href="<%= url(s.slug) %>"><span class="goto-icon"><%- icon(s.icon) %></span><span><strong><%= s.title %></strong><small><%= s.text %></small></span><%- icon('arrow-right') %></a></li><% }) %>
+  </ul>
+</main>
+<%- include('partials/foot') %>

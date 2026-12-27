@@ -1,0 +1,109 @@
+<%- include('partials/head', { withSidebar: true }) %>
+<%
+  // Une vue ouverte depuis le menu latéral porte le nom de son entrée ; assets/js/catalogue.js le retire si on change les filtres.
+  const preset = slug === 'parts' ? null : sections.find((s) => s.id === 'parts').pages.find((p) => p.slug === slug);
+  const FAMILIES = [
+    ['fam_kits', ['kit', 'train', 'display']],
+    ['fam_exp', ['expansion', 'bundle', 'catwalk']],
+    ['fam_structure', ['support', 'joint', 'fastener']],
+    ['fam_base', ['platform', 'foot', 'base']],
+    ['fam_track', ['track', 'rail']],
+    ['fam_lift', ['lift', 'chain']],
+  ];
+  const known = FAMILIES.flatMap((f) => f[1]);
+  const rest = cat.typeOrder.filter((ty) => !known.includes(ty));
+  if (rest.length) FAMILIES.push(['g_part', rest]);
+  // Même règle que le filtre immédiat de assets/js/catalogue.js : nom, autre nom et type, sans accents ni casse.
+  const fold = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u2019/g, "'").toLowerCase();
+  const match = (i) =>
+    (!filters.edition || i.edition === filters.edition) &&
+    (!filters.group.length || filters.group.includes(i.group)) &&
+    (!filters.type || i.type === filters.type) &&
+    (!filters.avail || (i.availability === 'partial' ? 'available' : i.availability) === filters.avail) &&
+    (!filters.q || fold(i.name + ' ' + (i.alias || '') + ' ' + tr(cat.types[i.type])).includes(fold(filters.q)));
+  const shown = cat.items.filter(match);
+  const families = FAMILIES.map(([key, types]) => {
+    const all = cat.items.filter((i) => types.includes(i.type)).sort((a, b) => types.indexOf(a.type) - types.indexOf(b.type));
+    return { id: key.replace(/^.*_/, ''), name: t('parts.' + key), all, count: all.filter(match).length };
+  }).filter((f) => f.all.length);
+  // Une vue du menu qui n'a qu'une famille : le titre de la page la nomme déjà.
+  const solo = Boolean(preset) && families.filter((f) => f.count).length === 1;
+  // Sur téléphone, les listes s'ouvrent si un filtre est posé, sauf dans une vue du menu : son titre le dit déjà.
+  const narrowed = !preset && Boolean(filters.edition || filters.group.length || filters.type || filters.avail);
+%>
+<div class="shell">
+  <%- include('partials/sidebar') %>
+  <main id="main" class="doc doc-wide">
+    <div class="docbar">
+      <button type="button" data-nav-toggle aria-expanded="false" aria-controls="side"><%- icon('menu') %><%= t('site.menu') %></button>
+      <span><%= t('parts.nav') %></span>
+      <details class="menu doctoc" data-menu>
+        <summary><%= t('nav.on_this_page') %><%- icon('chevron-down') %></summary>
+        <ul class="menu-pop">
+          <% families.forEach((f) => { %><li data-pjump="<%= f.id %>"<%- f.count ? '' : ' hidden' %>><a href="#<%= f.id %>"><%= f.name %><i><%= f.count %></i></a></li><% }) %>
+        </ul>
+      </details>
+    </div>
+    <header class="doc-head">
+      <p class="crumbs"><a href="<%= url() %>"><%= t('nav.home') %></a><%- icon('chevron-right') %><% if (preset) { %><a href="<%= url('parts') %>"><%= t('parts.nav') %></a><%- icon('chevron-right') %><span data-ptitle="<%= t('parts.all') %>"><%= preset.nav %></span><% } else { %><span><%= t('parts.nav') %></span><% } %></p>
+      <% if (preset) { %><h1 data-ptitle="<%= t('parts.title') %>"><%= preset.nav %></h1><% } else { %><h1><%= t('parts.title') %></h1>
+      <p class="lede"><%= t('parts.lede') %></p><% } %>
+    </header>
+
+    <div class="pindex">
+    <form class="pfilter" action="<%= url('parts') %>" method="get" data-pfilter>
+      <label class="pfilter-search"><span><%= t('parts.name') %></span><%- icon('search') %><input type="search" name="q" value="<%= filters.q %>" placeholder="<%= t('parts.search') %>" maxlength="60" autocomplete="off"></label>
+      <button class="pfilter-toggle" type="button" data-pfilter-toggle aria-controls="pfilter-more" aria-expanded="<%= narrowed %>"><%- icon('sliders-horizontal') %><%= t('parts.filters') %><%- icon('chevron-down') %></button>
+      <div class="pfilter-more<%= narrowed ? ' is-open' : '' %>" id="pfilter-more">
+      <label><span><%= t('parts.edition') %></span>
+        <select name="edition">
+          <option value=""><%= t('parts.any') %></option>
+          <option value="founders"<%= filters.edition === 'founders' ? ' selected' : '' %>><%= t('parts.founders') %></option>
+          <option value="collector"<%= filters.edition === 'collector' ? ' selected' : '' %>><%= t('parts.collector') %></option>
+          <option value="legacy"<%= filters.edition === 'legacy' ? ' selected' : '' %>><%= t('parts.legacy') %></option>
+        </select>
+      </label>
+      <label><span><%= t('parts.group') %></span>
+        <select name="group">
+          <option value=""><%= t('parts.any') %></option>
+          <% ['part', 'expansion', 'train', 'kit'].forEach((g) => { %><option value="<%= g %>"<%= filters.group.length === 1 && filters.group[0] === g ? ' selected' : '' %>><%= t('parts.g_' + g) %></option><% }) %>
+          <option value="kit,train"<%= filters.group.length === 2 && filters.group.includes('kit') && filters.group.includes('train') ? ' selected' : '' %>><%= t('parts.nav_kits') %></option>
+        </select>
+      </label>
+      <label><span><%= t('parts.type') %></span>
+        <select name="type">
+          <option value=""><%= t('parts.any') %></option>
+          <% cat.typeOrder.forEach((ty) => { %><option value="<%= ty %>"<%= filters.type === ty ? ' selected' : '' %>><%= tr(cat.types[ty]) %></option><% }) %>
+        </select>
+      </label>
+      <label><span><%= t('parts.avail') %></span>
+        <select name="avail">
+          <option value=""><%= t('parts.any') %></option>
+          <% ['available', 'soldout', 'retired', 'kitonly'].forEach((a) => { %><option value="<%= a %>"<%= filters.avail === a ? ' selected' : '' %>><%= t('parts.a_' + a) %></option><% }) %>
+        </select>
+      </label>
+      </div>
+      <noscript><button class="btn btn-sm" type="submit"><%= t('nav.search') %></button></noscript>
+      <p class="pfilter-count" role="status"><b data-pcount><%= shown.length %></b> <span data-pcount-noun data-one="<%= t('parts.count_one') %>" data-many="<%= t('parts.count') %>"><%= t(shown.length === 1 ? 'parts.count_one' : 'parts.count') %></span> <a href="<%= url('parts') %>" data-preset<%= shown.length === cat.items.length ? ' hidden' : '' %>><%= t('parts.reset') %></a></p>
+    </form>
+
+    <nav class="pjump" aria-label="<%= t('nav.on_this_page') %>">
+      <% families.forEach((f) => { %><a href="#<%= f.id %>" data-pjump="<%= f.id %>"<%- f.count ? '' : ' hidden' %>><%= f.name %> <i><%= f.count %></i></a><% }) %>
+    </nav>
+    </div>
+
+    <p class="pempty" data-pempty<%= shown.length ? ' hidden' : '' %>><%= t('parts.none') %></p>
+    <% families.forEach((f) => { %>
+      <section class="pgroup" id="<%= f.id %>" data-pgroup<%= f.count ? '' : ' hidden' %>>
+        <h2<%- solo && f.count ? ' class="sr-only" data-psolo' : '' %>><span><%= f.name %></span> <i data-pgroup-count><%= f.count %></i></h2>
+        <div class="pgrid">
+          <% f.all.forEach((item) => { %><%- include('partials/partcard', { item }).replace('data-part', match(item) ? 'data-part' : 'data-part hidden') %><% }) %>
+        </div>
+      </section>
+    <% }) %>
+
+    <p class="pnote"><%= t('parts.priced') %> <time datetime="<%= cat.meta.priced %>"><%= day(cat.meta.priced) %></time>, <%= t('parts.priced2') %> <%= t('parts.credit') %>.</p>
+  </main>
+  <%- include('partials/footer') %>
+</div>
+<%- include('partials/foot', { footerInside: true }) %>

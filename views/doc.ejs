@@ -1,0 +1,85 @@
+<%- include('partials/head', { withSidebar: true }) %>
+<div class="shell">
+  <%- include('partials/sidebar') %>
+
+  <main id="main" class="doc">
+    <div class="docbar">
+      <button type="button" data-nav-toggle aria-expanded="false" aria-controls="side"><%- icon('menu') %><%= t('site.menu') %></button>
+      <span><%= sections.find((s) => s.id === page.section).short %></span>
+      <% if (page.toc.length > 1) { %>
+        <details class="menu doctoc" data-menu>
+          <summary><%= t('nav.on_this_page') %><%- icon('chevron-down') %></summary>
+          <ul class="menu-pop" data-toc>
+            <% page.toc.forEach((h) => { %><li class="toc-<%= h.level %>"><a href="#<%= h.id %>"><%= h.text %></a></li><% }) %>
+          </ul>
+        </details>
+      <% } %>
+    </div>
+    <article>
+      <header class="doc-head">
+        <p class="crumbs"><a href="<%= url() %>"><%= t('nav.home') %></a><%- icon('chevron-right') %><span><%= sections.find((s) => s.id === page.section).title %></span></p>
+        <h1><%= page.title %></h1>
+        <% if (page.description) { %><p class="lede"><%= page.description %></p><% } %>
+        <% if (page.status || page.updated) { %>
+          <p class="doc-meta">
+            <% if (page.status) { %><span class="pill pill-<%= page.status %>"><%= t('status.' + page.status) %></span><% } %>
+            <% if (page.updated) { %><span><%= t('doc.updated') %> <time datetime="<%= page.updated %>"><%= day(page.updated) %></time></span><% } %>
+          </p>
+        <% } %>
+      </header>
+      <% if (page.fallback) { %><p class="callout callout-note"><%= t('doc.fallback') %></p><% } %>
+      <% if (page.photo && page.photo.startsWith('cat:')) { %><div class="doc-photo<%= photoFrame(page.photo) %>"><img src="/img/catalogue/<%= page.photo.slice(4) %>.webp" alt="" width="1600" height="1600"></div><% } else if (page.photo) { %><div class="doc-photo<%= photoFrame(page.photo) %>"><%- photo(page.photo, { sizes: '(max-width: 900px) 117vw, 880px', lazy: false }) %></div><% } %>
+
+      <div class="prose<%= page.even ? ' prose-even' : '' %>">
+        <%- page.html %>
+      </div>
+    </article>
+
+    <%
+      // « Cette étape » n'a de sens que dans un manuel ; ailleurs la question porte sur la page.
+      const helpTitle = t(page.slug.startsWith('legacy/manual-') ? 'doc.help_title' : 'doc.help_title_page');
+    %>
+    <section class="helpcards" aria-label="<%= helpTitle %>">
+      <a class="helpcard helpcard-forum" href="<%= forumUrl(page.forum) %>" rel="noopener">
+        <span class="helpcard-icon"><%- icon('messages-square') %></span>
+        <span class="helpcard-body">
+          <strong><%= helpTitle %></strong>
+          <span><%= t('doc.help_text') %></span>
+          <span class="helpcard-go"><%= t('doc.help_forum') %> <b><%= forumName(page.forum) %></b>&nbsp;<%- icon('arrow-up-right') %></span>
+        </span>
+      </a>
+      <% if (page.slug !== 'help/support') { %><a class="helpcard" href="<%= url('help/support') %>">
+        <span class="helpcard-icon"><%- icon('shield-check') %></span>
+        <span class="helpcard-body">
+          <strong><%= t('doc.help_support_title') %></strong>
+          <span><%= t('doc.help_support_text') %></span>
+          <span class="helpcard-go"><%= t('doc.help_support') %>&nbsp;<%- icon('arrow-right') %></span>
+        </span>
+      </a><% } %>
+    </section>
+
+    <%
+      // Hors du menu, le nom court d'une page ne suffit pas : on écrit son titre, et sa rubrique quand on en change.
+      const rubric = (p) => {
+        const name = sections.find((s) => s.id === p.section).title;
+        return p.section === page.section || p.title.includes(name) ? '' : ' · ' + name;
+      };
+    %>
+    <nav class="pager" aria-label="<%= t('nav.previous') %> / <%= t('nav.next') %>">
+      <% if (previous) { %><a class="pager-prev" href="<%= url(previous.slug) %>"><%- icon('arrow-left') %><span><small><%= t('nav.previous') %><%= rubric(previous) %></small><b><%= previous.title %></b></span></a><% } %>
+      <% if (following) { %><a class="pager-next" href="<%= url(following.slug) %>"><span><small><%= t('nav.next') %><%= rubric(following) %></small><b><%= following.title %></b></span><%- icon('arrow-right') %></a><% } %>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="<%= t('nav.on_this_page') %>">
+    <% if (page.toc.length > 1) { %>
+      <p class="toc-title"><%= t('nav.on_this_page') %></p>
+      <ul data-toc>
+        <% page.toc.forEach((h) => { %><li class="toc-<%= h.level %>"><a href="#<%= h.id %>"><%= h.text %></a></li><% }) %>
+      </ul>
+    <% } %>
+  </aside>
+  <%- include('partials/footer') %>
+</div>
+<dialog class="zoom" data-zoom-box><img alt=""></dialog>
+<%- include('partials/foot', { footerInside: true }) %>

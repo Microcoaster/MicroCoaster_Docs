@@ -1,0 +1,162 @@
+{
+"support-a": [
+481,
+396
+],
+"support-b": [
+640,
+482
+],
+"support-c": [
+640,
+447
+],
+"support-d": [
+640,
+420
+],
+"support-e": [
+640,
+402
+],
+"joint-a": [
+234,
+382
+],
+"joint-b": [
+371,
+360
+],
+"joint-c": [
+303,
+430
+],
+"joint-e": [
+358,
+455
+],
+"joint-f": [
+387,
+349
+],
+"platform-a": [
+640,
+412
+],
+"platform-b": [
+640,
+402
+],
+"platform-c": [
+640,
+391
+],
+"platform-d": [
+608,
+472
+],
+"platform-e": [
+554,
+438
+],
+"platform-ext-a": [
+640,
+403
+],
+"platform-ext-b": [
+640,
+396
+],
+"platform-ext-c": [
+640,
+390
+],
+"platform-ext-d": [
+640,
+384
+],
+"crosstie-a": [
+320,
+281
+],
+"crosstie-b": [
+321,
+304
+],
+"crosstie-c": [
+320,
+399
+],
+"crosstie-clib": [
+419,
+364
+],
+"lift-segment-b": [
+627,
+640
+],
+"lift-segment-c": [
+640,
+429
+],
+"lift-segment-d": [
+640,
+625
+],
+"lift-segment-e": [
+312,
+370
+],
+"m2": [
+640,
+519
+],
+"razor": [
+640,
+427
+],
+"fundament": [
+720,
+624
+],
+"l-segment": [
+720,
+650
+],
+"catwalk-link": [
+449,
+720
+],
+"brake-run": [
+720,
+454
+],
+"track-bridge": [
+720,
+609
+],
+"rail": [
+720,
+446
+],
+"spine": [
+720,
+432
+],
+"imbuss": [
+720,
+698
+],
+"super-glue": [
+720,
+687
+],
+"cut-rail": [
+720,
+361
+],
+"chain-howto": [
+720,
+29
+]
+}

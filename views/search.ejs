@@ -1,0 +1,38 @@
+<%- include('partials/head') %>
+<% const quoted = lang === 'fr' ? '«\u00a0' + q + '\u00a0»' : '“' + q + '”'; %>
+<main id="main" class="plain">
+  <h1><%= t('search.title') %></h1>
+  <form class="bigsearch" action="<%= url('search') %>" role="search">
+    <%- icon('search') %>
+    <input type="search" name="q" value="<%= q %>" placeholder="<%= t('search.placeholder') %>" aria-label="<%= t('nav.search') %>" maxlength="100"<%= q ? '' : ' autofocus' %>>
+    <button class="btn"><span><%= t('nav.search') %></span><%- icon('arrow-right') %></button>
+  </form>
+  <% if (!q) { %><p class="plain-note"><%= t('search.empty') %></p><% } %>
+  <% if (results.length) { %>
+    <p class="plain-count"><%= total %> <%= t(total === 1 ? 'search.count_one' : 'search.count') %> <%= quoted %>. <% if (total > results.length) { %><%= t('search.count_cut') %><% } %></p>
+    <ul class="results">
+      <% results.forEach((r) => { %>
+        <li>
+          <span class="results-media"><% if (r.thumb) { %><img src="<%= r.thumb %>" alt="" width="48" height="48" loading="lazy" data-tone="<%= r.tone %>"><% } else { %><%- icon(r.icon) %><% } %></span>
+          <div class="results-head">
+            <h2><a class="results-title" href="<%= r.url %>"><%- r.titleHtml %><% if (r.heading || r.edition) { %> <span><i class="sep">·</i> <% if (r.heading) { %><%- r.headingHtml %><% } else { %><%= r.edition %><% } %></span><% } %></a></h2>
+            <small><%= r.section %></small>
+          </div>
+          <p><%- r.excerpt %></p>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <% if (q) { %>
+      <div class="empty">
+        <h2><%= t('search.none') %> <%= quoted %></h2>
+        <p><%= t('search.none_help') %> <a class="ext" href="<%= links.forum %>" rel="noopener"><%= t('nav.forum').toLowerCase() %></a>.</p>
+      </div>
+    <% } %>
+    <h2 class="goto-title"><%= t('search.start') %></h2>
+    <ul class="goto">
+      <% shortcuts.forEach((s) => { %><li><a href="<%= url(s.slug) %>"><span class="goto-icon"><%- icon(s.icon) %></span><span><strong><%= s.title %></strong><small><%= s.text %></small></span><%- icon('arrow-right') %></a></li><% }) %>
+    </ul>
+  <% } %>
+</main>
+<%- include('partials/foot') %>

@@ -1,0 +1,570 @@
+'use strict';
+
+const MarkdownIt = require('markdown-it');
+const fs = require('fs');
+const path = require('path');
+const { icon, photo, esc } = require('./view');
+const catalogue = require('./catalogue');
+const diagrams = require('./diagrams');
+const { typo } = require('./typo');
+
+// Dimensions des planches du manuel, relevées à la conversion.
+const PLATES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'img', 'manual', 'manifest.json'), 'utf8'));
+
+/* Le contenu est écrit par l'équipe, pas par les visiteurs : le HTML y est
+   permis. Trois ajouts au Markdown courant :
+
+   :::note Titre facultatif      encarts : note, tip, warning, danger, todo
+   texte
+   :::
+
+   :::steps                      liste numérotée présentée en étapes
+   1. ...
+   :::
+
+   ![légende](photo:nom)         photo de la marque, servie en AVIF et WebP
+
+   Et le catalogue des pièces (data/catalogue.json) :
+
+   [Joint-A](part:legacy-joint-a)   lien vers une fiche, avec sa vignette
+   :::parts                         liste illustrée : `quantité identifiant libellé facultatif`
+   8 legacy-joint-a
+   :::
+   ::cards id id id                 grille de cartes
+   ::kitstep 3                      pièces d'une étape du manuel du Legacy Kit
+   ::kits                           tableau comparatif des kits
+   ::gallery id 1,4 | légende       images d'une fiche, légende facultative
+   ::shots a b | alternative | légende   vues larges hors fiche, légende facultative
+   ::diagram nom                    schéma légendé (src/diagrams.js)
+*/
+
+const CALLOUTS = {
+  note: 'info',
+  tip: 'lightbulb',
+  warning: 'triangle-alert',
+  danger: 'octagon-alert',
+  todo: 'circle-dashed',
+};
+
+const slugify = (text) =>
+  String(text)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'section';
+
+/** Nom d'un lien d'agrandissement : l'action, puis ce que montre l'image. `alt` est déjà échappé. */
+const zoomLabel = (labels, alt) => `${esc(labels.zoom)}${alt ? `${labels.lang === 'fr' ? '\u00a0: ' : ': '}${alt}` : ''}`;
+
+/** Vignette d'une pièce : une case au fond commun, et l'image que `data-tone` y accorde (voir catalogue.css). */
+function thumb(item, size, label) {
+  const c = catalogue.cover(item, label);
+  return `<span class="pthumb"><img src="${catalogue.src(c, true)}" alt="" width="${size}" height="${size}" loading="lazy" data-tone="${c.tone}"></span>`;
+}
+
+/**
+ * Classe d'un tableau empilable. Sur téléphone, chaque valeur suit le nom de sa colonne : la place réservée à ces noms
+ * dépend du plus long, sauf celui de la première colonne, qui ne s'affiche pas (voir catalogue.css).
+ */
+function stackClass(heads) {
+  const longest = Math.max(...heads.slice(1).map((h) => h.length));
+  return `stack${longest <= 12 ? ' stack-s' : longest > 15 ? ' stack-l' : ''}`;
+}
+
+/** Coloration du JSON côté serveur : clés, chaînes, nombres et mots réservés. Aucun script dans la page. */
+function paintJson(source) {
+  const token = /("(?:\\.|[^"\\\n])*")(\s*:)?|\/\/[^\n]*|\b(?:true|false|null)\b|-?\b\d+(?:\.\d+)?\b/g;
+  let html = '';
+  let at = 0;
+  for (const m of source.matchAll(token)) {
+    const kind = m[2] !== undefined ? 'key' : m[1] !== undefined ? 'str' : m[0].startsWith('//') ? 'note' : 'num';
+    html += `${esc(source.slice(at, m.index))}<span class="tk-${kind}">${esc(m[1] || m[0])}</span>${m[2] || ''}`;
+    at = m.index + m[0].length;
+  }
+  return html + esc(source.slice(at));
+}
+
+function build(labels) {
+  const md = new MarkdownIt({ html: true, linkify: true, typographer: false });
+
+  // Liens externes : nouvel onglet, sans fuite du référent.
+  const linkOpen = md.renderer.rules.link_open || ((tokens, i, opts, env, self) => self.renderToken(tokens, i, opts));
+  md.renderer.rules.link_open = (tokens, i, opts, env, self) => {
+    const href = tokens[i].attrGet('href') || '';
+    // Liens internes écrits sans préfixe de langue : `/legacy/parts` devient `/fr/legacy/parts`.
+    if (labels.prefix && href.startsWith('/') && !href.startsWith(`${labels.prefix}/`) && !/^\/(img|css|js|fonts)\//.test(href)) {
+      tokens[i].attrSet('href', labels.prefix + href);
+    }
+    // `forum:tickets/new` pointe vers le forum, dont l'adresse dépend de l'environnement.
+    if (href.startsWith('forum:')) {
+      tokens[i].attrSet('href', `${labels.forum}/${href.slice(6).replace(/^\/+/, '')}`);
+      tokens[i].attrSet('rel', 'noopener');
+      tokens[i].attrSet('class', 'ext');
+    }
+    if (/^https?:\/\//.test(href)) {
+      tokens[i].attrSet('rel', 'noopener');
+      tokens[i].attrSet('class', 'ext');
+    }
+    // `part:identifiant` : lien vers la fiche de la pièce, précédé de sa vignette.
+    if (href.startsWith('part:')) {
+      const item = labels.cat.byId.get(href.slice(5));
+      if (!item) return linkOpen(tokens, i, opts, env, self);
+      tokens[i].attrSet('href', `${labels.prefix}/parts/${item.id}`);
+      tokens[i].attrSet('class', 'partlink');
+      return `${linkOpen(tokens, i, opts, env, self)}${thumb(item, 22)}`;
+    }
+    return linkOpen(tokens, i, opts, env, self);
+  };
+
+  // Un tableau écrit `| | |` n'a pas d'en-tête : on retire la ligne vide et on le marque « clé / valeur ».
+  md.core.ruler.push('keyvalue_tables', (state) => {
+    const tokens = state.tokens;
+    for (let i = 0; i < tokens.length; i++) {
+      if (tokens[i].type !== 'thead_open') continue;
+      const end = tokens.findIndex((t, n) => n > i && t.type === 'thead_close');
+      const empty = tokens.slice(i, end).every((t) => t.type !== 'inline' || !t.content.trim());
+      if (!empty) continue;
+      tokens.splice(i, end - i + 1);
+      for (let n = i - 1; n >= 0; n--) {
+        if (tokens[n].type === 'table_open') {
+          tokens[n].meta = { ...tokens[n].meta, keyvalue: true };
+          break;
+        }
+      }
+    }
+  });
+
+  // Typographie de la langue, sur le texte courant seulement (jamais le code).
+  md.core.ruler.push('typo', (state) => {
+    for (const block of state.tokens) {
+      if (block.type !== 'inline') continue;
+      for (const token of block.children) if (token.type === 'text') token.content = typo(labels.lang, token.content);
+    }
+  });
+
+  // Tableaux de trois colonnes ou plus : chaque cellule porte le nom de sa colonne, pour s'empiler sur téléphone.
+  // La première sert de titre à la fiche : elle ne porte ce nom que si elle n'est qu'un nombre (une broche, par exemple).
+  md.core.ruler.push('stacked_tables', (state) => {
+    let heads = null;
+    let table = null;
+    let column = 0;
+    state.tokens.forEach((token, i) => {
+      const text = () => state.tokens[i + 1].children.filter((t) => t.type === 'text' || t.type === 'code_inline').map((t) => t.content).join('');
+      if (token.type === 'table_open') {
+        table = token;
+        heads = [];
+      } else if (token.type === 'th_open') {
+        token.attrSet('scope', 'col');
+        heads.push(text());
+      } else if (token.type === 'tr_open') column = 0;
+      else if (token.type === 'td_open') {
+        if (heads.length > 2) {
+          table.meta = { ...table.meta, stack: stackClass(heads) };
+          if (heads[column] && (column || /^\d+$/.test(text()))) token.attrSet('data-label', heads[column]);
+          const cell = state.tokens[i + 1].children;
+          // Un nom de page ou de module seul dans sa case ne se coupe pas en deux.
+          if (cell.length === 3 && cell[0].type === 'link_open' && text().length <= 24) token.attrSet('class', 'solo');
+          if (!column) markSource(cell, state.Token);
+        }
+        column += 1;
+      }
+    });
+  });
+
+  // « (owners) » à la fin d'un sujet dit d'où vient la ligne : une mention sous le sujet, pas une partie de son nom.
+  function markSource(cell, Token) {
+    const last = cell[cell.length - 1];
+    const m = last && last.type === 'text' && last.content.match(/^(.*\S) \((owners|propriétaires)\)$/);
+    if (!m) return;
+    last.content = `${m[1]} `;
+    const note = new Token('html_inline', '', 0);
+    note.content = `<span class="src">${m[2] === 'owners' ? 'Reported by owners' : 'Signalé par des propriétaires'}</span>`;
+    cell.push(note);
+  }
+
+  // Titres : ancre stable, et relevé pour le sommaire de la page.
+  md.renderer.rules.heading_open = (tokens, i, opts, env, self) => {
+    const level = Number(tokens[i].tag.slice(1));
+    if (level === 2 || level === 3) {
+      const text = tokens[i + 1].children.filter((t) => t.type === 'text' || t.type === 'code_inline').map((t) => t.content).join('');
+      let id = slugify(text);
+      env.ids = env.ids || new Set();
+      for (let n = 2; env.ids.has(id); n++) id = `${slugify(text)}-${n}`;
+      env.ids.add(id);
+      tokens[i].attrSet('id', id);
+      env.toc = env.toc || [];
+      env.toc.push({ level, id, text });
+    }
+    return self.renderToken(tokens, i, opts);
+  };
+
+  // Tableaux : défilement horizontal sur petit écran.
+  md.renderer.rules.table_open = (tokens, i) => {
+    const { keyvalue, stack } = tokens[i].meta || {};
+    return `<div class="table-wrap"><table${keyvalue ? ' class="kv"' : stack ? ` class="${stack}"` : ''}>`;
+  };
+  md.renderer.rules.table_close = () => '</table></div>';
+
+  // Images : `photo:nom` pour une photo de la marque.
+  md.renderer.rules.image = (tokens, i) => {
+    const src = tokens[i].attrGet('src') || '';
+    const alt = tokens[i].content || '';
+    if (src.startsWith('photo:')) {
+      const pic = photo(src.slice(6), { alt, sizes: '(max-width: 900px) 100vw, 820px' });
+      return `<figure class="figure">${pic}${alt ? `<figcaption>${esc(typo(labels.lang, alt))}</figcaption>` : ''}</figure>`;
+    }
+    // `manual:legacy/07` : une planche du manuel officiel, agrandie au clic.
+    if (src.startsWith('manual:')) {
+      const base = `/img/manual/${src.slice(7)}`;
+      const [pw, ph] = PLATES[src.slice(7)] || [1680, 1198];
+      return (
+        `<figure class="figure plate"><a href="${base}-1680.webp" data-zoom aria-label="${zoomLabel(labels, esc(alt))}">` +
+        `<img src="${base}-840.webp" srcset="${base}-840.webp ${pw / 2}w, ${base}-1680.webp ${pw}w" sizes="(max-width: 900px) 100vw, 820px" ` +
+        `alt="${esc(alt)}" width="${pw}" height="${ph}" loading="lazy" decoding="async"><span class="plate-zoom">${icon('maximize-2')}</span></a>` +
+        `${alt ? `<figcaption>${esc(typo(labels.lang, alt))}</figcaption>` : ''}</figure>`
+      );
+    }
+    return `<figure class="figure"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">${alt ? `<figcaption>${esc(typo(labels.lang, alt))}</figcaption>` : ''}</figure>`;
+  };
+
+  // Blocs de code : étiquette de langage et bouton de copie.
+  md.renderer.rules.fence = (tokens, i) => {
+    const lang = (tokens[i].info || '').trim().split(/\s+/)[0];
+    return (
+      `<div class="code"><div class="code-bar"><span>${esc(lang || 'text')}</span>` +
+      `<button type="button" class="code-copy" data-copy>${icon('copy')}<span>${esc(labels.copy)}</span></button></div>` +
+      `<pre><code>${lang === 'json' ? paintJson(tokens[i].content) : esc(tokens[i].content)}</code></pre></div>`
+    );
+  };
+
+  return md;
+}
+
+/* ---------- Catalogue : morceaux de HTML insérés dans les pages ---------- */
+
+/** Texte du catalogue dans la langue de la page : une chaîne commune aux deux langues, ou une paire { en, fr }. */
+const pair = (labels, value) => typo(labels.lang, typeof value === 'string' ? value : value ? value[labels.lang] || value.en || '' : '');
+
+function partLine(labels, line) {
+  const part = line.part ? labels.cat.byId.get(line.part) : null;
+  const { label, qty: count } = catalogue.about(line);
+  const name = catalogue.refs(label || (part ? part.name : ''));
+  const qty = count ? `<b>${esc(count)} ×</b>` : '';
+  if (!part) return `<li><span class="plist-plain"><span class="pthumb pthumb-none">${icon('image-off')}</span>${qty}<span>${name}</span></span></li>`;
+  return `<li><a href="${labels.prefix}/parts/${part.id}">${thumb(part, 56, label)}${qty}<span>${name}</span></a></li>`;
+}
+const partList = (labels, lines) => `<ul class="plist">${lines.map((l) => partLine(labels, l)).join('')}</ul>`;
+
+/** `solo` : la grille ne montre qu'une édition, déjà nommée par la page ; le surtitre ne garde que la famille. */
+function partCard(labels, item, solo) {
+  const c = catalogue.cover(item);
+  const type = esc(pair(labels, labels.cat.types[item.type]));
+  const short = solo ? null : labels.cat.typesShort[item.type];
+  const family = short ? `<span class="pcard-type">${type}</span><span class="pcard-type-s">${esc(pair(labels, short))}</span>` : type;
+  const price = item.from === null ? '' : `<span class="pcard-price">${item.to !== item.from ? `<small>${esc(labels.parts.from)}</small> ` : ''}${catalogue.money(labels.lang, item.from, labels.cat.meta.currency)}</span>`;
+  return (
+    `<a class="pcard" data-type="${item.type}" data-avail="${item.availability}" href="${labels.prefix}/parts/${item.id}"><span class="pcard-img${c.placeholder ? ' pcard-noimg' : ''}">${c.placeholder ? `<i>${esc(labels.parts.noimage)}</i>` : ''}<img src="${catalogue.src(c, true)}" alt="" width="480" height="480" loading="lazy" decoding="async" data-tone="${c.tone}"></span>` +
+    `<span class="pcard-body"><span class="pcard-ed pcard-ed-${item.edition}">${solo ? '' : `<b>${esc(labels.parts[item.edition].split(' ')[0])}</b> · `}${family}</span><strong>${esc(item.label)}</strong>` +
+    `<span class="pcard-meta">${price}<span class="stock stock-${item.availability}">${esc(labels.parts[`a_${item.availability}`])}</span></span></span></a>`
+  );
+}
+
+/** Légendes des vidéos hébergées : titre, date et lien vers la publication d'origine. */
+const videos = () => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'videos.json'), 'utf8'));
+
+/** Largeur d'une image WebP, lue dans son en-tête : elle ne change pas tant que le serveur tourne. */
+const widths = new Map();
+function webpWidth(file) {
+  if (!widths.has(file)) {
+    const head = Buffer.alloc(30);
+    const fd = fs.openSync(file, 'r');
+    fs.readSync(fd, head, 0, 30, 0);
+    fs.closeSync(fd);
+    const kind = head.toString('latin1', 12, 16);
+    widths.set(file, kind === 'VP8X' ? head.readUIntLE(24, 3) + 1 : kind === 'VP8L' ? (head.readUInt32LE(21) & 0x3fff) + 1 : head.readUInt16LE(26) & 0x3fff);
+  }
+  return widths.get(file);
+}
+
+/** Ligne sous une galerie : la légende s'il y en a une, puis le crédit. */
+const credit = (labels, caption) => `<p class="pcredit">${caption ? `<span>${esc(typo(labels.lang, caption))}</span> ` : ''}${esc(labels.parts.credit)}.</p>`;
+
+/**
+ * Attributs `src` et `srcset` d'une image du catalogue : la vignette de 480 px, et l'image entière pour les écrans
+ * denses ou les cases larges, où la vignette seule paraît floue. Une image allongée, recadrée en carré, part de l'entière.
+ */
+function sharp(im, sizes) {
+  const small = catalogue.src(im, true);
+  const full = catalogue.src(im);
+  if (!im.w || full === small) return `src="${small}"`;
+  if (Math.max(im.w / im.h, im.h / im.w) > 1.5) return `src="${full}"`;
+  return `src="${small}" srcset="${small} 480w, ${full} ${im.w}w" sizes="${sizes}"`;
+}
+
+function kitsTable(labels) {
+  const order = ['lite', 'entry', 'mid', 'top'];
+  const kits = labels.cat.items.filter((i) => i.kind === 'kit' && order.includes(i.tier)).sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
+  if (!kits.length) return '';
+  const cur = labels.cat.meta.currency;
+  const h = labels.parts;
+  const unknown = '<span class="faint">?</span>';
+  // Un mot plus large que sa colonne sur téléphone : on dit où le couper, tous les navigateurs ne le savent pas.
+  const text = (v) => esc(pair(labels, v)).replace(/Précommande/g, 'Pré\u00adcommande');
+  // Les lignes communes : celles que tous les kits renseignent, dans l'ordre du premier.
+  const keys = (kits[0].specs || []).map((sp) => pair(labels, sp.k)).filter((key) => kits.every((k) => (k.specs || []).some((sp) => pair(labels, sp.k) === key)));
+  const spec = (k, key) => text(k.specs.find((sp) => pair(labels, sp.k) === key).v);
+  // Le premier montant annoncé et sa date ; la phrase entière est dans l'historique de la fiche.
+  const first = (k) => {
+    for (const e of k.priceHistory || []) {
+      const amount = pair(labels, e.what).match(/€\s?\d[\d.,]*\d|\d(?:[\d\s.,]*\d)?\s?€/);
+      if (amount) return `<span class="kits-price">${esc(amount[0])}</span><br><small>${esc(typo(labels.lang, catalogue.when(labels.lang, e.date)))}</small>`;
+    }
+    return unknown;
+  };
+  const euro = (value) => catalogue.money(labels.lang, value, cur, true);
+  const last = (k) => (k.from === null ? unknown : `<span class="kits-price">${euro(k.from)}${k.from === k.to ? '' : ` – ${euro(k.to)}`}</span>`);
+  // Dans le tableau, toutes les images sont la photo de studio du kit : une image marquée `compare` passe avant la couverture.
+  const img = (k) => {
+    const c = k.images.find((im) => im.compare) || catalogue.cover(k);
+    return c.placeholder
+      ? `<span class="kits-noimg">${esc(h.v_none)}</span>`
+      : `<span class="kits-img"><img ${sharp(c, '220px')} alt="" width="480" height="480" loading="lazy"></span>`;
+  };
+  const row = (label, cell) => `<tr><th scope="row">${esc(label)}</th>${kits.map((k) => `<td>${cell(k)}</td>`).join('')}</tr>`;
+  const head = kits.map((k) => `<th scope="col"><a href="${labels.prefix}/parts/${k.id}">${img(k)}<span class="kits-name">${esc(k.name)}</span></a><small>${esc(h[`tier_${k.tier}`] || '')}</small></th>`).join('');
+  const rows = [...keys.map((key) => row(key, (k) => spec(k, key))), row(h.period, (k) => (k.period ? text(k.period) : unknown)), row(h.launch_price, first), row(h.last_price, last)];
+  // Sur téléphone, le tableau déborde : la phrase le dit, la colonne coupée le montre.
+  return `<p class="kits-hint">${icon('move-horizontal')}${esc(h.kits_hint)}</p><div class="kits-box" data-more-right><div class="table-wrap"><table class="kits-table"><thead><tr><td></td>${head}</tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`;
+}
+
+function timeline(labels) {
+  const rows = (labels.cat.timeline || []).map((e) => {
+    const part = e.part ? labels.cat.byId.get(e.part) : null;
+    const what = esc(pair(labels, e.what));
+    const link = part ? ` <a class="partlink" href="${labels.prefix}/parts/${part.id}">${thumb(part, 22)}${esc(part.name)}</a>` : e.url ? ` <a class="ext" href="${esc(e.url)}" rel="noopener">${esc(labels.parts.source)}</a>` : '';
+    return `<li><time datetime="${esc(e.date)}">${esc(typo(labels.lang, catalogue.when(labels.lang, e.date)))}</time><p>${what}${link}</p></li>`;
+  });
+  return `<ol class="ptimeline">${rows.join('')}</ol>`;
+}
+
+/** Renvoi vers la fiche d'un produit : même texte partout, son nom reste lu. */
+const sheetLink = (labels, id) =>
+  `<a class="pgo" href="${labels.prefix}/parts/${id}">${esc(labels.parts.sheet)}<span class="sr-only">${labels.lang === 'fr' ? '\u00a0: ' : ': '}${esc(labels.cat.byId.get(id).name)}</span>${icon('arrow-right')}</a>`;
+
+/** Une ligne `::nom arguments` devient un bloc tiré du catalogue. */
+function directive(name, args, labels) {
+  const cat = labels.cat;
+  if (name === 'cards') {
+    const items = args.split(/\s+/).map((id) => cat.byId.get(id)).filter(Boolean);
+    return `<div class="pgrid">${items.map((i) => partCard(labels, i)).join('')}</div>`;
+  }
+  // `::grid legacy joint,platform` : toutes les fiches d'une édition et de ces types.
+  if (name === 'grid') {
+    const [edition, types = ''] = args.split(/\s+/);
+    const wanted = types.split(',').filter(Boolean);
+    const items = cat.items.filter((i) => i.edition === edition && (i.kind !== 'kit' || wanted.includes('kit')) && (!wanted.length || wanted.includes(i.type)));
+    items.sort((a, b) => wanted.indexOf(a.type) - wanted.indexOf(b.type) || a.name.localeCompare(b.name));
+    return `<div class="pgrid">${items.map((i) => partCard(labels, i, true)).join('')}</div>`;
+  }
+  // `::names` : la même pièce sous ses trois noms (boutique Legacy, Founders, sources du manuel).
+  if (name === 'names') {
+    const link = (i, text) => `<a class="partlink" href="${labels.prefix}/parts/${i.id}">${thumb(i, 22)}${esc(text || i.name)}</a>`;
+    const rows = cat.items
+      .filter((i) => i.edition === 'legacy' && i.kind === 'part' && (i.twin || i.alias))
+      .map((i) => {
+        const twin = i.twin ? cat.byId.get(i.twin) : null;
+        const fe = i.id === 'legacy-support-beams' ? `<a href="${labels.prefix}/parts?edition=founders&amp;type=support">Tube-A … Tube-E</a>` : twin ? link(twin) : '';
+        return `<tr><td>${link(i)}</td><td data-label="${esc(labels.parts.n_founders)}">${fe}</td><td data-label="${esc(labels.parts.n_manual)}">${i.alias ? `<code>${esc(i.alias)}</code>` : ''}</td></tr>`;
+      });
+    const h = labels.parts;
+    return `<div class="table-wrap"><table class="${stackClass([h.n_legacy, h.n_founders, h.n_manual])}"><thead><tr><th scope="col">${esc(h.n_legacy)}</th><th scope="col">${esc(h.n_founders)}</th><th scope="col">${esc(h.n_manual)}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  }
+  // `::includes id` : le contenu d'un lot ou d'une extension, pièce par pièce.
+  if (name === 'includes') {
+    const item = cat.byId.get(args.trim());
+    return item && item.includes && item.includes.length ? `<p class="plist-title">${esc(labels.parts.includes)}</p>\n${partList(labels, item.includes)}` : '';
+  }
+  // `::prices id` : les prix relevés sur la boutique, variante par variante. `sheet` y ajoute le renvoi vers la fiche.
+  if (name === 'prices') {
+    const [id, sheet] = args.trim().split(/\s+/);
+    const item = cat.byId.get(id);
+    if (!item || !item.variants || !item.variants.length) return '';
+    const h = labels.parts;
+    // Un seul prix, sans nom de version : une ligne, pas un tableau qui répète le titre de la section.
+    if (item.variants.length === 1 && !item.variants[0].name) {
+      const state = item.variants[0].available ? 'available' : item.availability === 'retired' ? 'retired' : 'soldout';
+      return `<p class="pprice"><b>${catalogue.money(labels.lang, item.variants[0].price, cat.meta.currency)}</b><span class="stock stock-${state}">${esc(h[`a_${state}`])}</span>${sheet ? sheetLink(labels, id) : ''}</p>`;
+    }
+    const rows = item.variants.map(
+      (v) => `<tr><td>${esc(!v.name || v.name === 'Default Title' ? item.name : typo(labels.lang, v.label))}</td><td class="num">${catalogue.money(labels.lang, v.price, cat.meta.currency)}</td><td><span class="stock stock-${v.available ? 'available' : item.availability === 'retired' ? 'retired' : 'soldout'}">${esc(v.available ? h.a_available : item.availability === 'retired' ? h.a_retired : h.a_soldout)}</span></td></tr>`
+    );
+    return `<div class="table-wrap"><table class="ptable pprices"><thead><tr><th scope="col">${esc(h.variant)}</th><th scope="col" class="num">${esc(h.price)}</th><th scope="col">${esc(h.avail)}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${sheet ? `<p class="pgo-line">${sheetLink(labels, id)}</p>` : ''}`;
+  }
+  // `::gallery id 1,3,5` : quelques images officielles d'une fiche, agrandissables.
+  if (name === 'gallery') {
+    const [target, caption = ''] = args.split('|').map((x) => x.trim());
+    const [id, picks = ''] = target.split(/\s+/);
+    const item = cat.byId.get(id);
+    if (!item) return '';
+    const wanted = picks.split(',').filter(Boolean).map(Number);
+    const images = wanted.length ? wanted.map((n) => item.images[n - 1]).filter(Boolean) : item.images;
+    const alt = (im) => {
+      const same = images.filter((x) => x.view === im.view);
+      return esc(`${item.name}, ${(labels.parts[`v_${im.view}`] || '').toLowerCase()}${same.length > 1 ? ` ${same.indexOf(im) + 1}` : ''}`);
+    };
+    // Des images toutes larges gardent leur format au lieu d'être recadrées en carré.
+    const wide = images.every((im) => im.w && im.w / im.h > 1.5);
+    return `<div class="pgallery pgallery-${Math.min(images.length, 3)}${wide ? ' pgallery-wide' : ''}">${images
+      .map((im) => `<a href="${catalogue.src(im)}" data-zoom aria-label="${zoomLabel(labels, alt(im))}"><img ${sharp(im, '(max-width: 700px) 50vw, 360px')} alt="${alt(im)}" width="480" height="480" loading="lazy" decoding="async"></a>`)
+      .join('')}</div>${credit(labels, caption)}`;
+  }
+  if (name === 'kitstep') {
+    const step = cat.legacyKitSteps.find((st) => String(st.n) === args.trim());
+    return step ? partList(labels, step.parts) : '';
+  }
+  if (name === 'sheet') return cat.byId.has(args.trim()) ? `<p class="pgo-line">${sheetLink(labels, args.trim())}</p>` : '';
+  if (name === 'kits') return kitsTable(labels);
+  if (name === 'timeline') return timeline(labels);
+  if (name === 'shots') {
+    // `::shots fichier fichier | texte alternatif | légende` : images officielles hors fiche, rangées dans img/catalogue.
+    // Ce sont des vues larges : la première occupe toute la largeur quand leur nombre est impair.
+    const [files, alt = '', caption = ''] = args.split('|').map((x) => x.trim());
+    const dir = path.join(__dirname, '..', 'assets', 'img', 'catalogue');
+    const names = files.split(/\s+/).filter((f) => /^[a-z0-9-]+$/.test(f) && fs.existsSync(path.join(dir, `${f}.webp`)));
+    if (!names.length) return '';
+    const sources = (f, n) => {
+      const [small, full] = [`${f}-480.webp`, `${f}.webp`];
+      const sizes = n === 0 && names.length % 2 ? '(max-width: 900px) 100vw, 736px' : '(max-width: 900px) 50vw, 362px';
+      return `src="/img/catalogue/${small}" srcset="/img/catalogue/${small} ${webpWidth(path.join(dir, small))}w, /img/catalogue/${full} ${webpWidth(path.join(dir, full))}w" sizes="${sizes}"`;
+    };
+    return `<div class="pgallery pshots">${names
+      .map((f, n) => `<a href="/img/catalogue/${f}.webp" data-zoom aria-label="${zoomLabel(labels, `${esc(alt)}${names.length > 1 ? ` (${n + 1})` : ''}`)}"><img ${sources(f, n)} alt="${esc(alt)}${names.length > 1 ? ` (${n + 1})` : ''}" width="1000" height="430" loading="lazy" decoding="async"></a>`)
+      .join('')}</div>${credit(labels, caption)}`;
+  }
+  if (name === 'model') {
+    // `::model fichier | nom | précision | description | poids` : une variante à télécharger, avec son image officielle.
+    // Plusieurs lignes de suite forment une liste. Sans image sur le disque, rien ne s'affiche.
+    const [file = '', title = '', spec = '', text = '', size = ''] = args.split('|').map((x) => x.trim());
+    const dir = path.join(__dirname, '..', 'assets', 'img', 'catalogue');
+    if (!/^[a-z0-9-]+$/.test(file) || !fs.existsSync(path.join(dir, `${file}.webp`))) return '';
+    const say = (x) => esc(typo(labels.lang, x));
+    return (
+      `<div class="pmodel"><a href="/img/catalogue/${file}.webp" data-zoom aria-label="${zoomLabel(labels, esc(title))}">` +
+      `<img src="/img/catalogue/${file}-480.webp" alt="${esc(title)}" width="480" height="${Math.round((480 * 2) / 3)}" loading="lazy"></a>` +
+      `<div class="pmodel-body"><strong>${say(title)}</strong>${spec ? `<span class="pmodel-spec">${say(spec)}</span>` : ''}` +
+      `${text ? `<p>${say(text)}</p>` : ''}${size ? `<small>${say(size)}</small>` : ''}</div></div>`
+    );
+  }
+  if (name === 'video') {
+    // `::video nom` lit assets/video/nom.mp4, nom.jpg comme image d'attente, et sa légende dans data/videos.json.
+    // Sans fichier, rien ne s'affiche.
+    const file = args.trim().replace(/[^a-z0-9-]/gi, '');
+    const dir = path.join(__dirname, '..', 'assets', 'video');
+    if (!file || !fs.existsSync(path.join(dir, `${file}.mp4`))) return '';
+    const poster = fs.existsSync(path.join(dir, `${file}.jpg`)) ? ` poster="/video/${file}.jpg"` : '';
+    const meta = videos()[file];
+    const caption = meta
+      ? `<strong>${esc(pair(labels, meta.title))}</strong><span>${esc(labels.parts.video_by)} ${esc(typo(labels.lang, catalogue.when(labels.lang, meta.date)))}</span><a href="${esc(meta.url)}" rel="noopener">${esc(labels.parts.video_source)}${icon('arrow-up-right')}</a>`
+      : esc(labels.parts.video_credit);
+    return `<figure class="pvideo"><video controls playsinline preload="metadata"${poster}${meta ? ` aria-label="${esc(pair(labels, meta.title))}"` : ''}><source src="/video/${file}.mp4" type="video/mp4"></video><figcaption>${caption}</figcaption></figure>`;
+  }
+  // `::diagram nom` : schéma légendé, défini dans src/diagrams.js.
+  if (name === 'diagram') return diagrams.render(args.trim(), labels.lang);
+  return null;
+}
+
+/**
+ * « Page: [Produit](part:id). » seul sur sa ligne devient un renvoi vers la fiche. Quand la section donne aussi les prix
+ * du produit, il les rejoint : le prix, le stock et la fiche se lisent au même endroit.
+ */
+function sheetLines(source, labels) {
+  return source
+    .split(/^(?=## )/m)
+    .map((section) =>
+      section.replace(/^(?:Page(?: of the kit)?|Fiche(?: du kit)?)\s*: \[[^\]]+\]\(part:([\w-]+)\)\.[ \t]*$/gm, (line, id) => {
+        if (!labels.cat.byId.has(id)) return line;
+        return new RegExp(`^::prices ${id}\\s*$`, 'm').test(section) ? `::moved ${id}` : `::sheet ${id}`;
+      })
+    )
+    .map((section) => {
+      const moved = [...section.matchAll(/^::moved (\S+)$/gm)].map((m) => m[1]);
+      return moved.reduce((text, id) => text.replace(`::moved ${id}`, '').replace(new RegExp(`^::prices ${id}[ \\t]*$`, 'm'), `::prices ${id} sheet`), section);
+    })
+    .join('');
+}
+
+/** Remplace les lignes `:::type titre` et `:::` par du HTML de bloc. */
+function containers(source, labels, env) {
+  source = sheetLines(source, labels);
+  const out = [];
+  const stack = [];
+  let inFence = false;
+  let parts = null;
+  for (const line of source.split(/\r?\n/)) {
+    if (/^```/.test(line)) inFence = !inFence;
+    if (parts) {
+      if (/^:::\s*$/.test(line)) {
+        out.push('', partList(labels, parts), '');
+        parts = null;
+      } else {
+        const m = line.trim().match(/^(?:(≈?\s*\d+)\s+)?(\S+)(?:\s+(.*))?$/);
+        if (m) parts.push(labels.cat.byId.has(m[2]) ? { qty: m[1], part: m[2], label: m[3] } : { qty: m[1], label: [m[2], m[3]].filter(Boolean).join(' ') });
+      }
+      continue;
+    }
+    if (!inFence && /^:::parts\s*$/.test(line)) {
+      parts = [];
+      continue;
+    }
+    const single = !inFence && line.match(/^::(\w+)(?:\s+(.*))?$/);
+    if (single) {
+      const html = directive(single[1], single[2] || '', labels);
+      if (html !== null) {
+        out.push('', html, '');
+        continue;
+      }
+    }
+    const open = !inFence && line.match(/^:::(\w+)\s*(.*)$/);
+    if (open) {
+      const [, type, rest] = open;
+      if (type === 'steps') {
+        out.push('', '<div class="steps">', '');
+        stack.push('steps');
+      } else if (CALLOUTS[type]) {
+        const title = rest.trim() || labels[type];
+        if (type === 'todo') {
+          env.todos = env.todos || [];
+          env.todos.push({ title, lines: [] });
+        }
+        out.push(
+          '',
+          `<div class="callout callout-${type}"><p class="callout-title">${icon(CALLOUTS[type])}<span>${esc(typo(labels.lang, title))}</span></p>`,
+          ''
+        );
+        stack.push(type);
+      } else out.push(line);
+      continue;
+    }
+    if (!inFence && /^:::\s*$/.test(line) && stack.length) {
+      stack.pop();
+      out.push('', '</div>', '');
+      continue;
+    }
+    if (stack[stack.length - 1] === 'todo') env.todos[env.todos.length - 1].lines.push(line);
+    out.push(line);
+  }
+  return out.join('\n');
+}
+
+function renderer(labels) {
+  labels = { ...labels, cat: catalogue.load() };
+  const md = build(labels);
+  return (source) => {
+    const env = {};
+    const html = md.render(containers(source, labels, env), env);
+    return { html, toc: env.toc || [], todos: env.todos || [] };
+  };
+}
+
+module.exports = { renderer, slugify };

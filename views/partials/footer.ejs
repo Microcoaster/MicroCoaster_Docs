@@ -1,0 +1,23 @@
+<footer class="footer">
+  <div class="footer-in">
+    <div>
+      <p class="footer-say"><%= t('footer.say') %></p>
+      <div class="socials">
+        <a href="<%= links.discord %>" rel="noopener"><%- icon('discord') %>Discord</a>
+        <a href="<%= links.instagram %>" rel="noopener"><%- icon('instagram') %>Instagram</a>
+        <a href="<%= links.youtube %>" rel="noopener"><%- icon('youtube') %>YouTube</a>
+        <a href="<%= links.github %>" rel="noopener"><%- icon('github') %>GitHub</a>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="<%= t('footer.nav') %>">
+      <a href="<%= url() %>"><%= t('nav.docs') %><%- icon('arrow-right') %></a>
+      <a href="<%= links.forum %>" rel="noopener"><%= t('nav.forum') %><%- icon('arrow-right') %></a>
+      <a href="<%= url('help/troubleshooting') %>"><%= sections.find((s) => s.id === 'help').pages[0].nav %><%- icon('arrow-right') %></a>
+      <a href="<%= links.app %>" rel="noopener"><%= t('nav.app') %><%- icon('arrow-right') %></a>
+      <a href="<%= url('help/support') %>"><%= t('footer.support') %><%- icon('arrow-right') %></a>
+      <a href="<%= links.site %>" rel="noopener"><%= t('nav.shop') %><%- icon('arrow-right') %></a>
+    </nav>
+  </div>
+  <img class="footer-mark" src="<%= asset('img/logo.svg') %>" alt="" width="1232" height="91" loading="lazy" aria-hidden="true">
+  <p class="footer-base"><span>MicroCoaster Docs</span><span>Founders · Legacy · Zephyr</span><span><%= t('footer.base') %></span></p>
+</footer>

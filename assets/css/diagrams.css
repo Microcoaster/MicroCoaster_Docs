@@ -1,0 +1,878 @@
+/* Schémas légendés des pages. Tout est en variables du thème (voir DESIGN.md) :
+   clair et sombre suivent, sauf quelques règles marquées [data-theme='dark'].
+   Les états animés ne s'appliquent qu'une fois le script démarré (classe
+   dg-live) ; sans lui chaque schéma reste lisible. */
+
+/* Taille du texte des dessins, en unités de dessin (400 de large). Le SVG
+   s'étire avec la carte : ces deux tailles changent avec sa largeur pour que le
+   texte rendu tienne le plancher de 12 px dès un écran de 360 px. Le palier se
+   calcule ainsi : 12 px × 400 / largeur utile de la carte. */
+.dg {
+  --dg-t: 15px;
+  --dg-s: 14px;
+  /* Voyant ou capteur allumé : plein en clair, où la menthe vive ne se voit pas. */
+  --dg-lit: var(--mint);
+  margin: var(--sp-5) 0;
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  container: dg / inline-size;
+}
+[data-theme='dark'] .dg {
+  --dg-lit: var(--mint-bright);
+}
+.dg-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.dg-title {
+  font: 700 var(--fs-h3) / 1.25 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.dg-badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sunken);
+  color: var(--muted);
+  font: 600 var(--fs-micro) / 1.5 var(--font);
+  text-wrap: balance;
+}
+/* En clair la mention reste neutre : le caramel ne marque que l'étape en cours. */
+[data-theme='dark'] .dg-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.dg-body {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: start;
+}
+.dg-svg {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+}
+/* Sur un petit téléphone, une étiquette au bord dépasse de quelques pixels dans
+   la marge. Ailleurs le cadre coupe : trains hors champ, lignes de vie. */
+:is(.dg-switch, .dg-launch-profile, .dg-audio, .dg-board-map) .dg-svg {
+  overflow: visible;
+}
+/* Le contenu du dessin redit en texte, pour les lecteurs d'écran. */
+.dg .dg-alt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dg-body {
+  position: relative;
+}
+.dg-note {
+  margin: var(--sp-5) 0 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-ui);
+  line-height: 1.55;
+}
+/* Lift et launch : le dessin prend la largeur, les étapes suivent dessous. */
+.dg-stage > .dg-body {
+  display: block;
+}
+.dg-stage .dg-svg {
+  max-width: 560px;
+}
+.dg-stage .dg-panel {
+  margin-top: var(--sp-5);
+}
+@container dg (max-width: 342px) {
+  .dg-svg {
+    --dg-t: 15.4px;
+    --dg-s: 14.9px;
+  }
+}
+@container dg (max-width: 322px) {
+  .dg-svg {
+    --dg-t: 16.2px;
+    --dg-s: 15.6px;
+  }
+}
+@container dg (max-width: 307px) {
+  .dg-svg {
+    --dg-t: 16.6px;
+    --dg-s: 16.4px;
+  }
+  /* Les boîtes de ce schéma sont pleines ; la bande du bouton est déjà agrandie. */
+  .dg-board-power .dg-svg {
+    --dg-s: 15.6px;
+  }
+  .dg-wifi-button .dg-svg {
+    --dg-s: 14.9px;
+  }
+  /* Dessin plus étroit (362 unités) : le dernier message ne touche pas la ligne. */
+  .dg-protocol .dg-svg {
+    --dg-s: 15.2px;
+  }
+  /* Launch : les voyants descendent sous la ligne des broches du moteur. */
+  .dg-launch .dg-leds {
+    transform: translateY(23px);
+  }
+}
+@container dg (min-width: 460px) {
+  .dg-svg {
+    --dg-t: 11.8px;
+    --dg-s: 10.8px;
+  }
+}
+@container dg (min-width: 560px) {
+  .dg-stage .dg-svg {
+    --dg-t: 10.4px;
+    --dg-s: 9.4px;
+  }
+}
+/* Dessin et panneau côte à côte seulement quand le schéma lui-même est large :
+   la colonne de texte est souvent étroite même sur un grand écran. */
+@container dg (min-width: 640px) {
+  .dg-split > .dg-body {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .dg-split > .dg-body > .dg-svg {
+    --dg-t: 15px;
+    --dg-s: 14.8px;
+  }
+  .dg-split > .dg-body > :is(.dg-wide, .dg-ctrl) {
+    grid-column: 1 / -1;
+  }
+  .dg-switch .dg-panel {
+    align-self: center;
+  }
+  /* Protocole : chaque message tombe en face de son étape. Le dessin fait 362
+     unités de large ; une étape prend 110 unités de haut, comme l'écart entre
+     deux messages (64 + 46), et la première ligne de l'étape s'aligne sur
+     l'étiquette du premier message (y = 84). */
+  .dg-protocol > .dg-body {
+    --dg-w: min(45cqw, 320px);
+    --dg-pitch: calc(var(--dg-w) * 110 / 362);
+    grid-template-columns: var(--dg-w) minmax(0, 1fr);
+  }
+  .dg-protocol > .dg-body > .dg-svg {
+    --dg-s: 15.2px;
+    --dg-gap: 46px;
+    aspect-ratio: 362 / 900;
+  }
+  .dg-protocol .dg-panel {
+    padding-top: calc(var(--dg-w) * 84 / 362 - 25px);
+  }
+  .dg-protocol .dg-steps li:not(:last-child) {
+    min-height: calc(var(--dg-pitch) - 2px);
+  }
+  .dg-msgline[data-on='1'] {
+    transform: translateY(var(--dg-gap));
+  }
+  .dg-msgline[data-on='2'] {
+    transform: translateY(calc(2 * var(--dg-gap)));
+  }
+  .dg-msgline[data-on='3'] {
+    transform: translateY(calc(3 * var(--dg-gap)));
+  }
+  .dg-msgline[data-on='4'] {
+    transform: translateY(calc(4 * var(--dg-gap)));
+  }
+  .dg-msgline[data-on='5'] {
+    transform: translateY(calc(5 * var(--dg-gap)));
+  }
+  .dg-msgline[data-on='6'] {
+    transform: translateY(calc(6 * var(--dg-gap)));
+  }
+  .dg-msgline[data-on='7'] {
+    transform: translateY(calc(7 * var(--dg-gap)));
+  }
+}
+/* Carte étroite : le texte de l'étape en cours se lit juste sous les boutons, le
+   dessin vient après. Les étapes partagent la même case, qui garde la hauteur de
+   la plus longue : rien ne saute. Sans script ou à l'impression, liste entière. */
+@media screen {
+  @container dg (max-width: 639.98px) {
+    .dg-live.dg-protocol .dg-svg {
+      order: 1;
+      max-width: 420px;
+    }
+    .dg-live.dg-protocol .dg-steps li {
+      grid-area: 1 / 1;
+    }
+    .dg-live.dg-protocol .dg-steps li:not(.on) {
+      visibility: hidden;
+    }
+  }
+}
+@media (max-width: 520px) {
+  .dg {
+    padding: var(--sp-4) var(--sp-3);
+  }
+}
+/* Chiffres à chasse fixe : sans eux le point de « 1.1 s » s'écrase entre les
+   deux 1. Le raccourci font remet la variante à zéro, d'où la liste. */
+.dg,
+.dg .dg-t,
+.dg .dg-badge,
+.dg .dg-btn,
+.dg .dg-step {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Dessin ---------- */
+.dg-t {
+  fill: var(--text);
+  font: 500 var(--dg-t) var(--font);
+}
+.dg-s,
+.dg-mono {
+  font-size: var(--dg-s);
+}
+.dg-b {
+  font-weight: 700;
+}
+.dg-m {
+  fill: var(--muted);
+}
+/* L'espace d'Instrument Sans est étroite : le point médian collerait aux mots. */
+.dg-board-power .dg-box + .dg-b {
+  word-spacing: 0.12em;
+}
+.dg-mono {
+  font-family: var(--mono);
+}
+.dg-box {
+  fill: var(--sunken);
+  stroke: var(--line-control);
+  stroke-width: 1.2;
+}
+.dg-box-acc {
+  fill: var(--accent-soft);
+  stroke: var(--accent-graphic);
+}
+[data-theme='dark'] .dg-box-acc {
+  stroke: var(--accent-line);
+}
+.dg-box-warn {
+  fill: var(--warn-soft);
+  stroke: var(--warn);
+}
+.dg-wire {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.dg-wire-acc {
+  stroke: var(--accent-graphic);
+}
+.dg-thick {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.dg-dash {
+  stroke-dasharray: 5 4;
+}
+/* Raccord de 8 unités : un tiret à chaque bout, il touche les deux traits. */
+.dg-dash-s {
+  stroke-dasharray: 3 2;
+}
+/* La pointe prend la couleur de son trait là où le navigateur sait le faire. */
+.dg-head {
+  fill: var(--muted);
+  fill: context-stroke;
+}
+.dg-track {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dg-stage .dg-track {
+  stroke-width: 5.5;
+}
+.dg-pivot {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.dg-belt {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3;
+  stroke-dasharray: 3 3;
+}
+.dg-train rect {
+  fill: var(--mint);
+}
+.dg-catch rect {
+  fill: var(--accent-graphic);
+}
+.dg-sensor,
+.dg-led {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 1.6;
+}
+.dg-sensor.on,
+.dg-led-run.on {
+  fill: var(--dg-lit);
+  stroke: var(--mint);
+}
+.dg-led-fault.on {
+  fill: var(--danger);
+  stroke: var(--danger);
+}
+.dg-hole {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.dg-tp {
+  fill: var(--accent-graphic);
+}
+.dg-axis {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+}
+.dg-grid {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.dg-tick {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.dg-curve {
+  fill: none;
+  stroke: var(--accent-graphic);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dg-curve.dg-dash {
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.dg-limit {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 2;
+}
+.dg-needle {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.dg-knob {
+  fill: var(--text);
+}
+.dg-barbg {
+  fill: var(--sunken);
+  stroke: var(--line-strong);
+}
+.dg-barfill {
+  fill: var(--mint);
+}
+.dg-barover {
+  fill: var(--danger);
+  opacity: 0.65;
+}
+.dg-zone {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.dg-zone-0 {
+  fill: var(--sunken);
+}
+.dg-zone-1 {
+  fill: var(--mint-soft);
+}
+.dg-zone-2 {
+  fill: var(--warn-soft);
+}
+.dg-zone.on {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+/* ---------- Panneau à côté du dessin ---------- */
+.dg-panel,
+.dg-wide {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+.dg-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.dg-ctrl[hidden],
+.dg-field[hidden] {
+  display: none;
+}
+.dg-btn {
+  min-height: var(--control-m);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 var(--fs-ui) / 1.2 var(--font);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.dg-btn:hover:not([disabled]) {
+  border-color: var(--text);
+}
+.dg-btn:active:not([disabled]) {
+  background: var(--sunken);
+}
+.dg-btn:focus-visible,
+.dg-step:focus-visible,
+.dg-field input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.dg-btn-main,
+.dg-btn-main:active:not([disabled]) {
+  border-color: var(--btn);
+  background: var(--btn);
+  color: var(--btn-ink);
+}
+.dg-btn-main:hover:not([disabled]) {
+  border-color: var(--btn-hover);
+  background: var(--btn-hover);
+}
+.dg-btn[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.dg-btn[data-sw] {
+  padding: 0 var(--sp-4);
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+}
+/* Pendant la lecture, le bouton ne montre qu'un signe d'arrêt : il garde sa place. */
+.dg-btn[data-dg-act='play'] {
+  min-width: 80px;
+}
+.dg-btn[data-dg-act='play']:lang(fr) {
+  min-width: 104px;
+}
+@media (max-width: 900px) {
+  .dg-btn,
+  .dg-step,
+  .dg-field input {
+    min-height: 44px;
+  }
+}
+/* Téléphone : les commandes remplissent leur rangée, aucune ne reste seule. */
+@container dg (max-width: 459px) {
+  .dg-ctrl {
+    align-self: stretch;
+  }
+  .dg-btn {
+    flex: 1 1 auto;
+    padding: 0 var(--sp-3);
+  }
+  .dg-stage .dg-ctrl:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dg-btn[data-sw] {
+    padding: 0 var(--sp-2);
+    font-size: var(--fs-micro);
+  }
+}
+/* Pas de cadre dans la carte : des filets suffisent. */
+.dg-sig,
+.dg-truth {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-ui);
+}
+.dg-sig {
+  border-top: 1px solid var(--line);
+}
+.dg-switch .dg-wide {
+  gap: var(--sp-5);
+}
+.dg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--sp-2);
+  align-items: center;
+  min-height: 36px;
+  padding: var(--sp-2) 0;
+  line-height: 1.35;
+}
+.dg-row + .dg-row {
+  border-top: 1px solid var(--line);
+}
+.dg-row dd {
+  margin: 0;
+}
+.dg-truth .dg-row {
+  grid-template-columns: minmax(0, 2.4fr) 1fr 1fr 1.2fr;
+}
+.dg-head-row {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.dg-truth .dg-head-row + .dg-row {
+  border-top-color: var(--line-strong);
+}
+.dg-k {
+  color: var(--muted);
+}
+.dg-k small {
+  margin-left: var(--sp-1);
+  color: var(--muted);
+  font: 500 var(--fs-small) var(--mono);
+}
+.dg-v {
+  font-weight: 600;
+}
+.dg-level {
+  justify-self: start;
+  min-width: 30px;
+  padding: 1px var(--sp-2);
+  border-radius: var(--radius-xs);
+  background: var(--sunken);
+  font-family: var(--mono);
+  text-align: center;
+}
+.dg-level.hi {
+  background: var(--mint-soft);
+  color: var(--mint);
+  box-shadow: inset 0 0 0 1px var(--mint);
+}
+.dg-log {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.dg-msg {
+  margin: 0;
+  display: grid;
+  gap: var(--sp-1);
+}
+.dg-dir {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.dg .dg-msg code {
+  display: block;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font: 500 var(--fs-micro) / 1.6 var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+[data-theme='dark'] .dg .dg-msg code {
+  border-color: var(--code-line);
+  background: var(--sunken);
+}
+.dg-field {
+  display: grid;
+  gap: var(--sp-2);
+  font-size: var(--fs-table);
+}
+.dg-field input {
+  width: 100%;
+  min-height: 30px;
+  margin: 0;
+  accent-color: var(--accent-text);
+  cursor: pointer;
+}
+[data-theme='dark'] .dg-field input {
+  accent-color: var(--accent);
+}
+.dg-result {
+  margin: 0;
+  font-size: var(--fs-table);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.dg-bar {
+  --dg-s: 12.4px;
+  max-width: 100%;
+}
+/* Le curseur a la largeur et le départ de la bande dessinée au-dessus. */
+.dg-wifi-button :is(.dg-svg, .dg-panel) {
+  width: 100%;
+  max-width: 504px;
+  margin: 0 auto;
+}
+
+/* ---------- Étapes ---------- */
+.prose .dg-steps,
+.dg-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.prose .dg-steps li {
+  margin: 0;
+}
+.dg-step {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: baseline;
+  width: 100%;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: none;
+  color: inherit;
+  font: 400 var(--fs-ui) / 1.5 var(--font);
+  text-align: left;
+  cursor: default;
+}
+.dg-protocol .dg-step {
+  grid-template-columns: 28px minmax(0, 1fr);
+  line-height: 1.6;
+}
+/* Deux étiquettes de code l'une sous l'autre ne se touchent pas. */
+.dg .dg-step code {
+  padding-block: 0;
+}
+/* Les étiquettes d'un schéma n'ont pas de filet en clair : le fond suffit. */
+:root:not([data-theme='dark']) .dg :is(.dg-step, .dg-truth) code {
+  border-color: transparent;
+}
+.dg-state {
+  justify-self: start;
+  min-width: 28px;
+  padding: 1px var(--sp-2);
+  border-radius: var(--radius-xs);
+  background: var(--sunken);
+  font: 600 var(--fs-micro) / 1.6 var(--mono);
+  text-align: center;
+}
+.dg-steps li[data-s='f'] .dg-state {
+  color: var(--danger);
+}
+.dg-live .dg-step {
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.dg-live .dg-step:hover {
+  background: var(--sunken);
+}
+.dg-live .dg-step:hover .dg-state {
+  background: var(--surface);
+}
+/* Étape en cours : fond doux et repère à gauche, comme dans le menu latéral. Le
+   repère prend le caramel des schémas, qui tient 3:1 sur la carte claire. */
+.dg-live .dg-steps li.on .dg-step {
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  background: linear-gradient(var(--accent-graphic) 0 0) 0 0 / 2px 100% no-repeat border-box, var(--accent-soft);
+  color: var(--text);
+}
+.dg-live .dg-steps li.on .dg-state,
+.dg-live .dg-steps li.on code {
+  background: var(--surface);
+}
+.dg-live .dg-steps li[data-s='f'].on .dg-step {
+  background: linear-gradient(var(--danger) 0 0) 0 0 / 2px 100% no-repeat border-box, var(--danger-soft);
+}
+/* En sombre, l'étape garde son cadre. */
+[data-theme='dark'] .dg-live .dg-steps li.on .dg-step {
+  border-color: var(--accent-line);
+  border-radius: var(--radius-s);
+  background: var(--accent-soft);
+}
+[data-theme='dark'] .dg-live .dg-steps li[data-s='f'].on .dg-step {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+/* Message en cours : trait plein et caramel. Les autres passent en gris, sans
+   opacité, pour rester lisibles. */
+.dg-live .dg-msgline:not(.on) .dg-t {
+  fill: var(--muted);
+}
+.dg-live .dg-msgline:not(.on) .dg-wire {
+  stroke: var(--line-control);
+}
+.dg-live .dg-msgline.on .dg-t {
+  font-weight: 700;
+}
+.dg-live .dg-msgline.on .dg-wire {
+  stroke: var(--accent-graphic);
+  stroke-width: 2;
+}
+[data-theme='dark'] .dg-live .dg-msgline:not(.on) .dg-wire {
+  stroke: var(--faint);
+}
+.dg-life {
+  stroke: var(--line-control);
+}
+[data-theme='dark'] .dg-life {
+  stroke: var(--muted);
+}
+/* Téléphone : le dessin du lift et du launch reste en vue pendant qu'on
+   parcourt les étapes, sous la barre du haut et celle du sommaire (57 px, moins 1 px de
+   recouvrement : aucune fente entre les deux quand le filet tombe sur un demi-pixel). */
+@media (max-width: 900px) and (min-height: 760px) {
+  .dg-live.dg-stage .dg-fig {
+    position: sticky;
+    top: calc(var(--bar) + 56px);
+    z-index: 1;
+    padding: var(--sp-2) 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* ---------- Switch Track ---------- */
+.dg-switch[data-pos='left'] .dg-sw-table {
+  transform: translateX(-70px);
+}
+.dg-sw-rod {
+  transform-origin: 334px 150px;
+  transform: scaleX(0);
+}
+.dg-switch[data-pos='left'] .dg-sw-rod {
+  transform: scaleX(1);
+}
+.dg-live .dg-sw-rod {
+  transition: transform 1.1s linear;
+}
+.dg-live .dg-sw-table {
+  transition: transform 1.1s linear;
+}
+.dg-switch[data-pos='left'] .dg-sw-c,
+.dg-switch[data-pos='right'] .dg-sw-s {
+  stroke: var(--accent-graphic);
+}
+/* La position choisie se lit aussi dans les boutons. */
+.dg-switch[data-pos='left'] .dg-btn[data-sw='left'],
+.dg-switch[data-pos='right'] .dg-btn[data-sw='right'] {
+  border-color: var(--btn);
+  background: var(--btn);
+  color: var(--btn-ink);
+}
+.dg-switch[data-led='left'] .dg-led-l,
+.dg-switch[data-led='right'] .dg-led-r {
+  fill: var(--dg-lit);
+  stroke: var(--mint);
+}
+
+/* ---------- Lift : position du train selon l'état ---------- */
+.dg-lift .dg-train {
+  transform: translate(-40px, 214px);
+}
+.dg-live.dg-lift .dg-train {
+  transition: transform 1.3s ease-in-out;
+}
+.dg-lift[data-step='1'] .dg-train {
+  transform: translate(50px, 214px);
+}
+.dg-lift[data-step='2'] .dg-train {
+  transform: translate(215px, 122.6px) rotate(-32.2deg);
+  transition-duration: 2.3s;
+  transition-timing-function: linear;
+}
+.dg-lift[data-step='3'] .dg-train {
+  transform: translate(322px, 60px) rotate(4deg);
+}
+.dg-lift[data-step='4'] .dg-train {
+  transform: translate(440px, 180px) rotate(50deg);
+}
+.dg-lift[data-step='f'] .dg-train {
+  transform: translate(150px, 163.6px) rotate(-32.2deg);
+}
+
+/* ---------- Launch : taquet et train selon l'état ---------- */
+.dg-launch .dg-catch {
+  transform: translateX(170px);
+}
+.dg-launch .dg-train {
+  transform: translateX(-40px);
+}
+.dg-live.dg-launch .dg-catch,
+.dg-live.dg-launch .dg-train {
+  transition: transform 1s ease-in-out;
+}
+.dg-launch[data-step='1'] .dg-catch,
+.dg-launch[data-step='2'] .dg-catch,
+.dg-launch[data-step='6'] .dg-catch {
+  transform: translateX(110px);
+}
+.dg-launch[data-step='2'] .dg-train {
+  transform: translateX(110px);
+}
+.dg-launch[data-step='3'] .dg-catch,
+.dg-launch[data-step='3'] .dg-train {
+  transform: translateX(290px);
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+.dg-launch[data-step='4'] .dg-catch {
+  transform: translateX(300px);
+}
+.dg-launch[data-step='4'] .dg-train,
+.dg-launch[data-step='5'] .dg-train,
+.dg-launch[data-step='6'] .dg-train {
+  transform: translateX(450px);
+  transition-duration: 0.5s;
+  transition-timing-function: linear;
+}
+.dg-launch[data-step='5'] .dg-catch {
+  transform: translateX(110px);
+  transition-duration: 2.3s;
+  transition-timing-function: linear;
+}
+.dg-launch[data-step='f'] .dg-catch {
+  transform: translateX(215px);
+}
+.dg-launch[data-step='f'] .dg-train {
+  transform: translateX(165px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-live .dg-sw-table,
+  .dg-live .dg-sw-rod,
+  .dg-live .dg-train,
+  .dg-live .dg-catch,
+  .dg-live .dg-step {
+    transition: none !important;
+  }
+}
+@media print {
+  .dg-ctrl,
+  .dg-field {
+    display: none;
+  }
+}

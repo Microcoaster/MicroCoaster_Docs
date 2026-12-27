@@ -1,0 +1,10 @@
+Vidéos de montage hébergées sur le site. Source : réels publiés par Tom sur le compte Instagram MicroCoaster.
+Converties en H.264 720 x 1280, avec une image d'attente du même nom en .jpg.
+
+  legacy-unboxing.mp4         https://www.instagram.com/reel/DPes9H7DCbU/   Déballage du Legacy Kit (6 octobre 2025)
+  legacy-chapter-1.mp4        https://www.instagram.com/reel/DPhdQIBjLm6/   Chapter One, lift hill (7 octobre 2025)
+  legacy-chapter-2.mp4        https://www.instagram.com/reel/DPmVDm2DDp1/   Chapter Two, backbone (9 octobre 2025)
+  legacy-chapter-3.mp4        https://www.instagram.com/reel/DPtynSMDIZJ/   Chapter Three, trackwork (12 octobre 2025)
+  python-coach-assembly.mp4   https://www.instagram.com/reel/DQE-D4YjGJB/   Montage du Python coach (21 octobre 2025)
+
+Dans une page : ::video nom-du-fichier (sans .mp4).

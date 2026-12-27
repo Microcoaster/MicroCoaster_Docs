@@ -1,0 +1,50 @@
+{
+ "legacy-unboxing": {
+  "date": "2025-10-06",
+  "url": "https://www.instagram.com/reel/DPes9H7DCbU/",
+  "title": {
+   "en": "Unboxing the Legacy Kit",
+   "fr": "Déballage du Legacy Kit"
+  }
+ },
+ "legacy-chapter-1": {
+  "date": "2025-10-07",
+  "url": "https://www.instagram.com/reel/DPhdQIBjLm6/",
+  "title": {
+   "en": "Chapter One: building the lift hill",
+   "fr": "Chapitre un : le montage du lift"
+  }
+ },
+ "legacy-chapter-2": {
+  "date": "2025-10-09",
+  "url": "https://www.instagram.com/reel/DPmVDm2DDp1/",
+  "title": {
+   "en": "Chapter Two: supports, frame and brake run",
+   "fr": "Chapitre deux : supports, structure et zone de freinage"
+  }
+ },
+ "legacy-chapter-3": {
+  "date": "2025-10-12",
+  "url": "https://www.instagram.com/reel/DPtynSMDIZJ/",
+  "title": {
+   "en": "Chapter Three: spine, crossties and rails",
+   "fr": "Chapitre trois : spine, traverses et rails"
+  }
+ },
+ "python-coach-assembly": {
+  "date": "2025-10-21",
+  "url": "https://www.instagram.com/reel/DQE-D4YjGJB/",
+  "title": {
+   "en": "Assembling the Python coach",
+   "fr": "Le montage du Python coach"
+  }
+ },
+ "starter-kit-lite": {
+  "date": "2025-04-15",
+  "url": "https://www.instagram.com/reel/DIem9EcIFhm/",
+  "title": {
+   "en": "The Starter Kit Lite running",
+   "fr": "Le Starter Kit Lite en fonctionnement"
+  }
+ }
+}

@@ -1,0 +1,80 @@
+---
+title: Legacy Series parts
+nav: Parts and spare parts
+description: Every Legacy part with its picture, what it does, where it goes and what it costs today. Find the part you hold in your hand, then open its sheet.
+forum: legacy
+photo: parts
+updated: 2026-12-27
+---
+
+Each part below opens a sheet with its official images, its role, its price and the kits and expansions that contain it. To search by shape across both editions, use the [visual index](/parts).
+
+Prices are in euros, read on the official shop on 27 December 2026. The shop is the reference, and stock comes and goes.
+
+## The structure
+
+The structure is made of tubes, joints pushed into them, and M3 bolts that hold two joints together.
+
+::grid legacy support,joint,fastener
+
+The supports plug into holes of 10 mm. That figure comes from the team, on the forum.
+
+## The base
+
+Platforms chain to one another on the table. Feet carry a support away from the line of platforms. A Fundament sits under every support that reaches the ground.
+
+::grid legacy platform,foot,base
+
+:::warning Platform-D and Platform-E are swapped between sources
+The Legacy shop calls the closed disc Platform-D and the ring Platform-E. The Founders drawings and the source files of the manual use the opposite letters. Order by the picture, not by the letter.
+:::
+
+## The track
+
+Track-A is the standard crosstie. Track-B and Track-C are crossties fixed on a base. The rails and the spine are 4 mm ABS tubes, a figure given by the team on the forum.
+
+::grid legacy track,rail,bundle
+
+:::todo Track-D
+The Length-Expansion lists four "Track-D". No product, drawing or manual page shows a part with that name.
+:::
+
+## Lift
+
+Each lift segment is sold with the chain links that go with its length. See [Lift hill](/drive/lift-hill).
+
+::grid legacy lift,catwalk
+
+:::todo Length of the lift segments
+The length of the segments A, B and C is not published.
+:::
+
+## One part, three names
+
+The Legacy shop renamed several parts. The Founders Edition shop and the source files of the Legacy Kit manual still use the older names. This table reads across. It was built by comparing the shapes on the official images: it is our reading, not a list published by MicroCoaster.
+
+::names
+
+## The index of the manual
+
+The last plate of the Legacy Kit manual draws every part of the box with its quantity, without its name.
+
+![Plate 43: the index of the Legacy Kit, with the quantity of each part](manual:legacy/43)
+
+The part list of each step, with names and pictures, is on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps).
+
+:::note 610 pieces
+The cover of the manual states 610 pieces. Adding up the Required Components boxes of the thirteen steps gives 954 items, chain links and screws included. The manual does not say what the 610 counts.
+:::
+
+## Ordering
+
+- **Parts.** Order on [the Legacy spare parts shop](https://microcoaster.com/collections/legacy-series-shop).
+- **Train.** It has its own page: [The train](/legacy/train).
+- **Not sure which part you need?** [Ask in the Legacy Series forum](/help/support) with a photo.
+
+## Sources
+
+- Official shop, collections Legacy Series Spare Parts (26 products) and Legacy Series Shop, read on 27 December 2026.
+- Legacy Kit manual, reference 140325, and the names of its drawing files.
+- Forum, Legacy Series: support hole of 10 mm, rails and spine in 4 mm ABS.

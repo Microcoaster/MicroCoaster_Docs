@@ -1,0 +1,83 @@
+<%- include('partials/head') %>
+<main id="main" class="home">
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker"><span class="kicker-dot"></span><%= t('home.kicker') %></p>
+      <h1><%= t('home.title') %></h1>
+      <p class="lede"><%= t('home.lede') %></p>
+      <div class="hero-do">
+        <form class="bigsearch" action="<%= url('search') %>" role="search">
+          <%- icon('search') %><input type="search" name="q" placeholder="<%= t('search.placeholder') %>" aria-label="<%= t('nav.search') %>" maxlength="100"><button class="btn"><span><%= t('nav.search') %></span><%- icon('arrow-right') %></button>
+        </form>
+        <div class="hero-actions">
+          <a class="btn btn-lg" href="<%= url('legacy/manual-structure') %>"><%= t('home.cta') %><%- icon('arrow-right') %></a>
+          <a class="btn btn-ghost btn-lg" href="<%= url('start/generations') %>"><%= t('home.cta2') %></a>
+        </div>
+      </div>
+    </div>
+    <a class="hero-photo" href="<%= url('legacy/manual-structure') %>">
+      <%- photo('legacy-loop', { sizes: '(max-width: 960px) 100vw, 640px', lazy: false }) %>
+      <span class="tag"><b>Legacy Kit</b><span><%= t('home.hero_tag') %></span></span>
+    </a>
+  </section>
+
+  <section class="band">
+    <header class="band-head">
+      <h2><%= t('home.gen_title') %></h2>
+      <p><%= t('home.gen_lede') %></p>
+    </header>
+    <div class="gens">
+      <a class="gen" href="<%= url('founders/overview') %>">
+        <%- photo('founders', { sizes: '(max-width: 760px) 100vw, 700px' }) %>
+        <div class="gen-body"><small>01</small><h3>Founders Edition</h3><p><%= t('home.founders') %></p></div>
+      </a>
+      <a class="gen" href="<%= url('legacy/kits') %>">
+        <%- photo('kit-square', { sizes: '(max-width: 760px) 100vw, 700px' }) %>
+        <div class="gen-body"><small>02</small><h3>Legacy Series</h3><p><%= t('home.legacy') %></p></div>
+      </a>
+      <a class="gen" href="<%= url('zephyr/overview') %>">
+        <%- photo('closeup', { sizes: '(max-width: 760px) 100vw, 700px' }) %>
+        <div class="gen-body"><small>03 <i class="pill pill-dev"><%= t('home.status_dev') %></i></small><h3>Zephyr</h3><p><%= t('home.zephyr') %></p></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="band">
+    <header class="band-head">
+      <h2><%= t('home.guides_title') %></h2>
+      <p><%= t('home.guides_lede') %></p>
+    </header>
+    <div class="guides">
+      <%
+        // Trois colonnes de hauteur voisine, lues de haut en bas. Une rubrique absente de la liste se range à la fin.
+        const ORDER = ['start', 'legacy', 'layout', 'parts', 'drive', 'app', 'modules', 'firmware', 'help'];
+        const rank = (s) => (ORDER.includes(s.id) ? ORDER.indexOf(s.id) : ORDER.length);
+        const guides = sections.filter((s) => !['founders', 'zephyr'].includes(s.id)).sort((a, b) => rank(a) - rank(b));
+      %>
+      <% guides.forEach((section) => { %>
+        <div class="guide">
+          <h3 class="guide-title"><span class="guide-icon"><%- icon(section.icon) %></span><a href="<%= url(section.pages[0].slug) %>"><%= section.title %></a></h3>
+          <ul>
+            <% section.pages.forEach((p) => { %><li><a href="<%= url(p.slug) %>"><span><%= p.nav %></span><%- icon('arrow-right') %></a></li><% }) %>
+          </ul>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="helpband">
+    <%- photo('station', { sizes: '(max-width: 760px) 100vw, 720px', cls: 'when-light' }) %>
+    <%- photo('banner', { sizes: '(max-width: 1280px) 100vw, 1232px', cls: 'when-dark' }) %>
+    <div class="helpband-in">
+      <h2><%= t('home.help_title') %></h2>
+      <p><%= t('home.help_text') %></p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="<%= links.forum %>" rel="noopener"><%= t('home.help_forum') %><%- icon('arrow-up-right') %></a>
+        <a class="btn btn-ghost btn-lg" href="<%= url('help/support') %>"><%= t('home.help_support') %></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<%- include('partials/foot') %>
