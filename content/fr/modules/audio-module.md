@@ -31,10 +31,6 @@ Le module ne sait rien du circuit. Il reçoit un nom de fichier, le trouve sur l
 | Mémoire flash | Un emplacement de programme de 2,6 Mo et 1,4 Mo de système de fichiers. Pas de mise à jour par Wi-Fi : le module se programme par USB |
 | Console série | 115 200 bauds |
 
-:::todo Carte et haut-parleur
-La plus grande carte acceptée, son système de fichiers, le haut-parleur et l'alimentation de l'amplificateur ne sont pas documentés.
-:::
-
 ## Câblage et composants
 
 Deux bus se partagent la carte et doivent rester sur des broches séparées. Les mélanger est la première cause d'une lecture hachée.
@@ -61,10 +57,6 @@ Le module suit la même liaison que les autres : voir [Protocole](/firmware/prot
 | ID de module | `MC-0001-AU` dans l'exemple | N'accepte que les ID finissant par `AP` ou `ST` |
 | Type de module | `audio-player` dans le code, `audio` dans le README | L'affiche comme Audio Player |
 
-:::todo Suffixe de l'ID de module
-La Web App attend des ID audio finissant par `AP`. Le firmware s'annonce avec `AU`. L'un des deux sera aligné.
-:::
-
 ## Utilisation
 
 ### Préparer la carte
@@ -90,10 +82,6 @@ Le README cite encore le réglage du volume à distance et la file de plusieurs 
 ### Dans la Web App
 
 Le module audio affiche une liste de lecture, des boutons Play, Pause et Stop, un réglage de volume et un bouton d'envoi de fichier. Pour l'ajouter à votre compte, voir [Ajouter et piloter des modules](/app/modules).
-
-:::todo Envoi de fichier depuis la Web App
-L'interface a un bouton d'envoi, mais les commandes d'envoi sont désactivées dans le firmware, qui attend que les fichiers soient copiés directement sur la carte. Il n'est pas dit si l'envoi reviendra.
-:::
 
 ## Problèmes courants
 

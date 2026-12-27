@@ -127,10 +127,6 @@ The firmware also knows how to read an `error` message from the server. No such 
 | `Invalid JSON` | A message that is not valid JSON |
 | `New session` | The same module has connected again |
 
-:::todo Ping and the Switch Track firmware
-The firmware of the Switch Track repository does not answer the application `ping`, while the copy kept in the Web App repository and the audio firmware do. Which copy is the reference, and whether a real switch stays online, has to be confirmed by the team.
-:::
-
 ## Encryption
 
 The `SERVER_USE_SSL` setting chooses between `ws` and `wss`.

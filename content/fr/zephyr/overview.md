@@ -42,10 +42,6 @@ Le châssis et la carrosserie sont deux pièces séparées. Le châssis assure l
 
 Le train a des roues inférieures à boudin à la place des roues anti-soulèvement, ce qui peut ajouter un peu de frottement.
 
-:::todo Dimensions du train
-Il n'est pas précisé si les 115 mm correspondent à la longueur d'un wagon ou du train entier.
-:::
-
 ## La voie
 
 - La voie se courbe, et le train reste en place quel que soit l'angle. Les loopings et les corkscrews sont possibles.
@@ -67,10 +63,6 @@ Le Zephyr est en H0, la Legacy Series est à environ 1:78. Les voies, les roues 
 La voie N, annoncée en décembre 2026 pour un autre modèle, n'est pas non plus la voie du Zephyr. Son écartement est plus petit que celui du V-Track Legacy et elle n'est pas compatible avec celui-ci.
 
 ## Ce qui n'est pas encore connu
-
-:::todo Date de sortie, prix et écartement
-Aucune date de sortie, aucun prix définitif et aucun écartement de voie n'ont été annoncés. Les prix évoqués sur le forum sont des estimations.
-:::
 
 Suivez les annonces dans le forum Zephyr, en lien au bas de cette page.
 

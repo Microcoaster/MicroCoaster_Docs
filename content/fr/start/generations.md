@@ -61,6 +61,3 @@ Le train Zephyr, cinq wagons menthe et noir : sur un circuit en mini briques, pu
 - **Founders et Legacy.** Mélanger les deux voies n'est pas recommandé.
 - **Legacy et Zephyr.** Elles sont construites à des échelles différentes, sur des voies différentes.
 
-:::todo Écartement de voie de la Founders Edition
-La Founders Edition est à environ 1:78, comme la Legacy Series. Son écartement de voie n'est pas encore documenté.
-:::

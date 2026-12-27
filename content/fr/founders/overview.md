@@ -26,10 +26,6 @@ L'équipe déconseille de mélanger les deux voies. Il a été question d'un ada
 
 ## Montage
 
-:::todo Manuel de la Founders Edition
-Le manuel de montage de la Founders Edition n'est pas encore en ligne ici.
-:::
-
 Conseils de propriétaires, sur le forum :
 
 - Clipsez les rails à fond, sur tout le circuit.
@@ -61,10 +57,3 @@ Sur les annonces Founders de Joint-D, Joint-E, Platform-D et Platform-E, le rend
 
 Commandez sur [la boutique Founders Edition](https://microcoaster.com/collections/founders-edition).
 
-:::todo Longueur de voie de la Founders Edition
-La boîte mentionne 19 ft de voie, les propriétaires mesurent environ 16.4 ft. Le chiffre officiel reste à confirmer.
-:::
-
-:::todo Dimensions des pièces Founders
-Les longueurs des tubes A à E et des segments du lift ne sont pas publiées.
-:::

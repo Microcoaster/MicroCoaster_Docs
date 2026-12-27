@@ -51,10 +51,6 @@ Three rules are written in the specification:
 
 ::diagram launch-profile
 
-:::todo Specifications of the Launch Track
-The motor, its driver, the power supply, the top speed of the train, the dimensions, the price and the release date are not published.
-:::
-
 ## Wiring and components
 
 Pins of the firmware skeleton. The hardware is not final.
@@ -77,10 +73,6 @@ Pins of the firmware skeleton. The hardware is not final.
 The Launch Track has been announced as a module for the Legacy Series. It gives the train its energy in place of the [lift hill](/drive/lift-hill), or along the layout.
 
 The [smoke prototype](/modules/smoke-machine) was built to fire at the moment of a launch.
-
-:::todo Kits the launch fits
-Which kits the launch fits, and how it joins the track, have not been published.
-:::
 
 ## Using it
 

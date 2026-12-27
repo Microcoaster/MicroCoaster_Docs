@@ -23,10 +23,6 @@ Two things need power on a layout: the lift unit of the kit, and the connected m
 
 The team's advice is to buy a good cell, which will also serve for future builds.
 
-:::todo Charging and battery life
-Charging time, running time on one charge, and whether the cell must be protected or unprotected are not published. Neither are the motor's voltage and current, nor what the USB-C port asks from a charger.
-:::
-
 ### The modules
 
 | Module | Power | State |

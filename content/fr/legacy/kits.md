@@ -40,10 +40,6 @@ Le plus petit kit, à 299 € : un mètre de voie et un lift tourné à la main.
 
 Fiche : [Starter Kit Lite](part:kit-starter-kit-lite).
 
-:::todo Photos du Starter Kit Lite
-Les cinq photos produit de la boutique ne sont plus en ligne. Les images ci-dessous viennent d'un réel de Tom. Si vous avez une photo produit d'origine, envoyez-la à l'équipe.
-:::
-
 ::gallery kit-starter-kit-lite 1,2,3
 
 ::video starter-kit-lite
@@ -89,10 +85,6 @@ Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit).
 Chaque kit venait avec un train de trois wagons à monter. Un train de cinq wagons et un train déjà monté étaient des options payantes.
 
 ::gallery kit-legacy-kit 13,14
-
-:::todo Listes de pièces du Starter Kit et du Legacy Plus Kit
-Seul le Legacy Kit a une liste de pièces étape par étape, tirée de son manuel. Pour les autres kits, la boutique donnait des totaux par famille, qui sont sur leurs fiches.
-:::
 
 ## Avant la Legacy Series
 

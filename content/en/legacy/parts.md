@@ -35,19 +35,11 @@ Track-A is the standard crosstie. Track-B and Track-C are crossties fixed on a b
 
 ::grid legacy track,rail,bundle
 
-:::todo Track-D
-The Length-Expansion lists four "Track-D". No product, drawing or manual page shows a part with that name.
-:::
-
 ## Lift
 
 Each lift segment is sold with the chain links that go with its length. See [Lift hill](/drive/lift-hill).
 
 ::grid legacy lift,catwalk
-
-:::todo Length of the lift segments
-The length of the segments A, B and C is not published.
-:::
 
 ## One part, three names
 

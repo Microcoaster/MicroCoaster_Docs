@@ -37,10 +37,6 @@ Choose the file that matches the nozzle of your printer. The coaster's supports 
 - Check for unsupported sections in your slicer before printing.
 - Count one to two days of printing.
 
-:::todo Print settings and size
-Material, layer height and infill are not specified. The size of the finished model, and whether it can be printed at 50 % or 75 %, have not been answered.
-:::
-
 ## Can I print a MicroCoaster kit?
 
 No. The parts of the kits are too small and too detailed for a home FDM printer, and the wheels cannot be printed. MicroCoaster produces its parts by SLS and by injection moulding, and does not sell its CAD files.

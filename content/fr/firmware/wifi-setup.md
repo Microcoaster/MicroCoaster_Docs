@@ -22,10 +22,6 @@ Le nom et la clé de votre réseau restent dans la mémoire du module, dans un f
 Un ESP32 ne se connecte qu'au Wi-Fi 2,4 GHz. Si votre box propose des réseaux 2,4 GHz et 5 GHz séparés, choisissez celui en 2,4 GHz.
 :::
 
-:::todo Clé du point d'accès
-Le point d'accès du module a une clé d'au moins 8 caractères, choisie à la compilation du firmware. La façon dont elle sera fournie avec un module fini n'est pas encore documentée.
-:::
-
 ## Ensuite
 
 Le module se reconnecte tout seul après une coupure de courant ou une perte de signal. Si la connexion échoue, il rouvre sa page de réglage.
@@ -44,10 +40,6 @@ Le bouton sert le jour où votre réseau change de nom ou de clé et où le modu
 | Maintenu 5 secondes ou plus | Efface le réseau enregistré. Le module repart à zéro |
 
 Sur une carte de développement, c'est le bouton relié à GPIO 0, généralement marqué BOOT. Sur la [carte Switch Track](/modules/switch-track-board#commandes-et-voyants), le bouton BOOT est sur cette même broche.
-
-:::todo Bouton sur les cartes finales
-L'emplacement du bouton sur chaque module fini n'est pas encore documenté.
-:::
 
 ## Réglages du firmware de base
 

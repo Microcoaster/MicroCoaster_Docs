@@ -23,10 +23,6 @@ Deux choses ont besoin de courant sur un circuit : le bloc du lift du kit, et le
 
 Le conseil de l'équipe est d'acheter un bon accu, qui servira aussi pour de futures constructions.
 
-:::todo Charge et autonomie
-Le temps de charge, l'autonomie sur une charge, et le fait que l'accu doive être protégé ou non protégé ne sont pas publiés. La tension et le courant du moteur non plus, ni ce que le port USB-C demande à un chargeur.
-:::
-
 ### Les modules
 
 | Module | Alimentation | État |

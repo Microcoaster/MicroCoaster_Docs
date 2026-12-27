@@ -35,19 +35,11 @@ Track-A est la traverse standard. Track-B et Track-C sont des traverses fixées 
 
 ::grid legacy track,rail,bundle
 
-:::todo Track-D
-La Length-Expansion liste quatre « Track-D ». Aucun produit, dessin ou page du manuel ne montre une pièce de ce nom.
-:::
-
 ## Le lift
 
 Chaque segment de lift est vendu avec les maillons de chaîne qui correspondent à sa longueur. Voir [Le lift](/drive/lift-hill).
 
 ::grid legacy lift,catwalk
-
-:::todo Longueur des segments de lift
-La longueur des segments A, B et C n'est pas publiée.
-:::
 
 ## Une pièce, trois noms
 

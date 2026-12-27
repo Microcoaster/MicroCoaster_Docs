@@ -45,10 +45,6 @@ The firmware has no position sensor. Once the 1.1 s have passed it announces the
 | Serial console | 115 200 baud |
 | Module ID | Of the form `MC-0001-ST` |
 
-:::todo Mechanical data of the switch
-The dimensions of the switch, the reference of the actuator, its stroke, its voltage and the power supply of the development version are not published.
-:::
-
 ## Wiring and components
 
 | Function | ESP32 pin | Level |
@@ -81,10 +77,6 @@ Three things carry the name Switch Track. They do not share the same pins.
 The firmware 2.0.0 cannot run on the board v1.0 as it is: on that board GPIO 2 authorises the charge of the cells.
 
 A transfer track, which slides a whole section sideways, has been discussed by the team. It is an idea, not a project.
-
-:::todo Kits the switch fits
-Which kits and which track the switch fits has not been published.
-:::
 
 ## Using it
 
@@ -136,10 +128,6 @@ The module has lost its link to the server. Check the Wi-Fi and the server addre
 ### An order has no effect
 
 The firmware refuses orders until the server has accepted its identification. On the console the line says the module is not authenticated. Check the module ID and the module secret in `include/env.h`.
-
-:::todo Ping from the server
-The server sends a `ping` every 6 s and drops a module that does not answer `pong` within 2 s. The firmware of the Switch Track repository does not answer it, while the copy kept in the Web App repository does. Which of the two is the reference has to be confirmed by the team.
-:::
 
 For anything else, ask in the Switch Track forum, linked at the bottom of this page.
 

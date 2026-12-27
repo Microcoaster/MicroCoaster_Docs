@@ -37,10 +37,6 @@ Le module ne gère aucune autre temporisation. S'il faut une pause entre deux bo
 | Durée d'un cycle | Réglée en secondes, par commande |
 | Console série | 115 200 bauds |
 
-:::todo Matériel de la machine à fumée
-Le modèle de la machine à fumée, sa tension, son courant, le liquide qu'elle utilise, la référence du MOSFET et les dimensions du module ne sont pas publiés.
-:::
-
 ## Câblage et composants
 
 | De | Vers |
@@ -65,10 +61,6 @@ Deux points empêchent le module de fonctionner avec la Web App telle qu'elle es
 
 - ses messages n'ont pas la forme utilisée par les autres modules. La spécification utilise un champ `cmd`, alors que le serveur envoie un `type` et un `data.command`. Voir [Protocole](/firmware/protocol#commandes-de-chaque-module) ;
 - le formulaire qui ajoute un module à un compte n'accepte que les ID finissant par `ST` ou `AP`.
-
-:::todo Module de fumée et Web App
-Quel côté changera, la spécification du module ou le serveur, n'est pas décidé dans les fichiers lus.
-:::
 
 ## Utilisation
 
@@ -113,10 +105,6 @@ Aucun firmware ne tourne encore, donc aucune panne n'a été signalée. La spéc
 | --- | --- |
 | Un ordre se perd ou la liaison tombe pendant la chauffe | La résistance est coupée au bout de 15 s au plus, par le module seul |
 | Le MOSFET chauffe | Le dimensionner pour le courant réel de la machine et vérifier sa dissipation |
-
-:::todo Conseils de sécurité pour la fumée
-Aération, liquide, distance avec la voie et les trains : aucun conseil de sécurité d'utilisation n'a été publié.
-:::
 
 ## Sources
 

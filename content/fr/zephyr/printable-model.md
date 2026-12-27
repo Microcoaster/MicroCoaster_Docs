@@ -37,10 +37,6 @@ Choisissez le fichier qui correspond à la buse de votre imprimante. Les support
 - Vérifiez dans votre slicer qu'il n'y a pas de parties sans appui avant d'imprimer.
 - Comptez un à deux jours d'impression.
 
-:::todo Réglages d'impression et taille
-La matière, la hauteur de couche et le remplissage ne sont pas précisés. La taille du modèle fini, et la possibilité de l'imprimer à 50 % ou 75 %, sont restées sans réponse.
-:::
-
 ## Puis-je imprimer un kit MicroCoaster ?
 
 Non. Les pièces des kits sont trop petites et trop détaillées pour une imprimante FDM personnelle, et les roues ne peuvent pas être imprimées. MicroCoaster produit ses pièces par SLS et par moulage par injection, et ne vend pas ses fichiers CAO.

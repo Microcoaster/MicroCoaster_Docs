@@ -47,6 +47,3 @@ L'idée des timelines, telle que l'équipe l'a décrite :
 | T0 | Démarrer la gare |
 | T + 15 s | Launch |
 
-:::todo Comportement d'une timeline
-Trois points ne sont pas documentés : ce que fait une timeline quand l'un de ses modules est hors ligne, si plusieurs timelines peuvent tourner en même temps et si une timeline peut tourner en boucle.
-:::

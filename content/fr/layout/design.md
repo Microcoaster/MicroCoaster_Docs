@@ -59,6 +59,3 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 - Un très grand élément demande plus de supports, environ quatre segments de lift en plus et plus de voie.
 - Partagez votre circuit et demandez conseil dans le forum Circuits, en lien au bas de cette page.
 
-:::todo Tutoriel sur les collines
-Le guide de l'équipe montre une autre façon de soutenir une colline. Elle n'est pas encore reproduite ici.
-:::

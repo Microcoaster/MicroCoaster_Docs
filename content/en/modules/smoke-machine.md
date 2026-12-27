@@ -37,10 +37,6 @@ The module handles no other timing. If a pause is needed between two puffs, the 
 | Cycle duration | Set in seconds, by command |
 | Serial console | 115 200 baud |
 
-:::todo Smoke machine hardware
-The model of the smoke machine, its voltage, its current, the fluid it takes, the reference of the MOSFET and the dimensions of the module are not published.
-:::
-
 ## Wiring and components
 
 | From | To |
@@ -65,10 +61,6 @@ Two points keep the module from working with the Web App as it is today:
 
 - its messages do not have the shape used by the other modules. The specification uses a `cmd` field, while the server sends a `type` and a `data.command`. See [Protocol](/firmware/protocol#commands-of-each-module);
 - the form that adds a module to an account only accepts IDs ending in `ST` or `AP`.
-
-:::todo Smoke module and the Web App
-Which side will change, the specification of the module or the server, has not been decided in the files read.
-:::
 
 ## Using it
 
@@ -113,10 +105,6 @@ No firmware runs yet, so no fault has been reported. The specification answers t
 | --- | --- |
 | An order is lost or the link drops while the heater is on | The heater is cut after 15 s at most, by the module alone |
 | The MOSFET heats | Size it for the real current of the machine and check its dissipation |
-
-:::todo Safety advice for smoke
-Ventilation, fluid, distance from the track and the trains: no safety advice for use has been published.
-:::
 
 ## Sources
 

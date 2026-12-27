@@ -59,6 +59,3 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 - A very large element needs more supports, about four more lift segments and more track.
 - Share your layout and ask for advice in the Layouts forum, linked at the bottom of this page.
 
-:::todo Hill tutorial
-The team's guide shows another way to support a hill. It is not reproduced here yet.
-:::

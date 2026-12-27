@@ -49,10 +49,6 @@ From left to right: the three-coach train on its display track, the front coach,
 
 ::video python-coach-assembly
 
-:::todo Assembly steps of the train
-The build guide that comes with the spare parts version is not reproduced here yet, and neither is the video that shows how to fit the joint lock.
-:::
-
 What owners and the team have shared:
 
 - Hobby tweezers help with the small parts.

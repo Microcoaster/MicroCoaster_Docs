@@ -6,10 +6,6 @@ status: soon
 updated: 2026-12-27
 ---
 
-:::todo Pas encore de module LED
-MicroCoaster n'a publié ni module d'éclairage, ni sa spécification. Cette page sera complétée quand il existera.
-:::
-
 ## Fonctionnement
 
 Rien n'est spécifié. La lumière a été annoncée comme l'un des effets prévus avec la station, à côté du son et de la fumée.

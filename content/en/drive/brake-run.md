@@ -21,10 +21,6 @@ It is purely mechanical. It has no motor, no sensor and no link to the Web App.
 | Track used | 160 mm |
 | Electronics | None |
 
-:::todo Dimensions of the brake run
-The length, the width and the height of the segment are not published.
-:::
-
 ## Wiring and components
 
 There is nothing to wire. The parts, each with its sheet in the catalogue:
@@ -39,10 +35,6 @@ The spine does not pass through the brake run. It is cut at its entrance: see [t
 The Brake-Run Expansion fits the Starter Kit and the Legacy Kit. It is sold with or without its catwalk. See [Expansions](/legacy/expansions).
 
 A second version has been announced. It will hold the train and release it after a time you program.
-
-:::todo Brake run V2
-No date and no specification have been published for the programmable brake run.
-:::
 
 ## Using it
 

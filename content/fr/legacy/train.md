@@ -49,10 +49,6 @@ De gauche à droite : le train de trois wagons sur sa voie de présentation, le 
 
 ::video python-coach-assembly
 
-:::todo Étapes de montage du train
-La notice de montage fournie avec la version en pièces détachées n'est pas encore reproduite ici, pas plus que la vidéo qui montre comment poser le verrou du joint.
-:::
-
 Ce que les propriétaires et l'équipe ont partagé :
 
 - Une pince de modélisme aide avec les petites pièces.

@@ -42,10 +42,6 @@ The chassis and the body are two separate parts. The chassis does the running an
 
 The train has flanged bottom wheels in place of up-stop wheels, which may add a little friction.
 
-:::todo Train dimensions
-It is not stated whether the 115 mm are the length of one coach or of the whole train.
-:::
-
 ## The track
 
 - The track bends, and the train stays on at every angle. Loops and corkscrews are possible.
@@ -67,10 +63,6 @@ The Zephyr is H0, the Legacy Series is about 1:78. The tracks, the wheels and th
 The N track, announced in December 2026 for another model, is not the Zephyr track either. It has a smaller gauge than the Legacy V-Track and is not compatible with it.
 
 ## What is not known yet
-
-:::todo Release date, price and gauge
-No release date, no final price and no track gauge have been announced. The prices mentioned on the forum are estimates.
-:::
 
 Follow the announcements in the Zephyr forum, linked at the bottom of this page.
 

@@ -23,10 +23,6 @@ Page: [Length-Expansion](part:legacy-length-expansion).
 
 ::includes legacy-length-expansion
 
-:::todo Track-D
-The shop lists four "Track-D" in this pack. No product, drawing or manual page shows a part with that name.
-:::
-
 ## Height Expansion
 
 One more lift segment with its chain, and the supports to raise the lift.
@@ -36,10 +32,6 @@ Page: [Height-Expansion](part:legacy-height-expansion).
 ::prices legacy-height-expansion
 
 ::includes legacy-height-expansion
-
-:::todo Height gained
-The height the Height Expansion adds to the lift is not published.
-:::
 
 ## Brake-Run Expansion
 

@@ -43,10 +43,6 @@ MicroCoaster gives an official warranty of one year. It starts on the day you ac
 
 Activation also gives your forum account the Premium status.
 
-:::todo Warranty terms
-The full terms of the warranty are not published here: what it covers and excludes, and what applies to kits bought before it was introduced in November 2025.
-:::
-
 ## A part is broken or missing
 
 MicroCoaster's Satisfaction Guarantee covers parts that break or stop working under normal use. Those parts are replaced free of charge. Improper handling may void it.
@@ -75,10 +71,6 @@ The spare parts shops are not open all the time, and some parts go out of stock.
 ## Shipping
 
 MicroCoaster ships worldwide.
-
-:::todo Shipping costs and import duties
-The official site gives two different accounts of who pays import duties outside the European Union. This section will be completed once it is settled.
-:::
 
 ## Buying safely
 

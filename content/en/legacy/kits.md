@@ -40,10 +40,6 @@ The smallest kit, at €299: one metre of track and a lift turned by hand. It wa
 
 Page: [Starter Kit Lite](part:kit-starter-kit-lite).
 
-:::todo Photos of the Starter Kit Lite
-The five product photos of the shop are no longer online. The pictures below come from a reel by Tom. If you have an original product photo, send it to the team.
-:::
-
 ::gallery kit-starter-kit-lite 1,2,3
 
 ::video starter-kit-lite
@@ -89,10 +85,6 @@ Page: [Legacy Plus Kit](part:kit-legacy-plus-kit).
 Every kit came with a three-coach train to assemble. A five-coach train and a pre-assembled train were paid options.
 
 ::gallery kit-legacy-kit 13,14
-
-:::todo Part lists of the Starter Kit and of the Legacy Plus Kit
-Only the Legacy Kit has a part list step by step, taken from its manual. For the other kits the shop gave totals by family, which are on their sheets.
-:::
 
 ## Before the Legacy Series
 

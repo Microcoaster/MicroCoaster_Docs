@@ -60,6 +60,3 @@ Voir [Le train](/legacy/train#en-cas-de-probleme).
 
 **La température de la pièce.** De l'équipe. Un circuit peut rouler plus lentement quand la pièce devient beaucoup plus chaude ou plus froide. Gardez une marge de vitesse dans votre conception.
 
-:::todo Plage de température et lubrification
-Aucune plage de température de fonctionnement et aucun conseil de lubrification n'ont été publiés.
-:::

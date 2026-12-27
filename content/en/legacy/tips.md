@@ -60,6 +60,3 @@ See [The train](/legacy/train#when-something-is-wrong).
 
 **Room temperature.** From the team. A layout can run slower when the room gets much warmer or colder. Keep a margin of speed in your design.
 
-:::todo Temperature range and lubrication
-No operating temperature range and no lubrication advice have been published.
-:::

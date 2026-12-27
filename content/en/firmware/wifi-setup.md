@@ -22,10 +22,6 @@ The name and key of your network stay in the memory of the module, in a file nam
 An ESP32 only connects to 2.4 GHz Wi-Fi. If your router has separate 2.4 GHz and 5 GHz networks, choose the 2.4 GHz one.
 :::
 
-:::todo Key of the access point
-The access point of the module has a key of at least 8 characters, chosen when the firmware is built. How it will be given with a finished module is not documented yet.
-:::
-
 ## Then
 
 The module reconnects by itself after a power cut or a loss of signal. If the connection fails, it opens its setup page again.
@@ -44,10 +40,6 @@ The button is for the day your network changes name or key and the module keeps 
 | Hold 5 seconds or more | Erases the stored network. The module starts again blank |
 
 On a development board it is the button wired to GPIO 0, usually marked BOOT. On the [Switch Track board](/modules/switch-track-board#controls-and-lights) the BOOT button is on that same pin.
-
-:::todo Button on the final boards
-Where the button is on each finished module is not documented yet.
-:::
 
 ## Settings of the base firmware
 

@@ -45,10 +45,6 @@ Le firmware n'a aucun capteur de position. Une fois les 1,1 s passées, il annon
 | Console série | 115 200 bauds |
 | ID de module | De la forme `MC-0001-ST` |
 
-:::todo Données mécaniques de l'aiguillage
-Les dimensions de l'aiguillage, la référence du vérin, sa course, sa tension et l'alimentation de la version de développement ne sont pas publiées.
-:::
-
 ## Câblage et composants
 
 | Fonction | Broche ESP32 | Niveau |
@@ -81,10 +77,6 @@ Trois choses portent le nom Switch Track. Elles n'ont pas les mêmes broches.
 Le firmware 2.0.0 ne peut pas tourner tel quel sur la carte v1.0 : sur cette carte, GPIO 2 autorise la charge des accus.
 
 Une voie de transfert, qui fait glisser tout un tronçon sur le côté, a été évoquée par l'équipe. C'est une idée, pas un projet.
-
-:::todo Kits compatibles avec l'aiguillage
-Les kits et la voie auxquels l'aiguillage s'adapte n'ont pas été publiés.
-:::
 
 ## Utilisation
 
@@ -136,10 +128,6 @@ Le module a perdu sa liaison avec le serveur. Vérifiez le Wi-Fi et l'adresse du
 ### Un ordre reste sans effet
 
 Le firmware refuse les ordres tant que le serveur n'a pas accepté son identification. Sur la console, la ligne indique que le module n'est pas authentifié. Vérifiez l'ID et le secret du module dans `include/env.h`.
-
-:::todo Ping du serveur
-Le serveur envoie un `ping` toutes les 6 s et déconnecte un module qui ne répond pas `pong` dans les 2 s. Le firmware du dépôt Switch Track n'y répond pas, alors que la copie gardée dans le dépôt de la Web App le fait. L'équipe doit confirmer laquelle des deux fait référence.
-:::
 
 Pour le reste, posez la question dans le forum Switch Track, dont le lien est en bas de cette page.
 

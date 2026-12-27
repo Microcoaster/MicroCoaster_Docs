@@ -25,10 +25,6 @@ The lift sold with the kits has no link to the Web App. The connected version is
 | Chain | Hook links and flat links. No tensioner |
 | Screws of the lift segments | M2x4 |
 
-:::todo Motor and dimensions of the lift
-The voltage and current of the motor, the length of each segment, the height gained per segment and the official maximum angle are not published. Owners quote 45 to 50 degrees as the limit given by the instructions.
-:::
-
 ## Wiring and components
 
 The lift has no wiring to do: the cell goes into the lift unit, or a USB-C cable is plugged into it.
@@ -91,10 +87,6 @@ This is known on every set. The train needs enough speed to jump onto the straig
 
 Three fixes have been announced by the team: a chain with as many hook links as flat links, a short straight segment before the first slope, and a larger chain dog under the train.
 
-:::todo Have the fixes shipped?
-It has not been confirmed whether these three fixes are delivered with current orders.
-:::
-
 ### The train cannot leave the top
 
 The lift is too steep for the transition. Use the crest segment, or lower the angle.
@@ -139,10 +131,6 @@ A connected version of the lift, driven from the Web App, is being developed. It
 
 - The anti-rollback is mechanical. The firmware watches it and never replaces it.
 - A loss of the link during a climb does not cut the motor. The climb finishes, then the module waits. A train stopped on the slope would roll back.
-
-:::todo Smart lift hill
-The motor, its driver, its supply, the sensors and the release date are not published. The speed loop, the stall detection and the telemetry are not written yet.
-:::
 
 ## Sources
 

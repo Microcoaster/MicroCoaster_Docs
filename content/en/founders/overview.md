@@ -26,10 +26,6 @@ The team does not recommend mixing the two tracks. An adapter has been talked ab
 
 ## Assembly
 
-:::todo Founders Edition manual
-The assembly manual of the Founders Edition is not online here yet.
-:::
-
 Advice from owners, on the forum:
 
 - Clip the rails in fully, all along the layout.
@@ -61,10 +57,3 @@ On the Founders listings of Joint-D, Joint-E, Platform-D and Platform-E, the 3D 
 
 Order on [the Founders Edition shop](https://microcoaster.com/collections/founders-edition).
 
-:::todo Track length of the Founders Edition
-The box mentions 19 ft of track, owners measure about 16.4 ft. The official figure is still to be confirmed.
-:::
-
-:::todo Dimensions of the Founders parts
-The lengths of the tubes A to E and of the lift segments are not published.
-:::

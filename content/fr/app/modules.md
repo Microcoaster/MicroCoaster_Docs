@@ -61,10 +61,6 @@ Ce que chaque bouton envoie au module est sur la page [Protocole](/firmware/prot
 
 Les textes de l'interface comportent une commande **Emergency Stop** (arrêt d'urgence).
 
-:::todo Arrêt d'urgence
-L'effet de l'arrêt d'urgence sur chaque type de module n'est pas documenté. Dans la version 0.1.0 de la Web App, seul son libellé a été trouvé, pas le code qui va avec.
-:::
-
 ## Retirer un module
 
 Ouvrez le module et choisissez **Delete Module** (supprimer le module). Il quitte votre compte.

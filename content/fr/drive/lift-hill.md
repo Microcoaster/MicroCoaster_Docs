@@ -25,10 +25,6 @@ Le lift vendu avec les kits n'a aucune liaison avec la Web App. La version conne
 | Chaîne | Maillons à crochet et maillons plats. Pas de tendeur |
 | Vis des segments du lift | M2x4 |
 
-:::todo Moteur et dimensions du lift
-La tension et le courant du moteur, la longueur de chaque segment, la hauteur gagnée par segment et l'angle maximal officiel ne sont pas publiés. Des propriétaires citent 45 à 50 degrés comme limite donnée par la notice.
-:::
-
 ## Câblage et composants
 
 Le lift n'a aucun câblage à faire : l'accu se place dans le bloc du lift, ou un câble USB-C s'y branche.
@@ -91,10 +87,6 @@ C'est connu sur tous les kits. Le train a besoin d'assez de vitesse pour sauter 
 
 Trois correctifs ont été annoncés par l'équipe : une chaîne avec autant de maillons à crochet que de maillons plats, un court segment droit avant la première pente, et un taquet plus grand sous le train.
 
-:::todo Les correctifs sont-ils livrés ?
-Il n'est pas confirmé que ces trois correctifs soient livrés avec les commandes actuelles.
-:::
-
 ### Le train ne peut pas quitter le sommet
 
 Le lift est trop raide pour la transition. Utilisez le segment de crête, ou réduisez l'angle.
@@ -139,10 +131,6 @@ Une version connectée du lift, pilotée depuis la Web App, est en cours de dév
 
 - L'anti-retour est mécanique. Le firmware le surveille et ne le remplace jamais.
 - Une perte de liaison pendant une montée ne coupe pas le moteur. La montée se termine, puis le module attend. Un train arrêté sur la pente redescendrait.
-
-:::todo Lift connecté
-Le moteur, son pilote, son alimentation, les capteurs et la date de sortie ne sont pas publiés. La boucle de vitesse, la détection de blocage et la télémétrie ne sont pas encore écrites.
-:::
 
 ## Sources
 

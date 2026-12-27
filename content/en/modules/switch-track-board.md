@@ -298,16 +298,9 @@ No board exists, so no fault has been observed. These are the limits the manual 
 | A sensor gives nothing | Sensors are fed at about 3 V | Use a reed switch or a Hall sensor that works from 2.7 V |
 | The charge stays blocked | A cell is reversed, or below the threshold | Check the direction and the voltage of each cell |
 
-:::todo Measured values
-Charge current, charging time, battery life, Wi-Fi range and the exact behaviour of the CHARGE LED will be measured on the first board.
-:::
-
 ## Sources
 
 - Technical manual "Switch Track v1.0", reference MC-ST-MAN-001, revision A, dated 27 December 2026. Every value of this page comes from it.
 - The manual points to the schematic, the test sheet, the design report and the test firmware of the same repository. They were not read for this page.
 - The board is open hardware under the CERN-OHL-S v2 licence, supplied without warranty.
 
-:::todo Where to find the files
-The manual names the repository `github.com/Cybertrist/MicroCoaster`. Whether it is public is not confirmed, so no link is given here.
-:::

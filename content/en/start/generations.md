@@ -61,6 +61,3 @@ The Zephyr train, five mint and black cars: on a mini brick layout, then from th
 - **Founders and Legacy.** Mixing the two tracks is not recommended.
 - **Legacy and Zephyr.** They are built at different scales, on different tracks.
 
-:::todo Track gauge of the Founders Edition
-The Founders Edition is at about 1:78, like the Legacy Series. Its track gauge is not documented yet.
-:::

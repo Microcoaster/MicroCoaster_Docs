@@ -61,10 +61,6 @@ What each button sends to the module is on the [Protocol](/firmware/protocol#com
 
 The texts of the interface include an **Emergency Stop** control.
 
-:::todo Emergency stop
-What the emergency stop does on each type of module is not documented. In version 0.1.0 of the Web App, only its label was found, not the code behind it.
-:::
-
 ## Remove a module
 
 Open the module and choose **Delete Module**. It leaves your account.

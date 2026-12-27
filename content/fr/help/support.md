@@ -43,10 +43,6 @@ MicroCoaster accorde une garantie officielle d'un an. Elle commence le jour où 
 
 L'activation donne aussi le statut Premium à votre compte du forum.
 
-:::todo Conditions de la garantie
-Les conditions complètes de la garantie ne sont pas publiées ici : ce qu'elle couvre et exclut, et ce qui s'applique aux kits achetés avant son introduction en novembre 2025.
-:::
-
 ## Une pièce est cassée ou manquante
 
 La Satisfaction Guarantee de MicroCoaster couvre les pièces qui cassent ou cessent de fonctionner dans le cadre d'une utilisation normale. Ces pièces sont remplacées gratuitement. Une mauvaise manipulation peut l'annuler.
@@ -75,10 +71,6 @@ Les boutiques de pièces détachées ne sont pas ouvertes en permanence, et cert
 ## Livraison
 
 MicroCoaster livre dans le monde entier.
-
-:::todo Frais de port et droits d'importation
-Le site officiel donne deux versions différentes sur qui paie les droits d'importation hors de l'Union européenne. Cette section sera complétée une fois la question tranchée.
-:::
 
 ## Acheter en toute sécurité
 

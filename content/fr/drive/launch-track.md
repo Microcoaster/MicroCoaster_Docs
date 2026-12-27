@@ -51,10 +51,6 @@ Trois règles sont écrites dans la spécification :
 
 ::diagram launch-profile
 
-:::todo Caractéristiques du Launch Track
-Le moteur, son pilote, l'alimentation, la vitesse maximale du train, les dimensions, le prix et la date de sortie ne sont pas publiés.
-:::
-
 ## Câblage et composants
 
 Broches du squelette de firmware. Le matériel n'est pas définitif.
@@ -77,10 +73,6 @@ Broches du squelette de firmware. Le matériel n'est pas définitif.
 Le Launch Track a été annoncé comme un module pour la Legacy Series. Il donne son énergie au train à la place du [lift](/drive/lift-hill), ou le long du circuit.
 
 Le [prototype de fumée](/modules/smoke-machine) a été conçu pour se déclencher au moment d'un lancement.
-
-:::todo Kits compatibles avec le launch
-Les kits auxquels le launch s'adapte, et la façon dont il se raccorde à la voie, n'ont pas été publiés.
-:::
 
 ## Utilisation
 

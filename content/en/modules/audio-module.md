@@ -31,10 +31,6 @@ The module knows nothing about the layout. It receives a file name, finds it on 
 | Flash memory | One program slot of 2.6 MB and 1.4 MB of file system. No update over Wi-Fi: the module is flashed by USB |
 | Serial console | 115 200 baud |
 
-:::todo Card and speaker
-The largest card accepted, its file system, the speaker and the supply of the amplifier are not documented.
-:::
-
 ## Wiring and components
 
 Two buses share the board and must stay on separate pins. Mixing them is the first cause of choppy playback.
@@ -61,10 +57,6 @@ The module follows the same link as the others: see [Protocol](/firmware/protoco
 | Module ID | `MC-0001-AU` in the example | Only accepts IDs ending in `AP` or `ST` |
 | Module type | `audio-player` in the code, `audio` in the README | Shows it as Audio Player |
 
-:::todo Module ID suffix
-The Web App expects audio IDs ending in `AP`. The firmware announces itself with `AU`. One of the two will be aligned.
-:::
-
 ## Using it
 
 ### Preparing the card
@@ -90,10 +82,6 @@ The README still lists remote volume control and the queueing of several tracks 
 ### In the Web App
 
 The audio module shows a playlist, Play, Pause and Stop buttons, a volume control and an upload button. To add it to your account, see [Adding and controlling modules](/app/modules).
-
-:::todo Upload from the Web App
-The interface has an upload button, but the upload commands are disabled in the firmware, which expects the files to be copied straight onto the card. Whether upload will come back is not said.
-:::
 
 ## Common problems
 

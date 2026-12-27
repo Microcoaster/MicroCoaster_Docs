@@ -47,6 +47,3 @@ The idea behind timelines, as the team described it:
 | T0 | Start the station |
 | T + 15 s | Launch |
 
-:::todo Behaviour of a timeline
-Three points are not documented: what a timeline does when one of its modules is offline, whether several timelines can run at once, and whether a timeline can loop.
-:::

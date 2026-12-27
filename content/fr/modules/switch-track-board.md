@@ -298,16 +298,9 @@ Aucune carte n'existe, donc aucune panne n'a été observée. Voici les limites 
 | Un détecteur ne donne rien | Les détecteurs sont alimentés à environ 3 V | Utilisez un contact à lame souple ou un capteur Hall fonctionnant dès 2,7 V |
 | La charge reste bloquée | Un accu est inversé, ou sous le seuil | Vérifiez le sens et la tension de chaque accu |
 
-:::todo Valeurs mesurées
-Le courant de charge, la durée de charge, l'autonomie, la portée du Wi-Fi et le comportement exact de la LED CHARGE seront mesurés sur la première carte.
-:::
-
 ## Sources
 
 - Manuel technique « Switch Track v1.0 », référence MC-ST-MAN-001, révision A, daté du 27 décembre 2026. Toutes les valeurs de cette page en viennent.
 - Le manuel renvoie au schéma, à la fiche de tests, au rapport de conception et au firmware de test du même dépôt. Ils n'ont pas été lus pour cette page.
 - La carte est du matériel libre sous licence CERN-OHL-S v2, fournie sans garantie.
 
-:::todo Où trouver les fichiers
-Le manuel nomme le dépôt `github.com/Cybertrist/MicroCoaster`. Il n'est pas confirmé qu'il soit public, aucun lien n'est donc donné ici.
-:::

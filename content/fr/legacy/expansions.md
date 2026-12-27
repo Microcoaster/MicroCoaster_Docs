@@ -23,10 +23,6 @@ Fiche : [Length-Expansion](part:legacy-length-expansion).
 
 ::includes legacy-length-expansion
 
-:::todo Track-D
-La boutique liste quatre « Track-D » dans ce lot. Aucun produit, dessin ou page du manuel ne montre une pièce de ce nom.
-:::
-
 ## Height Expansion
 
 Un segment de lift de plus avec sa chaîne, et les supports pour rehausser le lift.
@@ -36,10 +32,6 @@ Fiche : [Height-Expansion](part:legacy-height-expansion).
 ::prices legacy-height-expansion
 
 ::includes legacy-height-expansion
-
-:::todo Hauteur gagnée
-La hauteur que la Height Expansion ajoute au lift n'est pas publiée.
-:::
 
 ## Brake-Run Expansion
 
