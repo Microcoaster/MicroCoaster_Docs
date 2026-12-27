@@ -1,8 +1,8 @@
 # À compléter
 
-Liste générée par `npm run gaps` à partir des encarts `:::todo` du contenu. Ne pas modifier à la main :
-corriger la page concernée, retirer son encart, puis relancer la commande.
-43 points ouverts.
+Points encore ouverts, à faire confirmer par l'équipe. La liste a été générée par `npm run gaps` à partir des encarts `:::todo` du contenu.
+Ces encarts ont depuis été retirés des pages : relancer la commande viderait la liste. Elle est tenue à la main.
+42 points ouverts.
 
 
 ## Pour commencer
@@ -20,7 +20,7 @@ Fichiers : `content/en/start/generations.md` et `content/fr/start/generations.md
 Fichiers : `content/en/legacy/kits.md` et `content/fr/legacy/kits.md`
 
 - [ ] **Photos du Starter Kit Lite.** Les cinq photos produit de la boutique ne sont plus en ligne. Les images ci-dessous viennent d'un réel de Tom. Si vous avez une photo produit d'origine, envoyez-la à l'équipe.
-- [ ] **Listes de pièces du Starter Kit et du Legacy Plus Kit.** Seul le Legacy Kit a une liste de pièces étape par étape, tirée de son manuel. Pour les autres kits, la boutique donnait des totaux par famille, qui sont sur leurs fiches.
+- [ ] **Listes de pièces du Starter Kit et du Legacy Plus Kit.** Seul le Legacy Kit a une liste de pièces étape par étape, tirée de son manuel. La boutique donnait des totaux par famille pour les autres kits. Seule la fiche du Starter Kit Lite les porte.
 
 ### Les pièces de la Legacy Series
 
@@ -46,7 +46,7 @@ Fichiers : `content/en/legacy/expansions.md` et `content/fr/legacy/expansions.md
 
 Fichiers : `content/en/legacy/tips.md` et `content/fr/legacy/tips.md`
 
-- [ ] **Plage de température et lubrification.** Aucune plage de température de fonctionnement et aucun conseil de lubrification n'ont été publiés.
+- [ ] **Plage de température et lubrification.** Aucune plage de température de fonctionnement et aucun conseil de lubrification de l'équipe n'ont été publiés.
 
 ## Founders Edition
 
@@ -55,7 +55,7 @@ Fichiers : `content/en/legacy/tips.md` et `content/fr/legacy/tips.md`
 Fichiers : `content/en/founders/overview.md` et `content/fr/founders/overview.md`
 
 - [ ] **Manuel de la Founders Edition.** Le manuel de montage de la Founders Edition n'est pas encore en ligne ici.
-- [ ] **Longueur de voie de la Founders Edition.** La boîte mentionne 19 ft de voie, les propriétaires mesurent environ 16.4 ft. Le chiffre officiel reste à confirmer.
+- [ ] **Longueur de voie de la Founders Edition.** La page d'accueil de mai 2023 annonce 19 ft de voie. Sur Discord, en mars 2025, un propriétaire lit 19 ft sur la boîte et en doute, un autre se souvient de 16,4 ft, la longueur de la spine de 5 m vendue sur la boutique. Personne n'a publié de mesure. Le chiffre officiel reste à confirmer.
 - [ ] **Dimensions des pièces Founders.** Les longueurs des tubes A à E et des segments du lift ne sont pas publiées.
 
 ## Zephyr
@@ -64,14 +64,13 @@ Fichiers : `content/en/founders/overview.md` et `content/fr/founders/overview.md
 
 Fichiers : `content/en/zephyr/overview.md` et `content/fr/zephyr/overview.md`
 
-- [ ] **Dimensions du train.** Il n'est pas précisé si les 115 mm correspondent à la longueur d'un wagon ou du train entier.
-- [ ] **Date de sortie, prix et écartement.** Aucune date de sortie, aucun prix définitif et aucun écartement de voie n'ont été annoncés. Les prix évoqués sur le forum sont des estimations.
+- [ ] **Date de sortie, prix et écartement.** Aucune date ferme, aucun prix définitif et aucun écartement de voie n'ont été annoncés. Tom a donné des estimations sur Discord : une sortie vers mars 2027 (4 octobre 2026), et 300 à 400 USD pour le circuit en bois (12 octobre 2026).
 
 ### Modèle tout-en-un à imprimer
 
 Fichiers : `content/en/zephyr/printable-model.md` et `content/fr/zephyr/printable-model.md`
 
-- [ ] **Réglages d'impression et taille.** La matière, la hauteur de couche et le remplissage ne sont pas précisés. La taille du modèle fini, et la possibilité de l'imprimer à 50 % ou 75 %, sont restées sans réponse.
+- [ ] **Réglages d'impression et taille.** La matière, la hauteur de couche et le remplissage ne sont pas précisés, pas plus que la taille du modèle fini. Pour une impression réduite à 50 % ou 75 %, Tom a seulement répondu de vérifier que les supports s'impriment encore avec la buse utilisée (Discord, 24 décembre 2026).
 
 ## Circuits
 
@@ -87,7 +86,7 @@ Fichiers : `content/en/layout/design.md` et `content/fr/layout/design.md`
 
 Fichiers : `content/en/drive/lift-hill.md` et `content/fr/drive/lift-hill.md`
 
-- [ ] **Moteur et dimensions du lift.** La tension et le courant du moteur, la longueur de chaque segment, la hauteur gagnée par segment et l'angle maximal officiel ne sont pas publiés. Des propriétaires citent 45 à 50 degrés comme limite donnée par la notice.
+- [ ] **Moteur et dimensions du lift.** La tension et le courant du moteur, la longueur de chaque segment, la hauteur gagnée par segment et l'angle maximal officiel ne sont pas publiés. Des propriétaires de la Founders Edition citaient en 2024 une limite de 45 à 50 degrés donnée par leur notice.
 - [ ] **Les correctifs sont-ils livrés ?** Il n'est pas confirmé que ces trois correctifs soient livrés avec les commandes actuelles.
 - [ ] **Lift connecté.** Le moteur, son pilote, son alimentation, les capteurs et la date de sortie ne sont pas publiés. La boucle de vitesse, la détection de blocage et la télémétrie ne sont pas encore écrites.
 
@@ -109,7 +108,7 @@ Fichiers : `content/en/drive/launch-track.md` et `content/fr/drive/launch-track.
 
 Fichiers : `content/en/drive/batteries.md` et `content/fr/drive/batteries.md`
 
-- [ ] **Charge et autonomie.** Le temps de charge, l'autonomie sur une charge, et le fait que l'accu doive être protégé ou non protégé ne sont pas publiés. La tension et le courant du moteur non plus, ni ce que le port USB-C demande à un chargeur.
+- [ ] **Charge et autonomie.** Le temps de charge, l'autonomie sur une charge, et le fait que l'accu doive être protégé ou non protégé ne sont pas publiés. La tension et le courant du moteur non plus, ni le courant que le port USB-C demande à un chargeur. L'équipe a seulement indiqué un chargeur 5 V, l'accu se chargeant pendant que le moteur tourne (Discord, 22 décembre 2025).
 
 ## Modules
 
@@ -119,7 +118,7 @@ Fichiers : `content/en/modules/switch-track.md` et `content/fr/modules/switch-tr
 
 - [ ] **Données mécaniques de l'aiguillage.** Les dimensions de l'aiguillage, la référence du vérin, sa course, sa tension et l'alimentation de la version de développement ne sont pas publiées.
 - [ ] **Kits compatibles avec l'aiguillage.** Les kits et la voie auxquels l'aiguillage s'adapte n'ont pas été publiés.
-- [ ] **Ping du serveur.** Le serveur envoie un `ping` toutes les 6 s et déconnecte un module qui ne répond pas `pong` dans les 2 s. Le firmware du dépôt Switch Track n'y répond pas, alors que la copie gardée dans le dépôt de la Web App le fait. L'équipe doit confirmer laquelle des deux fait référence.
+- [ ] **Ping du serveur.** Le serveur envoie un `ping` toutes les 6 s et déconnecte un module qui ne répond pas `pong` dans les 2 s. Le firmware du dépôt Switch Track n'y répond pas, celui du banc d'essai ESP-32-led non plus, alors que la copie gardée dans le dépôt de la Web App le fait. L'équipe doit confirmer laquelle fait référence.
 
 ### Carte Switch Track v1.0
 
@@ -141,8 +140,8 @@ Fichiers : `content/en/modules/smoke-machine.md` et `content/fr/modules/smoke-ma
 Fichiers : `content/en/modules/audio-module.md` et `content/fr/modules/audio-module.md`
 
 - [ ] **Carte et haut-parleur.** La plus grande carte acceptée, son système de fichiers, le haut-parleur et l'alimentation de l'amplificateur ne sont pas documentés.
-- [ ] **Suffixe de l'ID de module.** La Web App attend des ID audio finissant par `AP`. Le firmware s'annonce avec `AU`. L'un des deux sera aligné.
-- [ ] **Envoi de fichier depuis la Web App.** L'interface a un bouton d'envoi, mais les commandes d'envoi sont désactivées dans le firmware, qui attend que les fichiers soient copiés directement sur la carte. Il n'est pas dit si l'envoi reviendra.
+- [ ] **Suffixe de l'ID de module.** La Web App attend des ID audio finissant par `AP`, et l'exemple de configuration du firmware (`include/env.h.example`) utilise `MC-0001-AP`. Seul l'exemple du README du dépôt montre encore `MC-0001-AU`. Le README reste à aligner.
+- [ ] **Envoi de fichier depuis la Web App.** L'envoi de fichier a été retiré de l'interface de la Web App 0.1.0, où il ne reste que des libellés inutilisés, et ses commandes sont désactivées dans le firmware, qui attend que les fichiers soient copiés directement sur la carte. Il n'est pas dit si l'envoi reviendra.
 
 ### LED
 
@@ -162,7 +161,7 @@ Fichiers : `content/en/app/modules.md` et `content/fr/app/modules.md`
 
 Fichiers : `content/en/app/timelines.md` et `content/fr/app/timelines.md`
 
-- [ ] **Comportement d'une timeline.** Trois points ne sont pas documentés : ce que fait une timeline quand l'un de ses modules est hors ligne, si plusieurs timelines peuvent tourner en même temps et si une timeline peut tourner en boucle.
+- [ ] **Comportement d'une timeline.** Deux points ne sont pas documentés : si plusieurs timelines peuvent tourner en même temps et si une timeline peut tourner en boucle. Quand un module est hors ligne, la Web App 0.1.0 saute son action avec un avertissement et continue la timeline.
 
 ## Firmware ESP32
 

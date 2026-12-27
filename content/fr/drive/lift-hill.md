@@ -21,7 +21,7 @@ Le lift vendu avec les kits n'a aucune liaison avec la Web App.
 | Alimentation | Un accu lithium 18650, 3,7 V, ou un câble USB-C. Les deux fonctionnent |
 | Accu | Non fourni. Voir [Batteries et alimentation](/drive/batteries) |
 | Vitesse de chaîne | Réglable sur le bloc du lift |
-| Voie utilisée par le lift | 500 mm, sur les 4000 mm que l'équipe cite pour un circuit Legacy avec une extension de voie |
+| Voie utilisée par le lift | 500 mm, sur les 4000 mm que l'équipe donne pour un Legacy Kit |
 | Chaîne | Maillons à crochet et maillons plats. Pas de tendeur |
 | Vis des segments du lift | M2x4 |
 
@@ -32,7 +32,7 @@ Le lift n'a aucun câblage à faire : l'accu se place dans le bloc du lift, ou u
 Ses pièces, chacune avec sa fiche dans le catalogue :
 
 - les trois segments de la Legacy Series : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) et [Lift-Segment-C](part:legacy-lift-segment-c), chacun vendu avec ses maillons ;
-- une petite équerre listée avec les segments du lift dans le manuel : [Lift end bracket](part:legacy-lift-top) ;
+- une petite équerre listée avec les segments du lift dans le manuel : [Lift-Segment-E](part:legacy-lift-top) ;
 - la passerelle en option : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
 La pose de la chaîne est l'[étape 12 du manuel](/legacy/manual).
@@ -42,21 +42,21 @@ La pose de la chaîne est l'[étape 12 du manuel](/legacy/manual).
 | Configuration | Ce que dit l'équipe |
 | --- | --- |
 | 1 segment à un peu plus de 20 degrés | Suffisant pour un petit circuit de démonstration |
-| 2 Lift-Segment-B | Le minimum conseillé, comme sur le Legacy Kit |
+| 2 Lift-Segment-B | Ce que l'équipe recommande, comme sur le Legacy Kit |
 | 3 segments à 35 degrés | La meilleure configuration |
 | 5 segments | Fonctionne, la vitesse n'est pas entièrement exploitée |
 
 - La longueur compte plus que la hauteur.
 - Le bloc de segments peut être incliné d'un seul tenant.
-- Sans les segments courbes en bas et en haut, le lift peut être réglé assez raide. Trop raide, et le train a besoin de la courbe du haut pour quitter la chaîne.
-- La crête aide beaucoup le train.
 - Chaque segment ajouté prend un peu du rail du kit.
+
+Deux remarques viennent de propriétaires de la Founders Edition. L'un a réglé son lift à plus de 80 degrés et devait pousser le train à la main au sommet. Un autre trouve que la crête aide beaucoup le train.
 
 La [Height-Expansion](part:legacy-height-expansion) ajoute un segment avec sa chaîne et les supports pour rehausser le lift.
 
-Deux segments réunis en un lift vertical : l'équipe l'a essayé et cela fonctionne. Aucune liste de pièces ni méthode n'a été publiée.
+Deux segments réunis en un lift vertical : à la question d'un propriétaire, l'équipe a répondu que cela fonctionne. Aucune liste de pièces ni méthode n'a été publiée.
 
-La Founders Edition a ses propres segments de lift, listés dans le [catalogue des pièces](/parts). La question du mélange avec les segments Legacy est traitée dans [Générations](/start/generations).
+La Founders Edition a ses propres segments de lift, listés dans le [catalogue des pièces](/parts).
 
 ## Utilisation
 
@@ -72,7 +72,7 @@ Chaque segment de lift est livré avec ses maillons. La chaîne n'a pas de tende
 
 ### La chaîne se bloque
 
-Ne forcez pas. Décrochez la chaîne, démontez le lift et cherchez des résidus dans les rainures de la chaîne. Une brosse à dents permet de nettoyer la rainure par laquelle les maillons entrent. Certains propriétaires ajoutent une très petite quantité de spray silicone.
+Décrochez la chaîne, démontez le lift et cherchez des résidus dans les rainures de la chaîne. Ce conseil de l'équipe a été donné pour le lift de la Founders Edition. Des propriétaires de cette édition ajoutent qu'une brosse à dents permet de nettoyer la rainure par laquelle les maillons entrent, et l'un d'eux a utilisé une très petite quantité de spray silicone.
 
 ### La chaîne n'accroche pas le train
 
@@ -87,13 +87,9 @@ C'est connu sur tous les kits. Le train a besoin d'assez de vitesse pour sauter 
 
 Trois correctifs ont été annoncés par l'équipe : une chaîne avec autant de maillons à crochet que de maillons plats, un court segment droit avant la première pente, et un taquet plus grand sous le train.
 
-### Le train ne peut pas quitter le sommet
-
-Le lift est trop raide pour la transition. Utilisez le segment de crête, ou réduisez l'angle.
-
 ### Le train ne revient pas jusqu'au lift
 
-Le train perd trop de vitesse avant la fin du tour. La réponse de l'équipe est une voie formée avec soin, qui garde l'énergie et la vitesse. Des propriétaires ajoutent deux choses : reprendre l'inclinaison des sections basses, qui était la cause dans le cas discuté sur le forum, et desserrer la [zone de freinage](/drive/brake-run) pour que le train atteigne tout juste la chaîne.
+Le train perd trop de vitesse avant la fin du tour. La réponse de l'équipe est une voie formée avec soin, qui garde l'énergie et la vitesse. Des propriétaires suggèrent deux choses : reprendre l'inclinaison des sections basses, et desserrer la [zone de freinage](/drive/brake-run) pour que le train atteigne tout juste la chaîne.
 
 ### Les wagons se détachent sur le lift
 

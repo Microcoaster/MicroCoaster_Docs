@@ -107,12 +107,14 @@ Une conséquence : après l'insertion des accus, ou après une coupure de sécur
 
 Les connecteurs sont sur le bord haut, ouvertures vers l'extérieur.
 
+Le rendu de la carte montre des gravures en français : BOUTONS, DETECTEUR 1, DETECTEUR 2, VERIN, ARRET et MARCHE, ALIM. Le texte de cette page les nomme en anglais : BUTTONS, SENSOR 1, SENSOR 2, ACTUATOR, OFF et ON, POWER.
+
 | Gravure | Type | Usage |
 | --- | --- | --- |
 | USB1 | USB-C | Alimentation 5 V, charge, programmation. Un câble transmettant les données est obligatoire pour programmer |
-| J2 BUTTONS | JST XH, 4 contacts, pas de 2,5 mm | Deux boutons déportés, A et B |
-| J3 SENSOR 1, J4 SENSOR 2 | Borniers à vis, 3 contacts, pas de 3,5 mm | Détecteurs de passage |
-| J1 ACTUATOR | Bornier à vis, 2 contacts, pas de 5 mm | Le vérin linéaire |
+| J2 BOUTONS | JST XH, 4 contacts, pas de 2,5 mm | Deux boutons déportés, A et B |
+| J3 DETECTEUR 1, J4 DETECTEUR 2 | Borniers à vis, 3 contacts, pas de 3,5 mm | Détecteurs de passage |
+| J1 VERIN | Bornier à vis, 2 contacts, pas de 5 mm | Le vérin linéaire |
 | BT1, BT2 | Dessous | Un accu 18650 chacun, tête-bêche |
 
 ### BUTTONS
@@ -140,8 +142,8 @@ La borne de gauche est la sortie OUT2 du pont en H, la borne de droite est OUT1.
 
 | Gravure | Fonction |
 | --- | --- |
-| OFF ON | Interrupteur général à glissière. Sur OFF, le 3,3 V est coupé, l'ESP32 est arrêté et la charge est impossible |
-| SWITCH | Bouton de commande locale de l'aiguillage, lu sur IO4 |
+| ARRET MARCHE | Interrupteur général à glissière. Sur OFF, le 3,3 V est coupé, l'ESP32 est arrêté et la charge est impossible |
+| AIG, la suite est masquée sur le rendu | Bouton de commande locale de l'aiguillage, lu sur IO4. Nommé SWITCH sur cette page |
 | RESET | Redémarre l'ESP32 |
 | BOOT | Mode téléversement. Inutile en temps normal, le passage en mode téléversement est automatique |
 
@@ -149,7 +151,7 @@ Les sept LED sont sur le bord bas, de gauche à droite. Les cinq LED pilotées p
 
 | LED | Couleur | Commandée par | Signification |
 | --- | --- | --- | --- |
-| POWER | Blanc | Le 3,3 V | Carte alimentée, interrupteur sur ON |
+| ALIM | Blanc | Le 3,3 V | Carte alimentée, interrupteur sur ON |
 | CHARGE | Rouge | Le chargeur | Fixe : charge en cours. Éteinte : charge finie, pas d'USB ou charge non autorisée. Clignotante : charge suspendue, ou défaut. À confirmer sur une carte |
 | WIFI | Vert | IO22 | À définir par le firmware |
 | TRAIN | Blanc | IO23 | À définir par le firmware |
@@ -301,6 +303,7 @@ Aucune carte n'existe, donc aucune panne n'a été observée. Voici les limites 
 ## Sources
 
 - Manuel technique « Switch Track v1.0 », référence MC-ST-MAN-001, révision A, daté du 27 décembre 2026. Toutes les valeurs de cette page en viennent.
+- Rendu de la carte, l'image d'en-tête de cette page : les gravures.
 - Le manuel renvoie au schéma, à la fiche de tests, au rapport de conception et au firmware de test du même dépôt. Ils n'ont pas été lus pour cette page.
 - La carte est du matériel libre sous licence CERN-OHL-S v2, fournie sans garantie.
 

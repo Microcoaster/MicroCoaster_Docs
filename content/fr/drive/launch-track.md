@@ -30,10 +30,10 @@ Trois règles sont écrites dans la spécification :
 
 | | |
 | --- | --- |
-| Entraînement | Courroie crantée, choisie pour une accélération douce |
+| Entraînement | Courroie crantée GT2 entraînée par un moteur brushless, choisie pour une accélération douce |
 | Sens | Les deux |
 | Swing launch | Prévu : le train fait des allers-retours pour gagner de la vitesse |
-| Longueurs | 500 mm, 1000 mm et 2500 mm ont été évoquées |
+| Longueurs | 500 mm, 1000 mm et 2500 mm ont été annoncées |
 | Bruit | Légèrement bruyant. L'équipe dit que la conception actuelle ne laisse presque aucune place à l'amortissement |
 | Firmware | Squelette 0.1.0, sur un ESP32 |
 
@@ -94,5 +94,5 @@ Aucun launch n'est entre les mains de propriétaires, donc aucune panne n'a ét�
 ## Sources
 
 - Dépôt `Launch-Track`, `src/main.cpp` et README, version 0.1.0 : principe, broches, états, réglages, règles.
-- Forum MicroCoaster, section Propulsion : la courroie crantée, les deux sens et le bruit, septembre 2025 ; le swing launch et le premier prototype, octobre 2025.
+- Forum MicroCoaster, section Propulsion : la courroie GT2, le moteur brushless et les deux sens, avril 2025 ; le bruit, septembre 2025 ; le swing launch et le premier prototype, octobre 2025 ; les trois longueurs, pour les propriétaires de kits Legacy, juillet 2026.
 - Dépôt `MicroCoasterWebApp`, version 0.1.0 : les commandes de l'interface.

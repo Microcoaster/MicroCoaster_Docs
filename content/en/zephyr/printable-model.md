@@ -11,7 +11,7 @@ updated: 2026-12-27
 MicroCoaster offers a small roller coaster to print at home, free, as 3MF files. It was designed by Ben Jacobs Coaster Designs and MicroCoaster.
 
 :::note Not the Zephyr kit
-This model prints in one piece. It shares the name of its download page with the Zephyr, and it is a different thing from the Zephyr kit described on the [Zephyr](/zephyr/overview) page.
+This model prints in one piece. It is not the brick kit described on the [Zephyr](/zephyr/overview) page. Its files carry the name ZEPHYR.
 :::
 
 ## The files
@@ -39,4 +39,4 @@ Choose the file that matches the nozzle of your printer. The coaster's supports 
 
 ## Can I print a MicroCoaster kit?
 
-No. The parts of the kits are too small and too detailed for a home FDM printer, and the wheels cannot be printed. MicroCoaster produces its parts by SLS and by injection moulding, and does not sell its CAD files.
+MicroCoaster produces its parts by SLS and by injection moulding, and does not sell its CAD files. Members of the community add that the parts of the kits are too small and too detailed for an average home printer.

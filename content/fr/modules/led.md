@@ -16,7 +16,7 @@ Aucune n'est publiée : ni tension, ni type de LED, ni broche, ni dépôt de fir
 
 ## Compatibilité et variantes
 
-La Web App a déjà une commande d'interrupteur de lumière pour les modules qui porteront un éclairage. Elle ne fait rien aujourd'hui.
+La Web App 0.1.0 contient les libellés Light Switch et Light Status, et un type de module Light FX reconnu par le suffixe d'ID `LFX`. Aucune commande n'est affichée.
 
 Un projet nommé LED existe parmi les firmwares. C'est un banc de test du [Switch Track](/modules/switch-track#tester-sans-la-mecanique), où deux LED remplacent le vérin. Ce n'est pas un module d'éclairage.
 
@@ -26,6 +26,6 @@ En attendant, les propriétaires éclairent leurs circuits avec leurs propres LE
 
 ## Sources
 
-- Forum MicroCoaster, sections Effets et Propulsion, août et septembre 2025 : la lumière citée parmi les effets prévus. Novembre 2024 : l'éclairage d'un membre le long du lift.
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : la commande d'interrupteur de lumière.
+- Discord MicroCoaster, salon open-discussion (repris dans le forum, section Effets) : la lumière citée parmi les effets prévus, 2 août 2025. L'éclairage d'un membre le long du lift, janvier 2025.
+- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les libellés Light Switch et Light Status, le type Light FX.
 - Dépôt `ESP-32-led`, README : le banc de test.

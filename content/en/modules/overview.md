@@ -17,7 +17,7 @@ The modules are in development. This section documents them as they are today, s
 
 | Module | What it does | State on 27 December 2026 | Diagram |
 | --- | --- | --- | --- |
-| [Switch Track](/modules/switch-track) | Moves a section of track left or right | Firmware 2.0.0 works. Mechanical part ready. Project paused | Interactive |
+| [Switch Track](/modules/switch-track) | Moves a section of track left or right | Firmware 2.0.0 written, but it does not answer the ping of the Web App 0.1.0. Mechanical part ready. Project paused | Interactive |
 | [Switch Track board](/modules/switch-track-board) | The dedicated control board of the switch | Version 1.0 designed and reviewed, not manufactured | Power chain, board map |
 | [Launch Track](/drive/launch-track) | Accelerates the train with a toothed belt | Working prototype. Firmware skeleton 0.1.0 | Interactive |
 | [Lift hill](/drive/smart-lift-hill) | Drives the chain motor and detects the crest | Firmware skeleton 0.1.0 | Interactive |
@@ -32,7 +32,7 @@ A skeleton is a firmware where the pins, the settings and the states are written
 
 A module decides nothing by itself. It receives an order, carries it out and reports. The server behind the Web App is the only one that knows the whole layout: whether the track ahead is clear, whether a switch may move, when a sound must play.
 
-Two exceptions are built in for safety:
+Two exceptions are specified for safety. No firmware implements them yet:
 
 - the smoke machine cuts its heater by itself after 15 seconds, whatever happens;
 - the lift finishes a climb in progress if the connection drops, because a train left on the slope would roll back.
@@ -47,7 +47,7 @@ Two exceptions are built in for safety:
 
 ## Pins used by each firmware
 
-All of them on an ESP32. GPIO 0 is the button of the Wi-Fi setup on every module.
+All of them on an ESP32. GPIO 0 is the button of the Wi-Fi setup in the Switch Track 2.0.0 firmware and in the WiFi Manager. The audio 0.0.0 firmware, the LED test bench and the two skeletons do not enable it.
 
 | GPIO | Switch Track 2.0.0 | Lift hill 0.1.0 | Launch Track 0.1.0 | Smoke 0.1.0-alpha | Audio 0.0.0 |
 | --- | --- | --- | --- | --- | --- |
@@ -84,6 +84,6 @@ The firmware and the Web App are published as readable source under a proprietar
 
 ## Sources
 
-- Repositories `Switch-Track` 2.0.0, `Lift-Hill` 0.1.0, `Launch-Track` 0.1.0, `Smoke-Machine` 0.1.0-alpha, `Module-Audio` 0.0.0 and `MicroCoaster_WifiManager` 2.0.0: states, pins, licences.
+- Repositories `Switch-Track` 2.0.0, `Lift-Hill` 0.1.0, `Launch-Track` 0.1.0, `Smoke-Machine` 0.1.0-alpha, `Module-Audio` 0.0.0 and `MicroCoaster_WifiManager` 2.0.0: states, pins, licences. The WiFi Manager is numbered 2.0.0 in its README and its code, while its CHANGELOG only lists 0.0.0.
 - Technical manual of the Switch Track board v1.0, reference MC-ST-MAN-001 revision A.
 - MicroCoaster forum, statements of the team between August 2025 and February 2026: the announced modules, access to the inputs and outputs, the licence, the pause of the Switch Track.

@@ -1,17 +1,17 @@
 ---
 title: Legacy Kit manual
 nav: Manual
-description: The thirteen steps of the official Legacy Kit manual, from the lift to the lift hill catwalk, with every plate.
+description: The thirteen steps of the official Legacy Kit manual, from the lift to the lift hill catwalk, plate by plate.
 forum: legacy
 updated: 2026-12-27
 ---
 
-This is the manual that ships in the box of the Legacy Kit (reference 140325, 610 pieces, age 8+), plate by plate. Click a plate to enlarge it. The grey parts on each plate are already built, the black parts are the ones you add at that step.
+This is the manual of the Legacy Kit (reference 140325, 610 pieces, age 8+), plate by plate. Click a plate to enlarge it. On most plates of steps 1 to 9, the grey parts are already built and the black parts are the ones you add at that step. The printed manual seen in the videos is another edition: there the corkscrew is step 4, not step 3.
 
 ![The finished Legacy Kit layout and the thirteen steps of the manual](manual:legacy/overview)
 
 :::note Before you start
-Count your parts against the [parts index](/legacy/parts) and read [Before you build](/start/before-you-build). Plan six to eight hours for a first build.
+Count your parts against the [parts index](/legacy/parts) and read [Before you build](/start/before-you-build).
 :::
 
 ## 1. Assembling the lift
@@ -24,7 +24,7 @@ Count your parts against the [parts index](/legacy/parts) and read [Before you b
 
 </details>
 
-The lift unit holds the motor, the potentiometer that sets the chain speed, and the switch. It sits on the first platform of the layout.
+The lift unit holds the motor, the potentiometer that sets the chain speed, and the switch. The first platform of the layout hooks onto the ring of its base.
 
 ![Plate 6: the lift unit and its first platform](manual:legacy/06)
 
@@ -33,7 +33,7 @@ The lift segments are screwed together with the small fasteners.
 ![Plate 7: the lower lift segment and its support, with the M2x4 fasteners](manual:legacy/07)
 
 :::warning Use the M2x4 fasteners on the lift
-The kit contains two lengths, M2x4 and M2x5. The lift takes the shorter M2x4. It is the first thing the team checks when a train stalls or when coaches come apart on the way up.
+The kit contains two lengths, M2x4 and M2x5. The lift takes the shorter M2x4: plate 7 shows 48 of them.
 :::
 
 ![Plate 8: base platforms and feet](manual:legacy/08)
@@ -42,11 +42,7 @@ The kit contains two lengths, M2x4 and M2x5. The lift takes the shorter M2x4. It
 
 ![Plate 10: the tall frame of the lift](manual:legacy/10)
 
-![Plate 11: the lift segments and the crest in place](manual:legacy/11)
-
-:::note One beam is mislabelled in the printed manual
-A support shown as beam B is in fact a beam C. If you end the build one B short with one C left over, this is why: use the C.
-:::
+![Plate 11: the lift segments and the crest in place, and the Track-B and Track-C on the frame](manual:legacy/11)
 
 ## 2. Constructing the Immelmann
 
@@ -62,9 +58,9 @@ A support shown as beam B is in fact a beam C. If you end the build one B short 
 
 ![Plate 13: supports](manual:legacy/13)
 
-![Plate 14: joints on top of the supports](manual:legacy/14)
+![Plate 14: the Track-B and Track-C on top of the supports, and the parts for the second part of the base](manual:legacy/14)
 
-![Plate 15: detail view of the finished supports](manual:legacy/15)
+![Plate 15: view from the other side, the second branch of platforms and its supports in place](manual:legacy/15)
 
 ## 3. Building the corkscrew inversion
 
@@ -88,7 +84,7 @@ A support shown as beam B is in fact a beam C. If you end the build one B short 
 
 ![Plate 18: the ring of platforms](manual:legacy/18)
 
-![Plate 19: supports](manual:legacy/19)
+![Plate 19: the supports of the helix, and the Track-B and Track-C on the helix and on the supports of the corkscrew](manual:legacy/19)
 
 ## 5. Building the brake run
 
@@ -118,7 +114,7 @@ Two screws on the brake run set how hard it slows the train, up to a full stop. 
 
 ![Plate 24: platforms and joints](manual:legacy/24)
 
-![Plate 25: joints on top of the final curve](manual:legacy/25)
+![Plate 25: one Track-C and two Track-B set on the supports of the final curve](manual:legacy/25)
 
 The structure is standing. This part lays the track on it: first the spine, then the crossties that clip onto the spine, then the two rails.
 
@@ -146,14 +142,14 @@ Uncoil the spine and untwist it before you clip it. A spine that is forced into 
 
 ## 8. Track spine adjustment at the brake run
 
-The spine does not pass through the brake run. The manual says: cut the spine at the beginning of the brake run.
+The spine does not pass through the brake run. The manual says: cut the spine at the beginning of the brake run. The plate shows a blade for the cut.
 
-![Plate 28: the four sub-steps of the cut at the brake run](manual:legacy/28)
+![Plate 28: cut the spine with a blade (1), fit the ends into both ends of the brake run (2, 3) and into the foot of the lift (4)](manual:legacy/28)
 
-![Plate 29: the spine fitted on the final curve, up to the brake run](manual:legacy/29)
+![Plate 29: the spine on the final curve, from the brake run to the foot of the lift](manual:legacy/29)
 
-:::warning Measure before you cut
-Clip the whole spine first, check the line of the layout, then cut. A spine cut too short cannot be lengthened. If it happens, see [joining two lengths of spine](/legacy/tips#joining-two-lengths-of-spine).
+:::warning If the spine is cut too short
+A spine cut too short can only be extended with a glued joint. See [joining two lengths of spine](/legacy/tips#joining-two-lengths-of-spine).
 :::
 
 ## 9. Building the track
@@ -172,11 +168,11 @@ The crossties clip onto the spine, one after the other, all along the layout.
 
 ![Plate 31: crossties on the corkscrew and the flat helix](manual:legacy/31)
 
-One special piece goes on the final curve, before the brake run.
+One special piece, the Track-Bridge, goes at the end of the final curve, just before the lift unit.
 
-![Plate 32: the special piece on the final curve](manual:legacy/32)
+![Plate 32: the Track-Bridge at the end of the final curve](manual:legacy/32)
 
-Keep the spacing between crossties even. The banking of the track is decided here: a crosstie that leans the wrong way slows the train for the rest of the layout.
+Every crosstie must sit balanced, with its clips aligned with the rails. The banking of the track is decided here.
 
 ## 10. Install the brake run catwalk
 
@@ -186,7 +182,7 @@ Keep the spacing between crossties even. The banking of the track is decided her
 
 </details>
 
-Required components: the two catwalk halves and 8 M2x5 fasteners.
+Required components: 2 catwalk brackets and 8 M2x5 fasteners.
 
 ![Plate 33: the catwalk screwed to the brake run with M2x5 fasteners](manual:legacy/33)
 
@@ -204,9 +200,9 @@ Required components: 2 rails.
 
 Each rail is pressed into the ends of the crossties, one side after the other.
 
-![Plate 34: the first rail](manual:legacy/34)
+![Plate 34: the rails start at the Track-Bridge, just before the lift unit](manual:legacy/34)
 
-![Plate 35: the second rail](manual:legacy/35)
+![Plate 35: both rails laid, and cut to length with a blade at the same place](manual:legacy/35)
 
 - Lay the rails out along the layout before you start, so they take the shape.
 - Turn the rail so that its slit faces the crossties as straight as possible before you press.
@@ -214,8 +210,8 @@ Each rail is pressed into the ends of the crossties, one side after the other.
 - A hair dryer softens a rail that resists. Do not overheat it.
 - You will have to trim the rails. In a roll or a loop one side is always shorter than the other. Trimming does not affect how the train runs.
 
-:::tip Where to put the joint between two rails
-If a rail ends in the middle of the layout, put the joint on the lift. The train crosses a joint there without losing anything. The [Track-Bridges](/legacy/expansions#track-bridges-bundle) close a gap elsewhere.
+:::tip Where the rails start and end
+In the manual the rails start on the Track-Bridge, just before the lift unit, and are cut to length there. More [Track-Bridges](/legacy/expansions#track-bridges-bundle) are sold as an expansion.
 :::
 
 ## 12. Build and install the chain
@@ -237,11 +233,11 @@ Then, in the words of the manual: turn the potentiometer to zero and slowly star
 ![Plate 37: the motor pulls the chain round, then the chain is closed at the top](manual:legacy/37)
 
 :::warning The number of links is exact
-The chain runs in a groove above and below the lift segments, with no tensioner. One link too many or too few and it jams or slips. Count them against plate 36.
+The chain runs in a groove above and below the lift segments, with no tensioner. One link too many or too few and it jams or slips. Plate 36 gives the order of the links, not their number. The [index of the manual](/legacy/parts) counts 45 links with a hook and 150 flat links.
 :::
 
 :::tip Opening a link
-The links are small and hold firmly. A very small flat screwdriver, the kind used for glasses, opens them without damage.
+The links are small and hold firmly. Owners open them with a very small flat screwdriver.
 :::
 
 ## 13. Install the lift hill catwalk
@@ -252,7 +248,7 @@ The links are small and hold firmly. A very small flat screwdriver, the kind use
 
 </details>
 
-Required components: 38 catwalk pieces, 8 M2x4 fasteners, 56 M2x5 fasteners, and the small fastening pieces.
+Required components: 38 catwalk brackets, 4 catwalk links (1 for the top, 3 along the catwalk), 8 M2x4 fasteners and 56 M2x5 fasteners.
 
 The lift hill catwalk is sold separately from the kits. Skip this step if you do not have it. See [Expansions](/legacy/expansions#catwalk-for-the-lift-hill).
 
@@ -268,8 +264,10 @@ As on the brake run, the fences are glued with one small drop of super glue per 
 
 The joints grip hard on purpose: the rails put the whole structure under tension, and the connections ease with use.
 
-- **Too tight.** Use the metal screwdriver tool from the kit as a lever to twist the support into place. A light pass of sandpaper on the male end also works.
+- **Too tight.** Use the metal tool from the kit as a lever to twist the support into place. A light pass of sandpaper on the male end also works.
 - **Too loose.** Wrap a small piece of electrical tape around the male end.
+
+One beam is mislabelled in the printed manual. See [Assembly tips](/legacy/tips).
 
 ## First run
 
@@ -281,10 +279,10 @@ Before the first full lap:
 
 If the train does not finish the lap, go to [Troubleshooting](/help/troubleshooting).
 
-## What others have built
+## Other layouts
 
-The last pages of the manual show layouts built by owners with the same parts.
+Page 40 of the manual shows photos of other layouts.
 
-![Plate 40: layouts built by the community](manual:legacy/40)
+![Plate 40: other layouts shown at the end of the manual](manual:legacy/40)
 
 Once the manual layout runs, every part can be reused for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).

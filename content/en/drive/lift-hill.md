@@ -21,7 +21,7 @@ The lift sold with the kits has no link to the Web App.
 | Power | One 18650 lithium cell, 3.7 V, or a USB-C cable. Both work |
 | Cell | Not included. See [Batteries and power](/drive/batteries) |
 | Chain speed | Adjustable on the lift unit |
-| Track used by the lift | 500 mm, out of the 4000 mm the team quotes for a Legacy layout with a track extension |
+| Track used by the lift | 500 mm, out of the 4000 mm the team gives for a Legacy Kit |
 | Chain | Hook links and flat links. No tensioner |
 | Screws of the lift segments | M2x4 |
 
@@ -32,7 +32,7 @@ The lift has no wiring to do: the cell goes into the lift unit, or a USB-C cable
 Its parts, each with its sheet in the catalogue:
 
 - the three segments of the Legacy Series: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) and [Lift-Segment-C](part:legacy-lift-segment-c), each sold with its chain links;
-- a small bracket listed with the lift segments in the manual: [Lift end bracket](part:legacy-lift-top);
+- a small bracket listed with the lift segments in the manual: [Lift-Segment-E](part:legacy-lift-top);
 - the optional catwalk: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
 Fitting the chain is [step 12 of the manual](/legacy/manual).
@@ -42,21 +42,21 @@ Fitting the chain is [step 12 of the manual](/legacy/manual).
 | Setup | What the team says |
 | --- | --- |
 | 1 segment at a little over 20 degrees | Enough for a small demonstration layout |
-| 2 Lift-Segment-B | The recommended minimum, as on the Legacy Kit |
+| 2 Lift-Segment-B | What the team recommends, as on the Legacy Kit |
 | 3 segments at 35 degrees | The best setup |
 | 5 segments | Works, the speed is not fully used |
 
 - Length matters more than height.
 - The block of segments can be tilted as a whole.
-- Without the curved segments at the bottom and at the top, the lift can be set quite steep. Too steep, and the train needs the curve at the top to leave the chain.
-- The crest helps the train a lot.
 - Each added segment takes a little of the rail of the kit.
+
+Two remarks come from owners of the Founders Edition. One set his lift at more than 80 degrees and had to push the train over the top by hand. Another finds that the crest helps the train a lot.
 
 The [Height-Expansion](part:legacy-height-expansion) adds one segment with its chain and the supports to raise the lift.
 
-Two segments joined into a vertical lift: the team has tried it and it works. No parts list or method has been published.
+Two segments joined into a vertical lift: asked by an owner, the team answered that it works. No parts list or method has been published.
 
-The Founders Edition has its own lift segments, listed in the [parts catalogue](/parts). Whether they can be mixed with Legacy segments is covered in [Generations](/start/generations).
+The Founders Edition has its own lift segments, listed in the [parts catalogue](/parts).
 
 ## Using it
 
@@ -72,7 +72,7 @@ Each lift segment comes with its links. The chain has no tensioner, so the numbe
 
 ### The chain jams
 
-Do not force it. Unhook the chain, take the lift apart and look for remains in the chain channels. A toothbrush cleans the channel where the links feed in. Some owners add a very small amount of silicone spray.
+Unhook the chain, take the lift apart and look for remains in the chain channels. This advice of the team was given for the lift of the Founders Edition. Owners of that edition add that a toothbrush cleans the channel where the links feed in, and one used a very small amount of silicone spray.
 
 ### The chain does not grab the train
 
@@ -87,13 +87,9 @@ This is known on every set. The train needs enough speed to jump onto the straig
 
 Three fixes have been announced by the team: a chain with as many hook links as flat links, a short straight segment before the first slope, and a larger chain dog under the train.
 
-### The train cannot leave the top
-
-The lift is too steep for the transition. Use the crest segment, or lower the angle.
-
 ### The train does not come back to the lift
 
-The train loses too much speed before the end of the lap. The team's answer is a carefully shaped track, which keeps energy and speed. Owners add two things: rework the banking of the lower sections, which was the cause in the case discussed on the forum, and loosen the [brake run](/drive/brake-run) so that the train just reaches the chain.
+The train loses too much speed before the end of the lap. The team's answer is a carefully shaped track, which keeps energy and speed. Owners suggest two things: rework the banking of the lower sections, and loosen the [brake run](/drive/brake-run) so that the train just reaches the chain.
 
 ### Coaches come apart on the lift
 

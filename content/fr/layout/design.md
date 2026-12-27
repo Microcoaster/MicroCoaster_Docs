@@ -10,20 +10,22 @@ Montez d'abord le circuit du manuel. Il vous apprend comment les rails prennent 
 
 ## Combien de voie
 
-Un Legacy Kit a 4000 mm de voie. Le lift prend 500 mm et la zone de freinage 160 mm, ce qui laisse environ 3500 mm pour le reste.
+L'équipe donne 4000 mm de voie pour un Legacy Kit, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage. Elle parle d'environ 3500 mm à mettre en forme librement. La fiche du kit sur la boutique indique 3,5 m de V-Track.
 
 À l'échelle 1:78, un vrai coaster de 300 ft de haut mesurerait 117 cm.
 
 ## Quelle place
 
-- Une table de 66 × 122 cm (26 × 48 in) convient. Prévoyez un peu plus de longueur pour le Legacy Kit.
-- Pour un circuit compact avec des éléments imbriqués, de 1 m x 0.5 m à 1.5 m x 0.5 m suffisent avec un peu d'expérience.
+- Le circuit du manuel occupe 150 × 65 cm pour le Legacy Kit et 80 × 30 cm pour le Starter Kit.
+- Un propriétaire monte sur une table de 66 × 122 cm (26 × 48 in). Elle est trop courte pour le circuit du manuel du Legacy Kit.
+- Pour un circuit compact avec des éléments imbriqués, de 1 m x 0,5 m à 1,5 m x 0,5 m suffisent avec un peu d'expérience.
 
 ## Le lift d'abord
 
 La longueur compte plus que la hauteur. Le conseil de l'équipe :
 
-- deux Lift-Segment-B, comme sur le Legacy Kit, c'est le minimum à prévoir ;
+- un segment suffit pour beaucoup d'éléments ;
+- deux Lift-Segment-B, comme sur le Legacy Kit, c'est ce que l'équipe recommande ;
 - trois segments à 35 degrés, c'est la meilleure utilisation du lift ;
 - avec cinq segments, la vitesse n'est plus entièrement exploitée.
 
@@ -49,13 +51,13 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 
 **Le train s'arrête dans un corkscrew.** Cherchez une pièce mal clipsée qui accroche le rail. La vrille est peut-être aussi trop serrée : refaites-la.
 
-**Le train ne revient pas au lift.** Un virage incliné juste avant prend trop de vitesse. Corrigez l'inclinaison des sections basses, ou rehaussez la colline avant plutôt que la dernière hélice. Desserrez le frein pour que le train atteigne tout juste le lift.
+**Le train ne revient pas au lift.** Dans un cas rapporté par un propriétaire, un virage incliné placé avant un stall prenait trop de vitesse. D'autres propriétaires suggèrent de corriger l'inclinaison des sections basses, ou de rehausser la colline avant plutôt que la dernière hélice. Desserrez le frein pour que le train atteigne tout juste le lift.
 
-**Le circuit roulait et maintenant le train reste coincé dans un creux.** La température de la pièce a changé. Concevez avec une marge de vitesse.
+**Le circuit roulait et maintenant le train reste coincé dans un creux.** L'équipe pense que la température de la pièce peut en être la cause : dans un cas, il faisait environ 38 °C (100 °F) dans la pièce. Elle a vu la même chose sur ses propres circuits, et dit que c'est pour cela que le circuit Legacy a reçu assez de vitesse.
 
 ## Aller plus loin
 
 - La [Length Expansion](/legacy/expansions#length-expansion) correspond à peu près à ce que demande un corkscrew.
-- Un très grand élément demande plus de supports, environ quatre segments de lift en plus et plus de voie.
+- Interrogée sur une très grande construction montrée sur le forum, l'équipe a répondu qu'il faudrait plus de supports, quatre segments de lift en plus et plus de voie que n'en a le kit.
 - Partagez votre circuit et demandez conseil dans le forum Circuits, en lien au bas de cette page.
 

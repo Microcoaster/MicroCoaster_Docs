@@ -1,7 +1,7 @@
 {
   "name": "English",
   "site": {
-    "description": "Official MicroCoaster documentation: kit assembly, lift and launch, modules, Web App and ESP32 firmware.",
+    "description": "Official MicroCoaster documentation: kit assembly, parts catalogue, lift and brake run.",
     "skip": "Skip to content",
     "theme": "Switch theme",
     "language": "Language",
@@ -29,7 +29,7 @@
   },
   "search": {
     "placeholder": "Search the docs",
-    "empty": "Type a part name, a module or a symptom.",
+    "empty": "Type a part name, a kit or a symptom.",
     "none": "Nothing found for",
     "none_help": "Try another word, or ask on the",
     "start": "Good places to start",
@@ -40,7 +40,7 @@
     "go": {
       "parts": "Find a part by its shape.",
       "manual_title": "Legacy Kit manual",
-      "manual": "The thirteen steps, with every plate.",
+      "manual": "The thirteen steps, plate by plate.",
       "troubleshooting": "Causes and fixes, by symptom.",
       "support": "Broken or missing part, warranty."
     }
@@ -48,12 +48,12 @@
   "home": {
     "kicker": "Official documentation",
     "title": "Build\u00a0it, wire\u00a0it, run\u00a0it.",
-    "lede": "Assembly manuals, module guides, the Web App and the ESP32 firmware. Everything MicroCoaster publishes about its products, in one place.",
+    "lede": "Assembly manuals, the parts catalogue and building tips. Everything MicroCoaster publishes about its products, in one place.",
     "cta": "Open the Legacy Kit manual",
     "cta2": "Which generation do I have?",
     "gen_title": "Three generations",
-    "gen_lede": "Each generation has its own track and its own scale. Start from yours.",
-    "founders": "The first kits, 3D printed, shipped to the first backers.",
+    "gen_lede": "Each generation has its own track. Start from yours.",
+    "founders": "The first kits, 3D printed, shipped to the first customers.",
     "legacy": "The V-Track system at about 1:78, with the injection-moulded train.",
     "zephyr": "The next generation in H0, built around mini bricks.",
     "guides_title": "Guides",
@@ -189,12 +189,12 @@
     "zoom": "Enlarge",
     "credit": "Image: MicroCoaster",
     "steps": "Composition, step by step",
-    "steps_note": "Counted from the Required Components boxes of the manual. The index at the end of the manual gives totals without naming the parts. Step 8 only adjusts the spine: the manual lists no part for it.",
+    "steps_note": "Counted from the Required Components boxes of the manual. Step 12 has no box: its chain links are the two quantities of the index on page 43. For several parts that index gives totals that differ from the sum of the boxes. Step 8 only adjusts the spine: the manual lists no part for it. Step 13 fits the lift hill catwalk, which is sold separately from the kits.",
     "sources": "Sources",
     "src_shop": "Official product page",
     "src_manual": "Legacy Kit manual, reference 140325",
     "src_snapshot": "Shop catalogue read on",
-    "listed": "On the shop since",
+    "listed": "Product page created on",
     "back": "All parts",
     "pages": "manual pages",
     "page": "manual page",

@@ -107,12 +107,14 @@ One consequence: after the cells are inserted, or after a safety cut, the protec
 
 The connectors are on the top edge, openings facing out.
 
+The render of the board shows French engravings: BOUTONS, DETECTEUR 1, DETECTEUR 2, VERIN, ARRET and MARCHE, ALIM. The text of this page names them in English: BUTTONS, SENSOR 1, SENSOR 2, ACTUATOR, OFF and ON, POWER.
+
 | Marking | Type | Use |
 | --- | --- | --- |
 | USB1 | USB-C | 5 V power, charging, programming. A data cable is required to program |
-| J2 BUTTONS | JST XH, 4 contacts, 2.5 mm pitch | Two remote buttons, A and B |
-| J3 SENSOR 1, J4 SENSOR 2 | Screw terminals, 3 contacts, 3.5 mm pitch | Train sensors |
-| J1 ACTUATOR | Screw terminal, 2 contacts, 5 mm pitch | The linear actuator |
+| J2 BOUTONS | JST XH, 4 contacts, 2.5 mm pitch | Two remote buttons, A and B |
+| J3 DETECTEUR 1, J4 DETECTEUR 2 | Screw terminals, 3 contacts, 3.5 mm pitch | Train sensors |
+| J1 VERIN | Screw terminal, 2 contacts, 5 mm pitch | The linear actuator |
 | BT1, BT2 | Underneath | One 18650 cell each, head to tail |
 
 ### BUTTONS
@@ -140,8 +142,8 @@ The left terminal is the OUT2 output of the H-bridge, the right terminal is OUT1
 
 | Marking | Function |
 | --- | --- |
-| OFF ON | Main slide switch. On OFF the 3.3 V is cut, the ESP32 is stopped and charging is impossible |
-| SWITCH | Local button that moves the switch, read on IO4 |
+| ARRET MARCHE | Main slide switch. On OFF the 3.3 V is cut, the ESP32 is stopped and charging is impossible |
+| AIG, the rest is hidden on the render | Local button that moves the switch, read on IO4. Named SWITCH on this page |
 | RESET | Restarts the ESP32 |
 | BOOT | Upload mode. Not needed in normal use, the change to upload mode is automatic |
 
@@ -149,7 +151,7 @@ The seven LEDs are on the bottom edge, from left to right. The five LEDs driven 
 
 | LED | Colour | Driven by | Meaning |
 | --- | --- | --- | --- |
-| POWER | White | The 3.3 V rail | Board powered, switch on ON |
+| ALIM | White | The 3.3 V rail | Board powered, switch on ON |
 | CHARGE | Red | The charger | Steady: charging. Off: charge finished, no USB, or charge not authorised. Blinking: charge suspended, or fault. To be confirmed on a board |
 | WIFI | Green | IO22 | To be defined by the firmware |
 | TRAIN | White | IO23 | To be defined by the firmware |
@@ -301,6 +303,7 @@ No board exists, so no fault has been observed. These are the limits the manual 
 ## Sources
 
 - Technical manual "Switch Track v1.0", reference MC-ST-MAN-001, revision A, dated 27 December 2026. Every value of this page comes from it.
+- Render of the board, the header image of this page: the engravings.
 - The manual points to the schematic, the test sheet, the design report and the test firmware of the same repository. They were not read for this page.
 - The board is open hardware under the CERN-OHL-S v2 licence, supplied without warranty.
 

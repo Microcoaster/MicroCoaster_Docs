@@ -14,7 +14,7 @@ Playback and the link with the server work. The firmware is at version 0.0.0 and
 
 An ESP32 reads tracks stored on a microSD card and sends them over I2S to an amplifier. The server triggers playback at the right moment of the ride: a train leaving, a pass through the station, the sound of an element.
 
-The module knows nothing about the layout. It receives a file name, finds it on the card and plays it. It answers once playback has started, or reports that the file cannot be found: a silent sound and a lost module look too much alike to be left unclear.
+The module knows nothing about the layout. It receives a file name, finds it on the card and plays it. Without a delay, it answers once playback has started, or with a generic playback error when the file is missing or the card is not mounted. With a `delay`, it answers success at once, and a missing file only shows on the serial console.
 
 ::diagram audio
 
@@ -50,11 +50,11 @@ The sound stays digital up to the amplifier. This avoids running a weak analogue
 
 ## Compatibility and variants
 
-The module follows the same link as the others: see [Protocol](/firmware/protocol). Two names do not match yet between the firmware and the Web App.
+The module follows the same link as the others: see [Protocol](/firmware/protocol). Two names differ between the code of the firmware and its README.
 
 | | Firmware 0.0.0 | Web App |
 | --- | --- | --- |
-| Module ID | `MC-0001-AU` in the example | Only accepts IDs ending in `AP` or `ST` |
+| Module ID | `MC-0001-AP` in `include/env.h.example`, `MC-0001-AU` in the example of the README | Only accepts IDs ending in `AP` or `ST` |
 | Module type | `audio-player` in the code, `audio` in the README | Shows it as Audio Player |
 
 ## Using it
@@ -81,7 +81,7 @@ The README still lists remote volume control and the queueing of several tracks 
 
 ### In the Web App
 
-The audio module shows a playlist, Play, Pause and Stop buttons, a volume control and an upload button. To add it to your account, see [Adding and controlling modules](/app/modules).
+The audio module shows a playlist, Play, Pause and Stop buttons, a volume control and a status indicator. There is no upload control: the files are copied straight to the SD card. To add it to your account, see [Adding and controlling modules](/app/modules).
 
 ## Common problems
 
@@ -91,7 +91,7 @@ Check that the I2S bus and the SPI bus do not share a pin. It is the first cause
 
 ### A sound does not play
 
-The module reports a missing file to the server. Check the name, its extension and that the file is at the root of the card.
+Without a delay, the module answers the server with a generic playback error. With a delay, the failure only shows on the serial console. Check the name, its extension and that the file is at the root of the card.
 
 ### The list of tracks is empty
 
@@ -101,6 +101,6 @@ For anything else, ask in the Effects forum, linked at the bottom of this page.
 
 ## Sources
 
-- `Module-Audio` repository, `src/main.cpp`, `partitions.csv`, CHANGELOG and README, version 0.0.0: pins, formats, commands, volume, memory layout.
+- `Module-Audio` repository, `src/main.cpp`, `include/env.h.example`, `partitions.csv`, CHANGELOG and README, version 0.0.0: pins, formats, commands, volume, memory layout.
 - `MicroCoasterWebApp` repository, version 0.1.0: the controls of the interface and the accepted module IDs.
-- MicroCoaster forum, Effects section, September 2025: the sound system announced as close.
+- MicroCoaster Discord, open-discussion channel, 6 September 2025 (taken up in the forum, Effects section): the sound system announced as close.

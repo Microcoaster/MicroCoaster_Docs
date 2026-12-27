@@ -68,6 +68,6 @@ For developers: the serial console at 115 200 baud traces every step and prints 
 
 ## Sources
 
-- `MicroCoaster_WifiManager` repository, README, version 2.0.0: the setup page, the button, the settings, the stored file.
+- `MicroCoaster_WifiManager` repository, README, version 2.0.0: the setup page, the button, the settings, the stored file. The README and the code say 2.0.0, while the CHANGELOG of the repository only lists 0.0.0.
 - `Switch-Track` repository, `src/main.cpp` and `include/env.h.example`, version 2.0.0: the values of the settings, the name and the key of the access point.
 - Technical manual of the Switch Track board v1.0: the BOOT button on IO0.

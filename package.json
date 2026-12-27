@@ -1,7 +1,7 @@
 {
   "name": "microcoaster-docs",
   "version": "2.0.0",
-  "description": "Documentation produit MicroCoaster : kits, modules, Web App et firmware",
+  "description": "Documentation produit MicroCoaster : kits, pièces et montage",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

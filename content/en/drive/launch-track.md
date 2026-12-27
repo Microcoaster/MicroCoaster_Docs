@@ -30,10 +30,10 @@ Three rules are written in the specification:
 
 | | |
 | --- | --- |
-| Drive | Toothed belt, chosen for a smooth acceleration |
+| Drive | GT2 toothed belt driven by a brushless motor, chosen for a smooth acceleration |
 | Directions | Both |
 | Swing launch | Planned: the train goes back and forth to gain speed |
-| Lengths | 500 mm, 1000 mm and 2500 mm have been mentioned |
+| Lengths | 500 mm, 1000 mm and 2500 mm have been announced |
 | Noise | Slightly noisy. The team says the current design leaves almost no room for damping |
 | Firmware | Skeleton 0.1.0, on an ESP32 |
 
@@ -94,5 +94,5 @@ No launch is in the hands of owners, so no fault has been reported. The specific
 ## Sources
 
 - `Launch-Track` repository, `src/main.cpp` and README, version 0.1.0: principle, pins, states, settings, rules.
-- MicroCoaster forum, Propulsion section: the toothed belt, both directions and the noise, September 2025; the swing launch and the first prototype, October 2025.
+- MicroCoaster forum, Propulsion section: the GT2 belt, the brushless motor and both directions, April 2025; the noise, September 2025; the swing launch and the first prototype, October 2025; the three lengths, for owners of Legacy kits, July 2026.
 - `MicroCoasterWebApp` repository, version 0.1.0: the controls of the interface.

@@ -6,12 +6,12 @@ forum: legacy
 updated: 2026-12-27
 ---
 
-Voici le manuel livré dans la boîte du Legacy Kit (référence 140325, 610 pièces, dès 8 ans), planche par planche. Cliquez sur une planche pour l'agrandir. Sur chaque planche, les pièces grises sont déjà montées, les pièces noires sont celles que vous ajoutez à cette étape.
+Voici le manuel du Legacy Kit (référence 140325, 610 pièces, dès 8 ans), planche par planche. Cliquez sur une planche pour l'agrandir. Sur la plupart des planches des étapes 1 à 9, les pièces grises sont déjà montées et les pièces noires sont celles que vous ajoutez à cette étape. Le manuel imprimé que l'on voit dans les vidéos est une autre édition : le corkscrew y est l'étape 4, et non l'étape 3.
 
 ![Le circuit du Legacy Kit terminé et les treize étapes du manuel](manual:legacy/overview)
 
 :::note Avant de commencer
-Comptez vos pièces avec l'[index des pièces](/legacy/parts) et lisez [Avant de monter](/start/before-you-build). Prévoyez six à huit heures pour un premier montage.
+Comptez vos pièces avec l'[index des pièces](/legacy/parts) et lisez [Avant de monter](/start/before-you-build).
 :::
 
 ## 1. Monter le lift
@@ -24,7 +24,7 @@ Comptez vos pièces avec l'[index des pièces](/legacy/parts) et lisez [Avant de
 
 </details>
 
-Le bloc du lift contient le moteur, le potentiomètre qui règle la vitesse de la chaîne et l'interrupteur. Il se pose sur la première plateforme du circuit.
+Le bloc du lift contient le moteur, le potentiomètre qui règle la vitesse de la chaîne et l'interrupteur. La première plateforme du circuit s'accroche à l'anneau de son embase.
 
 ![Planche 6 : le bloc du lift et sa première plateforme](manual:legacy/06)
 
@@ -33,7 +33,7 @@ Les segments du lift se vissent entre eux avec les petites vis.
 ![Planche 7 : le segment bas du lift et son support, avec les vis M2x4](manual:legacy/07)
 
 :::warning Sur le lift, ce sont les vis M2x4
-Le kit contient deux longueurs de vis, M2x4 et M2x5. Le lift prend les plus courtes, les M2x4. C'est la première chose que l'équipe vérifie quand un train cale ou que des wagons se détachent pendant la montée.
+Le kit contient deux longueurs de vis, M2x4 et M2x5. Le lift prend les plus courtes, les M2x4 : la planche 7 en montre 48.
 :::
 
 ![Planche 8 : plateformes et pieds](manual:legacy/08)
@@ -42,11 +42,7 @@ Le kit contient deux longueurs de vis, M2x4 et M2x5. Le lift prend les plus cour
 
 ![Planche 10 : le grand chevalet du lift](manual:legacy/10)
 
-![Planche 11 : les segments du lift et la crête en place](manual:legacy/11)
-
-:::note Une poutre est mal nommée dans le manuel imprimé
-Un support noté poutre B est en réalité une poutre C. S'il vous manque une B à la fin et qu'il vous reste une C, c'est pour cette raison : prenez la C.
-:::
+![Planche 11 : les segments du lift et la crête en place, et les Track-B et Track-C sur le chevalet](manual:legacy/11)
 
 ## 2. Construire l'Immelmann
 
@@ -62,9 +58,9 @@ Un support noté poutre B est en réalité une poutre C. S'il vous manque une B 
 
 ![Planche 13 : supports](manual:legacy/13)
 
-![Planche 14 : joints en tête des supports](manual:legacy/14)
+![Planche 14 : les Track-B et Track-C en tête des supports, et les pièces de la seconde partie de la base](manual:legacy/14)
 
-![Planche 15 : vue de détail des supports terminés](manual:legacy/15)
+![Planche 15 : vue depuis l'autre côté, la seconde branche de plateformes et ses supports en place](manual:legacy/15)
 
 ## 3. Construire le corkscrew
 
@@ -88,7 +84,7 @@ Un support noté poutre B est en réalité une poutre C. S'il vous manque une B 
 
 ![Planche 18 : l'anneau de plateformes](manual:legacy/18)
 
-![Planche 19 : supports](manual:legacy/19)
+![Planche 19 : les supports de l'hélice, et les Track-B et Track-C sur l'hélice et sur les supports du corkscrew](manual:legacy/19)
 
 ## 5. Construire la zone de freinage
 
@@ -118,7 +114,7 @@ Deux vis sur la zone de freinage règlent la force du ralentissement, jusqu'à l
 
 ![Planche 24 : plateformes et joints](manual:legacy/24)
 
-![Planche 25 : joints en tête de la courbe finale](manual:legacy/25)
+![Planche 25 : un Track-C et deux Track-B posés sur les supports de la courbe finale](manual:legacy/25)
 
 La structure est debout. Cette partie pose la voie dessus : d'abord la spine, puis les traverses qui se clipsent sur la spine, puis les deux rails.
 
@@ -146,14 +142,14 @@ Déroulez la spine et détordez-la avant de la clipser. Une spine forcée dans u
 
 ## 8. Ajuster la spine à la zone de freinage
 
-La spine ne passe pas dans la zone de freinage. Le manuel dit : coupez la spine au début de la zone de freinage.
+La spine ne passe pas dans la zone de freinage. Le manuel dit : coupez la spine au début de la zone de freinage. La planche montre une lame pour la coupe.
 
-![Planche 28 : les quatre sous-étapes de la coupe à la zone de freinage](manual:legacy/28)
+![Planche 28 : couper la spine avec une lame (1), engager les bouts dans les deux extrémités de la zone de freinage (2, 3) et au pied du lift (4)](manual:legacy/28)
 
-![Planche 29 : la spine posée sur la courbe finale, jusqu'à la zone de freinage](manual:legacy/29)
+![Planche 29 : la spine sur la courbe finale, de la zone de freinage au pied du lift](manual:legacy/29)
 
-:::warning Mesurez avant de couper
-Clipsez d'abord toute la spine, vérifiez la ligne du circuit, puis coupez. Une spine coupée trop court ne peut pas être rallongée. Si cela arrive, voir [raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine).
+:::warning Si la spine est coupée trop court
+Une spine coupée trop court ne se rallonge qu'avec un raccord collé. Voir [raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine).
 :::
 
 ## 9. Construire la voie
@@ -172,11 +168,11 @@ Les traverses se clipsent sur la spine, l'une après l'autre, tout le long du ci
 
 ![Planche 31 : les traverses sur le corkscrew et l'hélice à plat](manual:legacy/31)
 
-Une pièce spéciale va sur la courbe finale, avant la zone de freinage.
+Une pièce spéciale, le Track-Bridge, va au bout de la courbe finale, juste avant le bloc du lift.
 
-![Planche 32 : la pièce spéciale sur la courbe finale](manual:legacy/32)
+![Planche 32 : le Track-Bridge au bout de la courbe finale](manual:legacy/32)
 
-Gardez un espacement régulier entre les traverses. L'inclinaison de la voie se joue ici : une traverse qui penche du mauvais côté ralentit le train pour tout le reste du circuit.
+Chaque traverse doit être posée bien équilibrée, avec ses clips alignés avec les rails. L'inclinaison de la voie se joue ici.
 
 ## 10. Installer la passerelle de freinage
 
@@ -186,7 +182,7 @@ Gardez un espacement régulier entre les traverses. L'inclinaison de la voie se 
 
 </details>
 
-Pièces nécessaires : les deux moitiés de la passerelle et 8 vis M2x5.
+Pièces nécessaires : 2 consoles de passerelle et 8 vis M2x5.
 
 ![Planche 33 : la passerelle vissée à la zone de freinage avec des vis M2x5](manual:legacy/33)
 
@@ -204,9 +200,9 @@ Pièces nécessaires : 2 rails.
 
 Chaque rail s'enfonce dans les extrémités des traverses, un côté après l'autre.
 
-![Planche 34 : le premier rail](manual:legacy/34)
+![Planche 34 : les rails partent du Track-Bridge, juste avant le bloc du lift](manual:legacy/34)
 
-![Planche 35 : le second rail](manual:legacy/35)
+![Planche 35 : les deux rails posés, et coupés à la longueur avec une lame au même endroit](manual:legacy/35)
 
 - Étendez les rails le long du circuit avant de commencer, pour qu'ils prennent la forme.
 - Tournez le rail pour que sa fente soit le plus droit possible face aux traverses avant d'appuyer.
@@ -214,8 +210,8 @@ Chaque rail s'enfonce dans les extrémités des traverses, un côté après l'au
 - Un sèche-cheveux ramollit un rail qui résiste. Ne le surchauffez pas.
 - Vous devrez recouper les rails. Dans un tonneau ou un looping, un côté est toujours plus court que l'autre. La coupe ne change rien au roulement du train.
 
-:::tip Où placer le raccord entre deux rails
-Si un rail se termine au milieu du circuit, placez le raccord sur le lift. Le train y franchit un raccord sans rien perdre. Les [Track-Bridges](/legacy/expansions#track-bridges-bundle) comblent un vide ailleurs.
+:::tip Où les rails commencent et finissent
+Dans le manuel, les rails partent du Track-Bridge, juste avant le bloc du lift, et sont coupés à la longueur à cet endroit. D'autres [Track-Bridges](/legacy/expansions#track-bridges-bundle) sont vendus en extension.
 :::
 
 ## 12. Monter et installer la chaîne
@@ -237,11 +233,11 @@ Ensuite, selon les mots du manuel : mettez le potentiomètre à zéro et démarr
 ![Planche 37 : le moteur entraîne la chaîne, puis la chaîne est fermée en haut](manual:legacy/37)
 
 :::warning Le nombre de maillons est exact
-La chaîne circule dans une rainure au-dessus et en dessous des segments du lift, sans tendeur. Un maillon de trop ou de moins, et elle se bloque ou patine. Comptez-les d'après la planche 36.
+La chaîne circule dans une rainure au-dessus et en dessous des segments du lift, sans tendeur. Un maillon de trop ou de moins, et elle se bloque ou patine. La planche 36 donne l'ordre des maillons, pas leur nombre. L'[index du manuel](/legacy/parts) compte 45 maillons à crochet et 150 maillons plats.
 :::
 
 :::tip Ouvrir un maillon
-Les maillons sont petits et tiennent fermement. Un très petit tournevis plat, du type utilisé pour les lunettes, les ouvre sans les abîmer.
+Les maillons sont petits et tiennent fermement. Des propriétaires les ouvrent avec un très petit tournevis plat.
 :::
 
 ## 13. Installer la passerelle du lift
@@ -252,7 +248,7 @@ Les maillons sont petits et tiennent fermement. Un très petit tournevis plat, d
 
 </details>
 
-Pièces nécessaires : 38 pièces de passerelle, 8 vis M2x4, 56 vis M2x5 et les petites pièces de fixation.
+Pièces nécessaires : 38 consoles de passerelle, 4 liens de passerelle (1 pour le sommet, 3 le long de la passerelle), 8 vis M2x4 et 56 vis M2x5.
 
 La passerelle du lift est vendue séparément des kits. Passez cette étape si vous ne l'avez pas. Voir [Extensions](/legacy/expansions#passerelle-du-lift).
 
@@ -271,6 +267,8 @@ Les joints serrent fort, et c'est voulu : les rails mettent toute la structure s
 - **Trop serré.** Servez-vous de l'outil métallique du kit comme d'un levier pour tourner le support et le mettre en place. Un léger coup de papier de verre sur l'embout mâle fonctionne aussi.
 - **Trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle.
 
+Une poutre est mal nommée dans le manuel imprimé. Voir [Conseils de montage](/legacy/tips).
+
 ## Premier tour
 
 Avant le premier tour complet :
@@ -281,10 +279,10 @@ Avant le premier tour complet :
 
 Si le train ne termine pas le tour, allez à [Dépannage](/help/troubleshooting).
 
-## Ce que d'autres ont construit
+## D'autres circuits
 
-Les dernières pages du manuel montrent des circuits construits par des propriétaires avec les mêmes pièces.
+La page 40 du manuel montre des photos d'autres circuits.
 
-![Planche 40 : des circuits construits par la communauté](manual:legacy/40)
+![Planche 40 : d'autres circuits montrés à la fin du manuel](manual:legacy/40)
 
 Une fois que le circuit du manuel fonctionne, chaque pièce peut être réutilisée pour un circuit de votre création. Voir [Concevoir un circuit](/layout/design) et les [extensions](/legacy/expansions).

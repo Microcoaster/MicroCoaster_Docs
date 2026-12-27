@@ -1,6 +1,6 @@
 # Sources
 
-Where each fact of the documentation comes from, and what the sources disagree on. Nothing in the pages is invented: a fact with no source here is marked "to be completed" on the page and listed in `A-COMPLETER.md`.
+Where each fact of the documentation comes from, and what the sources disagree on. Nothing in the pages is invented: a point that still has no source is listed in `A-COMPLETER.md`.
 
 ## Parts catalogue
 
@@ -8,8 +8,8 @@ Where each fact of the documentation comes from, and what the sources disagree o
 | --- | --- | --- |
 | Names, prices, variants, stock, pack contents, official images of the 62 products | Official shop, microcoaster.com (Shopify product data). Raw copy in `data/shop-snapshot-2026-12-27.json` | 27 December 2026 |
 | Collections and their totals | Founders Edition Parts (31 products shown), Legacy Series Spare Parts (26), Legacy Series Expansions (7), Legacy Series Shop (29) | 27 December 2026 |
-| Prices of the Starter Kit and Legacy Kit as last listed | Product pages still reachable by address, unlisted, all versions sold out | 27 December 2026 |
-| Parts of each step of the Legacy Kit | Legacy Kit manual, reference 140325, "Required Components" boxes, read from the layout file supplied by the team | Manual of 2025 |
+| Prices of the Starter Kit, Legacy Kit and Legacy Plus Kit as last listed | Product pages still reachable by address, unlisted, all versions sold out. No collection lists them, so they are not in the raw copy: no copy of these three pages is kept in the repository | 27 December 2026 |
+| Parts of each step of the Legacy Kit | Legacy Kit manual, reference 140325, "Required Components" boxes, read from the layout file supplied by the team. Step 12 has no box: its chain links are the two quantities of the index, page 43 | Manual of 2025 |
 | Part drawings marked "manual" | Drawing files of the same manual | Manual of 2025 |
 | Role and place of a part, when marked "from the manual" | The manual plates where the part appears | |
 | Role and place of a part, when marked "deduced from the shape" | Our reading of the official image. Not confirmed by MicroCoaster | |
@@ -18,6 +18,28 @@ Where each fact of the documentation comes from, and what the sources disagree o
 All current prices are in euros, as displayed by the shop on the date above. Central file: `data/catalogue.json`. A price is corrected there and nowhere else.
 
 Images: MicroCoaster. They are stored in `assets/img/catalogue/` (shop) and `assets/img/parts/` (manual drawings), each opened and checked against the part it illustrates.
+
+Shop images left out of the sheets:
+
+- The 3D renders of the Founders listings Joint-D, Joint-E, Platform-D and Platform-E. Each shows another part than the drawing of its listing (see below). The files stay in `assets/img/catalogue/`, the sheets no longer show them.
+- The second image of Feet-A, Feet-B, Feet-C, Feet-D, Track-B and Track-C. The shop lists two images for each of these six products, only the first is stored here.
+
+The date printed on a sheet ("Product page created on") is the creation date of the shop listing, not its publication date. The raw copy gives both: the Founders listings were created from November 2023 and carry a publication date of 1 February 2025, the Legacy listings were created on 12 March 2025 and published on 13 March 2025.
+
+Photos of the home page and of the page headers are in `assets/img/photos/`. They are the same files as in the forum repository, whose `public/img/photos/SOURCES.md` records where each comes from:
+
+| File | Origin recorded there |
+| --- | --- |
+| `kit`, `kit-square`, `expansion`, `parts` | Legacy Series shop pages of microcoaster.com, taken on 26 December 2026 |
+| `station`, `screws`, `lifthill`, `bridge` | Product images of the Legacy shop (Python Coach, Bolt & Nut, Catwalk for Lift-Hill, Track-Bridges Bundle) |
+| `closeup`, `banner`, `crest`, `topview`, `side`, `tall-front` | Zephyr renders of the microcoaster.com home page |
+| `workshop` | Workshop photo of the microcoaster.com home page |
+| `founders`, `founders-crest` | Photos of the Founders Edition from the home page of 2023, found through web.archive.org |
+| `legacy-loop`, `legacy-curve`, `coaster-orange`, `cover-blue`, `launch-dark`, `launch-close` | Studio photos and renders supplied by the owner on 26 December 2026 |
+| `switch`, `switch-b` | Renders of the Switch Track, added on 26 December 2026 |
+| `w-overview` | Render of the printable model, Zephyr 3D print page of microcoaster.com |
+| `t-pcb`, `t-tracks`, `t-launch` | Team visuals from the internal Discord channel, supplied by the owner |
+| `model` | Render of the train on its base, microcoaster.com |
 
 ## Totals against the official shop
 
@@ -30,18 +52,22 @@ Images: MicroCoaster. They are stored in `assets/img/catalogue/` (shop) and `ass
 
 The Founders collection page shows 31 products while its counter field says 37. We count what the page lists.
 
-Seven more Legacy sheets cover parts that are in the kit and not sold alone (Track-A, spine clip, brake-run segment, lift top, catwalk bracket, catwalk link, M2 screws). They come from the manual.
+Eight more Legacy sheets cover parts that are in the manual and not sold alone (Track-A, spine clip, Track-Bridge, brake-run segment, Lift-Segment-E, catwalk bracket, catwalk link, M2 screws). They come from the manual. "Spine clip", "catwalk bracket" and "M2x4 and M2x5 screws" are descriptive names given here: the drawing files are called Crosstie-Clib, L-Segment and M2.
 
 ## Where the sources disagree
 
 - **Joint and platform letters.** The Legacy shop calls the clip collar Joint-D and the collar with a side plug Joint-E. The Founders drawings and the manual files call them Joint-E and Joint-F. Same for the platforms: the Legacy shop calls the closed disc Platform-D and the ring Platform-E, the older sources say the opposite.
-- **Founders listings, drawing against 3D.** For Founders Joint-D, Joint-E, Platform-D and Platform-E the line drawing and the 3D render of the same listing do not show the same part. The 3D renders are the Legacy ones filed under the same letter. The sheet follows the drawing and says so.
+- **Founders listings, drawing against 3D.** For Founders Joint-D, Joint-E, Platform-D and Platform-E the line drawing and the 3D render of the same listing do not show the same part. The 3D renders are the Legacy ones filed under the same letter. The sheet follows the drawing, says so, and does not show the render.
 - **Founders Joint-D.** The drawing shows a flat bar with two hexagonal seats. No source says what it is for.
-- **610 pieces.** The cover of the Legacy Kit manual states 610 pieces. The step boxes add up to 954 items, including 281 crossties, 150 chain links and 120 screws. The manual does not say what the 610 counts.
-- **Wheels of the train.** The shop text says "24 wheels" and "6 wheels per car" for a three-coach train.
-- **Founders rails.** The product name says 6 m (19.6 ft), the label on its image says 5 m (16.4 ft).
+- **610 pieces.** The cover of the Legacy Kit manual states 610 pieces. The step lists add up to 999 items: 804 from the "Required Components" boxes of steps 1 to 11 and 13, plus the 45 chain links with hook and 150 flat chain links of the index, page 43 (step 12 has no box). The 999 include 281 crossties, 195 chain links and 120 screws. They also include the 106 items of step 13, the lift hill catwalk, which Tom says is not in any kit and is bought separately (Discord, 3 November 2025). The manual does not say what the 610 counts.
+- **Step boxes against the index.** The index on page 43 of the same manual does not give the totals of the step boxes. Index against steps: Joint-A 105 against 95, Fundament 35 against 38, 32 small screws and 72 bolts drawn with a nut against 120 M2 screws and no bolt in the steps. The index draws no catwalk bracket and no catwalk link. The sheet of the Legacy Kit follows the step boxes. Which list matches the box is not confirmed.
+- **Step 5, feet and Fundaments.** The box on plate 20 lists 4 short feet, 1 long foot and 5 Fundaments. The box on plate 22 lists 4 feet and 5 Fundaments again, while the drawing of plate 22 shows a single new Fundament and no new foot. The step list adds the two boxes as printed: 8 Feet-A and 10 Fundaments.
+- **Wheels of the train.** The shop text says "24 wheels" and "6 wheels per car" for a three-coach train. The official photos of the train turned over (photos 8 and 11 of the listing) show four wheel assemblies: one under each coach and one on the front chassis. Four times six gives the 24.
+- **Founders rails.** The product name says 6 m (19.6 ft), the label on its image says 5 m (16.4 ft). Neither says whether the length is that of one rail or of the two together.
 - **Track-D.** Listed in the Length-Expansion. No product, drawing or manual page shows it.
-- **Founders track length.** The box mentions 19 ft, owners measure about 16.4 ft.
+- **Founders track length.** The home page of May 2023 announces 19 ft. On Discord, on 3 March 2025, one owner says the front of the box reads 19 feet and doubts it, and another recalls "16.4ft or something like that", which is the length in the name of the 5 m spine sold on the shop. Nobody has published a measurement.
+- **Founders and Legacy chain.** The Founders lift segments are sold with two flat links for one link with hook (4 and 8, 18 and 36, 8 and 16). The Legacy ones are sold with four flat links for one (5 and 20, 12 and 48). The index of the Legacy Kit manual counts 45 and 150.
+- **Lift segment letters.** The Legacy shop sells Lift-Segment-A, B and C. Their shop image files and the manual sources are named Lift-Segment-B, C and D, the letters of the Founders segments. The sheets do not match the two editions: the listings do not hold the same number of chain links.
 
 ## Modules, firmware and Web App
 
@@ -51,6 +77,27 @@ Each page ends with its own "Sources" section: the repository, the file and the 
 
 Advice quoted as coming from owners or from the team was written on the MicroCoaster Discord and forum. It is quoted without names.
 
+## Help pages
+
+| What | Source | Date |
+| --- | --- | --- |
+| One-year warranty by activation code, Premium status on the forum | Team announcement "Warranty codes are now active": codes sent by email, "your official 1-year warranty, starting from today" | 19 November 2025 |
+| Two-year guarantee of the Founders Edition | Shop text of the Founders Edition, "2 Year guarantee on all parts" | Archived page of 29 May 2024 |
+| Shipping | microcoaster.com/policies/shipping-policy: "We ship worldwide, except for countries with shipping restrictions." United States and Canada 5 to 8 business days, Europe 2 to 7, Australia and Asia 14 to 30 | Read on 27 December 2026 |
+
+## Timeline of the catalogue
+
+| Entry | Source |
+| --- | --- |
+| 28 February 2025, survey | Announcement by Tom on Discord: "So far, only 100 lucky early adopters have had the chance to build their own MicroCoaster" |
+| 80 orders of the Founders Edition | Tom on Discord, 8 September 2025: "in 2023 were I shiped all 80 orders in a timeframe of 6 months" |
+| October 2025, first kits shipped | Tom on Discord, 19 October 2025: the first 5 the next day, the rest into November |
+| 1 November 2025, pre-orders reopen, 100 kits | Team message on Discord, 21 October 2025 |
+| Starter Kit and Legacy Kit, first prices | Announcement by Tom on Discord, 31 January 2025: Starter Kit €399, Legacy Kit €799 |
+| Python Signature Ride on N track | Newsletter of 10 December 2026 (not kept here). Tom on Discord, 6 December 2026: the N track "has just been released now for this exclusive model" |
+| 31 May 2022, first video | Link on the entry. Not viewed again for this check |
+| Maveriq train | Only the archived page of 28 May 2024 is kept. The dates when the listing opened and closed have no source |
+
 ## Historique des produits (relevé du 27 décembre 2026)
 
 Prix d'époque, en euros. « Vérifié » veut dire que la page archivée a été ouverte et lue.
@@ -58,7 +105,7 @@ Prix d'époque, en euros. « Vérifié » veut dire que la page archivée a ét�
 | Produit | Prix | Période | Source principale | Deuxième source | Certitude |
 | --- | --- | --- | --- | --- | --- |
 | MicroCoaster Founders Edition (kit) | 1 200,00 € | bons en mai 2023, précommandes au 1er juin 2023, page vue mi-2024 | web.archive.org/web/20240529001657/https://microcoaster.com/products/microcoaster-founders-edition (vérifié) | page d'accueil archivée du 26 mai 2023 | haute pour 1 200 € ; moyenne pour 690 € et 590 € (une seule source, la liste des produits archivée du 26 mai 2023) |
-| Coasters, train Maveriq | 89,90 € | décembre 2023 à septembre 2024 | web.archive.org/web/20240528224113/https://microcoaster.com/products/coasters (vérifié) | aucune | haute pour le prix, moyenne pour la période |
+| Coasters, train Maveriq | 89,90 € | vu le 28 mai 2024 ; début et fin de l'annonce sans source | web.archive.org/web/20240528224113/https://microcoaster.com/products/coasters (vérifié) | aucune | haute pour le prix |
 | Collectors Edition | 54,90 € | 17 novembre 2024 à janvier 2025 | web.archive.org/web/20241203072322/https://microcoaster.com/products/collectors-edition (vérifié) | annonce de Tom sur Discord le 17 novembre 2024 ; message aux acheteurs du 30 novembre 2024 | haute |
 | Collectors Edition with Steel-Wheels | 100,00 € | novembre 2024, épuisé le 3 décembre 2024 | web.archive.org/web/20241203074712/https://microcoaster.com/products/collectors-edition-with-steel-wheels (vérifié) | aucune | haute pour le prix et le tirage |
 | Starter Kit Lite | 299,00 € (barré 385,00 €) | 12 avril 2025 au 23 octobre 2025 | web.archive.org/web/20250805193141/https://microcoaster.com/products/starter-kit-lite-pre-order (vérifié) | lettre d'information du 12 avril 2025 ; page web.archive.org/web/20250422182554/https://microcoaster.com/pages/legacy-series-lp | haute pour le nom, le prix et les dates ; aucune photo retrouvée |
@@ -89,7 +136,9 @@ Téléchargées le 27 décembre 2026 depuis les publications publiques, converti
 | `legacy-chapter-2` | instagram.com/reel/DPmVDm2DDp1 | 9 octobre 2025 | Manuel, étapes 2 à 6 (vu image par image) |
 | `legacy-chapter-3` | instagram.com/reel/DPtynSMDIZJ | 12 octobre 2025 | Manuel, étapes 7 à 9 et 11 (vu image par image) |
 | `python-coach-assembly` | instagram.com/reel/DQE-D4YjGJB | 21 octobre 2025 | Le train |
-| `starter-kit-lite` | instagram.com/reel/DIem9EcIFhm | 15 avril 2025 | Kits, fiche du Starter Kit Lite (quatre images) |
+| `starter-kit-lite` | instagram.com/reel/DIem9EcIFhm | 15 avril 2025 | Page Kits : trois images et la vidéo. Fiche du Starter Kit Lite : quatre images |
+
+Les titres affichés sous les vidéos sont descriptifs : ils sont rédigés pour le site, ce ne sont pas les titres des publications. Les adresses et les dates n'ont pas été revérifiées par une personne connectée à Instagram.
 
 ## Images du modèle à imprimer
 
@@ -99,6 +148,26 @@ Les cinq vues d'ensemble de `content/*/zephyr/printable-model.md` (`assets/img/c
 
 Sept rendus officiels du train (`zephyr-train-*`), pris le 27 décembre 2026 sur microcoaster.com/pages/landing-page-zephyr-train. Ce sont des images de synthèse : le train est en développement.
 
+## Zephyr : déclarations de l'équipe
+
+Ce que les pages Zephyr disent en dehors de la page officielle vient de messages de Tom sur le Discord MicroCoaster. Ce sont des réponses de discussion, souvent des projets.
+
+| Fait | Message |
+| --- | --- |
+| Clips de traverse pré-inclinés, « from 5 to 45 degrees » | 6 juillet 2026 |
+| Écart entre traverses d'environ 3 cm | 7 juillet 2026 |
+| Heartline, premier circuit de plus de 4000 pièces, mini briques 25 % plus petites | 8 juillet 2026 |
+| Premier circuit en bois, « not finalised » | 7 août 2026 |
+| Nouvelle série annoncée pour 2027 | 26 septembre 2026 |
+| Vidéo de présentation du Zephyr | annonce du 2 octobre 2026 |
+| Date estimée, « Somewhere around March 2027 » | 4 octobre 2026 |
+| Prix estimés, 300 à 400 USD pour le circuit en bois, 700 à 900 USD pour les grands ensembles | 12 octobre 2026 |
+| Roues à boudin, « too early to tell » pour le frottement | 25 octobre 2026 |
+| Voie N, plus étroite que la V-Track | 6 décembre 2026 |
+| H0 avec un train de roues plus large que la réalité | 8 décembre 2026 |
+| Modèle à imprimer réduit : « Make sure the support is still printed with your nozzle size » | 24 décembre 2026 |
+
 ## Indications de l'équipe
 
-- Échelle de la Founders Edition : environ 1:78, comme la Legacy Series. Indiqué par Tristan (équipe MicroCoaster) le 27 décembre 2026 ; pas de source publiée.
+- Échelle de la Founders Edition : environ 1:78, comme la Legacy Series. Indiqué par Tristan (équipe MicroCoaster) le 27 décembre 2026. Tom a écrit sur Discord le 10 mars 2025, avant les précommandes de la Legacy Series : « the real size of the model is now officially ~1:78 », avec un écartement V-Track de 18,42 mm. Aucun message ne nomme la Founders Edition.
+- Versions des dépôts : le README et le code du dépôt MicroCoaster_WifiManager portent la version 2.0.0, son CHANGELOG ne connaît que la version 0.0.0 du 4 octobre 2025. Les pages suivent le README et le code.

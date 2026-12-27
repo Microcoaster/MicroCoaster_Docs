@@ -16,7 +16,7 @@ None is published: no voltage, no type of LED, no pin, no firmware repository.
 
 ## Compatibility and variants
 
-The Web App already has a light switch control for the modules that will carry lights. It does nothing today.
+The Web App 0.1.0 holds the label texts Light Switch and Light Status, and a module type Light FX recognised by the ID suffix `LFX`. No control is displayed.
 
 A project named LED exists among the firmware. It is a test bench for the [Switch Track](/modules/switch-track#testing-without-the-mechanics), where two LEDs replace the actuator. It is not a lighting module.
 
@@ -26,6 +26,6 @@ In the meantime, owners light their layouts with their own LEDs, along the lift 
 
 ## Sources
 
-- MicroCoaster forum, Effects and Propulsion sections, August and September 2025: light named among the planned effects. November 2024: a member's lights along the chain lift.
-- `MicroCoasterWebApp` repository, version 0.1.0: the light switch control.
+- MicroCoaster Discord, open-discussion channel (taken up in the forum, Effects section): light named among the planned effects, 2 August 2025. A member's lights along the chain lift, January 2025.
+- `MicroCoasterWebApp` repository, version 0.1.0: the Light Switch and Light Status labels, the Light FX type.
 - `ESP-32-led` repository, README: the test bench.

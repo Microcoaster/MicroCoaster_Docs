@@ -18,10 +18,10 @@ Les kits Legacy Series complets sont actuellement indisponibles. MicroCoaster co
 | --- | --- |
 | Système de voie | V-Track |
 | Échelle | Environ 1:78, entre H0 et S |
-| Écartement de voie | 18.42 mm |
-| Spine | Tube ABS de 4 mm |
+| Écartement de voie | 18,42 mm |
+| Spine | Tube ABS de 4 mm de diamètre extérieur |
 | Train | Python coach, moulé par injection, trois wagons en standard |
-| Lift | Lift à chaîne motorisé, une cellule 18650 ou USB-C |
+| Lift | Lift à chaîne motorisé, un accu 18650 ou USB-C. Tourné à la main sur le Starter Kit Lite |
 | Fabriqué en | Autriche, pour environ 98 % des pièces |
 
 Tout est modulaire : chaque pièce d'un kit peut être réutilisée dans un circuit de votre création.
@@ -32,11 +32,11 @@ Quatre kits ont été vendus dans la Legacy Series, du plus petit au plus grand.
 
 ::kits
 
-Le premier prix est le plus ancien retrouvé, le dernier prix est celui que portait la page produit quand elle a quitté la boutique. Ce sont tous deux des prix d'époque, en euros.
+Le premier prix est le plus ancien retrouvé, le dernier prix est le dernier affiché sur la page produit. Ce sont tous deux des prix d'époque, en euros.
 
 ### Starter Kit Lite
 
-Le plus petit kit, à 299 € : un mètre de voie et un lift tourné à la main. Il a été demandé par la communauté dans le sondage de février 2025, annoncé sous le nom Legacy-Lite le 1er avril 2025, présenté le 12 avril et retiré le 23 octobre 2025.
+Le plus petit kit, à 299 € : un mètre de voie et un lift tourné à la main. Il a été annoncé sous le nom Legacy-Lite le 1er avril 2025, présenté le 12 avril et retiré le 23 octobre 2025.
 
 Fiche : [Starter Kit Lite](part:kit-starter-kit-lite).
 
@@ -62,19 +62,17 @@ Fiche : [Legacy Kit](part:kit-legacy-kit).
 
 ::gallery kit-legacy-kit 1,2,3
 
-Sur les 4000 mm de voie, 500 mm vont dans le lift et 160 mm dans la zone de freinage. Il reste environ 3500 mm à mettre en forme comme vous voulez.
+La boutique donne 3,5 m de V-Track pour le Legacy Kit. Le chiffre donné par l'équipe sur le forum est de 4000 mm de voie en tout, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage.
 
-La passerelle de la zone de freinage est dans la boîte. Celle du lift est vendue séparément, voir [Extensions](/legacy/expansions).
+La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas dans la boîte standard, bien que les photos ci-dessus la montrent. Elle est vendue séparément, voir [Extensions](/legacy/expansions). Les premières précommandes, au printemps 2025, venaient avec un bonus gratuit à choisir entre la passerelle du lift, la Length Expansion et la Height Expansion.
 
 ::video legacy-unboxing
-
-Dans cette vidéo, Tom précise que la boîte n'était pas complète : il y manquait notamment les rails.
 
 Les pièces étape par étape : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Le montage : [le manuel](/legacy/manual).
 
 ### Legacy Plus Kit
 
-Le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte. Il a été annoncé le 12 avril 2025 sous le nom Legacy+ Kit. Le 17 avril 2025, les premières précommandes européennes du Legacy Kit sont passées à cette version sans supplément.
+Le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte. Il a été annoncé le 12 avril 2025 sous le nom Legacy+ Kit. Le 17 avril 2025, les premières précommandes européennes du Legacy Kit sont passées à cette version sans supplément. Le 18 avril 2025, l'équipe a décrit le kit comme contenant aussi la passerelle du lift. En novembre 2025, l'équipe a précisé que la passerelle du lift n'était pas incluse dans les kits.
 
 Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit).
 
@@ -82,7 +80,7 @@ Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit).
 
 ### Options de train et de montage
 
-Chaque kit venait avec un train de trois wagons à monter. Un train de cinq wagons et un train déjà monté étaient des options payantes.
+Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de trois wagons à monter. Un train de cinq wagons et un train déjà monté étaient des options payantes. Le Starter Kit Lite était vendu en une seule version, avec un train de trois wagons.
 
 ::gallery kit-legacy-kit 13,14
 
@@ -96,7 +94,7 @@ Les produits plus anciens ont leurs propres fiches : le [kit Founders Edition](p
 
 ## Ce qui n'est pas dans la boîte
 
-- La cellule 18650 pour le lift.
+- L'accu 18650 pour le lift.
 - La colle cyanoacrylate (super glue) pour les garde-corps des passerelles.
 
 ## Acheter en toute sécurité

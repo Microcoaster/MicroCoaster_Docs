@@ -63,20 +63,23 @@ When the link to the server drops, both LEDs go out.
 
 ## Compatibility and variants
 
-Three things carry the name Switch Track. They do not share the same pins.
+Four things carry the name Switch Track. They do not share the same pins. Two different firmwares carry the number 2.0.0: the one of the `Switch-Track` repository, which this page describes, and a copy kept in the Web App repository, `esp/switch-track.cpp`.
 
-| | Development version | [Switch Track board v1.0](/modules/switch-track-board) | LED test bench |
-| --- | --- | --- | --- |
-| State | Firmware 2.0.0 works | Designed, not manufactured | Works |
-| Driver | DRV8871 | DRV8876 | None |
-| Driver pins | GPIO 21 and 22 | IO25 and IO26 | None |
-| Position LEDs | GPIO 2 and 4, lit at 1 | IO13 and IO33, lit at 0 | GPIO 2 and 4 |
-| End of travel | Fixed time of 1.1 s | Planned from the measured current | None |
-| Train sensors | None | Two inputs | None |
+| | Development version | Copy in the Web App repository | [Switch Track board v1.0](/modules/switch-track-board) | LED test bench |
+| --- | --- | --- | --- | --- |
+| State | Firmware 2.0.0 written | Also numbered 2.0.0 | Designed, not manufactured | Firmware written |
+| Driver | DRV8871 | DRV8871 | DRV8876 | None |
+| Driver pins | GPIO 21 and 22 | GPIO 26 and 27 | IO25 and IO26 | None |
+| Position LEDs | GPIO 2 and 4, lit at 1 | None | IO13 and IO33, lit at 0 | GPIO 2 and 4 |
+| End of travel | Fixed time of 1.1 s | Fixed time of 2 s, no move if already in position | Planned from the measured current | None |
+| Train sensors | None | None | Two inputs | None |
+| Server `ping` | Not answered | Answered | No final firmware | Not answered |
+
+The Web App 0.1.0 sends a `ping` every 6 s and closes the link when no `pong` comes within 2 s. The firmware of the `Switch-Track` repository and the LED test bench do not answer it: as they are, the server drops them a few seconds after each identification. See [Protocol](/firmware/protocol).
 
 The firmware 2.0.0 cannot run on the board v1.0 as it is: on that board GPIO 2 authorises the charge of the cells.
 
-A transfer track, which slides a whole section sideways, has been discussed by the team. It is an idea, not a project.
+A transfer track, which slides a whole section sideways, was suggested by a community member in August 2025. A team member answered that it would be simple. It is an idea, not a project.
 
 ## Using it
 
@@ -105,15 +108,15 @@ An order the module does not know gets the status `unknown_command`. The full ex
 
 ### In the Web App
 
-The switch appears with two buttons, Switch Left and Switch Right, and its position. It can be placed in a [timeline](/app/timelines). To add it to your account, see [Adding and controlling modules](/app/modules).
+The switch appears with one Transfer Mode control and two indicators, Switch Left and Switch Right, which show its position. It can be placed in a [timeline](/app/timelines). To add it to your account, see [Adding and controlling modules](/app/modules).
 
 ### Testing without the mechanics
 
 A test bench exists: the same firmware with the motor part removed, where the two LEDs stand in for the actuator. It needs an ESP32 DevKit, a breadboard, two LEDs and one current-limiting resistor per LED, on GPIO 2 and GPIO 4.
 
-Use it to check the whole chain between the Web App and a module before any actuator is wired. If the LEDs change at the right moment, the problem is not in the network.
+Use it to check the whole chain between the Web App and a module before any actuator is wired. If the LEDs change at the right moment, the problem is not in the network. Like the Switch Track firmware, it does not answer the `ping` of the Web App 0.1.0.
 
-The Web App repository also has a simulator, `sim/sim-switch-track.cjs`, which behaves like a switch with no hardware at all.
+The Web App repository also has a simulator, `sim/sim-switch-track.cjs`, which imitates a switch with no hardware at all. Its replies and its intervals differ from the firmware: see [Protocol](/firmware/protocol#your-own-integration).
 
 ## Common problems
 
@@ -137,4 +140,5 @@ For anything else, ask in the Switch Track forum, linked at the bottom of this p
 - `ESP-32-led` repository, README: the test bench.
 - `MicroCoasterWebApp` repository, version 0.1.0: `websocket/esp-server.js` for the ping, `esp/switch-track.cpp` and `sim/sim-switch-track.cjs`.
 - Technical manual of the Switch Track board v1.0, reference MC-ST-MAN-001 revision A: the column of the board.
-- MicroCoaster forum, Switch Track section: the pause of the project, announced in February 2026, and the transfer track idea, August 2025.
+- MicroCoaster forum, Switch Track section: the pause of the project, announced in February 2026.
+- MicroCoaster Discord, open-discussion channel, 2 August 2025: the transfer track idea.

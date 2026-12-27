@@ -68,6 +68,6 @@ Pour les développeurs : la console série à 115 200 bauds trace chaque étape 
 
 ## Sources
 
-- Dépôt `MicroCoaster_WifiManager`, README, version 2.0.0 : la page de réglage, le bouton, les réglages, le fichier enregistré.
+- Dépôt `MicroCoaster_WifiManager`, README, version 2.0.0 : la page de réglage, le bouton, les réglages, le fichier enregistré. Le README et le code disent 2.0.0, alors que le CHANGELOG du dépôt ne connaît que 0.0.0.
 - Dépôt `Switch-Track`, `src/main.cpp` et `include/env.h.example`, version 2.0.0 : les valeurs des réglages, le nom et la clé du point d'accès.
 - Manuel technique de la carte Switch Track v1.0 : le bouton BOOT sur IO0.

@@ -11,17 +11,17 @@ updated: 2026-12-27
 
 Le module doit être alimenté et connecté à votre Wi-Fi. Si ce n'est pas le cas, faites d'abord la [configuration Wi-Fi](/firmware/wifi-setup).
 
-Il vous faut deux éléments fournis avec le module :
+Il vous faut deux éléments :
 
-- son **Module ID**, de la forme `MC-XXXX-ST` pour un Switch Track ou `MC-XXXX-AP` pour un lecteur audio ;
-- son **Module Code**, de la forme `XXXX-XXXX`.
+- son **Module ID**, de la forme `MC-XXXX-ST` pour un Switch Track ou `MC-XXXX-AP` pour un lecteur audio, où `XXXX` est un nombre de quatre chiffres ;
+- son **Module Code**, de la forme `XXXX-XXXX`, deux groupes de quatre lettres ou chiffres.
 
 ## Ajouter un module
 
 1. Ouvrez **My Modules** (mes modules) et sélectionnez **Add Module** (ajouter un module).
 2. Saisissez le Module ID et le Module Code.
 3. Donnez-lui un nom d'affichage si vous le souhaitez, « Aiguillage de la gare » par exemple.
-4. Validez. Le module apparaît dans votre liste.
+4. Sélectionnez **Save** (enregistrer). Le module apparaît dans votre liste.
 
 Un module appartient à un seul compte à la fois.
 
@@ -38,7 +38,7 @@ Un module appartient à un seul compte à la fois.
 
 Chaque module affiche son nom, son type, son ID et s'il est en ligne ou hors ligne. Cliquez sur l'ID pour le copier.
 
-Le champ de recherche filtre par nom. **Online only** (en ligne seulement) masque les modules qui ne sont pas connectés.
+Le champ de recherche filtre par nom, par type ou par ID. **Online only** (en ligne seulement) masque les modules qui ne sont pas connectés.
 
 Un module affiché hors ligne n'est pas joignable : il n'est pas alimenté, il a perdu le Wi-Fi, ou le serveur est injoignable. Voir [Dépannage](/modules/troubleshooting).
 
@@ -46,26 +46,24 @@ Un module affiché hors ligne n'est pas joignable : il n'est pas alimenté, il a
 
 | Module | Commandes |
 | --- | --- |
-| [Switch Track](/modules/switch-track) | Switch Left, Switch Right |
-| [Launch Track](/drive/launch-track) | Launch, sens (avant ou arrière), vitesse, durée |
-| [Smoke Machine](/modules/smoke-machine) | Smoke, durée, voyant de chauffe prête |
-| [Lecteur audio](/modules/audio-module) | Liste de lecture, Play, Pause, Stop, volume, envoi d'un fichier audio |
-| Station | Départ du train, portillons ouverts ou fermés, déverrouillage ou verrouillage des harnais, section suivante libre |
-| [Éclairages](/modules/led) | Interrupteur d'éclairage |
+| [Switch Track](/modules/switch-track) | Une commande Transfer Mode, et deux voyants, Switch Left et Switch Right, qui indiquent la position |
+| [Lecteur audio](/modules/audio-module) | Liste de lecture, Play, Pause, Stop, volume, et un indicateur d'état : arrêté, en lecture ou en pause |
 
-Les commandes de modules qui n'existent pas encore sont déjà dans l'interface. Elles agiront quand le module sortira. Aujourd'hui, seuls le Switch Track et le lecteur audio peuvent être ajoutés à un compte : le formulaire refuse tout ID qui ne finit pas par `ST` ou `AP`.
+Le fichier de traduction de l'interface contient aussi des libellés pour une station, un launch, une machine à fumée et des éclairages. Aucune commande n'est affichée pour eux dans la version 0.1.0. Les fichiers audio ne s'envoient pas depuis l'interface : ils se copient directement sur la carte SD du module.
+
+Seuls le Switch Track et le lecteur audio peuvent être ajoutés à un compte. Le formulaire laisse passer les ID finissant par `STN`, `LFX`, `SM` et `LT`, mais le serveur refuse tout ID qui ne finit pas par `ST` ou `AP`.
 
 Ce que chaque bouton envoie au module est sur la page [Protocole](/firmware/protocol#commandes-de-chaque-module).
 
 ## Arrêt d'urgence
 
-Les textes de l'interface comportent une commande **Emergency Stop** (arrêt d'urgence).
+Le fichier de traduction contient un libellé **Emergency Stop** (arrêt d'urgence). Aucune commande de ce nom n'existe dans le code de la version 0.1.0.
 
 ## Retirer un module
 
-Ouvrez le module et choisissez **Delete Module** (supprimer le module). Il quitte votre compte.
+Cliquez sur le bouton de suppression du panneau du module, puis confirmez dans la fenêtre **Delete Module** (supprimer le module). La fenêtre prévient que l'action ne peut pas être annulée. Le module quitte votre compte.
 
 ## Sources
 
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les textes de l'interface, le formulaire d'ajout d'un module et ses messages.
+- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les textes de l'interface, `views/modules.ejs`, `public/js/modules.js` et `routes/modules.js` pour la liste, les commandes, le formulaire d'ajout d'un module et ses messages.
 - Fiches de chaque module sur ce site, pour ce que font les commandes.

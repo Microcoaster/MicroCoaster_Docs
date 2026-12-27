@@ -13,23 +13,23 @@ The Legacy train is the Python coach, built for the V-Track system. It is fully 
 
 | | |
 | --- | --- |
-| Coaches | Three as standard, from one to five |
+| Coaches | Three as standard. Sold with one, three, four or five |
 | Wheels | Stainless steel CNC wheels in 6 mm and 5 mm diameters. The shop gives two counts, see below |
 | Wheel assemblies | Injection moulded POM |
 | Front chassis | Two ball bearings |
 | Coupling | POM ball and socket joint between coaches |
-| Restraints | Working lap bars |
+| Restraints | On every seat, opened and closed by hand. The shop calls them seat belt restraints |
 | Magnets | Ready for a future magnetic brake and launch |
 
 The running wheels are solid CNC cylinders, not ball bearings. A bearing does not turn freely under so little weight.
 
 :::note Two wheel counts on the shop
-The product text says both "24 precision-machined stainless steel wheels" and "6 mirror polished wheels per car". Six wheels on each of three coaches makes 18, not 24. The shop does not explain the difference.
+The product text says both "24 precision-machined stainless steel wheels" and "6 mirror polished wheels per car". The official photos of the three-coach train turned over show four wheel assemblies: one under each coach and one on the front chassis. Four assemblies of six wheels would make the 24.
 :::
 
 ## How it is sold
 
-The train exists in two forms: assembled, or as spare parts with a build guide. Building one takes about thirty minutes. A screwdriver is included.
+The train exists in two forms: assembled, or as spare parts with a build guide. The team counts about thirty minutes of work to assemble one train. A screwdriver is included.
 
 ::prices legacy-python-coach
 
@@ -43,7 +43,7 @@ In the kits, the train came with three coaches as standard, two more as an add-o
 
 ::gallery legacy-python-coach 1,4,5,9,10,12
 
-From left to right: the three-coach train on its display track, the front coach, the train from the side, two coaches turned over with their wheel assemblies and the coupling, the spare parts version as it arrives, and the wheels.
+From left to right: the three-coach train on its display track, the front coach, the train from the side, one coach turned over with its wheel assembly and its coupling, next to the front chassis and its two ball bearings, the spare parts version as it arrives, and the wheels.
 
 ## Assembly
 
@@ -58,7 +58,7 @@ What owners and the team have shared:
 
 ### A piece will not stay on
 
-Cut a very thin slice, 0.2 mm, from the front stud underneath the lap bar tower. If it still does not hold, [open a ticket](/help/support).
+[Open a ticket](/help/support): that is what the team asked for first. In one case the team then had the owner cut a very thin slice, 0.2 mm, from the front stud underneath the lap bar tower.
 
 ### A coach hangs loose, with a gap at the joint
 

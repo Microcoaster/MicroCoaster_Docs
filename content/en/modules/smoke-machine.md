@@ -43,9 +43,7 @@ The module handles no other timing. If a pause is needed between two puffs, the 
 | --- | --- |
 | ESP32, GPIO 18 | Gate of the N-channel MOSFET |
 | MOSFET, drain | Negative terminal of the smoke machine |
-| MOSFET, source | Ground |
-| Smoke machine, positive terminal | Its own power supply |
-| Ground of the ESP32, of the MOSFET and of the machine supply | Joined together |
+| Ground of the ESP32, of the MOSFET and of the machine | Joined together |
 
 The ESP32 gives no power to the machine. It only switches it.
 
@@ -60,7 +58,7 @@ The prototype was built for launch coasters, to fire at the moment of the launch
 Two points keep the module from working with the Web App as it is today:
 
 - its messages do not have the shape used by the other modules. The specification uses a `cmd` field, while the server sends a `type` and a `data.command`. See [Protocol](/firmware/protocol#commands-of-each-module);
-- the form that adds a module to an account only accepts IDs ending in `ST` or `AP`.
+- when a module is added to an account, the server only accepts IDs ending in `ST` or `AP`.
 
 ## Using it
 
@@ -91,11 +89,11 @@ Replies:
 
 ### In the Web App
 
-The interface already has the controls of a smoke machine: a Heater Ready indicator, a duration setting and a Smoke button. A smoke step can be placed in a [timeline](/app/timelines), for example at the moment of a launch.
+The Web App 0.1.0 only holds label texts for a smoke machine (Heater Ready, Duration, Smoke) and a Smoke Machine type recognised by the ID suffix `SM`. No control is displayed, and the [timelines](/app/timelines) have no smoke action.
 
 ### Building the firmware
 
-The repository builds with PlatformIO like the other modules: see [Building and flashing](/firmware/flashing). Today it only holds the settings file.
+The repository cannot be built yet: it has no `platformio.ini` and no source code. It holds the documentation, the changelog, the licence and `include/config.h`. Its README announces PlatformIO for the future firmware: see [Building and flashing](/firmware/flashing).
 
 ## Common problems
 
@@ -108,6 +106,6 @@ No firmware runs yet, so no fault has been reported. The specification answers t
 
 ## Sources
 
-- `Smoke-Machine` repository, README and `include/config.h`, version 0.1.0-alpha: wiring, states, limit, commands.
-- `MicroCoasterWebApp` repository, version 0.1.0: the controls of the interface and the accepted module IDs.
-- MicroCoaster forum, Effects section, September 2025: the working smoke prototype, made for launch coasters.
+- `Smoke-Machine` repository, README, `docs/schemas/cablage.png` and `include/config.h`, version 0.1.0-alpha: wiring, states, limit, commands.
+- `MicroCoasterWebApp` repository, version 0.1.0: the label texts, the module types and the accepted module IDs.
+- MicroCoaster Discord, open-discussion channel, 6 September 2025 (taken up in the forum, Effects section): the working smoke prototype, made for launch coasters.

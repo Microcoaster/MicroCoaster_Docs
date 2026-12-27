@@ -19,9 +19,9 @@ Complete Legacy Series kits are currently unavailable. MicroCoaster keeps suppor
 | Track system | V-Track |
 | Scale | About 1:78, between H0 and S |
 | Track gauge | 18.42 mm |
-| Spine | 4 mm ABS tube |
+| Spine | ABS tube, 4 mm outer diameter |
 | Train | Python coach, injection moulded, three coaches as standard |
-| Lift | Motorised chain lift, one 18650 cell or USB-C |
+| Lift | Motorised chain lift, one 18650 cell or USB-C. Turned by hand on the Starter Kit Lite |
 | Made in | Austria, for about 98 % of the parts |
 
 Everything is modular: every part of a kit can be reused in a layout of your own.
@@ -32,11 +32,11 @@ Four kits were sold in the Legacy Series, from the smallest to the largest. Each
 
 ::kits
 
-The first price is the oldest one found, the last price is the one the product page carried when it left the shop. Both are prices of the time, in euros.
+The first price is the oldest one found, the last price is the last one shown on the product page. Both are prices of the time, in euros.
 
 ### Starter Kit Lite
 
-The smallest kit, at €299: one metre of track and a lift turned by hand. It was asked for by the community in the survey of February 2025, teased as Legacy-Lite on 1 April 2025, revealed on 12 April and withdrawn on 23 October 2025.
+The smallest kit, at €299: one metre of track and a lift turned by hand. It was teased as Legacy-Lite on 1 April 2025, revealed on 12 April and withdrawn on 23 October 2025.
 
 Page: [Starter Kit Lite](part:kit-starter-kit-lite).
 
@@ -62,19 +62,17 @@ Page: [Legacy Kit](part:kit-legacy-kit).
 
 ::gallery kit-legacy-kit 1,2,3
 
-Of the 4000 mm of track, 500 mm go into the lift and 160 mm into the brake run. That leaves about 3500 mm to shape as you like.
+The shop gives the Legacy Kit 3.5 m of V-Track. The figure the team gave on the forum is 4000 mm of track in all, of which 500 mm go into the lift and 160 mm into the brake run.
 
-The brake run catwalk is in the box. The catwalk of the lift hill is sold separately, see [Expansions](/legacy/expansions).
+The brake run catwalk is in the box. The catwalk of the lift hill is not in the standard box, although the photos above show it. It is sold separately, see [Expansions](/legacy/expansions). The first pre-orders, in spring 2025, came with a free bonus to choose among the lift catwalk, the Length Expansion and the Height Expansion.
 
 ::video legacy-unboxing
-
-In this video Tom points out that the box was not complete: the rails, for one, were missing.
 
 Parts step by step: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Assembly: [the manual](/legacy/manual).
 
 ### Legacy Plus Kit
 
-The Legacy Kit with the Length Expansion and the Height Expansion in the box. It was announced on 12 April 2025 as the Legacy+ Kit. On 17 April 2025 the early European pre-orders of the Legacy Kit were upgraded to it at no cost.
+The Legacy Kit with the Length Expansion and the Height Expansion in the box. It was announced on 12 April 2025 as the Legacy+ Kit. On 17 April 2025 the early European pre-orders of the Legacy Kit were upgraded to it at no cost. On 18 April 2025 the team described the kit as also holding the lift catwalk. In November 2025 the team said that the lift catwalk was not included in the kits.
 
 Page: [Legacy Plus Kit](part:kit-legacy-plus-kit).
 
@@ -82,7 +80,7 @@ Page: [Legacy Plus Kit](part:kit-legacy-plus-kit).
 
 ### Train and assembly options
 
-Every kit came with a three-coach train to assemble. A five-coach train and a pre-assembled train were paid options.
+The Starter Kit, the Legacy Kit and the Legacy Plus Kit came with a three-coach train to assemble. A five-coach train and a pre-assembled train were paid options. The Starter Kit Lite was sold in one version only, with a three-coach train.
 
 ::gallery kit-legacy-kit 13,14
 

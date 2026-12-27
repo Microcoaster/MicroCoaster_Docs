@@ -63,20 +63,23 @@ Quand la liaison avec le serveur tombe, les deux LED s'éteignent.
 
 ## Compatibilité et variantes
 
-Trois choses portent le nom Switch Track. Elles n'ont pas les mêmes broches.
+Quatre choses portent le nom Switch Track. Elles n'ont pas les mêmes broches. Deux firmwares différents portent le numéro 2.0.0 : celui du dépôt `Switch-Track`, que cette page décrit, et une copie gardée dans le dépôt de la Web App, `esp/switch-track.cpp`.
 
-| | Version de développement | [Carte Switch Track v1.0](/modules/switch-track-board) | Banc de test à LED |
-| --- | --- | --- | --- |
-| État | Le firmware 2.0.0 fonctionne | Conçue, non fabriquée | Fonctionne |
-| Pilote | DRV8871 | DRV8876 | Aucun |
-| Broches du pilote | GPIO 21 et 22 | IO25 et IO26 | Aucune |
-| LED de position | GPIO 2 et 4, allumées à 1 | IO13 et IO33, allumées à 0 | GPIO 2 et 4 |
-| Fin de course | Durée fixe de 1,1 s | Prévue d'après le courant mesuré | Aucune |
-| Détecteurs de train | Aucun | Deux entrées | Aucun |
+| | Version de développement | Copie du dépôt de la Web App | [Carte Switch Track v1.0](/modules/switch-track-board) | Banc de test à LED |
+| --- | --- | --- | --- | --- |
+| État | Firmware 2.0.0 écrit | Porte aussi le numéro 2.0.0 | Conçue, non fabriquée | Firmware écrit |
+| Pilote | DRV8871 | DRV8871 | DRV8876 | Aucun |
+| Broches du pilote | GPIO 21 et 22 | GPIO 26 et 27 | IO25 et IO26 | Aucune |
+| LED de position | GPIO 2 et 4, allumées à 1 | Aucune | IO13 et IO33, allumées à 0 | GPIO 2 et 4 |
+| Fin de course | Durée fixe de 1,1 s | Durée fixe de 2 s, pas de mouvement si la position est déjà la bonne | Prévue d'après le courant mesuré | Aucune |
+| Détecteurs de train | Aucun | Aucun | Deux entrées | Aucun |
+| `ping` du serveur | Sans réponse | Répond | Pas de firmware final | Sans réponse |
+
+La Web App 0.1.0 envoie un `ping` toutes les 6 s et ferme la liaison quand aucun `pong` n'arrive dans les 2 s. Le firmware du dépôt `Switch-Track` et le banc de test à LED n'y répondent pas : tels quels, le serveur les déconnecte quelques secondes après chaque identification. Voir [Protocole](/firmware/protocol).
 
 Le firmware 2.0.0 ne peut pas tourner tel quel sur la carte v1.0 : sur cette carte, GPIO 2 autorise la charge des accus.
 
-Une voie de transfert, qui fait glisser tout un tronçon sur le côté, a été évoquée par l'équipe. C'est une idée, pas un projet.
+Une voie de transfert, qui fait glisser tout un tronçon sur le côté, a été proposée par un membre de la communauté en août 2025. Un membre de l'équipe a répondu que ce serait simple. C'est une idée, pas un projet.
 
 ## Utilisation
 
@@ -105,15 +108,15 @@ Un ordre que le module ne connaît pas reçoit le statut `unknown_command`. L'é
 
 ### Dans la Web App
 
-L'aiguillage apparaît avec deux boutons, Switch Left et Switch Right, et sa position. Il peut être placé dans une [timeline](/app/timelines). Pour l'ajouter à votre compte, voir [Ajouter et piloter des modules](/app/modules).
+L'aiguillage apparaît avec une commande Transfer Mode et deux voyants, Switch Left et Switch Right, qui indiquent sa position. Il peut être placé dans une [timeline](/app/timelines). Pour l'ajouter à votre compte, voir [Ajouter et piloter des modules](/app/modules).
 
 ### Tester sans la mécanique
 
 Un banc de test existe : le même firmware sans la partie moteur, où les deux LED remplacent le vérin. Il demande un ESP32 DevKit, une plaque d'essai, deux LED et une résistance de limitation par LED, sur GPIO 2 et GPIO 4.
 
-Il sert à vérifier toute la chaîne entre la Web App et un module avant de câbler un vérin. Si les LED changent au bon moment, le problème ne vient pas du réseau.
+Il sert à vérifier toute la chaîne entre la Web App et un module avant de câbler un vérin. Si les LED changent au bon moment, le problème ne vient pas du réseau. Comme le firmware du Switch Track, il ne répond pas au `ping` de la Web App 0.1.0.
 
-Le dépôt de la Web App contient aussi un simulateur, `sim/sim-switch-track.cjs`, qui se comporte comme un aiguillage sans aucun matériel.
+Le dépôt de la Web App contient aussi un simulateur, `sim/sim-switch-track.cjs`, qui imite un aiguillage sans aucun matériel. Ses réponses et ses intervalles diffèrent du firmware : voir [Protocole](/firmware/protocol#votre-propre-integration).
 
 ## Problèmes courants
 
@@ -137,4 +140,5 @@ Pour le reste, posez la question dans le forum Switch Track, dont le lien est en
 - Dépôt `ESP-32-led`, README : le banc de test.
 - Dépôt `MicroCoasterWebApp`, version 0.1.0 : `websocket/esp-server.js` pour le ping, `esp/switch-track.cpp` et `sim/sim-switch-track.cjs`.
 - Manuel technique de la carte Switch Track v1.0, référence MC-ST-MAN-001 révision A : la colonne de la carte.
-- Forum MicroCoaster, section Switch Track : la pause du projet, annoncée en février 2026, et l'idée de voie de transfert, août 2025.
+- Forum MicroCoaster, section Switch Track : la pause du projet, annoncée en février 2026.
+- Discord MicroCoaster, salon open-discussion, 2 août 2025 : l'idée de voie de transfert.

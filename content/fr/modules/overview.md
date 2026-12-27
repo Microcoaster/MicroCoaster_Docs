@@ -17,7 +17,7 @@ Les modules sont en développement. Cette section les documente tels qu'ils sont
 
 | Module | Ce qu'il fait | État au 27 décembre 2026 | Schéma |
 | --- | --- | --- | --- |
-| [Switch Track](/modules/switch-track) | Déplace un tronçon de voie à gauche ou à droite | Le firmware 2.0.0 fonctionne. Partie mécanique prête. Projet en pause | Interactif |
+| [Switch Track](/modules/switch-track) | Déplace un tronçon de voie à gauche ou à droite | Firmware 2.0.0 écrit, mais il ne répond pas au ping de la Web App 0.1.0. Partie mécanique prête. Projet en pause | Interactif |
 | [Carte Switch Track](/modules/switch-track-board) | La carte de commande dédiée de l'aiguillage | Version 1.0 conçue et relue, non fabriquée | Alimentation, plan de la carte |
 | [Launch Track](/drive/launch-track) | Accélère le train avec une courroie crantée | Prototype fonctionnel. Squelette de firmware 0.1.0 | Interactif |
 | [Lift](/drive/smart-lift-hill) | Pilote le moteur de la chaîne et détecte la crête | Squelette de firmware 0.1.0 | Interactif |
@@ -32,7 +32,7 @@ Un squelette est un firmware où les broches, les réglages et les états sont �
 
 Un module ne décide de rien par lui-même. Il reçoit un ordre, l'exécute et rend compte. Le serveur derrière la Web App est le seul à connaître tout le circuit : si la voie est libre en aval, si un aiguillage peut bouger, quand un son doit être joué.
 
-Deux exceptions sont prévues pour la sécurité :
+Deux exceptions sont spécifiées pour la sécurité. Aucun firmware ne les applique encore :
 
 - la machine à fumée coupe sa résistance d'elle-même au bout de 15 secondes, quoi qu'il arrive ;
 - le lift termine une montée en cours si la connexion tombe, car un train laissé sur la pente redescendrait.
@@ -47,7 +47,7 @@ Deux exceptions sont prévues pour la sécurité :
 
 ## Broches utilisées par chaque firmware
 
-Tous sur un ESP32. GPIO 0 est le bouton de la configuration Wi-Fi sur chaque module.
+Tous sur un ESP32. GPIO 0 est le bouton de la configuration Wi-Fi dans le firmware Switch Track 2.0.0 et dans le WiFi Manager. Le firmware audio 0.0.0, le banc de test à LED et les deux squelettes ne l'activent pas.
 
 | GPIO | Switch Track 2.0.0 | Lift 0.1.0 | Launch Track 0.1.0 | Fumée 0.1.0-alpha | Audio 0.0.0 |
 | --- | --- | --- | --- | --- | --- |
@@ -84,6 +84,6 @@ Le firmware et la Web App sont publiés en source lisible sous licence propriét
 
 ## Sources
 
-- Dépôts `Switch-Track` 2.0.0, `Lift-Hill` 0.1.0, `Launch-Track` 0.1.0, `Smoke-Machine` 0.1.0-alpha, `Module-Audio` 0.0.0 et `MicroCoaster_WifiManager` 2.0.0 : états, broches, licences.
+- Dépôts `Switch-Track` 2.0.0, `Lift-Hill` 0.1.0, `Launch-Track` 0.1.0, `Smoke-Machine` 0.1.0-alpha, `Module-Audio` 0.0.0 et `MicroCoaster_WifiManager` 2.0.0 : états, broches, licences. Le WiFi Manager porte le numéro 2.0.0 dans son README et son code, alors que son CHANGELOG ne connaît que 0.0.0.
 - Manuel technique de la carte Switch Track v1.0, référence MC-ST-MAN-001 révision A.
 - Forum MicroCoaster, déclarations de l'équipe entre août 2025 et février 2026 : les modules annoncés, l'accès aux entrées et sorties, la licence, la pause du Switch Track.

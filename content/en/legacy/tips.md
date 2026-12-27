@@ -6,13 +6,13 @@ forum: legacy
 updated: 2026-12-27
 ---
 
-Each tip says where it comes from: the team, or owners on the forum.
+Each tip says where it comes from: the team, or owners on the MicroCoaster Discord and forum.
 
 ## Supports and joints
 
 **A joint is too tight.** From the team. The joints grip hard on purpose, because the rails put the whole structure under tension, and they ease with use. Use the metal tool from the kit as a lever and twist the support into place. A light pass of sandpaper also works.
 
-**A joint is too loose.** From the team and from owners. Wrap a small piece of electrical tape around the male end. On the first series it is mostly the Joint-C that needs it. If a connector really does not hold, the team replaces it: [open a ticket](/help/support).
+**A joint is too loose.** From the team and from owners. Wrap a small piece of electrical tape around the male end. On the Founders Edition it was mostly the Joint-C that needed it, and the team sent new connectors when the tape was not enough. If a connector really does not hold, [open a ticket](/help/support).
 
 **One B missing, one C left over.** From the team. A beam is mislabelled in the printed manual: use the C.
 
@@ -42,7 +42,7 @@ From the team. Slide a flexible rod into the hollow of both ends and glue it. A 
 
 **Keep the lift together.** From owners. When you change layout, leave the lift assembled with its chain and only change the supports under it.
 
-**The chain jams.** From the team. Do not force it. Take the lift apart and look for remains in the chain channels. Owners clean the channel with a toothbrush.
+**The chain jams.** From the team, for the lift of the Founders Edition. Take the lift apart and look for remains in the chain channels. Owners clean the channel with a toothbrush.
 
 ## Catwalks
 

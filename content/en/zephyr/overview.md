@@ -9,12 +9,12 @@ updated: 2026-12-27
 ---
 
 :::note In development
-The Zephyr is not on sale. Everything on this page comes from announcements made during development and can change before release.
+The Zephyr is not on sale. Everything on this page comes from announcements and answers given by the team during development and can change before release.
 :::
 
 ::shots zephyr-train-incoming zephyr-train-side zephyr-train-exploded | The Zephyr train, mint and black
 
-The train coming head on, then the train in profile on its track and the exploded view that separates the chassis, the seats and the bodies. Official renders.
+Two three-quarter views of the train on its track, then the exploded view that separates the chassis, the seats and the bodies. Official renders.
 
 ## What it is
 
@@ -33,26 +33,26 @@ The Zephyr is a new roller coaster train and a new track system, developed by Mi
 Figures given on the official presentation page:
 
 - five coaches;
-- 115 mm long, 21 mm wide, 14 mm high;
+- overall length of 115 mm, 21 mm wide, 14 mm high;
 - 24 wheels, with polished stainless steel running surfaces;
 - front assembly on two micro bearings;
 - minimum curve radius of 50 mm.
 
 The chassis and the body are two separate parts. The chassis does the running and the guiding, the body gives the look and can change from one version to the next.
 
-The train has flanged bottom wheels in place of up-stop wheels, which may add a little friction.
+A member noticed in the presentation video that the bottom wheels seem to have flanges, with no up-stop wheels. In October 2026 the team said that it was too early to tell, and that in theory flanged wheels might add a little friction.
 
 ## The track
 
 - The track bends, and the train stays on at every angle. Loops and corkscrews are possible.
 - The ideal spacing between crossties is currently 3 cm.
-- Banking is set by pre-banked crosstie clips: 0, 10, 20, 30 and 40 degrees. Beyond 40 degrees, hinge bricks or bricks with side studs take over.
+- Banking is set by pre-banked crosstie clips. The team first spoke of angles from 5 to 45 degrees. Beyond 40 degrees, hinge bricks or bricks with side studs take over.
 - The track keeps its heartline when it banks.
-- Spare crossties come on the sprues.
+- The clips are planned to come on sprues, which leaves extra clips that the kit does not use.
 
 ## The first model
 
-The series starts with a full layout of more than 4000 parts, a classic wooden coaster without inversions. Inversions come later. Wooden, mine train and steel coasters are planned.
+The series is planned to start with a full layout of more than 4000 parts. The layout shown by the team, not final, is a classic wooden coaster without inversions. Inversions come later. Wooden, mine train and steel coasters are planned.
 
 Building time is about the same as for the Legacy Series. The bricks make it easier for a first build.
 
@@ -64,6 +64,8 @@ The N track, announced in December 2026 for another model, is not the Zephyr tra
 
 ## What is not known yet
 
+The release date is not fixed. Asked in October 2026, the team answered: around March 2027.
+
 Follow the announcements in the Zephyr forum, linked at the bottom of this page.
 
-Looking for the free printable coaster? It is a different thing: see [Printable model](/zephyr/printable-model).
+Looking for the free printable coaster? It is not the kit: see [Printable model](/zephyr/printable-model).

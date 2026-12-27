@@ -7,11 +7,11 @@ photo: expansion
 updated: 2026-12-27
 ---
 
-Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros, tels qu'affichés dans la boutique officielle le 27 décembre 2026. Plusieurs extensions étaient épuisées à cette date. Chacune a sa fiche dans le [catalogue des pièces](/parts?group=expansion).
+Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros, tels qu'affichés dans la boutique officielle le 27 décembre 2026. Plusieurs extensions étaient épuisées à cette date. Chaque section ci-dessous renvoie à la fiche de son produit.
 
 ## Laquelle en premier ?
 
-Le conseil de l'équipe pour une première extension est la Length Expansion. La longueur apporte plus à un circuit que la hauteur : le lift du Legacy Kit donne déjà assez de vitesse, et une Length Expansion correspond à peu près à ce que prend un corkscrew.
+Le conseil de l'équipe pour une première extension est la Length Expansion, car la hauteur du lift donne déjà assez de vitesse. Dans une autre réponse, l'équipe a dit qu'une Length Expansion pouvait être l'équivalent d'un corkscrew.
 
 ## Length Expansion
 
@@ -49,7 +49,7 @@ Le réglage : [Zone de freinage](/drive/brake-run).
 
 ## Passerelle du lift
 
-La passerelle du lift n'est dans aucun kit. Elle se vend selon le nombre de segments de lift : un pour le Starter Kit, deux pour le Legacy Kit, trois pour le Legacy Plus Kit, quatre et cinq pour vos propres circuits, que la boutique appelle Creator-Mode.
+La passerelle du lift n'est dans le contenu standard d'aucun kit. Les premières précommandes, au printemps 2025, pouvaient la prendre comme bonus gratuit, à choisir entre la passerelle, la Length Expansion et la Height Expansion. Elle se vend selon le nombre de segments de lift : un pour le Starter Kit, deux pour le Legacy Kit, trois pour le Legacy Plus Kit, quatre et cinq pour vos propres circuits, que la boutique appelle Creator-Mode.
 
 Fiche : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
@@ -75,12 +75,12 @@ Fiche : [Track-Bridges](part:legacy-track-bridges).
 
 ::prices legacy-track-bridges
 
-Un pont de voie relie les rails et les spines entre deux extensions de voie. Si vous coupez les rails en deux, un vide se forme entre les segments, et le train y perd de la vitesse. Le pont comble ce vide.
+Un pont de voie relie les rails et les spines entre deux extensions de voie. Si vous coupez les rails en deux, un vide se forme entre les segments. Le pont est un raccord rigide qui comble ce vide et garde les rails stables. Un propriétaire ajoute qu'il évite d'y perdre de la vitesse.
 
 ## Plus de wagons
 
-Le train va de un à cinq wagons. Voir [Le train](/legacy/train).
+Le train est vendu avec un, trois, quatre ou cinq wagons. Voir [Le train](/legacy/train).
 
 ## Pas encore sorti
 
-Les modules launch, gare et switch track pour la Legacy Series ont été annoncés et ne sont pas en vente. Leur état est indiqué sur la page [Modules](/modules/overview).
+Les modules launch, station et switch track pour la Legacy Series ont été annoncés et ne sont pas en vente. En décembre 2026, l'équipe a redit qu'elle prévoit de les sortir.

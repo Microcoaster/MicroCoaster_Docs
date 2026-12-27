@@ -14,7 +14,7 @@ La lecture et la liaison avec le serveur fonctionnent. Le firmware est à la ver
 
 Un ESP32 lit des pistes stockées sur une carte microSD et les envoie en I2S vers un amplificateur. Le serveur déclenche la lecture au bon moment du parcours : un train qui part, un passage en station, le son d'une figure.
 
-Le module ne sait rien du circuit. Il reçoit un nom de fichier, le trouve sur la carte et le joue. Il répond une fois la lecture lancée, ou signale que le fichier est introuvable : sinon, on ne pourrait pas distinguer un fichier absent d'un module déconnecté.
+Le module ne sait rien du circuit. Il reçoit un nom de fichier, le trouve sur la carte et le joue. Sans délai, il répond une fois la lecture lancée, ou par une erreur de lecture générique quand le fichier est absent ou que la carte n'est pas montée. Avec un `delay`, il répond succès tout de suite, et un fichier absent n'apparaît que sur la console série.
 
 ::diagram audio
 
@@ -50,11 +50,11 @@ Le son reste numérique jusqu'à l'amplificateur. Cela évite de faire passer un
 
 ## Compatibilité et variantes
 
-Le module suit la même liaison que les autres : voir [Protocole](/firmware/protocol). Deux noms ne correspondent pas encore entre le firmware et la Web App.
+Le module suit la même liaison que les autres : voir [Protocole](/firmware/protocol). Deux noms diffèrent entre le code du firmware et son README.
 
 | | Firmware 0.0.0 | Web App |
 | --- | --- | --- |
-| ID de module | `MC-0001-AU` dans l'exemple | N'accepte que les ID finissant par `AP` ou `ST` |
+| ID de module | `MC-0001-AP` dans `include/env.h.example`, `MC-0001-AU` dans l'exemple du README | N'accepte que les ID finissant par `AP` ou `ST` |
 | Type de module | `audio-player` dans le code, `audio` dans le README | L'affiche comme Audio Player |
 
 ## Utilisation
@@ -81,7 +81,7 @@ Le README cite encore le réglage du volume à distance et la file de plusieurs 
 
 ### Dans la Web App
 
-Le module audio affiche une liste de lecture, des boutons Play, Pause et Stop, un réglage de volume et un bouton d'envoi de fichier. Pour l'ajouter à votre compte, voir [Ajouter et piloter des modules](/app/modules).
+Le module audio affiche une liste de lecture, des boutons Play, Pause et Stop, un réglage de volume et un indicateur d'état. Il n'y a pas de commande d'envoi : les fichiers se copient directement sur la carte SD. Pour l'ajouter à votre compte, voir [Ajouter et piloter des modules](/app/modules).
 
 ## Problèmes courants
 
@@ -91,7 +91,7 @@ Vérifiez que le bus I2S et le bus SPI ne partagent aucune broche. C'est la prem
 
 ### Un son ne se joue pas
 
-Le module signale au serveur un fichier absent. Vérifiez le nom, son extension, et que le fichier est à la racine de la carte.
+Sans délai, le module répond au serveur par une erreur de lecture générique. Avec un délai, l'échec n'apparaît que sur la console série. Vérifiez le nom, son extension, et que le fichier est à la racine de la carte.
 
 ### La liste des pistes est vide
 
@@ -101,6 +101,6 @@ Pour le reste, posez la question dans le forum Effets, dont le lien est en bas d
 
 ## Sources
 
-- Dépôt `Module-Audio`, `src/main.cpp`, `partitions.csv`, CHANGELOG et README, version 0.0.0 : broches, formats, commandes, volume, organisation de la mémoire.
+- Dépôt `Module-Audio`, `src/main.cpp`, `include/env.h.example`, `partitions.csv`, CHANGELOG et README, version 0.0.0 : broches, formats, commandes, volume, organisation de la mémoire.
 - Dépôt `MicroCoasterWebApp`, version 0.1.0 : les commandes de l'interface et les ID de module acceptés.
-- Forum MicroCoaster, section Effets, septembre 2025 : le système son annoncé comme proche.
+- Discord MicroCoaster, salon open-discussion, 6 septembre 2025 (repris dans le forum, section Effets) : le système son annoncé comme proche.

@@ -7,11 +7,12 @@ updated: 2026-12-27
 
 ## Time
 
-A Legacy Kit takes six to eight hours to build. A first build often spreads over several short sessions. The train alone, when it comes as spare parts, takes about thirty minutes.
+Owners of the Founders Edition who had built it before report six to eight hours for a new build. One of them says his first build took a week, a few hours at a time. The maker counts about thirty minutes to assemble one train.
 
 ## Space
 
-- A table of 66 × 122 cm (26 × 48 in) holds a starter layout. Allow more length for the Legacy Kit layout.
+- The Starter Kit layout measures 80 × 30 cm, the Legacy Kit layout 150 × 65 cm.
+- One owner uses a table of 66 × 122 cm (26 × 48 in) and advises a longer one for the Legacy Kit. The Legacy Kit layout is longer than that table.
 - For a compact layout of your own with interlocking elements, 1 m x 0.5 m to 1.5 m x 0.5 m is enough. It depends on your experience: build the layout from the manual first.
 - A table you can leave set up is worth it. Rebuilding wears the rails and the spine.
 
@@ -42,7 +43,7 @@ An electric precision screwdriver with a set of bits makes the long screwing ses
 | M3x10 bolt with nut | Joints |
 
 :::warning M2x4 and M2x5 look alike
-Sort them before you start. The lift segments take the M2x4. It is the first thing the team checks when a train stalls or when coaches come apart on the lift.
+Sort them before you start. The lift segments take the M2x4. When an owner reported coaches coming apart on the lift, the team asked first whether the lift segments had the M2x4.
 :::
 
 ## Power

@@ -1,12 +1,12 @@
 ---
 title: Which generation do I have?
 nav: The three generations
-description: Founders Edition, Legacy Series and Zephyr do not share the same track or the same scale. Find yours before you follow a guide or order a part.
+description: Founders Edition, Legacy Series and Zephyr do not share the same track. Founders and Legacy are at about 1:78, the Zephyr is H0. Find yours before you follow a guide or order a part.
 forum: entraide
 updated: 2026-12-27
 ---
 
-MicroCoaster has released its coasters in three generations. A guide written for one does not apply to the others, and parts are not interchangeable between them.
+MicroCoaster has released its coasters in three generations. A guide written for one does not apply to the others, and each has its own track.
 
 | | Founders Edition | Legacy Series | Zephyr |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ MicroCoaster has released its coasters in three generations. A guide written for
 
 ## Founders Edition
 
-The first kits, sent to the first backers. The train was 3D printed. The parts carry their own names in the shop: Tube A to E, Platform-Extension A to D, Crosstie A, B and C, and lift segments prefixed with FE.
+The first kits, sold to the first customers. The train was 3D printed. The parts carry their own names in the shop: Tube A to E, Platform-Extension A to D, Crosstie A, B and C, and lift segments prefixed with FE.
 
 Go to [Founders Edition](/founders/overview).
 
@@ -30,7 +30,7 @@ Page of the kit: [MicroCoaster Founders Edition](part:founders-kit).
 
 ## Collectors Edition
 
-Not a generation, but a step between the first two: a black display train sold from November 2024 to finance the injection moulded trains of the Legacy Series. It stands on a shelf and does not run on a layout.
+Not a generation, but a step between the first two: a black display train sold from November 2024. It stands on a shelf and does not run on a layout.
 
 ::gallery collector-edition 1,2
 
@@ -44,7 +44,7 @@ Go to [Legacy Series kits](/legacy/kits) or straight to the [assembly manual](/l
 
 ::gallery kit-legacy-kit 1,2,3
 
-The Legacy Kit, the middle one of the four kits of the series.
+The Legacy Kit, the third of the four kits of the series, between the Starter Kit and the Legacy Plus Kit.
 
 ## Zephyr
 

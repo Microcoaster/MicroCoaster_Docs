@@ -6,13 +6,13 @@ forum: legacy
 updated: 2026-12-27
 ---
 
-Chaque conseil indique d'où il vient : de l'équipe, ou de propriétaires sur le forum.
+Chaque conseil indique d'où il vient : de l'équipe, ou de propriétaires sur le Discord et le forum MicroCoaster.
 
 ## Supports et joints
 
 **Un joint est trop serré.** De l'équipe. Les joints serrent fort, et c'est voulu, car les rails mettent toute la structure sous tension, et ils s'assouplissent à l'usage. Servez-vous de l'outil métallique du kit comme d'un levier et tournez le support pour le mettre en place. Un léger coup de papier de verre fonctionne aussi.
 
-**Un joint est trop lâche.** De l'équipe et de propriétaires. Enroulez un petit morceau de ruban isolant autour de l'embout mâle. Sur la première série, c'est surtout le Joint-C qui en a besoin. Si un raccord ne tient vraiment pas, l'équipe le remplace : [ouvrez un ticket](/help/support).
+**Un joint est trop lâche.** De l'équipe et de propriétaires. Enroulez un petit morceau de ruban isolant autour de l'embout mâle. Sur la Founders Edition, c'était surtout le Joint-C qui en avait besoin, et l'équipe envoyait de nouveaux raccords quand le ruban ne suffisait pas. Si un raccord ne tient vraiment pas, [ouvrez un ticket](/help/support).
 
 **Il manque une B, il reste une C.** De l'équipe. Une poutre est mal nommée dans le manuel imprimé : prenez la C.
 
@@ -34,7 +34,7 @@ Chaque conseil indique d'où il vient : de l'équipe, ou de propriétaires sur l
 
 ### Raccorder deux longueurs de spine
 
-De l'équipe. Glissez une tige souple dans le creux des deux extrémités et collez-la. Un morceau de filament d'imprimante de 1.75 mm fonctionne. Une tige de cuivre de 2 mm est très stable.
+De l'équipe. Glissez une tige souple dans le creux des deux extrémités et collez-la. Un morceau de filament d'imprimante de 1,75 mm fonctionne. Une tige de cuivre de 2 mm est très stable.
 
 ## Chaîne
 
@@ -42,7 +42,7 @@ De l'équipe. Glissez une tige souple dans le creux des deux extrémités et col
 
 **Gardez le lift assemblé.** De propriétaires. Quand vous changez de circuit, laissez le lift assemblé avec sa chaîne et changez seulement les supports en dessous.
 
-**La chaîne se bloque.** De l'équipe. Ne la forcez pas. Démontez le lift et cherchez des résidus dans les canaux de la chaîne. Des propriétaires nettoient le canal avec une brosse à dents.
+**La chaîne se bloque.** De l'équipe, pour le lift de la Founders Edition. Démontez le lift et cherchez des résidus dans les canaux de la chaîne. Des propriétaires nettoient le canal avec une brosse à dents.
 
 ## Passerelles
 

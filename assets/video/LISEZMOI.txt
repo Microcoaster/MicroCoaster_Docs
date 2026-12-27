@@ -2,9 +2,12 @@ Vidéos de montage hébergées sur le site. Source : réels publiés par Tom sur
 Converties en H.264 720 x 1280, avec une image d'attente du même nom en .jpg.
 
   legacy-unboxing.mp4         https://www.instagram.com/reel/DPes9H7DCbU/   Déballage du Legacy Kit (6 octobre 2025)
-  legacy-chapter-1.mp4        https://www.instagram.com/reel/DPhdQIBjLm6/   Chapter One, lift hill (7 octobre 2025)
-  legacy-chapter-2.mp4        https://www.instagram.com/reel/DPmVDm2DDp1/   Chapter Two, backbone (9 octobre 2025)
-  legacy-chapter-3.mp4        https://www.instagram.com/reel/DPtynSMDIZJ/   Chapter Three, trackwork (12 octobre 2025)
+  legacy-chapter-1.mp4        https://www.instagram.com/reel/DPhdQIBjLm6/   Chapitre un : étape 1, le lift (7 octobre 2025)
+  legacy-chapter-2.mp4        https://www.instagram.com/reel/DPmVDm2DDp1/   Chapitre deux : étapes 2 à 6, de l'Immelmann à la courbe finale (9 octobre 2025)
+  legacy-chapter-3.mp4        https://www.instagram.com/reel/DPtynSMDIZJ/   Chapitre trois : étapes 7 à 9 et 11, spine, traverses et rails (12 octobre 2025)
   python-coach-assembly.mp4   https://www.instagram.com/reel/DQE-D4YjGJB/   Montage du Python coach (21 octobre 2025)
+  starter-kit-lite.mp4        https://www.instagram.com/reel/DIem9EcIFhm/   Le Starter Kit Lite en fonctionnement (15 avril 2025)
+
+Les libellés sont descriptifs : ils sont rédigés pour le site, ce ne sont pas les titres des publications. Ils suivent data/videos.json.
 
 Dans une page : ::video nom-du-fichier (sans .mp4).

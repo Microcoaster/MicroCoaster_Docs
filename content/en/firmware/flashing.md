@@ -6,10 +6,10 @@ forum: firmware
 updated: 2026-12-27
 ---
 
-This page is for those who want to modify the firmware of a module or write their own. To use a module you do not need any of it.
+This page is for the team, which maintains the firmware of the modules, and for those who write their own. To use a module you do not need any of it.
 
 :::note Licence
-The firmware of the modules is published as readable source, under a proprietary licence. Read the `LICENCE` file of each repository before you reuse anything. You may run your own firmware on the ESP32 of a module.
+The firmware of the modules is published as readable source, under a proprietary licence. The `LICENCE` file of each repository lets the public read and study the code and report bugs. It forbids copying it, modifying it and reusing it in other projects. You may run your own firmware on the ESP32 of a module.
 :::
 
 ## Repositories
@@ -75,7 +75,7 @@ A blank board needs both uploads.
 
 | Library | Role |
 | --- | --- |
-| `ayresnet/AyresWiFiManager` | Setup page, storage, reconnection |
+| AyresWiFiManager | Setup page, storage, reconnection. Taken from its git repository `https://github.com/ayresnet/AyresWiFiManager.git`, with no pinned version, not from the PlatformIO registry |
 | `links2004/WebSockets` | Link to the server |
 | `bblanchon/ArduinoJson` | The messages exchanged |
 | `esphome/ESP32-audioI2S` | Audio decoding and output, audio module only |
@@ -86,7 +86,7 @@ The serial console at 115 200 baud traces every step: Wi-Fi connection, opening 
 
 ## Test without hardware
 
-The Web App repository has a `sim/` folder with a simulator that behaves like a real Switch Track. You can develop and test the link with nothing wired. The [LED test bench](/modules/switch-track#testing-without-the-mechanics) does the same with a real ESP32.
+The Web App repository has a `sim/` folder with a simulator that imitates a Switch Track. Its replies and its intervals differ from the firmware on several points, listed on the [Protocol](/firmware/protocol#your-own-integration) page. You can develop and test the link with nothing wired. The [LED test bench](/modules/switch-track#testing-without-the-mechanics) uses a real ESP32, but as it is it does not answer the `ping` of the Web App 0.1.0, which drops it a few seconds after each identification.
 
 ## The Switch Track board
 
@@ -101,7 +101,7 @@ The Switch Track board v1.0 has its own constraints, in particular for charging.
 
 ## Sources
 
-- README and `platformio.ini` of the repositories `MicroCoaster_WifiManager` 2.0.0, `Switch-Track` 2.0.0, `ESP-32-led`, `Launch-Track` 0.1.0, `Lift-Hill` 0.1.0, `Module-Audio` 0.0.0 and `Smoke-Machine` 0.1.0-alpha: commands, libraries, licence.
+- README and `platformio.ini` of the repositories `MicroCoaster_WifiManager` 2.0.0, `Switch-Track` 2.0.0, `ESP-32-led`, `Launch-Track` 0.1.0, `Lift-Hill` 0.1.0 and `Module-Audio` 0.0.0: commands, libraries, licence. `Smoke-Machine` 0.1.0-alpha has no `platformio.ini`: its README and its licence only.
 - `Switch-Track` repository, `include/env.h.example` and `src/main.cpp`: the settings of the two tables.
-- `MicroCoasterWebApp` repository, version 0.1.0: the `sim/` folder.
+- `MicroCoasterWebApp` repository, version 0.1.0: the `sim/` folder, and `websocket/esp-server.js` for the ping.
 - Technical manual of the Switch Track board v1.0: programming needs the switch on ON.

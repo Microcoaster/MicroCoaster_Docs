@@ -31,13 +31,13 @@ The Legacy shop calls the closed disc Platform-D and the ring Platform-E. The Fo
 
 ## The track
 
-Track-A is the standard crosstie. Track-B and Track-C are crossties fixed on a base. The rails and the spine are 4 mm ABS tubes, a figure given by the team on the forum.
+Track-A is the standard crosstie. Track-B and Track-C are crossties fixed on a base. The spine is an ABS tube of 4 mm outer diameter, a figure given by the team on the forum.
 
 ::grid legacy track,rail,bundle
 
 ## Lift
 
-Each lift segment is sold with the chain links that go with its length. See [Lift hill](/drive/lift-hill).
+Lift-Segment A, B and C are each sold with the chain links that go with their length. The brake-run segment and the lift end bracket come only in the kits, without chain. See [Lift hill](/drive/lift-hill).
 
 ::grid legacy lift,catwalk
 
@@ -47,16 +47,18 @@ The Legacy shop renamed several parts. The Founders Edition shop and the source 
 
 ::names
 
+The three lift segments are not matched with those of the Founders Edition in this table.
+
 ## The index of the manual
 
-The last plate of the Legacy Kit manual draws every part of the box with its quantity, without its name.
+The last plate of the Legacy Kit manual draws the parts of the box with their quantities, without their names. The brackets and links of the lift catwalk are not on it. It is the only plate that counts the chain: 45 links with a hook and 150 flat links.
 
 ![Plate 43: the index of the Legacy Kit, with the quantity of each part](manual:legacy/43)
 
-The part list of each step, with names and pictures, is on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps).
+The part list of each step, with names and pictures, is on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Some quantities of the index differ from those of the step boxes: the index counts 105 Joint-A and 35 Fundament, the steps 95 and 38.
 
 :::note 610 pieces
-The cover of the manual states 610 pieces. Adding up the Required Components boxes of the thirteen steps gives 954 items, chain links and screws included. The manual does not say what the 610 counts.
+The cover of the manual states 610 pieces. The manual does not say what the 610 counts.
 :::
 
 ## Ordering
@@ -69,4 +71,4 @@ The cover of the manual states 610 pieces. Adding up the Required Components box
 
 - Official shop, collections Legacy Series Spare Parts (26 products) and Legacy Series Shop, read on 27 December 2026.
 - Legacy Kit manual, reference 140325, and the names of its drawing files.
-- Forum, Legacy Series: support hole of 10 mm, rails and spine in 4 mm ABS.
+- Forum, Legacy Series: support hole of 10 mm, spine in ABS tube of 4 mm outer diameter.

@@ -31,13 +31,13 @@ La boutique Legacy appelle le disque fermé Platform-D et l'anneau Platform-E. L
 
 ## La voie
 
-Track-A est la traverse standard. Track-B et Track-C sont des traverses fixées sur une embase. Les rails et la spine sont des tubes ABS de 4 mm, un chiffre donné par l'équipe sur le forum.
+Track-A est la traverse standard. Track-B et Track-C sont des traverses fixées sur une embase. La spine est un tube ABS de 4 mm de diamètre extérieur, un chiffre donné par l'équipe sur le forum.
 
 ::grid legacy track,rail,bundle
 
 ## Le lift
 
-Chaque segment de lift est vendu avec les maillons de chaîne qui correspondent à sa longueur. Voir [Le lift](/drive/lift-hill).
+Les Lift-Segment A, B et C sont vendus chacun avec les maillons de chaîne qui correspondent à leur longueur. Le segment de freinage et le Lift-Segment-E ne viennent que dans les kits, sans chaîne. Voir [Le lift](/drive/lift-hill).
 
 ::grid legacy lift,catwalk
 
@@ -47,16 +47,18 @@ La boutique Legacy a renommé plusieurs pièces. La boutique Founders Edition et
 
 ::names
 
+Les trois segments de lift ne sont pas mis en correspondance avec ceux de la Founders Edition dans ce tableau.
+
 ## L'index du manuel
 
-La dernière planche du manuel du Legacy Kit dessine chaque pièce de la boîte avec sa quantité, sans son nom.
+La dernière planche du manuel du Legacy Kit dessine les pièces de la boîte avec leurs quantités, sans leurs noms. Les consoles et les liens de la passerelle du lift n'y figurent pas. C'est la seule planche qui compte la chaîne : 45 maillons à crochet et 150 maillons plats.
 
 ![Planche 43 : l'index du Legacy Kit, avec la quantité de chaque pièce](manual:legacy/43)
 
-La liste des pièces de chaque étape, avec noms et images, est sur la [fiche du Legacy Kit](/parts/kit-legacy-kit#steps).
+La liste des pièces de chaque étape, avec noms et images, est sur la [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Certaines quantités de l'index diffèrent de celles des cases des étapes : l'index compte 105 Joint-A et 35 Fundament, les étapes 95 et 38.
 
 :::note 610 pièces
-La couverture du manuel annonce 610 pièces. L'addition des cases « Required Components » des treize étapes donne 954 éléments, maillons de chaîne et vis compris. Le manuel ne dit pas ce que les 610 comptent.
+La couverture du manuel annonce 610 pièces. Le manuel ne dit pas ce que les 610 comptent.
 :::
 
 ## Commander
@@ -69,4 +71,4 @@ La couverture du manuel annonce 610 pièces. L'addition des cases « Required Co
 
 - Boutique officielle, collections Legacy Series Spare Parts (26 produits) et Legacy Series Shop, relevées le 27 décembre 2026.
 - Manuel du Legacy Kit, référence 140325, et les noms de ses fichiers de dessin.
-- Forum, Legacy Series : trou de support de 10 mm, rails et spine en ABS de 4 mm.
+- Forum, Legacy Series : trou de support de 10 mm, spine en tube ABS de 4 mm de diamètre extérieur.

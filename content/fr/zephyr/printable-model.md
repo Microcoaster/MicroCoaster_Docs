@@ -11,7 +11,7 @@ updated: 2026-12-27
 MicroCoaster propose un petit coaster à imprimer chez soi, gratuitement, sous forme de fichiers 3MF. Il a été conçu par Ben Jacobs Coaster Designs et MicroCoaster.
 
 :::note Ce n'est pas le kit Zephyr
-Ce modèle s'imprime d'un seul bloc. Il partage le nom de sa page de téléchargement avec le Zephyr, et il n'a rien à voir avec le kit Zephyr décrit sur la page [Zephyr](/zephyr/overview).
+Ce modèle s'imprime d'un seul bloc. Ce n'est pas le kit en briques décrit sur la page [Zephyr](/zephyr/overview). Ses fichiers portent le nom ZEPHYR.
 :::
 
 ## Les fichiers
@@ -20,14 +20,14 @@ Téléchargez-les depuis [la page officielle](https://microcoaster.com/pages/zep
 
 ### Base Contoured
 
-::model zprint-contour-pure | Pure | Buse de 0.4 mm | Supports plus épais sur herbe dégagée | 14.7 MB
-::model zprint-contour-forest | Forest | Buse de 0.4 mm | Supports plus épais, sapins et un chemin | 15.5 MB
-::model zprint-contour-fine | Fine | Buse de 0.2 mm | Supports fins sur herbe dégagée | 15.8 MB
+::model zprint-contour-pure | Pure | Buse de 0,4 mm | Supports plus épais sur herbe dégagée | 14,7 MB
+::model zprint-contour-forest | Forest | Buse de 0,4 mm | Supports plus épais, sapins et un chemin | 15,5 MB
+::model zprint-contour-fine | Fine | Buse de 0,2 mm | Supports fins sur herbe dégagée | 15,8 MB
 
 ### Base Round
 
-::model zprint-round-forest | Forest | Buse de 0.4 mm | Supports plus épais, sapins et chemins sinueux | 14.4 MB
-::model zprint-round-fine | Fine | Buse de 0.2 mm | Supports fins et terrain dégagé sans arbres | 13.6 MB
+::model zprint-round-forest | Forest | Buse de 0,4 mm | Supports plus épais, sapins et chemins sinueux | 14,4 MB
+::model zprint-round-fine | Fine | Buse de 0,2 mm | Supports fins et terrain dégagé sans arbres | 13,6 MB
 
 Choisissez le fichier qui correspond à la buse de votre imprimante. Les supports du coaster sont dessinés pour ce diamètre de buse.
 
@@ -39,4 +39,4 @@ Choisissez le fichier qui correspond à la buse de votre imprimante. Les support
 
 ## Puis-je imprimer un kit MicroCoaster ?
 
-Non. Les pièces des kits sont trop petites et trop détaillées pour une imprimante FDM personnelle, et les roues ne peuvent pas être imprimées. MicroCoaster produit ses pièces par SLS et par moulage par injection, et ne vend pas ses fichiers CAO.
+MicroCoaster produit ses pièces par SLS et par moulage par injection, et ne vend pas ses fichiers CAO. Des membres de la communauté ajoutent que les pièces des kits sont trop petites et trop détaillées pour une imprimante personnelle courante.

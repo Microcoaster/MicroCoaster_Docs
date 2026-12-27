@@ -7,11 +7,11 @@ photo: expansion
 updated: 2026-12-27
 ---
 
-Every expansion uses the same V-Track parts as the kits. Prices are in euros, read on the official shop on 27 December 2026. Several expansions were sold out on that date. Each one has its sheet in the [parts catalogue](/parts?group=expansion).
+Every expansion uses the same V-Track parts as the kits. Prices are in euros, read on the official shop on 27 December 2026. Several expansions were sold out on that date. Each section below links to the sheet of its product.
 
 ## Which one first?
 
-The team's advice for a first expansion is the Length Expansion. Length gives more to a layout than height: the lift of the Legacy Kit already brings enough speed, and one Length Expansion is about what a corkscrew takes.
+The team's advice for a first expansion is the Length Expansion, because the height of the lift already gives enough speed. In another answer the team said that one Length Expansion could be the equivalent of one corkscrew.
 
 ## Length Expansion
 
@@ -49,7 +49,7 @@ Setting it up: [Brake run](/drive/brake-run).
 
 ## Catwalk for the lift hill
 
-The catwalk of the lift is not in any kit. It is sold by number of lift segments: one for the Starter Kit, two for the Legacy Kit, three for the Legacy Plus Kit, four and five for layouts of your own, which the shop calls Creator-Mode.
+The catwalk of the lift is not in the standard contents of any kit. The first pre-orders, in spring 2025, could take it as their free bonus, chosen among the catwalk, the Length Expansion and the Height Expansion. It is sold by number of lift segments: one for the Starter Kit, two for the Legacy Kit, three for the Legacy Plus Kit, four and five for layouts of your own, which the shop calls Creator-Mode.
 
 Page: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
@@ -75,12 +75,12 @@ Page: [Track-Bridges](part:legacy-track-bridges).
 
 ::prices legacy-track-bridges
 
-A track bridge connects rails and spines between two track extensions. If you cut the rails in half, a gap forms between the segments, and the train loses speed on it. The bridge closes the gap.
+A track bridge connects rails and spines between two track extensions. If you cut the rails in half, a gap forms between the segments. The bridge is a rigid connector that fills the gap and keeps the rails stable. An owner adds that it avoids losing speed there.
 
 ## More coaches
 
-The train goes from one to five coaches. See [The train](/legacy/train).
+The train is sold with one, three, four or five coaches. See [The train](/legacy/train).
 
 ## Not released yet
 
-Launch, station and switch track add-ons for the Legacy Series have been announced and are not on sale. Their state is on the [Modules](/modules/overview) page.
+Launch, station and switch track add-ons for the Legacy Series have been announced and are not on sale. In December 2026 the team said again that it plans to release them.

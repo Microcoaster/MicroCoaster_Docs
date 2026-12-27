@@ -43,9 +43,7 @@ Le module ne gère aucune autre temporisation. S'il faut une pause entre deux bo
 | --- | --- |
 | ESP32, GPIO 18 | Grille du MOSFET canal N |
 | MOSFET, drain | Borne négative de la machine à fumée |
-| MOSFET, source | Masse |
-| Machine à fumée, borne positive | Sa propre alimentation |
-| Masse de l'ESP32, du MOSFET et de l'alimentation de la machine | Reliées entre elles |
+| Masse de l'ESP32, du MOSFET et de la machine | Reliées entre elles |
 
 L'ESP32 ne fournit aucune puissance à la machine. Il la commute seulement.
 
@@ -60,7 +58,7 @@ Le prototype a été conçu pour les launch coasters, pour se déclencher au mom
 Deux points empêchent le module de fonctionner avec la Web App telle qu'elle est aujourd'hui :
 
 - ses messages n'ont pas la forme utilisée par les autres modules. La spécification utilise un champ `cmd`, alors que le serveur envoie un `type` et un `data.command`. Voir [Protocole](/firmware/protocol#commandes-de-chaque-module) ;
-- le formulaire qui ajoute un module à un compte n'accepte que les ID finissant par `ST` ou `AP`.
+- à l'ajout d'un module à un compte, le serveur n'accepte que les ID finissant par `ST` ou `AP`.
 
 ## Utilisation
 
@@ -91,11 +89,11 @@ Réponses :
 
 ### Dans la Web App
 
-L'interface a déjà les commandes d'une machine à fumée : un indicateur Heater Ready, un réglage de durée et un bouton Smoke. Une étape de fumée peut être placée dans une [timeline](/app/timelines), par exemple au moment d'un lancement.
+La Web App 0.1.0 ne contient que des libellés pour une machine à fumée (Heater Ready, Duration, Smoke) et un type Smoke Machine reconnu par le suffixe d'ID `SM`. Aucune commande n'est affichée, et les [timelines](/app/timelines) n'ont aucune action de fumée.
 
 ### Compiler le firmware
 
-Le dépôt se compile avec PlatformIO comme les autres modules : voir [Compilation et téléversement](/firmware/flashing). Il ne contient aujourd'hui que le fichier de réglages.
+Le dépôt ne se compile pas encore : il n'a ni `platformio.ini` ni code source. Il contient la documentation, le changelog, la licence et `include/config.h`. Son README annonce PlatformIO pour le futur firmware : voir [Compilation et téléversement](/firmware/flashing).
 
 ## Problèmes courants
 
@@ -108,6 +106,6 @@ Aucun firmware ne tourne encore, donc aucune panne n'a été signalée. La spéc
 
 ## Sources
 
-- Dépôt `Smoke-Machine`, README et `include/config.h`, version 0.1.0-alpha : câblage, états, limite, commandes.
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les commandes de l'interface et les ID de module acceptés.
-- Forum MicroCoaster, section Effets, septembre 2025 : le prototype de fumée qui fonctionne, fait pour les launch coasters.
+- Dépôt `Smoke-Machine`, README, `docs/schemas/cablage.png` et `include/config.h`, version 0.1.0-alpha : câblage, états, limite, commandes.
+- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les libellés, les types de module et les ID de module acceptés.
+- Discord MicroCoaster, salon open-discussion, 6 septembre 2025 (repris dans le forum, section Effets) : le prototype de fumée qui fonctionne, fait pour les launch coasters.

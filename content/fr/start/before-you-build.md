@@ -7,12 +7,13 @@ updated: 2026-12-27
 
 ## Le temps
 
-Un Legacy Kit demande six à huit heures de montage. Un premier montage s'étale souvent sur plusieurs petites séances. Le train seul, quand il est livré en pièces détachées, demande environ trente minutes.
+Des propriétaires de la Founders Edition, qui l'avaient déjà montée, disent mettre six à huit heures pour un nouveau montage. L'un d'eux dit que son premier montage lui a pris une semaine, quelques heures à la fois. Le fabricant compte environ trente minutes pour assembler un train.
 
 ## La place
 
-- Une table de 66 × 122 cm (26 × 48 in) accueille un circuit de départ. Prévoyez plus de longueur pour le circuit du Legacy Kit.
-- Pour un circuit compact de votre création avec des éléments entrelacés, 1 m x 0.5 m à 1.5 m x 0.5 m suffisent. Cela dépend de votre expérience : montez d'abord le circuit du manuel.
+- Le circuit du Starter Kit mesure 80 × 30 cm, celui du Legacy Kit 150 × 65 cm.
+- Un propriétaire utilise une table de 66 × 122 cm (26 × 48 in) et conseille plus long pour le Legacy Kit. Le circuit du Legacy Kit est plus long que cette table.
+- Pour un circuit compact de votre création avec des éléments entrelacés, 1 m x 0,5 m à 1,5 m x 0,5 m suffisent. Cela dépend de votre expérience : montez d'abord le circuit du manuel.
 - Une table que vous pouvez laisser en place, c'est un vrai plus. Les remontages usent les rails et la spine.
 
 ## Les outils
@@ -25,7 +26,7 @@ Dans la boîte :
 À avoir à portée de main :
 
 - un très petit tournevis plat, du type utilisé pour les lunettes, pour ouvrir les maillons ;
-- une pince de modélisme pour le train ;
+- des brucelles (pince fine de modélisme) pour le train ;
 - de la colle cyanoacrylate (super glue) pour les garde-corps des passerelles. Elle n'est pas dans la boîte. Une goutte d'environ 1 mm par poteau de barrière suffit ;
 - du papier de verre fin pour un joint trop serré ;
 - du ruban isolant pour un joint trop lâche ;
@@ -42,12 +43,12 @@ Un tournevis électrique de précision avec un jeu d'embouts facilite les longue
 | Boulon M3x10 avec écrou | Joints |
 
 :::warning Les M2x4 et les M2x5 se ressemblent
-Triez-les avant de commencer. Les segments du lift prennent les M2x4. C'est la première chose que l'équipe vérifie quand un train cale ou que des wagons se détachent sur le lift.
+Triez-les avant de commencer. Les segments du lift prennent les M2x4. Quand un propriétaire a signalé des wagons qui se détachaient sur le lift, l'équipe a d'abord demandé si les segments du lift avaient bien les M2x4.
 :::
 
 ## L'alimentation
 
-Le bloc du lift fonctionne avec une cellule lithium 18650, 3.7 V, ou avec un câble USB-C. La cellule n'est pas fournie. Voir [Batteries et alimentation](/drive/batteries).
+Le bloc du lift fonctionne avec un accu lithium 18650, 3,7 V, ou avec un câble USB-C. L'accu n'est pas fourni. Voir [Batteries et alimentation](/drive/batteries).
 
 ## Pendant le montage
 

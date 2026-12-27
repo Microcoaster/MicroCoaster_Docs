@@ -8,6 +8,10 @@ updated: 2026-12-27
 
 This page describes the link as it is written in the Web App 0.1.0 and in the firmware of the Switch Track 2.0.0 and of the audio module 0.0.0.
 
+:::warning Switch Track 2.0.0 does not answer the ping
+The firmware of the `Switch-Track` repository and the LED test bench `ESP-32-led` have no `ping` handling. The Web App 0.1.0 sends a `ping` every 6 s after the identification and closes the link when no `pong` comes within 2 s. As they are, both go online and offline in a loop, and the 30 s heartbeat is never reached. The audio module 0.0.0 and the copy `esp/switch-track.cpp` kept in the Web App repository answer the `ping`.
+:::
+
 ## Two channels
 
 The server talks to two kinds of clients and uses one channel for each.
@@ -76,13 +80,13 @@ The server sends a command.
 }
 ```
 
-The module answers with a `command_response` that repeats the command and gives a `status`: `success`, `error` or `unknown_command`. The Switch Track adds its `position`, the audio module adds a `message`.
+The module answers with a `command_response` that repeats the command and gives a `status`: `success`, `error` or `unknown_command`. The Switch Track adds its `position`, the audio module adds a `message`. Only the audio module uses `error`.
 
 ## Commands of each module
 
 | Module | Commands | Sheet |
 | --- | --- | --- |
-| Switch Track 2.0.0 | `switch_left`, `switch_right`, `get_position` | [Switch Track](/modules/switch-track#commands) |
+| Switch Track 2.0.0 | `switch_left`, `switch_right`, `get_position`, and the aliases `left`, `switch_to_A`, `right`, `switch_to_B` | [Switch Track](/modules/switch-track#commands) |
 | Audio module 0.0.0 | `audio_list_request`, `audio_play`, `audio_pause`, `audio_stop`, `audio_volume` | [Audio Module](/modules/audio-module#commands) |
 | Lift hill 0.1.0 | Not defined yet | [Lift hill](/drive/smart-lift-hill) |
 | Launch Track 0.1.0 | Not defined yet | [Launch Track](/drive/launch-track) |
@@ -100,7 +104,7 @@ Its specification puts the order in a `cmd` field and answers with `ok` and `sta
 | `command_response` | After each command | Command, status, and position or message |
 | `telemetry` | Every 10 s | Uptime, state, `status: "operational"` |
 | `heartbeat` | Every 30 s on the switch, every 60 s on the audio module | Uptime, state, Wi-Fi signal, free memory |
-| `pong` | In answer to a `ping` | The timestamp of the ping |
+| `pong` | In answer to a `ping`. Not sent by the Switch Track 2.0.0 | The timestamp of the ping |
 | `audio_list_response` | On request, audio module | The files of the card |
 | `audio_status_update`, `audio_volume_update` | When the state changes, audio module | Playing, paused, stopped, current file, volume |
 
@@ -123,9 +127,12 @@ The firmware also knows how to read an `error` message from the server. No such 
 | `Missing credentials` | No ID or no secret |
 | `Authentication failed` | Unknown ID or wrong secret |
 | `Not authenticated` | A message sent before the identification |
-| `Module ID mismatch` | A message carrying another ID than the authenticated one |
+| `Module ID mismatch - security violation` | A message carrying another ID than the authenticated one |
 | `Invalid JSON` | A message that is not valid JSON |
 | `New session` | The same module has connected again |
+| `Server error`, code 1011 | An error on the server during the identification |
+
+A link dropped for an unanswered `ping`, a TCP silence or a missed WebSocket ping is closed with no reason text.
 
 ## Encryption
 
@@ -136,9 +143,9 @@ The `SERVER_USE_SSL` setting chooses between `ws` and `wss`.
 
 ## Your own integration
 
-The team has said you may write your own interface or your own firmware next to the MicroCoaster system, and that the boards will give access to the inputs, the outputs and the serial port of the ESP32.
+A team member said on Discord on 1 November 2025 that you may write your own interface or run your own firmware on the ESP32, while the software and the firmware of MicroCoaster stay proprietary, and that the boards will give access to the inputs, the outputs and the serial port of the ESP32.
 
-To test without hardware, the Web App repository has a simulator of a switch, `sim/sim-switch-track.cjs`. It follows the whole exchange above, ping included.
+To test without hardware, the Web App repository has a simulator of a switch, `sim/sim-switch-track.cjs`. It identifies itself, answers `ping` and accepts `switch_left` and `switch_right`. Its replies and its intervals differ from the firmware: telemetry set to every 5 s, reconnection after 3 s, a `command_response` with `success` and `duration` and no `status`, a `command_error` type for an unknown order, and `toggle`, `get_status` and `reset` in place of `get_position`.
 
 ## Running the server yourself
 
@@ -157,7 +164,7 @@ Fill in `.env`, create the database with the SQL files of the `sql/` folder, the
 npm start
 ```
 
-Read the `LICENCE` file of the repository first: the Web App is published as readable source under a proprietary licence.
+Read the `LICENCE` file of the repository first: the Web App is published as readable source under a proprietary licence. It lets the public read and study the code and report bugs. It forbids copying it, modifying it, reusing it in other projects and running it in production. This section is for the team.
 
 ## Common problems
 
@@ -165,14 +172,15 @@ Read the `LICENCE` file of the repository first: the Web App is published as rea
 | --- | --- | --- |
 | The link closes about 10 s after it opens | The module never identified itself | Check that `module_identify` is sent as soon as the WebSocket opens |
 | `Authentication failed` | Unknown ID or wrong secret | Check `MC_MODULE_ID` and `MC_MODULE_PASSWORD` in `include/env.h` |
-| The module goes online and offline in a loop | It does not answer `ping` within 2 s | Answer each `ping` with a `pong` carrying the same timestamp |
+| The module goes online and offline in a loop | It does not answer `ping` within 2 s. This is the case of the Switch Track 2.0.0 and of the LED test bench as they are | Answer each `ping` with a `pong` carrying the same timestamp |
 | Orders are refused by the module | The module has not received `connected` yet | Wait for the identification, then send the order again |
 | Nothing connects at all | Wrong address, port or `ws` against `wss` | Check `server_host`, `server_port` and `SERVER_USE_SSL` |
 
 ## Sources
 
 - `MicroCoasterWebApp` repository, version 0.1.0, `websocket/esp-server.js`: identification, checks, ping, delays, closing causes. `sim/sim-switch-track.cjs`: the simulator.
-- `Switch-Track` repository, `src/main.cpp`, version 2.0.0: messages, intervals, encryption setting.
+- `Switch-Track` repository, `src/main.cpp`, version 2.0.0: messages, intervals, encryption setting. `ESP-32-led` repository, `src/main.cpp`: no `ping` handling.
 - `Module-Audio` repository, `src/main.cpp`, version 0.0.0: audio messages and commands.
 - `Smoke-Machine` repository, README, version 0.1.0-alpha: its own message shape.
-- MicroCoaster forum, November 2025: the right to write your own integration.
+- MicroCoaster Discord, open-discussion channel, message of a team member of 1 November 2025 (taken up in the forum): the right to write your own integration.
+- `LICENCE` file of the repositories: what the public may and may not do with the code.
