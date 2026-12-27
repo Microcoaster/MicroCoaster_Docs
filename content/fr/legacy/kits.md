@@ -74,7 +74,7 @@ La passerelle de la zone de freinage est dans la boîte. Celle du lift est vendu
 
 Dans cette vidéo, Tom précise que la boîte n'était pas complète : il y manquait notamment les rails.
 
-Les pièces étape par étape : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Le montage : [Manuel, partie 1](/legacy/manual-structure).
+Les pièces étape par étape : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Le montage : [le manuel](/legacy/manual).
 
 ### Legacy Plus Kit
 

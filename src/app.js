@@ -137,7 +137,7 @@ function create() {
     // Où aller depuis une page sans résultat : la phrase courte vient des libellés (search.go), comme le titre s'il en a un
     // plus court que celui de la page.
     const SHORTCUTS = [
-      ['legacy/manual-structure', 'train-track', 'manual'],
+      ['legacy/manual', 'train-track', 'manual'],
       ['help/troubleshooting', 'wrench', 'troubleshooting'],
       ['help/support', 'shield-check', 'support'],
     ];
@@ -286,6 +286,9 @@ function create() {
     const lang = langOf(req);
     res.render('home', { ...locals(req, lang, ''), description: lookup(lang, 'site.description') });
   });
+
+  // Le manuel tenait sur trois pages : leurs anciennes adresses mènent au manuel entier.
+  app.get(`${langPath}/legacy/manual-:part(structure|track|chain)`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/legacy/manual`));
 
   app.get(`${langPath}/:section/:page`, (req, res, next) => {
     const lang = langOf(req);

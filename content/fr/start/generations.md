@@ -40,7 +40,7 @@ Fiches : [Collectors Edition](part:collector-edition) et [Collectors Edition wit
 
 La deuxième génération, présentée en mars 2025. Elle utilise le système V-Track à environ 1:78, avec un écartement de voie de 18.42 mm, entre H0 et S. Le train est moulé par injection. Si la page de sommaire de votre manuel indique « V-Track-System ~1:78 », vous avez un kit Legacy.
 
-Aller aux [kits Legacy Series](/legacy/kits) ou directement au [manuel de montage](/legacy/manual-structure).
+Aller aux [kits Legacy Series](/legacy/kits) ou directement au [manuel de montage](/legacy/manual).
 
 ::gallery kit-legacy-kit 1,2,3
 

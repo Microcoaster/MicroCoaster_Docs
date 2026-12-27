@@ -65,7 +65,7 @@ Fiche : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
 ::prices legacy-lift-catwalk
 
-Elle comprend une plateforme avec garde-corps pour le sommet, des marches pour le début de la pente, et de longues marches le long du lift. Sa pose est [l'étape 13 du manuel](/legacy/manual-chain#13-installer-la-passerelle-du-lift).
+Elle comprend une plateforme avec garde-corps pour le sommet, des marches pour le début de la pente, et de longues marches le long du lift. Sa pose est [l'étape 13 du manuel](/legacy/manual#13-installer-la-passerelle-du-lift).
 
 ## Les lots de voie
 

@@ -32,7 +32,7 @@ Il n'y a rien à câbler. Les pièces, chacune avec sa fiche dans le catalogue :
 - le segment installé à l'étape 5 du manuel du Legacy Kit : [Brake-Run segment](part:legacy-brake-run-segment) ;
 - l'extension vendue seule, avec ses supports : [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-La spine ne traverse pas la zone de freinage. Elle est coupée à son entrée : voir [les étapes de voie du manuel](/legacy/manual-track).
+La spine ne traverse pas la zone de freinage. Elle est coupée à son entrée : voir [les étapes de voie du manuel](/legacy/manual).
 
 ## Compatibilité et variantes
 

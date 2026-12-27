@@ -39,7 +39,7 @@ Ses pièces, chacune avec sa fiche dans le catalogue :
 - une petite équerre listée avec les segments du lift dans le manuel : [Lift end bracket](part:legacy-lift-top) ;
 - la passerelle en option : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-La pose de la chaîne est l'[étape 12 du manuel](/legacy/manual-chain).
+La pose de la chaîne est l'[étape 12 du manuel](/legacy/manual).
 
 ## Compatibilité et variantes
 

@@ -32,7 +32,7 @@ There is nothing to wire. The parts, each with its sheet in the catalogue:
 - the segment installed in step 5 of the Legacy Kit manual: [Brake-Run segment](part:legacy-brake-run-segment);
 - the add-on sold on its own, with its supports: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-The spine does not pass through the brake run. It is cut at its entrance: see [the track steps of the manual](/legacy/manual-track).
+The spine does not pass through the brake run. It is cut at its entrance: see [the track steps of the manual](/legacy/manual).
 
 ## Compatibility and variants
 

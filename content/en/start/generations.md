@@ -40,7 +40,7 @@ Pages: [Collectors Edition](part:collector-edition) and [Collectors Edition with
 
 The second generation, presented in March 2025. It uses the V-Track system at about 1:78, with a track gauge of 18.42 mm, between H0 and S. The train is injection moulded. If your manual says "V-Track-System ~1:78" on its contents page, you have a Legacy kit.
 
-Go to [Legacy Series kits](/legacy/kits) or straight to the [assembly manual](/legacy/manual-structure).
+Go to [Legacy Series kits](/legacy/kits) or straight to the [assembly manual](/legacy/manual).
 
 ::gallery kit-legacy-kit 1,2,3
 

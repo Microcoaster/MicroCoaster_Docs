@@ -74,7 +74,7 @@ The brake run catwalk is in the box. The catwalk of the lift hill is sold separa
 
 In this video Tom points out that the box was not complete: the rails, for one, were missing.
 
-Parts step by step: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Assembly: [Manual, part 1](/legacy/manual-structure).
+Parts step by step: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Assembly: [the manual](/legacy/manual).
 
 ### Legacy Plus Kit
 

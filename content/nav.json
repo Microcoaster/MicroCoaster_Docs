@@ -2,7 +2,7 @@
   { "id": "start", "icon": "book-open", "title": { "en": "Start here", "fr": "Pour commencer" },
     "pages": ["start/generations", "start/before-you-build"] },
   { "id": "legacy", "icon": "train-track", "title": { "en": "Legacy Series", "fr": "Legacy Series" },
-    "pages": ["legacy/kits", "legacy/manual-structure", "legacy/manual-track", "legacy/manual-chain", "legacy/parts", "legacy/train", "legacy/expansions", "legacy/tips"] },
+    "pages": ["legacy/kits", "legacy/manual", "legacy/parts", "legacy/train", "legacy/expansions", "legacy/tips"] },
   { "id": "founders", "icon": "package", "title": { "en": "Founders Edition", "fr": "Founders Edition" },
     "pages": ["founders/overview"] },
   { "id": "zephyr", "icon": "box", "title": { "en": "Zephyr", "fr": "Zephyr" },

@@ -11,12 +11,12 @@
           <%- icon('search') %><input type="search" name="q" placeholder="<%= t('search.placeholder') %>" aria-label="<%= t('nav.search') %>" maxlength="100"><button class="btn"><span><%= t('nav.search') %></span><%- icon('arrow-right') %></button>
         </form>
         <div class="hero-actions">
-          <a class="btn btn-lg" href="<%= url('legacy/manual-structure') %>"><%= t('home.cta') %><%- icon('arrow-right') %></a>
+          <a class="btn btn-lg" href="<%= url('legacy/manual') %>"><%= t('home.cta') %><%- icon('arrow-right') %></a>
           <a class="btn btn-ghost btn-lg" href="<%= url('start/generations') %>"><%= t('home.cta2') %></a>
         </div>
       </div>
     </div>
-    <a class="hero-photo" href="<%= url('legacy/manual-structure') %>">
+    <a class="hero-photo" href="<%= url('legacy/manual') %>">
       <%- photo('legacy-loop', { sizes: '(max-width: 960px) 100vw, 640px', lazy: false }) %>
       <span class="tag"><b>Legacy Kit</b><span><%= t('home.hero_tag') %></span></span>
     </a>

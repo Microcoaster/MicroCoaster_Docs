@@ -39,7 +39,7 @@ Its parts, each with its sheet in the catalogue:
 - a small bracket listed with the lift segments in the manual: [Lift end bracket](part:legacy-lift-top);
 - the optional catwalk: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-Fitting the chain is [step 12 of the manual](/legacy/manual-chain).
+Fitting the chain is [step 12 of the manual](/legacy/manual).
 
 ## Compatibility and variants
 
