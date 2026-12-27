@@ -936,3 +936,43 @@ kbd {
     padding: 0 9px;
   }
 }
+
+/* ---------- Barre de défilement : comme sur le forum ----------
+   Celle de la page est noire, dans la continuité de la barre du haut.
+   Les autres (blocs de code, tableaux) prennent le fond du site. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #5a5d63 var(--header);
+}
+@supports selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--bg);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 24%, var(--bg));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--header);
+  }
+  html::-webkit-scrollbar-thumb {
+    border-color: var(--header);
+    background: #5a5d63;
+  }
+  html::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
