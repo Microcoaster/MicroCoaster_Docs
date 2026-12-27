@@ -228,13 +228,6 @@
     <nav class="pager"><a class="pager-prev" href="<%= url('parts') %>"><%- icon('arrow-left') %><span><small><%= t('parts.nav') %></small><b><%= t('parts.back') %></b></span></a></nav>
   </main>
 
-  <aside class="toc" aria-label="<%= t('nav.on_this_page') %>">
-    <p class="toc-title"><%= t('nav.on_this_page') %></p>
-    <ul data-toc>
-      <% toc.forEach((h) => { %><li class="toc-<%= h.level %>"><a href="#<%= h.id %>"><%= h.text %></a></li><% }) %>
-    </ul>
-  </aside>
-  <%- include('partials/footer') %>
 </div>
 <dialog class="zoom" data-zoom-box><img alt=""></dialog>
-<%- include('partials/foot', { footerInside: true }) %>
+<%- include('partials/foot') %>

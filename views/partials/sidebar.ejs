@@ -1,6 +1,6 @@
 <aside class="side" id="side" data-side>
-  <nav class="side-in" aria-label="<%= t('nav.docs') %>">
-    <p class="side-head"><%= t('nav.docs') %><button class="side-close" type="button" data-nav-close aria-label="<%= t('site.close') %>"><%- icon('x') %></button></p>
+  <nav class="side-in" aria-label="<%= t('nav.contents') %>">
+    <p class="side-head"><%= t('nav.contents') %><button class="side-close" type="button" data-nav-close aria-label="<%= t('site.close') %>"><%- icon('x') %></button></p>
     <% sections.forEach((section) => { %>
       <div class="side-group">
         <p class="side-title"><%- icon(section.icon) %><span><%= section.title %></span></p>
@@ -19,3 +19,16 @@
   </nav>
 </aside>
 <div class="side-veil" data-nav-close hidden></div>
+<% const here = (p) => slug === p.slug || (p.slug === 'parts' && slug.startsWith('parts/')); const current = sections.find((s) => s.pages.some(here)); %>
+<nav class="local" aria-label="<%= current ? current.title : t('nav.docs') %>">
+  <div class="local-in">
+    <button class="local-all" type="button" data-nav-toggle aria-expanded="false" aria-controls="side"><%- icon('menu') %><span><%= t('nav.all_topics') %></span></button>
+    <% if (current) { %>
+      <ul class="local-tabs">
+        <% current.pages.forEach((p) => { const on = here(p); %>
+          <li><a href="<%= url(p.slug) %>" class="<%= on ? 'on' : '' %>"<%- on ? ' aria-current="page"' : '' %>><%= p.nav %></a></li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</nav>

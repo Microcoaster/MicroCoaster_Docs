@@ -30,6 +30,14 @@
       <% if (page.fallback) { %><p class="callout callout-note"><%= t('doc.fallback') %></p><% } %>
       <% if (page.photo && page.photo.startsWith('cat:')) { %><div class="doc-photo<%= photoFrame(page.photo) %>"><img src="/img/catalogue/<%= page.photo.slice(4) %>.webp" alt="" width="1600" height="1600"></div><% } else if (page.photo) { %><div class="doc-photo<%= photoFrame(page.photo) %>"><%- photo(page.photo, { sizes: '(max-width: 900px) 117vw, 880px', lazy: false }) %></div><% } %>
 
+      <% const heads = page.toc.filter((h) => h.level === 2); if (heads.length > 2) { %>
+        <nav class="intoc" aria-label="<%= t('nav.on_this_page') %>">
+          <p class="intoc-title"><%= t('nav.on_this_page') %></p>
+          <ol>
+            <% heads.forEach((h) => { %><li><a href="#<%= h.id %>"><span><%= h.text %></span><%- icon('arrow-down') %></a></li><% }) %>
+          </ol>
+        </nav>
+      <% } %>
       <div class="prose<%= page.even ? ' prose-even' : '' %>">
         <%- page.html %>
       </div>
@@ -71,15 +79,6 @@
     </nav>
   </main>
 
-  <aside class="toc" aria-label="<%= t('nav.on_this_page') %>">
-    <% if (page.toc.length > 1) { %>
-      <p class="toc-title"><%= t('nav.on_this_page') %></p>
-      <ul data-toc>
-        <% page.toc.forEach((h) => { %><li class="toc-<%= h.level %>"><a href="#<%= h.id %>"><%= h.text %></a></li><% }) %>
-      </ul>
-    <% } %>
-  </aside>
-  <%- include('partials/footer') %>
 </div>
 <dialog class="zoom" data-zoom-box><img alt=""></dialog>
-<%- include('partials/foot', { footerInside: true }) %>
+<%- include('partials/foot') %>

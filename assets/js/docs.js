@@ -58,25 +58,28 @@
   }
 
   /* Navigation latérale sur mobile : le focus entre dans le tiroir, et la page derrière ne répond plus */
-  var toggle = $('[data-nav-toggle]');
+  var toggles = $$('[data-nav-toggle]');
+  var toggle = toggles[0];
+  var opener = null;
   function setNav(open) {
     body.classList.toggle('nav-open', open);
-    if (toggle) toggle.setAttribute('aria-expanded', String(open));
+    toggles.forEach(function (el) {
+      el.setAttribute('aria-expanded', String(open));
+    });
     var veil = $('.side-veil');
     if (veil) veil.hidden = !open;
-    $$('main, .footer').forEach(function (el) {
+    $$('main, .footer, .local, .toc').forEach(function (el) {
       el.inert = open;
     });
-    var target = open ? $('.side-close') : toggle;
+    var target = open ? $('.side-close') : opener || toggle;
     if (target) target.focus({ preventScroll: true });
   }
   if (toggle) {
-    // Écran élargi, tiroir ouvert : la colonne redevient normale et la page répond de nouveau.
-    window.matchMedia('(min-width: 901px)').addEventListener('change', function (event) {
-      if (event.matches && body.classList.contains('nav-open')) setNav(false);
-    });
-    toggle.addEventListener('click', function () {
-      setNav(!body.classList.contains('nav-open'));
+    toggles.forEach(function (el) {
+      el.addEventListener('click', function () {
+        opener = el;
+        setNav(!body.classList.contains('nav-open'));
+      });
     });
     $$('[data-nav-close]').forEach(function (el) {
       el.addEventListener('click', function () {
@@ -84,26 +87,6 @@
       });
     });
   }
-  // La page active reste visible dans la colonne, sans faire défiler la page.
-  var side = $('[data-side]');
-  var active = side && $('a.on', side);
-  if (active && active.offsetTop + active.offsetHeight > side.clientHeight - 48) {
-    // La colonne s'ouvre sur un début de rubrique : le plus proche qui garde la page active vers le milieu.
-    var middle = active.offsetTop - side.clientHeight / 2;
-    var end = side.scrollHeight - side.clientHeight;
-    var starts = $$('.side-group', side)
-      .map(function (group) {
-        return group.offsetTop - 24;
-      })
-      .filter(function (y) {
-        return y <= end && y <= active.offsetTop - 24 && y + side.clientHeight >= active.offsetTop + active.offsetHeight + 24;
-      })
-      .sort(function (a, b) {
-        return Math.abs(a - middle) - Math.abs(b - middle);
-      });
-    side.scrollTop = starts.length ? starts[0] : middle;
-  }
-
   /* Copie des blocs de code */
   $$('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -164,19 +147,31 @@
   });
 
   /* Sommaire : le titre en cours de lecture est marqué */
-  var tocLinks = $$('[data-toc] a');
-  if (tocLinks.length && 'IntersectionObserver' in window) {
+  var tocLists = $$('[data-toc]').map(function (list) {
+    var links = $$('a', list);
+    return {
+      links: links,
+      ids: links.map(function (a) {
+        return decodeURIComponent(a.hash.slice(1));
+      }),
+    };
+  });
+  if (tocLists.length && 'IntersectionObserver' in window) {
     var heads = $$('.prose h2[id], .prose h3[id]');
     var mark = function () {
-      var current = heads[0];
-      for (var i = 0; i < heads.length; i++) {
-        if (heads[i].getBoundingClientRect().top < topbar.offsetHeight + 80) current = heads[i];
-      }
-      tocLinks.forEach(function (a) {
-        var on = Boolean(current) && decodeURIComponent(a.hash.slice(1)) === current.id;
-        a.classList.toggle('on', on);
-        if (on) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
+      var line = topbar.offsetHeight + 80;
+      tocLists.forEach(function (list) {
+        // Chaque liste marque le dernier titre passé parmi ceux qu'elle affiche.
+        var current = list.ids[0];
+        heads.forEach(function (head) {
+          if (list.ids.indexOf(head.id) >= 0 && head.getBoundingClientRect().top < line) current = head.id;
+        });
+        list.links.forEach(function (a, i) {
+          var on = list.ids[i] === current;
+          a.classList.toggle('on', on);
+          if (on) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
       });
     };
     var ticking = false;
