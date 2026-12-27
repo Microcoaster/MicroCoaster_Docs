@@ -122,7 +122,7 @@ function create() {
     // Le catalogue des pièces n'est pas du Markdown : sa rubrique est ajoutée ici.
     sections.splice(1, 0, {
       id: 'parts',
-      icon: 'shapes',
+      icon: 'puzzle',
       title: t('parts.nav'),
       short: t('parts.nav'),
       pages: [
@@ -142,7 +142,7 @@ function create() {
       ['help/support', 'shield-check', 'support'],
     ];
     const shortcuts = [
-      { slug: 'parts', icon: 'shapes', title: t('parts.nav'), text: t('search.go.parts') },
+      { slug: 'parts', icon: 'puzzle', title: t('parts.nav'), text: t('search.go.parts') },
       ...SHORTCUTS.filter(([s]) => data.pages.has(s) && (req.team || !data.pages.get(s).team)).map(([s, icon, key]) => ({ slug: s, icon, title: lookup(lang, `search.go.${key}_title`) || data.pages.get(s).title, text: t(`search.go.${key}`) })),
     ];
     return {
