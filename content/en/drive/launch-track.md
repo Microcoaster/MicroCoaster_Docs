@@ -3,6 +3,7 @@ title: Launch Track
 description: The launch module of MicroCoaster, driven by a toothed belt. How it works, the pins and settings of its firmware skeleton, its planned speed profile and where the project stands.
 forum: propulsion
 status: prototype
+access: team
 photo: t-launch
 updated: 2026-12-27
 ---

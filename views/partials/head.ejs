@@ -41,8 +41,8 @@
     <nav class="mainnav" aria-label="<%= t('nav.sections') %>">
       <a href="<%= url('start/generations') %>" <%- /^(start|legacy|founders|zephyr)\//.test(slug) ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.products') %></span></a>
       <a href="<%= url('parts') %>" <%- slug.startsWith('parts') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.catalogue') %></span></a>
-      <a href="<%= url('modules/overview') %>" <%- /^(modules|drive|firmware)\//.test(slug) ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.modules') %></span></a>
-      <a href="<%= url('app/getting-started') %>" <%- slug.startsWith('app/') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.app') %></span></a>
+      <% if (has('modules/overview')) { %><a href="<%= url('modules/overview') %>" <%- /^(modules|drive|firmware)\//.test(slug) ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.modules') %></span></a><% } %>
+      <% if (has('app/getting-started')) { %><a href="<%= url('app/getting-started') %>" <%- slug.startsWith('app/') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.app') %></span></a><% } %>
       <a href="<%= url('help/troubleshooting') %>" <%- slug.startsWith('help/') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.help') %></span></a>
     </nav>
 
@@ -53,6 +53,7 @@
     </form>
 
     <div class="topbar-end">
+      <% if (team) { %><a class="teamtag" href="<%= url('team') %>"><%- icon('lock-open') %><span><%= t('team.badge') %></span></a><% } %>
       <a class="iconbtn show-s" href="<%= url('search') %>" aria-label="<%= t('nav.search') %>"><%- icon('search') %></a>
       <button class="iconbtn" type="button" data-theme-toggle aria-label="<%= t('site.theme') %>" title="<%= t('site.theme') %>">
         <%- icon('sun', 'when-dark') %><%- icon('moon', 'when-light') %>

@@ -9,6 +9,7 @@ const compression = require('compression');
 const content = require('./content');
 const view = require('./view');
 const catalogue = require('./catalogue');
+const team = require('./team');
 const { typo, deep } = require('./typo');
 
 const root = path.join(__dirname, '..');
@@ -90,6 +91,12 @@ function create() {
     next();
   });
   app.use(compression());
+  // L'équipe connectée voit les pages internes : ses réponses ne sont jamais mises en cache par un intermédiaire.
+  app.use((req, res, next) => {
+    req.team = team.signedIn(req);
+    if (req.team) res.set('Cache-Control', 'private, no-store');
+    next();
+  });
   app.use(
     express.static(assetsDir, {
       index: false,
@@ -110,7 +117,7 @@ function create() {
       icon: section.icon,
       title: section.title[lang],
       short: (SHORT[section.id] || section.title)[lang],
-      pages: section.pages.filter((s) => data.pages.has(s)).map((s) => data.pages.get(s)),
+      pages: section.pages.filter((s) => data.pages.has(s)).map((s) => data.pages.get(s)).filter((p) => req.team || !p.team),
     })).filter((section) => section.pages.length);
     // Le catalogue des pièces n'est pas du Markdown : sa rubrique est ajoutée ici.
     sections.splice(1, 0, {
@@ -136,7 +143,7 @@ function create() {
     ];
     const shortcuts = [
       { slug: 'parts', icon: 'shapes', title: t('parts.nav'), text: t('search.go.parts') },
-      ...SHORTCUTS.filter(([s]) => data.pages.has(s)).map(([s, icon, key]) => ({ slug: s, icon, title: lookup(lang, `search.go.${key}_title`) || data.pages.get(s).title, text: t(`search.go.${key}`) })),
+      ...SHORTCUTS.filter(([s]) => data.pages.has(s) && (req.team || !data.pages.get(s).team)).map(([s, icon, key]) => ({ slug: s, icon, title: lookup(lang, `search.go.${key}_title`) || data.pages.get(s).title, text: t(`search.go.${key}`) })),
     ];
     return {
       lang,
@@ -162,6 +169,8 @@ function create() {
       when: (iso) => typo(lang, catalogue.when(lang, iso)),
       day: (iso) => typo(lang, new Date(`${iso}T12:00:00Z`).toLocaleDateString(catalogue.locale(lang), { day: 'numeric', month: 'long', year: 'numeric' })),
       slug: slug || '',
+      team: req.team,
+      has: (s) => data.pages.has(s) && (req.team || !data.pages.get(s).team),
       origin: (process.env.PUBLIC_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, ''),
       title: '',
       description: '',
@@ -169,11 +178,42 @@ function create() {
     };
   }
 
+
   const langOf = (req) => (LANGS.includes(req.params.lang) ? req.params.lang : DEFAULT_LANG);
   const langPath = `/:lang(${LANGS.filter((l) => l !== DEFAULT_LANG).join('|')})?`;
 
+  /** L'index de recherche, sans les pages internes pour le public. */
+  const indexFor = (req, lang) => (req.team ? current()[lang].index : current()[lang].index.filter((entry) => !entry.team));
+
+  /* Connexion de l'équipe : un mot de passe, un cookie signé. */
+  const form = express.urlencoded({ extended: false, limit: '2kb' });
+  const secure = (req) => production || req.secure;
+  const teamPage = (req, res, state, status = 200) => {
+    const lang = langOf(req);
+    res.set('Cache-Control', 'private, no-store');
+    res.status(status).render('team', { ...locals(req, lang, 'team'), title: lookup(lang, 'team.title'), state, enabled: team.enabled() });
+  };
+  app.get(`${langPath}/team`, (req, res) => teamPage(req, res, ''));
+  app.post(`${langPath}/team`, form, (req, res) => {
+    if (!team.sameSite(req)) return res.status(403).type('text/plain').send('Forbidden');
+    if (!team.enabled()) return teamPage(req, res, '', 503);
+    if (team.locked(req.ip)) return teamPage(req, res, 'locked', 429);
+    if (!team.check(req.body && req.body.password)) {
+      team.failed(req.ip);
+      return teamPage(req, res, team.locked(req.ip) ? 'locked' : 'wrong', 401);
+    }
+    team.forget(req.ip);
+    team.open(res, secure(req));
+    res.redirect(303, `${prefix(langOf(req))}/team`);
+  });
+  app.post(`${langPath}/team/logout`, form, (req, res) => {
+    if (!team.sameSite(req)) return res.status(403).type('text/plain').send('Forbidden');
+    team.close(res, secure(req));
+    res.redirect(303, `${prefix(langOf(req))}/team`);
+  });
+
   app.get('/robots.txt', (req, res) => {
-    res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${locals(req, DEFAULT_LANG).origin}/sitemap.xml\n`);
+    res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /team\nSitemap: ${locals(req, DEFAULT_LANG).origin}/sitemap.xml\n`);
   });
 
   app.get('/sitemap.xml', (req, res) => {
@@ -181,7 +221,8 @@ function create() {
     const urls = [];
     for (const lang of LANGS) {
       urls.push(`${origin}${prefix(lang) || '/'}`);
-      for (const slug of current()[lang].order) urls.push(`${origin}${prefix(lang)}/${slug}`);
+      // Le plan du site ne cite que les pages publiques.
+      for (const slug of current()[lang].order) if (!current()[lang].pages.get(slug).team) urls.push(`${origin}${prefix(lang)}/${slug}`);
       urls.push(`${origin}${prefix(lang)}/parts`);
       for (const item of cat().items) urls.push(`${origin}${prefix(lang)}/parts/${item.id}`);
     }
@@ -192,14 +233,14 @@ function create() {
 
   app.get('/search-index.:lang.json', (req, res, next) => {
     if (!LANGS.includes(req.params.lang)) return next();
-    res.set('Cache-Control', production ? 'public, max-age=3600' : 'no-store');
-    res.json(current()[req.params.lang].index);
+    if (!req.team) res.set('Cache-Control', production ? 'public, max-age=3600' : 'no-store');
+    res.json(indexFor(req, req.params.lang));
   });
 
   app.get(`${langPath}/search`, (req, res) => {
     const lang = langOf(req);
     const q = str(req.query.q).slice(0, 100).trim();
-    const found = q ? content.search(current()[lang].index, q) : { total: 0, hits: [] };
+    const found = q ? content.search(indexFor(req, lang), q) : { total: 0, hits: [] };
     res.render('search', { ...locals(req, lang, q ? `search?q=${encodeURIComponent(q)}` : 'search'), title: lookup(lang, 'search.title'), q, results: found.hits, total: found.total });
   });
 
@@ -251,15 +292,17 @@ function create() {
     const slug = `${req.params.section}/${req.params.page}`;
     const data = current()[lang];
     const page = data.pages.get(slug);
-    if (!page) return next();
-    const at = data.order.indexOf(slug);
+    // Une page interne n'existe pas pour le public : même réponse que pour une adresse inconnue.
+    if (!page || (page.team && !req.team)) return next();
+    const order = data.order.filter((s) => req.team || !data.pages.get(s).team);
+    const at = order.indexOf(slug);
     res.render('doc', {
       ...locals(req, lang, slug),
       title: page.title,
       description: page.description,
-      page,
-      previous: at > 0 ? data.pages.get(data.order[at - 1]) : null,
-      following: at < data.order.length - 1 ? data.pages.get(data.order[at + 1]) : null,
+      page: req.team || !page.publicHtml ? page : { ...page, html: page.publicHtml },
+      previous: at > 0 ? data.pages.get(order[at - 1]) : null,
+      following: at < order.length - 1 ? data.pages.get(order[at + 1]) : null,
     });
   });
 

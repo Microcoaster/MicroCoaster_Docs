@@ -909,3 +909,30 @@ kbd {
     max-width: calc(100vw - 24px);
   }
 }
+
+/* Repère de l'équipe connectée */
+.teamtag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(205, 157, 103, 0.18);
+  color: #e3b680;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.teamtag .icon {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 680px) {
+  .teamtag span {
+    display: none;
+  }
+  .teamtag {
+    padding: 0 9px;
+  }
+}

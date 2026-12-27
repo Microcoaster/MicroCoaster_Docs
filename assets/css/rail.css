@@ -223,6 +223,15 @@
   border-radius: 2px;
   background: var(--marker);
 }
+.pg-team {
+  display: inline-flex;
+  flex: none;
+  color: var(--faint);
+}
+.pg-team .icon {
+  width: 13px;
+  height: 13px;
+}
 .pg-state {
   flex: none;
   font: 400 var(--fs-micro) / 1 var(--font);

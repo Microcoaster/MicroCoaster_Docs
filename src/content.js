@@ -90,6 +90,8 @@ function load(strings) {
           forum: meta.forum || 'entraide',
           status: meta.status || '',
           photo: meta.photo || '',
+          // Page interne : sa rubrique l'est (nav.json, "team"), ou son en-tête le dit (access: team).
+          team: Boolean(section.team) || meta.access === 'team',
           updated: meta.updated || '',
           html,
           even,
@@ -109,11 +111,11 @@ function load(strings) {
       const sectionTitle = titles[lang];
       // Les listes de pièces repliées ne disent rien dans un extrait : elles restent hors de l'index.
       const parts = page.html.replace(/<details class="pfold"[\s\S]*?<\/details>/g, ' ').split(/(?=<h2 id=")/);
-      index.push({ url, title: page.title, section: sectionTitle, icon, heading: '', text: `${page.description} ${plain(parts[0])}`.slice(0, 1200) });
+      index.push({ url, team: page.team, title: page.title, section: sectionTitle, icon, heading: '', text: `${page.description} ${plain(parts[0])}`.slice(0, 1200) });
       for (const part of parts.slice(1)) {
         const head = part.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/);
         if (!head) continue;
-        index.push({ url: `${url}#${head[1]}`, title: page.title, section: sectionTitle, icon, heading: plain(head[2]), text: plain(part.slice(head[0].length)).slice(0, 1600) });
+        index.push({ url: `${url}#${head[1]}`, team: page.team, title: page.title, section: sectionTitle, icon, heading: plain(head[2]), text: plain(part.slice(head[0].length)).slice(0, 1600) });
       }
     }
     // Le catalogue : une entrée par fiche de pièce.
@@ -135,6 +137,14 @@ function load(strings) {
         text: [item.role, item.place].filter((pair) => pair && pair.en !== 'Not documented.').map((pair) => typo(lang, pair[lang])).join(' '),
         // Cherché, mais pas montré dans l'extrait.
         extra: [cat.types[item.type][lang], item.alias, item.shopTitle].filter(Boolean).join(' '),
+      });
+    }
+    // Une page publique ne mène pas vers une page interne : pour le public, le lien redevient du texte.
+    for (const page of pages.values()) {
+      if (page.team) continue;
+      page.publicHtml = page.html.replace(/<a\b[^>]*\shref="([^"#]*)(#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (all, href, hash, text) => {
+        const target = pages.get(href.startsWith(`${pre}/`) ? href.slice(pre.length + 1) : '');
+        return target && target.team ? text : all;
       });
     }
     site[lang] = { pages, order, index };

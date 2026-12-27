@@ -5,9 +5,9 @@
         <p class="crumbs"><a href="<%= url() %>"><%= t('nav.home') %></a><%- icon('chevron-right') %><span><%= sections.find((s) => s.id === page.section).title %></span></p>
         <h1><%= page.title %></h1>
         <% if (page.description) { %><p class="lede"><%= page.description %></p><% } %>
-        <% if (page.status || page.updated) { %>
+        <% if (page.team || page.status || page.updated) { %>
           <p class="doc-meta">
-            <% if (page.status) { %><span class="pill pill-<%= page.status %>"><%= t('status.' + page.status) %></span><% } %>
+            <% if (page.team) { %><span class="pill pill-team"><%- icon('lock') %><%= t('team.internal') %></span><% } %><% if (page.status) { %><span class="pill pill-<%= page.status %>"><%= t('status.' + page.status) %></span><% } %>
             <% if (page.updated) { %><span><%= t('doc.updated') %> <time datetime="<%= page.updated %>"><%= day(page.updated) %></time></span><% } %>
           </p>
         <% } %>

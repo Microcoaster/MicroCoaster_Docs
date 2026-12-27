@@ -3,6 +3,7 @@ title: Launch Track
 description: Le module de launch de MicroCoaster, entraîné par une courroie crantée. Son fonctionnement, les broches et réglages de son squelette de firmware, son profil de vitesse prévu et où en est le projet.
 forum: propulsion
 status: prototype
+access: team
 photo: t-launch
 updated: 2026-12-27
 ---

@@ -1394,9 +1394,12 @@ td > .partlink:first-child .pthumb {
 
 /* Vidéo de montage hébergée sur le site. Les réels sont verticaux : lecteur étroit au milieu d'un creux, légende en face :
    le titre en haut, au niveau de l'image, et le lien en bas. */
+/* Le bloc garde sa largeur et reste centré dans la page, quelle que soit la largeur du contenu */
 .pvideo {
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
+  max-width: 720px;
+  margin-inline: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);

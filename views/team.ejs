@@ -1,0 +1,23 @@
+<%- include('partials/head') %>
+<main id="main" class="plain teamgate">
+  <p class="kicker"><%= t('team.kicker') %></p>
+  <h1><%= t('team.title') %></h1>
+  <% if (team) { %>
+    <p class="plain-note"><%= t('team.in') %></p>
+    <div class="teamgate-do">
+      <a class="btn btn-lg" href="<%= url() %>"><%= t('error.back') %><%- icon('arrow-right') %></a>
+      <form method="post" action="<%= url('team/logout') %>"><button class="btn btn-ghost btn-lg" type="submit"><%= t('team.logout') %></button></form>
+    </div>
+  <% } else if (!enabled) { %>
+    <p class="plain-note"><%= t('team.off') %></p>
+  <% } else { %>
+    <p class="plain-note"><%= t('team.lede') %></p>
+    <form class="teamgate-form" method="post" action="<%= url('team') %>">
+      <label for="team-password"><%= t('team.password') %></label>
+      <input id="team-password" type="password" name="password" autocomplete="current-password" required maxlength="200" autofocus<%- state ? ' aria-describedby="team-error" aria-invalid="true"' : '' %>>
+      <% if (state) { %><p class="teamgate-error" id="team-error" role="alert"><%= t('team.' + state) %></p><% } %>
+      <button class="btn btn-lg" type="submit"><%= t('team.submit') %><%- icon('arrow-right') %></button>
+    </form>
+  <% } %>
+</main>
+<%- include('partials/foot') %>

@@ -101,6 +101,20 @@
     "support": "Support",
     "nav": "Footer"
   },
+  "team": {
+    "kicker": "Team",
+    "title": "Team access",
+    "lede": "Some pages are for the MicroCoaster team only. Enter the team password to see them.",
+    "password": "Team password",
+    "submit": "Sign in",
+    "wrong": "That password is not correct.",
+    "locked": "Too many attempts. Try again in 15 minutes.",
+    "off": "Team access is not set up on this server yet.",
+    "in": "You are signed in. Internal pages now appear in the contents, marked with a padlock.",
+    "logout": "Sign out",
+    "badge": "Team",
+    "internal": "Internal"
+  },
   "error": {
     "title": "Page not found",
     "text": "This page does not exist, or it has moved.",

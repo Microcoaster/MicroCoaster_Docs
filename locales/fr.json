@@ -101,6 +101,20 @@
     "support": "Support",
     "nav": "Pied de page"
   },
+  "team": {
+    "kicker": "Équipe",
+    "title": "Accès équipe",
+    "lede": "Certaines pages sont réservées à l'équipe MicroCoaster. Saisissez le mot de passe de l'équipe pour les voir.",
+    "password": "Mot de passe de l'équipe",
+    "submit": "Se connecter",
+    "wrong": "Ce mot de passe n'est pas le bon.",
+    "locked": "Trop d'essais. Réessayez dans 15 minutes.",
+    "off": "L'accès équipe n'est pas encore configuré sur ce serveur.",
+    "in": "Vous êtes connecté. Les pages internes apparaissent dans le sommaire, marquées d'un cadenas.",
+    "logout": "Se déconnecter",
+    "badge": "Équipe",
+    "internal": "Interne"
+  },
   "error": {
     "title": "Page introuvable",
     "text": "Cette page n'existe pas, ou elle a été déplacée.",
