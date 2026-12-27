@@ -263,9 +263,7 @@ button {
 ::selection {
   background: var(--accent);
   color: var(--accent-ink);
-}
-[data-theme='dark'] ::selection {
-  background: var(--mint-bright);
+  text-shadow: none;
 }
 [hidden] {
   display: none !important;
