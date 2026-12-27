@@ -49,10 +49,16 @@
         const name = sections.find((s) => s.id === p.section).title;
         return p.section === page.section || p.title.includes(name) ? '' : ' · ' + name;
       };
+      // Chaque bandeau montre la photo de la page visée ; sans photo, l'icône de sa rubrique.
+      const thumb = (p) => {
+        if (p.photo && p.photo.startsWith('cat:')) return `<span class="pager-pic"><img src="/img/catalogue/${p.photo.slice(4)}-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>`;
+        const pic = p.photo ? photo(p.photo, { sizes: '160px' }) : '';
+        return pic ? `<span class="pager-pic">${pic}</span>` : `<span class="pager-pic pager-pic-icon">${icon(sections.find((s) => s.id === p.section).icon)}</span>`;
+      };
     %>
     <nav class="pager" aria-label="<%= t('nav.previous') %> / <%= t('nav.next') %>">
-      <% if (previous) { %><a class="pager-prev" href="<%= url(previous.slug) %>"><%- icon('arrow-left') %><span><small><%= t('nav.previous') %><%= rubric(previous) %></small><b><%= previous.title %></b></span></a><% } %>
-      <% if (following) { %><a class="pager-next" href="<%= url(following.slug) %>"><span><small><%= t('nav.next') %><%= rubric(following) %></small><b><%= following.title %></b></span><%- icon('arrow-right') %></a><% } %>
+      <% if (previous) { %><a class="pager-prev" href="<%= url(previous.slug) %>"><%- thumb(previous) %><span class="pager-text"><small><%- icon('arrow-left') %><%= t('nav.previous') %><%= rubric(previous) %></small><b><%= previous.title %></b></span></a><% } %>
+      <% if (following) { %><a class="pager-next" href="<%= url(following.slug) %>"><span class="pager-text"><small><%= t('nav.next') %><%= rubric(following) %><%- icon('arrow-right') %></small><b><%= following.title %></b></span><%- thumb(following) %></a><% } %>
     </nav>
 </main>
 <dialog class="zoom" data-zoom-box><img alt=""></dialog>

@@ -1414,46 +1414,98 @@ input[type='search']::-webkit-search-cancel-button {
 }
 .pager a {
   display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  padding: var(--sp-4) var(--sp-5);
+  align-items: stretch;
+  min-height: 112px;
+  overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid var(--line);
+  background: var(--surface);
   color: var(--text);
-  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 .pager a:hover {
   text-decoration: none;
-  background: var(--surface);
   border-color: var(--line-strong);
   box-shadow: var(--shadow-2);
 }
 .pager a:active {
   box-shadow: none;
 }
-.pager a > .icon {
-  color: var(--faint);
+/* La photo de la page visée, ou l'icône de sa rubrique */
+.pager-pic {
+  flex: none;
+  width: 148px;
+  overflow: hidden;
+  background: var(--media-bg, var(--sunken));
 }
-.pager a:hover > .icon {
-  color: var(--text);
+.pager-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
 }
-.pager-next {
-  justify-content: flex-end;
+.pager-pic picture {
+  display: block;
+  height: 100%;
+}
+.pager a:hover .pager-pic img {
+  transform: scale(1.04);
+}
+.pager-pic-icon {
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.pager-pic-icon .icon {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.4;
+}
+.pager-text {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: var(--sp-1);
+  min-width: 0;
+  padding: var(--sp-4) var(--sp-5);
+}
+.pager-next .pager-text {
+  justify-items: end;
   text-align: right;
 }
-.pager span {
-  display: grid;
-  gap: 2px;
-}
 .pager small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: var(--fs-small);
   line-height: var(--lh-ui);
-  color: var(--faint);
+  color: var(--muted);
+}
+.pager small .icon {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s var(--ease-out);
+}
+.pager-next:hover small .icon {
+  transform: translateX(3px);
+}
+.pager-prev:hover small .icon {
+  transform: translateX(-3px);
 }
 .pager b {
-  font: 700 var(--fs-body) / 1.25 var(--display);
-  letter-spacing: -0.01em;
+  font: 700 var(--fs-h3) / 1.2 var(--display);
+  letter-spacing: -0.015em;
   text-wrap: balance;
+}
+@media (max-width: 520px) {
+  .pager-pic {
+    width: 96px;
+  }
+  .pager b {
+    font-size: var(--fs-body);
+  }
 }
 
 /* Le sommaire de la page, dans la barre sous l'en-tête quand la colonne de droite n'a plus sa place */
