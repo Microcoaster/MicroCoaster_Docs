@@ -1,17 +1,15 @@
 <%- include('partials/head') %>
-<main id="main" class="plain lost">
-  <p class="kicker">404</p>
+<main id="main" class="lost">
+  <p class="lost-code" aria-label="404"><span aria-hidden="true">4</span><img src="<%= asset('img/emblem-512.webp') %>" alt="" width="512" height="512"><span aria-hidden="true">4</span></p>
   <h1><%= t('error.title') %></h1>
-  <p class="plain-note"><%= t('error.text') %></p>
-  <form class="bigsearch" action="<%= url('search') %>" role="search">
+  <p class="lost-hint"><%= t('error.text') %></p>
+  <form class="lost-search" action="<%= url('search') %>" role="search">
     <%- icon('search') %>
     <input type="search" name="q" placeholder="<%= t('search.placeholder') %>" aria-label="<%= t('nav.search') %>" maxlength="100">
-    <button class="btn"><span><%= t('nav.search') %></span><%- icon('arrow-right') %></button>
   </form>
-  <a class="btn btn-ghost btn-lg" href="<%= url() %>"><%- icon('arrow-left') %><%= t('error.back') %></a>
-  <h2 class="goto-title"><%= t('search.start') %></h2>
-  <ul class="goto">
-    <% shortcuts.forEach((s) => { %><li><a href="<%= url(s.slug) %>"><span class="goto-icon"><%- icon(s.icon) %></span><span><strong><%= s.title %></strong><small><%= s.text %></small></span><%- icon('arrow-right') %></a></li><% }) %>
-  </ul>
+  <nav class="lost-links" aria-label="<%= t('search.start') %>">
+    <a class="btn btn-accent" href="<%= url() %>"><%= t('error.back') %><%- icon('arrow-right') %></a>
+    <% shortcuts.forEach((s) => { %><a href="<%= url(s.slug) %>"><%= s.title %></a><% }) %>
+  </nav>
 </main>
 <%- include('partials/foot') %>
