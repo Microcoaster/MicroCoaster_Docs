@@ -10,7 +10,8 @@
   },
   "nav": {
     "docs": "Documentation",
-    "all_topics": "All topics",
+    "filter": "Filter the contents",
+    "filter_none": "No entry matches. Press Enter to search the whole documentation.",
     "contents": "Contents",
     "forum": "Forum",
     "shop": "Shop",

@@ -1,0 +1,51 @@
+<%
+  // Le seul sommaire du site : rubriques numérotées, pages, puis titres de la page ouverte.
+  const railHere = (p) => slug === p.slug || (p.slug === 'parts' && slug.startsWith('parts/'));
+  const railHeads = Array.isArray(locals.toc) ? locals.toc : locals.page && Array.isArray(page.toc) ? page.toc : [];
+  const railNo = (i) => String(i + 1).padStart(2, '0');
+  const STATES = ['dev', 'prototype', 'paused', 'soon', 'spec'];
+%>
+<div class="mbar">
+  <button class="mbar-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="rail"><span class="mbar-burger" aria-hidden="true"></span><span><%= t('nav.contents') %></span></button>
+</div>
+
+<aside class="rail" id="rail" data-rail>
+  <div class="rail-top">
+    <p><%= t('nav.contents') %></p>
+    <button class="rail-close" type="button" data-nav-close aria-label="<%= t('site.close') %>"><span aria-hidden="true"></span></button>
+  </div>
+
+  <form class="rail-search" action="<%= url('search') %>" role="search">
+    <input type="search" name="q" placeholder="<%= t('nav.filter') %>" aria-label="<%= t('nav.filter') %>" maxlength="100" autocomplete="off" data-rail-filter>
+  </form>
+
+  <nav class="rail-nav" aria-label="<%= t('nav.contents') %>" data-rail-nav>
+    <% sections.forEach((section, i) => { const open = section.pages.some(railHere); %>
+      <section class="cat cat-<%= section.id %><%= open ? ' is-open is-current' : '' %>" data-cat="<%= section.id %>">
+        <h2 class="cat-h"><button class="cat-head" type="button" aria-expanded="<%= open %>" aria-controls="cat-<%= section.id %>" data-rail-item><span class="cat-no"><%= railNo(i) %></span><span class="cat-name"><%= section.title %></span><span class="cat-count"><%= section.pages.length %></span></button></h2>
+        <div class="cat-body" id="cat-<%= section.id %>">
+          <ul class="cat-pages">
+            <% section.pages.forEach((p) => { const on = railHere(p); %>
+              <li data-rail-page>
+                <a class="pg<%= on ? ' on' : '' %>" href="<%= url(p.slug) %>"<%- on ? ' aria-current="page"' : '' %> data-rail-item><span><%= p.nav %></span><% if (STATES.includes(p.status)) { %><i class="pg-state pg-<%= p.status %>"><%= t('status.' + p.status) %></i><% } %></a>
+                <% if (on && railHeads.length > 1) { %>
+                  <ul class="pg-toc" data-toc aria-label="<%= t('nav.on_this_page') %>">
+                    <% railHeads.forEach((h) => { %><li class="toc-<%= h.level || 2 %>"><a href="#<%= h.id %>" data-rail-item><%= h.text %></a></li><% }) %>
+                  </ul>
+                <% } %>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </section>
+    <% }) %>
+    <p class="rail-none" data-rail-none hidden><%= t('nav.filter_none') %></p>
+  </nav>
+
+  <div class="rail-out">
+    <a href="<%= links.forum %>" rel="noopener"><%= t('nav.forum') %></a>
+    <a href="<%= links.app %>" rel="noopener"><%= t('nav.app') %></a>
+    <a href="<%= links.site %>" rel="noopener"><%= t('nav.shop') %></a>
+  </div>
+</aside>
+<div class="rail-veil" data-nav-close hidden></div>

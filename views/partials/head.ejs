@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="<%= asset('css/bar.css') %>">
   <link rel="stylesheet" href="<%= asset('css/catalogue.css') %>">
   <link rel="stylesheet" href="<%= asset('css/diagrams.css') %>">
+  <link rel="stylesheet" href="<%= asset('css/rail.css') %>">
   <link rel="icon" href="/img/emblem-64.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/img/emblem-192.png">
   <script src="<%= asset('js/theme.js') %>"></script>
@@ -27,7 +28,7 @@
   <script src="<%= asset('js/catalogue.js') %>" defer></script>
   <script src="<%= asset('js/diagrams.js') %>" defer></script>
 </head>
-<body data-lang="<%= lang %>" data-t-copied="<%= t('md.copied') %>" data-t-copy="<%= t('md.copy') %>" data-t-close="<%= t('site.close') %>">
+<body<%- locals.rail ? ' class="has-rail"' : '' %> data-lang="<%= lang %>" data-t-copied="<%= t('md.copied') %>" data-t-copy="<%= t('md.copy') %>" data-t-close="<%= t('site.close') %>">
 <a class="skip" href="#main"><%= t('site.skip') %></a>
 
 <header class="topbar">
@@ -68,3 +69,6 @@
   </div>
 </header>
 
+<% if (locals.rail) { %><%- include('rail') %><% } %>
+<% const railCat = locals.rail ? sections.findIndex((sec) => sec.pages.some((p) => slug === p.slug || (p.slug === 'parts' && slug.startsWith('parts/')))) : -1; %>
+<div class="page<%= railCat < 0 ? '' : ' cat-' + sections[railCat].id %>">

@@ -288,20 +288,15 @@ img[data-tone='cutout'] {
   color: var(--text);
 }
 /* Une seule famille : rien à parcourir */
-.pjump:not(:has(a:not([hidden]) ~ a:not([hidden]))),
-.doc-wide .doctoc:not(:has(li:not([hidden]) ~ li:not([hidden]))) {
+.pjump:not(:has(a:not([hidden]) ~ a:not([hidden]))){
   display: none;
 }
-.pjump i,
-.doctoc li a i {
+.pjump i{
   font-style: normal;
   font-variant-numeric: tabular-nums;
   color: var(--faint);
 }
-.doctoc li a i {
-  margin-left: auto;
-  padding-left: var(--sp-3);
-}
+
 .pempty {
   margin: var(--sp-7) 0;
   color: var(--muted);
@@ -1597,9 +1592,7 @@ td > .partlink:first-child .pthumb {
   :root:not([data-theme='dark']) .pjump a:hover {
     color: var(--accent-text);
   }
-  .doc-wide > .docbar:has(.doctoc) {
-    display: none;
-  }
+
 }
 
 /* Quatre cartes dans une page : une rangée de quatre, ou deux de deux, jamais une carte seule */

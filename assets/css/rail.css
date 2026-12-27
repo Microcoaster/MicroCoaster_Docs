@@ -1,0 +1,487 @@
+/* Le sommaire de la documentation : une seule colonne à gauche, sous la barre du haut.
+   Sombre dans les deux thèmes pour se détacher du contenu. Chaque rubrique a son numéro
+   et sa couleur ; la page ouverte est un aplat de cette couleur, le titre en cours suit la lecture. */
+
+:root {
+  --rail-w: 312px;
+
+  /* Le sommaire est sombre dans les deux thèmes : c'est lui qui sépare la navigation du contenu */
+  --rail-bg: #0c0d0f;
+  --rail-raise: #18191c;
+  --rail-line: #26282c;
+  --rail-text: #f4f1ea;
+  --rail-mute: #aeaaa1;
+  --rail-faint: #85827a;
+  --rail-ink: #0c0d0f;
+
+  /* Une couleur de ligne par rubrique. Claires : elles se lisent sur le noir du sommaire,
+     et portent un texte noir quand elles servent de fond. Jamais de texte coloré sur fond clair. */
+  --cat-start: #e8b97e;
+  --cat-parts: #8fb8ff;
+  --cat-legacy: #ff8f6b;
+  --cat-founders: #f2c14e;
+  --cat-zephyr: #6fe0c2;
+  --cat-layout: #c9a2ff;
+  --cat-drive: #ffd84d;
+  --cat-modules: #62d2f0;
+  --cat-app: #a9b4ff;
+  --cat-firmware: #9be37a;
+  --cat-help: #ff9ec4;
+  --cat: var(--cat-start);
+
+  --ease-rail: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Thème sombre : la page est presque noire, le sommaire passe en anthracite pour rester une zone à part */
+[data-theme='dark'] {
+  --rail-bg: #1a1b1f;
+  --rail-raise: #25272b;
+  --rail-line: #303237;
+  --rail-faint: #96928a;
+}
+.cat-start { --cat: var(--cat-start); }
+.cat-parts { --cat: var(--cat-parts); }
+.cat-legacy { --cat: var(--cat-legacy); }
+.cat-founders { --cat: var(--cat-founders); }
+.cat-zephyr { --cat: var(--cat-zephyr); }
+.cat-layout { --cat: var(--cat-layout); }
+.cat-drive { --cat: var(--cat-drive); }
+.cat-modules { --cat: var(--cat-modules); }
+.cat-app { --cat: var(--cat-app); }
+.cat-firmware { --cat: var(--cat-firmware); }
+.cat-help { --cat: var(--cat-help); }
+
+/* ---------- Mise en page ---------- */
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.page > main {
+  flex: 1;
+}
+.has-rail .page {
+  margin-left: var(--rail-w);
+}
+.has-rail .page > main {
+  width: min(100% - 2 * var(--sp-7), 1160px);
+  margin-inline: auto;
+}
+.has-rail .page > .doc {
+  max-width: 860px;
+}
+.has-rail .page > .doc-wide {
+  max-width: 1160px;
+}
+
+/* ---------- Sommaire ---------- */
+
+.rail {
+  position: fixed;
+  inset: var(--bar) auto 0 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: var(--rail-w);
+  background: var(--rail-bg);
+  color: var(--rail-text);
+  border-right: 1px solid var(--rail-line);
+}
+.rail a {
+  color: inherit;
+  text-decoration: none;
+}
+.rail :focus-visible {
+  outline: 2px solid var(--cat, var(--cat-start));
+  outline-offset: 2px;
+}
+.rail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px 14px;
+}
+.rail-top p {
+  margin: 0;
+  font: 500 11px / 1 var(--mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rail-faint);
+}
+.rail-close {
+  display: none;
+}
+
+.rail-search {
+  position: relative;
+  margin: 0 16px 14px;
+}
+.rail-search input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--rail-line);
+  border-radius: 10px;
+  background: var(--rail-raise);
+  color: var(--rail-text);
+  font: 400 14px / 1 var(--sans, inherit);
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.rail-search input::placeholder {
+  color: var(--rail-faint);
+}
+.rail-search input:hover {
+  border-color: #3a3d42;
+}
+.rail-search input:focus-visible {
+  outline: 0;
+  border-color: var(--cat-start);
+  background: var(--rail-bg);
+}
+.rail-search input::-webkit-search-cancel-button {
+  filter: invert(1);
+  opacity: 0.6;
+}
+.rail-nav {
+  flex: 1;
+  min-height: 0;
+  padding: 2px 0 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  /* La liste s'efface en bas : on voit qu'elle continue, sans barre de défilement */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 36px), transparent);
+}
+.rail-nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Niveau 1 : la rubrique. Numéro en couleur, nom en grand. */
+.cat-h {
+  margin: 0;
+  font: inherit;
+}
+.cat + .cat {
+  border-top: 1px solid var(--rail-line);
+}
+.cat-head {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 6px;
+  width: 100%;
+  padding: 13px 20px 13px 24px;
+  border: 0;
+  background: none;
+  color: var(--rail-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cat-head:hover {
+  background: var(--rail-raise);
+}
+.cat-no {
+  font: 500 11px / 1 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--cat);
+}
+.rail .cat-name {
+  font: 650 15.5px / 1.25 var(--display);
+  letter-spacing: -0.012em;
+  transition: transform 0.2s var(--ease-rail);
+}
+.cat-head:hover .cat-name {
+  transform: translateX(3px);
+}
+.cat.is-current .cat-name {
+  color: var(--cat);
+}
+/* Le nombre de pages laisse la place à un signe plus ou moins au survol et à l'ouverture */
+.cat-count {
+  position: relative;
+  min-width: 18px;
+  font: 500 11px / 1 var(--mono);
+  color: var(--rail-faint);
+  text-align: right;
+}
+.cat-count::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -12px;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--rail-faint);
+  border-bottom: 1.5px solid var(--rail-faint);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.25s var(--ease-rail), border-color 0.15s;
+}
+.cat-head {
+  padding-right: 34px;
+}
+.cat.is-open .cat-count::after {
+  transform: translateY(-30%) rotate(-135deg);
+  border-color: var(--cat);
+}
+
+/* Dépliage : la hauteur s'anime, le contenu replié sort de l'ordre de tabulation */
+.cat-body {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.js .cat-body {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.28s var(--ease-rail), visibility 0s 0.28s;
+}
+.js .cat.is-open .cat-body,
+.js .rail.is-filtering .cat-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.28s var(--ease-rail);
+}
+.rail:not(.is-ready) .cat-body {
+  transition: none;
+}
+.cat-pages {
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px 0 46px;
+  list-style: none;
+  overflow: hidden;
+}
+.cat-pages > li:last-child {
+  padding-bottom: 14px;
+}
+
+/* Niveau 2 : la page */
+.pg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--rail-mute);
+  font-size: 14px;
+  line-height: 1.35;
+  transition: color 0.15s, background 0.15s;
+}
+.pg:hover {
+  background: var(--rail-raise);
+  color: var(--rail-text);
+}
+/* La page ouverte : un aplat de la couleur de sa rubrique, impossible à manquer */
+.rail .pg.on {
+  background: var(--cat);
+  color: var(--rail-ink);
+  font-weight: 650;
+}
+.pg-state {
+  flex: none;
+  font: 500 10px / 1 var(--mono);
+  font-style: normal;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--rail-faint);
+}
+.pg.on .pg-state {
+  color: inherit;
+}
+
+/* Niveau 3 : les sections de la page ouverte, sur un fil */
+.pg-toc {
+  margin: 8px 0 10px 10px;
+  padding: 0;
+  border-left: 1px solid var(--rail-line);
+  list-style: none;
+}
+.pg-toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 5px 10px 5px 14px;
+  border-left: 1px solid transparent;
+  color: var(--rail-faint);
+  font-size: 13px;
+  line-height: 1.35;
+  transition: color 0.15s, border-color 0.15s;
+}
+.pg-toc .toc-3 a {
+  padding-left: 26px;
+  font-size: 12.5px;
+}
+.pg-toc a:hover {
+  color: var(--rail-text);
+}
+.pg-toc a.on {
+  border-left-color: var(--cat);
+  color: var(--cat);
+}
+
+.rail-none {
+  margin: 20px 24px;
+  color: var(--rail-mute);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.rail [hidden] {
+  display: none !important;
+}
+
+/* Pied du sommaire : les autres sites, la langue, le thème */
+.rail-out {
+  display: flex;
+  gap: 18px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--rail-line);
+}
+.rail-out a {
+  color: var(--rail-mute);
+  font-size: 13px;
+  transition: color 0.15s;
+}
+.rail-out a::after {
+  content: '\2197';
+  margin-left: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--rail-faint);
+}
+.rail-out a:hover {
+  color: var(--rail-text);
+}
+/* ---------- Écrans étroits ---------- */
+
+.mbar {
+  display: none;
+}
+.rail-veil {
+  display: none;
+}
+@media (max-width: 1100px) {
+  :root {
+    --rail-w: 272px;
+  }
+  .has-rail .page > main {
+    width: min(100% - 2 * var(--sp-6), 1160px);
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --rail-w: min(340px, 88vw);
+  }
+  .has-rail .page {
+    margin-left: 0;
+  }
+  .has-rail .page > main {
+    width: min(100% - 2 * var(--gutter), 1160px);
+  }
+  .has-rail .page > .doc {
+    padding-top: var(--sp-6);
+  }
+  .mbar {
+    position: sticky;
+    top: var(--bar);
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 var(--gutter);
+    background: var(--rail-bg);
+    color: var(--rail-text);
+    border-bottom: 1px solid var(--rail-line);
+  }
+  .mbar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    margin-left: -10px;
+    padding: 0 10px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 600 14px / 1 inherit;
+    font-family: inherit;
+  }
+  .mbar-burger {
+    width: 18px;
+    height: 10px;
+    border-block: 2px solid currentColor;
+  }
+  /* Seule superposition admise : sur téléphone, le sommaire glisse depuis la gauche */
+  .rail {
+    top: 0;
+    z-index: 60;
+    transform: translateX(-102%);
+    visibility: hidden;
+    transition: transform 0.28s var(--ease-rail), visibility 0s 0.28s;
+  }
+  .nav-open .rail {
+    transform: none;
+    visibility: visible;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+    transition: transform 0.28s var(--ease-rail);
+  }
+  .nav-open .rail-veil {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(8, 9, 10, 0.6);
+  }
+  .rail-top {
+    padding-top: 18px;
+  }
+  .rail-close {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: -10px -12px -10px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--rail-text);
+  }
+  .rail-close span::before,
+  .rail-close span::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .rail-close span::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+  .pg,
+  .pg-toc a {
+    padding-block: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail,
+  .rail *,
+  .js .cat-body {
+    transition: none !important;
+  }
+}
+@media print {
+  .rail,
+  .mbar,
+  .rail-veil {
+    display: none !important;
+  }
+  .page {
+    margin-left: 0;
+  }
+}

@@ -1,4 +1,4 @@
-<%- include('partials/head', { withSidebar: true }) %>
+<%- include('partials/head', { rail: true }) %>
 <%
   // Une vue ouverte depuis le menu latéral porte le nom de son entrée ; assets/js/catalogue.js le retire si on change les filtres.
   const preset = slug === 'parts' ? null : sections.find((s) => s.id === 'parts').pages.find((p) => p.slug === slug);
@@ -31,19 +31,7 @@
   // Sur téléphone, les listes s'ouvrent si un filtre est posé, sauf dans une vue du menu : son titre le dit déjà.
   const narrowed = !preset && Boolean(filters.edition || filters.group.length || filters.type || filters.avail);
 %>
-<div class="shell">
-  <%- include('partials/sidebar') %>
   <main id="main" class="doc doc-wide">
-    <div class="docbar">
-      <button type="button" data-nav-toggle aria-expanded="false" aria-controls="side"><%- icon('menu') %><%= t('site.menu') %></button>
-      <span><%= t('parts.nav') %></span>
-      <details class="menu doctoc" data-menu>
-        <summary><%= t('nav.on_this_page') %><%- icon('chevron-down') %></summary>
-        <ul class="menu-pop">
-          <% families.forEach((f) => { %><li data-pjump="<%= f.id %>"<%- f.count ? '' : ' hidden' %>><a href="#<%= f.id %>"><%= f.name %><i><%= f.count %></i></a></li><% }) %>
-        </ul>
-      </details>
-    </div>
     <header class="doc-head">
       <p class="crumbs"><a href="<%= url() %>"><%= t('nav.home') %></a><%- icon('chevron-right') %><% if (preset) { %><a href="<%= url('parts') %>"><%= t('parts.nav') %></a><%- icon('chevron-right') %><span data-ptitle="<%= t('parts.all') %>"><%= preset.nav %></span><% } else { %><span><%= t('parts.nav') %></span><% } %></p>
       <% if (preset) { %><h1 data-ptitle="<%= t('parts.title') %>"><%= preset.nav %></h1><% } else { %><h1><%= t('parts.title') %></h1>
@@ -104,5 +92,4 @@
 
     <p class="pnote"><%= t('parts.priced') %> <time datetime="<%= cat.meta.priced %>"><%= day(cat.meta.priced) %></time>, <%= t('parts.priced2') %> <%= t('parts.credit') %>.</p>
   </main>
-</div>
 <%- include('partials/foot') %>

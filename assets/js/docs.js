@@ -1,5 +1,5 @@
-/* Interactions de la documentation : thème, menu mobile, recherche, copie du
-   code, sommaire actif, agrandissement des planches. Aucune dépendance. */
+/* Interactions de la documentation : thème, sommaire (rubriques, filtre, clavier, tiroir sur
+   téléphone), copie du code, titre en cours, agrandissement des planches. Aucune dépendance. */
 (function () {
   'use strict';
 
@@ -57,36 +57,174 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  /* Navigation latérale sur mobile : le focus entre dans le tiroir, et la page derrière ne répond plus */
+  /* ---------- Sommaire ---------- */
+
+  var rail = $('[data-rail]');
+  var railNav = $('[data-rail-nav]');
+  var filter = $('[data-rail-filter]');
   var toggles = $$('[data-nav-toggle]');
-  var toggle = toggles[0];
-  var opener = null;
+  var narrow = window.matchMedia('(max-width: 900px)');
+
+  /* Rubriques : dépliées et repliées, et le choix est retenu d'une page à l'autre */
+  var KEY = 'rail-open';
+  var remembered = (function () {
+    try {
+      return JSON.parse(localStorage.getItem(KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  })();
+  var cats = $$('.cat', rail);
+  function setCat(cat, open, keep) {
+    cat.classList.toggle('is-open', open);
+    $('.cat-head', cat).setAttribute('aria-expanded', String(open));
+    if (!keep) return;
+    remembered[cat.dataset.cat] = open;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(remembered));
+    } catch (e) {
+      /* stockage indisponible : l'état vaut pour cette page seulement */
+    }
+  }
+  cats.forEach(function (cat) {
+    // La rubrique de la page ouverte reste dépliée à l'arrivée, quel que soit le choix retenu.
+    if (cat.classList.contains('is-current')) setCat(cat, true);
+    else if (cat.dataset.cat in remembered) setCat(cat, remembered[cat.dataset.cat]);
+    $('.cat-head', cat).addEventListener('click', function () {
+      setCat(cat, !cat.classList.contains('is-open'), true);
+    });
+  });
+
+  /* La page ouverte est amenée dans la partie visible du sommaire, sans faire défiler la page */
+  function reveal(el) {
+    if (!el || !railNav) return;
+    var box = railNav.getBoundingClientRect();
+    var r = el.getBoundingClientRect();
+    if (r.top < box.top + 12 || r.bottom > box.bottom - 48) railNav.scrollTop += r.top - box.top - box.height / 3;
+  }
+  if (rail) {
+    reveal($('.pg.on', rail));
+    requestAnimationFrame(function () {
+      rail.classList.add('is-ready');
+    });
+  }
+
+  /* Filtre : la recherche du sommaire réduit la liste à mesure qu'on tape ; Entrée cherche dans tout le site */
+  var fold = function (text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  };
+  function applyFilter() {
+    var words = fold(filter.value).split(/\s+/).filter(Boolean);
+    var on = words.length > 0;
+    var total = 0;
+    rail.classList.toggle('is-filtering', on);
+    cats.forEach(function (cat) {
+      var title = fold($('.cat-name', cat).textContent);
+      var whole = on && words.every(function (w) {
+        return title.indexOf(w) >= 0;
+      });
+      var found = 0;
+      $$('[data-rail-page]', cat).forEach(function (li) {
+        var text = fold(li.textContent);
+        var ok = !on || whole || words.every(function (w) {
+          return text.indexOf(w) >= 0;
+        });
+        li.hidden = !ok;
+        if (ok) found++;
+      });
+      cat.hidden = on && !found;
+      total += found;
+    });
+    $('[data-rail-none]', rail).hidden = !on || total > 0;
+  }
+  if (filter) {
+    // La valeur vient de la page de recherche : on ne filtre que ce qui est tapé ici.
+    filter.addEventListener('input', applyFilter);
+    filter.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown') {
+        var first = items()[0];
+        if (first) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+      if (event.key === 'Escape' && filter.value) {
+        event.stopPropagation();
+        filter.value = '';
+        applyFilter();
+      }
+    });
+  }
+
+  /* Clavier : flèches haut et bas d'une entrée à l'autre, droite et gauche pour déplier et replier */
+  function items() {
+    return $$('[data-rail-item]', rail).filter(function (el) {
+      return el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden';
+    });
+  }
+  if (railNav) {
+    railNav.addEventListener('keydown', function (event) {
+      var el = event.target.closest('[data-rail-item]');
+      if (!el) return;
+      var list = items();
+      var i = list.indexOf(el);
+      var cat = el.closest('.cat');
+      var go = null;
+      if (event.key === 'ArrowDown') go = list[i + 1];
+      else if (event.key === 'ArrowUp') go = i > 0 ? list[i - 1] : filter;
+      else if (event.key === 'Home') go = list[0];
+      else if (event.key === 'End') go = list[list.length - 1];
+      else if (event.key === 'ArrowRight' && cat && el.classList.contains('cat-head')) {
+        if (!cat.classList.contains('is-open')) setCat(cat, true, true);
+        else go = $('.pg', cat);
+      } else if (event.key === 'ArrowLeft' && cat) {
+        if (el.classList.contains('cat-head')) {
+          if (cat.classList.contains('is-open')) setCat(cat, false, true);
+        } else go = $('.cat-head', cat);
+      } else return;
+      event.preventDefault();
+      if (go) {
+        go.focus({ preventScroll: true });
+        reveal(go);
+      }
+    });
+  }
+
+  /* Téléphone : le sommaire glisse depuis la gauche ; le focus y entre et la page derrière ne répond plus */
   function setNav(open) {
     body.classList.toggle('nav-open', open);
     toggles.forEach(function (el) {
       el.setAttribute('aria-expanded', String(open));
     });
-    var veil = $('.side-veil');
+    var veil = $('.rail-veil');
     if (veil) veil.hidden = !open;
-    $$('main, .footer, .local, .toc').forEach(function (el) {
+    $$('.page, .mbar, .topbar').forEach(function (el) {
       el.inert = open;
     });
-    var target = open ? $('.side-close') : opener || toggle;
+    var target = open ? $('.rail-close') : toggles[0];
     if (target) target.focus({ preventScroll: true });
+    if (open) reveal($('.pg.on', rail));
   }
-  if (toggle) {
-    toggles.forEach(function (el) {
-      el.addEventListener('click', function () {
-        opener = el;
-        setNav(!body.classList.contains('nav-open'));
-      });
+  toggles.forEach(function (el) {
+    el.addEventListener('click', function () {
+      setNav(!body.classList.contains('nav-open'));
     });
-    $$('[data-nav-close]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        setNav(false);
-      });
+  });
+  $$('[data-nav-close]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      setNav(false);
     });
-  }
+  });
+  // Un titre choisi dans le tiroir le referme ; l'écran élargi aussi.
+  $$('.pg-toc a', rail).forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (body.classList.contains('nav-open')) setNav(false);
+    });
+  });
+  narrow.addEventListener('change', function (event) {
+    if (!event.matches && body.classList.contains('nav-open')) setNav(false);
+  });
+
   /* Copie des blocs de code */
   $$('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -139,13 +277,6 @@
     });
   }
 
-  /* Sommaire de la barre collante : refermé dès qu'on a choisi un titre */
-  $$('.doctoc a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      a.closest('details').open = false;
-    });
-  });
-
   /* Sommaire : le titre en cours de lecture est marqué */
   var tocLists = $$('[data-toc]').map(function (list) {
     var links = $$('a', list);
@@ -157,9 +288,9 @@
     };
   });
   if (tocLists.length && 'IntersectionObserver' in window) {
-    var heads = $$('.prose h2[id], .prose h3[id]');
+    var heads = $$('main h2[id], main h3[id]');
     var mark = function () {
-      var line = topbar.offsetHeight + 80;
+      var line = topbar.offsetHeight + (narrow.matches ? 48 : 0) + 80;
       tocLists.forEach(function (list) {
         // Chaque liste marque le dernier titre passé parmi ceux qu'elle affiche.
         var current = list.ids[0];
@@ -168,6 +299,7 @@
         });
         list.links.forEach(function (a, i) {
           var on = list.ids[i] === current;
+          if (on && !a.classList.contains('on') && !body.classList.contains('nav-open')) reveal(a);
           a.classList.toggle('on', on);
           if (on) a.setAttribute('aria-current', 'location');
           else a.removeAttribute('aria-current');

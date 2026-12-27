@@ -10,7 +10,8 @@
   },
   "nav": {
     "docs": "Documentation",
-    "all_topics": "Tous les sujets",
+    "filter": "Filtrer le sommaire",
+    "filter_none": "Aucune entrée ne correspond. Appuyez sur Entrée pour chercher dans toute la documentation.",
     "contents": "Sommaire",
     "forum": "Forum",
     "shop": "Boutique",

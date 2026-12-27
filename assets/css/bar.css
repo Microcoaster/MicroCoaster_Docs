@@ -839,81 +839,19 @@ kbd {
 }
 
 /* Sous la barre, sur petit écran : ouvre le menu et le sommaire de la page. Reste en place pendant la lecture. */
-.docbar {
-  position: sticky;
-  top: var(--bar);
-  z-index: 40;
-  display: none;
-  align-items: center;
-  gap: var(--sp-3);
-  /* 56 px utiles et le filet : le bouton de 40 px tombe sur des pixels entiers */
-  height: 57px;
-  margin: 0 calc(-1 * var(--gutter)) var(--sp-6);
-  padding: 0 var(--gutter);
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-  font-size: var(--fs-ui);
-  color: var(--muted);
-}
-.docbar button {
-  display: none;
-}
+
 /* Entre la colonne de droite et le téléphone, elle ne porte que le sommaire. */
 @media (min-width: 901px) and (max-width: 1240px) {
-  .docbar:has(.doctoc) {
-    display: flex;
-    margin: calc(-1 * var(--sp-7)) 0 var(--sp-5);
-    padding-inline: 0;
-  }
+
   /* Le fil d'Ariane, juste dessous, dit déjà la rubrique */
-  .docbar > span {
-    display: none;
-  }
+
 }
 @media (max-width: 900px) {
-  .docbar {
-    display: flex;
-  }
-  .docbar button {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    height: var(--control-m);
-    padding: 0 var(--sp-4) 0 var(--sp-3);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    color: var(--text);
-    font: 600 var(--fs-ui) / 1 var(--font);
-    cursor: pointer;
-  }
+
   /* 44 px sous le doigt, sans grossir le bouton */
-  .docbar button::after {
-    content: '';
-    position: absolute;
-    inset: -3px 0;
-  }
-  .docbar button:hover {
-    border-color: var(--text);
-  }
-  .docbar button:active {
-    background: var(--sunken);
-  }
-  .docbar button .icon {
-    width: 16px;
-    height: 16px;
-  }
+
   /* Le nom de la rubrique n'est écrit qu'ici : il passe sur deux lignes plutôt que d'être coupé */
-  .docbar span {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    min-width: 0;
-    overflow: hidden;
-    font-size: var(--fs-small);
-    line-height: 1.25;
-  }
+
 }
 
 /* Petits téléphones : le logo garde sa place, les boutons se resserrent */
