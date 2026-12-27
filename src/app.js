@@ -137,7 +137,7 @@ function create() {
     // Où aller depuis une page sans résultat : la phrase courte vient des libellés (search.go), comme le titre s'il en a un
     // plus court que celui de la page.
     const SHORTCUTS = [
-      ['legacy/manual', 'train-track', 'manual'],
+      ['legacy/manual', 'coaster', 'manual'],
       ['help/troubleshooting', 'wrench', 'troubleshooting'],
       ['help/support', 'shield-check', 'support'],
     ];

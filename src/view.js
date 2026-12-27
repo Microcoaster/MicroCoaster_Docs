@@ -10,7 +10,14 @@ const root = path.join(__dirname, '..');
 const lucideDir = path.join(root, 'node_modules', 'lucide-static', 'icons');
 const lucideCache = new Map();
 
+/* Pictogramme maison : le tracé d'un coaster (lift, descente, looping, sortie) sur poteaux fins.
+   Repris de l'icône Lucide « roller-coaster », avec une voie épaisse et des poteaux légers. */
+const OWN = {
+  coaster: '<path stroke-width="1" d="M3 7.3V20.6M6 4.8V20.6M9 7.5V20.6M12 11.8V20.6M15 13.6V20.6M18 13.6V20.6M21 12.4V20.6"/><g stroke-width="2.2"><path d="M1 16.5C2 10 3 4.5 5.5 4.5S9.5 8.5 11.5 11s3 2.5 5 2.5c2.500 0 4.500-1 6.500-3"/><circle cx="16.5" cy="9.25" r="4.25"/></g>',
+};
+
 function lucide(name) {
+  if (OWN[name]) return OWN[name];
   if (lucideCache.has(name)) return lucideCache.get(name);
   let inner = '';
   try {
