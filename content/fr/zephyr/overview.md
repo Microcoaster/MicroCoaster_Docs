@@ -46,7 +46,7 @@ Un membre a remarqué dans la vidéo de présentation que les roues inférieures
 
 - La voie se courbe, et le train reste en place quel que soit l'angle. Les loopings et les corkscrews sont possibles.
 - L'espacement idéal entre les traverses est actuellement de 3 cm.
-- L'inclinaison est réglée par des clips de traverse pré-inclinés. L'équipe a d'abord parlé d'angles de 5 à 45 degrés. Au-delà de 40 degrés, des briques charnières ou des briques à tenons latéraux prennent le relais.
+- L'inclinaison est réglée par des clips de traverse pré-inclinés. L'équipe a d'abord parlé d'angles de 5 à 45 degrés.
 - La voie conserve son heartline quand elle s'incline.
 - Il est prévu que les clips arrivent sur des grappes, ce qui laisse des clips en plus que le kit n'utilise pas.
 

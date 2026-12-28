@@ -46,7 +46,7 @@ A member noticed in the presentation video that the bottom wheels seem to have f
 
 - The track bends, and the train stays on at every angle. Loops and corkscrews are possible.
 - The ideal spacing between crossties is currently 3 cm.
-- Banking is set by pre-banked crosstie clips. The team first spoke of angles from 5 to 45 degrees. Beyond 40 degrees, hinge bricks or bricks with side studs take over.
+- Banking is set by pre-banked crosstie clips. The team first spoke of angles from 5 to 45 degrees.
 - The track keeps its heartline when it banks.
 - The clips are planned to come on sprues, which leaves extra clips that the kit does not use.
 
