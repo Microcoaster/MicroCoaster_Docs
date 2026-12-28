@@ -13,7 +13,7 @@ Owners of the Founders Edition who had built it before report six to eight hours
 ## Space
 
 - The Starter Kit layout measures 80 × 30 cm, the Legacy Kit layout 150 × 65 cm.
-- One owner uses a table of 66 × 122 cm (26 × 48 in) and advises a longer one for the Legacy Kit. The Legacy Kit layout is longer than that table.
+- One owner uses a table of 66 × 122 cm (26 × 48 in) and advises a longer one for the Legacy Kit, whose layout is longer than that table.
 - For a compact layout of your own with interlocking elements, 1 m x 0.5 m to 1.5 m x 0.5 m is enough. It depends on your experience: build the layout from the manual first.
 - A table you can leave set up is worth it. Rebuilding wears the rails and the spine.
 
@@ -40,7 +40,7 @@ An electric precision screwdriver with a set of bits makes the long screwing ses
 | Fastener | Where it goes |
 | --- | --- |
 | M2x4 | Lift segments, and the four catwalk links of the lift catwalk |
-| M2x5 | Catwalks |
+| M2x5 | Catwalk brackets |
 | M3x10 bolt with nut | Joints |
 
 ::cards legacy-m2-screws legacy-bolt-nut

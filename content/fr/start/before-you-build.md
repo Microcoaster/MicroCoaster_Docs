@@ -13,9 +13,9 @@ Des propriétaires de la Founders Edition, qui l'avaient déjà montée, disent 
 ## La place
 
 - Le circuit du Starter Kit mesure 80 × 30 cm, celui du Legacy Kit 150 × 65 cm.
-- Un propriétaire utilise une table de 66 × 122 cm (26 × 48 in) et conseille plus long pour le Legacy Kit. Le circuit du Legacy Kit est plus long que cette table.
-- Pour un circuit compact de votre création avec des éléments entrelacés, 1 m x 0,5 m à 1,5 m x 0,5 m suffisent. Cela dépend de votre expérience : montez d'abord le circuit du manuel.
-- Une table que vous pouvez laisser en place, c'est un vrai plus. Les remontages usent les rails et la spine.
+- Un propriétaire utilise une table de 66 × 122 cm (26 × 48 in) et conseille plus long pour le Legacy Kit, dont le circuit dépasse cette table.
+- Pour un circuit compact de votre création avec des éléments imbriqués, 1 m x 0,5 m à 1,5 m x 0,5 m suffisent. Cela dépend de votre expérience : montez d'abord le circuit du manuel.
+- Une table que vous pouvez laisser en place vaut la peine. Les remontages usent les rails et la spine.
 
 ## Les outils
 
@@ -40,7 +40,7 @@ Un tournevis électrique de précision avec un jeu d'embouts facilite les longue
 | Vis | Où elle va |
 | --- | --- |
 | M2x4 | Segments du lift, et les quatre Catwalk-Link de la passerelle du lift |
-| M2x5 | Passerelles |
+| M2x5 | Consoles de passerelle |
 | Boulon M3x10 avec écrou | Joints |
 
 ::cards legacy-m2-screws legacy-bolt-nut

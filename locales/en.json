@@ -57,7 +57,7 @@
     "legacy": "The V-Track system at about 1:78, with the injection-moulded train.",
     "zephyr": "The next generation in H0, built around mini bricks.",
     "guides_title": "Guides",
-    "guides_lede": "From the first support to a full show sequence.",
+    "guides_lede": "From the first support to tuning the lift.",
     "status_dev": "In development",
     "help_title": "Stuck on a step?",
     "help_text": "The forum is where builders and the team answer. Search it first: most problems already have a solved thread.",
@@ -72,7 +72,7 @@
     "help_title_page": "A question about this page?",
     "help_text": "Ask on the forum. The team and other builders answer there, and solved threads stay searchable.",
     "help_forum": "Open the forum:",
-    "help_support_title": "Warranty or a missing part?",
+    "help_support_title": "Warranty or a broken part?",
     "help_support_text": "Open a support ticket. Keep your order number at hand.",
     "help_support": "Contact support"
   },

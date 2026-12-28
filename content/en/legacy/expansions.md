@@ -7,7 +7,7 @@ photo: expansion
 updated: 2026-12-27
 ---
 
-Every expansion uses the same V-Track parts as the kits. Prices are in euros, read on the official shop on 27 December 2026. Several expansions were sold out on that date. Each section below links to the sheet of its product.
+Every expansion uses the same V-Track parts as the kits. Prices are in euros, read on the official shop on 27 December 2026. Several expansions were sold out on that date. Each section below links to the sheet of its product. Extra coaches are on the page of [the train](/legacy/train), which is sold with one, three, four or five coaches.
 
 ## Which one first?
 
@@ -84,10 +84,6 @@ Page: [Track-Bridges](part:legacy-track-bridges).
 ::prices legacy-track-bridges
 
 A track bridge connects rails and spines between two track extensions. If you cut the rails in half, a gap forms between the segments. The bridge is a rigid connector that fills the gap and keeps the rails stable. An owner adds that it avoids losing speed there.
-
-## More coaches
-
-The train is sold with one, three, four or five coaches. See [The train](/legacy/train).
 
 ## Not released yet
 

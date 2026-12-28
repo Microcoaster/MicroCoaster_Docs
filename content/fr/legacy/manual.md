@@ -3,7 +3,7 @@ title: Manuel du Legacy Kit
 nav: Manuel
 description: Les treize étapes du manuel officiel du Legacy Kit, du lift à la passerelle du lift, planche par planche.
 forum: legacy
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 Voici le manuel du Legacy Kit (référence 140325, 610 pièces, dès 8 ans), planche par planche. Cliquez sur une planche pour l'agrandir. Sur la plupart des planches des étapes 1 à 9, les pièces grises sont déjà montées et les pièces noires sont celles que vous ajoutez à cette étape. Le manuel imprimé que l'on voit dans les vidéos est une autre édition : le corkscrew y est l'étape 4, et non l'étape 3.
@@ -28,17 +28,24 @@ Le bloc du lift contient le moteur, le potentiomètre qui règle la vitesse de l
 
 ![Planche 6 : le bloc du lift et sa première plateforme](manual:legacy/06)
 
-Les segments du lift se vissent entre eux avec les petites vis.
-
 ![Planche 7 : le segment bas du lift et son support, avec les vis M2x4](manual:legacy/07)
 
 :::warning Sur le lift, ce sont les vis M2x4
-Le kit contient deux longueurs de vis, M2x4 et M2x5. Le lift prend les plus courtes, les M2x4 : la planche 7 en montre 48.
+Le kit contient deux longueurs de vis, M2x4 et M2x5. Les segments du lift se vissent entre eux avec les plus courtes, les M2x4 : la planche 7 en montre 48.
 :::
 
 ![Planche 8 : plateformes et pieds](manual:legacy/08)
 
 ![Planche 9 : supports sur la base](manual:legacy/09)
+
+:::tip Si un support est trop serré ou trop lâche
+Les joints serrent fort, et c'est voulu : les rails mettent toute la structure sous tension, et les assemblages s'assouplissent à l'usage.
+
+- **Trop serré.** Servez-vous de l'outil métallique du kit comme d'un levier pour tourner le support et le mettre en place. Un léger coup de papier de verre sur l'embout mâle fonctionne aussi.
+- **Trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle.
+
+S'il vous manque un Support-B et qu'il vous reste un Support-C, prenez le C : une poutre est mal nommée dans le manuel imprimé. Plus de détails dans les [Conseils de montage](/legacy/tips#supports-et-joints).
+:::
 
 ![Planche 10 : le grand chevalet du lift](manual:legacy/10)
 
@@ -102,10 +109,6 @@ Le kit contient deux longueurs de vis, M2x4 et M2x5. Le lift prend les plus cour
 
 ![Planche 23 : le segment de freinage posé sur ses supports](manual:legacy/23)
 
-::gallery legacy-brake-run-expansion 2 | La zone de freinage sur ses supports, avant sa passerelle. La photo montre déjà la voie, posée aux étapes suivantes
-
-Deux vis sur la zone de freinage règlent la force du ralentissement, jusqu'à l'arrêt complet. Voir [Zone de freinage](/drive/brake-run).
-
 ## 6. Construire la courbe finale
 
 <details class="pfold" open><summary>Pièces de cette étape</summary>
@@ -114,11 +117,11 @@ Deux vis sur la zone de freinage règlent la force du ralentissement, jusqu'à l
 
 </details>
 
-![Planche 24 : plateformes et joints](manual:legacy/24)
+![Planche 24 : les plateformes et trois supports courts](manual:legacy/24)
 
 ![Planche 25 : un Track-C et deux Track-B posés sur les supports de la courbe finale](manual:legacy/25)
 
-La structure est debout. Cette partie pose la voie dessus : d'abord la spine, puis les traverses qui se clipsent sur la spine, puis les deux rails.
+La structure est maintenant debout. Les étapes suivantes posent la voie dessus : d'abord la spine (étapes 7 et 8), puis les traverses qui se clipsent sur la spine (étape 9), puis les deux rails (étape 11).
 
 ## 7. Raccorder la spine de la voie
 
@@ -129,8 +132,6 @@ La structure est debout. Cette partie pose la voie dessus : d'abord la spine, pu
 ::kitstep 7
 
 </details>
-
-Pièces nécessaires : 20 clips de spine et la spine.
 
 La spine est le tube noir qui passe au milieu de la voie. Elle commence en haut du lift et elle est tenue sur les supports par les clips de spine.
 
@@ -144,7 +145,7 @@ Déroulez la spine et détordez-la avant de la clipser. Une spine forcée dans u
 
 ## 8. Ajuster la spine à la zone de freinage
 
-La spine ne passe pas dans la zone de freinage. Le manuel dit : coupez la spine au début de la zone de freinage. La planche montre une lame pour la coupe.
+La spine ne passe pas dans la zone de freinage. Le manuel dit : coupez la spine au début de la zone de freinage.
 
 ![Planche 28 : couper la spine avec une lame (1), engager les bouts dans les deux extrémités de la zone de freinage (2, 3) et au pied du lift (4)](manual:legacy/28)
 
@@ -161,8 +162,6 @@ Une spine coupée trop court ne se rallonge qu'avec un raccord collé. Voir [rac
 ::kitstep 9
 
 </details>
-
-Pièces nécessaires : 281 traverses.
 
 Les traverses se clipsent sur la spine, l'une après l'autre, tout le long du circuit.
 
@@ -184,13 +183,11 @@ Chaque traverse doit être posée bien équilibrée, avec ses clips alignés ave
 
 </details>
 
-Pièces nécessaires : 2 consoles de passerelle et 8 vis M2x5.
-
 ![Planche 33 : la passerelle vissée à la zone de freinage avec des vis M2x5](manual:legacy/33)
 
-::gallery kit-legacy-kit 7,8 | La zone de freinage avec sa passerelle, le train arrêté dessus
-
 Les garde-corps se collent. Mettez une goutte de colle cyanoacrylate (super glue), environ 1 mm, au pied de chaque poteau de garde-corps. La colle n'est pas dans la boîte.
+
+::gallery kit-legacy-kit 7,8 | La zone de freinage avec sa passerelle, le train arrêté dessus
 
 ## 11. Installer les rails
 
@@ -199,8 +196,6 @@ Les garde-corps se collent. Mettez une goutte de colle cyanoacrylate (super glue
 ::kitstep 11
 
 </details>
-
-Pièces nécessaires : 2 rails.
 
 Chaque rail s'enfonce dans les extrémités des traverses, un côté après l'autre.
 
@@ -213,10 +208,6 @@ Chaque rail s'enfonce dans les extrémités des traverses, un côté après l'au
 - Appuyez avec les pouces. Il faut vraiment forcer.
 - Un sèche-cheveux ramollit un rail qui résiste. Ne le surchauffez pas.
 - Vous devrez recouper les rails. Dans un tonneau ou un looping, un côté est toujours plus court que l'autre. La coupe ne change rien au roulement du train.
-
-:::tip Où les rails commencent et finissent
-Dans le manuel, les rails partent du Track-Bridge, juste avant le bloc du lift, et sont coupés à la longueur à cet endroit. D'autres [Track-Bridges](/legacy/expansions#track-bridges-bundle) sont vendus en extension.
-:::
 
 ## 12. Monter et installer la chaîne
 
@@ -252,13 +243,11 @@ Les maillons sont petits et tiennent fermement. Des propriétaires les ouvrent a
 
 </details>
 
-Pièces nécessaires : 38 consoles de passerelle, 4 liens de passerelle (1 pour le sommet, 3 le long de la passerelle), 8 vis M2x4 et 56 vis M2x5.
-
 La passerelle du lift est vendue séparément des kits. Passez cette étape si vous ne l'avez pas. Voir [Extensions](/legacy/expansions#passerelle-du-lift).
 
 ![Planche 38 : la place de chaque partie de la passerelle le long du lift](manual:legacy/38)
 
-Le manuel prévient : il y a deux toutes petites fixations à différencier. Une pièce se place en haut, l'autre le long de la passerelle. Elles se ressemblent, vérifiez le dessin avant de visser.
+Les consoles se vissent sur le lift avec des vis M2x5, et les quatre liens de passerelle avec des vis M2x4. Le manuel prévient que les liens sont de deux sortes qui se ressemblent : l'un se place au sommet, les trois autres le long de la passerelle. Vérifiez le dessin avant de visser.
 
 ![Planche 39 : les deux petites pièces, et quelle vis va où](manual:legacy/39)
 
@@ -266,22 +255,13 @@ Le manuel prévient : il y a deux toutes petites fixations à différencier. Une
 
 Comme sur la zone de freinage, les garde-corps se collent avec une petite goutte de colle cyanoacrylate (super glue) par poteau.
 
-## Si un support est trop serré ou trop lâche
-
-Les joints serrent fort, et c'est voulu : les rails mettent toute la structure sous tension, et les assemblages s'assouplissent à l'usage.
-
-- **Trop serré.** Servez-vous de l'outil métallique du kit comme d'un levier pour tourner le support et le mettre en place. Un léger coup de papier de verre sur l'embout mâle fonctionne aussi.
-- **Trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle.
-
-Une poutre est mal nommée dans le manuel imprimé. Voir [Conseils de montage](/legacy/tips#supports-et-joints).
-
 ## Premier tour
 
 Avant le premier tour complet :
 
 1. Faites rouler le train à la main sur tout le circuit. Il ne doit accrocher nulle part.
 2. Placez le train au pied du lift et montez lentement le potentiomètre.
-3. Regardez le premier tour depuis le côté de la zone de freinage, et réglez les deux vis du frein. Voir [Zone de freinage](/drive/brake-run).
+3. Regardez le premier tour depuis le côté de la zone de freinage, et réglez ses deux vis : elles règlent la force du ralentissement, jusqu'à l'arrêt complet. Voir [Zone de freinage](/drive/brake-run).
 
 ::gallery kit-legacy-kit 6 | Le train au pied du lift, pris par la chaîne
 
@@ -289,8 +269,6 @@ Si le train ne termine pas le tour, allez à [Dépannage](/help/troubleshooting)
 
 ## D'autres circuits
 
-La page 40 du manuel montre des photos d'autres circuits.
-
-![Planche 40 : d'autres circuits montrés à la fin du manuel](manual:legacy/40)
+![Planche 40 : photos d'autres circuits, à la fin du manuel](manual:legacy/40)
 
 Une fois que le circuit du manuel fonctionne, chaque pièce peut être réutilisée pour un circuit de votre création. Voir [Concevoir un circuit](/layout/design) et les [extensions](/legacy/expansions).

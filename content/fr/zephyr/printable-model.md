@@ -11,7 +11,7 @@ updated: 2026-12-27
 MicroCoaster propose un petit coaster à imprimer chez soi, gratuitement, sous forme de fichiers 3MF. Il a été conçu par Ben Jacobs Coaster Designs et MicroCoaster.
 
 :::note Ce n'est pas le kit Zephyr
-Ce modèle s'imprime d'un seul bloc. Ce n'est pas le kit en briques décrit sur la page [Zephyr](/zephyr/overview). Ses fichiers portent le nom ZEPHYR.
+Ses fichiers portent le nom ZEPHYR, mais ce modèle s'imprime d'un seul bloc. Ce n'est pas le kit en briques décrit sur la page [Zephyr](/zephyr/overview).
 :::
 
 ## Les fichiers

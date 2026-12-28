@@ -18,11 +18,9 @@ It is purely mechanical. It has no motor and no sensor.
 
 | | |
 | --- | --- |
-| Principle | Friction on the underside of the train |
 | Setting | Two screws, from a light slowdown to a full stop |
 | Material | Nylon |
 | Track used | 160 mm |
-| Electronics | None |
 
 ## Parts
 
@@ -61,10 +59,10 @@ The brake is too tight. Loosen the two screws a little at a time until the train
 
 Even at full strength, the brake only stops a train that arrives slowly. Take speed off earlier in the layout.
 
-For anything else, ask in the [Propulsion forum](forum:f/propulsion).
+For anything else, ask in the [Lift Hill & Launch Track forum](forum:f/propulsion).
 
 ## Sources
 
-- MicroCoaster forum, Propulsion section: the principle of the brake, March 2025; the two setting screws and the announced version 2, October 2025; the 160 mm of track, March 2025.
+- MicroCoaster forum, Lift Hill & Launch Track section: the principle of the brake, March 2025; the two setting screws and the announced version 2, October 2025; the 160 mm of track, March 2025.
 - Official shop, sheet of the Brake-Run Expansion: material, compatible kits, catwalk option.
 - Legacy Kit manual, steps 5 and 8: the segment and the cut of the spine.

@@ -11,7 +11,7 @@ updated: 2026-12-27
 MicroCoaster offers a small roller coaster to print at home, free, as 3MF files. It was designed by Ben Jacobs Coaster Designs and MicroCoaster.
 
 :::note Not the Zephyr kit
-This model prints in one piece. It is not the brick kit described on the [Zephyr](/zephyr/overview) page. Its files carry the name ZEPHYR.
+Its files carry the name ZEPHYR, but this model prints in one piece. It is not the brick kit described on the [Zephyr](/zephyr/overview) page.
 :::
 
 ## The files

@@ -1,7 +1,7 @@
 ---
 title: Zephyr
 nav: Présentation
-description: La prochaine génération de MicroCoaster, en H0, construite en mini briques avec The Atom Brick. Ce qui a été annoncé à ce jour, et ce qui ne l'a pas été.
+description: La prochaine génération de MicroCoaster, en H0, construite en mini briques avec The Atom Brick. Ce que l'équipe a annoncé à ce jour.
 forum: zephyr
 status: dev
 photo: cat:zephyr-train-hero
@@ -9,7 +9,7 @@ updated: 2026-12-27
 ---
 
 :::note En développement
-Le Zephyr n'est pas en vente. Tout ce qui figure sur cette page vient d'annonces et de réponses données par l'équipe pendant le développement et peut changer avant la sortie.
+Le Zephyr n'est pas en vente. Tout ce qui figure sur cette page vient d'annonces et de réponses données par l'équipe pendant le développement et peut changer avant la sortie. Suivez les annonces dans le [forum Zephyr](forum:f/zephyr).
 :::
 
 ::shots zephyr-train-incoming zephyr-train-side zephyr-train-exploded | Le train Zephyr, menthe et noir
@@ -18,7 +18,7 @@ Deux vues de trois quarts du train sur sa voie, puis la vue éclatée qui sépar
 
 ## Ce que c'est
 
-Le Zephyr est un nouveau train de montagnes russes et un nouveau système de voie, développés par MicroCoaster avec The Atom Brick. Il ouvre une nouvelle série, annoncée pour 2027.
+Le Zephyr est un nouveau train de montagnes russes et un nouveau système de voie, développés par MicroCoaster avec The Atom Brick. Il ouvre une nouvelle série, annoncée pour 2027. La date de sortie n'est pas fixée : interrogée en octobre 2026, l'équipe a répondu vers mars 2027.
 
 | | |
 | --- | --- |
@@ -62,10 +62,4 @@ Le Zephyr est en H0, la Legacy Series est à environ 1:78. Les voies, les roues 
 
 La voie N, annoncée en décembre 2026 pour un autre modèle, n'est pas non plus la voie du Zephyr. Son écartement est plus petit que celui du V-Track Legacy et elle n'est pas compatible avec celui-ci.
 
-## Ce qui n'est pas encore connu
-
-La date de sortie n'est pas fixée. Interrogée en octobre 2026, l'équipe a répondu : vers mars 2027.
-
-Suivez les annonces dans le [forum Zephyr](forum:f/zephyr).
-
-Vous cherchez le coaster gratuit à imprimer ? Ce n'est pas le kit : voir [Modèle à imprimer](/zephyr/printable-model).
+Le coaster gratuit à imprimer, dont les fichiers portent le nom ZEPHYR, n'est pas le kit non plus : voir [Modèle à imprimer](/zephyr/printable-model).

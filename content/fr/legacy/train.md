@@ -41,9 +41,7 @@ Dans les kits, le train venait avec trois wagons en standard, deux de plus en op
 
 ## À quoi il ressemble
 
-::gallery legacy-python-coach 4,5,11,9,10,12
-
-De gauche à droite : le wagon de tête, le train vu de l'avant au ras de la voie, le train de trois wagons retourné avec ses quatre ensembles de roues, un wagon retourné avec son ensemble de roues et son attelage, à côté du châssis avant et de ses deux roulements à billes, la version en pièces détachées telle qu'elle arrive, et les roues.
+::gallery legacy-python-coach 4,5,11,9,10,12 | Dans l'ordre : le wagon de tête, le train vu de l'avant au ras de la voie, le train de trois wagons retourné avec ses quatre ensembles de roues, un wagon retourné avec son ensemble de roues et son attelage à côté du châssis avant et de ses deux roulements à billes, la version en pièces détachées telle qu'elle arrive, et les roues
 
 ## Montage
 

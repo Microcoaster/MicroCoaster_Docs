@@ -5,7 +5,7 @@ forum: entraide
 updated: 2026-12-27
 ---
 
-Find your symptom, try the fix. If it does not solve it, ask in the [Help forum](forum:f/entraide) with a photo or a short video.
+Find your symptom, try the fix. If it does not solve it, ask in the [Help forum](forum:f/entraide): say which kit you have and what you have already tried, and add a photo or a short video. For a broken or missing part, go to [Support and warranty](/help/support).
 
 Most of these answers come from the team. Those marked "owners" come from builders on the forum.
 
@@ -19,7 +19,7 @@ Most of these answers come from the team. Those marked "owners" come from builde
 | Does not pass a loop | The shape of the loop drains the speed | Reshape it, closer to a very large corkscrew. Adding a coach does not help |
 | Stops in a corkscrew | A badly clipped part catches the rail, or the twist is too tight | Push the train through by hand to find the spot. Clip again, even out the crossties, redo the twist |
 | Does not come back onto the lift (owners) | Speed lost in a banked section earlier in the layout | Correct the banking of the lower sections, raise the hill before. Loosen the brake |
-| Ran well, now valleys | The team believes a change of room temperature can be the cause | Reshape the track |
+| Ran well, now gets stuck in a valley | The team believes a change of room temperature can be the cause | Reshape the track |
 
 ## On the lift
 
@@ -54,10 +54,6 @@ Details on [The train](/legacy/train#when-something-is-wrong).
 | One beam B missing, one beam C left over | Misprint in the manual | Use the C |
 | Crossties loose on a rail that was on the lift or the brake run | Reported by one owner: the lift and brake crossties have widened the groove of the rail | The team says it was fixed later in production. Open a ticket if it blocks your build |
 | The whole layout slides on the table (Founders Edition owners) | Smooth table | Rubber drawer liner under the platforms |
-
-## Still stuck?
-
-Post in the forum. Say which kit you have, what you have already tried, and add a photo or a video. For a broken or missing part, go to [Support and warranty](/help/support).
 
 ## Sources
 

@@ -12,13 +12,12 @@ Build the layout of the manual first. It teaches how the rails take a shape and 
 
 The team gives 4000 mm of track for a Legacy Kit, of which 500 mm go into the lift and 160 mm into the brake run. It speaks of about 3500 mm left to shape freely. The shop sheet of the kit lists 3.5 m of V-Track.
 
-At 1:78, a real coaster 300 ft high would be 117 cm tall.
-
 ## How much room
 
 - The layout of the manual takes 150 × 65 cm for the Legacy Kit and 80 × 30 cm for the Starter Kit.
 - One owner builds on a table of 66 × 122 cm (26 × 48 in). It is too short for the Legacy Kit layout of the manual.
 - For a compact layout with interlocking elements, 1 m x 0.5 m to 1.5 m x 0.5 m is enough with some experience.
+- In height, at 1:78, a real coaster 300 ft high would be 117 cm tall.
 
 ## The lift comes first
 

@@ -9,10 +9,9 @@ updated: 2026-12-27
 
 | Your situation | Where to go |
 | --- | --- |
-| A question on assembly, a layout that does not run | The forum. Other builders and the team answer there |
-| A part broken or defective | A support ticket |
-| A part missing from the box | Email, or the contact form of the shop |
-| An order, a delivery, an invoice | Email, or the contact form of the shop |
+| A question on assembly, a layout that does not run | [The forum](#the-forum). Other builders and the team answer there |
+| A part broken or defective | [A support ticket](#a-part-is-broken-or-missing) |
+| A part missing from the box, an order, a delivery, an invoice | [Email, or the contact form of the shop](#contact) |
 
 ## The forum
 
@@ -24,11 +23,11 @@ Ask in the forum that matches your subject.
 | Legacy Series kits | [Legacy Series](forum:f/legacy) |
 | Founders Edition | [Founders Edition](forum:f/founders) |
 | Zephyr | [Zephyr](forum:f/zephyr) |
-| Layouts | [Layouts](forum:f/circuits) |
-| Lift, brakes, launch | [Propulsion](forum:f/propulsion) |
+| Layouts | [Layouts & track design](forum:f/circuits) |
+| Lift, brakes, launch | [Lift Hill & Launch Track](forum:f/propulsion) |
 | 3D printing | [3D printing](forum:f/impression-3d) |
 
-A good question has four things: the kit you own, what happens, what you have already tried, and a photo or a short video.
+A good question says which kit you own, what happens and what you have already tried, with a photo or a short video.
 
 ## Activate your warranty
 
@@ -65,13 +64,11 @@ The spare parts shops are not open all the time, and some parts go out of stock.
 | Contact form | [Contact page](https://microcoaster.com/pages/contact) |
 | Address | SCHIRNHOFER GES.M.B.H., Kaindorf 298, 8224 Kaindorf, Austria |
 
-Do not send anything back without asking first. A return that was not requested beforehand is not accepted.
-
-## Shipping
+## Shipping and returns
 
 MicroCoaster ships worldwide, except to countries with shipping restrictions. Shipping is free within the United States and the European Union. Elsewhere it costs more, and local import taxes of 40 to 150 EUR may apply.
 
-The details are in the [shipping policy](https://microcoaster.com/policies/shipping-policy). Returns and refunds follow the [refund policy](https://microcoaster.com/policies/refund-policy): you have 14 days after receipt to request a return.
+The details are in the [shipping policy](https://microcoaster.com/policies/shipping-policy). Returns and refunds follow the [refund policy](https://microcoaster.com/policies/refund-policy): you have 14 days after receipt to request a return. Do not send anything back without asking first. A return that was not requested beforehand is not accepted.
 
 ## Buying safely
 

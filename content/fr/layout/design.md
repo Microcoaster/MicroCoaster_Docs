@@ -12,13 +12,12 @@ Montez d'abord le circuit du manuel. Il vous apprend comment les rails prennent 
 
 L'équipe donne 4000 mm de voie pour un Legacy Kit, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage. Elle parle d'environ 3500 mm à mettre en forme librement. La fiche du kit sur la boutique indique 3,5 m de V-Track.
 
-À l'échelle 1:78, un vrai coaster de 300 ft de haut mesurerait 117 cm.
-
 ## Quelle place
 
 - Le circuit du manuel occupe 150 × 65 cm pour le Legacy Kit et 80 × 30 cm pour le Starter Kit.
 - Un propriétaire monte sur une table de 66 × 122 cm (26 × 48 in). Elle est trop courte pour le circuit du manuel du Legacy Kit.
 - Pour un circuit compact avec des éléments imbriqués, de 1 m x 0,5 m à 1,5 m x 0,5 m suffisent avec un peu d'expérience.
+- En hauteur, à l'échelle 1:78, un vrai coaster de 300 ft de haut mesurerait 117 cm.
 
 ## Le lift d'abord
 

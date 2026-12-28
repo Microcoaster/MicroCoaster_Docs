@@ -12,7 +12,7 @@ The Founders Edition is the first MicroCoaster, sold to the first customers. It 
 
 ::gallery founders-kit 1,7
 
-Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a voucher) in May 2023, then at €1,200 on the page of 2024. It was limited to 100 units. The team says it shipped 80 orders, over six months in 2023. The train was printed in yellow or grey. Its history and its sources are on the sheet of the [MicroCoaster Founders Edition](part:founders-kit). The train was also sold on its own: [Coasters: Maveriq train](part:founders-train-maveriq).
+Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a voucher) in May 2023, then at €1,200 on the shop page of 2024. It was limited to 100 units. The team says it shipped 80 orders, over six months in 2023. The train was printed in yellow or grey. Its history and its sources are on the sheet of the [MicroCoaster Founders Edition](part:founders-kit). The train was also sold on its own: [Coasters: Maveriq train](part:founders-train-maveriq).
 
 ## What makes it different
 

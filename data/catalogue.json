@@ -549,7 +549,7 @@
     },
     {
      "en": "The 3D render of the shop listing shows the collar with a side plug, which is the Founders Joint-F. It is not shown here.",
-     "fr": "Le rendu 3D de l'annonce de la boutique montre le collier à tenon latéral, c'est-à-dire la Joint-F Founders. Il n'est pas repris ici."
+     "fr": "Le rendu 3D de l'annonce de la boutique montre le collier à tenon latéral, c'est-à-dire le Joint-F Founders. Il n'est pas repris ici."
     }
    ],
    "twin": "legacy-joint-d"
@@ -1100,13 +1100,7 @@
    "place": {
     "en": "All along the spine, one after the other.",
     "fr": "Tout le long de la spine, l'une après l'autre."
-   },
-   "notes": [
-    {
-     "en": "The name says 100 crossties. The page has no description.",
-     "fr": "Le nom annonce 100 traverses. La page n'a pas de description."
-    }
-   ]
+   }
   },
   {
    "id": "founders-crosstie-b",
@@ -1208,7 +1202,6 @@
    "collections": [
     "founders-edition-parts-collection"
    ],
-   "shopText": "Includes:\n1 x Lift-Segment-B\n4 x Chain-Link with Hook\n8 x Chain-Link Flat\n4 x M2x4 Screws",
    "images": [
     {
      "file": "founders-lift-segment-b-drawing",
@@ -1220,8 +1213,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
-    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+    "en": "The shortest Founders section of the lift hill, with brackets at one end: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Le plus court des tronçons de lift Founders, avec des pattes à un bout : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
    },
    "place": {
     "en": "On the lift, screwed to the next segment with M2x4 screws.",
@@ -1245,12 +1238,6 @@
      "label": "M2x4",
      "pic": "m2"
     }
-   ],
-   "notes": [
-    {
-     "en": "The shortest Founders segment, with brackets at one end.",
-     "fr": "Le segment Founders le plus court, avec des pattes à un bout."
-    }
    ]
   },
   {
@@ -1273,7 +1260,6 @@
    "collections": [
     "founders-edition-parts-collection"
    ],
-   "shopText": "Includes:\n1 x Lift-Segment-C\n18 x Chain-Link with Hook\n36 x Chain-Link Flat\n4x M2x4 Fasteners",
    "images": [
     {
      "file": "founders-lift-segment-c-drawing",
@@ -1285,8 +1271,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
-    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+    "en": "Long straight section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Long tronçon droit du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
    },
    "place": {
     "en": "On the lift, screwed to the next segment with M2x4 screws.",
@@ -1310,12 +1296,6 @@
      "label": "M2x4",
      "pic": "m2"
     }
-   ],
-   "notes": [
-    {
-     "en": "The long straight segment.",
-     "fr": "Le long segment droit."
-    }
    ]
   },
   {
@@ -1338,7 +1318,6 @@
    "collections": [
     "founders-edition-parts-collection"
    ],
-   "shopText": "Includes:\n1 x Lift-Segment-D\n8 x Chain-Link with Hook\n16 x Chain-Link Flat\n4 x M2x4 Screws",
    "images": [
     {
      "file": "founders-lift-segment-d-drawing",
@@ -1350,8 +1329,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
-    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+    "en": "Curved section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Tronçon courbe du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
    },
    "place": {
     "en": "On the lift, screwed to the next segment with M2x4 screws.",
@@ -1374,12 +1353,6 @@
      "qty": 4,
      "label": "M2x4",
      "pic": "m2"
-    }
-   ],
-   "notes": [
-    {
-     "en": "A curved segment.",
-     "fr": "Un segment courbe."
     }
    ]
   },
@@ -1428,19 +1401,10 @@
     "en": "In the lift chain, between flat links. The Founders lift segments are sold with two flat links for one link with hook.",
     "fr": "Dans la chaîne du lift, entre des maillons plats. Les segments de lift Founders sont vendus avec deux maillons plats pour un maillon à crochet."
    },
-   "specs": [
-    {
-     "k": {
-      "en": "Marked on the drawing",
-      "fr": "Cotes du dessin"
-     },
-     "v": "6 · 3,49 · 5,7 · 9,4"
-    }
-   ],
    "notes": [
     {
-     "en": "The second image is a dimensioned drawing. It shows one link from the side and one from above, and the same drawing is used for both chain links. It does not print the unit.",
-     "fr": "La seconde image est un dessin coté. Il montre un maillon de côté et un de dessus, et le même dessin sert aux deux maillons. Il n'indique pas l'unité."
+     "en": "The second image is a dimensioned drawing. It shows one link from the side and one from above, and the same drawing is used for both chain links. It carries four dimensions, 6, 3.49, 5.7 and 9.4, and does not print the unit.",
+     "fr": "La seconde image est un dessin coté. Il montre un maillon de côté et un de dessus, et le même dessin sert aux deux maillons. Il porte quatre cotes, 6, 3,49, 5,7 et 9,4, sans indiquer l'unité."
     }
    ]
   },
@@ -1489,19 +1453,10 @@
     "en": "In the lift chain, with the links with hook.",
     "fr": "Dans la chaîne du lift, avec les maillons à crochet."
    },
-   "specs": [
-    {
-     "k": {
-      "en": "Marked on the drawing",
-      "fr": "Cotes du dessin"
-     },
-     "v": "6 · 3,49 · 5,7 · 9,4"
-    }
-   ],
    "notes": [
     {
-     "en": "The second image is a dimensioned drawing. It shows one link from the side and one from above, and the same drawing is used for both chain links. It does not print the unit.",
-     "fr": "La seconde image est un dessin coté. Il montre un maillon de côté et un de dessus, et le même dessin sert aux deux maillons. Il n'indique pas l'unité."
+     "en": "The second image is a dimensioned drawing. It shows one link from the side and one from above, and the same drawing is used for both chain links. It carries four dimensions, 6, 3.49, 5.7 and 9.4, and does not print the unit.",
+     "fr": "La seconde image est un dessin coté. Il montre un maillon de côté et un de dessus, et le même dessin sert aux deux maillons. Il porte quatre cotes, 6, 3,49, 5,7 et 9,4, sans indiquer l'unité."
     }
    ]
   },
@@ -1542,16 +1497,7 @@
    "place": {
     "en": "In the middle of the track, under the rails.",
     "fr": "Au milieu de la voie, sous les rails."
-   },
-   "specs": [
-    {
-     "k": {
-      "en": "Length",
-      "fr": "Longueur"
-     },
-     "v": "5 m (16.4 ft)"
-    }
-   ]
+   }
   },
   {
    "id": "founders-rails",
@@ -1584,32 +1530,13 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "The two running rails, snow grey. The product name says 19,6 ft / 6 m.",
-    "fr": "Les deux rails de roulement, gris neige. Le nom du produit dit 19,6 ft / 6 m."
+    "en": "The two running rails, snow grey.",
+    "fr": "Les deux rails de roulement, gris neige."
    },
    "place": {
     "en": "On each side of the crossties. The wheels of the train run on them.",
     "fr": "De chaque côté des traverses. Les roues du train roulent dessus."
    },
-   "specs": [
-    {
-     "k": {
-      "en": "Length",
-      "fr": "Longueur"
-     },
-     "v": {
-      "en": "6 m (19.6 ft) in the product name, 5 m (16.4 ft) on the image label",
-      "fr": "6 m (19,6 ft) d'après le nom du produit, 5 m (16,4 ft) d'après l'étiquette de l'image"
-     }
-    },
-    {
-     "k": {
-      "en": "Quantity",
-      "fr": "Quantité"
-     },
-     "v": "2"
-    }
-   ],
    "notes": [
     {
      "en": "The label on the image reads \"16,4ft / 5m\" while the product name says 19,6 ft / 6 m. The two do not agree, and neither says whether the length is that of one rail or of the two together.",
@@ -1661,13 +1588,7 @@
    "place": {
     "en": "Anywhere you extend the layout.",
     "fr": "Partout où vous prolongez le circuit."
-   },
-   "notes": [
-    {
-     "en": "The label on the image reads \"16,4 ft // 8,2 ft\".",
-     "fr": "L'étiquette de l'image indique « 16,4 ft // 8,2 ft »."
-    }
-   ]
+   }
   },
   {
    "id": "legacy-support-beams",
@@ -1728,28 +1649,6 @@
     "en": "Between two joints. A joint goes into each end of the tube.",
     "fr": "Entre deux joints. Un joint entre dans chaque extrémité du tube."
    },
-   "specs": [
-    {
-     "k": "Support-Beam-A",
-     "v": "23 mm"
-    },
-    {
-     "k": "Support-Beam-B",
-     "v": "37 mm"
-    },
-    {
-     "k": "Support-Beam-C",
-     "v": "59 mm"
-    },
-    {
-     "k": "Support-Beam-D",
-     "v": "96 mm"
-    },
-    {
-     "k": "Support-Beam-E",
-     "v": "155 mm"
-    }
-   ],
    "notes": [
     {
      "en": "One product, five lengths. The title says \"A / B / C / D\" but the page offers five variants, A to E.",
@@ -2514,6 +2413,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-B_350324d2-b140-4ab7-888a-dd7c26d24357.jpg"
+    },
+    {
+     "file": "crosstie-b",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shape",
@@ -2562,6 +2466,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-C.jpg"
+    },
+    {
+     "file": "crosstie-c",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shape",
@@ -2603,7 +2512,6 @@
     "legacy-series-shop",
     "legacy-series-spare-parts"
    ],
-   "shopText": "Includes:\n1 x Lift-Segment-A\n5 x Chain-Link with Hook\n20 x Chain-Link Flat\n4 x M2x4 Screws",
    "images": [
     {
      "file": "legacy-lift-segment-a-3d",
@@ -2620,8 +2528,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
-    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+    "en": "Curved section at the foot of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Tronçon courbe du pied du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
    },
    "place": {
     "en": "On the lift, screwed to the next segment with M2x4 screws.",
@@ -2650,10 +2558,6 @@
    ],
    "notes": [
     {
-     "en": "The curved segment at the foot of the lift.",
-     "fr": "Le segment courbe du pied du lift."
-    },
-    {
      "en": "The shop image file and the manual sources call this segment Lift-Segment-B. A Founders segment carries the same letter. The two are not matched here: the shop sells them with different numbers of chain links.",
      "fr": "Le fichier image de la boutique et les sources du manuel appellent ce segment Lift-Segment-B. Un segment Founders porte la même lettre. Les deux ne sont pas rapprochés ici : la boutique les vend avec des nombres de maillons différents."
     }
@@ -2681,7 +2585,6 @@
     "legacy-series-shop",
     "legacy-series-spare-parts"
    ],
-   "shopText": "Includes:\n1 x Lift-Segment-B\n12 x Chain-Link with Hook\n48 x Chain-Link Flat\n4x M2x4 Fasteners",
    "images": [
     {
      "file": "legacy-lift-segment-b-3d",
@@ -2698,8 +2601,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
-    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+    "en": "Long straight section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Long tronçon droit du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
    },
    "place": {
     "en": "On the lift, screwed to the next segment with M2x4 screws.",
@@ -2728,8 +2631,8 @@
    ],
    "notes": [
     {
-     "en": "The long straight segment. Adding one makes the lift higher: the Starter Kit has one, the Legacy Kit two.",
-     "fr": "Le long segment droit. En ajouter un rehausse le lift : le Starter Kit en a un, le Legacy Kit deux."
+     "en": "Adding one makes the lift higher: the Starter Kit has one, the Legacy Kit two.",
+     "fr": "En ajouter un rehausse le lift : le Starter Kit en a un, le Legacy Kit deux."
     },
     {
      "en": "The shop image file and the manual sources call this segment Lift-Segment-C. A Founders segment carries the same letter. The two are not matched here: the shop sells them with different numbers of chain links.",
@@ -2759,7 +2662,6 @@
     "legacy-series-shop",
     "legacy-series-spare-parts"
    ],
-   "shopText": "Includes:\n1 x Lift-Segment-C\n5 x Chain-Link with Hook\n20 x Chain-Link Flat\n4 x M2x4 Screws",
    "images": [
     {
      "file": "legacy-lift-segment-c-3d",
@@ -2776,8 +2678,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "Section of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
-    "fr": "Tronçon du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
+    "en": "Curved section at the crest of the lift hill: a channel in which the chain runs under the train. Sold with the chain links that go with its length.",
+    "fr": "Tronçon courbe de la crête du lift : un canal dans lequel la chaîne circule sous le train. Vendu avec les maillons de chaîne qui correspondent à sa longueur."
    },
    "place": {
     "en": "On the lift, screwed to the next segment with M2x4 screws.",
@@ -2806,10 +2708,6 @@
    ],
    "notes": [
     {
-     "en": "The curved segment at the crest of the lift.",
-     "fr": "Le segment courbe de la crête du lift."
-    },
-    {
      "en": "The shop image file and the manual sources call this segment Lift-Segment-D. A Founders segment carries the same letter. The two are not matched here: the shop sells them with different numbers of chain links.",
      "fr": "Le fichier image de la boutique et les sources du manuel appellent ce segment Lift-Segment-D. Un segment Founders porte la même lettre. Les deux ne sont pas rapprochés ici : la boutique les vend avec des nombres de maillons différents."
     }
@@ -2837,7 +2735,6 @@
     "legacy-series-shop",
     "legacy-series-spare-parts"
    ],
-   "shopText": "M3x10 Bolt with Nut for Joints",
    "images": [
     {
      "file": "legacy-bolt-nut-3d",
@@ -2855,16 +2752,7 @@
    "place": {
     "en": "Through the eyes of two joints.",
     "fr": "À travers les œils de deux joints."
-   },
-   "specs": [
-    {
-     "k": {
-      "en": "Size",
-      "fr": "Taille"
-     },
-     "v": "M3 x 10"
-    }
-   ]
+   }
   },
   {
    "id": "legacy-rails-spine",
@@ -2961,7 +2849,6 @@
     "legacy-series-shop",
     "legacy-series-spare-parts"
    ],
-   "shopText": "Rails, spine and track-A",
    "images": [
     {
      "file": "legacy-track-bundles-3d",
@@ -3027,21 +2914,7 @@
    "place": {
     "en": "At a cut in the track, in place of a few crossties.",
     "fr": "À une coupe de la voie, à la place de quelques traverses."
-   },
-   "includes": [
-    {
-     "qty": 1,
-     "label": "Up-Curved Bridge"
-    },
-    {
-     "qty": 1,
-     "label": "Straight-Bridge"
-    },
-    {
-     "qty": 1,
-     "label": "Down-Curved Bridge"
-    }
-   ]
+   }
   },
   {
    "id": "legacy-python-coach",
@@ -3197,8 +3070,8 @@
    },
    "notes": [
     {
-     "en": "The shop text says both \"24 precision-machined stainless steel wheels\" and \"6 mirror polished wheels per car\". The official photos of the three-coach train turned over show four wheel assemblies: one under each coach and one on the front chassis. With 6 wheels on each, that gives the 24 of the shop text.",
-     "fr": "Le texte de la boutique dit à la fois « 24 roues en acier inoxydable » et « 6 roues polies par wagon ». Les photos officielles du train de trois wagons retourné montrent quatre trains de roues : un sous chaque wagon et un sur le châssis avant. Avec 6 roues sur chacun, on retrouve les 24 du texte de la boutique."
+     "en": "The shop text says both \"24 Precision-Machined Stainless Steel Wheels\" and \"6 mirror polished wheels per car\". The official photos of the three-coach train turned over show four wheel assemblies: one under each coach and one on the front chassis. With 6 wheels on each, that gives the 24 of the shop text.",
+     "fr": "Le texte de la boutique dit à la fois « 24 Precision-Machined Stainless Steel Wheels » et « 6 mirror polished wheels per car ». Les photos officielles du train de trois wagons retourné montrent quatre trains de roues : un sous chaque wagon et un sur le châssis avant. Avec 6 roues sur chacun, on retrouve les 24 du texte de la boutique."
     }
    ]
   },
@@ -3228,7 +3101,7 @@
     "legacy-series-expansions",
     "legacy-series-shop"
    ],
-   "shopText": "Brake-Run Expansion\nThe Friction Brake-Run Expansion gives you full control over your MicroCoaster’s deceleration. Designed for precision braking, this expansion slows down your train smoothly without abrupt stops, ensuring a realistic roller coaster experience.\nKey Features:\nAdjustable Braking Strength – Fine-tune the friction level to achieve the perfect slowdown.\nSeamless Integration – Compatible with both the Starter-Kit and Legacy-Kit for effortless installation.\nDurable, High-Quality Material – Manufactured with Nylon\nRealistic Functionality – Simulates the friction-based brake systems found in real roller coasters.\nWhether you want a controlled stop at the station or just a slight reduction in speed before a final drop, this expansion puts the power in your hands.\nIncluded in this Kit:\n1 x Brake-Run-Segment\n3 x Platform-B\n4 x Feet-A\n4 x Support-A\n4 x Support-B\n16 x Joint-A\n4 x Joint-C\n8 x M3 Bolt&Nut\n4 x Fundament",
+   "shopText": "The Friction Brake-Run Expansion gives you full control over your MicroCoaster’s deceleration. Designed for precision braking, this expansion slows down your train smoothly without abrupt stops, ensuring a realistic roller coaster experience.\nKey Features:\nAdjustable Braking Strength – Fine-tune the friction level to achieve the perfect slowdown.\nSeamless Integration – Compatible with both the Starter-Kit and Legacy-Kit for effortless installation.\nDurable, High-Quality Material – Manufactured with Nylon\nRealistic Functionality – Simulates the friction-based brake systems found in real roller coasters.\nWhether you want a controlled stop at the station or just a slight reduction in speed before a final drop, this expansion puts the power in your hands.",
    "images": [
     {
      "file": "legacy-brake-run-expansion-3d",
@@ -3336,7 +3209,6 @@
     "legacy-series-expansions",
     "legacy-series-shop"
    ],
-   "shopText": "2 x Platform-C\n4 x Fundament\n20 x Joint-A\n4 x Joint-B\n6x Joint-C\n2 x Joint-D\n1 x Lift-Segment-B\n60 x Chain pieces (12/48)\n12 x M3 Fastener & Nut\n4 x M2 Fasteners\n2 x Feet-B\n2 x Feet-C\n4 x Support-B\n1 x Support-C\n3 x Support-D\n6 x Support-E",
    "images": [
     {
      "file": "legacy-height-expansion-photo-1",
@@ -3456,7 +3328,6 @@
     "legacy-series-expansions",
     "legacy-series-shop"
    ],
-   "shopText": "6 x Platform-A\n2 x Platform-B\n1 x Platform-C\n8 x Fundament\n≈ 60 x Track-A\n4 x Track-B\n4 x Track-D\n1x Track-Bridge Up-curved\n16 x M3 Fastener & Nut\nRail: 240cm\nSpine: 120cm\n2 x Feet-A\n2 x Feet-B\n2 x Feet-C\n28 x Joint-A\n4 x Joint-B\n4 x Joint-C\n2 x Support-A\n4 x Support-B\n4 x Support-C\n4 x Support-D",
    "images": [
     {
      "file": "legacy-length-expansion-photo-1",
@@ -3566,10 +3437,6 @@
     }
    ],
    "notes": [
-    {
-     "en": "The list names a \"Track-D\". No product, drawing or manual page found shows a part with that name.",
-     "fr": "La liste cite un « Track-D ». Aucun produit, dessin ou page du manuel trouvé ne montre une pièce de ce nom."
-    },
     {
      "en": "That \"240 cm of rail\" means two rails of 120 cm is our reading: the shop only writes \"Rail: 240cm\".",
      "fr": "Que « 240 cm de rail » signifie deux rails de 120 cm est notre lecture : la boutique écrit seulement « Rail: 240cm »."
@@ -3805,7 +3672,7 @@
    "notes": [
     {
      "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
-     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+     "fr": "Non vendu seul. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
     }
    ]
   },
@@ -3835,7 +3702,7 @@
    "notes": [
     {
      "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
-     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+     "fr": "Non vendu seul. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
     }
    ]
   },
@@ -4023,8 +3890,8 @@
    },
    "notes": [
     {
-     "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection and the shop redirects visitors to the Legacy Series page. The prices are the last ones the page carries: they are prices of the time, not a current offer.",
-     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series. Les prix sont les derniers que la page porte : ce sont des prix d'époque, pas une offre actuelle."
+     "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection and the shop redirects visitors to the Legacy Series page.",
+     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series."
     },
     {
      "en": "The platform count changes with the source: 308 pieces in the launch newsletter, 304 on the product page, 335 and 355 on the landing page.",
@@ -4301,12 +4168,16 @@
    },
    "notes": [
     {
-     "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection and the shop redirects visitors to the Legacy Series page. The prices are the last ones the page carries: they are prices of the time, not a current offer.",
-     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series. Les prix sont les derniers que la page porte : ce sont des prix d'époque, pas une offre actuelle."
+     "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection and the shop redirects visitors to the Legacy Series page.",
+     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series."
     },
     {
      "en": "The piece count changes with the source: 469 platform pieces in the launch newsletter, 520 on the product page, 610 on the landing page and on the manual cover.",
      "fr": "Le nombre de pièces change selon la source : 469 pièces de plateforme dans la lettre de lancement, 520 sur la page produit, 610 sur la page de présentation et sur la couverture du manuel."
+    },
+    {
+     "en": "The two track lengths in the table do not count the same thing. The shop lists 3.5 m of V-Track. On the forum the team gives 4000 mm of track in all, of which 500 mm go into the lift and 160 mm into the brake run, and speaks of about 3500 mm left to shape freely.",
+     "fr": "Les deux longueurs de voie du tableau ne comptent pas la même chose. La boutique indique 3,5 m de V-Track. Sur le forum, l'équipe donne 4000 mm de voie en tout, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage, et parle d'environ 3500 mm à mettre en forme librement."
     }
    ],
    "specs": [
@@ -4727,10 +4598,6 @@
    ],
    "notes": [
     {
-     "en": "This product is no longer on sale. Its prices are prices of the time.",
-     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
-    },
-    {
      "en": "The photos are frames from the reel Tom posted on 15 April 2025, where he runs the kit and turns the crank. The product photos of the shop are no longer online.",
      "fr": "Les photos sont des images tirées du réel que Tom a publié le 15 avril 2025, où il fait tourner le kit et actionne la manivelle. Les photos produit de la boutique ne sont plus en ligne."
     },
@@ -4821,7 +4688,7 @@
     "fr": "Le plus grand kit de la Legacy Series : le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte."
    },
    "place": {
-    "en": "A complete layout on its own, built from the Legacy Kit manual, then raised and lengthened with the two extensions.",
+    "en": "A complete layout on its own, built from the Legacy Kit manual, then raised and lengthened with the two expansions.",
     "fr": "Un circuit complet à lui seul, monté d'après le manuel du Legacy Kit, puis rehaussé et allongé avec les deux extensions."
    },
    "includes": [
@@ -4865,7 +4732,7 @@
       "fr": "Système de plateformes"
      },
      "v": {
-      "en": "That of the Legacy Kit, plus the two extensions",
+      "en": "That of the Legacy Kit, plus the two expansions",
       "fr": "Celui du Legacy Kit, plus les deux extensions"
      }
     },
@@ -4939,8 +4806,8 @@
    ],
    "notes": [
     {
-     "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection. The prices are the last ones the page carries: they are prices of the time, not a current offer.",
-     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection. Les prix sont les derniers que la page porte : ce sont des prix d'époque, pas une offre actuelle."
+     "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection.",
+     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection."
     },
     {
      "en": "The shop matches this kit with the catwalk for three lift segments. A third segment comes with the Height Expansion: that link is our deduction, the shop does not state it.",
@@ -5086,10 +4953,6 @@
    "twin": "collector-edition-steel-wheels",
    "notes": [
     {
-     "en": "This product is no longer on sale. Its prices are prices of the time.",
-     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
-    },
-    {
      "en": "The product page says 980 numbered units. With the 20 units of the steel-wheel version that makes 1,000, the figure given on the home page of the time.",
      "fr": "La page produit annonce 980 exemplaires numérotés. Avec les 20 exemplaires de la version à roues en acier, cela fait 1 000, le chiffre donné sur la page d'accueil de l'époque."
     },
@@ -5186,26 +5049,17 @@
      }
     }
    ],
-   "priceHistory": [
+   "sources": [
     {
-     "date": "2024-12-03",
-     "what": {
-      "en": "€100.00, already out of stock",
-      "fr": "100,00 €, déjà épuisé"
-     },
-     "source": {
-      "en": "Archived shop page",
-      "fr": "Page de la boutique archivée"
+     "label": {
+      "en": "Archived shop page, 3 December 2024",
+      "fr": "Page de la boutique archivée, 3 décembre 2024"
      },
      "url": "https://web.archive.org/web/20241203074712/https://microcoaster.com/products/collectors-edition-with-steel-wheels"
     }
    ],
    "twin": "collector-edition",
    "notes": [
-    {
-     "en": "This product is no longer on sale. Its prices are prices of the time.",
-     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
-    },
     {
      "en": "The renders on the listing show the black model. No image found shows the steel wheels themselves.",
      "fr": "Les rendus de l'annonce montrent le modèle noir. Aucune image trouvée ne montre les roues en acier elles-mêmes."
@@ -5417,10 +5271,6 @@
    ],
    "notes": [
     {
-     "en": "This product is no longer on sale. Its prices are prices of the time.",
-     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
-    },
-    {
      "en": "Two prices exist for this kit: €690, or €590 with a voucher, in May 2023, then €1,200 on the page of 2024, which also says \"new parts and more supports than originally sold\". Nothing found explains the change in so many words.",
      "fr": "Deux prix existent pour ce kit : 690 €, ou 590 € avec un bon, en mai 2023, puis 1 200 € sur la page de 2024, qui précise aussi « new parts and more supports than originally sold ». Aucune source trouvée n'explique ce changement."
     },
@@ -5486,50 +5336,21 @@
     "en": "On Founders Edition track.",
     "fr": "Sur la voie Founders Edition."
    },
-   "specs": [
+   "sources": [
     {
-     "k": {
-      "en": "Colours",
-      "fr": "Couleurs"
-     },
-     "v": "Golden Yellow, Classic Grey"
-    },
-    {
-     "k": {
-      "en": "Delivered in",
-      "fr": "Livré dans"
-     },
-     "v": {
-      "en": "A protective case",
-      "fr": "Une boîte de protection"
-     }
-    }
-   ],
-   "priceHistory": [
-    {
-     "date": "2024-05-28",
-     "what": {
-      "en": "€89.90",
-      "fr": "89,90 €"
-     },
-     "source": {
-      "en": "Archived shop page",
-      "fr": "Page de la boutique archivée"
+     "label": {
+      "en": "Archived shop page, 28 May 2024",
+      "fr": "Page de la boutique archivée, 28 mai 2024"
      },
      "url": "https://web.archive.org/web/20240528224113/https://microcoaster.com/products/coasters"
     }
    ],
    "notes": [
     {
-     "en": "This product is no longer on sale. Its prices are prices of the time.",
-     "fr": "Ce produit n'est plus en vente. Ses prix sont des prix d'époque."
-    },
-    {
      "en": "The drawing on the listing is labelled Maveriq. The home page of 2023 describes the train as inspired by Maverick, with 30 steel wheels.",
      "fr": "Le dessin de l'annonce porte le nom Maveriq. La page d'accueil de 2023 décrit le train comme inspiré de Maverick, avec 30 roues en acier."
     }
-   ],
-   "shopText": "Comes in a protective case"
+   ]
   }
  ],
  "legacyKitSteps": [

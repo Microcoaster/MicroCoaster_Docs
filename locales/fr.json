@@ -57,10 +57,10 @@
     "legacy": "Le système V-Track, à l'échelle 1:78 environ, avec le train moulé par injection.",
     "zephyr": "La prochaine génération, en H0, construite autour de mini briques.",
     "guides_title": "Guides",
-    "guides_lede": "Du premier support à une séquence complète.",
+    "guides_lede": "Du premier support au réglage du lift.",
     "status_dev": "En développement",
     "help_title": "Bloqué sur une étape ?",
-    "help_text": "Le forum est l'endroit où les membres et l'équipe répondent. Cherchez d'abord : la plupart des soucis ont déjà un sujet résolu.",
+    "help_text": "Le forum est l'endroit où les monteurs et l'équipe répondent. Cherchez-y d'abord : la plupart des problèmes ont déjà un sujet résolu.",
     "help_forum": "Poser la question sur le forum",
     "help_support": "Garantie et pièces détachées",
     "hero_tag": "610 pièces · 13 étapes"
@@ -72,7 +72,7 @@
     "help_title_page": "Une question sur cette page ?",
     "help_text": "Posez la question sur le forum. L'équipe et les autres membres y répondent, et les sujets résolus restent consultables.",
     "help_forum": "Ouvrir le forum :",
-    "help_support_title": "Garantie ou pièce manquante ?",
+    "help_support_title": "Garantie ou pièce cassée ?",
     "help_support_text": "Ouvrez un ticket de support. Gardez votre numéro de commande sous la main.",
     "help_support": "Contacter le support"
   },
@@ -96,7 +96,7 @@
     "todo": "À compléter"
   },
   "footer": {
-    "say": "La documentation de ceux qui montent.",
+    "say": "La documentation des monteurs.",
     "base": "Documentation produit",
     "support": "Support",
     "nav": "Pied de page"

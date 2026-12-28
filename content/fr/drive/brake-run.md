@@ -18,11 +18,9 @@ Elle est purement mécanique. Elle n'a ni moteur ni capteur.
 
 | | |
 | --- | --- |
-| Principe | Friction sur le dessous du train |
 | Réglage | Deux vis, du simple ralentissement à l'arrêt complet |
 | Matière | Nylon |
 | Voie utilisée | 160 mm |
-| Électronique | Aucune |
 
 ## Pièces
 
@@ -61,10 +59,10 @@ Le frein est trop serré. Desserrez les deux vis petit à petit jusqu'à ce que 
 
 Même à pleine force, le frein n'arrête qu'un train qui arrive lentement. Retirez de la vitesse plus tôt dans le circuit.
 
-Pour le reste, posez la question dans le [forum Propulsion](forum:f/propulsion).
+Pour le reste, posez la question dans le [forum Lift Hill et Launch Track](forum:f/propulsion).
 
 ## Sources
 
-- Forum MicroCoaster, section Propulsion : le principe du frein, mars 2025 ; les deux vis de réglage et la version 2 annoncée, octobre 2025 ; les 160 mm de voie, mars 2025.
+- Forum MicroCoaster, section Lift Hill et Launch Track : le principe du frein, mars 2025 ; les deux vis de réglage et la version 2 annoncée, octobre 2025 ; les 160 mm de voie, mars 2025.
 - Boutique officielle, fiche de la Brake-Run Expansion : matière, kits compatibles, option passerelle.
 - Manuel du Legacy Kit, étapes 5 et 8 : le segment et la coupe de la spine.

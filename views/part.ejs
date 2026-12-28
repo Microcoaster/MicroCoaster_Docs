@@ -21,7 +21,7 @@
   // Le sommaire de la fiche, rangé sous son entrée dans le sommaire de gauche.
   const toc = [
     item.role && ['role', t('parts.role')],
-    item.role && ['place', t('parts.place')],
+    item.role && item.basis !== 'unknown' && ['place', t('parts.place')],
     priceTable && ['price', priceTitle],
     item.priceHistory && ['history', t('parts.history')],
     item.specs && ['specs', t('parts.specs')],
@@ -81,9 +81,11 @@
         <% if (item.role) { %>
           <h2 id="role"><%= t('parts.role') %></h2>
           <p><%= tr(item.role) %></p>
+          <% if (item.basis !== 'unknown') { %>
           <h2 id="place"><%= t('parts.place') %></h2>
           <p><%= tr(item.place) %></p>
-          <p class="basis basis-<%= item.basis %>"><%- icon(item.basis === 'shape' || item.basis === 'unknown' ? 'circle-help' : 'badge-check') %><span><%= t('parts.b_' + item.basis) %></span></p>
+          <% } %>
+          <% if (item.basis !== 'unknown') { %><p class="basis basis-<%= item.basis %>"><%- icon(item.basis === 'shape' || item.basis === 'unknown' ? 'circle-help' : 'badge-check') %><span><%= t('parts.b_' + item.basis) %></span></p><% } %>
         <% } %>
 
         <% if (item.notes) { %>
@@ -123,7 +125,7 @@
           <h2 id="includes"><%= t('parts.includes') %></h2>
           <ul class="plist">
             <% item.includes.map(line).forEach((l) => { %>
-              <li><% if (l.p) { const c = cover(l.p, l.label); %><a href="<%= url('parts/' + l.p.id) %>"><span class="pthumb"><img src="<%= partSrc(c, true) %>" alt="" width="56" height="56" data-tone="<%= c.tone %>" loading="lazy"></span><b><%= l.qty %> ×</b><span><%- cat.refs(l.name) %></span></a><% } else { %><span class="plist-plain"><% const pc = l.pic ? { src: '/img/parts/' + l.pic + '.webp', tone: 'light' } : (l.name && item.name.startsWith(l.name)) ? { src: partSrc(cover(item), true), tone: cover(item).tone } : null; %><% if (pc) { %><span class="pthumb"><img src="<%= pc.src %>" alt="" width="56" height="56" data-tone="<%= pc.tone %>" loading="lazy"></span><% } else { %><span class="pthumb pthumb-none"></span><% } %><b><%= l.qty %> ×</b><span><%= l.name %></span></span><% } %></li>
+              <li><% if (l.p) { const c = cover(l.p, l.label); %><a href="<%= url('parts/' + l.p.id) %>"><span class="pthumb"><img src="<%= partSrc(c, true) %>" alt="" width="56" height="56" data-tone="<%= c.tone %>" loading="lazy"></span><b><%= l.qty %> ×</b><span><%- cat.refs(l.name) %></span></a><% } else { %><span class="plist-plain"><% const pc = l.pic ? { src: '/img/parts/' + l.pic + '.webp', tone: 'light' } : (l.name && item.name.includes(l.name)) ? { src: partSrc(cover(item), true), tone: cover(item).tone } : null; %><% if (pc) { %><span class="pthumb"><img src="<%= pc.src %>" alt="" width="56" height="56" data-tone="<%= pc.tone %>" loading="lazy"></span><% } else { %><span class="pthumb pthumb-none"></span><% } %><b><%= l.qty %> ×</b><span><%= l.name %></span></span><% } %></li>
             <% }) %>
           </ul>
           <p class="pnote"><%= t('parts.includes_src') %></p>
@@ -136,7 +138,7 @@
             <h3 id="step-<%= s.n %>"><%= s.n %>. <%= tr(s.title) %> <small><%= t(/[–-]/.test(s.pages) ? 'parts.pages' : 'parts.page') %> <%= s.pages %></small></h3>
             <ul class="plist">
               <% s.parts.map(line).forEach((l) => { %>
-                <li><% if (l.p) { const c = cover(l.p, l.label); %><a href="<%= url('parts/' + l.p.id) %>"><span class="pthumb"><img src="<%= partSrc(c, true) %>" alt="" width="56" height="56" data-tone="<%= c.tone %>" loading="lazy"></span><b><%= l.qty %> ×</b><span><%- cat.refs(l.name) %></span></a><% } else { %><span class="plist-plain"><% const pc = l.pic ? { src: '/img/parts/' + l.pic + '.webp', tone: 'light' } : (l.name && item.name.startsWith(l.name)) ? { src: partSrc(cover(item), true), tone: cover(item).tone } : null; %><% if (pc) { %><span class="pthumb"><img src="<%= pc.src %>" alt="" width="56" height="56" data-tone="<%= pc.tone %>" loading="lazy"></span><% } else { %><span class="pthumb pthumb-none"></span><% } %><b><%= l.qty %> ×</b><span><%= l.name %></span></span><% } %></li>
+                <li><% if (l.p) { const c = cover(l.p, l.label); %><a href="<%= url('parts/' + l.p.id) %>"><span class="pthumb"><img src="<%= partSrc(c, true) %>" alt="" width="56" height="56" data-tone="<%= c.tone %>" loading="lazy"></span><b><%= l.qty %> ×</b><span><%- cat.refs(l.name) %></span></a><% } else { %><span class="plist-plain"><% const pc = l.pic ? { src: '/img/parts/' + l.pic + '.webp', tone: 'light' } : (l.name && item.name.includes(l.name)) ? { src: partSrc(cover(item), true), tone: cover(item).tone } : null; %><% if (pc) { %><span class="pthumb"><img src="<%= pc.src %>" alt="" width="56" height="56" data-tone="<%= pc.tone %>" loading="lazy"></span><% } else { %><span class="pthumb pthumb-none"></span><% } %><b><%= l.qty %> ×</b><span><%= l.name %></span></span><% } %></li>
               <% }) %>
             </ul>
           <% }) %>

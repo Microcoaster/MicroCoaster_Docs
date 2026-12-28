@@ -40,15 +40,13 @@ The smallest kit, at €299: one metre of track and a lift turned by hand. It wa
 
 Page: [Starter Kit Lite](part:kit-starter-kit-lite).
 
-::gallery kit-starter-kit-lite 1,2
+::gallery kit-starter-kit-lite 1,2 | The whole layout and the hand crank of the lift, two frames from the reel Tom posted on 15 April 2025
 
 ::video starter-kit-lite
 
-The pictures are frames from the reel Tom posted on 15 April 2025: the whole layout, and the hand crank of the lift.
-
 ### Starter Kit
 
-The entry kit with a motorised lift.
+The entry kit with a motorised lift: a compact layout with a lift of one straight segment.
 
 Page: [Starter Kit](part:kit-starter-kit).
 
@@ -60,7 +58,7 @@ Reference 140325, 610 pieces on the manual cover, age 8 and up. The manual build
 
 Page: [Legacy Kit](part:kit-legacy-kit).
 
-::gallery kit-legacy-kit 1,2,7 | The whole layout, the train at the top of the lift, and the train on the brake run with its catwalk
+::gallery kit-legacy-kit 1,2,7 | The whole layout, the train on the first drop below the top of the lift, and the train on the brake run with its catwalk
 
 The shop gives the Legacy Kit 3.5 m of V-Track. The figure the team gave on the forum is 4000 mm of track in all, of which 500 mm go into the lift and 160 mm into the brake run.
 
@@ -82,20 +80,20 @@ Page: [Legacy Plus Kit](part:kit-legacy-plus-kit).
 
 The Starter Kit, the Legacy Kit and the Legacy Plus Kit came with a three-coach train to assemble. A five-coach train and a pre-assembled train were paid options. The Starter Kit Lite was sold in one version only, with a three-coach train.
 
-::gallery kit-legacy-kit 13,14
-
-## Before the Legacy Series
-
-::timeline
-
-The earlier products have their own sheets: the [Founders Edition kit](part:founders-kit) and its [Maveriq train](part:founders-train-maveriq), then the two display trains of November 2024, the [Collectors Edition](part:collector-edition) and the [Collectors Edition with Steel-Wheels](part:collector-edition-steel-wheels).
-
-::cards founders-kit founders-train-maveriq collector-edition collector-edition-steel-wheels
+::gallery kit-legacy-kit 13,14 | The two option charts of the shop: train size, and assembly
 
 ## What is not in the box
 
 - The 18650 cell for the lift.
 - Super glue for the catwalk fences.
+
+## Timeline
+
+::timeline
+
+The products sold before the Legacy Series have their own sheets.
+
+::cards founders-kit founders-train-maveriq collector-edition collector-edition-steel-wheels
 
 ## Buying safely
 

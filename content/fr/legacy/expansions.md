@@ -7,7 +7,7 @@ photo: expansion
 updated: 2026-12-27
 ---
 
-Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros, relevés sur la boutique officielle le 27 décembre 2026. Plusieurs extensions étaient épuisées à cette date. Chaque section ci-dessous renvoie à la fiche de son produit.
+Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros, relevés sur la boutique officielle le 27 décembre 2026. Plusieurs extensions étaient épuisées à cette date. Chaque section ci-dessous renvoie à la fiche de son produit. Les wagons supplémentaires sont sur la page du [train](/legacy/train), vendu avec un, trois, quatre ou cinq wagons.
 
 ## Laquelle en premier ?
 
@@ -85,10 +85,6 @@ Fiche : [Track-Bridges](part:legacy-track-bridges).
 
 Un pont de voie relie les rails et les spines entre deux extensions de voie. Si vous coupez les rails en deux, un vide se forme entre les segments. Le pont est un raccord rigide qui comble ce vide et garde les rails stables. Un propriétaire ajoute qu'il évite d'y perdre de la vitesse.
 
-## Plus de wagons
-
-Le train est vendu avec un, trois, quatre ou cinq wagons. Voir [Le train](/legacy/train).
-
 ## Pas encore sorti
 
-Les extensions launch, station et switch track pour la Legacy Series ont été annoncés et ne sont pas en vente. En décembre 2026, l'équipe a redit qu'elle prévoit de les sortir.
+Les extensions launch, station et switch track pour la Legacy Series ont été annoncées et ne sont pas en vente. En décembre 2026, l'équipe a redit qu'elle prévoit de les sortir.

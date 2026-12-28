@@ -12,8 +12,6 @@ The lift unit drives a chain that runs in a groove above and below the lift segm
 
 ::gallery kit-legacy-kit 6,2 | The train picked up at the foot of the lift, and at the top
 
-A potentiometer on the lift unit sets the speed of the chain. More chain speed gives the whole layout more speed.
-
 ## Specifications
 
 | | |
@@ -25,11 +23,9 @@ A potentiometer on the lift unit sets the speed of the chain. More chain speed g
 | Chain | Hook links and flat links. No tensioner |
 | Screws of the lift segments | M2x4 |
 
-## Power and parts
+## Parts
 
-The cell goes into the lift unit, or a USB-C cable is plugged into it.
-
-Its parts, each with its sheet in the catalogue:
+The parts of the lift, each with its sheet in the catalogue:
 
 - the three segments of the Legacy Series: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) and [Lift-Segment-C](part:legacy-lift-segment-c), each sold with its chain links;
 - a small block with a roller, listed with the lift segments in the manual: [Lift-Segment-E](part:legacy-lift-top);
@@ -56,7 +52,7 @@ The [Height-Expansion](part:legacy-height-expansion) adds one segment with its c
 
 ::gallery legacy-height-expansion 1 | The Height-Expansion on its supports
 
-Two segments joined into a vertical lift: asked by an owner, the team answered that it works. No parts list or method has been published.
+An owner asked whether two segments can be joined into a vertical lift. The team answered that it works, but no parts list or method has been published.
 
 The Founders Edition has its own lift segments, listed in the [parts catalogue](/parts).
 
@@ -64,13 +60,13 @@ The Founders Edition has its own lift segments, listed in the [parts catalogue](
 
 ### Setting the speed
 
-Turn the potentiometer of the lift unit. Start low, run the train, and raise the speed until the train finishes the lap.
+A potentiometer on the lift unit sets the speed of the chain, and more chain speed gives the whole layout more speed. Start low, run the train, and raise the speed until the train finishes the lap.
 
 ::gallery kit-starter-kit 5 | The lift unit of the Starter Kit, with its knob and its switch
 
 ### Adding a segment
 
-Each lift segment comes with its links. The chain has no tensioner, so the number of links must match the number of segments exactly.
+The chain has no tensioner, so the number of links must match the number of segments exactly. Each segment is sold with the links for its length.
 
 ## Common problems
 
@@ -83,7 +79,7 @@ Unhook the chain, take the lift apart and look for remains in the chain channels
 1. Check the hook under the train, and that no wheel has popped out.
 2. Squeeze the rail so that it sits fully on the lift. This fixes most cases.
 3. If one section of track is the cause, move it further back in the layout.
-4. A loose ball joint on the train has the same effect: see [The train](/legacy/train).
+4. A loose ball joint on the train has the same effect: see [The train](/legacy/train#the-ball-joint-feels-loose).
 
 ### The train stalls at the foot of the lift
 
@@ -101,6 +97,6 @@ Check that the lift segments are screwed with M2x4 fasteners and not M2x5.
 
 ## Sources
 
-- MicroCoaster forum, Propulsion section: answers of the team between May 2024 and February 2026 on the cell, the segments, the angle, the chain and the stall at the foot of the lift. Advice of owners is given as such.
+- MicroCoaster forum, Lift Hill & Launch Track section: answers of the team between May 2024 and February 2026 on the cell, the segments, the angle, the chain and the stall at the foot of the lift. Advice of owners is given as such.
 - Legacy Kit manual: the chain, its fitting and the screws of the lift segments.
 - Parts catalogue of this site, from the official shop: the segments and the expansions.

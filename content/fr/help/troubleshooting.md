@@ -5,7 +5,7 @@ forum: entraide
 updated: 2026-12-27
 ---
 
-Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème, posez la question dans le [forum Entraide](forum:f/entraide) avec une photo ou une courte vidéo.
+Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème, posez la question dans le [forum Entraide](forum:f/entraide) : indiquez quel kit vous avez et ce que vous avez déjà essayé, et ajoutez une photo ou une courte vidéo. Pour une pièce cassée ou manquante, allez sur [Support et garantie](/help/support).
 
 La plupart de ces réponses viennent de l'équipe. Celles marquées « propriétaires » viennent de monteurs du forum.
 
@@ -54,10 +54,6 @@ Les détails sont sur [Le train](/legacy/train#en-cas-de-probleme).
 | Il manque une poutre B, il reste une poutre C | Erreur d'impression dans le manuel | Prenez la C |
 | Traverses lâches sur un rail qui était sur le lift ou la zone de freinage | Rapporté par un propriétaire : les traverses du lift et du frein ont élargi la rainure du rail | L'équipe dit l'avoir corrigé plus tard dans la production. Ouvrez un ticket si cela bloque votre montage |
 | Tout le circuit glisse sur la table (propriétaires de Founders Edition) | Table lisse | Tapis de tiroir en caoutchouc sous les plateformes |
-
-## Toujours bloqué ?
-
-Postez sur le forum. Indiquez quel kit vous avez, ce que vous avez déjà essayé, et ajoutez une photo ou une vidéo. Pour une pièce cassée ou manquante, allez sur [Support et garantie](/help/support).
 
 ## Sources
 
