@@ -19,6 +19,8 @@ Adds track, with the platforms and the supports to carry it.
 
 Page: [Length-Expansion](part:legacy-length-expansion).
 
+::gallery legacy-length-expansion 1
+
 ::prices legacy-length-expansion
 
 ::includes legacy-length-expansion
@@ -28,6 +30,8 @@ Page: [Length-Expansion](part:legacy-length-expansion).
 One more lift segment with its chain, and the supports to raise the lift.
 
 Page: [Height-Expansion](part:legacy-height-expansion).
+
+::gallery legacy-height-expansion 1
 
 ::prices legacy-height-expansion
 

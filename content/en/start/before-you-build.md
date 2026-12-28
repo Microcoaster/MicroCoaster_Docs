@@ -3,6 +3,7 @@ title: Before you build
 description: Time, space and tools to plan before you open the bags. Written for the Legacy Series, most of it holds for a Founders kit too.
 forum: entraide
 updated: 2026-12-27
+photo: workshop
 ---
 
 ## Time

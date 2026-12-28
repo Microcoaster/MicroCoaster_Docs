@@ -10,7 +10,7 @@ updated: 2026-12-27
 
 La Founders Edition est le premier MicroCoaster, vendu aux premiers acheteurs. Elle n'est plus produite. Ses propriétaires sont toujours dépannés en pièces détachées.
 
-::gallery founders-kit 1,7,8
+::gallery founders-kit 1,7
 
 Les précommandes ont ouvert le 1er juin 2023. Le kit était affiché à 690 € (590 € avec un bon) en mai 2023, puis à 1 200 € sur la page de 2024. Il était limité à 100 exemplaires. L'équipe dit avoir expédié 80 commandes, en six mois, en 2023. Le train était imprimé en jaune ou en gris. Son historique et ses sources sont sur la fiche du [MicroCoaster Founders Edition](part:founders-kit). Le train était aussi vendu seul : [Coasters: Maveriq train](part:founders-train-maveriq).
 

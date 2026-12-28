@@ -3,6 +3,7 @@ title: Avant de monter
 description: Le temps, la place et les outils à prévoir avant d'ouvrir les sachets. Écrit pour la Legacy Series, l'essentiel vaut aussi pour un kit Founders.
 forum: entraide
 updated: 2026-12-27
+photo: workshop
 ---
 
 ## Le temps

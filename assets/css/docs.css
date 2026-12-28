@@ -2220,19 +2220,6 @@ mark {
   [data-theme='dark'] .helpband {
     min-height: 0;
   }
-  [data-theme='dark'] .helpband picture {
-    height: auto;
-  }
-  [data-theme='dark'] .helpband img {
-    height: 240px;
-    object-position: 62% 50%;
-  }
-  [data-theme='dark'] .helpband-in {
-    padding: 212px var(--sp-5) var(--sp-6);
-  }
-  [data-theme='dark'] .helpband::after {
-    background: linear-gradient(180deg, rgba(8, 9, 10, 0) 0, rgba(8, 9, 10, 0.2) 120px, var(--ink) 236px);
-  }
   .footer-in {
     padding: var(--sp-7) 0;
   }

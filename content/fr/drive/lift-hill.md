@@ -10,6 +10,8 @@ updated: 2026-12-27
 
 Le bloc du lift entraîne une chaîne qui circule dans une rainure au-dessus et au-dessous des segments du lift. Certains maillons portent un crochet. Le crochet attrape le taquet situé sous le train et l'emmène jusqu'en haut, où la crête lâche le train.
 
+::gallery kit-legacy-kit 6,2 | Le train pris au pied du lift, puis en haut
+
 Un potentiomètre sur le bloc du lift règle la vitesse de la chaîne. Plus de vitesse de chaîne donne plus de vitesse à tout le circuit.
 
 Le lift vendu avec les kits n'a aucune liaison avec la Web App.

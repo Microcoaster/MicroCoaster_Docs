@@ -9,6 +9,8 @@ updated: 2026-12-27
 
 On a layout, the lift unit of the kit is what needs power.
 
+::gallery kit-legacy-kit 10 | The 18650 cell in the lift unit, cover removed
+
 ## Specifications
 
 ### The lift unit

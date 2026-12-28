@@ -9,6 +9,8 @@ updated: 2026-12-27
 
 Sur un circuit, c'est le bloc du lift du kit qui a besoin de courant.
 
+::gallery kit-legacy-kit 10 | La cellule 18650 dans le lift unit, capot retiré
+
 ## Caractéristiques
 
 ### Le bloc du lift

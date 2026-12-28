@@ -19,6 +19,8 @@ Ajoute de la voie, avec les plateformes et les supports pour la porter.
 
 Fiche : [Length-Expansion](part:legacy-length-expansion).
 
+::gallery legacy-length-expansion 1
+
 ::prices legacy-length-expansion
 
 ::includes legacy-length-expansion
@@ -28,6 +30,8 @@ Fiche : [Length-Expansion](part:legacy-length-expansion).
 Un segment de lift de plus avec sa chaîne, et les supports pour rehausser le lift.
 
 Fiche : [Height-Expansion](part:legacy-height-expansion).
+
+::gallery legacy-height-expansion 1
 
 ::prices legacy-height-expansion
 

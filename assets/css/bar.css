@@ -904,7 +904,7 @@ kbd {
     padding: 0 14px;
   }
   .langpick-pop {
-    right: -64px;
+    right: 0;
     left: auto;
     max-width: calc(100vw - 24px);
   }

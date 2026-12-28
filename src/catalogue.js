@@ -80,7 +80,10 @@ function load() {
     const part = byId.get(partId);
     if (!part) return;
     const same = part.usedIn.find((u) => u.id === entry.id && u.step === entry.step);
-    if (same) same.qty += entry.qty;
+    if (same) {
+      same.qty += entry.qty;
+      if (same.label !== entry.label) same.label = '';
+    }
     else part.usedIn.push(entry);
   };
   for (const item of data.items) {

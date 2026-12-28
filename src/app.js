@@ -71,7 +71,8 @@ function create() {
   app.disable('x-powered-by');
   app.set('view engine', 'ejs');
   app.set('views', path.join(root, 'views'));
-  if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
+  // En production le site est derrière le proxy de l'hébergeur : sans cela, tous les visiteurs partagent une adresse.
+  if (process.env.TRUST_PROXY || production) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
 
   let site = content.load(strings);
   // Hors production, le contenu est relu à chaque requête : on écrit, on recharge.
@@ -102,6 +103,9 @@ function create() {
       index: false,
       maxAge: production ? '365d' : 0,
       immutable: production,
+      setHeaders: (res, file) => {
+        if (file.endsWith('.avif')) res.setHeader('Content-Type', 'image/avif');
+      },
     })
   );
 

@@ -13,7 +13,9 @@
       <a href="<%= url() %>"><%= t('nav.docs') %><%- icon('arrow-right') %></a>
       <a href="<%= links.forum %>" rel="noopener"><%= t('nav.forum') %><%- icon('arrow-right') %></a>
       <a href="<%= url('help/troubleshooting') %>"><%= sections.find((s) => s.id === 'help').pages[0].nav %><%- icon('arrow-right') %></a>
+      <% if (has('app/getting-started')) { %>
       <a href="<%= links.app %>" rel="noopener"><%= t('nav.app') %><%- icon('arrow-right') %></a>
+      <% } %>
       <a href="<%= url('help/support') %>"><%= t('footer.support') %><%- icon('arrow-right') %></a>
       <a href="<%= links.site %>" rel="noopener"><%= t('nav.shop') %><%- icon('arrow-right') %></a>
     </nav>

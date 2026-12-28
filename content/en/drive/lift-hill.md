@@ -10,6 +10,8 @@ updated: 2026-12-27
 
 The lift unit drives a chain that runs in a groove above and below the lift segments. Some links carry a hook. The hook catches the chain dog under the train and carries it to the top, where the crest lets the train go.
 
+::gallery kit-legacy-kit 6,2 | The train picked up at the foot of the lift, and at the top
+
 A potentiometer on the lift unit sets the speed of the chain. More chain speed gives the whole layout more speed.
 
 The lift sold with the kits has no link to the Web App.
