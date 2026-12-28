@@ -40,11 +40,11 @@ Le plus petit kit, à 299 € : un mètre de voie et un lift tourné à la main.
 
 Fiche : [Starter Kit Lite](part:kit-starter-kit-lite).
 
-::gallery kit-starter-kit-lite 1,2,3
+::gallery kit-starter-kit-lite 1,2
 
 ::video starter-kit-lite
 
-Les images sont tirées du réel que Tom a publié le 15 avril 2025 : le circuit entier, la manivelle du lift, et le circuit vu de côté.
+Les images sont tirées du Reel Instagram que Tom a publié le 15 avril 2025 : le circuit entier, et la manivelle du lift.
 
 ### Starter Kit
 
@@ -52,7 +52,7 @@ Le kit d'entrée à lift motorisé.
 
 Fiche : [Starter Kit](part:kit-starter-kit).
 
-::gallery kit-starter-kit 1,2,3
+::gallery kit-starter-kit 1,2,5 | Le circuit entier, le train dans la première descente, et le bloc du lift avec son bouton et son interrupteur
 
 ### Legacy Kit
 
@@ -60,7 +60,7 @@ Référence 140325, 610 pièces sur la couverture du manuel, à partir de 8 ans.
 
 Fiche : [Legacy Kit](part:kit-legacy-kit).
 
-::gallery kit-legacy-kit 1,2,3
+::gallery kit-legacy-kit 1,2,7 | Le circuit entier, le train en haut du lift, et le train sur la zone de freinage avec sa passerelle
 
 La boutique donne 3,5 m de V-Track pour le Legacy Kit. Le chiffre donné par l'équipe sur le forum est de 4000 mm de voie en tout, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage.
 

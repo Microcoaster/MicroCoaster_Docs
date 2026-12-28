@@ -341,7 +341,11 @@
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339180360.png"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339180360.png",
+     "note": {
+      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
+      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
+     }
     }
    ],
    "basis": "shape",
@@ -388,7 +392,11 @@
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339606344.png"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339606344.png",
+     "note": {
+      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
+      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
+     }
     }
    ],
    "basis": "shape",
@@ -435,7 +443,11 @@
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647340458312.png"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647340458312.png",
+     "note": {
+      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
+      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
+     }
     }
    ],
    "basis": "shape",
@@ -615,7 +627,11 @@
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647274758472.png"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647274758472.png",
+     "note": {
+      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
+      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
+     }
     }
    ],
    "basis": "manual",
@@ -662,7 +678,11 @@
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647276265800.png"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647276265800.png",
+     "note": {
+      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
+      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
+     }
     }
    ],
    "basis": "manual",
@@ -709,7 +729,11 @@
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647277183304.png"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647277183304.png",
+     "note": {
+      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
+      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
+     }
     }
    ],
    "basis": "manual",
@@ -1981,6 +2005,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-A.jpg"
+    },
+    {
+     "file": "platform-a",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "manual",
@@ -2023,6 +2052,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-B.jpg"
+    },
+    {
+     "file": "platform-b",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "manual",
@@ -2065,6 +2099,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-C.jpg"
+    },
+    {
+     "file": "platform-c",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "manual",
@@ -2107,6 +2146,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-D.jpg"
+    },
+    {
+     "file": "platform-e",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shape",
@@ -2155,6 +2199,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-E.jpg"
+    },
+    {
+     "file": "platform-d",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shape",
@@ -2203,6 +2252,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-A.jpg"
+    },
+    {
+     "file": "platform-ext-a",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shape",
@@ -2251,6 +2305,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-B_aaa93a67-d23a-4b27-9222-c367c7212eca.jpg"
+    },
+    {
+     "file": "platform-ext-b",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shape",
@@ -2299,6 +2358,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-C.jpg"
+    },
+    {
+     "file": "platform-ext-c",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shape",
@@ -2347,6 +2411,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext-D.jpg"
+    },
+    {
+     "file": "platform-ext-d",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shape",
@@ -2395,6 +2464,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Fundament_310be20c-3c8a-49bc-a06a-4e94bb56a337.jpg"
+    },
+    {
+     "file": "fundament",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "manual",
@@ -2534,6 +2608,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-B_0d1a00c1-d316-47a9-986e-11b5368183a6.jpg"
+    },
+    {
+     "file": "lift-segment-b",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shop",
@@ -2605,6 +2684,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-C.jpg"
+    },
+    {
+     "file": "lift-segment-c",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shop",
@@ -2676,6 +2760,11 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-D_94ea6059-58a5-4eee-9fc9-38f83da3c44f.jpg"
+    },
+    {
+     "file": "lift-segment-d",
+     "view": "manual",
+     "dir": "parts"
     }
    ],
    "basis": "shop",
@@ -3135,21 +3224,33 @@
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake-Run.jpg"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake-Run.jpg",
+     "caption": {
+      "en": "The version with catwalk, on its supports.",
+      "fr": "La version avec passerelle, sur ses supports."
+     }
     },
     {
      "file": "legacy-brake-run-expansion-photo-1",
      "view": "photo",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Station_solo.webp"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Station_solo.webp",
+     "caption": {
+      "en": "The version without catwalk.",
+      "fr": "La version sans passerelle."
+     }
     },
     {
      "file": "legacy-brake-run-expansion-photo-2",
      "view": "photo",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Run_Catwalk_34408f54-657d-4c4e-b597-85e2fd3ace8b.webp"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Run_Catwalk_34408f54-657d-4c4e-b597-85e2fd3ace8b.webp",
+     "caption": {
+      "en": "The version with catwalk.",
+      "fr": "La version avec passerelle."
+     }
     }
    ],
    "basis": "shop",
@@ -3671,6 +3772,17 @@
      "file": "brake-run",
      "view": "manual",
      "dir": "parts"
+    },
+    {
+     "file": "legacy-brake-run-expansion-photo-1",
+     "view": "photo",
+     "w": 1080,
+     "h": 1080,
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Brake_Station_solo.webp",
+     "note": {
+      "en": "Photo from the Brake-Run Expansion listing. It shows the segment fitted on a layout, with its supports and the track around it.",
+      "fr": "Photo de l'annonce Brake-Run Expansion. Elle montre le segment monté sur un circuit, avec ses supports et la voie autour."
+     }
     }
    ],
    "basis": "manual",
@@ -4621,6 +4733,10 @@
     {
      "en": "The archived page gives 4 m of rail and 1 m of V-Track, and does not say how the two figures relate.",
      "fr": "La page archivée donne 4 m de rail et 1 m de V-Track, sans dire comment les deux chiffres se relient."
+    },
+    {
+     "en": "The archived page gives 165 pieces for the platform system and does not detail them. The families it lists add up to 106: 45 platforms, 4 feet, 46 joints and 11 supports.",
+     "fr": "La page archivée donne 165 pièces pour le système de plateformes, sans les détailler. Les familles qu'elle liste font 106 : 45 plateformes, 4 pieds, 46 joints et 11 supports."
     }
    ],
    "shopText": "",
@@ -4680,7 +4796,11 @@
      "view": "photo",
      "w": 1600,
      "h": 1600,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/9420839256392.webp"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/9420839256392.webp",
+     "caption": {
+      "en": "Same photo as on the Legacy Kit sheet: the layout before the two expansions are added.",
+      "fr": "Même photo que sur la fiche du Legacy Kit : le circuit avant l'ajout des deux extensions."
+     }
     }
    ],
    "basis": "shop",
@@ -6009,8 +6129,8 @@
   {
    "date": "2025-04-12",
    "what": {
-    "en": "Starter Kit Lite (€299) and Legacy+ Kit (€799) are revealed",
-    "fr": "Présentation du Starter Kit Lite (299 €) et du Legacy+ Kit (799 €)"
+    "en": "Starter Kit Lite and Legacy+ Kit are revealed",
+    "fr": "Présentation du Starter Kit Lite et du Legacy+ Kit"
    },
    "part": "kit-starter-kit-lite"
   },
@@ -6047,8 +6167,8 @@
   {
    "date": "2026-12-10",
    "what": {
-    "en": "Python Signature Ride: a display model in an edition of 9, on the new N-Track system, announced by newsletter. No product page or price found",
-    "fr": "Python Signature Ride : un modèle d'exposition en 9 exemplaires, sur le nouveau système N-Track, annoncé par lettre d'information. Ni page produit ni prix trouvés"
+    "en": "Python Signature Ride: a display model in an edition of 9, on the new N track, announced by newsletter. No product page or price found",
+    "fr": "Python Signature Ride : un modèle d'exposition en 9 exemplaires, sur la nouvelle voie N, annoncé par lettre d'information. Ni page produit ni prix trouvés"
    }
   }
  ]

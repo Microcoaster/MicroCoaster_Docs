@@ -80,7 +80,7 @@ Les modules fonctionnent à côté d'un circuit, ils ne font partie d'aucun kit.
 
 Oui. L'équipe a dit que les cartes donneront accès à leurs entrées, à leurs sorties et à leur port série, et que vous pouvez faire tourner votre propre firmware sur l'ESP32. Voir [Compilation et téléversement](/firmware/flashing).
 
-Le firmware et la Web App sont publiés en source lisible sous licence propriétaire. Ce ne sont pas des logiciels open source. La carte Switch Track fait exception : son matériel est sous licence CERN-OHL-S v2.
+Le firmware et la Web App sont publiés en code source consultable, sous licence propriétaire. Ce ne sont pas des logiciels open source. La carte Switch Track fait exception : son matériel est sous licence CERN-OHL-S v2.
 
 ## Sources
 

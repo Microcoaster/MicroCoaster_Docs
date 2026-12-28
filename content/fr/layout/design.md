@@ -51,7 +51,7 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 
 **Le train s'arrête dans un corkscrew.** Cherchez une pièce mal clipsée qui accroche le rail. La vrille est peut-être aussi trop serrée : refaites-la.
 
-**Le train ne revient pas au lift.** Dans un cas rapporté par un propriétaire, un virage incliné placé avant un stall prenait trop de vitesse. D'autres propriétaires suggèrent de corriger l'inclinaison des sections basses, ou de rehausser la colline avant plutôt que la dernière hélice. Desserrez le frein pour que le train atteigne tout juste le lift.
+**Le train ne revient pas au lift.** Dans un cas rapporté par un propriétaire, un virage incliné placé avant un stall prenait trop de vitesse. D'autres propriétaires suggèrent de corriger l'inclinaison des sections basses, ou de rehausser la colline qui précède plutôt que la dernière hélice. Desserrez le frein pour que le train atteigne tout juste le lift.
 
 **Le circuit roulait et maintenant le train reste coincé dans un creux.** L'équipe pense que la température de la pièce peut en être la cause : dans un cas, il faisait environ 38 °C (100 °F) dans la pièce. Elle a vu la même chose sur ses propres circuits, et dit que c'est pour cela que le circuit Legacy a reçu assez de vitesse.
 
@@ -59,5 +59,7 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 
 - La [Length Expansion](/legacy/expansions#length-expansion) correspond à peu près à ce que demande un corkscrew.
 - Interrogée sur une très grande construction montrée sur le forum, l'équipe a répondu qu'il faudrait plus de supports, quatre segments de lift en plus et plus de voie que n'en a le kit.
-- Partagez votre circuit et demandez conseil dans le forum Circuits, en lien au bas de cette page.
+- Partagez votre circuit et demandez conseil dans le [forum Circuits](forum:f/circuits).
+
+![Planche 40 : d'autres circuits montrés à la fin du manuel](manual:legacy/40)
 

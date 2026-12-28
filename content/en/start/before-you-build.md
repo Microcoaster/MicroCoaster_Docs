@@ -39,9 +39,11 @@ An electric precision screwdriver with a set of bits makes the long screwing ses
 
 | Fastener | Where it goes |
 | --- | --- |
-| M2x4 | Lift segments, and the piece at the top of the lift catwalk |
+| M2x4 | Lift segments, and the four catwalk links of the lift catwalk |
 | M2x5 | Catwalks |
 | M3x10 bolt with nut | Joints |
+
+::cards legacy-m2-screws legacy-bolt-nut
 
 :::warning M2x4 and M2x5 look alike
 Sort them before you start. The lift segments take the M2x4. When an owner reported coaches coming apart on the lift, the team asked first whether the lift segments had the M2x4.

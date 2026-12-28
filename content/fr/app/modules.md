@@ -20,7 +20,7 @@ Il vous faut deux éléments :
 
 1. Ouvrez **My Modules** (mes modules) et sélectionnez **Add Module** (ajouter un module).
 2. Saisissez le Module ID et le Module Code.
-3. Donnez-lui un nom d'affichage si vous le souhaitez, « Aiguillage de la gare » par exemple.
+3. Donnez-lui un nom d'affichage si vous le souhaitez, « Aiguillage de la station » par exemple.
 4. Sélectionnez **Save** (enregistrer). Le module apparaît dans votre liste.
 
 Un module appartient à un seul compte à la fois.

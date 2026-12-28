@@ -7,7 +7,7 @@ photo: expansion
 updated: 2026-12-27
 ---
 
-Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros, tels qu'affichés dans la boutique officielle le 27 décembre 2026. Plusieurs extensions étaient épuisées à cette date. Chaque section ci-dessous renvoie à la fiche de son produit.
+Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros, relevés sur la boutique officielle le 27 décembre 2026. Plusieurs extensions étaient épuisées à cette date. Chaque section ci-dessous renvoie à la fiche de son produit.
 
 ## Laquelle en premier ?
 
@@ -43,7 +43,7 @@ Un frein à friction de force réglable, en nylon, pour le Starter Kit et le Leg
 
 Fiche : [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-::gallery legacy-brake-run-expansion 1,2,3
+::gallery legacy-brake-run-expansion 2,3,1 | Sans la passerelle, avec la passerelle, et la vue 3D sur ses supports
 
 ::prices legacy-brake-run-expansion
 
@@ -57,7 +57,7 @@ La passerelle du lift n'est dans le contenu standard d'aucun kit. Les premières
 
 Fiche : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-::gallery legacy-lift-catwalk 1,3,4
+::gallery legacy-lift-catwalk 1,2,3,4,5,6 | La passerelle au sommet du lift, puis ses cinq longueurs, de un à cinq segments de lift
 
 ::prices legacy-lift-catwalk
 
@@ -69,6 +69,8 @@ Rails, spine et traverses Track-A pour allonger un circuit sans nouveaux support
 
 Fiche : [Track-Bundles](part:legacy-track-bundles).
 
+::gallery legacy-track-bundles 1
+
 ::prices legacy-track-bundles
 
 ## Track-Bridges Bundle
@@ -76,6 +78,8 @@ Fiche : [Track-Bundles](part:legacy-track-bundles).
 Un pont courbé vers le haut, un droit et un courbé vers le bas.
 
 Fiche : [Track-Bridges](part:legacy-track-bridges).
+
+::gallery legacy-track-bridges 1
 
 ::prices legacy-track-bridges
 
@@ -87,4 +91,4 @@ Le train est vendu avec un, trois, quatre ou cinq wagons. Voir [Le train](/legac
 
 ## Pas encore sorti
 
-Les modules launch, station et switch track pour la Legacy Series ont été annoncés et ne sont pas en vente. En décembre 2026, l'équipe a redit qu'elle prévoit de les sortir.
+Les extensions launch, station et switch track pour la Legacy Series ont été annoncés et ne sont pas en vente. En décembre 2026, l'équipe a redit qu'elle prévoit de les sortir.

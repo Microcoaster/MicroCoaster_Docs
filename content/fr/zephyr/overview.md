@@ -66,6 +66,6 @@ La voie N, annoncée en décembre 2026 pour un autre modèle, n'est pas non plus
 
 La date de sortie n'est pas fixée. Interrogée en octobre 2026, l'équipe a répondu : vers mars 2027.
 
-Suivez les annonces dans le forum Zephyr, en lien au bas de cette page.
+Suivez les annonces dans le [forum Zephyr](forum:f/zephyr).
 
 Vous cherchez le coaster gratuit à imprimer ? Ce n'est pas le kit : voir [Modèle à imprimer](/zephyr/printable-model).

@@ -41,9 +41,9 @@ In the kits, the train came with three coaches as standard, two more as an add-o
 
 ## What it looks like
 
-::gallery legacy-python-coach 1,4,5,9,10,12
+::gallery legacy-python-coach 4,5,11,9,10,12
 
-From left to right: the three-coach train on its display track, the front coach, the train from the side, one coach turned over with its wheel assembly and its coupling, next to the front chassis and its two ball bearings, the spare parts version as it arrives, and the wheels.
+From left to right: the front coach, the train seen from the front at track level, the three-coach train turned over with its four wheel assemblies, one coach turned over with its wheel assembly and its coupling, next to the front chassis and its two ball bearings, the spare parts version as it arrives, and the wheels.
 
 ## Assembly
 

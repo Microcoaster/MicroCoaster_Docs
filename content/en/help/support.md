@@ -16,7 +16,7 @@ updated: 2026-12-27
 
 ## The forum
 
-Ask in the forum that matches your subject. Every page of this documentation links to the right one at the bottom.
+Ask in the forum that matches your subject.
 
 | Subject | Forum |
 | --- | --- |
@@ -26,10 +26,6 @@ Ask in the forum that matches your subject. Every page of this documentation lin
 | Zephyr | [Zephyr](forum:f/zephyr) |
 | Layouts | [Layouts](forum:f/circuits) |
 | Lift, brakes, launch | [Propulsion](forum:f/propulsion) |
-| Switch Track | [Switch Track](forum:f/switch-track) |
-| Smoke, sound, light | [Effects](forum:f/effets) |
-| Web App | [Web App](forum:f/web-app) |
-| Firmware | [Firmware](forum:f/firmware) |
 | 3D printing | [3D printing](forum:f/impression-3d) |
 
 A good question has four things: the kit you own, what happens, what you have already tried, and a photo or a short video.

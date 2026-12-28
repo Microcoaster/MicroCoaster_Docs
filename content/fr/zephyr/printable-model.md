@@ -18,16 +18,16 @@ Ce modèle s'imprime d'un seul bloc. Ce n'est pas le kit en briques décrit sur 
 
 Téléchargez-les depuis [la page officielle](https://microcoaster.com/pages/zephyr-3d-print).
 
-### Base Contoured
+### Base à relief (Contoured)
 
-::model zprint-contour-pure | Pure | Buse de 0,4 mm | Supports plus épais sur herbe dégagée | 14,7 MB
-::model zprint-contour-forest | Forest | Buse de 0,4 mm | Supports plus épais, sapins et un chemin | 15,5 MB
-::model zprint-contour-fine | Fine | Buse de 0,2 mm | Supports fins sur herbe dégagée | 15,8 MB
+::model zprint-contour-pure | Pure | Buse de 0,4 mm | Supports plus épais sur herbe dégagée | 14,7 Mo
+::model zprint-contour-forest | Forest | Buse de 0,4 mm | Supports plus épais, sapins et un chemin | 15,5 Mo
+::model zprint-contour-fine | Fine | Buse de 0,2 mm | Supports fins sur herbe dégagée | 15,8 Mo
 
-### Base Round
+### Base ronde (Round)
 
-::model zprint-round-forest | Forest | Buse de 0,4 mm | Supports plus épais, sapins et chemins sinueux | 14,4 MB
-::model zprint-round-fine | Fine | Buse de 0,2 mm | Supports fins et terrain dégagé sans arbres | 13,6 MB
+::model zprint-round-forest | Forest | Buse de 0,4 mm | Supports plus épais, sapins et chemins sinueux | 14,4 Mo
+::model zprint-round-fine | Fine | Buse de 0,2 mm | Supports fins et terrain dégagé sans arbres | 13,6 Mo
 
 Choisissez le fichier qui correspond à la buse de votre imprimante. Les supports du coaster sont dessinés pour ce diamètre de buse.
 

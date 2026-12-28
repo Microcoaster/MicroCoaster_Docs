@@ -45,7 +45,7 @@ These are general precautions for any lithium cell. They are not instructions pu
 
 Check the direction of the cell in its holder and its charge, then try with a USB-C cable alone.
 
-For anything else, ask in the Propulsion forum, linked at the bottom of this page.
+For anything else, ask in the [Propulsion forum](forum:f/propulsion).
 
 ## Sources
 

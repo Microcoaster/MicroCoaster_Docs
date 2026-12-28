@@ -1,7 +1,7 @@
 ---
 title: Which generation do I have?
 nav: The three generations
-description: Founders Edition, Legacy Series and Zephyr do not share the same track. Founders and Legacy are at about 1:78, the Zephyr is H0. Find yours before you follow a guide or order a part.
+description: Founders Edition, Legacy Series and Zephyr do not share the same track. Find yours before you follow a guide or order a part.
 forum: entraide
 updated: 2026-12-27
 ---
@@ -22,7 +22,7 @@ The first kits, sold to the first customers. The train was 3D printed. The parts
 
 Go to [Founders Edition](/founders/overview).
 
-::gallery founders-kit 1,7,8
+::gallery founders-kit 8,7
 
 The Founders Edition train in its two colours, yellow and grey.
 

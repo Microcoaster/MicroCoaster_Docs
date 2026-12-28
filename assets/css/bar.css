@@ -733,6 +733,10 @@ kbd {
 }
 
 /* Propre à la doc */
+/* Le logo est fin : son lien prend toute la hauteur de la barre, pour offrir une vraie cible au doigt. */
+.topbar .brand {
+  align-self: stretch;
+}
 .langpick-pop a {
   text-decoration: none;
 }

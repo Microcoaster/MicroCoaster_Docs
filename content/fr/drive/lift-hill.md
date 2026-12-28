@@ -14,8 +14,6 @@ Le bloc du lift entraîne une chaîne qui circule dans une rainure au-dessus et 
 
 Un potentiomètre sur le bloc du lift règle la vitesse de la chaîne. Plus de vitesse de chaîne donne plus de vitesse à tout le circuit.
 
-Le lift vendu avec les kits n'a aucune liaison avec la Web App.
-
 ## Caractéristiques
 
 | | |
@@ -27,17 +25,17 @@ Le lift vendu avec les kits n'a aucune liaison avec la Web App.
 | Chaîne | Maillons à crochet et maillons plats. Pas de tendeur |
 | Vis des segments du lift | M2x4 |
 
-## Câblage et composants
+## Alimentation et pièces
 
-Le lift n'a aucun câblage à faire : l'accu se place dans le bloc du lift, ou un câble USB-C s'y branche.
+L'accu se place dans le bloc du lift, ou un câble USB-C s'y branche.
 
 Ses pièces, chacune avec sa fiche dans le catalogue :
 
 - les trois segments de la Legacy Series : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) et [Lift-Segment-C](part:legacy-lift-segment-c), chacun vendu avec ses maillons ;
-- une petite équerre listée avec les segments du lift dans le manuel : [Lift-Segment-E](part:legacy-lift-top) ;
+- un petit bloc avec un galet, listé avec les segments du lift dans le manuel : [Lift-Segment-E](part:legacy-lift-top) ;
 - la passerelle en option : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-La pose de la chaîne est l'[étape 12 du manuel](/legacy/manual).
+La pose de la chaîne est l'[étape 12 du manuel](/legacy/manual#12-monter-et-installer-la-chaine).
 
 ## Compatibilité et variantes
 
@@ -56,6 +54,8 @@ Deux remarques viennent de propriétaires de la Founders Edition. L'un a réglé
 
 La [Height-Expansion](part:legacy-height-expansion) ajoute un segment avec sa chaîne et les supports pour rehausser le lift.
 
+::gallery legacy-height-expansion 1 | La Height-Expansion sur ses supports
+
 Deux segments réunis en un lift vertical : à la question d'un propriétaire, l'équipe a répondu que cela fonctionne. Aucune liste de pièces ni méthode n'a été publiée.
 
 La Founders Edition a ses propres segments de lift, listés dans le [catalogue des pièces](/parts).
@@ -65,6 +65,8 @@ La Founders Edition a ses propres segments de lift, listés dans le [catalogue d
 ### Régler la vitesse
 
 Tournez le potentiomètre du bloc du lift. Commencez bas, faites rouler le train, et montez la vitesse jusqu'à ce que le train finisse le tour.
+
+::gallery kit-starter-kit 5 | Le bloc du lift du Starter Kit, avec son bouton et son interrupteur
 
 ### Ajouter un segment
 

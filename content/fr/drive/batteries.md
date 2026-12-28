@@ -45,7 +45,7 @@ Ce sont des précautions générales pour tout accu lithium. Ce ne sont pas des 
 
 Vérifiez le sens de l'accu dans son logement et sa charge, puis essayez avec un câble USB-C seul.
 
-Pour le reste, posez la question dans le forum Propulsion, dont le lien est en bas de cette page.
+Pour le reste, posez la question dans le [forum Propulsion](forum:f/propulsion).
 
 ## Sources
 

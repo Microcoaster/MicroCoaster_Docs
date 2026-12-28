@@ -8,7 +8,7 @@ Where each fact of the documentation comes from, and what the sources disagree o
 | --- | --- | --- |
 | Names, prices, variants, stock, pack contents, official images of the 62 products | Official shop, microcoaster.com (Shopify product data). Raw copy in `data/shop-snapshot-2026-12-27.json` | 27 December 2026 |
 | Collections and their totals | Founders Edition Parts (31 products shown), Legacy Series Spare Parts (26), Legacy Series Expansions (7), Legacy Series Shop (29) | 27 December 2026 |
-| Prices of the Starter Kit, Legacy Kit and Legacy Plus Kit as last listed | Product pages still reachable by address, unlisted, all versions sold out. No collection lists them, so they are not in the raw copy: no copy of these three pages is kept in the repository | 27 December 2026 |
+| Prices of the Starter Kit, Legacy Kit and Legacy Plus Kit as last listed | Product pages still reachable by address, unlisted, all versions sold out. No collection lists them, so they are not in the raw copy: no copy of these three pages is kept in the repository. The creation dates printed on these three sheets (7 October 2025, 20 February 2025, 4 April 2025) were noted with the prices and cannot be checked against a file of the repository | 27 December 2026 |
 | Parts of each step of the Legacy Kit | Legacy Kit manual, reference 140325, "Required Components" boxes, read from the layout file supplied by the team. Step 12 has no box: its chain links are the two quantities of the index, page 43 | Manual of 2025 |
 | Part drawings marked "manual" | Drawing files of the same manual | Manual of 2025 |
 | Role and place of a part, when marked "from the manual" | The manual plates where the part appears | |
@@ -24,7 +24,7 @@ Shop images left out of the sheets:
 - The 3D renders of the Founders listings Joint-D, Joint-E, Platform-D and Platform-E. Each shows another part than the drawing of its listing (see below). The files stay in `assets/img/catalogue/`, the sheets no longer show them.
 - The second image of Feet-A, Feet-B, Feet-C, Feet-D, Track-B and Track-C. The shop lists two images for each of these six products, only the first is stored here.
 
-The date printed on a sheet ("Product page created on") is the creation date of the shop listing, not its publication date. The raw copy gives both: the Founders listings were created from November 2023 and carry a publication date of 1 February 2025, the Legacy listings were created on 12 March 2025 and published on 13 March 2025.
+The date printed on a sheet ("Product page created on") is the creation date of the shop listing, not its publication date. The raw copy gives both: the Founders listings were created from November 2023 and carry a publication date of 1 February 2025, most Legacy listings (23 of 30) were created on 12 March 2025 and published on 13 March 2025. The seven others carry their own date: Bolt & Nut (2 March 2024), Catwalk for Lift-Hill (1 February 2025), Height and Length Expansion (14 March 2025), Brake-Run Expansion (16 March 2025), Python Coach (22 March 2025) and Rails&Spine (19 December 2025).
 
 Photos of the home page and of the page headers are in `assets/img/photos/`. They are the same files as in the forum repository, whose `public/img/photos/SOURCES.md` records where each comes from:
 
@@ -66,7 +66,7 @@ Eight more Legacy sheets cover parts that are in the manual and not sold alone (
 - **Founders rails.** The product name says 6 m (19.6 ft), the label on its image says 5 m (16.4 ft). Neither says whether the length is that of one rail or of the two together.
 - **Track-D.** Listed in the Length-Expansion. No product, drawing or manual page shows it.
 - **Founders track length.** The home page of May 2023 announces 19 ft. On Discord, on 3 March 2025, one owner says the front of the box reads 19 feet and doubts it, and another recalls "16.4ft or something like that", which is the length in the name of the 5 m spine sold on the shop. Nobody has published a measurement.
-- **Founders and Legacy chain.** The Founders lift segments are sold with two flat links for one link with hook (4 and 8, 18 and 36, 8 and 16). The Legacy ones are sold with four flat links for one (5 and 20, 12 and 48). The index of the Legacy Kit manual counts 45 and 150.
+- **Founders and Legacy chain.** The Founders lift segments are sold with two flat links for one link with hook (4 and 8, 18 and 36, 8 and 16). The Legacy ones are sold with four flat links for one (5 and 20, 12 and 48). The index of the Legacy Kit manual counts 45 and 150. Step 1 of the same manual fits one Lift-Segment-A, two B and two C: with the links sold with each segment that makes 39 and 156. The total is the same, 195, the split is not.
 - **Lift segment letters.** The Legacy shop sells Lift-Segment-A, B and C. Their shop image files and the manual sources are named Lift-Segment-B, C and D, the letters of the Founders segments. The sheets do not match the two editions: the listings do not hold the same number of chain links.
 
 ## Modules, firmware and Web App

@@ -87,8 +87,8 @@ Une voie de transfert, qui fait glisser tout un tronçon sur le côté, a été 
 
 | Commande | Aussi acceptées | Effet |
 | --- | --- | --- |
-| `switch_left` | `left`, `switch_to_A` | Fait tourner le vérin vers la gauche pendant 1,1 s |
-| `switch_right` | `right`, `switch_to_B` | Fait tourner le vérin vers la droite pendant 1,1 s |
+| `switch_left` | `left`, `switch_to_A` | Actionne le vérin vers la gauche pendant 1,1 s |
+| `switch_right` | `right`, `switch_to_B` | Actionne le vérin vers la droite pendant 1,1 s |
 | `get_position` | | Donne la position sans bouger |
 
 Le module répond à chaque commande.
@@ -108,7 +108,7 @@ Un ordre que le module ne connaît pas reçoit le statut `unknown_command`. L'é
 
 ### Dans la Web App
 
-L'aiguillage apparaît avec une commande Transfer Mode et deux voyants, Switch Left et Switch Right, qui indiquent sa position. Il peut être placé dans une [timeline](/app/timelines). Pour l'ajouter à votre compte, voir [Ajouter et piloter des modules](/app/modules).
+L'aiguillage apparaît avec une commande **Transfer Mode** (mode de transfert) et deux voyants, **Switch Left** (aiguillage à gauche) et **Switch Right** (aiguillage à droite), qui indiquent sa position. Il peut être placé dans une [timeline](/app/timelines). Pour l'ajouter à votre compte, voir [Ajouter et piloter des modules](/app/modules).
 
 ### Tester sans la mécanique
 
@@ -122,7 +122,7 @@ Le dépôt de la Web App contient aussi un simulateur, `sim/sim-switch-track.cjs
 
 ### La Web App affiche une position que l'aiguillage n'a pas
 
-La position est supposée, pas mesurée. Dégagez la voie, puis renvoyez l'ordre : le firmware fait tourner le vérin 1,1 s à chaque ordre, même vers la position qu'il croit avoir.
+La position est supposée, pas mesurée. Dégagez la voie, puis renvoyez l'ordre : le firmware actionne le vérin 1,1 s à chaque ordre, même vers la position qu'il croit avoir.
 
 ### Les deux LED sont éteintes
 

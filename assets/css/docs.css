@@ -838,8 +838,17 @@ input[type='search']::-webkit-search-cancel-button {
   line-height: 18px;
   color: var(--faint);
 }
+/* La zone cliquable dépasse la ligne de texte sans déplacer la mise en page. */
 .crumbs a {
   color: inherit;
+  padding-block: 7px;
+  margin-block: -7px;
+}
+@media (max-width: 900px) {
+  .crumbs a {
+    padding-block: 13px;
+    margin-block: -13px;
+  }
 }
 .crumbs a:hover {
   color: var(--text);
@@ -946,6 +955,9 @@ input[type='search']::-webkit-search-cancel-button {
 .prose h2 + *,
 .prose h3 + * {
   margin-top: var(--sp-4);
+}
+.prose :is(h2, h3) + .figure {
+  margin-top: var(--sp-5);
 }
 .prose > h2:first-child {
   margin-top: 0;
@@ -2384,5 +2396,66 @@ mark {
 
   body {
     background: #fff;
+  }
+
+  /* Sur papier, toujours le thème clair : en thème sombre, le texte clair resterait sur fond blanc. */
+  [data-theme='dark'] {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --raised: #ffffff;
+    --sunken: #f3f1ed;
+    --ink: #131416;
+    --header: #131416;
+    --line: #e3e0d9;
+    --line-strong: #cfc9bf;
+    --line-control: #8c877d;
+    --text: #17181b;
+    --muted: #55514b;
+    --faint: #6b6760;
+    --btn: #17181b;
+    --btn-hover: #2c2d31;
+    --btn-ink: #ffffff;
+    --accent: #cd9d67;
+    --accent-hover: #c08f57;
+    --accent-ink: #17181b;
+    --accent-text: #83501f;
+    --accent-graphic: #a67744;
+    --accent-soft: #f7eee2;
+    --accent-line: #dfc3a0;
+    --marker: #cd9d67;
+    --focus: #83501f;
+    --focus-halo: rgba(205, 157, 103, 0.3);
+    --mint-bright: #7fd9c8;
+    --mint: #0d5c4f;
+    --mint-soft: #e3f3ef;
+    --ok: #1a7046;
+    --ok-soft: #e6f4ec;
+    --danger: #b3261e;
+    --danger-soft: #fbeae8;
+    --warn: #7a4a0b;
+    --warn-soft: #fbf0da;
+    --info: #24508c;
+    --info-soft: #e8eff8;
+    --violet: #5a3fa0;
+    --violet-soft: #efebf9;
+    --code-bg: #f6f4f0;
+    --code-ink: #1f2023;
+    --code-line: #e3e0d9;
+    --code-mute: #6b6760;
+    --code-key: #83501f;
+    --code-str: #0d5c4f;
+    --code-num: #24508c;
+    --media-bg: #f3f1ed;
+    --media-line: rgba(23, 24, 27, 0.08);
+    --pill-line: #e3e0d9;
+    --edge: rgba(23, 24, 27, 0.16);
+    --veil: rgba(8, 9, 10, 0.5);
+  }
+
+  .topbar,
+  .mbar,
+  .skip,
+  .plate-zoom {
+    display: none !important;
   }
 }

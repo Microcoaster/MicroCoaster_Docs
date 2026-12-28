@@ -46,7 +46,7 @@ Le tableau de bord est la première page après la connexion.
 | Module Types | La répartition de vos modules par type |
 | System Status | Deux lignes : WebSocket connected et Database connected |
 
-De là, **View Modules** ouvre vos modules et **Add Module** en ajoute un. Suite : [Ajouter et piloter des modules](/app/modules).
+De là, **View Modules** (voir les modules) ouvre vos modules et **Add Module** (ajouter un module) en ajoute un. Suite : [Ajouter et piloter des modules](/app/modules).
 
 ## Notifications
 

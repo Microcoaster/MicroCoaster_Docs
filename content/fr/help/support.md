@@ -16,7 +16,7 @@ updated: 2026-12-27
 
 ## Le forum
 
-Posez votre question dans le forum qui correspond à votre sujet. Chaque page de cette documentation renvoie vers le bon au bas de la page.
+Posez votre question dans le forum qui correspond à votre sujet.
 
 | Sujet | Forum |
 | --- | --- |
@@ -26,10 +26,6 @@ Posez votre question dans le forum qui correspond à votre sujet. Chaque page de
 | Zephyr | [Zephyr](forum:f/zephyr) |
 | Circuits | [Circuits](forum:f/circuits) |
 | Lift, freins, launch | [Propulsion](forum:f/propulsion) |
-| Switch Track | [Switch Track](forum:f/switch-track) |
-| Fumée, son, lumière | [Effets](forum:f/effets) |
-| Web App | [Web App](forum:f/web-app) |
-| Firmware | [Firmware](forum:f/firmware) |
 | Impression 3D | [Impression 3D](forum:f/impression-3d) |
 
 Une bonne question contient quatre choses : le kit que vous avez, ce qui se passe, ce que vous avez déjà essayé, et une photo ou une courte vidéo.
@@ -69,7 +65,7 @@ Les boutiques de pièces détachées ne sont pas ouvertes en permanence, et cert
 | Formulaire de contact | [Page de contact](https://microcoaster.com/pages/contact) |
 | Adresse | SCHIRNHOFER GES.M.B.H., Kaindorf 298, 8224 Kaindorf, Autriche |
 
-N'envoyez rien sans l'avoir demandé d'abord. Un retour qui n'a pas été demandé au préalable n'est pas accepté.
+Ne renvoyez rien sans avoir d'abord demandé l'accord de l'équipe. Un retour qui n'a pas été demandé au préalable n'est pas accepté.
 
 ## Livraison
 

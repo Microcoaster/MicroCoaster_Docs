@@ -50,7 +50,7 @@
           <% } %>
           <% item.images.forEach((im, n) => { const alt = item.name + ', ' + t('parts.v_' + im.view).toLowerCase() + (item.images.filter((x) => x.view === im.view).length > 1 ? ' ' + (item.images.filter((x) => x.view === im.view).indexOf(im) + 1) : ''); %>
             <figure class="pview-fig<%= im.w && im.w / im.h < 0.8 ? ' is-tall' : '' %>" data-pview-fig="<%= n %>"<%= n > 0 ? ' data-rest' : '' %>>
-              <a href="<%= partSrc(im) %>" data-zoom aria-label="<%= t('parts.zoom') + colon + alt %>"><img src="<%= partSrc(im) %>" alt="<%= alt %>" width="<%= im.w || 640 %>" height="<%= im.h || 640 %>"<%- n > 0 ? ' loading="lazy"' : '' %> decoding="async" data-tone="<%= im.tone %>"></a>
+              <a href="<%= partSrc(im) %>" data-zoom aria-label="<%= t('parts.zoom') + colon + alt %>"><img src="<%= partSrc(im) %>" alt="<%= alt %>" width="<%= im.size[0] %>" height="<%= im.size[1] %>"<%- n > 0 ? ' loading="lazy"' : '' %> decoding="async" data-tone="<%= im.tone %>"></a>
               <figcaption><% if (im.caption) { %><em class="pview-cap"><%= tr(im.caption) %></em><% } %><span><%= t('parts.v_' + im.view) %> · <%= cat.meta.credit %></span><% if (im.note) { %><strong class="pview-warn"><%- icon('triangle-alert') %><%= tr(im.note) %></strong><% } %></figcaption>
             </figure>
           <% }) %>
@@ -60,8 +60,8 @@
             <% item.images.forEach((im, n) => { %><a href="<%= partSrc(im) %>" data-pview-tab="<%= n %>" aria-label="<%= t('parts.v_' + im.view) %> <%= n + 1 %> / <%= item.images.length %>"<%- n === 0 ? ' aria-current="true"' : '' %>><img src="<%= partSrc(im, true) %>" alt="" width="96" height="96" loading="lazy" data-tone="<%= im.tone %>"></a><% }) %>
           </div>
         <% } else if (item.images.length > 1) { %>
-          <div class="pview-tabs" role="tablist" aria-label="<%= t('parts.views') %>">
-            <% item.images.forEach((im, n) => { %><button type="button" role="tab" data-pview-tab="<%= n %>" aria-selected="<%= n === 0 %>"><% const same = item.images.filter((x) => x.view === im.view); %><%= t('parts.v_' + im.view) %><%= same.length > 1 ? ' ' + (same.indexOf(im) + 1) : '' %></button><% }) %>
+          <div class="pview-tabs" role="group" aria-label="<%= t('parts.views') %>">
+            <% item.images.forEach((im, n) => { %><button type="button" data-pview-tab="<%= n %>" aria-pressed="<%= n === 0 %>"><% const same = item.images.filter((x) => x.view === im.view); %><%= t('parts.v_' + im.view) %><%= same.length > 1 ? ' ' + (same.indexOf(im) + 1) : '' %></button><% }) %>
           </div>
         <% } %>
         <div class="pfacts">
@@ -195,7 +195,7 @@
         <h2 id="sources"><%= t('parts.sources') %></h2>
         <ul>
           <% if (item.url) { %><li><%= t('parts.src_shop') %><%= colon %><a class="ext" href="<%= item.url %>" rel="noopener"><%= item.url.replace('https://', '') %></a><% if (item.listedSince) { %>. <%= t('parts.listed') %> <%= day(item.listedSince) %>.<% } %></li>
-          <li><%= t('parts.src_snapshot') %> <%= day(cat.meta.priced) %>.</li><% } %>
+          <% if (item.collections) { %><li><%= t('parts.src_snapshot') %> <%= day(cat.meta.priced) %>.</li><% } %><% } %>
           <% (item.priceHistory || []).filter((h) => h.url).forEach((h) => { %><li><a class="ext" href="<%= h.url %>" rel="noopener"><%= tr(h.source) %></a>, <%= when(h.date) %></li><% }) %>
           <% if (item.edition === 'legacy' && item.kind !== 'kit' && (item.alias || item.kind === 'kitpart' || item.basis === 'manual') || item.steps) { %><li><%= t('parts.src_manual') %><% if (item.alias) { %>. <%= t('parts.alias') %><%= colon %><code><%= item.alias %></code><% } %></li><% } %>
           <% (item.sources || []).forEach((s) => { %><li><% if (s.url) { %><a class="ext" href="<%= s.url %>" rel="noopener"><%= tr(s.label) %></a><% } else { %><%= tr(s.label) %><% } %></li><% }) %>
@@ -203,9 +203,7 @@
       </div>
     </article>
 
-    <nav class="pager"><a class="pager-prev" href="<%= url('parts') %>"><span class="pager-text"><small><%- icon('arrow-left') %><%= t('parts.nav') %></small><b><%= t('parts.back') %></b></span></a></nav>
+    <nav class="pager" aria-label="<%= t('parts.nav') %>"><a class="pager-prev" href="<%= url('parts') %>"><span class="pager-text"><small><%- icon('arrow-left') %><%= t('parts.nav') %></small><b><%= t('parts.back') %></b></span></a></nav>
   </main>
-
-</div>
-<dialog class="zoom" data-zoom-box><img alt=""></dialog>
+<dialog class="zoom" data-zoom-box></dialog>
 <%- include('partials/foot', { noFooter: true }) %>

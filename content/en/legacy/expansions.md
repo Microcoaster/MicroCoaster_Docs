@@ -43,7 +43,7 @@ A friction brake with adjustable strength, in nylon, for the Starter Kit and the
 
 Page: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-::gallery legacy-brake-run-expansion 1,2,3
+::gallery legacy-brake-run-expansion 2,3,1 | Without the catwalk, with the catwalk, and the 3D view on its supports
 
 ::prices legacy-brake-run-expansion
 
@@ -57,7 +57,7 @@ The catwalk of the lift is not in the standard contents of any kit. The first pr
 
 Page: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-::gallery legacy-lift-catwalk 1,3,4
+::gallery legacy-lift-catwalk 1,2,3,4,5,6 | The catwalk at the top of the lift, then its five lengths, from one to five lift segments
 
 ::prices legacy-lift-catwalk
 
@@ -69,6 +69,8 @@ Rails, spine and Track-A crossties to lengthen a layout without new supports.
 
 Page: [Track-Bundles](part:legacy-track-bundles).
 
+::gallery legacy-track-bundles 1
+
 ::prices legacy-track-bundles
 
 ## Track-Bridges Bundle
@@ -76,6 +78,8 @@ Page: [Track-Bundles](part:legacy-track-bundles).
 One up-curved, one straight and one down-curved bridge.
 
 Page: [Track-Bridges](part:legacy-track-bridges).
+
+::gallery legacy-track-bridges 1
 
 ::prices legacy-track-bridges
 

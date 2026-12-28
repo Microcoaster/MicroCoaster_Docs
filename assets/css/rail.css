@@ -297,12 +297,13 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 24px;
+  padding: 3px 24px;
   border-top: 1px solid var(--line);
 }
 .rail-out a {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 7px;
   color: var(--muted);
   font-size: var(--fs-small);

@@ -206,6 +206,11 @@ function build(labels) {
   };
   md.renderer.rules.table_close = () => '</table></div>';
 
+  // Une image seule dans son paragraphe devient une figure : sans le paragraphe autour, qui ne peut pas en contenir.
+  const lone = (token) => Boolean(token && token.type === 'inline' && token.children && token.children.length === 1 && token.children[0].type === 'image');
+  md.renderer.rules.paragraph_open = (tokens, i, opts, env, self) => (lone(tokens[i + 1]) ? '' : self.renderToken(tokens, i, opts));
+  md.renderer.rules.paragraph_close = (tokens, i, opts, env, self) => (lone(tokens[i - 1]) ? '' : self.renderToken(tokens, i, opts));
+
   // Images : `photo:nom` pour une photo de la marque.
   md.renderer.rules.image = (tokens, i) => {
     const src = tokens[i].attrGet('src') || '';
@@ -233,7 +238,7 @@ function build(labels) {
     const lang = (tokens[i].info || '').trim().split(/\s+/)[0];
     return (
       `<div class="code"><div class="code-bar"><span>${esc(lang || 'text')}</span>` +
-      `<button type="button" class="code-copy" data-copy>${icon('copy')}<span>${esc(labels.copy)}</span></button></div>` +
+      `<button type="button" class="code-copy" data-copy>${icon('copy')}<span aria-live="polite">${esc(labels.copy)}</span></button></div>` +
       `<pre><code>${lang === 'json' ? paintJson(tokens[i].content) : esc(tokens[i].content)}</code></pre></div>`
     );
   };

@@ -107,7 +107,7 @@ Une conséquence : après l'insertion des accus, ou après une coupure de sécur
 
 Les connecteurs sont sur le bord haut, ouvertures vers l'extérieur.
 
-Le rendu de la carte montre des gravures en français : BOUTONS, DETECTEUR 1, DETECTEUR 2, VERIN, ARRET et MARCHE, ALIM. Le texte de cette page les nomme en anglais : BUTTONS, SENSOR 1, SENSOR 2, ACTUATOR, OFF et ON, POWER.
+Le rendu de la carte montre des gravures en français : BOUTONS, DETECTEUR 1, DETECTEUR 2, VERIN, ARRET et MARCHE, ALIM. Cette page reprend ces noms. Seules les deux positions de l'interrupteur sont notées OFF et ON.
 
 | Gravure | Type | Usage |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ Le rendu de la carte montre des gravures en français : BOUTONS, DETECTEUR 1, DE
 | J1 VERIN | Bornier à vis, 2 contacts, pas de 5 mm | Le vérin linéaire |
 | BT1, BT2 | Dessous | Un accu 18650 chacun, tête-bêche |
 
-### BUTTONS
+### BOUTONS
 
 | Gravure | Fonction | Broche ESP32 |
 | --- | --- | --- |
@@ -126,15 +126,15 @@ Le rendu de la carte montre des gravures en français : BOUTONS, DETECTEUR 1, DE
 | 3V | Sortie protégée d'environ 3 V, pour un voyant de bouton par exemple | |
 | G | Masse | |
 
-### SENSOR 1 et SENSOR 2
+### DETECTEUR 1 et DETECTEUR 2
 
 | Gravure | Fonction | Broche ESP32 |
 | --- | --- | --- |
-| S | Signal du détecteur, actif à 0 | IO14 pour SENSOR 1, IO5 pour SENSOR 2 |
+| S | Signal du détecteur, actif à 0 | IO14 pour DETECTEUR 1, IO5 pour DETECTEUR 2 |
 | 3V | Alimentation du détecteur, environ 3 V | |
 | G | Masse | |
 
-### ACTUATOR
+### VERIN
 
 La borne de gauche est la sortie OUT2 du pont en H, la borne de droite est OUT1. Pour inverser le sens de déplacement, croisez les deux fils ou changez-le dans le firmware.
 
@@ -143,7 +143,7 @@ La borne de gauche est la sortie OUT2 du pont en H, la borne de droite est OUT1.
 | Gravure | Fonction |
 | --- | --- |
 | ARRET MARCHE | Interrupteur général à glissière. Sur OFF, le 3,3 V est coupé, l'ESP32 est arrêté et la charge est impossible |
-| AIG, la suite est masquée sur le rendu | Bouton de commande locale de l'aiguillage, lu sur IO4. Nommé SWITCH sur cette page |
+| AIG, la suite est masquée sur le rendu | Bouton de commande locale de l'aiguillage, lu sur IO4. Nommé bouton AIG sur cette page |
 | RESET | Redémarre l'ESP32 |
 | BOOT | Mode téléversement. Inutile en temps normal, le passage en mode téléversement est automatique |
 
@@ -197,7 +197,7 @@ Pour ceux qui écrivent un firmware pour la carte.
 | IO32 | Mesure | Tension de l'accu du bas, divisée par 2 |
 | IO35 | Entrée | Source utilisée, 1 = USB, 0 = accus |
 | IO16 | Entrée | Défaut du fusible électronique, 0 = défaut |
-| IO4 | Entrée | Bouton SWITCH, 0 = appuyé |
+| IO4 | Entrée | Bouton AIG, 0 = appuyé |
 | IO18, IO19 | Entrée | Boutons déportés A et B, 0 = appuyé |
 | IO14, IO5 | Entrée | Détecteurs 1 et 2, 0 = actif |
 | IO22, IO23, IO15, IO13, IO33 | Sortie | LED WIFI, TRAIN, ERR, LEFT, RIGHT, allumées à 0 |
@@ -250,7 +250,7 @@ La carte porte deux accus au lithium en série, jusqu'à 8,4 V et plusieurs amp�
 - Ne posez rien de métallique sous la carte. Les logements d'accus et leurs contacts sont dessous.
 - Ne laissez jamais la carte en charge sans surveillance tant que le firmware final de gestion de charge n'est pas écrit et validé.
 - Si un accu chauffe, gonfle ou dégage une odeur : débranchez l'USB, retirez les accus avec un outil isolant et posez-les dehors sur une surface qui ne brûle pas.
-- Le bornier ACTUATOR délivre jusqu'à 8,4 V et 1,1 A. N'y reliez jamais un détecteur, et ne reliez jamais le vérin aux borniers SENSOR.
+- Le bornier VERIN délivre jusqu'à 8,4 V et 1,1 A. N'y reliez jamais un détecteur, et ne reliez jamais le vérin aux borniers DETECTEUR.
 - La carte est un prototype d'amateur. Elle n'a subi aucun essai de compatibilité électromagnétique ni de sécurité normalisé.
 
 ### Mettre une carte en service

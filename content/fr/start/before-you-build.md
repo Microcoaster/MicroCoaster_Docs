@@ -28,7 +28,7 @@ Dans la boîte :
 
 - un très petit tournevis plat, du type utilisé pour les lunettes, pour ouvrir les maillons ;
 - des brucelles (pince fine de modélisme) pour le train ;
-- de la colle cyanoacrylate (super glue) pour les garde-corps des passerelles. Elle n'est pas dans la boîte. Une goutte d'environ 1 mm par poteau de barrière suffit ;
+- de la colle cyanoacrylate (super glue) pour les garde-corps des passerelles. Elle n'est pas dans la boîte. Une goutte d'environ 1 mm par poteau de garde-corps suffit ;
 - du papier de verre fin pour un joint trop serré ;
 - du ruban isolant pour un joint trop lâche ;
 - un sèche-cheveux, utilisé avec douceur, pour ramollir un rail qui résiste.
@@ -39,9 +39,11 @@ Un tournevis électrique de précision avec un jeu d'embouts facilite les longue
 
 | Vis | Où elle va |
 | --- | --- |
-| M2x4 | Segments du lift, et la pièce en haut de la passerelle du lift |
+| M2x4 | Segments du lift, et les quatre Catwalk-Link de la passerelle du lift |
 | M2x5 | Passerelles |
 | Boulon M3x10 avec écrou | Joints |
+
+::cards legacy-m2-screws legacy-bolt-nut
 
 :::warning Les M2x4 et les M2x5 se ressemblent
 Triez-les avant de commencer. Les segments du lift prennent les M2x4. Quand un propriétaire a signalé des wagons qui se détachaient sur le lift, l'équipe a d'abord demandé si les segments du lift avaient bien les M2x4.

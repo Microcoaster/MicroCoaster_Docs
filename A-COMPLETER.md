@@ -2,7 +2,7 @@
 
 Points encore ouverts, à faire confirmer par l'équipe. La liste a été générée par `npm run gaps` à partir des encarts `:::todo` du contenu.
 Ces encarts ont depuis été retirés des pages : relancer la commande viderait la liste. Elle est tenue à la main.
-42 points ouverts.
+46 points ouverts.
 
 
 ## Pour commencer
@@ -20,6 +20,7 @@ Fichiers : `content/en/start/generations.md` et `content/fr/start/generations.md
 Fichiers : `content/en/legacy/kits.md` et `content/fr/legacy/kits.md`
 
 - [ ] **Photos du Starter Kit Lite.** Les cinq photos produit de la boutique ne sont plus en ligne. Les images ci-dessous viennent d'un réel de Tom. Si vous avez une photo produit d'origine, envoyez-la à l'équipe.
+- [ ] **Système de plateformes du Starter Kit Lite.** La page archivée donne 165 pièces pour le système de plateformes. Les familles qu'elle liste font 106 (45 plateformes, 4 pieds, 46 joints, 11 supports). Ce que comptent les 165 n'est pas dit.
 - [ ] **Listes de pièces du Starter Kit et du Legacy Plus Kit.** Seul le Legacy Kit a une liste de pièces étape par étape, tirée de son manuel. La boutique donnait des totaux par famille pour les autres kits. Seule la fiche du Starter Kit Lite les porte.
 
 ### Les pièces de la Legacy Series
@@ -28,6 +29,8 @@ Fichiers : `content/en/legacy/parts.md` et `content/fr/legacy/parts.md`
 
 - [ ] **Track-D.** La Length-Expansion liste quatre « Track-D ». Aucun produit, dessin ou page du manuel ne montre une pièce de ce nom.
 - [ ] **Longueur des segments de lift.** La longueur des segments A, B et C n'est pas publiée.
+- [ ] **Maillons de chaîne Legacy.** Les segments de lift Legacy sont vendus avec des « Chain-Link with Hook » et des « Chain-Link Flat ». Aucune fiche Legacy n'existe pour ces maillons, et aucune source ne dit s'ils sont identiques aux maillons Founders vendus seuls.
+- [ ] **Pont du Legacy Kit.** Le Track-Bridges Bundle réunit trois ponts : Up-Curved, Straight et Down-Curved. Le manuel ne dit pas lequel est celui de l'étape 9.
 
 ### Le train Legacy
 
@@ -56,6 +59,7 @@ Fichiers : `content/en/founders/overview.md` et `content/fr/founders/overview.md
 
 - [ ] **Manuel de la Founders Edition.** Le manuel de montage de la Founders Edition n'est pas encore en ligne ici.
 - [ ] **Longueur de voie de la Founders Edition.** La page d'accueil de mai 2023 annonce 19 ft de voie. Sur Discord, en mars 2025, un propriétaire lit 19 ft sur la boîte et en doute, un autre se souvient de 16,4 ft, la longueur de la spine de 5 m vendue sur la boutique. Personne n'a publié de mesure. Le chiffre officiel reste à confirmer.
+- [ ] **Utilité du Joint-D Founders.** Le dessin montre une barre plate à deux logements hexagonaux. Aucune source ne dit à quoi elle sert ni où elle se pose.
 - [ ] **Dimensions des pièces Founders.** Les longueurs des tubes A à E et des segments du lift ne sont pas publiées.
 
 ## Zephyr

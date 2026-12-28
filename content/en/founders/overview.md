@@ -41,7 +41,7 @@ Prices in euros, read on the official shop on 27 December 2026. The shop for Fou
 
 ::grid founders support,joint,platform,foot,base
 
-The Founders Joint-F is practically the same part as the Legacy Joint-E. It was never renamed. Tom, who designs the kits, uses 70 % of Joint-B and 30 % of Joint-F (Joint-E in the Legacy Series) in his own layouts.
+The Founders Joint-F is practically the same part as the Legacy Joint-E. The Founders listing kept the letter F, and the Legacy shop lists its counterpart as Joint-E. Tom, who designs the kits, uses 70 % of Joint-B and 30 % of Joint-F (Joint-E in the Legacy Series) in his own layouts.
 
 :::warning Drawing and 3D view do not always match
 On the Founders listings of Joint-D, Joint-E, Platform-D and Platform-E, the 3D render shows the Legacy part filed under the same letter, which is a different part. The sheets follow the line drawing and say so.

@@ -12,7 +12,7 @@ La zone de freinage est un frein à friction. Un canal court au milieu du segmen
 
 ::gallery legacy-brake-run-expansion 2,3 | Le segment de frein, sans et avec sa passerelle
 
-Elle est purement mécanique. Elle n'a ni moteur, ni capteur, ni liaison avec la Web App.
+Elle est purement mécanique. Elle n'a ni moteur ni capteur.
 
 ## Caractéristiques
 
@@ -24,14 +24,14 @@ Elle est purement mécanique. Elle n'a ni moteur, ni capteur, ni liaison avec la
 | Voie utilisée | 160 mm |
 | Électronique | Aucune |
 
-## Câblage et composants
+## Pièces
 
-Il n'y a rien à câbler. Les pièces, chacune avec sa fiche dans le catalogue :
+Les pièces, chacune avec sa fiche dans le catalogue :
 
 - le segment installé à l'étape 5 du manuel du Legacy Kit : [Brake-Run segment](part:legacy-brake-run-segment) ;
 - l'extension vendue seule, avec ses supports : [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-La spine ne traverse pas la zone de freinage. Elle est coupée à son entrée : voir [les étapes de voie du manuel](/legacy/manual).
+La spine ne traverse pas la zone de freinage. Elle est coupée à son entrée : voir [l'étape 8 du manuel](/legacy/manual#8-ajuster-la-spine-a-la-zone-de-freinage).
 
 ## Compatibilité et variantes
 
@@ -61,7 +61,7 @@ Le frein est trop serré. Desserrez les deux vis petit à petit jusqu'à ce que 
 
 Même à pleine force, le frein n'arrête qu'un train qui arrive lentement. Retirez de la vitesse plus tôt dans le circuit.
 
-Pour le reste, posez la question dans le forum Propulsion, dont le lien est en bas de cette page.
+Pour le reste, posez la question dans le [forum Propulsion](forum:f/propulsion).
 
 ## Sources
 

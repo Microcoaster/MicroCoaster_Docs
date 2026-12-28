@@ -242,10 +242,25 @@
     });
   });
 
+  /* Un tableau ou un bloc de code qui défile de côté doit pouvoir recevoir le focus, pour défiler au clavier. */
+  var scrollers = $$('.table-wrap, .code pre');
+  var reach = function () {
+    scrollers.forEach(function (box) {
+      if (box.scrollWidth > box.clientWidth + 1) box.setAttribute('tabindex', '0');
+      else box.removeAttribute('tabindex');
+    });
+  };
+  if (scrollers.length) {
+    reach();
+    window.addEventListener('resize', reach);
+  }
+
   /* Planches du manuel : agrandies dans une fenêtre */
   var zoomBox = $('[data-zoom-box]');
   if (zoomBox && zoomBox.showModal) {
-    var zoomImg = $('img', zoomBox);
+    // L'image n'existe qu'à partir d'ici : une balise img sans adresse n'est pas du HTML valide.
+    var zoomImg = zoomBox.appendChild(document.createElement('img'));
+    zoomImg.alt = '';
     var closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'zoom-close';

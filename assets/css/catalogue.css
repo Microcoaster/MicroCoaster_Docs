@@ -761,7 +761,7 @@ img[data-tone='cutout'] {
 .pview-tabs button:active {
   background: var(--line);
 }
-.pview-tabs button[aria-selected='true'] {
+.pview-tabs button[aria-pressed='true'] {
   background: var(--btn);
   color: var(--btn-ink);
 }

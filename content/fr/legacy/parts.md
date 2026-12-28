@@ -37,7 +37,7 @@ Track-A est la traverse standard. Track-B et Track-C sont des traverses fixées 
 
 ## Le lift
 
-Les Lift-Segment A, B et C sont vendus chacun avec les maillons de chaîne qui correspondent à leur longueur. Le segment de freinage et le Lift-Segment-E ne viennent que dans les kits, sans chaîne. Voir [Le lift](/drive/lift-hill).
+Les Lift-Segment A, B et C sont vendus chacun avec les maillons de chaîne qui correspondent à leur longueur. Le segment de freinage et le Lift-Segment-E ne sont pas vendus seuls et n'ont pas de chaîne. Le segment de freinage vient dans les kits et dans la Brake-Run Expansion, le Lift-Segment-E seulement dans les kits. Voir [Le lift](/drive/lift-hill).
 
 ::grid legacy lift,catwalk
 

@@ -1,7 +1,7 @@
 ---
 title: Quelle génération ai-je ?
 nav: Les trois générations
-description: Founders Edition, Legacy Series et Zephyr n'ont pas la même voie. Founders et Legacy sont à environ 1:78, le Zephyr est en H0. Trouvez la vôtre avant de suivre un guide ou de commander une pièce.
+description: Founders Edition, Legacy Series et Zephyr n'ont pas la même voie. Trouvez la vôtre avant de suivre un guide ou de commander une pièce.
 forum: entraide
 updated: 2026-12-27
 ---
@@ -22,7 +22,7 @@ Les premiers kits, vendus aux premiers acheteurs. Le train était imprimé en 3D
 
 Aller à [Founders Edition](/founders/overview).
 
-::gallery founders-kit 1,7,8
+::gallery founders-kit 8,7
 
 Le train de la Founders Edition dans ses deux couleurs, jaune et gris.
 

@@ -12,7 +12,7 @@ The brake run is a friction brake. A channel runs down the middle of the segment
 
 ::gallery legacy-brake-run-expansion 2,3 | The brake segment, without and with its catwalk
 
-It is purely mechanical. It has no motor, no sensor and no link to the Web App.
+It is purely mechanical. It has no motor and no sensor.
 
 ## Specifications
 
@@ -24,14 +24,14 @@ It is purely mechanical. It has no motor, no sensor and no link to the Web App.
 | Track used | 160 mm |
 | Electronics | None |
 
-## Wiring and components
+## Parts
 
-There is nothing to wire. The parts, each with its sheet in the catalogue:
+The parts, each with its sheet in the catalogue:
 
 - the segment installed in step 5 of the Legacy Kit manual: [Brake-Run segment](part:legacy-brake-run-segment);
 - the add-on sold on its own, with its supports: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-The spine does not pass through the brake run. It is cut at its entrance: see [the track steps of the manual](/legacy/manual).
+The spine does not pass through the brake run. It is cut at its entrance: see [step 8 of the manual](/legacy/manual#8-track-spine-adjustment-at-the-brake-run).
 
 ## Compatibility and variants
 
@@ -61,7 +61,7 @@ The brake is too tight. Loosen the two screws a little at a time until the train
 
 Even at full strength, the brake only stops a train that arrives slowly. Take speed off earlier in the layout.
 
-For anything else, ask in the Propulsion forum, linked at the bottom of this page.
+For anything else, ask in the [Propulsion forum](forum:f/propulsion).
 
 ## Sources
 

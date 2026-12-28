@@ -9,7 +9,7 @@ updated: 2026-12-27
 Cette page s'adresse à l'équipe, qui maintient le firmware des modules, et à ceux qui écrivent le leur. Pour utiliser un module, vous n'avez besoin de rien de tout cela.
 
 :::note Licence
-Le firmware des modules est publié en sources consultables, sous licence propriétaire. Le fichier `LICENCE` de chaque dépôt permet au public de consulter et d'étudier le code et de signaler des bugs. Il interdit de le copier, de le modifier et de le réutiliser dans d'autres projets. Vous pouvez faire tourner votre propre firmware sur l'ESP32 d'un module.
+Le firmware des modules est publié en code source consultable, sous licence propriétaire. Le fichier `LICENCE` de chaque dépôt permet au public de consulter et d'étudier le code et de signaler des bugs. Il interdit de le copier, de le modifier et de le réutiliser dans d'autres projets. Vous pouvez faire tourner votre propre firmware sur l'ESP32 d'un module.
 :::
 
 ## Dépôts
@@ -61,10 +61,10 @@ L'adresse du serveur se règle en haut de `src/main.cpp`.
 ## Compiler et téléverser
 
 ```bash
-pio run                  # build
-pio run -t upload        # upload the firmware
-pio run -t uploadfs      # upload the setup page to LittleFS
-pio device monitor       # serial console, 115200 baud
+pio run                  # compiler
+pio run -t upload        # téléverser le firmware
+pio run -t uploadfs      # téléverser la page de configuration dans LittleFS
+pio device monitor       # console série, 115200 bauds
 ```
 
 La page de configuration est faite de fichiers statiques dans `data/`. Ils vont dans le système de fichiers LittleFS avec `uploadfs`, séparément du firmware. Modifier une page n'oblige pas à recompiler.
@@ -95,7 +95,7 @@ La carte Switch Track v1.0 a ses propres contraintes, en particulier pour la cha
 ## Problèmes courants
 
 - **La compilation s'arrête sur un fichier manquant.** `include/env.h` n'existe pas. Copiez-le depuis `env.h.example`.
-- **Le module démarre mais n'affiche aucune page de réglage.** Les pages n'ont pas été envoyées. Lancez `pio run -t uploadfs`.
+- **Le module démarre mais n'affiche aucune page de configuration.** Les pages n'ont pas été envoyées. Lancez `pio run -t uploadfs`.
 - **L'ordinateur ne voit pas la carte.** Utilisez un câble USB qui transporte les données. Sur la carte Switch Track, l'interrupteur général doit aussi être sur ON.
 - **Le module se connecte au Wi-Fi mais pas au serveur.** Voir [Protocole](/firmware/protocol#problemes-courants).
 

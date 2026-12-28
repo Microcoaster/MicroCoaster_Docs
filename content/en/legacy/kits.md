@@ -40,11 +40,11 @@ The smallest kit, at €299: one metre of track and a lift turned by hand. It wa
 
 Page: [Starter Kit Lite](part:kit-starter-kit-lite).
 
-::gallery kit-starter-kit-lite 1,2,3
+::gallery kit-starter-kit-lite 1,2
 
 ::video starter-kit-lite
 
-The pictures are frames from the reel Tom posted on 15 April 2025: the whole layout, the hand crank of the lift, and the layout from the side.
+The pictures are frames from the reel Tom posted on 15 April 2025: the whole layout, and the hand crank of the lift.
 
 ### Starter Kit
 
@@ -52,7 +52,7 @@ The entry kit with a motorised lift.
 
 Page: [Starter Kit](part:kit-starter-kit).
 
-::gallery kit-starter-kit 1,2,3
+::gallery kit-starter-kit 1,2,5 | The whole layout, the train on the first drop, and the lift unit with its knob and its switch
 
 ### Legacy Kit
 
@@ -60,7 +60,7 @@ Reference 140325, 610 pieces on the manual cover, age 8 and up. The manual build
 
 Page: [Legacy Kit](part:kit-legacy-kit).
 
-::gallery kit-legacy-kit 1,2,3
+::gallery kit-legacy-kit 1,2,7 | The whole layout, the train at the top of the lift, and the train on the brake run with its catwalk
 
 The shop gives the Legacy Kit 3.5 m of V-Track. The figure the team gave on the forum is 4000 mm of track in all, of which 500 mm go into the lift and 160 mm into the brake run.
 

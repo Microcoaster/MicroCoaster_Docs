@@ -66,6 +66,6 @@ The N track, announced in December 2026 for another model, is not the Zephyr tra
 
 The release date is not fixed. Asked in October 2026, the team answered: around March 2027.
 
-Follow the announcements in the Zephyr forum, linked at the bottom of this page.
+Follow the announcements in the [Zephyr forum](forum:f/zephyr).
 
 Looking for the free printable coaster? It is not the kit: see [Printable model](/zephyr/printable-model).

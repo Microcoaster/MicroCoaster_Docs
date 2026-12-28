@@ -59,5 +59,7 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 
 - The [Length Expansion](/legacy/expansions#length-expansion) is about what one corkscrew takes.
 - Asked about one very large build shown on the forum, the team answered that it would take more supports, four more lift segments and more track than the kit has.
-- Share your layout and ask for advice in the Layouts forum, linked at the bottom of this page.
+- Share your layout and ask for advice in the [Layouts forum](forum:f/circuits).
+
+![Plate 40: other layouts shown at the end of the manual](manual:legacy/40)
 

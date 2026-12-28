@@ -113,7 +113,7 @@
       });
       tabs.forEach(function (tab) {
         var on = Number(tab.dataset.pviewTab) === n;
-        if (tab.hasAttribute('role')) tab.setAttribute('aria-selected', on);
+        if (tab.hasAttribute('aria-pressed')) tab.setAttribute('aria-pressed', on);
         else if (on) tab.setAttribute('aria-current', 'true');
         else tab.removeAttribute('aria-current');
       });

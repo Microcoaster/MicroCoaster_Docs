@@ -76,9 +76,9 @@ Le [prototype de fumée](/modules/smoke-machine) a été conçu pour se déclenc
 
 ## Utilisation
 
-Le launch fait partie des modules que la [Web App](/app/modules) affiche déjà : un bouton Launch, un sens, une vitesse et une durée. Il peut être placé dans une [timeline](/app/timelines), par exemple pour partir quelques secondes après la station.
+Le launch n'a pas encore de commande dans la [Web App](/app/modules) : la version 0.1.0 ne contient que des libellés pour lui. Il n'a pas non plus d'action de [timeline](/app/timelines).
 
-Le squelette de firmware ne définit pas encore ses commandes, ces réglages ne font donc rien aujourd'hui.
+Le squelette de firmware ne définit pas encore ses commandes.
 
 ## Problèmes courants
 
@@ -95,4 +95,4 @@ Aucun launch n'est entre les mains de propriétaires, donc aucune panne n'a ét�
 
 - Dépôt `Launch-Track`, `src/main.cpp` et README, version 0.1.0 : principe, broches, états, réglages, règles.
 - Forum MicroCoaster, section Propulsion : la courroie GT2, le moteur brushless et les deux sens, avril 2025 ; le bruit, septembre 2025 ; le swing launch et le premier prototype, octobre 2025 ; les trois longueurs, pour les propriétaires de kits Legacy, juillet 2026.
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les commandes de l'interface.
+- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les libellés du launch dans l'interface, sans commande affichée.

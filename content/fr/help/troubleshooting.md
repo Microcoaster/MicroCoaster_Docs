@@ -5,7 +5,7 @@ forum: entraide
 updated: 2026-12-27
 ---
 
-Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème, posez la question sur le forum avec une photo ou une courte vidéo : les liens sont au bas de la page.
+Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème, posez la question dans le [forum Entraide](forum:f/entraide) avec une photo ou une courte vidéo.
 
 La plupart de ces réponses viennent de l'équipe. Celles marquées « propriétaires » viennent de monteurs du forum.
 
@@ -18,7 +18,7 @@ La plupart de ces réponses viennent de l'équipe. Celles marquées « propriét
 | Lent partout (propriétaires) | Voie qui fléchit, vitesse de chaîne trop faible | Ajoutez des supports et des renforts. Augmentez la vitesse de la chaîne |
 | Ne passe pas un looping | La forme du looping fait perdre la vitesse | Remodelez-le, plus proche d'un très grand corkscrew. Ajouter un wagon n'aide pas |
 | S'arrête dans un corkscrew | Une pièce mal clipsée accroche le rail, ou la vrille est trop serrée | Poussez le train à la main pour trouver l'endroit. Reclipsez, régularisez les traverses, refaites la vrille |
-| Ne revient pas sur le lift (propriétaires) | Vitesse perdue dans une section inclinée plus tôt dans le circuit | Corrigez l'inclinaison des sections basses, rehaussez la colline avant. Desserrez le frein |
+| Ne revient pas sur le lift (propriétaires) | Vitesse perdue dans une section inclinée plus tôt dans le circuit | Corrigez l'inclinaison des sections basses, rehaussez la colline qui précède. Desserrez le frein |
 | Roulait bien, reste maintenant coincé dans un creux | L'équipe pense qu'un changement de température de la pièce peut en être la cause | Remodelez la voie |
 
 ## Sur le lift
@@ -35,9 +35,9 @@ La plupart de ces réponses viennent de l'équipe. Celles marquées « propriét
 
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
-| Un wagon pend, jeu à l'articulation | Résidu de plastique sur le crochet | Ouvrez et nettoyez le crochet. Si besoin, une toute petite goutte de super glue, bien sèche avant d'atteler |
+| Un wagon pend, jeu à l'articulation | Résidu de plastique sur le crochet | Ouvrez et nettoyez le crochet. Si besoin, une toute petite goutte de colle cyanoacrylate (super glue), bien sèche avant d'atteler |
 | La rotule est desserrée | Clip pas complètement fermé, ou pièce forcée au montage | Pincez un peu le connecteur de l'articulation |
-| Une pièce tombe pendant le montage | Un cas traité par l'équipe | Coupez 0,2 mm du tenon avant sous la tour de la barre de maintien (lap bar). Ouvrez un ticket si cela persiste |
+| Une pièce tombe pendant le montage | Un cas traité par l'équipe | Coupez 0,2 mm du tenon avant sous la tour de la barre de maintien (lap bar tower). Ouvrez un ticket si cela persiste |
 | Clip supérieur coincé après un axe entré dans le mauvais sens | Erreur de montage | Faites levier avec un tournevis fin pour l'enlever |
 
 Les détails sont sur [Le train](/legacy/train#en-cas-de-probleme).

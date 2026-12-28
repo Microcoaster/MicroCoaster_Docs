@@ -26,6 +26,8 @@ Chaque conseil indique d'où il vient : de l'équipe, ou de propriétaires sur l
 
 **Recouper.** De l'équipe. Attendez-vous à recouper : dans un tonneau ou un looping, un rail est plus court que l'autre. Gardez les chutes.
 
+![Planche 35 : les deux rails coupés au même endroit avec une lame](manual:legacy/35)
+
 **Les traverses.** De l'équipe. Chaque Track-A doit être posée bien équilibrée, et les clips bien alignés avec les rails. L'inclinaison décide de tout.
 
 ## Spine
@@ -42,11 +44,13 @@ De l'équipe. Glissez une tige souple dans le creux des deux extrémités et col
 
 **Gardez le lift assemblé.** De propriétaires. Quand vous changez de circuit, laissez le lift assemblé avec sa chaîne et changez seulement les supports en dessous.
 
-**La chaîne se bloque.** De l'équipe, pour le lift de la Founders Edition. Démontez le lift et cherchez des résidus dans les canaux de la chaîne. Des propriétaires nettoient le canal avec une brosse à dents.
+**La chaîne se bloque.** De l'équipe, pour le lift de la Founders Edition. Démontez le lift et cherchez des résidus dans les rainures de la chaîne. Des propriétaires nettoient la rainure avec une brosse à dents.
 
 ## Passerelles
 
 De l'équipe. Les garde-corps se collent avec de la colle cyanoacrylate (super glue), une goutte d'environ 1 mm par poteau.
+
+![Planche 33 : une goutte de colle cyanoacrylate (super glue) au pied de chaque poteau de garde-corps](manual:legacy/33)
 
 ## Train
 

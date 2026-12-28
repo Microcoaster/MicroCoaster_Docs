@@ -14,8 +14,6 @@ The lift unit drives a chain that runs in a groove above and below the lift segm
 
 A potentiometer on the lift unit sets the speed of the chain. More chain speed gives the whole layout more speed.
 
-The lift sold with the kits has no link to the Web App.
-
 ## Specifications
 
 | | |
@@ -27,17 +25,17 @@ The lift sold with the kits has no link to the Web App.
 | Chain | Hook links and flat links. No tensioner |
 | Screws of the lift segments | M2x4 |
 
-## Wiring and components
+## Power and parts
 
-The lift has no wiring to do: the cell goes into the lift unit, or a USB-C cable is plugged into it.
+The cell goes into the lift unit, or a USB-C cable is plugged into it.
 
 Its parts, each with its sheet in the catalogue:
 
 - the three segments of the Legacy Series: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) and [Lift-Segment-C](part:legacy-lift-segment-c), each sold with its chain links;
-- a small bracket listed with the lift segments in the manual: [Lift-Segment-E](part:legacy-lift-top);
+- a small block with a roller, listed with the lift segments in the manual: [Lift-Segment-E](part:legacy-lift-top);
 - the optional catwalk: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-Fitting the chain is [step 12 of the manual](/legacy/manual).
+Fitting the chain is [step 12 of the manual](/legacy/manual#12-build-and-install-the-chain).
 
 ## Compatibility and variants
 
@@ -56,6 +54,8 @@ Two remarks come from owners of the Founders Edition. One set his lift at more t
 
 The [Height-Expansion](part:legacy-height-expansion) adds one segment with its chain and the supports to raise the lift.
 
+::gallery legacy-height-expansion 1 | The Height-Expansion on its supports
+
 Two segments joined into a vertical lift: asked by an owner, the team answered that it works. No parts list or method has been published.
 
 The Founders Edition has its own lift segments, listed in the [parts catalogue](/parts).
@@ -65,6 +65,8 @@ The Founders Edition has its own lift segments, listed in the [parts catalogue](
 ### Setting the speed
 
 Turn the potentiometer of the lift unit. Start low, run the train, and raise the speed until the train finishes the lap.
+
+::gallery kit-starter-kit 5 | The lift unit of the Starter Kit, with its knob and its switch
 
 ### Adding a segment
 

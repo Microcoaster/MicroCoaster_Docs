@@ -8,6 +8,8 @@ const path = require('path');
 const { esc } = require('./view');
 
 const file = path.join(__dirname, '..', 'data', 'catalogue.json');
+// Taille réelle des dessins du manuel (assets/img/parts) : le catalogue ne l'écrit pas.
+const PART_SIZES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'img', 'parts', 'manifest.json'), 'utf8'));
 
 const EDITIONS = ['founders', 'collector', 'legacy'];
 const TYPE_ORDER = ['kit', 'train', 'display', 'expansion', 'catwalk', 'support', 'joint', 'platform', 'foot', 'base', 'track', 'rail', 'lift', 'chain', 'fastener', 'bundle'];
@@ -72,6 +74,8 @@ function load() {
     for (const image of item.images) {
       image.dir = image.dir || 'catalogue';
       image.tone = tone(image);
+      // Dimensions annoncées au navigateur. Le format de la scène, lui, ne dépend que de `w` et `h` écrits dans le catalogue.
+      image.size = image.w ? [image.w, image.h] : (image.dir === 'parts' && PART_SIZES[image.file]) || [640, 640];
     }
     byId.set(item.id, item);
   }

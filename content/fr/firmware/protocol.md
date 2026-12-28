@@ -164,7 +164,7 @@ Renseignez `.env`, créez la base de données avec les fichiers SQL du dossier `
 npm start
 ```
 
-Lisez d'abord le fichier `LICENCE` du dépôt : la Web App est publiée en source lisible sous licence propriétaire. Elle permet au public de consulter et d'étudier le code et de signaler des bugs. Elle interdit de le copier, de le modifier, de le réutiliser dans d'autres projets et de le faire tourner en production. Cette section s'adresse à l'équipe.
+Lisez d'abord le fichier `LICENCE` du dépôt : la Web App est publiée en code source consultable, sous licence propriétaire. Elle permet au public de consulter et d'étudier le code et de signaler des bugs. Elle interdit de le copier, de le modifier, de le réutiliser dans d'autres projets et de le faire tourner en production. Cette section s'adresse à l'équipe.
 
 ## Problèmes courants
 

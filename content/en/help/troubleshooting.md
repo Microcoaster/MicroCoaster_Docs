@@ -5,7 +5,7 @@ forum: entraide
 updated: 2026-12-27
 ---
 
-Find your symptom, try the fix. If it does not solve it, ask in the forum with a photo or a short video: the links are at the bottom of the page.
+Find your symptom, try the fix. If it does not solve it, ask in the [Help forum](forum:f/entraide) with a photo or a short video.
 
 Most of these answers come from the team. Those marked "owners" come from builders on the forum.
 

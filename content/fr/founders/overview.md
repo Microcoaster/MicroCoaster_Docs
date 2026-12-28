@@ -41,7 +41,7 @@ Prix en euros, relevés sur la boutique officielle le 27 décembre 2026. La bout
 
 ::grid founders support,joint,platform,foot,base
 
-Le Joint-F Founders est pratiquement la même pièce que le Joint-E Legacy. Il n'a jamais été renommé. Tom, qui conçoit les kits, utilise 70 % de Joint-B et 30 % de Joint-F (Joint-E dans la Legacy Series) dans ses propres circuits.
+Le Joint-F Founders est pratiquement la même pièce que le Joint-E Legacy. L'annonce Founders a gardé la lettre F, et la boutique Legacy vend son équivalent sous le nom Joint-E. Tom, qui conçoit les kits, utilise 70 % de Joint-B et 30 % de Joint-F (Joint-E dans la Legacy Series) dans ses propres circuits.
 
 :::warning Le dessin et la vue 3D ne correspondent pas toujours
 Sur les annonces Founders de Joint-D, Joint-E, Platform-D et Platform-E, le rendu 3D montre la pièce Legacy rangée sous la même lettre, qui est une autre pièce. Les fiches suivent le dessin au trait et le disent.

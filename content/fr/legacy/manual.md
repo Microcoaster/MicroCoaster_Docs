@@ -102,6 +102,8 @@ Le kit contient deux longueurs de vis, M2x4 et M2x5. Le lift prend les plus cour
 
 ![Planche 23 : le segment de freinage posé sur ses supports](manual:legacy/23)
 
+::gallery legacy-brake-run-expansion 2 | La zone de freinage sur ses supports, avant sa passerelle. La photo montre déjà la voie, posée aux étapes suivantes
+
 Deux vis sur la zone de freinage règlent la force du ralentissement, jusqu'à l'arrêt complet. Voir [Zone de freinage](/drive/brake-run).
 
 ## 6. Construire la courbe finale
@@ -186,7 +188,9 @@ Pièces nécessaires : 2 consoles de passerelle et 8 vis M2x5.
 
 ![Planche 33 : la passerelle vissée à la zone de freinage avec des vis M2x5](manual:legacy/33)
 
-Les garde-corps se collent. Mettez une goutte de colle cyanoacrylate (super glue), environ 1 mm, au pied de chaque poteau de barrière. La colle n'est pas dans la boîte.
+::gallery kit-legacy-kit 7,8 | La zone de freinage avec sa passerelle, le train arrêté dessus
+
+Les garde-corps se collent. Mettez une goutte de colle cyanoacrylate (super glue), environ 1 mm, au pied de chaque poteau de garde-corps. La colle n'est pas dans la boîte.
 
 ## 11. Installer les rails
 
@@ -233,7 +237,7 @@ Ensuite, selon les mots du manuel : mettez le potentiomètre à zéro et démarr
 ![Planche 37 : le moteur entraîne la chaîne, puis la chaîne est fermée en haut](manual:legacy/37)
 
 :::warning Le nombre de maillons est exact
-La chaîne circule dans une rainure au-dessus et en dessous des segments du lift, sans tendeur. Un maillon de trop ou de moins, et elle se bloque ou patine. La planche 36 donne l'ordre des maillons, pas leur nombre. L'[index du manuel](/legacy/parts) compte 45 maillons à crochet et 150 maillons plats.
+La chaîne circule dans une rainure au-dessus et en dessous des segments du lift, sans tendeur. Un maillon de trop ou de moins, et elle se bloque ou patine. La planche 36 donne l'ordre des maillons, pas leur nombre. L'[index du manuel](/legacy/parts#l-index-du-manuel) compte 45 maillons à crochet et 150 maillons plats.
 :::
 
 :::tip Ouvrir un maillon
@@ -258,6 +262,8 @@ Le manuel prévient : il y a deux toutes petites fixations à différencier. Une
 
 ![Planche 39 : les deux petites pièces, et quelle vis va où](manual:legacy/39)
 
+::gallery legacy-lift-catwalk 1,3 | La passerelle montée au sommet du lift, et la passerelle entière du Legacy Kit, longue de deux segments de lift
+
 Comme sur la zone de freinage, les garde-corps se collent avec une petite goutte de colle cyanoacrylate (super glue) par poteau.
 
 ## Si un support est trop serré ou trop lâche
@@ -267,7 +273,7 @@ Les joints serrent fort, et c'est voulu : les rails mettent toute la structure s
 - **Trop serré.** Servez-vous de l'outil métallique du kit comme d'un levier pour tourner le support et le mettre en place. Un léger coup de papier de verre sur l'embout mâle fonctionne aussi.
 - **Trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle.
 
-Une poutre est mal nommée dans le manuel imprimé. Voir [Conseils de montage](/legacy/tips).
+Une poutre est mal nommée dans le manuel imprimé. Voir [Conseils de montage](/legacy/tips#supports-et-joints).
 
 ## Premier tour
 
@@ -276,6 +282,8 @@ Avant le premier tour complet :
 1. Faites rouler le train à la main sur tout le circuit. Il ne doit accrocher nulle part.
 2. Placez le train au pied du lift et montez lentement le potentiomètre.
 3. Regardez le premier tour depuis le côté de la zone de freinage, et réglez les deux vis du frein. Voir [Zone de freinage](/drive/brake-run).
+
+::gallery kit-legacy-kit 6 | Le train au pied du lift, pris par la chaîne
 
 Si le train ne termine pas le tour, allez à [Dépannage](/help/troubleshooting).
 

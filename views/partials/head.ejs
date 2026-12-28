@@ -5,28 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title ? title + ' · ' : '' %>MicroCoaster Docs</title>
   <meta name="description" content="<%= description || t('site.description') %>">
+  <%_ /* Une page de recherche, de connexion ou d'erreur ne s'indexe pas et n'a ni adresse de référence ni traduction déclarée. */ -%>
+  <%_ const indexed = !locals.noindex && !locals.alone; -%>
+  <%_ if (!indexed) { -%>
+  <meta name="robots" content="noindex, follow">
+  <%_ } else { -%>
+  <link rel="canonical" href="<%= origin %><%= canonical %>">
+  <%_ } -%>
   <meta name="color-scheme" content="light dark">
   <meta property="og:site_name" content="MicroCoaster Docs">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="<%= title || 'MicroCoaster Docs' %>">
+  <meta property="og:title" content="<%= title ? title + ' · ' : '' %>MicroCoaster Docs">
   <meta property="og:description" content="<%= description || t('site.description') %>">
   <meta property="og:image" content="<%= origin %>/img/photos/kit-1600.webp">
+  <%_ if (indexed) { -%>
+  <meta property="og:url" content="<%= origin %><%= canonical %>">
+  <%_ } -%>
   <meta name="twitter:card" content="summary_large_image">
-  <% langs.forEach((l) => { %><link rel="alternate" hreflang="<%= l.code %>" href="<%= origin %><%= l.url %>">
-  <% }) %><meta name="theme-color" content="#131416">
+  <%_ if (indexed) { -%>
+  <%_ langs.forEach((l) => { -%>
+  <link rel="alternate" hreflang="<%= l.code %>" href="<%= origin %><%= l.url.split('?')[0] %>">
+  <%_ }) -%>
+  <link rel="alternate" hreflang="x-default" href="<%= origin %><%= langs[0].url.split('?')[0] %>">
+  <%_ } -%>
+  <meta name="theme-color" content="#131416">
   <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<%= asset('css/docs.css') %>">
   <link rel="stylesheet" href="<%= asset('css/bar.css') %>">
   <link rel="stylesheet" href="<%= asset('css/catalogue.css') %>">
+  <%_ /* Les schémas n'existent que dans les pages internes : leur feuille et leur script ne sont servis qu'à l'équipe. */ -%>
+  <%_ if (team) { -%>
   <link rel="stylesheet" href="<%= asset('css/diagrams.css') %>">
+  <%_ } -%>
   <link rel="stylesheet" href="<%= asset('css/rail.css') %>">
   <link rel="icon" href="/img/emblem-64.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/img/emblem-192.png">
   <script src="<%= asset('js/theme.js') %>"></script>
   <script src="<%= asset('js/docs.js') %>" defer></script>
   <script src="<%= asset('js/catalogue.js') %>" defer></script>
+  <%_ if (team) { -%>
   <script src="<%= asset('js/diagrams.js') %>" defer></script>
+  <%_ } -%>
 </head>
 <body<%- locals.rail ? ' class="has-rail"' : '' %> data-lang="<%= lang %>" data-t-copied="<%= t('md.copied') %>" data-t-copy="<%= t('md.copy') %>" data-t-close="<%= t('site.close') %>">
 <a class="skip" href="#main"><%= t('site.skip') %></a>
@@ -46,7 +66,7 @@
       <a href="<%= url('help/troubleshooting') %>" <%- slug.startsWith('help/') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.help') %></span></a>
     </nav>
 
-    <form class="searchbox" action="<%= url('search') %>" role="search">
+    <form class="searchbox" action="<%= url('search') %>" role="search" aria-label="<%= t('search.placeholder') %>">
       <%- icon('search') %>
       <input type="search" name="q" placeholder="<%= t('search.placeholder') %>" aria-label="<%= t('nav.search') %>" value="<%= q %>" maxlength="100" autocomplete="off">
       <kbd>/</kbd>

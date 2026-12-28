@@ -102,6 +102,8 @@ The kit contains two lengths, M2x4 and M2x5. The lift takes the shorter M2x4: pl
 
 ![Plate 23: the brake run segment set on its supports](manual:legacy/23)
 
+::gallery legacy-brake-run-expansion 2 | The brake run on its supports, before its catwalk. The photo already shows the track, which comes in the next steps
+
 Two screws on the brake run set how hard it slows the train, up to a full stop. See [Brake run](/drive/brake-run).
 
 ## 6. Building the final curve
@@ -186,6 +188,8 @@ Required components: 2 catwalk brackets and 8 M2x5 fasteners.
 
 ![Plate 33: the catwalk screwed to the brake run with M2x5 fasteners](manual:legacy/33)
 
+::gallery kit-legacy-kit 7,8 | The brake run with its catwalk, the train stopped on it
+
 The fences are glued. Put one drop of super glue, about 1 mm, at the foot of each fence post. The glue is not in the box.
 
 ## 11. Install the rails
@@ -233,7 +237,7 @@ Then, in the words of the manual: turn the potentiometer to zero and slowly star
 ![Plate 37: the motor pulls the chain round, then the chain is closed at the top](manual:legacy/37)
 
 :::warning The number of links is exact
-The chain runs in a groove above and below the lift segments, with no tensioner. One link too many or too few and it jams or slips. Plate 36 gives the order of the links, not their number. The [index of the manual](/legacy/parts) counts 45 links with a hook and 150 flat links.
+The chain runs in a groove above and below the lift segments, with no tensioner. One link too many or too few and it jams or slips. Plate 36 gives the order of the links, not their number. The [index of the manual](/legacy/parts#the-index-of-the-manual) counts 45 links with a hook and 150 flat links.
 :::
 
 :::tip Opening a link
@@ -258,6 +262,8 @@ The manual warns: there are two tiny fasteners to differentiate. One piece is lo
 
 ![Plate 39: the two small pieces, and which fastener goes where](manual:legacy/39)
 
+::gallery legacy-lift-catwalk 1,3 | The catwalk fitted at the top of the lift, and the whole catwalk of the Legacy Kit, two lift segments long
+
 As on the brake run, the fences are glued with one small drop of super glue per post.
 
 ## If a support is too tight or too loose
@@ -267,7 +273,7 @@ The joints grip hard on purpose: the rails put the whole structure under tension
 - **Too tight.** Use the metal tool from the kit as a lever to twist the support into place. A light pass of sandpaper on the male end also works.
 - **Too loose.** Wrap a small piece of electrical tape around the male end.
 
-One beam is mislabelled in the printed manual. See [Assembly tips](/legacy/tips).
+One beam is mislabelled in the printed manual. See [Assembly tips](/legacy/tips#supports-and-joints).
 
 ## First run
 
@@ -276,6 +282,8 @@ Before the first full lap:
 1. Roll the train by hand through the whole layout. It must not catch anywhere.
 2. Put the train at the foot of the lift and turn the potentiometer up slowly.
 3. Watch the first lap from the side of the brake run, and set the two brake screws. See [Brake run](/drive/brake-run).
+
+::gallery kit-legacy-kit 6 | The train at the foot of the lift, picked up by the chain
 
 If the train does not finish the lap, go to [Troubleshooting](/help/troubleshooting).
 

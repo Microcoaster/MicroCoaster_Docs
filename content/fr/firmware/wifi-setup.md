@@ -6,7 +6,7 @@ forum: firmware
 updated: 2026-12-27
 ---
 
-Un module n'a ni écran ni clavier. Pour lui donner le nom et la clé de votre réseau, il crée son propre réseau, sur lequel vous ouvrez une page de réglage. Tous les modules MicroCoaster fonctionnent ainsi : ils partent tous du même firmware de base, le WiFi Manager.
+Un module n'a ni écran ni clavier. Pour lui donner le nom et la clé de votre réseau, il crée son propre réseau, sur lequel vous ouvrez une page de configuration. Tous les modules MicroCoaster fonctionnent ainsi : ils partent tous du même firmware de base, le WiFi Manager.
 
 ## Premier démarrage
 
@@ -24,7 +24,7 @@ Un ESP32 ne se connecte qu'au Wi-Fi 2,4 GHz. Si votre box propose des réseaux 2
 
 ## Ensuite
 
-Le module se reconnecte tout seul après une coupure de courant ou une perte de signal. Si la connexion échoue, il rouvre sa page de réglage.
+Le module se reconnecte tout seul après une coupure de courant ou une perte de signal. Si la connexion échoue, il rouvre sa page de configuration.
 
 Ajoutez le module à votre compte dans la Web App : voir [Ajouter et piloter des modules](/app/modules).
 
@@ -36,7 +36,7 @@ Le bouton sert le jour où votre réseau change de nom ou de clé et où le modu
 
 | Appui | Effet |
 | --- | --- |
-| Maintenu 2 à 5 secondes | Rouvre la page de réglage. Rien n'est effacé |
+| Maintenu 2 à 5 secondes | Rouvre la page de configuration. Rien n'est effacé |
 | Maintenu 5 secondes ou plus | Efface le réseau enregistré. Le module repart à zéro |
 
 Sur une carte de développement, c'est le bouton relié à GPIO 0, généralement marqué BOOT. Sur la [carte Switch Track](/modules/switch-track-board#commandes-et-voyants), le bouton BOOT est sur cette même broche.
@@ -47,10 +47,10 @@ Pour les développeurs. Ce sont les réglages du WiFi Manager 2.0.0 tels que le 
 
 | Réglage | Valeur | Effet |
 | --- | --- | --- |
-| Durée de vie de la page de réglage | 3600 s | La page se ferme après une heure sans activité |
+| Durée de vie de la page de configuration | 3600 s | La page se ferme après une heure sans activité |
 | Contrôle des clients du point d'accès | Actif | La page reste ouverte tant qu'un appareil y est connecté |
 | Contrôle de l'activité web | Actif | Chaque requête relance le compte à rebours |
-| Portail captif | Actif | Toute requête est renvoyée vers la page de réglage |
+| Portail captif | Actif | Toute requête est renvoyée vers la page de configuration |
 | Repli | Sur échec seulement | La page ne s'ouvre qu'après une connexion échouée |
 | Reconnexion automatique | Active | Le module réessaie sans intervention |
 | `/wifi.json` | Protégé | Une opération sur le système de fichiers ne peut pas l'effacer par accident |
@@ -68,6 +68,6 @@ Pour les développeurs : la console série à 115 200 bauds trace chaque étape 
 
 ## Sources
 
-- Dépôt `MicroCoaster_WifiManager`, README, version 2.0.0 : la page de réglage, le bouton, les réglages, le fichier enregistré. Le README et le code disent 2.0.0, alors que le CHANGELOG du dépôt ne connaît que 0.0.0.
+- Dépôt `MicroCoaster_WifiManager`, README, version 2.0.0 : la page de configuration, le bouton, les réglages, le fichier enregistré. Le README et le code disent 2.0.0, alors que le CHANGELOG du dépôt ne connaît que 0.0.0.
 - Dépôt `Switch-Track`, `src/main.cpp` et `include/env.h.example`, version 2.0.0 : les valeurs des réglages, le nom et la clé du point d'accès.
 - Manuel technique de la carte Switch Track v1.0 : le bouton BOOT sur IO0.

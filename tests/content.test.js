@@ -145,3 +145,25 @@ test('catalogue : l\'index et chaque fiche répondent dans les deux langues', as
     server.close();
   }
 });
+
+test('chaque galerie cite une fiche et des images qui existent', () => {
+  // `::gallery id 1,3` choisit les images par leur rang dans la fiche : un rang sans image disparaîtrait de la page sans rien dire.
+  const problems = [];
+  for (const lang of content.LANGS) {
+    for (const slug of slugs) {
+      const source = fs.readFileSync(path.join(root, 'content', lang, `${slug}.md`), 'utf8');
+      for (const match of source.matchAll(/^::gallery\s+(\S+)[ \t]*([\d,]*)/gm)) {
+        const item = cat.byId.get(match[1]);
+        if (!item) problems.push(`${lang}/${slug} : fiche ${match[1]} inconnue`);
+        else for (const n of match[2].split(',').filter(Boolean).map(Number)) if (!item.images[n - 1]) problems.push(`${lang}/${slug} : ${match[1]} n'a pas d'image ${n}`);
+      }
+    }
+  }
+  assert.deepStrictEqual(problems, []);
+});
+
+test('catalogue : le total écrit des étapes du Legacy Kit est la somme des étapes', () => {
+  if (!('legacyKitStepTotal' in cat)) return;
+  const sum = cat.legacyKitSteps.reduce((total, step) => total + step.parts.reduce((n, line) => n + (Number(line.qty) || 0), 0), 0);
+  assert.strictEqual(cat.legacyKitStepTotal, sum);
+});

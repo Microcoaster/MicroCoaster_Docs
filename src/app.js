@@ -66,13 +66,50 @@ function asset(file) {
   return url;
 }
 
+/* Fichiers statiques réservés à l'équipe : schémas des pages internes (script et feuille de style), photos et vignettes
+   des rubriques internes, et fichiers de travail que seul le serveur lit. */
+const TEAM_FILES = new RegExp(
+  '^/(?:' +
+    'js/diagrams\\.js|css/diagrams\\.css|' +
+    'img/photos/(?:t-pcb|t-launch|t-tracks|switch|switch-b|launch-dark|launch-close)-[0-9a-z]+\\.(?:webp|avif)|' +
+    'img/nav/(?:modules|app|firmware)\\.webp|' +
+    'img/[a-z]+/manifest\\.json|video/LISEZMOI\\.txt' +
+    ')$',
+  'i'
+);
+
+/* Adresse publique du site. Sans PUBLIC_URL, elle vient de la requête : seuls un nom d'hôte bien formé et les
+   protocoles http et https sont repris, jamais un texte quelconque envoyé par le visiteur. */
+const publicUrl = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+function originOf(req) {
+  if (publicUrl) return publicUrl;
+  const host = req.get('host') || '';
+  if (!/^(?:\[[0-9a-f:]+\]|[a-z0-9.-]+)(?::\d{1,5})?$/i.test(host)) return '';
+  return `${req.protocol === 'https' ? 'https' : 'http'}://${host}`;
+}
+
+/** Une description de page tient en 160 caractères : au-delà, elle s'arrête à la fin d'une phrase, sinon d'un mot. */
+function brief(text) {
+  const flat = String(text || '').replace(/\s+/g, ' ').trim();
+  if (flat.length <= 160) return flat;
+  const cut = flat.slice(0, 160);
+  const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\u00a0'));
+  return stop > 60 ? cut.slice(0, stop + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+}
+
 function create() {
   const app = express();
   app.disable('x-powered-by');
   app.set('view engine', 'ejs');
   app.set('views', path.join(root, 'views'));
   // En production le site est derrière le proxy de l'hébergeur : sans cela, tous les visiteurs partagent une adresse.
-  if (process.env.TRUST_PROXY || production) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
+  // TRUST_PROXY ne compte que s'il est un entier d'au moins 1 : « 0 » ou « false » coupent la confiance, comme on s'y attend.
+  const declared = (process.env.TRUST_PROXY || '').trim();
+  const hops = /^\d+$/.test(declared) ? Number(declared) : /^(false|no|off)$/i.test(declared) ? 0 : production ? 1 : 0;
+  if (declared && !/^(\d+|false|no|off)$/i.test(declared)) console.warn(`TRUST_PROXY illisible (« ${declared} ») : valeur par défaut gardée (${hops}).`);
+  if (hops) app.set('trust proxy', hops);
+  if (production && !process.env.PUBLIC_URL) console.warn("PUBLIC_URL manque : l'adresse du site est déduite de l'en-tête Host de chaque requête.");
+  if (production && team.enabled() && !process.env.TEAM_SECRET) console.warn('TEAM_SECRET manque : la clé du cookie d\'équipe est dérivée du mot de passe.');
 
   let site = content.load(strings);
   // Hors production, le contenu est relu à chaque requête : on écrit, on recharge.
@@ -89,6 +126,8 @@ function create() {
       'X-Frame-Options': 'DENY',
       'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
     });
+    // Le site de production n'est servi qu'en HTTPS : le navigateur ne doit plus jamais tenter le HTTP.
+    if (production) res.set('Strict-Transport-Security', 'max-age=31536000');
     next();
   });
   app.use(compression());
@@ -98,16 +137,19 @@ function create() {
     if (req.team) res.set('Cache-Control', 'private, no-store');
     next();
   });
-  app.use(
-    express.static(assetsDir, {
-      index: false,
-      maxAge: production ? '365d' : 0,
-      immutable: production,
-      setHeaders: (res, file) => {
-        if (file.endsWith('.avif')) res.setHeader('Content-Type', 'image/avif');
-      },
-    })
-  );
+  const statics = express.static(assetsDir, {
+    index: false,
+    maxAge: production ? '365d' : 0,
+    immutable: production,
+    setHeaders: (res, file) => {
+      if (file.endsWith('.avif')) res.setHeader('Content-Type', 'image/avif');
+      // Un an de cache seulement pour une adresse qui porte une empreinte (?v=) : une image remplacée sous le même nom
+      // doit arriver chez les visiteurs en un jour, pas en un an.
+      if (production && !res.getHeader('Cache-Control') && !('v' in res.req.query)) res.setHeader('Cache-Control', 'public, max-age=86400');
+    },
+  });
+  // Les fichiers des pages internes ne sont servis qu'à l'équipe : pour le public, ils n'existent pas.
+  app.use((req, res, next) => (!req.team && TEAM_FILES.test(req.path) ? next() : statics(req, res, next)));
 
   const prefix = (lang) => (lang === DEFAULT_LANG ? '' : `/${lang}`);
 
@@ -176,7 +218,9 @@ function create() {
       slug: slug || '',
       team: req.team,
       has: (s) => data.pages.has(s) && (req.team || !data.pages.get(s).team),
-      origin: (process.env.PUBLIC_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, ''),
+      origin: originOf(req),
+      // Adresse de référence de la page : sans paramètres, pour que les filtres et la recherche ne fassent pas des doublons.
+      canonical: url((slug || '').split('?')[0]),
       title: '',
       description: '',
       q: '',
@@ -188,21 +232,22 @@ function create() {
   const langPath = `/:lang(${LANGS.filter((l) => l !== DEFAULT_LANG).join('|')})?`;
 
   /** L'index de recherche, sans les pages internes pour le public. */
-  const indexFor = (req, lang) => (req.team ? current()[lang].index : current()[lang].index.filter((entry) => !entry.team));
+  // Le champ `team` n'est pas envoyé au public : il dirait qu'il existe des pages réservées.
+  const indexFor = (req, lang) => (req.team ? current()[lang].index : current()[lang].index.filter((entry) => !entry.team).map(({ team: internal, ...entry }) => entry));
 
   /* Connexion de l'équipe : un mot de passe, un cookie signé. */
   const form = express.urlencoded({ extended: false, limit: '2kb' });
   const secure = (req) => production || req.secure;
   const teamPage = (req, res, state, status = 200) => {
     const lang = langOf(req);
-    res.set('Cache-Control', 'private, no-store');
-    res.status(status).render('team', { ...locals(req, lang, 'team'), title: lookup(lang, 'team.title'), state, enabled: team.enabled() });
+    res.set({ 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' });
+    res.status(status).render('team', { ...locals(req, lang, 'team'), title: lookup(lang, 'team.title'), state, enabled: team.enabled(), noindex: true });
   };
   app.get(`${langPath}/team`, (req, res) => teamPage(req, res, ''));
   app.post(`${langPath}/team`, form, (req, res) => {
     if (!team.sameSite(req)) return res.status(403).type('text/plain').send('Forbidden');
     if (!team.enabled()) return teamPage(req, res, '', 503);
-    if (team.locked(req.ip)) return teamPage(req, res, 'locked', 429);
+    if (team.locked(req.ip) || team.busy()) return teamPage(req, res, 'locked', 429);
     if (!team.check(req.body && req.body.password)) {
       team.failed(req.ip);
       return teamPage(req, res, team.locked(req.ip) ? 'locked' : 'wrong', 401);
@@ -218,11 +263,12 @@ function create() {
   });
 
   app.get('/robots.txt', (req, res) => {
-    res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /team\nSitemap: ${locals(req, DEFAULT_LANG).origin}/sitemap.xml\n`);
+    const closed = LANGS.map((lang) => `Disallow: ${prefix(lang)}/team\n`).join('');
+    res.type('text/plain').send(`User-agent: *\nAllow: /\n${closed}Sitemap: ${originOf(req)}/sitemap.xml\n`);
   });
 
   app.get('/sitemap.xml', (req, res) => {
-    const origin = locals(req, DEFAULT_LANG).origin;
+    const origin = originOf(req);
     const urls = [];
     for (const lang of LANGS) {
       urls.push(`${origin}${prefix(lang) || '/'}`);
@@ -232,7 +278,7 @@ function create() {
       for (const item of cat().items) urls.push(`${origin}${prefix(lang)}/parts/${item.id}`);
     }
     res.type('application/xml').send(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${view.esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`
     );
   });
 
@@ -246,7 +292,8 @@ function create() {
     const lang = langOf(req);
     const q = str(req.query.q).slice(0, 100).trim();
     const found = q ? content.search(indexFor(req, lang), q) : { total: 0, hits: [] };
-    res.render('search', { ...locals(req, lang, q ? `search?q=${encodeURIComponent(q)}` : 'search'), title: lookup(lang, 'search.title'), q, results: found.hits, total: found.total });
+    res.set('X-Robots-Tag', 'noindex');
+    res.render('search', { ...locals(req, lang, q ? `search?q=${encodeURIComponent(q)}` : 'search'), title: lookup(lang, 'search.title'), q, results: found.hits, total: found.total, noindex: true });
   });
 
   /* Catalogue : index filtrable, puis une fiche par pièce. Les filtres passent
@@ -284,12 +331,17 @@ function create() {
     const lang = langOf(req);
     const item = cat().byId.get(req.params.id);
     if (!item) return next();
-    res.render('part', { ...locals(req, lang, `parts/${item.id}`), title: item.name, description: item.role ? item.role[lang] : '', item });
+    // Deux éditions ont des pièces du même nom : l'édition suit le nom, sauf s'il la porte déjà (comme dans la recherche).
+    const edition = lookup(lang, `parts.${item.edition}`);
+    const named = !edition || item.name.includes(edition) ? item.name : `${item.name} · ${edition}`;
+    const role = item.role ? typo(lang, item.role[lang]) : '';
+    res.render('part', { ...locals(req, lang, `parts/${item.id}`), title: named, description: brief(`${named.replace(' · ', ', ')}. ${role}`), item });
   });
 
   app.get(langPath, (req, res) => {
     const lang = langOf(req);
-    res.render('home', { ...locals(req, lang, ''), description: lookup(lang, 'site.description') });
+    // Le titre de l'onglet dit ce qu'est le site, dans la langue de la page.
+    res.render('home', { ...locals(req, lang, ''), title: lookup(lang, 'home.kicker'), description: lookup(lang, 'site.description') });
   });
 
   // Le manuel tenait sur trois pages : leurs anciennes adresses mènent au manuel entier.
@@ -307,7 +359,7 @@ function create() {
     res.render('doc', {
       ...locals(req, lang, slug),
       title: page.title,
-      description: page.description,
+      description: brief(page.description),
       page: req.team || !page.publicHtml ? page : { ...page, html: page.publicHtml },
       previous: at > 0 ? data.pages.get(order[at - 1]) : null,
       following: at < order.length - 1 ? data.pages.get(order[at + 1]) : null,
@@ -317,7 +369,8 @@ function create() {
   app.use((req, res) => {
     const first = req.path.split('/')[1];
     const lang = LANGS.includes(first) ? first : DEFAULT_LANG;
-    res.status(404).render('error', { ...locals(req, lang, ''), title: lookup(lang, 'error.title') });
+    // Une page d'erreur n'a ni traduction ni adresse de référence, et ne s'indexe pas.
+    res.status(404).set('X-Robots-Tag', 'noindex').render('error', { ...locals(req, lang, ''), title: lookup(lang, 'error.title'), noindex: true, alone: true });
   });
 
   // eslint-disable-next-line no-unused-vars

@@ -41,9 +41,9 @@ Dans les kits, le train venait avec trois wagons en standard, deux de plus en op
 
 ## À quoi il ressemble
 
-::gallery legacy-python-coach 1,4,5,9,10,12
+::gallery legacy-python-coach 4,5,11,9,10,12
 
-De gauche à droite : le train de trois wagons sur sa voie de présentation, le wagon de tête, le train de profil, un wagon retourné avec son ensemble de roues et son attelage, à côté du châssis avant et de ses deux roulements à billes, la version en pièces détachées telle qu'elle arrive, et les roues.
+De gauche à droite : le wagon de tête, le train vu de l'avant au ras de la voie, le train de trois wagons retourné avec ses quatre ensembles de roues, un wagon retourné avec son ensemble de roues et son attelage, à côté du châssis avant et de ses deux roulements à billes, la version en pièces détachées telle qu'elle arrive, et les roues.
 
 ## Montage
 
@@ -60,13 +60,13 @@ Ce que les propriétaires et l'équipe ont partagé :
 
 [Ouvrez un ticket](/help/support) : c'est ce que l'équipe a demandé en premier. Dans un cas, l'équipe a ensuite fait couper une tranche très fine, 0,2 mm, sur le tenon avant situé sous la tour de la barre de maintien (lap bar tower).
 
-### Un wagon pend, avec un jeu au niveau du joint
+### Un wagon pend, avec un jeu à l'articulation
 
-Un résidu de plastique est coincé entre le crochet et son logement. Ouvrez le joint et nettoyez le crochet. Si le joint ne tient toujours pas, mettez une toute petite goutte de colle cyanoacrylate (super glue) et laissez-la sécher complètement avant d'atteler de nouveau les wagons.
+Un résidu de plastique est coincé entre le crochet et son logement. Ouvrez l'articulation et nettoyez le crochet. Si l'articulation ne tient toujours pas, mettez une toute petite goutte de colle cyanoacrylate (super glue) et laissez-la sécher complètement avant d'atteler de nouveau les wagons.
 
 ### La rotule semble lâche
 
-Le clip n'est pas complètement fermé, ou la partie arrière a été forcée au montage. Pincez un peu le raccord du joint. Pas trop.
+Le clip n'est pas complètement fermé, ou la partie arrière a été forcée au montage. Pincez un peu le connecteur de l'articulation. Pas trop.
 
 ### L'axe est entré dans le mauvais sens et le clip du dessus est coincé
 

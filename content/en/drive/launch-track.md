@@ -76,9 +76,9 @@ The [smoke prototype](/modules/smoke-machine) was built to fire at the moment of
 
 ## Using it
 
-The launch is one of the modules the [Web App](/app/modules) already shows: a Launch button, a direction, a speed and a duration. It can be placed in a [timeline](/app/timelines), for example to fire a few seconds after the station.
+The launch has no control in the [Web App](/app/modules) yet: version 0.1.0 only holds label texts for it. It has no [timeline](/app/timelines) action either.
 
-The firmware skeleton does not define its commands yet, so these controls do nothing today.
+The firmware skeleton does not define its commands yet.
 
 ## Common problems
 
@@ -95,4 +95,4 @@ No launch is in the hands of owners, so no fault has been reported. The specific
 
 - `Launch-Track` repository, `src/main.cpp` and README, version 0.1.0: principle, pins, states, settings, rules.
 - MicroCoaster forum, Propulsion section: the GT2 belt, the brushless motor and both directions, April 2025; the noise, September 2025; the swing launch and the first prototype, October 2025; the three lengths, for owners of Legacy kits, July 2026.
-- `MicroCoasterWebApp` repository, version 0.1.0: the controls of the interface.
+- `MicroCoasterWebApp` repository, version 0.1.0: the launch labels of the interface, with no control displayed.

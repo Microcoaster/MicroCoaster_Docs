@@ -4,7 +4,9 @@
   document.documentElement.classList.add('js');
   try {
     var theme = localStorage.getItem('theme');
-    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    // Sans choix enregistré, le thème suit le réglage de l'appareil.
+    if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
   } catch (e) {
     /* stockage indisponible : thème clair par défaut */
   }
