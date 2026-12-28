@@ -52,10 +52,6 @@ De l'équipe. Les garde-corps se collent avec de la colle cyanoacrylate (super g
 
 ![Planche 33 : une goutte de colle cyanoacrylate (super glue) au pied de chaque poteau de garde-corps](manual:legacy/33)
 
-## Train
-
-Voir [Le train](/legacy/train#en-cas-de-probleme).
-
 ## Pendant vos essais
 
 **Section par section.** De l'équipe. Testez la vitesse de chaque section au fur et à mesure du montage.

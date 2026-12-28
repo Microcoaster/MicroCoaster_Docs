@@ -52,10 +52,6 @@ From the team. The fences are glued with super glue, one drop of about 1 mm per 
 
 ![Plate 33: one drop of super glue at the foot of each fence post](manual:legacy/33)
 
-## Train
-
-See [The train](/legacy/train#when-something-is-wrong).
-
 ## While you test
 
 **Section by section.** From the team. Test the speed of each section as you build it.
