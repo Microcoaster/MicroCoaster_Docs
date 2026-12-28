@@ -256,7 +256,7 @@ function partLine(labels, line) {
   const { label, qty: count } = catalogue.about(line);
   const name = catalogue.refs(label || (part ? part.name : ''));
   const qty = count ? `<b>${esc(count)} ×</b>` : '';
-  if (!part) return `<li><span class="plist-plain"><span class="pthumb pthumb-none">${icon('image-off')}</span>${qty}<span>${name}</span></span></li>`;
+  if (!part) return `<li><span class="plist-plain">${line.pic ? `<span class="pthumb"><img src="/img/parts/${esc(line.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : '<span class="pthumb pthumb-none"></span>'}${qty}<span>${name}</span></span></li>`;
   return `<li><a href="${labels.prefix}/parts/${part.id}">${thumb(part, 56, label)}${qty}<span>${name}</span></a></li>`;
 }
 const partList = (labels, lines) => `<ul class="plist">${lines.map((l) => partLine(labels, l)).join('')}</ul>`;

@@ -1242,7 +1242,8 @@
     },
     {
      "qty": 4,
-     "label": "M2x4"
+     "label": "M2x4",
+     "pic": "m2"
     }
    ],
    "notes": [
@@ -1306,7 +1307,8 @@
     },
     {
      "qty": 4,
-     "label": "M2x4"
+     "label": "M2x4",
+     "pic": "m2"
     }
    ],
    "notes": [
@@ -1370,7 +1372,8 @@
     },
     {
      "qty": 4,
-     "label": "M2x4"
+     "label": "M2x4",
+     "pic": "m2"
     }
    ],
    "notes": [
@@ -2631,11 +2634,13 @@
     },
     {
      "qty": 5,
-     "label": "Chain-Link with Hook"
+     "label": "Chain-Link with Hook",
+     "pic": "chain-link-hook"
     },
     {
      "qty": 20,
-     "label": "Chain-Link Flat"
+     "label": "Chain-Link Flat",
+     "pic": "chain-link-flat"
     },
     {
      "qty": 4,
@@ -2707,11 +2712,13 @@
     },
     {
      "qty": 12,
-     "label": "Chain-Link with Hook"
+     "label": "Chain-Link with Hook",
+     "pic": "chain-link-hook"
     },
     {
      "qty": 48,
-     "label": "Chain-Link Flat"
+     "label": "Chain-Link Flat",
+     "pic": "chain-link-flat"
     },
     {
      "qty": 4,
@@ -2783,11 +2790,13 @@
     },
     {
      "qty": 5,
-     "label": "Chain-Link with Hook"
+     "label": "Chain-Link with Hook",
+     "pic": "chain-link-hook"
     },
     {
      "qty": 20,
-     "label": "Chain-Link Flat"
+     "label": "Chain-Link Flat",
+     "pic": "chain-link-flat"
     },
     {
      "qty": 4,
@@ -2915,11 +2924,13 @@
    "includes": [
     {
      "qty": 2,
-     "label": "Grey Rails"
+     "label": "Grey Rails",
+     "pic": "rail"
     },
     {
      "qty": 1,
-     "label": "Black Spine"
+     "label": "Black Spine",
+     "pic": "spine"
     }
    ]
   },
@@ -3376,7 +3387,8 @@
     },
     {
      "qty": 60,
-     "label": "Chain pieces (12/48)"
+     "label": "Chain pieces (12/48)",
+     "pic": "chain-links"
     },
     {
      "qty": 12,
@@ -5633,7 +5645,8 @@
     {
      "qty": 48,
      "part": "legacy-m2-screws",
-     "label": "M2x4"
+     "label": "M2x4",
+     "pic": "m2"
     }
    ]
   },
@@ -6032,11 +6045,13 @@
    "parts": [
     {
      "qty": 45,
-     "label": "Chain-Link with Hook"
+     "label": "Chain-Link with Hook",
+     "pic": "chain-link-hook"
     },
     {
      "qty": 150,
-     "label": "Chain-Link Flat"
+     "label": "Chain-Link Flat",
+     "pic": "chain-link-flat"
     }
    ]
   },
@@ -6059,7 +6074,8 @@
     {
      "qty": 8,
      "part": "legacy-m2-screws",
-     "label": "M2x4"
+     "label": "M2x4",
+     "pic": "m2"
     },
     {
      "qty": 56,
