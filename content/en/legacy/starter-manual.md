@@ -180,19 +180,7 @@ The plates give the order of the links, not their number. The grid of this chapt
 
 ## 8. Chassis assembly guide
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
-
-::kitstep starter 8
-
-</details>
-
-The last chapter builds the chassis of the train: four wheel assemblies, the front chassis and three coach chassis. Step 1 is done four times. Plate 36 prints "Keep all fasteners half way in": this applies to the two M2x5 screws of the front chassis only. The M2x4 screws of the coach chassis are tightened until the stack is closed, without forcing.
-
-![Plate 36: the items of the train, and step 1, a wheel assembly to build four times](manual:starter/36)
-
-![Plate 37: step 2, the front chassis, steps 3 to 5, the three coach chassis, and step 6, the four chassis coupled in a line](manual:starter/37)
-
-The coach bodies, the seats and the front cover, counted in the grid, then go onto the chassis. The train is the same for every Legacy kit. Each step is explained on its page: [The Legacy train](/legacy/train#assembly).
+The train is the same for every kit of the Legacy Series. Its assembly, its parts and its care are on one page: [The Legacy train](/legacy/train#assembly). The printed manual covers it in chapter 8, plates 36 and 37.
 
 ## First run
 

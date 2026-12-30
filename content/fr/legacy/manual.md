@@ -254,19 +254,7 @@ Le calcul de ce nombre et la façon d'ouvrir un maillon sont dans [Monter et pos
 
 ## 15. Monter les roues du train
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
-
-::kitstep 15
-
-</details>
-
-Le dernier chapitre du montage fait les quatre ensembles de roues du train et les attelle. L'étape 1 se fait quatre fois. La planche 44 imprime « Keep all fasteners half way in » : la consigne vaut seulement pour les deux vis M2x5 du châssis avant, qui restent engagées à moitié. Les vis M2x4 des châssis de wagon se serrent jusqu'à fermer l'empilement, sans forcer.
-
-![Planche 44 : les pièces des ensembles de roues, et l'étape 1](manual:legacy/44)
-
-![Planche 45 : les étapes 2 à 5, une par ensemble de roues, et l'étape 6, les quatre ensembles attelés](manual:legacy/45)
-
-Le train a sa propre page, où chaque étape est expliquée : [Le train Legacy](/legacy/train). Ce manuel n'imprime pas le dessus du train. Les sièges, les caisses de wagon et le capot avant, comptés dans la grille, se montent dans [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant).
+Le train est le même pour tous les kits de la Legacy Series. Son montage, ses pièces et son entretien sont sur une seule page : [Le train Legacy](/legacy/train#montage). Le manuel imprimé lui consacre son chapitre 15, planches 44 et 45.
 
 ## Premier tour
 

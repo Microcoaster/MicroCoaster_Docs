@@ -37,6 +37,8 @@ const PLATES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', '
    ::shots a b | alternative | légende   vues larges hors fiche, légende facultative
    ::diagram nom                    schéma légendé (src/diagrams.js)
    ::scene kit 3 | légende          planche tirée d'une scène 3D (data/scenes/kit.json), avec le bouton « Voir en 3D »
+   ::train3d | légende              le train en 3D (assets/js/train3d.js) ; `::train3d parts | légende` : sa vue éclatée,
+                                    dont les repères portent les numéros de `::kitindex train`
 */
 
 const CALLOUTS = {
@@ -258,7 +260,8 @@ function partLine(labels, line) {
   const name = catalogue.refs(label || (part ? part.name : ''));
   const qty = count ? `<b>${esc(count)} ×</b>` : '';
   if (!part) return `<li><span class="plist-plain">${line.thumb && labels.cat.byId.has(line.thumb) ? thumb(labels.cat.byId.get(line.thumb), 56, label) : line.pic ? `<span class="pthumb"><img src="/img/parts/${esc(line.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : '<span class="pthumb pthumb-none"></span>'}${qty}<span>${name}</span></span></li>`;
-  return `<li><a href="${labels.prefix}/parts/${part.id}">${thumb(part, 56, label)}${qty}<span>${name}</span></a></li>`;
+  const own = line.pic ? `<span class="pthumb"><img src="/img/parts/${esc(line.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : thumb(part, 56, label);
+  return `<li><a href="${labels.prefix}/parts/${part.id}">${own}${qty}<span>${name}</span></a></li>`;
 }
 const partList = (labels, lines) => `<ul class="plist">${lines.map((l) => partLine(labels, l)).join('')}</ul>`;
 
@@ -433,22 +436,52 @@ function directive(name, args, labels) {
   }
   if (name === 'kitindex') {
     // `::kitindex starter` : l'index des pièces d'un kit, calculé sur ses étapes. Il ne peut pas contredire les grilles.
-    const kit = cat.kits[args.trim()];
-    if (!kit) return '';
-    const rows = cat.kitIndex(kit);
-    const page = `${labels.prefix}/${kit.page}`;
-    const body = rows
-      .map((row, i) => {
-        const part = row.part ? cat.byId.get(row.part) : null;
-        const { label } = catalogue.about(row);
-        const title = catalogue.refs(label || (part ? part.name : ''));
-        const pic = part ? thumb(part, 56, label) : row.thumb && cat.byId.has(row.thumb) ? thumb(cat.byId.get(row.thumb), 56, label) : row.pic ? `<span class="pthumb"><img src="/img/parts/${esc(row.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : '<span class="pthumb pthumb-none"></span>';
-        const where = row.steps.map((n) => `<a href="${page}#${slugify(`${n}. ${pair(labels, kit.steps.find((s) => s.n === n).title)}`)}">${esc(n)}</a>`).join(', ');
-        return `<tr><td class="kindex-n">${i + 1}</td><td class="kindex-pic">${pic}</td><td>${part ? `<a href="${labels.prefix}/parts/${part.id}">${title}</a>` : title}</td><td class="kindex-q"><b>${esc(row.qty)}</b></td><td>${where}</td></tr>`;
-      })
-      .join('');
+    // Les lignes sont rangées par famille, une famille par bloc repliable ; le train, commun à tous les kits, tient
+    // en une ligne qui renvoie à sa page. `::kitindex train` : la liste du train seule, d'un bloc.
+    const id = args.trim();
     const head = labels.parts.index_head;
-    return `<div class="table-wrap"><table class="kindex"><thead><tr><th>${esc(head[0])}</th><th></th><th>${esc(head[1])}</th><th>${esc(head[2])}</th><th>${esc(head[3])}</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td></td><td></td><td>${esc(head[4])}</td><td class="kindex-q"><b>${cat.kitTotal(kit)}</b></td><td></td></tr></tfoot></table></div>`;
+    const fam = labels.parts.index_families;
+    const picOf = (row, part, label) =>
+      part && !row.pic
+        ? thumb(part, 56, label)
+        : row.thumb && cat.byId.has(row.thumb)
+          ? thumb(cat.byId.get(row.thumb), 56, label)
+          : row.pic
+            ? `<span class="pthumb"><img src="/img/parts/${esc(row.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>`
+            : '<span class="pthumb pthumb-none"></span>';
+    const line = (row, where) => {
+      const part = row.part ? cat.byId.get(row.part) : null;
+      const { label } = catalogue.about(row);
+      const title = catalogue.refs(label || (part ? part.name : ''));
+      return `<tr><td class="kindex-pic">${picOf(row, part, label)}</td><td>${part ? `<a href="${labels.prefix}/parts/${part.id}">${title}</a>` : title}</td><td class="kindex-q"><b>${esc(row.qty)}</b></td>${where === null ? '' : `<td class="kindex-w">${where}</td>`}</tr>`;
+    };
+    if (id === 'train') {
+      const rows = cat.sets.train;
+      const total = rows.reduce((n, r) => n + r.qty, 0);
+      // Le numéro d'une ligne est son rang dans la liste : c'est celui que porte son repère sur la vue éclatée (::train3d parts).
+      const numbered = (r, i) => line(r, null).replace('<tr>', `<tr id="train-part-${i + 1}"><td class="kindex-n">${i + 1}</td>`);
+      return `<div class="table-wrap"><table class="kindex kindex-numbered"><thead><tr><th scope="col">${esc(head[0])}</th><th></th><th scope="col">${esc(head[1])}</th><th scope="col">${esc(head[2])}</th></tr></thead><tbody>${rows.map(numbered).join('')}</tbody><tfoot><tr><td></td><td></td><td>${esc(head[4])}</td><td class="kindex-q"><b>${total}</b></td></tr></tfoot></table></div>`;
+    }
+    const kit = cat.kits[id];
+    if (!kit) return '';
+    const page = `${labels.prefix}/${kit.page}`;
+    const stepLink = (n) => `<a href="${page}#${slugify(`${n}. ${pair(labels, kit.steps.find((s) => s.n === n).title)}`)}">${esc(n)}</a>`;
+    const groups = new Map(Object.keys(fam).map((k) => [k, []]));
+    const FAMILY = { platform: 'base', foot: 'base', base: 'base', joint: 'structure', support: 'structure', catwalk: 'structure', lift: 'lift', track: 'track', rail: 'track', fastener: 'fasteners' };
+    for (const row of cat.kitIndex(kit)) {
+      const part = row.part ? cat.byId.get(row.part) : null;
+      const key = row.set === 'train' ? 'train' : row.set === 'chain' ? 'lift' : /^M\d/.test(row.label || '') ? 'fasteners' : (part && FAMILY[part.type]) || 'structure';
+      groups.get(key).push(row);
+    }
+    const blocks = [...groups].filter(([, rows]) => rows.length).map(([key, rows]) => {
+      const qty = rows.reduce((n, r) => n + r.qty, 0);
+      if (key === 'train') {
+        const steps = [...new Set(rows.flatMap((r) => r.steps))];
+        return `<div class="kindex-fam kindex-train"><span class="kindex-name">${esc(fam[key])}</span><span class="kindex-sum"><b>${qty}</b> ${esc(labels.parts.index_pieces)}</span><a href="${labels.prefix}/legacy/train#${slugify(labels.parts.index_train_anchor)}">${esc(labels.parts.index_train)}</a></div>`;
+      }
+      return `<details class="kindex-fam"><summary><span class="kindex-name">${esc(fam[key])}</span><span class="kindex-sum"><b>${qty}</b> ${esc(labels.parts.index_pieces)}</span></summary><div class="table-wrap"><table class="kindex"><thead><tr><th></th><th>${esc(head[1])}</th><th>${esc(head[2])}</th><th>${esc(head[3])}</th></tr></thead><tbody>${rows.map((r) => line(r, r.steps.map(stepLink).join(', '))).join('')}</tbody></table></div></details>`;
+    });
+    return `<div class="kindex-box">${blocks.join('')}<div class="kindex-fam kindex-total"><span class="kindex-name">${esc(head[4])}</span><span class="kindex-sum"><b>${cat.kitTotal(kit)}</b> ${esc(labels.parts.index_pieces)}</span></div></div>`;
   }
   if (name === 'sheet') return cat.byId.has(args.trim()) ? `<p class="pgo-line">${sheetLink(labels, args.trim())}</p>` : '';
   if (name === 'kits') return kitsTable(labels);
@@ -517,6 +550,36 @@ function directive(name, args, labels) {
       `${tool('reset', 'rotate-ccw', fr ? 'Revenir à la vue de départ' : 'Back to the starting view')}${tool('close', 'image', fr ? "Revenir à l'image" : 'Back to the image')}</div></div>` +
       `<p class="scene-bar" hidden><button type="button" class="scene-open" data-scene-open>${icon('rotate-3d')}<span>${fr ? 'Voir en 3D' : 'View in 3D'}</span></button>` +
       `<span class="scene-hint" hidden>${esc(typo(labels.lang, fr ? 'Glissez pour tourner. Pincez, ou Ctrl + molette, pour zoomer.' : 'Drag to turn. Pinch, or Ctrl + wheel, to zoom.'))}</span></p>` +
+      `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
+    );
+  }
+  if (name === 'train3d') {
+    // `::train3d | légende` : le train monté. `::train3d parts | légende` : sa vue éclatée, avec les repères de l'index.
+    // L'image fixe (assets/img/train3d) s'agrandit au clic ; le bouton, que assets/js/train3d.js fait apparaître, la
+    // remplace par le train en 3D. La liste cachée donne au script les noms et les quantités de `::kitindex train`.
+    const [target = '', caption = ''] = args.split('|').map((x) => x.trim());
+    const kind = target === 'parts' ? 'parts' : 'train';
+    const base = `/img/train3d/${kind}`;
+    if (target && target !== 'parts') return '';
+    if (!fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'train3d', `${kind}-1680.webp`))) return '';
+    const say = labels.parts.train3d;
+    const alt = esc(caption);
+    const tool = (action, name, label) => `<button type="button" data-train3d-do="${action}" aria-label="${esc(label)}" title="${esc(label)}">${icon(name)}</button>`;
+    const toggle = (action, off, on) => `<button type="button" class="train3d-btn" data-train3d-do="${action}" data-live data-off="${esc(off)}" data-on="${esc(on)}" aria-pressed="false" hidden><span>${esc(off)}</span></button>`;
+    const lines = cat.sets.train.map((r, i) => `<li data-n="${i + 1}" data-qty="${esc(r.qty)}">${esc(catalogue.about(r).label)}</li>`).join('');
+    return (
+      `<figure class="figure plate train3d" data-train3d="${kind}"><div class="train3d-frame"><div class="train3d-stage">` +
+      `<a href="${base}-1680.webp" data-zoom aria-label="${zoomLabel(labels, alt)}">` +
+      `<img src="${base}-840.webp" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 900px) 100vw, 820px" ` +
+      `alt="${alt}" width="1680" height="945" loading="lazy" decoding="async"><span class="plate-zoom">${icon('maximize-2')}</span></a>` +
+      `<div class="train3d-tools" data-live hidden>${tool('in', 'plus', say.zoom_in)}${tool('out', 'minus', say.zoom_out)}` +
+      `${tool('reset', 'rotate-ccw', say.reset)}${tool('close', 'image', say.close)}</div>` +
+      `<button type="button" class="train3d-btn train3d-back" data-train3d-do="back" hidden>${icon('arrow-left')}<span>${esc(say.back)}</span></button></div>` +
+      `<div class="train3d-card" aria-live="polite" hidden></div></div>` +
+      `<p class="train3d-bar" hidden><button type="button" class="train3d-btn" data-train3d-open>${icon('rotate-3d')}<span>${esc(say.open)}</span></button>` +
+      `${toggle('explode', say.explode, say.assemble)}${toggle('harness', say.raise, say.lower)}` +
+      `<span class="train3d-hint" data-live hidden>${esc(typo(labels.lang, say.hint))}</span></p>` +
+      `<ol class="train3d-lines" hidden>${lines}</ol>` +
       `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
     );
   }

@@ -158,5 +158,93 @@
 "chain-howto": [
 720,
 29
+],
+"train-wheel-large": [
+640,
+640
+],
+"train-wheel-small": [
+640,
+640
+],
+"train-wheel-pin": [
+640,
+640
+],
+"train-bearing": [
+640,
+640
+],
+"train-screw-m2x4": [
+640,
+640
+],
+"train-screw-m2x5": [
+640,
+640
+],
+"train-wheelset-lower": [
+640,
+640
+],
+"train-wheelset-upper": [
+640,
+640
+],
+"train-front-chassis-cover": [
+640,
+640
+],
+"train-bearing-holder": [
+640,
+640
+],
+"train-chassis-top-clip": [
+640,
+640
+],
+"train-chassis-top": [
+640,
+640
+],
+"train-drawbar-rod": [
+640,
+640
+],
+"train-drawbar-ball": [
+640,
+640
+],
+"train-chassis-base-clip": [
+640,
+640
+],
+"train-chassis-base": [
+640,
+640
+],
+"train-coach-body": [
+640,
+640
+],
+"train-seat": [
+640,
+640
+],
+"train-lap-bar-tower": [
+640,
+640
+],
+"train-lap-bar": [
+640,
+640
+],
+"train-front-cover": [
+640,
+640
+],
+"train-front-cover-bracket": [
+640,
+640
 ]
 }

@@ -4,7 +4,7 @@ nav: The train
 description: The Python coach of the Legacy Series. Its parts, the assembly of the wheels, chassis and coaches step by step, its care and its known problems.
 forum: legacy
 photo: cat:legacy-python-coach-photo-1
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 This page is the reference for the train: what it is, how it is built from the wheels up, how to care for it, and what to do when something is wrong. The train is the same in every kit of the Legacy Series: this page applies to the Legacy Kit, the Starter Kit and the Starter Kit Lite. It brings together the train plates of the three manuals and plate 7 of the official guide "Rollercoaster Physics and Kinematics".
@@ -55,6 +55,10 @@ In the kits, the train came with three coaches as standard, two more as an add-o
 
 ## What it looks like
 
+::train3d | The three-coach train on a length of track, the front chassis on the left
+
+The "View in 3D" button replaces the picture with the train, which you can turn. The exploded view separates all its parts, and a click on a part shows it alone, with its name and its quantity.
+
 ::gallery legacy-python-coach 4,5,11,9,10,12 | In order: a coach and its four seats seen from close up, the train seen from the front at track level, the three-coach train turned over with its four wheel assemblies, one coach turned over with its wheel assembly and its coupling next to the front chassis and its two ball bearings, the spare parts version as it arrives, and the wheels
 
 ## Assembly
@@ -67,9 +71,13 @@ The underside takes two plates, the same in the three manuals: plates 44 and 45 
 
 ### The parts of the train
 
-Here are all the parts of the three-coach train.
+Here are all the parts of the three-coach train. On the exploded view, each number points to the line with the same number in the index below it.
 
-::kitstep legacy 15
+::train3d parts | Exploded view of the train: the front chassis on the left, then the three coaches. The numbers are those of the index
+
+::kitindex train
+
+Numbers 7 and 8 share one marker: they are the two halves that close around the wheels. For the chassis, markers 9 to 16 show where each part sits once the chassis is closed; plate 45, further down, draws these parts apart. Marker 22 points to the bracket, housed under the front cover.
 
 The first six lines are the metal parts of the items list on plate 44. That list names nothing and gives no size. The screws have a cylindrical head with a hex socket. The 12 short ones are M2x4 and the 2 long ones are M2x5. The pins are thin, with a slotted head. The other lines are the plastic parts, counted on the drawings of plates 44, 45 and of plate 10 of the Starter Kit Lite manual.
 
@@ -188,4 +196,5 @@ The chain goes on before the first run: [Assembling and fitting the chain](/lega
 - Guide "Rollercoaster Physics and Kinematics", page 7. The rest of the guide is on [Coaster physics](/layout/physics).
 - Official shop, read on 27 December 2026: product text, prices and photos of the Python coach.
 - Official 3D model of the train: number of seats in a body, make-up of a wheel assembly, wheel sizes checked against the drawing on plate 7 of the guide.
+- 3D view of the train and exploded view: a model made for this documentation, from photos of the train.
 - The team and owners: assembly tips and the cases under "When something is wrong".

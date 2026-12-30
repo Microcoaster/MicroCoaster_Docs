@@ -180,19 +180,7 @@ Les planches donnent l'ordre des maillons, pas leur nombre. La grille de ce chap
 
 ## 8. Monter les châssis
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
-
-::kitstep starter 8
-
-</details>
-
-Le dernier chapitre monte les châssis du train : quatre ensembles de roues, le châssis avant et trois châssis de wagon. L'étape 1 se fait quatre fois. La planche 36 imprime « Keep all fasteners half way in » : la consigne vaut seulement pour les deux vis M2x5 du châssis avant, qui restent engagées à moitié. Les vis M2x4 des châssis de wagon se serrent jusqu'à fermer l'empilement, sans forcer.
-
-![Planche 36 : les éléments du train, et l'étape 1, un ensemble de roues à monter quatre fois](manual:starter/36)
-
-![Planche 37 : l'étape 2, le châssis avant, les étapes 3 à 5, les trois châssis de wagon, et l'étape 6, les quatre châssis attelés en ligne](manual:starter/37)
-
-Les caisses, les sièges et le capot avant, comptés dans la grille, se posent ensuite sur les châssis. Le train est le même pour tous les kits Legacy. Chaque étape est expliquée sur sa page : [Le train Legacy](/legacy/train#montage).
+Le train est le même pour tous les kits de la Legacy Series. Son montage, ses pièces et son entretien sont sur une seule page : [Le train Legacy](/legacy/train#montage). Le manuel imprimé lui consacre son chapitre 8, planches 36 et 37.
 
 ## Premier tour
 

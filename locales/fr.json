@@ -235,6 +235,30 @@
       "Chapitres",
       "Total"
     ],
-    "usedin_chapter": "chapitre"
+    "usedin_chapter": "chapitre",
+    "index_families": {
+      "base": "Base : plateformes, pieds, Fundament",
+      "structure": "Structure : joints et supports",
+      "lift": "Lift et chaîne",
+      "track": "Voie : embases, traverses, spine, rails",
+      "fasteners": "Visserie",
+      "train": "Train"
+    },
+    "index_pieces": "pièces",
+    "index_train": "Voir les pièces du train",
+    "index_train_anchor": "Les pièces du train",
+    "train3d": {
+      "open": "Voir en 3D",
+      "explode": "Vue éclatée",
+      "assemble": "Remonter le train",
+      "raise": "Relever les barres",
+      "lower": "Baisser les barres",
+      "back": "Revenir au train",
+      "zoom_in": "Zoom avant",
+      "zoom_out": "Zoom arrière",
+      "reset": "Revenir à la vue de départ",
+      "close": "Revenir à l'image",
+      "hint": "Glissez pour tourner. Cliquez sur une pièce pour la voir seule. Pincez, ou Ctrl + molette, pour zoomer."
+    }
   }
 }

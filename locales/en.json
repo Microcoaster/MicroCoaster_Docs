@@ -235,6 +235,30 @@
       "Chapters",
       "Total"
     ],
-    "usedin_chapter": "chapter"
+    "usedin_chapter": "chapter",
+    "index_families": {
+      "base": "Base: platforms, feet, Fundament",
+      "structure": "Structure: joints and supports",
+      "lift": "Lift and chain",
+      "track": "Track: mounts, crossties, spine, rails",
+      "fasteners": "Screws",
+      "train": "Train"
+    },
+    "index_pieces": "parts",
+    "index_train": "See the parts of the train",
+    "index_train_anchor": "The parts of the train",
+    "train3d": {
+      "open": "View in 3D",
+      "explode": "Exploded view",
+      "assemble": "Reassemble the train",
+      "raise": "Raise the lap bars",
+      "lower": "Lower the lap bars",
+      "back": "Back to the train",
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out",
+      "reset": "Back to the starting view",
+      "close": "Back to the image",
+      "hint": "Drag to turn. Click a part to see it alone. Pinch, or Ctrl + wheel, to zoom."
+    }
   }
 }

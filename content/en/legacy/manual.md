@@ -254,19 +254,7 @@ How this number is worked out, and how to open a link, are in [Assembling and fi
 
 ## 15. Wheel assembly guide
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
-
-::kitstep 15
-
-</details>
-
-The last chapter of the build makes the four wheel assemblies of the train and couples them. Step 1 is done four times. Plate 44 prints "Keep all fasteners half way in": this applies to the two M2x5 screws of the front chassis only. The M2x4 screws of the coach chassis are tightened until the stack is closed, without forcing.
-
-![Plate 44: the items of the wheel assemblies, and step 1](manual:legacy/44)
-
-![Plate 45: steps 2 to 5, one for each wheel assembly, and step 6, the four assemblies coupled](manual:legacy/45)
-
-The train has its own page, with each step explained: [The Legacy train](/legacy/train). This manual does not print the top of the train. The seats, the coach bodies and the front cover, counted in the grid, are built in [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover).
+The train is the same for every kit of the Legacy Series. Its assembly, its parts and its care are on one page: [The Legacy train](/legacy/train#assembly). The printed manual covers it in chapter 15, plates 44 and 45.
 
 ## First run
 

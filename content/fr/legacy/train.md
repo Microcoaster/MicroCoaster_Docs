@@ -4,7 +4,7 @@ nav: Le train
 description: Le Python coach de la Legacy Series. Ses pièces, le montage des roues, des châssis et des wagons étape par étape, son entretien et ses problèmes connus.
 forum: legacy
 photo: cat:legacy-python-coach-photo-1
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 Cette page est la référence du train : ce que c'est, comment il se monte à partir des roues, comment l'entretenir, et que faire en cas de problème. Le train est le même dans tous les kits de la Legacy Series : cette page vaut pour le Legacy Kit, le Starter Kit et le Starter Kit Lite. Elle rassemble les planches du train des trois manuels et la planche 7 du guide officiel « Rollercoaster Physics and Kinematics ».
@@ -55,6 +55,10 @@ Dans les kits, le train venait avec trois wagons en standard, deux de plus en op
 
 ## À quoi il ressemble
 
+::train3d | Le train de trois wagons sur un tronçon de voie, le châssis avant à gauche
+
+Le bouton « Voir en 3D » remplace l'image par le train, que l'on fait tourner. La vue éclatée sépare toutes ses pièces, et un clic sur une pièce la montre seule, avec son nom et sa quantité.
+
 ::gallery legacy-python-coach 4,5,11,9,10,12 | Dans l'ordre : un wagon et ses quatre sièges vus de près, le train vu de l'avant au ras de la voie, le train de trois wagons retourné avec ses quatre ensembles de roues, un wagon retourné avec son ensemble de roues et son attelage à côté du châssis avant et de ses deux roulements à billes, la version en pièces détachées telle qu'elle arrive, et les roues
 
 ## Montage
@@ -67,9 +71,13 @@ Le dessous occupe deux planches, les mêmes dans les trois manuels : planches 44
 
 ### Les pièces du train
 
-Voici toutes les pièces du train de trois wagons.
+Voici toutes les pièces du train de trois wagons. Sur la vue éclatée, chaque numéro renvoie à la ligne de même numéro dans l'index placé dessous.
 
-::kitstep legacy 15
+::train3d parts | Vue éclatée du train : le châssis avant à gauche, puis les trois wagons. Les numéros sont ceux de l'index
+
+::kitindex train
+
+Les numéros 7 et 8 partagent un repère : ce sont les deux moitiés qui se referment sur les roues. Pour les châssis, les repères 9 à 16 montrent où se trouve chaque pièce une fois le châssis fermé ; la planche 45, plus bas, dessine ces pièces séparées. Le repère 22 désigne la patte, logée sous le capot avant.
 
 Les six premières lignes sont les pièces en métal de la liste « Items » de la planche 44. Cette liste ne nomme rien et ne donne aucune taille. Les vis ont une tête cylindrique à six pans creux. Les 12 courtes sont des M2x4 et les 2 longues des M2x5. Les goupilles sont fines, avec une tête fendue. Les autres lignes sont les pièces en plastique, comptées sur les dessins des planches 44, 45 et 10 du manuel du Starter Kit Lite.
 
@@ -188,4 +196,5 @@ La chaîne se pose avant le premier tour : [Monter et poser la chaîne](/legacy/
 - Guide « Rollercoaster Physics and Kinematics », page 7. Le reste du guide est sur [La physique d'un coaster](/layout/physics).
 - Boutique officielle, relevée le 27 décembre 2026 : texte du produit, prix et photos du Python coach.
 - Modèle 3D officiel du train : nombre de sièges par caisse, composition d'un ensemble de roues, taille des roues recoupée avec le dessin de la planche 7 du guide.
+- Vue 3D du train et vue éclatée : modèle fait pour cette documentation, d'après des photos du train.
 - L'équipe et les propriétaires : conseils de montage et cas de la section « En cas de problème ».

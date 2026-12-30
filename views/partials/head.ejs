@@ -52,6 +52,11 @@
   <link rel="stylesheet" href="<%= asset('css/scene.css') %>">
   <script type="module" src="<%= asset('js/scene.js') %>"></script>
   <%_ } -%>
+  <%_ /* Le train en 3D : de même, seulement sur la page qui le montre. */ -%>
+  <%_ if (locals.page && page.html && page.html.includes('data-train3d=')) { -%>
+  <link rel="stylesheet" href="<%= asset('css/train3d.css') %>">
+  <script type="module" src="<%= asset('js/train3d.js') %>"></script>
+  <%_ } -%>
 </head>
 <body<%- locals.rail ? ' class="has-rail"' : '' %> data-lang="<%= lang %>" data-t-copied="<%= t('md.copied') %>" data-t-copy="<%= t('md.copy') %>" data-t-close="<%= t('site.close') %>">
 <a class="skip" href="#main"><%= t('site.skip') %></a>

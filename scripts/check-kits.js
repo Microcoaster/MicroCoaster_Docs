@@ -22,6 +22,7 @@ const errors = [];
 const fail = (where, what) => errors.push(`${where} : ${what}`);
 const sum = (lines) => lines.reduce((n, l) => n + (Number(l.qty) || 0), 0);
 const keyOf = (l) => `${l.part || ''}|${l.label || ''}`;
+const rowKey = (l) => `${keyOf(l)}|${l.set === 'train' ? 'train' : ''}`;
 
 function bag(lines) {
   const out = new Map();
@@ -53,7 +54,7 @@ for (const kit of Object.values(cat.kits)) {
   if (sum(index) !== sum(base.flatMap((s) => s.parts))) fail(kit.id, "l'index n'additionne pas les étapes");
   if (sum(index) !== total) fail(kit.id, `total ${total} différent de l'index ${sum(index)}`);
   for (const row of index) {
-    const expected = base.reduce((n, s) => n + sum(s.parts.filter((l) => keyOf(l) === keyOf(row))), 0);
+    const expected = base.reduce((n, s) => n + sum(s.parts.filter((l) => rowKey(l) === rowKey(row))), 0);
     if (row.qty !== expected) fail(kit.id, `index : ${keyOf(row)} vaut ${row.qty}, les étapes donnent ${expected}`);
   }
 
@@ -69,6 +70,10 @@ for (const kit of Object.values(cat.kits)) {
     const shown = [...text.matchAll(/^::kitstep\s+(?:([a-z]+)\s+)?(\S+)\s*$/gm)].filter((m) => (m[1] || 'legacy') === kit.id).map((m) => m[2]);
     for (const step of kit.steps) {
       const has = shown.includes(String(step.n));
+      if (step.include === 'train') {
+        if (has) fail(where, `grille ::kitstep ${step.n} : le train se montre sur sa page, /legacy/train`);
+        continue;
+      }
       if (step.parts.length && !has) fail(where, `pas de grille ::kitstep pour l'étape ${step.n}`);
       if (!step.parts.length && has) fail(where, `grille ::kitstep pour l'étape ${step.n}, qui n'a pas de pièce`);
       if (kit.item && !new RegExp(`^##+ .*${String(step.title[lang]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm').test(text)) {

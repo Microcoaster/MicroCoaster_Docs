@@ -70,7 +70,7 @@ function kitIndex(kit) {
   const rows = new Map();
   for (const step of kit.steps.filter((s) => !s.extension)) {
     for (const line of step.parts) {
-      const key = `${line.part || ''}|${line.label || ''}`;
+      const key = `${line.part || ''}|${line.label || ''}|${line.set === 'train' ? 'train' : ''}`;
       if (!rows.has(key)) rows.set(key, { ...line, qty: 0, steps: [] });
       const row = rows.get(key);
       row.qty += Number(line.qty) || 0;
@@ -117,6 +117,7 @@ function load() {
   }
   // Les kits : une seule source par kit (data/kits/<kit>.json) pour les étapes, l'index et les totaux.
   data.kits = {};
+  data.sets = {};
   for (const name of fs.readdirSync(kitsDir).filter((f) => f.endsWith('.json')).sort()) {
     const kit = JSON.parse(fs.readFileSync(path.join(kitsDir, name), 'utf8'));
     data.kits[kit.id] = kit;
@@ -125,7 +126,8 @@ function load() {
       if (!step.include) continue;
       const [set, key] = step.include.split('.');
       const lot = JSON.parse(fs.readFileSync(path.join(setsDir, `${set}.json`), 'utf8'));
-      step.parts = (key ? lot[key] : lot).map((line) => ({ ...line }));
+      step.parts = (key ? lot[key] : lot).map((line) => ({ ...line, set }));
+      data.sets[set] = lot;
     }
     if (kit.item && byId.has(kit.item) && kit.steps.some((s) => s.parts.length)) byId.get(kit.item).steps = true;
     for (const step of kit.steps) {
