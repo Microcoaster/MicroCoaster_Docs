@@ -3,7 +3,7 @@ title: Manuel du Starter Kit Lite
 nav: Manuel Starter Kit Lite
 description: Le montage complet du Starter Kit Lite, de la première plateforme au train, avec les pièces de chaque chapitre, des vues 3D et les planches du manuel.
 forum: legacy
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 Voici le montage complet du [Starter Kit Lite](part:kit-starter-kit-lite) (référence 150325, dès 8 ans), de la première plateforme au train. Le manuel imprimé ne montre que le circuit terminé, la chaîne et le train. Il n'a aucune planche pour la base, le lift, les supports et la voie : pour ces chapitres, les images de cette page sont des vues 3D faites pour cette documentation. Sur ces vues, les pièces grises sont déjà montées et les pièces noires sont celles que vous ajoutez. Le bouton « Voir en 3D » ouvre la même vue, que vous pouvez faire tourner.
@@ -24,6 +24,10 @@ Le bloc du lift de ce kit n'a ni moteur ni accu : une manivelle entraîne la cha
 
 ![Planche 5 : le bloc du lift vu de près, avec la manivelle sur sa grande roue dentée, le petit pignon au-dessus, et le train engagé sur le bas du lift](manual:lite/05)
 
+La même vue en 3D, refaite sur la photo de la planche 4 :
+
+::scene lite 1 | Vue 3D 1 : le circuit terminé, avec le train sur le lift
+
 ## 1. Construire la base
 
 <details class="pfold" open><summary>Pièces de ce chapitre</summary>
@@ -32,24 +36,26 @@ Le bloc du lift de ce kit n'a ni moteur ni accu : une manivelle entraîne la cha
 
 </details>
 
-La base est une ligne de plateformes fermée sur elle-même. Le bloc du lift en fait partie : la ligne part d'un de ses bouts et revient à l'autre. Posez le bloc devant vous, la manivelle vers vous. Le lift montera vers la droite.
+La base est une ligne de 22 plateformes fermée sur elle-même. Le bloc du lift en fait partie : la ligne part d'un de ses bouts et revient à l'autre. Posez le bloc devant vous, la manivelle du côté opposé à vous. Le lift montera vers la gauche, comme sur les vues.
 
-Accrochez les plateformes dans cet ordre, en partant du bout droit du bloc. La liaison est montrée dans [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes).
+Accrochez les plateformes dans cet ordre, en partant du bout gauche du bloc, celui d'où part le lift. La liaison est montrée dans [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes).
 
-1. En ligne droite, sous le futur lift : deux [Platform-A](part:legacy-platform-a), puis la [Platform-C](part:legacy-platform-c).
-2. Le premier lobe, un demi-tour large qui s'éloigne de vous : cinq Platform-A.
-3. Le retour vers le bloc, qui se resserre pour former la taille de la base : deux Platform-A, une [Platform-B](part:legacy-platform-b), puis trois Platform-A.
-4. Le second lobe : une Platform-B, puis sept Platform-A qui contournent le bout gauche du bloc et s'y accrochent.
+1. Sous le futur lift, presque en ligne droite : une [Platform-A](part:legacy-platform-a), la [Platform-C](part:legacy-platform-c), puis quatre Platform-A.
+2. Le bout du premier lobe, un demi-tour qui revient vers vous : quatre Platform-A.
+3. Le retour vers le bloc, qui se resserre pour former la taille de la base : une [Platform-B](part:legacy-platform-b), trois Platform-A, puis la seconde Platform-B.
+4. Le second lobe : sept Platform-A qui contournent le bout droit du bloc et s'y accrochent.
 
-::scene lite 1 | Vue 3D 1 : la ligne de plateformes fermée, avec le bloc du lift à manivelle
+::scene lite 2 | Vue 3D 2 : la ligne de 22 plateformes fermée, avec le bloc du lift à manivelle
 
-Les pieds et les Fundament se posent ensuite. Un [Fundament](part:legacy-fundament) est le socle dans lequel se plante un support. Comptez les plateformes à partir du bout droit du bloc, dans l'ordre où vous les avez posées.
+Les pieds et les Fundament se posent ensuite. Un [Fundament](part:legacy-fundament) est le socle dans lequel se plante un support. Comptez les plateformes à partir du bout gauche du bloc, dans l'ordre où vous les avez posées.
 
-- Deux [Feet-B](part:legacy-feet-b) partent des deux côtés de la Platform-C, la troisième plateforme. Chacun porte un Fundament.
-- Un Feet-B part de la plateforme 12 et un autre de la plateforme 14, tous les deux vers l'intérieur de la boucle. Chacun porte un Fundament.
+- Deux [Feet-A](part:legacy-feet-a) partent des deux côtés de la plateforme 3, celle qui suit la Platform-C. Chacun porte un Fundament : ce sont les appuis du chevalet du lift.
+- Un Feet-A part de la plateforme 12 et un [Feet-B](part:legacy-feet-b) de la plateforme 14, tous les deux vers l'intérieur de la boucle. Chacun porte un Fundament.
 - Sept Fundament se posent directement sur les plateformes 6, 9, 12, 14, 16, 18 et 21.
 
-::scene lite 2 | Vue 3D 2 : les quatre pieds et les onze Fundament en place
+::scene lite 3 | Vue 3D 3 : les quatre pieds et les onze Fundament en place
+
+::scene lite 4 | Vue 3D 4 : de près, les plateformes 12 et 14, chacune avec son Fundament et son pied tourné vers l'intérieur de la boucle
 
 ## 2. Monter le lift
 
@@ -59,15 +65,19 @@ Les pieds et les Fundament se posent ensuite. Un [Fundament](part:legacy-fundame
 
 </details>
 
-Le lift est porté par un chevalet, une paire de jambes en supports. Il se monte sur les deux Fundament de la Platform-C.
+Le lift est porté par un chevalet, une paire de jambes en supports. Il se monte sur les deux Fundament des Feet-A de la plateforme 3.
 
-Sur chaque Fundament, boulonnez deux [Joint-A](part:legacy-joint-a) pour faire une articulation, puis plantez-y un Support-E, le plus long des [supports](part:legacy-support-beams). Au sommet de chaque jambe, montez une seconde articulation en Joint-A. Les deux jambes se penchent l'une vers l'autre. Entre leurs sommets, glissez un Support-A sur lequel vous aurez enfilé le [Joint-D](part:legacy-joint-d), le berceau qui recevra le lift. Chaque paire de Joint-A se serre avec un boulon et un écrou, voir [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a).
+Sur chaque Fundament, boulonnez deux [Joint-A](part:legacy-joint-a) pour faire une articulation, puis plantez-y un Support-D, long de 96 mm : c'est le plus long des [supports](part:legacy-support-beams) de ce kit. Au sommet de chaque jambe, montez une seconde articulation en Joint-A. Les deux jambes se penchent l'une vers l'autre. Entre leurs sommets, glissez un Support-A, le plus court, sur lequel vous aurez enfilé le [Joint-D](part:legacy-joint-d), le berceau qui recevra le lift. Chaque paire de Joint-A se serre avec un boulon et un écrou, voir [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a).
 
-::scene lite 3 | Vue 3D 3 : le chevalet, deux jambes en Support-E reliées au sommet par un Support-A qui porte le Joint-D
+::scene lite 5 | Vue 3D 5 : le chevalet, deux jambes en Support-D reliées au sommet par un Support-A qui porte le Joint-D
 
-Le lift se monte en partant du bloc : le [Lift-Segment-A](part:legacy-lift-segment-a), courbe du pied, le [Lift-Segment-B](part:legacy-lift-segment-b), droit, deux [Lift-Segment-C](part:legacy-lift-segment-c), qui font la crête et basculent la voie vers la descente, et le [Lift-Segment-E](part:legacy-lift-top), le petit bloc qui ferme le haut du lift et dans lequel la chaîne fait demi-tour. Chacune des cinq jonctions, celle du bloc comprise, se visse avec quatre vis M2x4. Posez ensuite le dessous du premier Lift-Segment-C dans le Joint-D du chevalet.
+Le lift se monte en partant du bloc : le [Lift-Segment-A](part:legacy-lift-segment-a), courbe du pied, le [Lift-Segment-B](part:legacy-lift-segment-b), droit, deux [Lift-Segment-C](part:legacy-lift-segment-c), qui font la crête et basculent la voie vers la descente, et le [Lift-Segment-E](part:legacy-lift-top), le petit bloc qui ferme le haut du lift et dans lequel la chaîne fait demi-tour. Le lift de ce kit monte à 30°. Chacune des cinq jonctions, celle du bloc comprise, se visse avec quatre vis M2x4.
 
-::scene lite 4 | Vue 3D 4 : les cinq pièces du lift vissées depuis le bloc, la crête posée sur le chevalet
+::scene lite 6 | Vue 3D 6 : les cinq pièces du lift vissées depuis le bloc
+
+Posez ensuite la crête dans le Joint-D du chevalet : le berceau se trouve sous la jonction des deux Lift-Segment-C.
+
+::scene lite 7 | Vue 3D 7 : de près, la crête du lift posée sur le chevalet
 
 ## 3. Monter les supports
 
@@ -77,25 +87,29 @@ Le lift se monte en partant du bloc : le [Lift-Segment-A](part:legacy-lift-segme
 
 </details>
 
-Chaque support de la voie part d'un Fundament et se termine par une tête qui portera la spine : un [Track-B](part:legacy-track-b) ou un [Track-C](part:legacy-track-c). Une articulation de deux Joint-A permet de pencher la tête vers la voie. Le Track-C se plante au bout d'un support. Le Track-B se monte directement sur l'articulation, voir [Track-B et Track-C](/legacy/basics#track-b-et-track-c). Sur les vues, les supports portent leur lettre.
+Chaque support de la voie part d'un Fundament et se termine par une tête qui portera la spine : un [Track-B](part:legacy-track-b) ou un [Track-C](part:legacy-track-c). Une articulation de deux Joint-A permet de pencher la tête vers la voie. Le Track-C se plante au bout d'un support. Le Track-B se monte directement sur l'articulation, voir [Track-B et Track-C](/legacy/basics#track-b-et-track-c). Sur les vues, chaque support porte sa lettre : A mesure 23 mm, B 37 mm, C 59 mm.
 
-Commencez par les trois supports les plus hauts.
+Commencez par les deux supports du premier lobe.
 
-- **Plateforme 6**, dans le premier lobe : un Support-D, une articulation, un Support-A, un Track-C.
-- **Plateforme 9** : un Support-B, une articulation, un Track-B.
-- **Plateforme 12** : un Support-B, une articulation, un Support-C, un Track-C. Ce support reçoit une jambe de force : un Support-C part d'une articulation posée sur le Fundament du Feet-B voisin et monte jusqu'à un [Joint-B](part:legacy-joint-b) serré sur le Support-C du haut. Le Joint-B se boulonne sur un Joint-A, voir [Joint-A sur Joint-B](/legacy/basics#joint-a-sur-joint-b).
+- **Plateforme 6**, le plus haut : un Support-C planté droit dans le Fundament, une articulation, un Track-B.
+- **Plateforme 9** : un Support-A, une articulation, un Track-B.
 
-::scene lite 5 | Vue 3D 5 : les supports des plateformes 6, 9 et 12, avec la jambe de force
+::scene lite 8 | Vue 3D 8 : les supports des plateformes 6 et 9
 
-Montez ensuite les cinq supports de la descente et du second lobe.
+Les deux supports du milieu sont les seuls à avoir une jambe de force. Ils se montent de la même façon.
 
-- **Plateforme 14** : un Support-B, une articulation, un Support-B, un Track-C.
-- **Fundament du Feet-B de la plateforme 14** : une articulation et un Track-B, sans support.
+- **Plateforme 12** : un Support-A, une articulation, un Support-B, un Track-C. La jambe de force part du Fundament du Feet-A voisin : une articulation, un Support-C, puis un Joint-A boulonné sur un [Joint-B](part:legacy-joint-b) serré sur le Support-B du haut, voir [Joint-A sur Joint-B](/legacy/basics#joint-a-sur-joint-b).
+- **Plateforme 14** : le même montage, plus penché, avec sa jambe de force sur le Fundament du Feet-B.
+
+::scene lite 9 | Vue 3D 9 : les supports des plateformes 12 et 14, chacun avec sa jambe de force
+
+Finissez par les trois supports du second lobe, les plus bas.
+
 - **Plateformes 16, 18 et 21** : une articulation et un Track-B, sans support.
 
 Ne serrez pas encore les boulons à fond : les têtes s'orientent quand la spine est posée.
 
-::scene lite 6 | Vue 3D 6 : les cinq supports de la descente et du second lobe
+::scene lite 10 | Vue 3D 10 : les trois têtes basses du second lobe, sur les plateformes 16, 18 et 21
 
 ## 4. Poser la spine
 
@@ -105,11 +119,13 @@ Ne serrez pas encore les boulons à fond : les têtes s'orientent quand la spine
 
 </details>
 
-La spine est le tube central de la voie. Elle part de la sortie du lift, après la crête, passe sur chaque tête de support dans cet ordre, plateformes 6, 9, 12 et 14, Feet-B de la plateforme 14, puis plateformes 16, 18 et 21, et rentre dans le bloc du lift par son bout gauche. Sur chaque tête, un [clip de spine](part:legacy-spine-clip) la retient.
+La spine est le tube central de la voie. Elle part de la sortie du lift, après la crête, passe sur les sept têtes dans l'ordre des plateformes, 6, 9, 12, 14, 16, 18 et 21, et rentre dans le bloc du lift par son bout droit. Sur chaque tête, un [clip de spine](part:legacy-spine-clip) la retient.
 
 Posez la spine sans la forcer et laissez-la prendre des courbes régulières. Orientez chaque tête pour qu'elle soit dans l'axe de la spine, puis serrez les boulons des articulations. Coupez la spine à la longueur à l'entrée du bloc. Les gestes utiles sont dans les [Conseils de montage](/legacy/tips#spine).
 
-::scene lite 7 | Vue 3D 7 : la spine posée de la sortie du lift à l'entrée du bloc, tenue par un clip de spine sur chaque tête
+::scene lite 11 | Vue 3D 11 : la spine posée de la sortie du lift à l'entrée du bloc, tenue par un clip de spine sur chaque tête
+
+::scene lite 12 | Vue 3D 12 : de près, le clip de spine sur la tête du support de la plateforme 12
 
 ## 5. Monter la voie
 
@@ -119,9 +135,11 @@ Posez la spine sans la forcer et laissez-la prendre des courbes régulières. Or
 
 </details>
 
-Les traverses, les [Track-A](part:legacy-track-a), se clipsent sur la spine l'une après l'autre, de la sortie du lift à l'entrée du bloc. Gardez un écart régulier, d'environ une largeur de traverse, et sautez les têtes de support, qui tiennent déjà la spine. Dans les courbes, chaque traverse reste perpendiculaire à la spine : c'est ce qui incline la voie vers l'intérieur du virage. L'assemblage est montré dans [La voie](/legacy/basics#la-voie).
+Les traverses, les [Track-A](part:legacy-track-a), se clipsent sur la spine l'une après l'autre, de la sortie du lift à l'entrée du bloc. Gardez un écart régulier, d'environ une largeur de traverse, et sautez les têtes de support, qui tiennent déjà la spine. Dans les courbes, chaque traverse reste perpendiculaire à la spine et se penche vers l'intérieur du virage : c'est le dévers. Il est presque nul à la sortie du lift, augmente dans la descente et devient très marqué dans le demi-tour du premier lobe, puis de nouveau dans le virage qui ramène la voie au bloc. L'assemblage est montré dans [La voie](/legacy/basics#la-voie).
 
-::scene lite 8 | Vue 3D 8 : les traverses clipsées sur toute la longueur de la spine
+::scene lite 13 | Vue 3D 13 : les traverses de la descente et du demi-tour du premier lobe, de plus en plus penchées vers l'intérieur
+
+::scene lite 14 | Vue 3D 14 : les traverses du second lobe, jusqu'à l'entrée du bloc
 
 ## 6. Poser les rails
 
@@ -133,7 +151,9 @@ Les traverses, les [Track-A](part:legacy-track-a), se clipsent sur la spine l'un
 
 Chaque rail se presse dans les extrémités des traverses. Partez de l'entrée du bloc du lift, montez le lift, faites le tour du circuit et revenez au point de départ, où le rail se coupe à la longueur. Posez un rail en entier avant de commencer le second. Les gestes qui aident à poser et à recouper les rails sont dans les [Conseils de montage](/legacy/tips#rails).
 
-::scene lite 9 | Vue 3D 9 : les deux rails posés sur le lift et sur tout le circuit
+::scene lite 15 | Vue 3D 15 : les deux rails sur le lift, la descente et la traversée du milieu
+
+::scene lite 16 | Vue 3D 16 : les deux rails dans le virage du second lobe et à l'entrée du bloc
 
 ## 7. Monter et poser la chaîne
 
@@ -155,37 +175,15 @@ Le manuel imprime « Stop the engine » sur la planche 7 : sur le Lite, arrêtez
 
 ## 8. Monter le train
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
-
-::kitstep lite 8
-
-</details>
-
-Le train a un châssis avant et trois wagons. Le manuel imprime le numéro 7 sur ses deux moitiés, les châssis puis les caisses, et le numéro 6 sur la chaîne : ce sont ici les chapitres 8 et 7.
-
-### Les châssis
-
-Montez d'abord les quatre ensembles de roues : l'étape 1 se fait quatre fois. Montez ensuite le châssis avant, puis les trois châssis de wagon, et attelez-les en ligne. La planche 8 imprime « Keep all fasteners half way in » : la consigne vaut seulement pour les deux vis M2x5 du châssis avant, qui restent engagées à moitié. Les vis M2x4 des châssis de wagon se serrent jusqu'à fermer l'empilement, sans forcer.
-
-![Planche 8 : la liste des pièces du train, et l'étape 1, un ensemble de roues à monter quatre fois](manual:lite/08)
-
-![Planche 9 : le châssis avant (2), les trois châssis de wagon avec leurs attelages (3, 4, 5), puis les quatre attelés en ligne (6)](manual:lite/09)
-
-### Les caisses
-
-Les sièges et leurs barres de maintien s'emboîtent sur le plancher de chaque wagon, trois fois. Le capot avant et les trois caisses se posent ensuite sur les quatre châssis. Tout s'emboîte, sans colle.
-
-![Planche 10 : les sièges et leurs barres de maintien sur le plancher d'un wagon, à monter trois fois (1), et le capot avant avec sa patte](manual:lite/10)
-
-![Planche 11 : le capot avant et les trois caisses de wagon posés sur les quatre châssis (2)](manual:lite/11)
-
-Le train est le même pour tous les kits Legacy. Chaque étape est expliquée sur sa page : [Le train Legacy](/legacy/train#montage).
+Le train est le même pour tous les kits de la Legacy Series. Son montage, ses pièces et son entretien sont sur une seule page : [Le train Legacy](/legacy/train#montage). Le manuel imprimé lui consacre ses planches 8 à 11.
 
 ## Après le montage
 
 Votre circuit doit maintenant ressembler à cette vue, et à la photo de la planche 4.
 
-::scene lite 10 | Vue 3D 10 : le circuit terminé, avec la chaîne et le train sur le lift
+::scene lite 17 | Vue 3D 17 : le circuit terminé, avec le train sur le lift
+
+::scene lite 18 | Vue 3D 18 : de près, le train sur la pente du lift, juste sous la crête
 
 Avant le premier tour complet :
 
