@@ -24,22 +24,7 @@ On plate 12 the two legs of the loop cross at the bottom. The circled letters ma
 
 This is the list printed on plate 13.
 
-| Part | Quantity |
-| --- | --- |
-| [Platform-A](part:legacy-platform-a) | 2 |
-| [Platform-B](part:legacy-platform-b) | 2 |
-| [Platform-C](part:legacy-platform-c) | 2 |
-| [Joint-A](part:legacy-joint-a) | 38 |
-| [Joint-B](part:legacy-joint-b) | 8 |
-| [Joint-C](part:legacy-joint-c) | 6 |
-| [Support-A](part:legacy-support-beams) | 4 |
-| [Support-B](part:legacy-support-beams) | 6 |
-| [Support-C](part:legacy-support-beams) | 2 |
-| [Support-D](part:legacy-support-beams) | 6 |
-| [Fundament](part:legacy-fundament) | 12 |
-| [Track-A](part:legacy-track-a) | 120 |
-| [Track-B](part:legacy-track-b) | 6 |
-| [Track-C](part:legacy-track-c) | 2 |
+::kitstep looping 1
 
 The list does not count the rails or the track spine. Plate 12 marks two supports with the letter E, and the list has no Support-E.
 

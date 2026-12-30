@@ -32,27 +32,11 @@ Le bloc du lift reçoit un accu 18650, qui n'est pas fourni. Le manuel recommand
 
 ## 2. Monter le lift
 
-| Pièce | Quantité |
-| --- | --- |
-| [Joint-A](part:legacy-joint-a) | 29 |
-| [Joint-B](part:legacy-joint-b) | 3 |
-| [Joint-C](part:legacy-joint-c) | 4 |
-| [Joint-D](part:legacy-joint-d) | 1 |
-| [Fundament](part:legacy-fundament) | 7 |
-| [Support-A](part:legacy-support-beams) | 2 |
-| [Support-B](part:legacy-support-beams) | 1 |
-| [Support-C](part:legacy-support-beams) | 5 |
-| [Support-D](part:legacy-support-beams) | 6 |
-| [Platform-A](part:legacy-platform-a) | 8 |
-| [Platform-B](part:legacy-platform-b) | 3 |
-| [Platform-C](part:legacy-platform-c) | 2 |
-| [Platform-D](part:legacy-platform-d) | 1 |
-| [Feet](/legacy/parts#la-base) | 5 |
-| [Lift-Segment-A](part:legacy-lift-segment-a) | 1 |
-| [Lift-Segment-B](part:legacy-lift-segment-b) | 1 |
-| [Lift-Segment-C](part:legacy-lift-segment-c) | 2 |
-| [Lift-Segment-E](part:legacy-lift-top) | 1 |
-| [Vis M2x4](part:legacy-m2-screws) | 20 |
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep starter 2
+
+</details>
 
 ![Planche 10 : la première plateforme accrochée à l'anneau du bloc du lift](manual:starter/10)
 
@@ -76,22 +60,11 @@ La planche 11 montre deux Feet que la case de la planche 10 ne liste pas. La pla
 
 ## 3. Construire le corkscrew
 
-| Pièce | Quantité |
-| --- | --- |
-| [Joint-A](part:legacy-joint-a) | 34 |
-| [Joint-B](part:legacy-joint-b) | 4 |
-| [Fundament](part:legacy-fundament) | 11 |
-| [Support-A](part:legacy-support-beams) | 4 |
-| [Support-B](part:legacy-support-beams) | 5 |
-| [Support-C](part:legacy-support-beams) | 4 |
-| [Support-D](part:legacy-support-beams) | 2 |
-| [Platform-A](part:legacy-platform-a) | 9 |
-| [Platform-B](part:legacy-platform-b) | 1 |
-| [Platform-C](part:legacy-platform-c) | 1 |
-| [Platform-E](part:legacy-platform-e) | 1 |
-| [Feet](/legacy/parts#la-base) | 7 |
-| [Track-B](part:legacy-track-b) | 7 |
-| [Track-C](part:legacy-track-c) | 3 |
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep starter 3
+
+</details>
 
 La case de la planche 22 dessine ses trois supports sans lettre. Ils sont comptés ici comme le Support-B, le Support-C et le Support-D marqués sur le dessin de la même planche.
 
@@ -119,9 +92,11 @@ Les Track-B et Track-C se posent au sommet des supports. Les planches les nommen
 
 ## 4. Poser la spine
 
-| Pièce | Quantité |
-| --- | --- |
-| [Clip de spine](part:legacy-spine-clip) | 10 |
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep starter 4
+
+</details>
 
 La spine est le tube noir qui passe au milieu de la voie. Son extrémité entre dans le haut du lift, et les clips de spine la tiennent sur les Track-B et Track-C.
 
@@ -131,10 +106,13 @@ La spine est le tube noir qui passe au milieu de la voie. Son extrémité entre 
 
 ## 5. Monter la voie
 
-| Pièce | Quantité |
-| --- | --- |
-| [Track-A](part:legacy-track-a) | environ 168 |
-| [Track-Bridge](part:legacy-track-bridge) | 1 |
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep starter 5
+
+</details>
+
+La case donne les traverses en « ~168x » : environ 168.
 
 Les traverses se clipsent sur la spine, l'une après l'autre, tout le long du circuit. La planche imprime ce chapitre avec le numéro 4.
 
@@ -144,9 +122,11 @@ Les traverses se clipsent sur la spine, l'une après l'autre, tout le long du ci
 
 ## 6. Poser les rails
 
-| Pièce | Quantité |
-| --- | --- |
-| [Rail](part:legacy-rails-spine) | 2 |
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep starter 6
+
+</details>
 
 Chaque rail se presse dans les extrémités des traverses. La planche imprime ce chapitre avec le numéro 5.
 

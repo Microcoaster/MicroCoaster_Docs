@@ -1,0 +1,254 @@
+{
+ "starter": [
+  {
+   "n": 2,
+   "parts": [
+    {
+     "qty": 29,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-joint-d"
+    },
+    {
+     "qty": 7,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-d"
+    },
+    {
+     "qty": 5,
+     "label": "Feet",
+     "thumb": "legacy-feet-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-lift-segment-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-lift-segment-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-lift-segment-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-lift-top"
+    },
+    {
+     "qty": 20,
+     "part": "legacy-m2-screws"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "parts": [
+    {
+     "qty": 34,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 11,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 9,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-e"
+    },
+    {
+     "qty": 7,
+     "label": "Feet",
+     "thumb": "legacy-feet-a"
+    },
+    {
+     "qty": 7,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-track-c"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "parts": [
+    {
+     "qty": 10,
+     "part": "legacy-spine-clip"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "parts": [
+    {
+     "qty": 168,
+     "part": "legacy-track-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-bridge"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-rails-spine"
+    }
+   ]
+  }
+ ],
+ "looping": [
+  {
+   "n": 1,
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 38,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 12,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 120,
+     "part": "legacy-track-a"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-c"
+    }
+   ]
+  }
+ ]
+}

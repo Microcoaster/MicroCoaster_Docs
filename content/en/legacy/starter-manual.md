@@ -32,27 +32,11 @@ The lift unit takes one 18650 cell, which is not included. The manual recommends
 
 ## 2. Lift assembly
 
-| Part | Quantity |
-| --- | --- |
-| [Joint-A](part:legacy-joint-a) | 29 |
-| [Joint-B](part:legacy-joint-b) | 3 |
-| [Joint-C](part:legacy-joint-c) | 4 |
-| [Joint-D](part:legacy-joint-d) | 1 |
-| [Fundament](part:legacy-fundament) | 7 |
-| [Support-A](part:legacy-support-beams) | 2 |
-| [Support-B](part:legacy-support-beams) | 1 |
-| [Support-C](part:legacy-support-beams) | 5 |
-| [Support-D](part:legacy-support-beams) | 6 |
-| [Platform-A](part:legacy-platform-a) | 8 |
-| [Platform-B](part:legacy-platform-b) | 3 |
-| [Platform-C](part:legacy-platform-c) | 2 |
-| [Platform-D](part:legacy-platform-d) | 1 |
-| [Feet](/legacy/parts#the-base) | 5 |
-| [Lift-Segment-A](part:legacy-lift-segment-a) | 1 |
-| [Lift-Segment-B](part:legacy-lift-segment-b) | 1 |
-| [Lift-Segment-C](part:legacy-lift-segment-c) | 2 |
-| [Lift-Segment-E](part:legacy-lift-top) | 1 |
-| [M2x4 fastener](part:legacy-m2-screws) | 20 |
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep starter 2
+
+</details>
 
 ![Plate 10: the first platform hooked onto the ring of the lift unit](manual:starter/10)
 
@@ -76,22 +60,11 @@ Plate 11 shows two Feet that the box of plate 10 does not list. Plate 13 marks o
 
 ## 3. Corkscrew construction
 
-| Part | Quantity |
-| --- | --- |
-| [Joint-A](part:legacy-joint-a) | 34 |
-| [Joint-B](part:legacy-joint-b) | 4 |
-| [Fundament](part:legacy-fundament) | 11 |
-| [Support-A](part:legacy-support-beams) | 4 |
-| [Support-B](part:legacy-support-beams) | 5 |
-| [Support-C](part:legacy-support-beams) | 4 |
-| [Support-D](part:legacy-support-beams) | 2 |
-| [Platform-A](part:legacy-platform-a) | 9 |
-| [Platform-B](part:legacy-platform-b) | 1 |
-| [Platform-C](part:legacy-platform-c) | 1 |
-| [Platform-E](part:legacy-platform-e) | 1 |
-| [Feet](/legacy/parts#the-base) | 7 |
-| [Track-B](part:legacy-track-b) | 7 |
-| [Track-C](part:legacy-track-c) | 3 |
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep starter 3
+
+</details>
 
 The box of plate 22 draws its three supports without letters. They are counted here as the Support-B, Support-C and Support-D marked on the drawing of the same plate.
 
@@ -119,9 +92,11 @@ The Track-B and Track-C go on top of the supports. The plates name them T-B and 
 
 ## 4. Track-spine installation
 
-| Part | Quantity |
-| --- | --- |
-| [Spine clip](part:legacy-spine-clip) | 10 |
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep starter 4
+
+</details>
 
 The spine is the black tube that runs through the middle of the track. Its end goes into the top of the lift, and the spine clips hold it on the Track-B and Track-C.
 
@@ -131,10 +106,13 @@ The spine is the black tube that runs through the middle of the track. Its end g
 
 ## 5. Track assembly
 
-| Part | Quantity |
-| --- | --- |
-| [Track-A](part:legacy-track-a) | about 168 |
-| [Track-Bridge](part:legacy-track-bridge) | 1 |
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep starter 5
+
+</details>
+
+The box gives the crossties as "~168x": about 168.
 
 The crossties clip onto the spine, one after the other, all along the layout. The plate prints this chapter as number 4.
 
@@ -144,9 +122,11 @@ The crossties clip onto the spine, one after the other, all along the layout. Th
 
 ## 6. Rail connection
 
-| Part | Quantity |
-| --- | --- |
-| [Rail](part:legacy-rails-spine) | 2 |
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep starter 6
+
+</details>
 
 Each rail is pressed into the ends of the crossties. The plate prints this chapter as number 5.
 

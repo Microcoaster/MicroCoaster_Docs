@@ -9,6 +9,7 @@ const diagrams = require('./diagrams');
 const { typo } = require('./typo');
 
 // Dimensions des planches du manuel, relevées à la conversion.
+const MANUAL_STEPS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'manual-steps.json'), 'utf8'));
 const PLATES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'img', 'manual', 'manifest.json'), 'utf8'));
 
 /* Le contenu est écrit par l'équipe, pas par les visiteurs : le HTML y est
@@ -256,7 +257,7 @@ function partLine(labels, line) {
   const { label, qty: count } = catalogue.about(line);
   const name = catalogue.refs(label || (part ? part.name : ''));
   const qty = count ? `<b>${esc(count)} ×</b>` : '';
-  if (!part) return `<li><span class="plist-plain">${line.pic ? `<span class="pthumb"><img src="/img/parts/${esc(line.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : '<span class="pthumb pthumb-none"></span>'}${qty}<span>${name}</span></span></li>`;
+  if (!part) return `<li><span class="plist-plain">${line.thumb && labels.cat.byId.has(line.thumb) ? thumb(labels.cat.byId.get(line.thumb), 56, label) : line.pic ? `<span class="pthumb"><img src="/img/parts/${esc(line.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : '<span class="pthumb pthumb-none"></span>'}${qty}<span>${name}</span></span></li>`;
   return `<li><a href="${labels.prefix}/parts/${part.id}">${thumb(part, 56, label)}${qty}<span>${name}</span></a></li>`;
 }
 const partList = (labels, lines) => `<ul class="plist">${lines.map((l) => partLine(labels, l)).join('')}</ul>`;
@@ -425,7 +426,9 @@ function directive(name, args, labels) {
       .join('')}</div>${credit(labels, caption)}`;
   }
   if (name === 'kitstep') {
-    const step = cat.legacyKitSteps.find((st) => String(st.n) === args.trim());
+    // `::kitstep 3` : Legacy Kit. `::kitstep starter 3` : un autre manuel, listé dans data/manual-steps.json.
+    const [kit, n] = args.trim().split(/\s+/).length > 1 ? args.trim().split(/\s+/) : [null, args.trim()];
+    const step = (kit ? MANUAL_STEPS[kit] || [] : cat.legacyKitSteps).find((st) => String(st.n) === n);
     return step ? partList(labels, step.parts) : '';
   }
   if (name === 'sheet') return cat.byId.has(args.trim()) ? `<p class="pgo-line">${sheetLink(labels, args.trim())}</p>` : '';
