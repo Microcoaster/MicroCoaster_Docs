@@ -26,10 +26,10 @@ Elle est purement mécanique. Elle n'a ni moteur ni capteur.
 
 Les pièces, chacune avec sa fiche dans le catalogue :
 
-- le segment installé à l'étape 5 du manuel du Legacy Kit : [Brake-Run segment](part:legacy-brake-run-segment) ;
+- le segment installé au chapitre 6 du manuel du Legacy Kit : [Brake-Run segment](part:legacy-brake-run-segment) ;
 - l'extension vendue seule, avec ses supports : [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-La spine ne traverse pas la zone de freinage. Elle est coupée à son entrée : voir [l'étape 8 du manuel](/legacy/manual#8-ajuster-la-spine-a-la-zone-de-freinage).
+La spine ne traverse pas la zone de freinage. Elle est coupée à son entrée : voir [le chapitre 9 du manuel](/legacy/manual#9-ajuster-la-spine).
 
 ## Compatibilité et variantes
 
@@ -65,4 +65,4 @@ Pour le reste, posez la question dans le [forum Lift Hill et Launch Track](forum
 
 - Forum MicroCoaster, section Lift Hill et Launch Track : le principe du frein, mars 2025 ; les deux vis de réglage et la version 2 annoncée, octobre 2025 ; les 160 mm de voie, mars 2025.
 - Boutique officielle, fiche de la Brake-Run Expansion : matière, kits compatibles, option passerelle.
-- Manuel du Legacy Kit, étapes 5 et 8 : le segment et la coupe de la spine.
+- Manuel du Legacy Kit, chapitres 6 et 9 : le segment et la coupe de la spine.

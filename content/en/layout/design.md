@@ -46,7 +46,7 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 
 ## Speed
 
-**A loop takes too much speed.** Refine its shape so that it looks more like a very large corkscrew. Adding a coach is not the answer.
+**A loop takes too much speed.** Refine its shape so that it looks more like a very large corkscrew. Adding a coach is not the answer. The official guide shows how it builds one: [Building a looping](/layout/looping).
 
 **The train stops in a corkscrew.** Look for a badly clipped part that catches on the rail. The twist may also be too tight: redo it.
 
@@ -59,6 +59,4 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 - The [Length Expansion](/legacy/expansions#length-expansion) is about what one corkscrew takes.
 - Asked about one very large build shown on the forum, the team answered that it would take more supports, four more lift segments and more track than the kit has.
 - Share your layout and ask for advice in the [Layouts forum](forum:f/circuits).
-
-![Plate 40: other layouts shown at the end of the manual](manual:legacy/40)
 

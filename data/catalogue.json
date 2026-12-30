@@ -539,8 +539,8 @@
     "fr": "Collier surmonté d'une pince ouverte. La pièce Legacy de même forme n'apparaît dans le manuel du Legacy Kit que dans les étapes du lift, là où la structure porte les segments de lift."
    },
    "place": {
-    "en": "Slid over a beam at the lift. Plate 7 of the Legacy Kit manual shows the Legacy part of the same shape at the top of a trestle, its clip under the curved lift segment.",
-    "fr": "Glissé sur une poutre au niveau du lift. La planche 7 du manuel du Legacy Kit montre la pièce Legacy de même forme au sommet d'un chevalet, la pince sous le segment de lift courbe."
+    "en": "Slid over a beam at the lift. Plate 11 of the Legacy Kit manual shows the Legacy part of the same shape at the top of a trestle, its clip under the curved lift segment.",
+    "fr": "Glissé sur une poutre au niveau du lift. La planche 11 du manuel du Legacy Kit montre la pièce Legacy de même forme au sommet d'un chevalet, la pince sous le segment de lift courbe."
    },
    "notes": [
     {
@@ -1819,8 +1819,8 @@
     "fr": "Collier surmonté d'une pince ouverte. Dans le manuel du Legacy Kit, il n'apparaît que dans les étapes du lift, là où la structure porte les segments de lift."
    },
    "place": {
-    "en": "Slid over a short beam at the top of a trestle. Plate 7 of the manual shows it there, its clip under the curved lift segment.",
-    "fr": "Glissé sur une poutre courte au sommet d'un chevalet. La planche 7 du manuel le montre à cet endroit, la pince sous le segment de lift courbe."
+    "en": "Slid over a short beam at the top of a trestle. Plate 11 of the manual shows it there, its clip under the curved lift segment.",
+    "fr": "Glissé sur une poutre courte au sommet d'un chevalet. La planche 11 du manuel le montre à cet endroit, la pince sous le segment de lift courbe."
    },
    "notes": [
     {
@@ -3561,8 +3561,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "The crosstie. It clips onto the spine and holds the two rails at the right gauge. The Legacy Kit uses 281 of them.",
-    "fr": "La traverse. Elle se clipse sur la spine et tient les deux rails au bon écartement. Le Legacy Kit en utilise 281."
+    "en": "The crosstie. It clips onto the spine and holds the two rails at the right gauge. The manual of the Legacy Kit counts about 285 of them.",
+    "fr": "La traverse. Elle se clipse sur la spine et tient les deux rails au bon écartement. Le manuel du Legacy Kit en compte environ 285."
    },
    "place": {
     "en": "All along the spine, one after the other.",
@@ -3591,8 +3591,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Crosstie with a clamp in place of the plain clip. Step 7 of the manual uses 20 of them to connect the spine to the structure.",
-    "fr": "Traverse avec une pince à la place du simple clip. L'étape 7 du manuel en utilise 20 pour relier la spine à la structure."
+    "en": "Crosstie with a clamp in place of the plain clip. Chapter 8 of the manual uses 20 of them to connect the spine to the structure.",
+    "fr": "Traverse avec une pince à la place du simple clip. Le chapitre 8 du manuel en utilise 20 pour relier la spine à la structure."
    },
    "place": {
     "en": "On the spine, at each point where the structure holds the track.",
@@ -3621,12 +3621,12 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "The bridge of the Legacy Kit: a short rigid piece of track. Step 9 of the manual uses 1.",
-    "fr": "Le pont du Legacy Kit : un court tronçon de voie rigide. L'étape 9 du manuel en utilise 1."
+    "en": "The bridge of the Legacy Kit: a short rigid piece of track. Chapter 10 of the manual uses 1.",
+    "fr": "Le pont du Legacy Kit : un court tronçon de voie rigide. Le chapitre 10 du manuel en utilise 1."
    },
    "place": {
-    "en": "At the end of the final curve, next to the lift unit. Plate 32 of the manual shows it there.",
-    "fr": "Au bout de la courbe finale, à côté du bloc du lift. La planche 32 du manuel le montre à cet endroit."
+    "en": "At the end of the final curve, next to the lift unit. Plate 36 of the manual shows it there.",
+    "fr": "Au bout de la courbe finale, à côté du bloc du lift. La planche 36 du manuel le montre à cet endroit."
    },
    "notes": [
     {
@@ -3662,8 +3662,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "The friction brake of the kit: a straight channel that slows the train. Step 5 of the manual installs one.",
-    "fr": "Le frein à friction du kit : un canal droit qui ralentit le train. L'étape 5 du manuel en installe un."
+    "en": "The friction brake of the kit: a straight channel that slows the train. Chapter 6 of the manual installs one.",
+    "fr": "Le frein à friction du kit : un canal droit qui ralentit le train. Le chapitre 6 du manuel en installe un."
    },
    "place": {
     "en": "On the brake run, before the final curve.",
@@ -3692,8 +3692,8 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "Small block with a roller, listed with the lift segments in step 1 of the manual. Its exact function is not written.",
-    "fr": "Petit bloc avec un galet, listé avec les segments de lift à l'étape 1 du manuel. Sa fonction exacte n'est pas écrite."
+    "en": "Small block with a roller, listed with the lift segments in chapter 2 of the manual. Its exact function is not written.",
+    "fr": "Petit bloc avec un galet, listé avec les segments de lift au chapitre 2 du manuel. Sa fonction exacte n'est pas écrite."
    },
    "place": {
     "en": "On the lift.",
@@ -3722,8 +3722,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Bracket that carries the catwalk. The manual uses 2 for the brake-run catwalk and 38 for the lift catwalk.",
-    "fr": "Console qui porte la passerelle. Le manuel en utilise 2 pour la passerelle de freinage et 38 pour celle du lift."
+    "en": "Bracket that carries the catwalk. The manual uses 2 for the brake-run catwalk and 7 for the lift catwalk.",
+    "fr": "Console qui porte la passerelle. Le manuel en utilise 2 pour la passerelle de freinage et 7 pour celle du lift."
    },
    "place": {
     "en": "Screwed to the side of the lift or of the brake run with M2 screws.",
@@ -4163,8 +4163,8 @@
     "fr": "Le kit de référence de la Legacy Series : 610 pièces, un lift de deux segments droits, un Immelmann, un corkscrew, une hélice à plat, une zone de freinage et une courbe finale."
    },
    "place": {
-    "en": "A complete layout on its own. Its manual is on this site, step by step.",
-    "fr": "Un circuit complet à lui seul. Son manuel est sur ce site, étape par étape."
+    "en": "A complete layout on its own. Its manual is on this site, chapter by chapter.",
+    "fr": "Un circuit complet à lui seul. Son manuel est sur ce site, chapitre par chapitre."
    },
    "notes": [
     {
@@ -5357,10 +5357,19 @@
   {
    "n": 1,
    "title": {
-    "en": "Assembling the lift",
+    "en": "Fundamentals",
+    "fr": "Les bases"
+   },
+   "pages": "6–8",
+   "parts": []
+  },
+  {
+   "n": 2,
+   "title": {
+    "en": "Lift assembly",
     "fr": "Monter le lift"
    },
-   "pages": "6–11",
+   "pages": "10–15",
    "parts": [
     {
      "qty": 1,
@@ -5371,7 +5380,7 @@
      "part": "legacy-joint-d"
     },
     {
-     "qty": 20,
+     "qty": 28,
      "part": "legacy-joint-a"
     },
     {
@@ -5379,7 +5388,7 @@
      "part": "legacy-joint-b"
     },
     {
-     "qty": 16,
+     "qty": 6,
      "part": "legacy-joint-c"
     },
     {
@@ -5387,7 +5396,7 @@
      "part": "legacy-joint-e"
     },
     {
-     "qty": 6,
+     "qty": 7,
      "part": "legacy-fundament"
     },
     {
@@ -5415,7 +5424,7 @@
      "part": "legacy-feet-c"
     },
     {
-     "qty": 2,
+     "qty": 4,
      "part": "legacy-support-beams",
      "label": "Support-A"
     },
@@ -5460,7 +5469,7 @@
      "part": "legacy-lift-top"
     },
     {
-     "qty": 48,
+     "qty": 24,
      "part": "legacy-m2-screws",
      "label": "M2x4",
      "pic": "m2"
@@ -5468,12 +5477,12 @@
    ]
   },
   {
-   "n": 2,
+   "n": 3,
    "title": {
-    "en": "Constructing the Immelmann",
+    "en": "Immelmann construction",
     "fr": "Construire l'Immelmann"
    },
-   "pages": "12–15",
+   "pages": "16–19",
    "parts": [
     {
      "qty": 20,
@@ -5488,11 +5497,11 @@
      "part": "legacy-joint-c"
     },
     {
-     "qty": 8,
+     "qty": 6,
      "part": "legacy-fundament"
     },
     {
-     "qty": 1,
+     "qty": 3,
      "part": "legacy-support-beams",
      "label": "Support-A"
     },
@@ -5502,7 +5511,7 @@
      "label": "Support-B"
     },
     {
-     "qty": 4,
+     "qty": 3,
      "part": "legacy-support-beams",
      "label": "Support-C"
     },
@@ -5516,11 +5525,11 @@
      "part": "legacy-platform-a"
     },
     {
-     "qty": 6,
+     "qty": 2,
      "part": "legacy-platform-b"
     },
     {
-     "qty": 2,
+     "qty": 1,
      "part": "legacy-platform-c"
     },
     {
@@ -5530,10 +5539,6 @@
     {
      "qty": 2,
      "part": "legacy-feet-b"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-feet-c"
     },
     {
      "qty": 1,
@@ -5550,12 +5555,12 @@
    ]
   },
   {
-   "n": 3,
+   "n": 4,
    "title": {
-    "en": "Building the corkscrew inversion",
+    "en": "Corkscrew inversion construction",
     "fr": "Construire le corkscrew"
    },
-   "pages": "16–17",
+   "pages": "20–21",
    "parts": [
     {
      "qty": 18,
@@ -5608,12 +5613,12 @@
    ]
   },
   {
-   "n": 4,
+   "n": 5,
    "title": {
-    "en": "Building the flat helix",
+    "en": "Flat helix construction",
     "fr": "Construire l'hélice à plat"
    },
-   "pages": "18–19",
+   "pages": "22–23",
    "parts": [
     {
      "qty": 10,
@@ -5664,12 +5669,12 @@
    ]
   },
   {
-   "n": 5,
+   "n": 6,
    "title": {
-    "en": "Building the brake run",
+    "en": "Brake run construction",
     "fr": "Construire la zone de freinage"
    },
-   "pages": "20–23",
+   "pages": "24–27",
    "parts": [
     {
      "qty": 23,
@@ -5684,11 +5689,11 @@
      "part": "legacy-joint-c"
     },
     {
-     "qty": 4,
+     "qty": 1,
      "part": "legacy-track-b"
     },
     {
-     "qty": 10,
+     "qty": 6,
      "part": "legacy-fundament"
     },
     {
@@ -5720,7 +5725,7 @@
      "part": "legacy-platform-b"
     },
     {
-     "qty": 8,
+     "qty": 4,
      "part": "legacy-feet-a"
     },
     {
@@ -5734,12 +5739,12 @@
    ]
   },
   {
-   "n": 6,
+   "n": 7,
    "title": {
-    "en": "Building the final curve",
+    "en": "Final curve construction",
     "fr": "Construire la courbe finale"
    },
-   "pages": "24–25",
+   "pages": "28–29",
    "parts": [
     {
      "qty": 4,
@@ -5773,12 +5778,12 @@
    ]
   },
   {
-   "n": 7,
+   "n": 8,
    "title": {
-    "en": "Connecting the track spine",
+    "en": "Track spine connection",
     "fr": "Raccorder la spine de la voie"
    },
-   "pages": "26–27",
+   "pages": "30–31",
    "parts": [
     {
      "qty": 20,
@@ -5792,24 +5797,24 @@
    ]
   },
   {
-   "n": 8,
+   "n": 9,
    "title": {
-    "en": "Track spine adjustment at the brake run",
-    "fr": "Ajuster la spine à la zone de freinage"
+    "en": "Track spine adjustment",
+    "fr": "Ajuster la spine"
    },
-   "pages": "28–29",
+   "pages": "32–33",
    "parts": []
   },
   {
-   "n": 9,
+   "n": 10,
    "title": {
-    "en": "Building the track",
-    "fr": "Construire la voie"
+    "en": "Track assembly",
+    "fr": "Monter la voie"
    },
-   "pages": "30–32",
+   "pages": "34–36",
    "parts": [
     {
-     "qty": 281,
+     "qty": 285,
      "part": "legacy-track-a"
     },
     {
@@ -5819,12 +5824,12 @@
    ]
   },
   {
-   "n": 10,
+   "n": 11,
    "title": {
-    "en": "Install the brake run catwalk",
+    "en": "Brake run catwalk installation",
     "fr": "Installer la passerelle de freinage"
    },
-   "pages": "33",
+   "pages": "37",
    "parts": [
     {
      "qty": 2,
@@ -5838,12 +5843,12 @@
    ]
   },
   {
-   "n": 11,
+   "n": 12,
    "title": {
-    "en": "Install the rails",
+    "en": "Rail installation",
     "fr": "Installer les rails"
    },
-   "pages": "34–35",
+   "pages": "38–39",
    "parts": [
     {
      "qty": 2,
@@ -5853,12 +5858,12 @@
    ]
   },
   {
-   "n": 12,
+   "n": 13,
    "title": {
-    "en": "Build and install the chain",
+    "en": "Chain assembly & installation",
     "fr": "Monter et installer la chaîne"
    },
-   "pages": "36–37",
+   "pages": "40–41",
    "parts": [
     {
      "qty": 45,
@@ -5873,15 +5878,15 @@
    ]
   },
   {
-   "n": 13,
+   "n": 14,
    "title": {
-    "en": "Install the lift hill catwalk",
+    "en": "Lift hill catwalk installation",
     "fr": "Installer la passerelle du lift"
    },
-   "pages": "38–39",
+   "pages": "42–43",
    "parts": [
     {
-     "qty": 38,
+     "qty": 7,
      "part": "legacy-catwalk-bracket"
     },
     {
@@ -5895,14 +5900,23 @@
      "pic": "m2"
     },
     {
-     "qty": 56,
+     "qty": 28,
      "part": "legacy-m2-screws",
      "label": "M2x5"
     }
    ]
+  },
+  {
+   "n": 15,
+   "title": {
+    "en": "Wheel assembly guide",
+    "fr": "Monter les roues du train"
+   },
+   "pages": "44–45",
+   "parts": []
   }
  ],
- "legacyKitStepTotal": 999,
+ "legacyKitStepTotal": 902,
  "timeline": [
   {
    "date": "2022-05-31",

@@ -31,7 +31,7 @@ The parts of the lift, each with its sheet in the catalogue:
 - a small block with a roller, listed with the lift segments in the manual: [Lift-Segment-E](part:legacy-lift-top);
 - the optional catwalk: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-Fitting the chain is [step 12 of the manual](/legacy/manual#12-build-and-install-the-chain).
+Fitting the chain is [chapter 13 of the manual](/legacy/manual#13-chain-assembly-installation).
 
 ## Compatibility and variants
 

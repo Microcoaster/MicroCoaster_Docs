@@ -26,7 +26,7 @@ Each tip says where it comes from: the team, or owners on the MicroCoaster Disco
 
 **Trimming.** From the team. Expect to trim: in a roll or a loop one rail is shorter than the other. Keep the offcuts.
 
-![Plate 35: both rails cut at the same place with a blade](manual:legacy/35)
+![Plate 39: both rails cut at the same place with a blade](manual:legacy/39)
 
 **Crossties.** From the team. Every Track-A must sit balanced, and the clips well aligned with the rails. The banking decides everything.
 
@@ -50,7 +50,7 @@ From the team. Slide a flexible rod into the hollow of both ends and glue it. A 
 
 From the team. The fences are glued with super glue, one drop of about 1 mm per post.
 
-![Plate 33: one drop of super glue at the foot of each fence post](manual:legacy/33)
+![Plate 37: one drop of super glue at the foot of each fence post](manual:legacy/37)
 
 ## While you test
 

@@ -49,13 +49,11 @@ The Legacy shop renamed several parts. The Founders Edition shop and the source 
 
 The three lift segments are not matched with those of the Founders Edition in this table.
 
-## The index of the manual
+## The index of the earlier manual
 
-The last plate of the Legacy Kit manual draws the parts of the box with their quantities, without their names. The brackets and links of the lift catwalk are not on it. It is the only plate that counts the chain: 45 links with a hook and 150 flat links.
+An earlier edition of the Legacy Kit manual, in thirteen steps, ended with an index. Its last plate drew the parts of the box with their quantities, without their names. The brackets and links of the lift catwalk were not on it. It was the only plate that counted the chain: 45 links with a hook and 150 flat links. The official manual, in fifteen chapters, has no index.
 
-![Plate 43: the index of the Legacy Kit, with the quantity of each part](manual:legacy/43)
-
-The part list of each step, with names and pictures, is on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Some quantities of the index differ from those of the step boxes: the index counts 105 Joint-A and 35 Fundament, the steps 95 and 38.
+The part list of each chapter, with names and pictures, is on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Some quantities of that index differ from those of the chapter boxes: the index counted 105 Joint-A and 35 Fundament, the chapters 103 and 33.
 
 :::note 610 pieces
 The cover of the manual states 610 pieces. The manual does not say what the 610 counts.

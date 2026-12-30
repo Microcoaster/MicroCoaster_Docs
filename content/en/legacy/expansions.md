@@ -61,7 +61,7 @@ Page: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
 ::prices legacy-lift-catwalk
 
-It has a platform with fences for the top section, steps for the beginning of the slope, and long steps along the lift. Fitting it is [step 13 of the manual](/legacy/manual#13-install-the-lift-hill-catwalk).
+It has a platform with fences for the top section, steps for the beginning of the slope, and long steps along the lift. Fitting it is [chapter 14 of the manual](/legacy/manual#14-lift-hill-catwalk-installation).
 
 ## Track bundles
 

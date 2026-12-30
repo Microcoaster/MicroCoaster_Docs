@@ -40,7 +40,7 @@
     "go": {
       "parts": "Retrouvez une pièce à sa forme.",
       "manual_title": "Manuel du Legacy Kit",
-      "manual": "Les treize étapes, planche par planche.",
+      "manual": "Les quinze chapitres, planche par planche.",
       "troubleshooting": "Causes et solutions, par symptôme.",
       "support": "Casse, pièce manquante, garantie."
     }
@@ -63,7 +63,7 @@
     "help_text": "Le forum est l'endroit où les monteurs et l'équipe répondent. Cherchez-y d'abord : la plupart des problèmes ont déjà un sujet résolu.",
     "help_forum": "Poser la question sur le forum",
     "help_support": "Garantie et pièces détachées",
-    "hero_tag": "610 pièces · 13 étapes"
+    "hero_tag": "610 pièces · 15 chapitres"
   },
   "doc": {
     "updated": "Mis à jour le",
@@ -173,7 +173,7 @@
     "includes": "Contenu",
     "includes_src": "Liste telle qu'écrite sur la page officielle.",
     "usedin": "Utilisation",
-    "usedin_step": "Legacy Kit, étape",
+    "usedin_step": "Legacy Kit, chapitre",
     "twin": "Même forme dans l'autre édition",
     "twin_note": "Les deux éditions ont des voies différentes, et l'équipe déconseille de les mélanger. Une forme identique ne garantit pas que les pièces s'emboîtent.",
     "alias": "Nom dans les sources du manuel du Legacy Kit",
@@ -188,8 +188,8 @@
     "v_manual": "Dessin du manuel",
     "zoom": "Agrandir",
     "credit": "Image : MicroCoaster",
-    "steps": "Composition, étape par étape",
-    "steps_note": "Compté d'après les cases « Required Components » du manuel. L'étape 12 n'a pas de case : ses maillons de chaîne sont les deux quantités de l'index de la page 43. Pour plusieurs pièces, cet index donne des totaux différents de la somme des cases. L'étape 8 règle seulement la spine : le manuel n'y liste aucune pièce. L'étape 13 pose la passerelle du lift, vendue à part des kits.",
+    "steps": "Composition, chapitre par chapitre",
+    "steps_note": "Compté d'après les cases « Required Components » du manuel officiel, chapitre par chapitre. La case du chapitre 10 donne les traverses à environ 285. Le chapitre 13 n'a pas de case : ses maillons de chaîne sont les deux quantités de l'index d'une édition antérieure du manuel, et cet index donne pour plusieurs pièces des totaux différents de la somme des cases. Les chapitres 1, 9 et 15 n'ont pas de case et ne sont pas listés. Le chapitre 14 pose la passerelle du lift, vendue à part des kits.",
     "sources": "Sources",
     "src_shop": "Page produit officielle",
     "src_manual": "Manuel du Legacy Kit, référence 140325",

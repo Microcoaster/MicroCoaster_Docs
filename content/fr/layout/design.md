@@ -46,7 +46,7 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 
 ## La vitesse
 
-**Un looping prend trop de vitesse.** Affinez sa forme pour qu'il ressemble plutôt à un très grand corkscrew. Ajouter un wagon n'est pas la solution.
+**Un looping prend trop de vitesse.** Affinez sa forme pour qu'il ressemble plutôt à un très grand corkscrew. Ajouter un wagon n'est pas la solution. Le guide officiel montre comment il en construit un : [Construire un looping](/layout/looping).
 
 **Le train s'arrête dans un corkscrew.** Cherchez une pièce mal clipsée qui accroche le rail. La vrille est peut-être aussi trop serrée : refaites-la.
 
@@ -59,6 +59,4 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 - La [Length Expansion](/legacy/expansions#length-expansion) correspond à peu près à ce que demande un corkscrew.
 - Interrogée sur une très grande construction montrée sur le forum, l'équipe a répondu qu'il faudrait plus de supports, quatre segments de lift en plus et plus de voie que n'en a le kit.
 - Partagez votre circuit et demandez conseil dans le [forum Circuits](forum:f/circuits).
-
-![Planche 40 : d'autres circuits montrés à la fin du manuel](manual:legacy/40)
 

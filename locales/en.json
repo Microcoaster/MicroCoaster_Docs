@@ -40,7 +40,7 @@
     "go": {
       "parts": "Find a part by its shape.",
       "manual_title": "Legacy Kit manual",
-      "manual": "The thirteen steps, plate by plate.",
+      "manual": "The fifteen chapters, plate by plate.",
       "troubleshooting": "Causes and fixes, by symptom.",
       "support": "Broken or missing part, warranty."
     }
@@ -63,7 +63,7 @@
     "help_text": "The forum is where builders and the team answer. Search it first: most problems already have a solved thread.",
     "help_forum": "Ask on the forum",
     "help_support": "Warranty and spare parts",
-    "hero_tag": "610 pieces · 13 steps"
+    "hero_tag": "610 pieces · 15 chapters"
   },
   "doc": {
     "updated": "Updated",
@@ -173,7 +173,7 @@
     "includes": "What is in the box",
     "includes_src": "List as written on the official page.",
     "usedin": "Where it is used",
-    "usedin_step": "Legacy Kit, step",
+    "usedin_step": "Legacy Kit, chapter",
     "twin": "Same shape in the other edition",
     "twin_note": "The two editions use different tracks, and the team does not recommend mixing them. A matching shape is not a promise that the parts fit together.",
     "alias": "Name in the Legacy Kit manual sources",
@@ -188,8 +188,8 @@
     "v_manual": "Manual drawing",
     "zoom": "Enlarge",
     "credit": "Image: MicroCoaster",
-    "steps": "Composition, step by step",
-    "steps_note": "Counted from the Required Components boxes of the manual. Step 12 has no box: its chain links are the two quantities of the index on page 43. For several parts that index gives totals that differ from the sum of the boxes. Step 8 only adjusts the spine: the manual lists no part for it. Step 13 fits the lift hill catwalk, which is sold separately from the kits.",
+    "steps": "Composition, chapter by chapter",
+    "steps_note": "Counted from the Required Components boxes of the official manual, chapter by chapter. The box of chapter 10 gives the crossties as about 285. Chapter 13 has no box: its chain links are the two quantities of the index of an earlier edition of the manual, and that index gives totals that differ from the sum of the boxes for several parts. Chapters 1, 9 and 15 have no box and are not listed. Chapter 14 fits the lift hill catwalk, which is sold separately from the kits.",
     "sources": "Sources",
     "src_shop": "Official product page",
     "src_manual": "Legacy Kit manual, reference 140325",

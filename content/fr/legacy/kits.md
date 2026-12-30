@@ -38,7 +38,7 @@ Le premier prix est le plus ancien retrouvé, le dernier prix est le dernier aff
 
 Le plus petit kit, à 299 € : un mètre de voie et un lift tourné à la main. Il a été annoncé sous le nom Legacy-Lite le 1er avril 2025, présenté le 12 avril et retiré le 23 octobre 2025.
 
-Fiche : [Starter Kit Lite](part:kit-starter-kit-lite).
+Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Starter Kit Lite](/legacy/lite-manual), référence 150325, 184 pièces sur sa couverture.
 
 ::gallery kit-starter-kit-lite 1,2 | Le circuit entier et la manivelle du lift, deux images tirées du Reel Instagram que Tom a publié le 15 avril 2025
 
@@ -48,7 +48,7 @@ Fiche : [Starter Kit Lite](part:kit-starter-kit-lite).
 
 Le kit d'entrée à lift motorisé : un circuit compact avec un lift d'un segment droit.
 
-Fiche : [Starter Kit](part:kit-starter-kit).
+Fiche : [Starter Kit](part:kit-starter-kit). Manuel : [manuel du Starter Kit](/legacy/starter-manual), référence 130325, 335 pièces sur sa couverture.
 
 ::gallery kit-starter-kit 1,2,5 | Le circuit entier, le train dans la première descente, et le bloc du lift avec son bouton et son interrupteur
 
@@ -66,7 +66,7 @@ La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas
 
 ::video legacy-unboxing
 
-Les pièces étape par étape : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Le montage : [le manuel](/legacy/manual).
+Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Le montage : [le manuel](/legacy/manual).
 
 ### Legacy Plus Kit
 

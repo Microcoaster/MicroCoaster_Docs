@@ -38,7 +38,7 @@ The first price is the oldest one found, the last price is the last one shown on
 
 The smallest kit, at €299: one metre of track and a lift turned by hand. It was teased as Legacy-Lite on 1 April 2025, revealed on 12 April and withdrawn on 23 October 2025.
 
-Page: [Starter Kit Lite](part:kit-starter-kit-lite).
+Page: [Starter Kit Lite](part:kit-starter-kit-lite). Manual: [Starter Kit Lite manual](/legacy/lite-manual), reference 150325, 184 pieces on its cover.
 
 ::gallery kit-starter-kit-lite 1,2 | The whole layout and the hand crank of the lift, two frames from the reel Tom posted on 15 April 2025
 
@@ -48,7 +48,7 @@ Page: [Starter Kit Lite](part:kit-starter-kit-lite).
 
 The entry kit with a motorised lift: a compact layout with a lift of one straight segment.
 
-Page: [Starter Kit](part:kit-starter-kit).
+Page: [Starter Kit](part:kit-starter-kit). Manual: [Starter Kit manual](/legacy/starter-manual), reference 130325, 335 pieces on its cover.
 
 ::gallery kit-starter-kit 1,2,5 | The whole layout, the train on the first drop, and the lift unit with its knob and its switch
 
@@ -66,7 +66,7 @@ The brake run catwalk is in the box. The catwalk of the lift hill is not in the 
 
 ::video legacy-unboxing
 
-Parts step by step: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Assembly: [the manual](/legacy/manual).
+Parts chapter by chapter: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Assembly: [the manual](/legacy/manual).
 
 ### Legacy Plus Kit
 

@@ -26,10 +26,10 @@ It is purely mechanical. It has no motor and no sensor.
 
 The parts, each with its sheet in the catalogue:
 
-- the segment installed in step 5 of the Legacy Kit manual: [Brake-Run segment](part:legacy-brake-run-segment);
+- the segment installed in chapter 6 of the Legacy Kit manual: [Brake-Run segment](part:legacy-brake-run-segment);
 - the add-on sold on its own, with its supports: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-The spine does not pass through the brake run. It is cut at its entrance: see [step 8 of the manual](/legacy/manual#8-track-spine-adjustment-at-the-brake-run).
+The spine does not pass through the brake run. It is cut at its entrance: see [chapter 9 of the manual](/legacy/manual#9-track-spine-adjustment).
 
 ## Compatibility and variants
 
@@ -65,4 +65,4 @@ For anything else, ask in the [Lift Hill & Launch Track forum](forum:f/propulsio
 
 - MicroCoaster forum, Lift Hill & Launch Track section: the principle of the brake, March 2025; the two setting screws and the announced version 2, October 2025; the 160 mm of track, March 2025.
 - Official shop, sheet of the Brake-Run Expansion: material, compatible kits, catwalk option.
-- Legacy Kit manual, steps 5 and 8: the segment and the cut of the spine.
+- Legacy Kit manual, chapters 6 and 9: the segment and the cut of the spine.

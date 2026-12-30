@@ -31,7 +31,7 @@ Les pièces du lift, chacune avec sa fiche dans le catalogue :
 - un petit bloc avec un galet, listé avec les segments du lift dans le manuel : [Lift-Segment-E](part:legacy-lift-top) ;
 - la passerelle en option : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-La pose de la chaîne est l'[étape 12 du manuel](/legacy/manual#12-monter-et-installer-la-chaine).
+La pose de la chaîne est le [chapitre 13 du manuel](/legacy/manual#13-monter-et-installer-la-chaine).
 
 ## Compatibilité et variantes
 

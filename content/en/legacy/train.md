@@ -4,7 +4,7 @@ nav: The train
 description: The Python coach of the Legacy Series. What it is made of, how it is sold, and what to do when a coach comes loose.
 forum: legacy
 photo: cat:legacy-python-coach-photo-1
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 ## What it is
@@ -14,6 +14,7 @@ The Legacy train is the Python coach, built for the V-Track system. It is fully 
 | | |
 | --- | --- |
 | Coaches | Three as standard. Sold with one, three, four or five |
+| Length | 120 mm for the three-coach train, according to the official guide |
 | Wheels | Stainless steel CNC wheels in 6 mm and 5 mm diameters. The shop gives two counts, see below |
 | Wheel assemblies | Injection moulded POM |
 | Front chassis | Two ball bearings |
@@ -24,7 +25,7 @@ The Legacy train is the Python coach, built for the V-Track system. It is fully 
 The running wheels are solid CNC cylinders, not ball bearings. A bearing does not turn freely under so little weight.
 
 :::note Two wheel counts on the shop
-The product text says both "24 precision-machined stainless steel wheels" and "6 mirror polished wheels per car". The official photos of the three-coach train turned over show four wheel assemblies: one under each coach and one on the front chassis. Four assemblies of six wheels would make the 24.
+The product text says both "24 precision-machined stainless steel wheels" and "6 mirror polished wheels per car". The official photos of the three-coach train turned over show four wheel assemblies: one under each coach and one on the front chassis. Four assemblies of six wheels would make the 24. The official guide "Rollercoaster Physics and Kinematics" confirms it: it counts 24 stainless steel wheels for the three-coach train, and two bearings in the front chassis, which it calls the Zero-Coach.
 :::
 
 ## How it is sold
@@ -52,7 +53,24 @@ What owners and the team have shared:
 - Hobby tweezers help with the small parts.
 - Put all the wheels in, snap the assembly shut, then press on the middle beam while you tighten the screws.
 
+## Care
+
+The official guide gives two rules.
+
+- **No lubricant.** Do not put oil or any other lubricant on the wheels or on the track. It collects dust, and the dust ends up clogging the mechanism.
+- **Blow the dust out.** The guide recommends an air gun on a compressor to blow the dust out of the wheels. Regular cleaning keeps the speed.
+
+![Plate 7 of the guide: the three-coach train at full size, and the advice on wheels, lubrication and cleaning](manual:guide/07)
+
 ## When something is wrong
+
+### The train loses speed over time
+
+The guide calls this a well known problem of model coasters, and gives three causes.
+
+1. **Dust.** It settles in the joints, the wheels and the bearings. Clean the model from time to time, as described in [Care](#care).
+2. **Not enough supports.** A track that is not held well enough changes the speed of the train over time. The rule of thumb of the guide is one support every 15 cm.
+3. **Bearings that do not turn freely.** Take the train off the track and check that the front chassis rolls freely.
 
 ### A piece will not stay on
 

@@ -4,7 +4,7 @@ nav: Le train
 description: Le Python coach de la Legacy Series. De quoi il est fait, comment il est vendu, et que faire quand un wagon se détache.
 forum: legacy
 photo: cat:legacy-python-coach-photo-1
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 ## Ce que c'est
@@ -14,6 +14,7 @@ Le train Legacy est le Python coach, construit pour le système V-Track. Il est 
 | | |
 | --- | --- |
 | Wagons | Trois en standard. Vendu avec un, trois, quatre ou cinq |
+| Longueur | 120 mm pour le train de trois wagons, selon le guide officiel |
 | Roues | Roues CNC en acier inoxydable, en diamètres de 6 mm et 5 mm. La boutique donne deux décomptes, voir plus bas |
 | Ensembles de roues | POM moulé par injection |
 | Châssis avant | Deux roulements à billes |
@@ -24,7 +25,7 @@ Le train Legacy est le Python coach, construit pour le système V-Track. Il est 
 Les roues de roulement sont des cylindres CNC pleins, pas des roulements à billes. Un roulement ne tourne pas librement sous un poids aussi faible.
 
 :::note Deux décomptes de roues sur la boutique
-Le texte du produit dit à la fois « 24 roues en acier inoxydable usinées avec précision » et « 6 roues polies miroir par wagon ». Les photos officielles du train de trois wagons retourné montrent quatre ensembles de roues : un sous chaque wagon et un sur le châssis avant. Quatre ensembles de six roues feraient les 24.
+Le texte du produit dit à la fois « 24 roues en acier inoxydable usinées avec précision » et « 6 roues polies miroir par wagon ». Les photos officielles du train de trois wagons retourné montrent quatre ensembles de roues : un sous chaque wagon et un sur le châssis avant. Quatre ensembles de six roues feraient les 24. Le guide officiel « Rollercoaster Physics and Kinematics » le confirme : il compte 24 roues en acier inoxydable pour le train de trois wagons, et deux roulements dans le châssis avant, qu'il appelle le Zero-Coach.
 :::
 
 ## Comment il est vendu
@@ -52,7 +53,24 @@ Ce que les propriétaires et l'équipe ont partagé :
 - Des brucelles (pince fine de modélisme) aident avec les petites pièces.
 - Mettez toutes les roues en place, clipsez l'ensemble, puis appuyez sur la poutre centrale pendant que vous serrez les vis.
 
+## Entretien
+
+Le guide officiel donne deux règles.
+
+- **Pas de lubrifiant.** Ne mettez ni huile ni aucun autre lubrifiant sur les roues ou sur la voie. Il retient la poussière, et la poussière finit par encrasser le mécanisme.
+- **Soufflez la poussière.** Le guide recommande une soufflette branchée sur un compresseur pour chasser la poussière des roues. Un nettoyage régulier conserve la vitesse.
+
+![Planche 7 du guide : le train de trois wagons en taille réelle, et les conseils sur les roues, la lubrification et le nettoyage](manual:guide/07)
+
 ## En cas de problème
+
+### Le train perd de la vitesse avec le temps
+
+Le guide parle d'un problème bien connu des coasters miniatures, et donne trois causes.
+
+1. **La poussière.** Elle se dépose dans les articulations, les roues et les roulements. Nettoyez le modèle de temps en temps, comme décrit dans [Entretien](#entretien).
+2. **Pas assez de supports.** Une voie qui n'est pas assez tenue modifie la vitesse du train avec le temps. La règle approximative du guide est un support tous les 15 cm.
+3. **Des roulements qui ne tournent pas librement.** Retirez le train de la voie et vérifiez que le châssis avant roule librement.
 
 ### Une pièce ne tient pas en place
 

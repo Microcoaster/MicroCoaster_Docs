@@ -49,13 +49,11 @@ La boutique Legacy a renommé plusieurs pièces. La boutique Founders Edition et
 
 Les trois segments de lift ne sont pas mis en correspondance avec ceux de la Founders Edition dans ce tableau.
 
-## L'index du manuel
+## L'index de l'ancien manuel
 
-La dernière planche du manuel du Legacy Kit dessine les pièces de la boîte avec leurs quantités, sans leurs noms. Les consoles et les liens de la passerelle du lift n'y figurent pas. C'est la seule planche qui compte la chaîne : 45 maillons à crochet et 150 maillons plats.
+Une édition antérieure du manuel du Legacy Kit, en treize étapes, se terminait par un index. Sa dernière planche dessinait les pièces de la boîte avec leurs quantités, sans leurs noms. Les consoles et les liens de la passerelle du lift n'y figuraient pas. C'était la seule planche qui comptait la chaîne : 45 maillons à crochet et 150 maillons plats. Le manuel officiel, en quinze chapitres, n'a pas d'index.
 
-![Planche 43 : l'index du Legacy Kit, avec la quantité de chaque pièce](manual:legacy/43)
-
-La liste des pièces de chaque étape, avec noms et images, est sur la [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Certaines quantités de l'index diffèrent de celles des cases des étapes : l'index compte 105 Joint-A et 35 Fundament, les étapes 95 et 38.
+La liste des pièces de chaque chapitre, avec noms et images, est sur la [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Certaines quantités de cet index diffèrent de celles des cases des chapitres : l'index comptait 105 Joint-A et 35 Fundament, les chapitres 103 et 33.
 
 :::note 610 pièces
 La couverture du manuel annonce 610 pièces. Le manuel ne dit pas ce que les 610 comptent.
