@@ -5,7 +5,7 @@ description: What each Legacy Series kit contains, how much track you get, the s
 forum: legacy
 status: paused
 photo: kit
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 :::note Availability
@@ -28,7 +28,7 @@ Everything is modular: every part of a kit can be reused in a layout of your own
 
 ## The kits
 
-Four kits were sold in the Legacy Series, from the smallest to the largest. Each name opens its sheet, with its photos, its price history and its sources.
+Four kits were sold in the Legacy Series, from the smallest to the largest. Each name opens its sheet, with its photos, its price history and its sources. The manuals of these kits and the order in which to read them are presented in [The manuals and the guide](/start/manuals).
 
 ::kits
 
@@ -66,7 +66,7 @@ The brake run catwalk is in the box. The catwalk of the lift hill is not in the 
 
 ::video legacy-unboxing
 
-Parts chapter by chapter: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Assembly: [the manual](/legacy/manual).
+Parts chapter by chapter: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Assembly: [Legacy Kit manual](/legacy/manual), after [System fundamentals](/legacy/basics).
 
 ### Legacy Plus Kit
 

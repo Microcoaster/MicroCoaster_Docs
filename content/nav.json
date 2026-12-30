@@ -1,8 +1,8 @@
 [
   { "id": "start", "icon": "book-open", "title": { "en": "Start here", "fr": "Pour commencer" },
-    "pages": ["start/generations", "start/before-you-build"] },
+    "pages": ["start/manuals", "start/generations", "start/before-you-build", "start/glossary", "start/index"] },
   { "id": "legacy", "icon": "coaster", "title": { "en": "Legacy Series", "fr": "Legacy Series" },
-    "pages": ["legacy/kits", "legacy/manual", "legacy/starter-manual", "legacy/lite-manual", "legacy/parts", "legacy/train", "legacy/expansions", "legacy/tips"] },
+    "pages": ["legacy/kits", "legacy/basics", "legacy/manual", "legacy/starter-manual", "legacy/lite-manual", "legacy/chain", "legacy/train", "legacy/parts", "legacy/expansions", "legacy/tips"] },
   { "id": "founders", "icon": "award", "title": { "en": "Founders Edition", "fr": "Founders Edition" },
     "pages": ["founders/overview"] },
   { "id": "zephyr", "icon": "wind", "title": { "en": "Zephyr", "fr": "Zephyr" },

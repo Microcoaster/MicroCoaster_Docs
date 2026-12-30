@@ -4,16 +4,16 @@ nav: Pièces et pièces détachées
 description: Chaque pièce Legacy avec son image, son rôle, sa place et son prix actuel. Retrouvez la pièce que vous avez en main, puis ouvrez sa fiche.
 forum: legacy
 photo: parts
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
-Chaque pièce ci-dessous ouvre une fiche avec ses images officielles, son rôle, son prix et les kits et extensions qui la contiennent. Pour chercher par la forme dans les deux éditions, passez par l'[index visuel](/parts).
+Chaque pièce ci-dessous ouvre une fiche avec ses images officielles, son rôle, son prix et les kits et extensions qui la contiennent. Pour chercher par la forme dans les deux éditions, passez par l'[index visuel](/parts). Les mots employés ici sont définis dans le [Glossaire](/start/glossary).
 
 Les prix sont en euros, relevés sur la boutique officielle le 27 décembre 2026. La boutique fait foi et le stock change souvent.
 
 ## La structure
 
-La structure est faite de tubes, de joints enfoncés dedans, et de boulons M3 qui tiennent deux joints ensemble.
+La structure est faite de tubes, de joints enfoncés dedans, et de boulons M3 qui tiennent deux joints ensemble. La façon dont ces pièces s'assemblent est expliquée dans [Les bases du système](/legacy/basics).
 
 ::grid legacy support,joint,fastener
 
@@ -37,7 +37,7 @@ Track-A est la traverse standard. Track-B et Track-C sont des traverses fixées 
 
 ## Le lift
 
-Les Lift-Segment A, B et C sont vendus chacun avec les maillons de chaîne qui correspondent à leur longueur. Le segment de freinage et le Lift-Segment-E ne sont pas vendus seuls et n'ont pas de chaîne. Le segment de freinage vient dans le Legacy Kit, le Legacy Plus Kit et la Brake-Run Expansion, le Lift-Segment-E seulement dans les kits. Voir [Le lift](/drive/lift-hill).
+Les Lift-Segment A, B et C sont vendus chacun avec les maillons de chaîne qui correspondent à leur longueur. Le segment de freinage et le Lift-Segment-E ne sont pas vendus seuls et n'ont pas de chaîne. Le segment de freinage vient dans le Legacy Kit, le Legacy Plus Kit et la Brake-Run Expansion, le Lift-Segment-E seulement dans les kits. Voir [Le lift](/drive/lift-hill), et [Monter et poser la chaîne](/legacy/chain) pour la chaîne.
 
 ::grid legacy lift,catwalk
 
@@ -51,7 +51,7 @@ Les trois segments de lift ne sont pas mis en correspondance avec ceux de la Fou
 
 ## L'index de l'ancien manuel
 
-Une édition antérieure du manuel du Legacy Kit, en treize étapes, se terminait par un index. Sa dernière planche dessinait les pièces de la boîte avec leurs quantités, sans leurs noms. Les consoles et les liens de la passerelle du lift n'y figuraient pas. C'était la seule planche qui comptait la chaîne : 45 maillons à crochet et 150 maillons plats. Le manuel officiel, en quinze chapitres, n'a pas d'index.
+Une édition antérieure du manuel du Legacy Kit, en treize étapes, se terminait par un index. Sa dernière planche dessinait les pièces de la boîte avec leurs quantités, sans leurs noms. Les consoles et les liens de la passerelle du lift n'y figuraient pas. C'était la seule planche qui comptait la chaîne : 45 maillons à crochet et 150 maillons plats. Le manuel officiel, en quinze chapitres, n'a pas d'index. Un second décompte des maillons est comparé à celui-ci dans [Combien de maillons](/legacy/chain#combien-de-maillons).
 
 La liste des pièces de chaque chapitre, avec noms et images, est sur la [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Certaines quantités de cet index diffèrent de celles des cases des chapitres : l'index comptait 105 Joint-A et 35 Fundament, les chapitres 103 et 33.
 

@@ -4,16 +4,16 @@ nav: Parts and spare parts
 description: Every Legacy part with its picture, what it does, where it goes and what it costs today. Find the part you hold in your hand, then open its sheet.
 forum: legacy
 photo: parts
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
-Each part below opens a sheet with its official images, its role, its price and the kits and expansions that contain it. To search by shape across both editions, use the [visual index](/parts).
+Each part below opens a sheet with its official images, its role, its price and the kits and expansions that contain it. To search by shape across both editions, use the [visual index](/parts). The words used here are defined in the [Glossary](/start/glossary).
 
 Prices are in euros, read on the official shop on 27 December 2026. The shop is the reference, and stock comes and goes.
 
 ## The structure
 
-The structure is made of tubes, joints pushed into them, and M3 bolts that hold two joints together.
+The structure is made of tubes, joints pushed into them, and M3 bolts that hold two joints together. How these parts go together is explained in [System fundamentals](/legacy/basics).
 
 ::grid legacy support,joint,fastener
 
@@ -37,7 +37,7 @@ Track-A is the standard crosstie. Track-B and Track-C are crossties fixed on a b
 
 ## The lift
 
-Lift-Segment A, B and C are each sold with the chain links that go with their length. The Brake-Run segment and the Lift-Segment-E are not sold alone and have no chain. The Brake-Run segment comes in the Legacy Kit, the Legacy Plus Kit and the Brake-Run Expansion, the Lift-Segment-E only in the kits. See [Lift hill](/drive/lift-hill).
+Lift-Segment A, B and C are each sold with the chain links that go with their length. The Brake-Run segment and the Lift-Segment-E are not sold alone and have no chain. The Brake-Run segment comes in the Legacy Kit, the Legacy Plus Kit and the Brake-Run Expansion, the Lift-Segment-E only in the kits. See [Lift hill](/drive/lift-hill), and [Assembling and fitting the chain](/legacy/chain) for the chain.
 
 ::grid legacy lift,catwalk
 
@@ -51,7 +51,7 @@ The three lift segments are not matched with those of the Founders Edition in th
 
 ## The index of the earlier manual
 
-An earlier edition of the Legacy Kit manual, in thirteen steps, ended with an index. Its last plate drew the parts of the box with their quantities, without their names. The brackets and links of the lift catwalk were not on it. It was the only plate that counted the chain: 45 links with a hook and 150 flat links. The official manual, in fifteen chapters, has no index.
+An earlier edition of the Legacy Kit manual, in thirteen steps, ended with an index. Its last plate drew the parts of the box with their quantities, without their names. The brackets and links of the lift catwalk were not on it. It was the only plate that counted the chain: 45 links with a hook and 150 flat links. The official manual, in fifteen chapters, has no index. A second count of the links is compared with this one in [How many links](/legacy/chain#how-many-links).
 
 The part list of each chapter, with names and pictures, is on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Some quantities of that index differ from those of the chapter boxes: the index counted 105 Joint-A and 35 Fundament, the chapters 103 and 33.
 

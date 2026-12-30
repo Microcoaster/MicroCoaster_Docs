@@ -3,7 +3,7 @@ title: Lift hill
 description: How the chain lift works and is powered, how many segments to use and at what angle, what to do when the chain jams or lets the train go.
 forum: propulsion
 photo: lifthill
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 ## How it works
@@ -31,7 +31,7 @@ The parts of the lift, each with its sheet in the catalogue:
 - a small block with a roller, listed with the lift segments in the manual: [Lift-Segment-E](part:legacy-lift-top);
 - the optional catwalk: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-Fitting the chain is [chapter 13 of the manual](/legacy/manual#13-chain-assembly-installation).
+Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/chain). The lift unit, its cell and its controls are shown in [The lift unit](/legacy/basics#the-lift-unit).
 
 ## Compatibility and variants
 
@@ -66,7 +66,7 @@ A potentiometer on the lift unit sets the speed of the chain, and more chain spe
 
 ### Adding a segment
 
-The chain has no tensioner, so the number of links must match the number of segments exactly. Each segment is sold with the links for its length.
+The chain has no tensioner, so the number of links must match the number of segments exactly. Each segment is sold with the links for its length. These links are counted in [How many links](/legacy/chain#how-many-links).
 
 ## Common problems
 

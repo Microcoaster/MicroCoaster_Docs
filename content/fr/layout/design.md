@@ -3,10 +3,10 @@ title: Concevoir un circuit
 description: De combien de voie vous disposez, quelle place il vous faut, et ce qui fait qu'un circuit roule : supports, mise en forme, inclinaison et vitesse.
 forum: circuits
 photo: cat:kit-legacy-kit-photo-1
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
-Montez d'abord le circuit du manuel. Il vous apprend comment les rails prennent forme et combien de vitesse coûte chaque élément. Puis démontez-le et dessinez le vôtre.
+Montez d'abord le circuit du manuel. Il vous apprend comment les rails prennent forme et combien de vitesse coûte chaque élément. Puis démontez-le et dessinez le vôtre. Les manuels sont présentés dans [Les manuels et le guide](/start/manuals). Les notions derrière ces conseils, forces, énergie et frottement, sont dans [La physique d'un coaster](/layout/physics).
 
 ## Combien de voie
 
@@ -32,7 +32,7 @@ Plus de détails dans [Lift](/drive/lift-hill).
 
 ## Les supports
 
-Mettez autant de supports que possible. Une voie qui fléchit ou qui bouge prend de l'énergie cinétique au train.
+Mettez autant de supports que possible. Une voie qui fléchit ou qui bouge prend de l'énergie cinétique au train. Les longueurs disponibles sont dans [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports).
 
 Un stall, où le train est suspendu la tête en bas à basse vitesse, demande plus de supports des deux côtés.
 

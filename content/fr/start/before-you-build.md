@@ -2,7 +2,7 @@
 title: Avant de monter
 description: Le temps, la place et les outils à prévoir avant d'ouvrir les sachets. Écrit pour la Legacy Series, l'essentiel vaut aussi pour un kit Founders.
 forum: entraide
-updated: 2026-12-27
+updated: 2026-12-30
 photo: workshop
 ---
 
@@ -51,8 +51,10 @@ Triez-les avant de commencer. Les segments du lift prennent les M2x4. Quand un p
 
 ## L'alimentation
 
-Le bloc du lift fonctionne avec un accu lithium 18650, 3,7 V, ou avec un câble USB-C. L'accu n'est pas fourni. Voir [Batteries et alimentation](/drive/batteries).
+Le bloc du lift fonctionne avec un accu lithium 18650, 3,7 V, ou avec un câble USB-C. L'accu n'est pas fourni. Voir [Batteries et alimentation](/drive/batteries). La planche du manuel qui montre l'accu et les commandes est expliquée dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
 
 ## Pendant le montage
 
 Faites rouler le train à la main dans chaque section dès qu'elle est terminée. Un problème trouvé sur un élément se règle en une minute. Le même problème trouvé sur le circuit terminé prend une soirée.
+
+Pour savoir quel manuel suivre et dans quel ordre lire les pages, partez de [Les manuels et le guide](/start/manuals).

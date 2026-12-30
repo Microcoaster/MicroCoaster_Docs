@@ -3,10 +3,10 @@ title: Assembly tips for the Legacy Series
 nav: Assembly tips
 description: What the team and the owners have learned on supports, rails, the spine and the chain, gathered in one place.
 forum: legacy
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
-Each tip says where it comes from: the team, or owners on the MicroCoaster Discord and forum.
+Each tip says where it comes from: the team, or owners on the MicroCoaster Discord and forum. These tips add to the manuals, presented in [The manuals and the guide](/start/manuals).
 
 ## Supports and joints
 
@@ -14,7 +14,7 @@ Each tip says where it comes from: the team, or owners on the MicroCoaster Disco
 
 **A joint is too loose.** From the team and from owners. Wrap a small piece of electrical tape around the male end. On the Founders Edition it was mostly the Joint-C that needed it, and the team sent new connectors when the tape was not enough. If a connector really does not hold, [open a ticket](/help/support).
 
-**One B missing, one C left over.** From the team. A beam is mislabelled in the printed manual: use the C.
+**One B missing, one C left over.** From the team. A beam is mislabelled in the printed manual: use the C. The letters and lengths are in [The five support lengths](/legacy/basics#the-five-support-lengths).
 
 ## Rails
 
@@ -40,7 +40,7 @@ From the team. Slide a flexible rod into the hollow of both ends and glue it. A 
 
 ## Chain
 
-**Opening links.** From owners. Use a very small flat screwdriver.
+**Opening links.** From owners. Use a very small flat screwdriver. Fitting the chain, step by step, is in [Assembling and fitting the chain](/legacy/chain).
 
 **Keep the lift together.** From owners. When you change layout, leave the lift assembled with its chain and only change the supports under it.
 

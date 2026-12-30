@@ -3,10 +3,10 @@ title: Designing a layout
 description: How much track you have, how much room you need, and what makes a layout run: supports, shaping, banking and speed.
 forum: circuits
 photo: cat:kit-legacy-kit-photo-1
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
-Build the layout of the manual first. It teaches how the rails take a shape and how much speed each element costs. Then take it apart and draw your own.
+Build the layout of the manual first. It teaches how the rails take a shape and how much speed each element costs. Then take it apart and draw your own. The manuals are presented in [The manuals and the guide](/start/manuals). The notions behind these tips, forces, energy and friction, are in [Coaster physics](/layout/physics).
 
 ## How much track
 
@@ -32,7 +32,7 @@ More in [Lift hill](/drive/lift-hill).
 
 ## Supports
 
-Put as many supports as you can. A track that flexes or moves takes kinetic energy from the train.
+Put as many supports as you can. A track that flexes or moves takes kinetic energy from the train. The lengths available are in [The five support lengths](/legacy/basics#the-five-support-lengths).
 
 A stall, where the train hangs upside down at low speed, needs more supports on both sides.
 

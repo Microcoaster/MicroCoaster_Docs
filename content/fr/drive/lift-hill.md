@@ -3,7 +3,7 @@ title: Lift
 description: Comment le lift à chaîne fonctionne et s'alimente, combien de segments utiliser et à quel angle, que faire quand la chaîne se bloque ou lâche le train.
 forum: propulsion
 photo: lifthill
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 ## Fonctionnement
@@ -31,7 +31,7 @@ Les pièces du lift, chacune avec sa fiche dans le catalogue :
 - un petit bloc avec un galet, listé avec les segments du lift dans le manuel : [Lift-Segment-E](part:legacy-lift-top) ;
 - la passerelle en option : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-La pose de la chaîne est le [chapitre 13 du manuel](/legacy/manual#13-monter-et-installer-la-chaine).
+La pose de la chaîne a sa page : [Monter et poser la chaîne](/legacy/chain). Le bloc du lift, son accu et ses commandes sont montrés dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
 
 ## Compatibilité et variantes
 
@@ -66,7 +66,7 @@ Un potentiomètre sur le bloc du lift règle la vitesse de la chaîne, et une ch
 
 ### Ajouter un segment
 
-La chaîne n'a pas de tendeur, le nombre de maillons doit donc correspondre exactement au nombre de segments. Chaque segment est vendu avec les maillons qui correspondent à sa longueur.
+La chaîne n'a pas de tendeur, le nombre de maillons doit donc correspondre exactement au nombre de segments. Chaque segment est vendu avec les maillons qui correspondent à sa longueur. Ces maillons sont comptés dans [Combien de maillons](/legacy/chain#combien-de-maillons).
 
 ## Problèmes courants
 

@@ -5,7 +5,7 @@ description: Ce que contient chaque kit Legacy Series, la longueur de voie, l'é
 forum: legacy
 status: paused
 photo: kit
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 :::note Disponibilité
@@ -28,7 +28,7 @@ Tout est modulaire : chaque pièce d'un kit peut être réutilisée dans un circ
 
 ## Les kits
 
-Quatre kits ont été vendus dans la Legacy Series, du plus petit au plus grand. Chaque nom ouvre sa fiche, avec ses photos, l'historique de ses prix et ses sources.
+Quatre kits ont été vendus dans la Legacy Series, du plus petit au plus grand. Chaque nom ouvre sa fiche, avec ses photos, l'historique de ses prix et ses sources. Les manuels de ces kits et l'ordre dans lequel les lire sont présentés dans [Les manuels et le guide](/start/manuals).
 
 ::kits
 
@@ -66,7 +66,7 @@ La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas
 
 ::video legacy-unboxing
 
-Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Le montage : [le manuel](/legacy/manual).
+Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Le montage : [Manuel du Legacy Kit](/legacy/manual), après [Les bases du système](/legacy/basics).
 
 ### Legacy Plus Kit
 

@@ -2,7 +2,7 @@
 title: Before you build
 description: Time, space and tools to plan before you open the bags. Written for the Legacy Series, most of it holds for a Founders kit too.
 forum: entraide
-updated: 2026-12-27
+updated: 2026-12-30
 photo: workshop
 ---
 
@@ -51,8 +51,10 @@ Sort them before you start. The lift segments take the M2x4. When an owner repor
 
 ## Power
 
-The lift unit runs on one 18650 lithium cell, 3.7 V, or on a USB-C cable. The cell is not included. See [Batteries and power](/drive/batteries).
+The lift unit runs on one 18650 lithium cell, 3.7 V, or on a USB-C cable. The cell is not included. See [Batteries and power](/drive/batteries). The plate of the manual that shows the cell and the controls is explained in [The lift unit](/legacy/basics#the-lift-unit).
 
 ## While you build
 
 Roll the train by hand through each section as soon as it is finished. A problem found on one element takes a minute to fix. The same problem found on the finished layout takes an evening.
+
+To know which manual to follow and in what order to read the pages, start from [The manuals and the guide](/start/manuals).
