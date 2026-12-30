@@ -9,7 +9,6 @@ const diagrams = require('./diagrams');
 const { typo } = require('./typo');
 
 // Dimensions des planches du manuel, relevées à la conversion.
-const MANUAL_STEPS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'manual-steps.json'), 'utf8'));
 const PLATES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'img', 'manual', 'manifest.json'), 'utf8'));
 
 /* Le contenu est écrit par l'équipe, pas par les visiteurs : le HTML y est
@@ -37,6 +36,7 @@ const PLATES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', '
    ::gallery id 1,4 | légende       images d'une fiche, légende facultative
    ::shots a b | alternative | légende   vues larges hors fiche, légende facultative
    ::diagram nom                    schéma légendé (src/diagrams.js)
+   ::scene kit 3 | légende          planche tirée d'une scène 3D (data/scenes/kit.json), avec le bouton « Voir en 3D »
 */
 
 const CALLOUTS = {
@@ -426,10 +426,29 @@ function directive(name, args, labels) {
       .join('')}</div>${credit(labels, caption)}`;
   }
   if (name === 'kitstep') {
-    // `::kitstep 3` : Legacy Kit. `::kitstep starter 3` : un autre manuel, listé dans data/manual-steps.json.
-    const [kit, n] = args.trim().split(/\s+/).length > 1 ? args.trim().split(/\s+/) : [null, args.trim()];
-    const step = (kit ? MANUAL_STEPS[kit] || [] : cat.legacyKitSteps).find((st) => String(st.n) === n);
+    // `::kitstep 3` : Legacy Kit. `::kitstep starter 3` : un autre kit, lu dans data/kits/<kit>.json.
+    const [kit, n] = args.trim().split(/\s+/).length > 1 ? args.trim().split(/\s+/) : ['legacy', args.trim()];
+    const step = ((cat.kits[kit] || {}).steps || []).find((st) => String(st.n) === n);
     return step ? partList(labels, step.parts) : '';
+  }
+  if (name === 'kitindex') {
+    // `::kitindex starter` : l'index des pièces d'un kit, calculé sur ses étapes. Il ne peut pas contredire les grilles.
+    const kit = cat.kits[args.trim()];
+    if (!kit) return '';
+    const rows = cat.kitIndex(kit);
+    const page = `${labels.prefix}/${kit.page}`;
+    const body = rows
+      .map((row, i) => {
+        const part = row.part ? cat.byId.get(row.part) : null;
+        const { label } = catalogue.about(row);
+        const title = catalogue.refs(label || (part ? part.name : ''));
+        const pic = part ? thumb(part, 56, label) : row.thumb && cat.byId.has(row.thumb) ? thumb(cat.byId.get(row.thumb), 56, label) : row.pic ? `<span class="pthumb"><img src="/img/parts/${esc(row.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : '<span class="pthumb pthumb-none"></span>';
+        const where = row.steps.map((n) => `<a href="${page}#${slugify(`${n}. ${pair(labels, kit.steps.find((s) => s.n === n).title)}`)}">${esc(n)}</a>`).join(', ');
+        return `<tr><td class="kindex-n">${i + 1}</td><td class="kindex-pic">${pic}</td><td>${part ? `<a href="${labels.prefix}/parts/${part.id}">${title}</a>` : title}</td><td class="kindex-q"><b>${esc(row.qty)}</b></td><td>${where}</td></tr>`;
+      })
+      .join('');
+    const head = labels.parts.index_head;
+    return `<div class="table-wrap"><table class="kindex"><thead><tr><th>${esc(head[0])}</th><th></th><th>${esc(head[1])}</th><th>${esc(head[2])}</th><th>${esc(head[3])}</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td></td><td></td><td>${esc(head[4])}</td><td class="kindex-q"><b>${cat.kitTotal(kit)}</b></td><td></td></tr></tfoot></table></div>`;
   }
   if (name === 'sheet') return cat.byId.has(args.trim()) ? `<p class="pgo-line">${sheetLink(labels, args.trim())}</p>` : '';
   if (name === 'kits') return kitsTable(labels);
@@ -476,6 +495,30 @@ function directive(name, args, labels) {
       ? `<strong>${esc(pair(labels, meta.title))}</strong><span>${esc(labels.parts.video_by)} ${esc(typo(labels.lang, catalogue.when(labels.lang, meta.date)))}</span><a href="${esc(meta.url)}" rel="noopener">${esc(labels.parts.video_source)}${icon('arrow-up-right')}</a>`
       : esc(labels.parts.video_credit);
     return `<figure class="pvideo"><video controls playsinline preload="metadata"${poster}${meta ? ` aria-label="${esc(pair(labels, meta.title))}"` : ''}><source src="/video/${file}.mp4" type="video/mp4"></video><figcaption>${caption}</figcaption></figure>`;
+  }
+  if (name === 'scene') {
+    // `::scene lite 3 | légende` : une planche de montage faite en 3D. L'image fixe (assets/img/manual/lite3d/03) s'agrandit
+    // au clic comme une planche du manuel ; le bouton, que assets/js/scene.js fait apparaître, la remplace par la scène.
+    const [target = '', caption = ''] = args.split('|').map((x) => x.trim());
+    const [kit = '', n = ''] = target.split(/\s+/);
+    const key = `${kit}3d/${n.padStart(2, '0')}`;
+    if (!/^[a-z0-9-]+$/.test(kit) || !/^\d+$/.test(n) || !PLATES[key]) return '';
+    const fr = labels.lang === 'fr';
+    const base = `/img/manual/${key}`;
+    const [pw, ph] = PLATES[key];
+    const alt = esc(caption);
+    const tool = (action, name, label) => `<button type="button" data-scene-do="${action}" aria-label="${label}" title="${label}">${icon(name)}</button>`;
+    return (
+      `<figure class="figure plate scene" data-scene="${kit}" data-plate="${Number(n)}" data-src="/scenes/${kit}.json"><div class="scene-stage">` +
+      `<a href="${base}-1680.webp" data-zoom aria-label="${zoomLabel(labels, alt)}">` +
+      `<img src="${base}-840.webp" srcset="${base}-840.webp ${pw / 2}w, ${base}-1680.webp ${pw}w" sizes="(max-width: 900px) 100vw, 820px" ` +
+      `alt="${alt}" width="${pw}" height="${ph}" loading="lazy" decoding="async"><span class="plate-zoom">${icon('maximize-2')}</span></a>` +
+      `<div class="scene-tools" hidden>${tool('in', 'plus', fr ? 'Zoom avant' : 'Zoom in')}${tool('out', 'minus', fr ? 'Zoom arrière' : 'Zoom out')}` +
+      `${tool('reset', 'rotate-ccw', fr ? 'Revenir à la vue de départ' : 'Back to the starting view')}${tool('close', 'image', fr ? "Revenir à l'image" : 'Back to the image')}</div></div>` +
+      `<p class="scene-bar" hidden><button type="button" class="scene-open" data-scene-open>${icon('rotate-3d')}<span>${fr ? 'Voir en 3D' : 'View in 3D'}</span></button>` +
+      `<span class="scene-hint" hidden>${esc(typo(labels.lang, fr ? 'Glissez pour tourner. Pincez, ou Ctrl + molette, pour zoomer.' : 'Drag to turn. Pinch, or Ctrl + wheel, to zoom.'))}</span></p>` +
+      `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
+    );
   }
   // `::diagram nom` : schéma légendé, défini dans src/diagrams.js.
   if (name === 'diagram') return diagrams.render(args.trim(), labels.lang);

@@ -16,9 +16,9 @@ The lift unit drives a chain that runs in a groove above and below the lift segm
 
 | | |
 | --- | --- |
-| Power | One 18650 lithium cell, 3.7 V, or a USB-C cable. Both work |
-| Cell | Not included. See [Batteries and power](/drive/batteries) |
-| Chain speed | Adjustable on the lift unit |
+| Power | One 18650 lithium cell, 3.7 V. The USB-C socket of the lift unit does not replace it |
+| Cell | Not included, and charged apart in a charger. See [Batteries and power](/drive/batteries) |
+| Chain speed | Slow. The knob of the lift unit changes it very little |
 | Track used by the lift | 500 mm, out of the 4000 mm the team gives for a Legacy Kit |
 | Chain | Hook links and flat links. No tensioner |
 | Screws of the lift segments | M2x4 |
@@ -28,7 +28,7 @@ The lift unit drives a chain that runs in a groove above and below the lift segm
 The parts of the lift, each with its sheet in the catalogue:
 
 - the three segments of the Legacy Series: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) and [Lift-Segment-C](part:legacy-lift-segment-c), each sold with its chain links;
-- a small block with a roller, listed with the lift segments in the manual: [Lift-Segment-E](part:legacy-lift-top);
+- the end piece that closes the top of the lift, inside which the chain turns back: [Lift-Segment-E](part:legacy-lift-top);
 - the optional catwalk: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
 Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/chain). The lift unit, its cell and its controls are shown in [The lift unit](/legacy/basics#the-lift-unit).
@@ -58,15 +58,15 @@ The Founders Edition has its own lift segments, listed in the [parts catalogue](
 
 ## Using it
 
-### Setting the speed
+### The speed control
 
-A potentiometer on the lift unit sets the speed of the chain, and more chain speed gives the whole layout more speed. Start low, run the train, and raise the speed until the train finishes the lap.
+The knob that the lift unit labels "Speed-Controll" is the speed control. The chain plates of the manuals call it the potentiometer. Turning it changes little to the eye: the lift stays slow from one end of the knob to the other, and that is normal. A train that does not finish the lap is not a matter of this knob: see [The train does not come back to the lift](/drive/lift-hill#the-train-does-not-come-back-to-the-lift).
 
 ::gallery kit-starter-kit 5 | The lift unit of the Starter Kit, with its knob and its switch
 
 ### Adding a segment
 
-The chain has no tensioner, so the number of links must match the number of segments exactly. Each segment is sold with the links for its length. These links are counted in [How many links](/legacy/chain#how-many-links).
+The chain has no tensioner, so the number of links must match the number of segments exactly. Each segment is sold with the links for its length: a Lift-Segment-B adds 12 links with hook and 48 flat links. Keep the order of the chain, one link with hook then four flat links. The count for each kit is in [How many links](/legacy/chain#how-many-links).
 
 ## Common problems
 
@@ -76,7 +76,7 @@ Unhook the chain, take the lift apart and look for remains in the chain channels
 
 ### The chain does not grab the train
 
-1. Check the hook under the train, and that no wheel has popped out.
+1. Check the chain dog under the train, and that no wheel has popped out.
 2. Squeeze the rail so that it sits fully on the lift. This fixes most cases.
 3. If one section of track is the cause, move it further back in the layout.
 4. A loose ball joint on the train has the same effect: see [The train](/legacy/train#the-ball-joint-feels-loose).
@@ -99,4 +99,5 @@ Check that the lift segments are screwed with M2x4 fasteners and not M2x5.
 
 - MicroCoaster forum, Lift Hill & Launch Track section: answers of the team between May 2024 and February 2026 on the cell, the segments, the angle, the chain and the stall at the foot of the lift. Advice of owners is given as such.
 - Legacy Kit manual: the chain, its fitting and the screws of the lift segments.
+- From the team: the speed control and the USB-C socket of the lift unit.
 - Parts catalogue of this site, from the official shop: the segments and the expansions.

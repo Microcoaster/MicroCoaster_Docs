@@ -21,7 +21,7 @@ Les kits Legacy Series complets sont actuellement indisponibles. MicroCoaster co
 | Écartement de voie | 18,42 mm |
 | Spine | Tube ABS de 4 mm de diamètre extérieur |
 | Train | Python coach, moulé par injection, trois wagons en standard |
-| Lift | Lift à chaîne motorisé, un accu 18650 ou USB-C. Tourné à la main sur le Starter Kit Lite |
+| Lift | Lift à chaîne motorisé, sur un accu 18650. Tourné à la main sur le Starter Kit Lite |
 | Fabriqué en | Autriche, pour environ 98 % des pièces |
 
 Tout est modulaire : chaque pièce d'un kit peut être réutilisée dans un circuit de votre création.
@@ -38,7 +38,7 @@ Le premier prix est le plus ancien retrouvé, le dernier prix est le dernier aff
 
 Le plus petit kit, à 299 € : un mètre de voie et un lift tourné à la main. Il a été annoncé sous le nom Legacy-Lite le 1er avril 2025, présenté le 12 avril et retiré le 23 octobre 2025.
 
-Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Starter Kit Lite](/legacy/lite-manual), référence 150325, 184 pièces sur sa couverture.
+Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Starter Kit Lite](/legacy/lite-manual), référence 150325. La couverture du manuel imprime 184 pièces.
 
 ::gallery kit-starter-kit-lite 1,2 | Le circuit entier et la manivelle du lift, deux images tirées du Reel Instagram que Tom a publié le 15 avril 2025
 
@@ -48,13 +48,13 @@ Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Start
 
 Le kit d'entrée à lift motorisé : un circuit compact avec un lift d'un segment droit.
 
-Fiche : [Starter Kit](part:kit-starter-kit). Manuel : [manuel du Starter Kit](/legacy/starter-manual), référence 130325, 335 pièces sur sa couverture.
+Fiche : [Starter Kit](part:kit-starter-kit). Manuel : [manuel du Starter Kit](/legacy/starter-manual), référence 130325. La couverture du manuel imprime 335 pièces.
 
 ::gallery kit-starter-kit 1,2,5 | Le circuit entier, le train dans la première descente, et le bloc du lift avec son bouton et son interrupteur
 
 ### Legacy Kit
 
-Référence 140325, 610 pièces sur la couverture du manuel, à partir de 8 ans. Le manuel monte un circuit avec un lift, un Immelmann, un corkscrew, une hélice à plat, une zone de freinage et une courbe finale.
+Référence 140325, à partir de 8 ans. La couverture du manuel imprime 610 pièces. Le manuel monte un circuit avec un lift, un Immelmann, un corkscrew, une hélice à plat, une zone de freinage et une courbe finale.
 
 Fiche : [Legacy Kit](part:kit-legacy-kit).
 
@@ -62,11 +62,11 @@ Fiche : [Legacy Kit](part:kit-legacy-kit).
 
 La boutique donne 3,5 m de V-Track pour le Legacy Kit. Le chiffre donné par l'équipe sur le forum est de 4000 mm de voie en tout, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage.
 
-La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas dans la boîte standard, bien que les photos ci-dessus la montrent. Elle est vendue séparément, voir [Extensions](/legacy/expansions). Les premières précommandes, au printemps 2025, venaient avec un bonus gratuit à choisir entre la passerelle du lift, la Length Expansion et la Height Expansion.
+La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas dans la boîte standard, bien que les photos ci-dessus la montrent. C'est une extension vendue à part, voir [Extensions](/legacy/expansions#passerelle-du-lift). Le manuel lui consacre son chapitre 14 et la dessine sur le circuit terminé de ses pages 4 et 5. Les premières précommandes, au printemps 2025, venaient avec un bonus gratuit à choisir entre la passerelle du lift, la Length Expansion et la Height Expansion.
 
 ::video legacy-unboxing
 
-Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Le montage : [Manuel du Legacy Kit](/legacy/manual), après [Les bases du système](/legacy/basics).
+Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Chaque pièce avec sa quantité : [index des pièces](/legacy/manual#index-des-pieces). Le montage : [Manuel du Legacy Kit](/legacy/manual), après [Les bases du système](/legacy/basics).
 
 ### Legacy Plus Kit
 
@@ -84,7 +84,7 @@ Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de tr
 
 ## Ce qui n'est pas dans la boîte
 
-- L'accu 18650 pour le lift.
+- L'accu 18650 pour le lift, et son chargeur. Le bloc du lift ne charge pas l'accu.
 - La colle cyanoacrylate (super glue) pour les garde-corps des passerelles.
 
 ## Chronologie

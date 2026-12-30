@@ -1,5 +1,7 @@
 # Audit de la page du manuel du Legacy Kit
 
+RÉSOLU le 2026-12-30 : la page du manuel du Legacy Kit a été réécrite à partir de cet audit et n'est plus figée. Les quantités viennent de `data/kits/legacy.json`, l'index est calculé, la passerelle du lift est traitée comme une extension vendue à part. Ce document est gardé comme trace de l'état d'avant.
+
 Objet : confronter le manuel officiel du Legacy Kit (PDF, référence 140325, 48 pages) à la page figée `content/fr/legacy/manual.md` et `content/en/legacy/manual.md`, et à `legacyKitSteps` dans `data/catalogue.json`. Ni la page ni le catalogue n'ont été modifiés. Date : 30 décembre 2026.
 
 Périmètre : pages 1 à 5, 10 à 39, 42, 43 et 46 à 48 du PDF. Les pages 6 à 9 (chapitre 1 et page de notes), 40 et 41 (chaîne), 44 et 45 (roues du train) relèvent d'autres périmètres et ne sont citées ici que pour mémoire.

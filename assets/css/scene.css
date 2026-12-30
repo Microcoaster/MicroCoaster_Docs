@@ -1,0 +1,134 @@
+/* Planche tirée d'une scène 3D (directive ::scene). Sans script : une planche comme les autres.
+   Avec script : un bouton sous l'image, et la scène qui prend la place de l'image, au même format. */
+
+.scene-stage {
+  position: relative;
+  aspect-ratio: 1680 / 1184;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.scene-stage > a {
+  height: 100%;
+}
+.scene-stage img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* La scène recouvre l'image, qui reste dessous : la page ne bouge pas quand on passe de l'une à l'autre. */
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: grab;
+  /* Le doigt fait défiler la page de haut en bas ; de gauche à droite, il fait tourner la scène. */
+  touch-action: pan-y;
+  outline-offset: -2px;
+}
+.scene-canvas:active {
+  cursor: grabbing;
+}
+.scene-wait .scene-canvas {
+  opacity: 0;
+}
+.scene-live .scene-stage > a {
+  visibility: hidden;
+}
+.scene-live .scene-stage {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.scene-tools {
+  position: absolute;
+  z-index: 1;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  display: flex;
+  gap: 4px;
+}
+.scene-tools[hidden] {
+  display: none;
+}
+.scene-tools button {
+  display: grid;
+  place-items: center;
+  width: var(--control-s);
+  height: var(--control-s);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.scene-tools button:hover {
+  color: var(--text);
+  border-color: var(--line-control);
+}
+.scene-tools .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.scene-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 10px 0 0;
+  min-height: var(--control-s);
+}
+.scene-bar[hidden] {
+  display: none;
+}
+.scene-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--control-s);
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+.scene-open:hover {
+  border-color: var(--line-control);
+}
+.scene-open .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.scene-wait .scene-open {
+  opacity: 0.6;
+  cursor: progress;
+}
+.scene-hint {
+  font-size: var(--fs-small);
+  line-height: var(--lh-ui);
+  color: var(--faint);
+}
+.scene .scene-bar + figcaption {
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .scene-tools button,
+  .scene-open {
+    min-width: 40px;
+    height: 40px;
+  }
+  .scene-tools button {
+    width: 40px;
+  }
+}

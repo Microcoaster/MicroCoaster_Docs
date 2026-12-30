@@ -8,6 +8,7 @@
     "dev": "node --watch server.js",
     "gaps": "node scripts/gaps.js",
     "check-links": "node scripts/check-links.js",
+    "check-kits": "node scripts/check-kits.js",
     "test": "node --test"
   },
   "keywords": [

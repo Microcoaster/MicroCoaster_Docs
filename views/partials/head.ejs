@@ -47,6 +47,11 @@
   <%_ if (team) { -%>
   <script src="<%= asset('js/diagrams.js') %>" defer></script>
   <%_ } -%>
+  <%_ /* Scènes 3D : feuille et script seulement sur les pages qui en montrent une. */ -%>
+  <%_ if (locals.page && page.html && page.html.includes('data-scene=')) { -%>
+  <link rel="stylesheet" href="<%= asset('css/scene.css') %>">
+  <script type="module" src="<%= asset('js/scene.js') %>"></script>
+  <%_ } -%>
 </head>
 <body<%- locals.rail ? ' class="has-rail"' : '' %> data-lang="<%= lang %>" data-t-copied="<%= t('md.copied') %>" data-t-copy="<%= t('md.copy') %>" data-t-close="<%= t('site.close') %>">
 <a class="skip" href="#main"><%= t('site.skip') %></a>

@@ -25,25 +25,25 @@ Les plateformes s'enchaînent sur la table. Les pieds portent un support à l'é
 
 ::grid legacy platform,foot,base
 
-:::warning Platform-D et Platform-E sont inversées selon les sources
-La boutique Legacy appelle le disque fermé Platform-D et l'anneau Platform-E. Les dessins Founders et les fichiers source du manuel utilisent les lettres inverses. Commandez d'après l'image, pas d'après la lettre.
+:::warning Platform-D et Platform-E
+Dans la Legacy Series, la Platform-D est le disque fermé et la Platform-E l'anneau. Les dessins Founders utilisent les lettres inverses. Commandez d'après l'image, pas d'après la lettre.
 :::
 
 ## La voie
 
-Track-A est la traverse standard. Track-B et Track-C sont des traverses fixées sur une embase. La spine est un tube ABS de 4 mm de diamètre extérieur, un chiffre donné par l'équipe sur le forum.
+Track-A est la traverse standard. Track-B et Track-C sont les embases rondes enfoncées au sommet d'un support. Chacune reçoit un clip de spine, qui tient la spine. La spine est un tube ABS noir de 4 mm de diamètre extérieur, un chiffre donné par l'équipe sur le forum.
 
 ::grid legacy track,rail,bundle
 
 ## Le lift
 
-Les Lift-Segment A, B et C sont vendus chacun avec les maillons de chaîne qui correspondent à leur longueur. Le segment de freinage et le Lift-Segment-E ne sont pas vendus seuls et n'ont pas de chaîne. Le segment de freinage vient dans le Legacy Kit, le Legacy Plus Kit et la Brake-Run Expansion, le Lift-Segment-E seulement dans les kits. Voir [Le lift](/drive/lift-hill), et [Monter et poser la chaîne](/legacy/chain) pour la chaîne.
+Les Lift-Segment A, B et C sont vendus chacun avec les maillons de chaîne qui correspondent à leur longueur. Le Lift-Segment-E est l'embout de fin de lift, dans lequel la chaîne fait demi-tour. Le segment de freinage et le Lift-Segment-E ne sont pas vendus seuls et n'ont pas de chaîne. Le segment de freinage vient dans le Legacy Kit, le Legacy Plus Kit et la Brake-Run Expansion, le Lift-Segment-E seulement dans les kits. Voir [Le lift](/drive/lift-hill), et [Monter et poser la chaîne](/legacy/chain) pour la chaîne.
 
 ::grid legacy lift,catwalk
 
 ## Une pièce, trois noms
 
-La boutique Legacy a renommé plusieurs pièces. La boutique Founders Edition et les fichiers source du manuel du Legacy Kit gardent les anciens noms. Ce tableau fait la correspondance. Il a été établi en comparant les formes sur les images officielles : c'est notre lecture, pas une liste publiée par MicroCoaster.
+La boutique Legacy a renommé plusieurs pièces. La boutique Founders Edition et les fichiers source du manuel du Legacy Kit gardent les anciens noms. Ce tableau fait la correspondance. Il a été établi en comparant les formes sur les images officielles.
 
 ::names
 
@@ -51,13 +51,9 @@ Les trois segments de lift ne sont pas mis en correspondance avec ceux de la Fou
 
 ## L'index de l'ancien manuel
 
-Une édition antérieure du manuel du Legacy Kit, en treize étapes, se terminait par un index. Sa dernière planche dessinait les pièces de la boîte avec leurs quantités, sans leurs noms. Les consoles et les liens de la passerelle du lift n'y figuraient pas. C'était la seule planche qui comptait la chaîne : 45 maillons à crochet et 150 maillons plats. Le manuel officiel, en quinze chapitres, n'a pas d'index. Un second décompte des maillons est comparé à celui-ci dans [Combien de maillons](/legacy/chain#combien-de-maillons).
+Une édition antérieure du manuel du Legacy Kit, en treize étapes, se terminait par un index. Sa dernière planche dessinait les pièces de la boîte avec leurs quantités, sans leurs noms. Les consoles et les liens de la passerelle du lift n'y figuraient pas. C'était la seule planche qui comptait la chaîne, et elle imprimait 45 maillons à crochet et 150 maillons plats. Le total, 195, est juste. La répartition est de 39 maillons à crochet et 156 maillons plats : voir [Combien de maillons](/legacy/chain#combien-de-maillons).
 
-La liste des pièces de chaque chapitre, avec noms et images, est sur la [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Certaines quantités de cet index diffèrent de celles des cases des chapitres : l'index comptait 105 Joint-A et 35 Fundament, les chapitres 103 et 33.
-
-:::note 610 pièces
-La couverture du manuel annonce 610 pièces. Le manuel ne dit pas ce que les 610 comptent.
-:::
+Le manuel officiel, en quinze chapitres, n'imprime pas d'index. Ce site en calcule un à partir des pièces de chaque chapitre, avec noms et images : l'[index des pièces](/legacy/manual#index-des-pieces) du manuel du Legacy Kit. C'est avec lui que vous comptez vos pièces. Les mêmes pièces, chapitre par chapitre, sont sur la [fiche du Legacy Kit](/parts/kit-legacy-kit#steps).
 
 ## Commander
 
@@ -68,5 +64,5 @@ La couverture du manuel annonce 610 pièces. Le manuel ne dit pas ce que les 610
 ## Sources
 
 - Boutique officielle, collections Legacy Series Spare Parts (26 produits) et Legacy Series Shop, relevées le 27 décembre 2026.
-- Manuel du Legacy Kit, référence 140325, et les noms de ses fichiers de dessin.
+- Manuel du Legacy Kit, référence 140325, et les noms de ses fichiers de dessin. Son édition antérieure en treize étapes, pour l'index.
 - Forum, Legacy Series : trou de support de 10 mm, spine en tube ABS de 4 mm de diamètre extérieur.

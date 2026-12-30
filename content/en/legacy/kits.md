@@ -21,7 +21,7 @@ Complete Legacy Series kits are currently unavailable. MicroCoaster keeps suppor
 | Track gauge | 18.42 mm |
 | Spine | ABS tube, 4 mm outer diameter |
 | Train | Python coach, injection moulded, three coaches as standard |
-| Lift | Motorised chain lift, one 18650 cell or USB-C. Turned by hand on the Starter Kit Lite |
+| Lift | Motorised chain lift, on one 18650 cell. Turned by hand on the Starter Kit Lite |
 | Made in | Austria, for about 98 % of the parts |
 
 Everything is modular: every part of a kit can be reused in a layout of your own.
@@ -38,7 +38,7 @@ The first price is the oldest one found, the last price is the last one shown on
 
 The smallest kit, at €299: one metre of track and a lift turned by hand. It was teased as Legacy-Lite on 1 April 2025, revealed on 12 April and withdrawn on 23 October 2025.
 
-Page: [Starter Kit Lite](part:kit-starter-kit-lite). Manual: [Starter Kit Lite manual](/legacy/lite-manual), reference 150325, 184 pieces on its cover.
+Page: [Starter Kit Lite](part:kit-starter-kit-lite). Manual: [Starter Kit Lite manual](/legacy/lite-manual), reference 150325. The cover of the manual prints 184 pieces.
 
 ::gallery kit-starter-kit-lite 1,2 | The whole layout and the hand crank of the lift, two frames from the reel Tom posted on 15 April 2025
 
@@ -48,13 +48,13 @@ Page: [Starter Kit Lite](part:kit-starter-kit-lite). Manual: [Starter Kit Lite m
 
 The entry kit with a motorised lift: a compact layout with a lift of one straight segment.
 
-Page: [Starter Kit](part:kit-starter-kit). Manual: [Starter Kit manual](/legacy/starter-manual), reference 130325, 335 pieces on its cover.
+Page: [Starter Kit](part:kit-starter-kit). Manual: [Starter Kit manual](/legacy/starter-manual), reference 130325. The cover of the manual prints 335 pieces.
 
 ::gallery kit-starter-kit 1,2,5 | The whole layout, the train on the first drop, and the lift unit with its knob and its switch
 
 ### Legacy Kit
 
-Reference 140325, 610 pieces on the manual cover, age 8 and up. The manual builds a layout with a lift, an Immelmann, a corkscrew, a flat helix, a brake run and a final curve.
+Reference 140325, age 8 and up. The cover of the manual prints 610 pieces. The manual builds a layout with a lift, an Immelmann, a corkscrew, a flat helix, a brake run and a final curve.
 
 Page: [Legacy Kit](part:kit-legacy-kit).
 
@@ -62,11 +62,11 @@ Page: [Legacy Kit](part:kit-legacy-kit).
 
 The shop gives the Legacy Kit 3.5 m of V-Track. The figure the team gave on the forum is 4000 mm of track in all, of which 500 mm go into the lift and 160 mm into the brake run.
 
-The brake run catwalk is in the box. The catwalk of the lift hill is not in the standard box, although the photos above show it. It is sold separately, see [Expansions](/legacy/expansions). The first pre-orders, in spring 2025, came with a free bonus to choose among the lift catwalk, the Length Expansion and the Height Expansion.
+The brake run catwalk is in the box. The catwalk of the lift hill is not in the standard box, although the photos above show it. It is an extension sold separately, see [Expansions](/legacy/expansions#catwalk-for-the-lift-hill). The manual gives it its chapter 14 and draws it on the finished layout of its pages 4 and 5. The first pre-orders, in spring 2025, came with a free bonus to choose among the lift catwalk, the Length Expansion and the Height Expansion.
 
 ::video legacy-unboxing
 
-Parts chapter by chapter: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Assembly: [Legacy Kit manual](/legacy/manual), after [System fundamentals](/legacy/basics).
+Parts chapter by chapter: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Every part with its quantity: [parts index](/legacy/manual#parts-index). Assembly: [Legacy Kit manual](/legacy/manual), after [System fundamentals](/legacy/basics).
 
 ### Legacy Plus Kit
 
@@ -84,7 +84,7 @@ The Starter Kit, the Legacy Kit and the Legacy Plus Kit came with a three-coach 
 
 ## What is not in the box
 
-- The 18650 cell for the lift.
+- The 18650 cell for the lift, and its charger. The lift unit does not charge the cell.
 - Super glue for the catwalk fences.
 
 ## Timeline

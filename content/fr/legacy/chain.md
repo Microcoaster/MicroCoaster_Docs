@@ -1,12 +1,12 @@
 ---
 title: Monter et poser la chaîne
 nav: La chaîne
-description: La chaîne du lift de la Legacy Series, d'après les trois manuels. L'ordre des maillons, la pose en sept étapes, et le cas du Starter Kit Lite.
+description: La chaîne du lift de la Legacy Series. L'ordre et le nombre de maillons de chaque kit, la pose en sept étapes, et la manivelle du Starter Kit Lite.
 forum: legacy
 updated: 2026-12-30
 ---
 
-Cette page réunit ce que les trois manuels de la Legacy Series disent de la chaîne du lift : de quoi elle est faite, dans quel ordre ses maillons s'assemblent et comment elle se pose. Les trois manuels montrent la même opération. Cette page l'explique une fois, puis dit ce qui change d'un manuel à l'autre. Le fonctionnement du lift, son alimentation et ses pannes sont sur la page [Lift](/drive/lift-hill).
+Cette page est la référence pour la chaîne du lift de la Legacy Series : de quoi elle est faite, dans quel ordre ses maillons s'assemblent, combien de maillons demande chaque kit et comment elle se pose. Les trois manuels montrent la même opération. Cette page l'explique une fois, puis dit ce qui change d'un manuel à l'autre. Le fonctionnement du lift, son alimentation et ses pannes sont sur la page [Lift](/drive/lift-hill).
 
 ## De quoi la chaîne est faite
 
@@ -14,7 +14,7 @@ La chaîne est faite de deux sortes de maillons, dessinées en haut de la planch
 
 Dans la Legacy Series, la boutique livre les maillons avec les segments du lift : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) et [Lift-Segment-C](part:legacy-lift-segment-c) viennent chacun avec leurs maillons.
 
-Aucun des trois manuels n'a de case de pièces pour ce chapitre.
+Aucun des trois manuels n'a de case de pièces pour ce chapitre. Les quantités sont dans [Combien de maillons](#combien-de-maillons).
 
 ## L'ordre des maillons
 
@@ -24,27 +24,43 @@ Le dessin et la phrase sont les mêmes sur la planche 40 du manuel du Legacy Kit
 
 ![Planche 40 du manuel du Legacy Kit : un maillon à crochet puis quatre maillons plats ; la chaîne descendue sur le haut du lift (1), guidée vers le bas avec un outil (2)](manual:legacy/40)
 
+Une fois la chaîne fermée, le motif fait tout le tour : un maillon sur cinq porte un crochet, et les quatre derniers maillons plats rejoignent le premier maillon à crochet.
+
 ## Poser la chaîne
 
-Dans les manuels du Legacy Kit et du Starter Kit, ce chapitre vient après celui des rails : la chaîne se pose sur un circuit dont la voie est finie. Les étapes portent les numéros imprimés sur les planches 40 et 41 du manuel du Legacy Kit.
+Dans les manuels du Legacy Kit et du Starter Kit, ce chapitre vient après celui des rails : la chaîne se pose sur un circuit dont la voie est finie. Les étapes portent les numéros imprimés sur les planches 40 et 41 du manuel du Legacy Kit. Elles sont écrites pour le bloc du lift motorisé du Legacy Kit et du Starter Kit. Le Starter Kit Lite a [ses propres étapes](#sur-le-starter-kit-lite-une-manivelle).
 
-1. Présentez la chaîne assemblée au-dessus du haut du lift et faites-la entrer dans sa rainure. D'après le dessin, elle entre par le sommet.
-2. Le manuel dit : utilisez un outil pour guider la chaîne du haut vers le bas, jusqu'à ce qu'elle atteigne le pignon. Le pignon est la roue dentée du [bloc du lift](/legacy/basics#le-bloc-du-lift), au pied du lift. Déduit de la forme : l'outil dessiné est une clé Allen.
-3. Le manuel dit : mettez le potentiomètre à zéro. La planche 41 montre le bouton du bloc du lift que l'on tourne. D'après le dessin, c'est le bouton de vitesse du bloc du lift : c'est notre lecture, le manuel ne relie pas les deux mots.
-4. La planche montre ensuite l'interrupteur du bloc du lift que l'on bascule vers le haut.
-5. Le manuel dit : démarrez lentement le moteur pour compléter la chaîne. La planche montre le bouton tourné dans l'autre sens et la chaîne qui remonte le lift.
-6. Le manuel dit : arrêtez le moteur avant que la chaîne atteigne l'entrée en haut, pour la relier à la première pièce. La planche montre le dernier maillon que l'on rabat sur le premier.
+1. Présentez la chaîne assemblée au-dessus du haut du lift et faites-la entrer dans sa rainure. Elle entre par le sommet.
+2. Utilisez un outil pour guider la chaîne du haut vers le bas, jusqu'à ce qu'elle atteigne le pignon. Le pignon est la roue dentée du [bloc du lift](/legacy/basics#le-bloc-du-lift), au pied du lift. L'outil dessiné est une clé Allen.
+3. Mettez le potentiomètre à zéro. Le potentiomètre est le bouton « Speed-Controll » du bloc du lift, celui que nomme la planche 7.
+4. Basculez vers le haut l'interrupteur « On/Off » du bloc du lift.
+5. Tournez lentement le bouton : le moteur démarre et entraîne la chaîne. Elle remonte sur le dessus du lift.
+6. Arrêtez le moteur avant que la chaîne atteigne l'entrée en haut. Rabattez le dernier maillon sur le premier.
 7. Le maillon se ferme avec un clic. La chaîne forme alors une boucle fermée.
 
 ![Planche 41 du manuel du Legacy Kit : le bouton du bloc du lift tourné (3), l'interrupteur basculé (4), la chaîne qui remonte (5) ; le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:legacy/41)
 
-Les planches permettent de lire pourquoi l'ordre est celui-là. La chaîne est poussée à la main seulement jusqu'au pignon. Une fois qu'elle y est engagée, c'est le moteur qui tire le reste et le ramène vers le haut. Le bouton est mis à zéro avant d'allumer pour que la chaîne parte lentement, et le moteur s'arrête avant l'entrée du haut parce que les deux bouts doivent rester accessibles pour être reliés. C'est notre lecture des planches : le manuel donne les consignes, pas leurs raisons.
+L'ordre des étapes suit le trajet de la chaîne. Elle est poussée à la main seulement jusqu'au pignon. Une fois qu'elle y est engagée, c'est le moteur qui tire le reste et le ramène vers le haut. Le moteur s'arrête avant l'entrée du haut parce que les deux bouts doivent rester accessibles pour être reliés.
+
+:::note Le bouton change peu de chose
+Tourner le bouton « Speed-Controll » ne change pas grand-chose à l'œil. Le lift reste lent d'un bout à l'autre de la course du bouton, et c'est normal. Ne cherchez pas de panne si la chaîne avance presque à la même allure quel que soit le réglage.
+:::
 
 ## Combien de maillons
 
-Les planches des trois manuels donnent l'ordre des maillons, pas leur nombre. Le nombre compte pourtant. La page [Lift](/drive/lift-hill#ajouter-un-segment) l'explique d'après les réponses de l'équipe sur le forum : la chaîne n'a pas de tendeur, et le nombre de maillons doit correspondre exactement aux segments du lift.
+La chaîne n'a pas de tendeur. Elle circule sur le dessus des segments du lift et revient à l'intérieur, sa longueur est donc fixée par les segments du lift. Un maillon de trop ou de moins, et elle se bloque ou patine.
 
-La boutique officielle, relevée le 27 décembre 2026, vend chaque segment avec quatre maillons plats pour un maillon à crochet, comme sur le dessin :
+Le Legacy Kit a un Lift-Segment-A, deux Lift-Segment-B et deux Lift-Segment-C. Sa chaîne compte 195 maillons :
+
+::kitstep legacy 13
+
+Le Starter Kit a un Lift-Segment-A, un Lift-Segment-B et deux Lift-Segment-C. Sa chaîne compte 135 maillons :
+
+::kitstep starter 7
+
+Le Starter Kit Lite a les mêmes segments de lift que le Starter Kit, sur un bloc du lift à manivelle. Sa chaîne est la même que celle du Starter Kit : 27 maillons à crochet et 108 maillons plats.
+
+Ces nombres viennent des maillons que la boutique officielle livre avec chaque segment, quatre maillons plats pour un maillon à crochet, comme sur le dessin :
 
 | Segment | Maillons à crochet | Maillons plats |
 | --- | --- | --- |
@@ -52,13 +68,11 @@ La boutique officielle, relevée le 27 décembre 2026, vend chaque segment avec 
 | Lift-Segment-B | 12 | 48 |
 | Lift-Segment-C | 5 | 20 |
 
-Les cases des planches 10 et 14 du manuel du Legacy Kit dessinent cinq segments du lift sans les nommer. Lus d'après leur forme, ce sont un Lift-Segment-A, deux Lift-Segment-B et deux Lift-Segment-C : c'est notre lecture. Avec les quantités de la boutique, cela ferait 39 maillons à crochet et 156 maillons plats.
+Additionnez les lignes des segments d'un kit et vous obtenez sa chaîne. La [Height-Expansion](part:legacy-height-expansion) suit la même règle : elle ajoute un Lift-Segment-B à un lift et vient avec 12 maillons à crochet et 48 maillons plats.
 
-:::note Deux décomptes pour le Legacy Kit
-L'[index de l'ancien manuel](/legacy/parts#l-index-de-l-ancien-manuel) comptait 45 maillons à crochet et 150 maillons plats. Le calcul ci-dessus donne 39 et 156. Le total est le même, 195, la répartition non, et aucune source ne dit lequel des deux décomptes est celui de la boîte.
-:::
+Chacun de ces totaux est un multiple de cinq, le motif du dessin se referme donc sur lui-même sans trou ni crochet décalé.
 
-Pour le Starter Kit, la case de la planche 12 de son manuel dessine quatre segments du lift sans les nommer. Lus d'après leur forme, ce sont un Lift-Segment-A, un Lift-Segment-B et deux Lift-Segment-C : c'est notre lecture. Avec les quantités de la boutique, cela ferait 27 maillons à crochet et 108 maillons plats. C'est un calcul, aucun document ne donne ce chiffre. Pour le Starter Kit Lite, aucun document ne compte les maillons.
+L'[index de l'ancien manuel](/legacy/parts#l-index-de-l-ancien-manuel) imprimait 45 maillons à crochet et 150 maillons plats pour le Legacy Kit. Le total, 195, est juste. La répartition ne l'est pas : avec un crochet tous les cinq maillons, 195 maillons portent 39 crochets.
 
 ## Ce qui change d'un manuel à l'autre
 
@@ -69,21 +83,25 @@ Pour le Starter Kit, la case de la planche 12 de son manuel dessine quatre segme
 | Numéro imprimé sur la planche | 13 | 6 | 6 |
 | Étapes dessinées | 1 à 7 | 1 à 7 | 1, 2, 6 et 7 |
 | Consigne du potentiomètre | oui | oui | non |
-| Consigne d'arrêt du moteur | oui | oui | oui |
+| Consigne d'arrêt du moteur | oui | oui | oui, une erreur d'impression |
 
-Le texte des consignes est le même, mot pour mot, dans les trois manuels. Les planches 41 du Legacy Kit et 35 du Starter Kit sont identiques. Les étapes 1 et 2 sont dessinées sur le lift de chaque kit : le dessin de la planche 34 du Starter Kit est repris tel quel sur la planche 6 du Starter Kit Lite, celui de la planche 40 du Legacy Kit montre un autre lift. Le manuel du Starter Kit imprime le numéro 6 sur un chapitre que son sommaire numérote 7.
+Le texte des consignes est le même, mot pour mot, dans les trois manuels. Les planches 41 du Legacy Kit et 35 du Starter Kit sont identiques. Les étapes 1 et 2 sont dessinées sur le lift de chaque kit : le dessin de la planche 34 du Starter Kit est repris tel quel sur la planche 6 du Starter Kit Lite, celui de la planche 40 du Legacy Kit montre le lift plus haut de ce kit. Le manuel du Starter Kit imprime le numéro 6 sur ce chapitre : c'est le chapitre 7, comme dans son sommaire.
 
 Chaque manuel garde ses planches sur sa page : [chapitre 13 du manuel du Legacy Kit](/legacy/manual#13-monter-et-installer-la-chaine), [manuel du Starter Kit](/legacy/starter-manual) et [manuel du Starter Kit Lite](/legacy/lite-manual).
 
 ## Sur le Starter Kit Lite, une manivelle
 
-Le lift du Starter Kit Lite se tourne à la main, avec une manivelle. La planche 5 de son manuel la montre au pied du lift, avec ses engrenages, et aucune de ses planches ne dessine de moteur. La page [Les kits Legacy Series](/legacy/kits) présente ce kit.
+Le lift du Starter Kit Lite n'a ni moteur, ni bouton, ni interrupteur. Il se tourne à la main, avec une manivelle. La planche 5 de son manuel montre la manivelle au pied du lift, avec ses engrenages. La page [Les kits Legacy Series](/legacy/kits) présente ce kit.
 
-Son manuel passe de l'étape 2 à l'étape 6. Les étapes 3 à 5, celles du bouton et de l'interrupteur, n'y sont pas, et la phrase sur le potentiomètre non plus. La planche 7 garde pourtant la phrase « arrêtez le moteur avant que la chaîne atteigne l'entrée en haut », écrite pour les kits motorisés.
+Le manuel imprime « stop the engine before the chain reaches the entrance at the top ». Sur le Starter Kit Lite, arrêtez de tourner la manivelle. Ses planches numérotent les étapes 1, 2, 6 et 7. Voici toute l'opération, dans l'ordre :
 
-![Planche 7 du manuel du Starter Kit Lite : la consigne d'arrêt du moteur ; le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:lite/07)
+1. Présentez la chaîne assemblée au-dessus du haut du lift et faites-la entrer dans sa rainure, par le sommet.
+2. Utilisez un outil pour guider la chaîne du haut vers le bas, jusqu'à ce qu'elle atteigne le pignon, au pied du lift.
+3. Tournez lentement la manivelle, dans le sens qui fait monter la chaîne sur le dessus du lift. Le pignon prend la chaîne et l'entraîne.
+4. Arrêtez de tourner avant que la chaîne atteigne l'entrée en haut. Les deux bouts doivent rester accessibles.
+5. Rabattez le dernier maillon sur le premier. Il se ferme avec un clic, et la chaîne forme une boucle fermée.
 
-Le manuel ne dit pas comment ramener la chaîne vers le haut sans moteur. Déduit de la planche 5 : c'est la manivelle qui fait ce travail, et « arrêter le moteur » revient à cesser de tourner avant que la chaîne atteigne l'entrée du haut. C'est notre lecture, pas une indication du manuel. Les étapes 1, 2, 6 et 7 se font comme sur les autres kits.
+![Planche 7 du manuel du Starter Kit Lite : le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:lite/07)
 
 ## Rouvrir la chaîne, ou la garder montée
 
@@ -95,9 +113,9 @@ Pour aller plus loin : [Les manuels et le guide](/start/manuals) donne l'ordre d
 
 ## Sources
 
-- Manuel du Legacy Kit, référence 140325 : sommaire (page 4), cases des planches 10 et 14, planches 40 et 41.
+- Manuel du Legacy Kit, référence 140325 : sommaire (page 4), planche 7, cases des planches 10 à 14, planches 40 et 41.
 - Manuel du Starter Kit, référence 130325 : sommaire (page 4), case de la planche 12, planches 34 et 35.
-- Manuel du Starter Kit Lite, référence 150325 : planches 5, 6 et 7.
-- Édition antérieure du manuel du Legacy Kit : son index, pour le décompte de 45 et 150 maillons.
-- Boutique officielle, relevée le 27 décembre 2026 : les noms des maillons, les maillons livrés avec chaque segment du lift.
-- Forum MicroCoaster, réponses de l'équipe reprises sur la page Lift : le rôle du crochet, l'absence de tendeur et le nombre exact de maillons. Les conseils de propriétaires sont donnés comme tels.
+- Manuel du Starter Kit Lite, référence 150325 : planches 4 à 7.
+- Édition antérieure du manuel du Legacy Kit : son index, pour le total de 195 maillons.
+- Boutique officielle, relevée le 27 décembre 2026 : les noms des maillons, les maillons livrés avec chaque segment du lift et avec la Height-Expansion.
+- Équipe MicroCoaster : le bouton du bloc du lift et son faible effet sur la vitesse, l'absence de tendeur et le nombre exact de maillons. Les conseils de propriétaires sont donnés comme tels.

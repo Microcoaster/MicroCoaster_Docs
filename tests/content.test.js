@@ -121,7 +121,7 @@ test('catalogue : chaque fiche a une image vérifiée sur le disque, un rôle da
     if (item.twin && !cat.byId.has(item.twin)) problems.push(`${item.id} : jumelle ${item.twin} inconnue`);
     for (const v of item.variants || []) if (typeof v.price !== 'number' || !(v.price > 0)) problems.push(`${item.id} : prix invalide`);
   }
-  for (const step of cat.legacyKitSteps) for (const line of step.parts) if (line.part && !cat.byId.has(line.part)) problems.push(`étape ${step.n} : ${line.part} inconnue`);
+  for (const kit of Object.values(cat.kits)) for (const step of kit.steps) for (const line of step.parts) if (line.part && !cat.byId.has(line.part)) problems.push(`${kit.id}, étape ${step.n} : ${line.part} inconnue`);
   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(cat.meta.priced) && cat.meta.currency === 'EUR', 'date de relevé et devise');
   assert.deepStrictEqual(problems, []);
 });
@@ -162,8 +162,3 @@ test('chaque galerie cite une fiche et des images qui existent', () => {
   assert.deepStrictEqual(problems, []);
 });
 
-test('catalogue : le total écrit des étapes du Legacy Kit est la somme des étapes', () => {
-  if (!('legacyKitStepTotal' in cat)) return;
-  const sum = cat.legacyKitSteps.reduce((total, step) => total + step.parts.reduce((n, line) => n + (Number(line.qty) || 0), 0), 0);
-  assert.strictEqual(cat.legacyKitStepTotal, sum);
-});

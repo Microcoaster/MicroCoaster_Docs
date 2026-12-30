@@ -72,7 +72,7 @@ Une conséquence : après l'insertion des accus, ou après une coupure de sécur
 | Charge | Valeur |
 | --- | --- |
 | Fin de charge | 8,4 V, soit 4,2 V par accu |
-| Courant de charge côté accus | Environ 0,5 A, à confirmer |
+| Courant de charge côté accus | Environ 0,5 A |
 | Charge complète | 5 à 6 heures, estimation |
 | Charge autorisée | Entre 2 et 45 °C, mesurés près des accus |
 | Courant réduit | En dessous de 8 °C |
@@ -152,7 +152,7 @@ Les sept LED sont sur le bord bas, de gauche à droite. Les cinq LED pilotées p
 | LED | Couleur | Commandée par | Signification |
 | --- | --- | --- | --- |
 | ALIM | Blanc | Le 3,3 V | Carte alimentée, interrupteur sur ON |
-| CHARGE | Rouge | Le chargeur | Fixe : charge en cours. Éteinte : charge finie, pas d'USB ou charge non autorisée. Clignotante : charge suspendue, ou défaut. À confirmer sur une carte |
+| CHARGE | Rouge | Le chargeur | Fixe : charge en cours. Éteinte : charge finie, pas d'USB ou charge non autorisée. Clignotante : charge suspendue, ou défaut |
 | WIFI | Vert | IO22 | À définir par le firmware |
 | TRAIN | Blanc | IO23 | À définir par le firmware |
 | ERR | Rouge | IO15 | Défaut : accu trop bas, mesure incohérente, défaut du vérin |

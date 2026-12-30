@@ -2422,8 +2422,8 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "A round base with a seat at its top. The shop render shows it with a crosstie on top, the drawing of the manual shows the base alone. It is where the track rests on the structure.",
-    "fr": "Une embase ronde avec un logement au sommet. Le rendu de la boutique la montre avec une traverse posée dessus, le dessin du manuel montre l'embase seule. C'est par elle que la voie repose sur la structure."
+    "en": "A round mount with a recess at its top, which takes a spine clip. It is where the track rests on the structure. The shop render shows it with its clip, the drawing of the manual shows the mount alone.",
+    "fr": "Une embase ronde avec un logement au sommet, qui reçoit un clip de spine. C'est là que la voie repose sur la structure. Le rendu de la boutique la montre avec son clip, le dessin du manuel montre l'embase seule."
    },
    "place": {
     "en": "At the top of a support, under the spine.",
@@ -2475,8 +2475,8 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "A round base with a seat at its top. The shop render shows it with a crosstie on top, the drawing of the manual shows the base alone. It is where the track rests on the structure.",
-    "fr": "Une embase ronde avec un logement au sommet. Le rendu de la boutique la montre avec une traverse posée dessus, le dessin du manuel montre l'embase seule. C'est par elle que la voie repose sur la structure."
+    "en": "A round mount with a recess at its top, which takes a spine clip. It is where the track rests on the structure. The shop render shows it with its clip, the drawing of the manual shows the mount alone.",
+    "fr": "Une embase ronde avec un logement au sommet, qui reçoit un clip de spine. C'est là que la voie repose sur la structure. Le rendu de la boutique la montre avec son clip, le dessin du manuel montre l'embase seule."
    },
    "place": {
     "en": "At the top of a support, under the spine.",
@@ -3061,8 +3061,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "The train of the Legacy Series. Sold alone with 1, 3, 4 or 5 coaches, assembled or as spare parts with a build guide. The display track in the photos is not included.",
-    "fr": "Le train de la Legacy Series. Vendu seul en 1, 3, 4 ou 5 wagons, assemblé ou en pièces avec un guide de montage. La voie de présentation des photos n'est pas incluse."
+    "en": "The train of the Legacy Series, the same in every kit: three coaches behind a front chassis, 12 seats, 24 wheels, 120 mm long. Sold alone with 1, 3, 4 or 5 coaches, assembled or as spare parts with a build guide. The display track in the photos is not included.",
+    "fr": "Le train de la Legacy Series, le même dans tous les kits : trois wagons derrière un châssis avant, 12 sièges, 24 roues, 120 mm de long. Vendu seul en 1, 3, 4 ou 5 wagons, assemblé ou en pièces avec un guide de montage. La voie de présentation des photos n'est pas incluse."
    },
    "place": {
     "en": "On any V-Track layout.",
@@ -3070,8 +3070,16 @@
    },
    "notes": [
     {
-     "en": "The shop text says both \"24 Precision-Machined Stainless Steel Wheels\" and \"6 mirror polished wheels per car\". The official photos of the three-coach train turned over show four wheel assemblies: one under each coach and one on the front chassis. With 6 wheels on each, that gives the 24 of the shop text.",
-     "fr": "Le texte de la boutique dit à la fois « 24 Precision-Machined Stainless Steel Wheels » et « 6 mirror polished wheels per car ». Les photos officielles du train de trois wagons retourné montrent quatre trains de roues : un sous chaque wagon et un sur le châssis avant. Avec 6 roues sur chacun, on retrouve les 24 du texte de la boutique."
+     "en": "The three-coach train has four wheel assemblies, one under the front chassis and one under each coach. Each carries six wheels: two large road wheels of about 6 mm, and four small ones of about 5 mm, two against the side of the rail and two under it. That makes the 24 wheels of the shop text, which counts \"6 mirror polished wheels per car\".",
+     "fr": "Le train de trois wagons a quatre ensembles de roues, un sous le châssis avant et un sous chaque wagon. Chacun porte six roues : deux grandes roues porteuses d'environ 6 mm, et quatre petites d'environ 5 mm, deux contre le côté du rail et deux dessous. On retrouve les 24 roues du texte de la boutique, qui compte « 6 mirror polished wheels per car »."
+    },
+    {
+     "en": "The wheels are CNC-machined stainless steel. The shop does not sell them singly: for a missing or damaged wheel, open a ticket and say which size, large or small.",
+     "fr": "Les roues sont en acier inoxydable usiné CNC. La boutique ne les vend pas au détail : pour une roue manquante ou abîmée, ouvrez un ticket en précisant la taille, grande ou petite."
+    },
+    {
+     "en": "The three-coach train is made of 116 parts, with 16 pins, 2 ball bearings, 12 M2x4 screws and 2 M2x5 screws.",
+     "fr": "Le train de trois wagons compte 116 pièces, dont 16 goupilles, 2 roulements à billes, 12 vis M2x4 et 2 vis M2x5."
     }
    ]
   },
@@ -3435,12 +3443,6 @@
      "part": "legacy-support-beams",
      "label": "Support-D"
     }
-   ],
-   "notes": [
-    {
-     "en": "That \"240 cm of rail\" means two rails of 120 cm is our reading: the shop only writes \"Rail: 240cm\".",
-     "fr": "Que « 240 cm de rail » signifie deux rails de 120 cm est notre lecture : la boutique écrit seulement « Rail: 240cm »."
-    }
    ]
   },
   {
@@ -3561,8 +3563,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "The crosstie. It clips onto the spine and holds the two rails at the right gauge. The manual of the Legacy Kit counts about 285 of them.",
-    "fr": "La traverse. Elle se clipse sur la spine et tient les deux rails au bon écartement. Le manuel du Legacy Kit en compte environ 285."
+    "en": "The crosstie. It clips onto the spine and holds the two rails at the right gauge. The Legacy Kit manual prints about 285 of them, the Starter Kit manual about 168.",
+    "fr": "La traverse. Elle se clipse sur la spine et tient les deux rails au bon écartement. Le manuel du Legacy Kit en imprime environ 285, celui du Starter Kit environ 168."
    },
    "place": {
     "en": "All along the spine, one after the other.",
@@ -3630,8 +3632,8 @@
    },
    "notes": [
     {
-     "en": "Not sold on its own: the shop sells the Track-Bridges Bundle, which holds three shapes. The manual does not say which of the three this one is. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
-     "fr": "Non vendu seul : la boutique vend le Track-Bridges Bundle, qui réunit trois formes. Le manuel ne dit pas laquelle des trois est celle-ci. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+     "en": "Not sold on its own: the shop sells the Track-Bridges Bundle, which holds three shapes. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
+     "fr": "Non vendu seul : la boutique vend le Track-Bridges Bundle, qui réunit trois formes. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
     }
    ]
   },
@@ -3692,12 +3694,12 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "Small block with a roller, listed with the lift segments in chapter 2 of the manual. Its exact function is not written.",
-    "fr": "Petit bloc avec un galet, listé avec les segments de lift au chapitre 2 du manuel. Sa fonction exacte n'est pas écrite."
+    "en": "The end piece of the lift: the small block that closes the top of the lift, inside which the chain turns back.",
+    "fr": "L'embout de fin de lift : le petit bloc qui ferme le haut du lift, et dans lequel la chaîne fait demi-tour."
    },
    "place": {
-    "en": "On the lift.",
-    "fr": "Sur le lift."
+    "en": "At the end of the lift, after the last Lift-Segment-C, screwed with four M2x4 screws.",
+    "fr": "Au bout du lift, après le dernier Lift-Segment-C, vissé avec quatre vis M2x4."
    },
    "notes": [
     {
@@ -3722,12 +3724,12 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Bracket that carries the catwalk. The manual uses 2 for the brake-run catwalk and 7 for the lift catwalk.",
-    "fr": "Console qui porte la passerelle. Le manuel en utilise 2 pour la passerelle de freinage et 7 pour celle du lift."
+    "en": "Bracket that carries a catwalk. The Legacy Kit has 2, for the brake-run catwalk. The lift catwalk, an extension sold separately, takes 7 on a lift of two straight segments.",
+    "fr": "Console qui porte une passerelle. Le Legacy Kit en a 2, pour la passerelle de freinage. La passerelle du lift, extension vendue à part, en prend 7 sur un lift de deux segments droits."
    },
    "place": {
-    "en": "Screwed to the side of the lift or of the brake run with M2 screws.",
-    "fr": "Vissée sur le côté du lift ou du frein avec des vis M2."
+    "en": "Screwed to the side of the lift or of the brake run with two M2x5 screws, and to the catwalk with two more.",
+    "fr": "Vissée sur le côté du lift ou du frein avec deux vis M2x5, et à la passerelle avec deux autres."
    },
    "notes": [
     {
@@ -3782,12 +3784,12 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "The two small screws of the kit. M2x4 for the lift segments and the catwalk links, M2x5 for the catwalk brackets. They look alike: the manual warns to tell them apart.",
-    "fr": "Les deux petites vis du kit. M2x4 pour les segments de lift et les Catwalk-Link, M2x5 pour les consoles de passerelle. Elles se ressemblent : le manuel demande de ne pas les confondre."
+    "en": "The two small screws of the kit. M2x4 for the lift segments, the three coach chassis of the train and the catwalk links. M2x5 for the catwalk brackets and the front chassis of the train. They look alike: sort them before you start.",
+    "fr": "Les deux petites vis du kit. M2x4 pour les segments de lift, les trois châssis de wagon du train et les Catwalk-Link. M2x5 pour les consoles de passerelle et le châssis avant du train. Elles se ressemblent : triez-les avant de commencer."
    },
    "place": {
-    "en": "Lift segments and catwalk.",
-    "fr": "Segments de lift et passerelle."
+    "en": "Lift segments, catwalks and train. The train takes 12 M2x4 and 2 M2x5.",
+    "fr": "Segments de lift, passerelles et train. Le train prend 12 M2x4 et 2 M2x5."
    },
    "notes": [
     {
@@ -3882,7 +3884,7 @@
    "basis": "shop",
    "role": {
     "en": "The entry kit of the Legacy Series: a compact layout with a lift of one straight segment, a lift unit and a Python coach.",
-    "fr": "Le kit d'entrée de la Legacy Series : un circuit compact avec un lift d'un segment droit, un bloc moteur de lift et un Python coach."
+    "fr": "Le kit d'entrée de la Legacy Series : un circuit compact avec un lift d'un segment droit, un bloc du lift et un Python coach."
    },
    "place": {
     "en": "A complete layout on its own.",
@@ -3894,8 +3896,12 @@
      "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series."
     },
     {
-     "en": "The platform count changes with the source: 308 pieces in the launch newsletter, 304 on the product page, 335 and 355 on the landing page.",
-     "fr": "Le nombre de pièces de plateforme change selon la source : 308 dans la lettre de lancement, 304 sur la page produit, 335 et 355 sur la page de présentation."
+     "en": "The cover of the manual prints 335 pieces. Every part of the build, with its quantity, is in the components index of the Starter Kit manual on this site.",
+     "fr": "La couverture du manuel imprime 335 pièces. Chaque pièce du montage, avec sa quantité, est dans l'index des pièces du manuel du Starter Kit sur ce site."
+    },
+    {
+     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged apart, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
+     "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift est prévue pour le moteur seulement : elle ne charge pas l'accu et, en pratique, elle ne fonctionne pas vraiment."
     }
    ],
    "specs": [
@@ -4159,8 +4165,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "The reference kit of the Legacy Series: 610 pieces, a lift of two straight segments, an Immelmann, a corkscrew, a flat helix, a brake run and a final curve.",
-    "fr": "Le kit de référence de la Legacy Series : 610 pièces, un lift de deux segments droits, un Immelmann, un corkscrew, une hélice à plat, une zone de freinage et une courbe finale."
+    "en": "The reference kit of the Legacy Series: a lift of two straight segments, an Immelmann, a corkscrew, a flat helix, a brake run with its catwalk and a final curve.",
+    "fr": "Le kit de référence de la Legacy Series : un lift de deux segments droits, un Immelmann, un corkscrew, une hélice à plat, une zone de freinage avec sa passerelle et une courbe finale."
    },
    "place": {
     "en": "A complete layout on its own. Its manual is on this site, chapter by chapter.",
@@ -4172,12 +4178,20 @@
      "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series."
     },
     {
-     "en": "The piece count changes with the source: 469 platform pieces in the launch newsletter, 520 on the product page, 610 on the landing page and on the manual cover.",
-     "fr": "Le nombre de pièces change selon la source : 469 pièces de plateforme dans la lettre de lancement, 520 sur la page produit, 610 sur la page de présentation et sur la couverture du manuel."
+     "en": "The cover of the manual prints 610 pieces. Every part of the build, with its quantity, is in the parts index of the Legacy Kit manual on this site.",
+     "fr": "La couverture du manuel imprime 610 pièces. Chaque pièce du montage, avec sa quantité, est dans l'index des pièces du manuel du Legacy Kit sur ce site."
     },
     {
      "en": "The two track lengths in the table do not count the same thing. The shop lists 3.5 m of V-Track. On the forum the team gives 4000 mm of track in all, of which 500 mm go into the lift and 160 mm into the brake run, and speaks of about 3500 mm left to shape freely.",
      "fr": "Les deux longueurs de voie du tableau ne comptent pas la même chose. La boutique indique 3,5 m de V-Track. Sur le forum, l'équipe donne 4000 mm de voie en tout, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage, et parle d'environ 3500 mm à mettre en forme librement."
+    },
+    {
+     "en": "The lift catwalk is not in the box. It is an extension sold separately, the Catwalk for Lift-Hill. The manual gives it its chapter 14 and draws it on the finished layout of its pages 4 and 5.",
+     "fr": "La passerelle du lift n'est pas dans la boîte. C'est une extension vendue à part, la Catwalk for Lift-Hill. Le manuel lui consacre son chapitre 14 et la dessine sur le circuit terminé de ses pages 4 et 5."
+    },
+    {
+     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged apart, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
+     "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift est prévue pour le moteur seulement : elle ne charge pas l'accu et, en pratique, elle ne fonctionne pas vraiment."
     }
    ],
    "specs": [
@@ -4606,8 +4620,8 @@
      "fr": "La page archivée mélange deux listes de pièces. L'une est la liste du Lite donnée ici. L'autre est une copie de celle du Starter Kit, avec un lift motorisé et 161 traverses. La taille de circuit qu'elle donne, 80 × 30 × 24 cm, est celle du Starter Kit : elle n'est donc pas reprise ici."
     },
     {
-     "en": "The archived page gives 4 m of rail and 1 m of V-Track, and does not say how the two figures relate.",
-     "fr": "La page archivée donne 4 m de rail et 1 m de V-Track, sans dire comment les deux chiffres se relient."
+     "en": "The archived page gives 4 m of rail and 1 m of V-Track.",
+     "fr": "La page archivée donne 4 m de rail et 1 m de V-Track."
     },
     {
      "en": "The archived page gives 165 pieces for the platform system and does not detail them. The families it lists add up to 106: 45 platforms, 4 feet, 46 joints and 11 supports.",
@@ -4810,8 +4824,8 @@
      "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection."
     },
     {
-     "en": "The shop matches this kit with the catwalk for three lift segments. A third segment comes with the Height Expansion: that link is our deduction, the shop does not state it.",
-     "fr": "La boutique associe ce kit à la passerelle pour trois segments de lift. Un troisième segment vient avec la Height Expansion : ce lien est notre déduction, la boutique ne l'écrit pas."
+     "en": "The shop matches this kit with the catwalk for three lift segments: the two straight segments of the Legacy Kit and the one of the Height Expansion in the box.",
+     "fr": "La boutique associe ce kit à la passerelle pour trois segments de lift : les deux segments droits du Legacy Kit et celui de la Height Expansion de la boîte."
     }
    ],
    "shopText": ""
@@ -5353,570 +5367,6 @@
    ]
   }
  ],
- "legacyKitSteps": [
-  {
-   "n": 1,
-   "title": {
-    "en": "Fundamentals",
-    "fr": "Les bases"
-   },
-   "pages": "6–8",
-   "parts": []
-  },
-  {
-   "n": 2,
-   "title": {
-    "en": "Lift assembly",
-    "fr": "Monter le lift"
-   },
-   "pages": "10–15",
-   "parts": [
-    {
-     "qty": 1,
-     "part": "legacy-lift-segment-a"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-joint-d"
-    },
-    {
-     "qty": 28,
-     "part": "legacy-joint-a"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-joint-b"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-joint-c"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-joint-e"
-    },
-    {
-     "qty": 7,
-     "part": "legacy-fundament"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-platform-b"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-platform-c"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-platform-e"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-feet-a"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-feet-b"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-feet-c"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-support-beams",
-     "label": "Support-A"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-support-beams",
-     "label": "Support-B"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-support-beams",
-     "label": "Support-C"
-    },
-    {
-     "qty": 5,
-     "part": "legacy-support-beams",
-     "label": "Support-D"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-support-beams",
-     "label": "Support-E"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-track-b"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-track-c"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-lift-segment-b"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-lift-segment-c"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-lift-top"
-    },
-    {
-     "qty": 24,
-     "part": "legacy-m2-screws",
-     "label": "M2x4",
-     "pic": "m2"
-    }
-   ]
-  },
-  {
-   "n": 3,
-   "title": {
-    "en": "Immelmann construction",
-    "fr": "Construire l'Immelmann"
-   },
-   "pages": "16–19",
-   "parts": [
-    {
-     "qty": 20,
-     "part": "legacy-joint-a"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-joint-b"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-joint-c"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-fundament"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-support-beams",
-     "label": "Support-A"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-support-beams",
-     "label": "Support-B"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-support-beams",
-     "label": "Support-C"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-support-beams",
-     "label": "Support-D"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-platform-a"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-platform-b"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-platform-c"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-feet-a"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-feet-b"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-feet-d"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-track-b"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-track-c"
-    }
-   ]
-  },
-  {
-   "n": 4,
-   "title": {
-    "en": "Corkscrew inversion construction",
-    "fr": "Construire le corkscrew"
-   },
-   "pages": "20–21",
-   "parts": [
-    {
-     "qty": 18,
-     "part": "legacy-joint-a"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-joint-e"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-fundament"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-feet-c"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-support-beams",
-     "label": "Support-A"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-support-beams",
-     "label": "Support-B"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-support-beams",
-     "label": "Support-C"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-support-beams",
-     "label": "Support-D"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-platform-a"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-platform-b"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-platform-c"
-    }
-   ]
-  },
-  {
-   "n": 5,
-   "title": {
-    "en": "Flat helix construction",
-    "fr": "Construire l'hélice à plat"
-   },
-   "pages": "22–23",
-   "parts": [
-    {
-     "qty": 10,
-     "part": "legacy-joint-a"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-track-b"
-    },
-    {
-     "qty": 5,
-     "part": "legacy-track-c"
-    },
-    {
-     "qty": 5,
-     "part": "legacy-fundament"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-support-beams",
-     "label": "Support-A"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-support-beams",
-     "label": "Support-B"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-feet-a"
-    },
-    {
-     "qty": 12,
-     "part": "legacy-platform-a"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-platform-b"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-platform-d"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-platform-e"
-    }
-   ]
-  },
-  {
-   "n": 6,
-   "title": {
-    "en": "Brake run construction",
-    "fr": "Construire la zone de freinage"
-   },
-   "pages": "24–27",
-   "parts": [
-    {
-     "qty": 23,
-     "part": "legacy-joint-a"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-joint-b"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-joint-c"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-track-b"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-fundament"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-support-beams",
-     "label": "Support-A"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-support-beams",
-     "label": "Support-B"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-support-beams",
-     "label": "Support-C"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-support-beams",
-     "label": "Support-D"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-platform-a"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-platform-b"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-feet-a"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-feet-c"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-brake-run-segment"
-    }
-   ]
-  },
-  {
-   "n": 7,
-   "title": {
-    "en": "Final curve construction",
-    "fr": "Construire la courbe finale"
-   },
-   "pages": "28–29",
-   "parts": [
-    {
-     "qty": 4,
-     "part": "legacy-joint-a"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-fundament"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-track-b"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-track-c"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-platform-a"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-platform-b"
-    },
-    {
-     "qty": 3,
-     "part": "legacy-support-beams",
-     "label": "Support-A"
-    }
-   ]
-  },
-  {
-   "n": 8,
-   "title": {
-    "en": "Track spine connection",
-    "fr": "Raccorder la spine de la voie"
-   },
-   "pages": "30–31",
-   "parts": [
-    {
-     "qty": 20,
-     "part": "legacy-spine-clip"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-rails-spine",
-     "label": "Spine"
-    }
-   ]
-  },
-  {
-   "n": 9,
-   "title": {
-    "en": "Track spine adjustment",
-    "fr": "Ajuster la spine"
-   },
-   "pages": "32–33",
-   "parts": []
-  },
-  {
-   "n": 10,
-   "title": {
-    "en": "Track assembly",
-    "fr": "Monter la voie"
-   },
-   "pages": "34–36",
-   "parts": [
-    {
-     "qty": 285,
-     "part": "legacy-track-a"
-    },
-    {
-     "qty": 1,
-     "part": "legacy-track-bridge"
-    }
-   ]
-  },
-  {
-   "n": 11,
-   "title": {
-    "en": "Brake run catwalk installation",
-    "fr": "Installer la passerelle de freinage"
-   },
-   "pages": "37",
-   "parts": [
-    {
-     "qty": 2,
-     "part": "legacy-catwalk-bracket"
-    },
-    {
-     "qty": 8,
-     "part": "legacy-m2-screws",
-     "label": "M2x5"
-    }
-   ]
-  },
-  {
-   "n": 12,
-   "title": {
-    "en": "Rail installation",
-    "fr": "Installer les rails"
-   },
-   "pages": "38–39",
-   "parts": [
-    {
-     "qty": 2,
-     "part": "legacy-rails-spine",
-     "label": "Rail"
-    }
-   ]
-  },
-  {
-   "n": 13,
-   "title": {
-    "en": "Chain assembly & installation",
-    "fr": "Monter et installer la chaîne"
-   },
-   "pages": "40–41",
-   "parts": [
-    {
-     "qty": 45,
-     "label": "Chain-Link with Hook",
-     "pic": "chain-link"
-    },
-    {
-     "qty": 150,
-     "label": "Chain-Link Flat",
-     "pic": "chain-link"
-    }
-   ]
-  },
-  {
-   "n": 14,
-   "title": {
-    "en": "Lift hill catwalk installation",
-    "fr": "Installer la passerelle du lift"
-   },
-   "pages": "42–43",
-   "parts": [
-    {
-     "qty": 7,
-     "part": "legacy-catwalk-bracket"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-catwalk-link"
-    },
-    {
-     "qty": 8,
-     "part": "legacy-m2-screws",
-     "label": "M2x4",
-     "pic": "m2"
-    },
-    {
-     "qty": 28,
-     "part": "legacy-m2-screws",
-     "label": "M2x5"
-    }
-   ]
-  },
-  {
-   "n": 15,
-   "title": {
-    "en": "Wheel assembly guide",
-    "fr": "Monter les roues du train"
-   },
-   "pages": "44–45",
-   "parts": []
-  }
- ],
- "legacyKitStepTotal": 902,
  "timeline": [
   {
    "date": "2022-05-31",

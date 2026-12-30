@@ -4,7 +4,7 @@ nav: Extensions
 description: Les extensions Length, Height et Brake-Run, la passerelle du lift, les lots de voie et les track bridges, avec le contenu exact de chaque lot.
 forum: legacy
 photo: expansion
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros, relevés sur la boutique officielle le 27 décembre 2026. Plusieurs extensions étaient épuisées à cette date. Chaque section ci-dessous renvoie à la fiche de son produit. Les wagons supplémentaires sont sur la page du [train](/legacy/train), vendu avec un, trois, quatre ou cinq wagons.
@@ -27,7 +27,7 @@ Fiche : [Length-Expansion](part:legacy-length-expansion).
 
 ## Height Expansion
 
-Un segment de lift de plus avec sa chaîne, et les supports pour rehausser le lift.
+Un segment de lift de plus, un Lift-Segment-B, avec sa chaîne de 12 maillons à crochet et 48 maillons plats, et les supports pour rehausser le lift.
 
 Fiche : [Height-Expansion](part:legacy-height-expansion).
 
@@ -53,7 +53,7 @@ Le réglage : [Zone de freinage](/drive/brake-run).
 
 ## Passerelle du lift
 
-La passerelle du lift n'est dans le contenu standard d'aucun kit. Les premières précommandes, au printemps 2025, pouvaient la prendre comme bonus gratuit, à choisir entre la passerelle, la Length Expansion et la Height Expansion. Elle se vend selon le nombre de segments de lift : un pour le Starter Kit, deux pour le Legacy Kit, trois pour le Legacy Plus Kit, quatre et cinq pour vos propres circuits, que la boutique appelle Creator-Mode.
+La passerelle du lift est une extension vendue à part. Elle n'est dans la boîte d'aucun kit, Legacy Kit compris. Le manuel du Legacy Kit lui consacre pourtant son chapitre 14, et la dessine sur le circuit terminé de ses pages 4 et 5. Les premières précommandes, au printemps 2025, pouvaient la prendre comme bonus gratuit, à choisir entre la passerelle, la Length Expansion et la Height Expansion. Elle se vend selon le nombre de segments de lift : un pour le Starter Kit, deux pour le Legacy Kit, trois pour le Legacy Plus Kit, quatre et cinq pour vos propres circuits, que la boutique appelle Creator-Mode.
 
 Fiche : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
@@ -61,7 +61,7 @@ Fiche : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
 ::prices legacy-lift-catwalk
 
-Elle comprend une plateforme avec garde-corps pour le sommet, des marches pour le début de la pente, et de longues marches le long du lift. Sa pose est [le chapitre 14 du manuel](/legacy/manual#14-installer-la-passerelle-du-lift).
+Elle comprend une plateforme avec garde-corps pour le sommet, des marches pour le début de la pente, et de longues marches le long du lift. Sa pose est [le chapitre 14 du manuel du Legacy Kit](/legacy/manual#14-installer-la-passerelle-du-lift), avec les pièces de la passerelle à deux segments.
 
 ## Les lots de voie
 

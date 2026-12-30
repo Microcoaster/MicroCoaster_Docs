@@ -2038,3 +2038,31 @@ td > .partlink:first-child .pthumb {
     gap: var(--sp-4);
   }
 }
+
+/* Index des pièces d'un kit (::kitindex) : une ligne par pièce, calculée sur les étapes. */
+.prose .kindex td,
+.prose .kindex th {
+  vertical-align: middle;
+}
+.prose .kindex .kindex-n {
+  color: var(--ink-3, inherit);
+  font-variant-numeric: tabular-nums;
+  width: 2.5rem;
+}
+.prose .kindex .kindex-pic {
+  width: 56px;
+  padding-right: 0;
+}
+.prose .kindex .kindex-q {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.prose .kindex tfoot td {
+  font-weight: 600;
+}
+.prose .kindex {
+  width: 100%;
+}
+.prose .kindex td:nth-child(3) {
+  width: 45%;
+}

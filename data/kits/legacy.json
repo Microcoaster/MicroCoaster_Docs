@@ -1,0 +1,567 @@
+{
+ "id": "legacy",
+ "item": "kit-legacy-kit",
+ "page": "legacy/manual",
+ "cover": {
+  "ref": "140325",
+  "pieces": 610
+ },
+ "steps": [
+  {
+   "n": 1,
+   "title": {
+    "en": "Fundamentals",
+    "fr": "Les bases"
+   },
+   "pages": "6–8",
+   "parts": []
+  },
+  {
+   "n": 2,
+   "title": {
+    "en": "Lift assembly",
+    "fr": "Monter le lift"
+   },
+   "pages": "10–15",
+   "parts": [
+    {
+     "qty": 1,
+     "part": "legacy-lift-segment-a",
+     "label": "Lift-Segment-A"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-joint-d"
+    },
+    {
+     "qty": 28,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-joint-e"
+    },
+    {
+     "qty": 7,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-e"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-E"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-lift-segment-b",
+     "label": "Lift-Segment-B"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-lift-segment-c",
+     "label": "Lift-Segment-C"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-lift-top"
+    },
+    {
+     "qty": 24,
+     "part": "legacy-m2-screws",
+     "label": "M2x4",
+     "pic": "m2"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": {
+    "en": "Immelmann construction",
+    "fr": "Construire l'Immelmann"
+   },
+   "pages": "16–19",
+   "parts": [
+    {
+     "qty": 20,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-feet-d"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-c"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": {
+    "en": "Corkscrew inversion construction",
+    "fr": "Construire le corkscrew"
+   },
+   "pages": "20–21",
+   "parts": [
+    {
+     "qty": 18,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-joint-e"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-c"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": {
+    "en": "Flat helix construction",
+    "fr": "Construire l'hélice à plat"
+   },
+   "pages": "22–23",
+   "parts": [
+    {
+     "qty": 10,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-track-c"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 12,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-d"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-e"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": {
+    "en": "Brake run construction",
+    "fr": "Construire la zone de freinage"
+   },
+   "pages": "24–27",
+   "parts": [
+    {
+     "qty": 23,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-brake-run-segment"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": {
+    "en": "Final curve construction",
+    "fr": "Construire la courbe finale"
+   },
+   "pages": "28–29",
+   "parts": [
+    {
+     "qty": 4,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-c"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": {
+    "en": "Track spine connection",
+    "fr": "Raccorder la spine de la voie"
+   },
+   "pages": "30–31",
+   "parts": [
+    {
+     "qty": 20,
+     "part": "legacy-spine-clip"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-rails-spine",
+     "label": "Spine"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": {
+    "en": "Track spine adjustment",
+    "fr": "Ajuster la spine"
+   },
+   "pages": "32–33",
+   "parts": []
+  },
+  {
+   "n": 10,
+   "title": {
+    "en": "Track assembly",
+    "fr": "Monter la voie"
+   },
+   "pages": "34–36",
+   "parts": [
+    {
+     "qty": 285,
+     "part": "legacy-track-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-bridge"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": {
+    "en": "Brake run catwalk installation",
+    "fr": "Installer la passerelle de freinage"
+   },
+   "pages": "37",
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-catwalk-bracket"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-m2-screws",
+     "label": "M2x5"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": {
+    "en": "Rail installation",
+    "fr": "Installer les rails"
+   },
+   "pages": "38–39",
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-rails-spine",
+     "label": "Rail"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": {
+    "en": "Chain assembly & installation",
+    "fr": "Monter et installer la chaîne"
+   },
+   "pages": "40–41",
+   "parts": [],
+   "include": "chain.legacy"
+  },
+  {
+   "n": 14,
+   "title": {
+    "en": "Lift hill catwalk installation",
+    "fr": "Installer la passerelle du lift"
+   },
+   "pages": "42–43",
+   "parts": [
+    {
+     "qty": 7,
+     "part": "legacy-catwalk-bracket"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-catwalk-link"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-m2-screws",
+     "label": "M2x4",
+     "pic": "m2"
+    },
+    {
+     "qty": 28,
+     "part": "legacy-m2-screws",
+     "label": "M2x5"
+    }
+   ],
+   "extension": true
+  },
+  {
+   "n": 15,
+   "title": {
+    "en": "Wheel assembly guide",
+    "fr": "Monter les roues du train"
+   },
+   "pages": "44–45",
+   "parts": [],
+   "include": "train"
+  }
+ ]
+}

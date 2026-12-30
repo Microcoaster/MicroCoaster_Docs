@@ -1,124 +1,219 @@
 ---
 title: Starter Kit Lite manual
 nav: Starter Kit Lite manual
-description: The official Starter Kit Lite manual plate by plate, with what its two photos establish about the layout and what it does not cover.
+description: The complete Starter Kit Lite build, from the first platform to the train, with the parts of each chapter, 3D views and the plates of the manual.
 forum: legacy
 updated: 2026-12-30
 ---
 
-This is the official manual of the [Starter Kit Lite](part:kit-starter-kit-lite), plate by plate. Its cover carries the reference 150325, 184 pieces, age 8+, and the name "Lite-Kit". Click a plate to enlarge it. Each plate carries the number of its page in the manual.
+This is the complete build of the [Starter Kit Lite](part:kit-starter-kit-lite) (reference 150325, ages 8 and up), from the first platform to the train. The printed manual only shows the finished layout, the chain and the train. It has no plates for the base, the lift, the supports and the track: for those chapters, the images on this page are 3D views made for this documentation. On these views, grey parts are already built and black parts are the ones you add. The "View in 3D" button opens the same view, which you can turn.
 
-It is a 16-page manual with no table of contents. It shows the finished layout in two photos (plates 4 and 5), then the chain (plates 6 and 7) and the train (plates 8 to 11). This page reproduces those eight plates. It does not reproduce the cover, the welcome text of page 2, the acknowledgements of page 3, the layout photos of page 12, page 13 and its QR codes, the notes pages 14 and 15 and the back cover. What page 13 says is reported in [After the build](/legacy/lite-manual#after-the-build).
+Click an image to enlarge it. The plates of the manual carry the number of their page.
 
 :::note Before you start
-Count your parts with the [parts index](/legacy/parts) and read [Before you build](/start/before-you-build). The product terms are explained in the [Glossary](/start/glossary), and the three manuals are presented together in [The manuals and the guide](/start/manuals).
+Count your parts with the [parts index](/legacy/lite-manual#parts-index) on this page and read [Before you build](/start/before-you-build). The assemblies that come back everywhere, two bolted Joint-A, a support in a joint, two hooked platforms, are explained on the page [The basics of the system](/legacy/basics). The words of the system are defined in the [Glossary](/start/glossary).
 :::
-
-## What this manual covers
-
-The manual has no assembly plate for the base, the supports, the lift or the track. It has no "Required Components" box, no parts list for the layout and no page about the lift unit. Its chapters carry the numbers 6 and 7, and nothing comes before them but the two photos.
-
-| Part of the build | In this manual | Where it is explained |
-|---|---|---|
-| Basic assemblies: joints, supports, platforms | No plate | [System fundamentals](/legacy/basics) |
-| Base, supports and lift of this layout | The photos of plates 4 and 5 | No document draws them |
-| Spine, crossties and rails | The photos of plates 4 and 5 | Legacy Kit manual: [spine](/legacy/manual#8-track-spine-connection), [crossties](/legacy/manual#10-track-assembly), [rails](/legacy/manual#12-rail-installation) |
-| Chain | Plates 6 and 7 | [Assembling and fitting the chain](/legacy/chain) |
-| Train | Plates 8 to 11 | [The Legacy train](/legacy/train) |
-
-The manual does not say why its numbers start at 6. Plates 34 and 36 of the [Starter Kit manual](/legacy/starter-manual) print the same numbers, 6 and 7, on the same chapters.
 
 ## The finished layout
 
-These two photos are the only reference the manual gives for building the base, the supports, the lift and the track. They have no caption and no text.
+The manual shows the finished layout in two photos. The lift climbs in a straight line from the lift unit and tips over at the crest. The track comes down at once while turning left, turns back above the first lobe of the base, crosses towards the unit in an S, goes round its end in a low curve above the second lobe and enters the unit.
 
 ![Plate 4: the finished layout seen at an angle, with the base of platforms, the lift on its trestle, the track and the three-coach train on the lift](manual:lite/04)
 
-From the photo of plate 4:
-
-- **The base.** The platforms form a line closed on itself, laid flat. The housing of the lift unit is part of that line: platforms hook onto both of its ends.
-- **The supports.** Most of them start from a platform. A few start from a round pad set apart, linked to the line by a flat bar. Deduced from the shape and from the parts index: that bar is a foot.
-- **The lift.** The lift unit is at one end of the layout. The lift climbs in a straight line to the crest. The crest is carried by a trestle, of which two long, spread supports can be seen.
-- **The track.** After the crest, the track comes down through a half turn. It runs back along the lift in an S shape, goes round the end of the lift unit in a low curve and enters the unit. The layout is closed. The photo shows no inversion, no brake-run segment and no place where the track passes over itself.
-- **The colours.** The spine and the crossties are black, the two rails are white and translucent.
-- **The train.** It has three coaches behind its front chassis. Plates 10 and 11 draw the same train.
-
-The photo does not allow the platforms, joints, supports or crossties to be counted: it is taken from one side only and some parts hide others. The only known figures come from the kit sheet. They are given in [The manual and the kit sheet](/legacy/lite-manual#the-manual-and-the-kit-sheet).
+The lift unit of this kit has no motor and no battery: a hand crank drives the chain. It is fixed on the large toothed wheel on the side of the unit.
 
 ![Plate 5: the lift unit seen close up, with the hand crank on its large toothed wheel, the small gear above it, and the train engaged on the bottom of the lift](manual:lite/05)
 
-From the photo of plate 5:
+## 1. Base construction
 
-- **The hand crank.** A grey handle is fixed on a large toothed wheel, on the side of the lift unit. That wheel meshes with a smaller gear placed above it. The photo shows no cell slot, no switch and no speed control, but it shows only one side of the unit.
-- **The bottom of the lift.** The first lift segment is screwed to the unit: two pairs of screws can be seen on its side. White pieces can be seen in the groove in the middle of the segment. Deduced from the shape: they are the links of the chain.
-- **The train.** Its front cover has two holes, like the one drawn on plate 10.
+<details class="pfold" open><summary>Parts for this chapter</summary>
 
-The manual writes nothing about the hand crank: neither how it is fitted, nor which way to turn it.
+::kitstep lite 1
 
-Plate 6 draws the lift with its crossties and rails already in place. From that drawing, the structure and the track are finished when chapter 6 starts. The [Legacy Kit](/legacy/manual) and [Starter Kit](/legacy/starter-manual) manuals follow the same order: the structure, the spine, the crossties, the rails, then the chain and the train.
+</details>
 
-## 6. Chain assembly & installation
+The base is a line of platforms closed on itself. The lift unit is part of it: the line leaves one of its ends and comes back to the other. Put the unit in front of you, the crank towards you. The lift will climb to the right.
 
-The manual says: arrange all chain pieces in this order, then use a tool to guide the chain from top to bottom until it reaches the gear.
+Hook the platforms in this order, starting from the right end of the unit. The connection is shown in [The platform connection](/legacy/basics#the-platform-connection).
+
+1. In a straight line, under the future lift: two [Platform-A](part:legacy-platform-a), then the [Platform-C](part:legacy-platform-c).
+2. The first lobe, a wide half-turn going away from you: five Platform-A.
+3. The return towards the unit, which narrows to form the waist of the base: two Platform-A, one [Platform-B](part:legacy-platform-b), then three Platform-A.
+4. The second lobe: one Platform-B, then seven Platform-A that go round the left end of the unit and hook onto it.
+
+::scene lite 1 | 3D view 1: the closed line of platforms, with the hand-crank lift unit
+
+The feet and the Fundament come next. A [Fundament](part:legacy-fundament) is the socket a support stands in. Count the platforms from the right end of the unit, in the order you placed them.
+
+- Two [Feet-B](part:legacy-feet-b) leave the two sides of the Platform-C, the third platform. Each carries a Fundament.
+- One Feet-B leaves platform 12 and another leaves platform 14, both towards the inside of the loop. Each carries a Fundament.
+- Seven Fundament sit directly on platforms 6, 9, 12, 14, 16, 18 and 21.
+
+::scene lite 2 | 3D view 2: the four feet and the eleven Fundament in place
+
+## 2. Lift assembly
+
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep lite 2
+
+</details>
+
+The lift is carried by a trestle, a pair of legs made of supports. It is built on the two Fundament of the Platform-C.
+
+On each Fundament, bolt two [Joint-A](part:legacy-joint-a) to make a hinge, then stand a Support-E in it, the longest of the [supports](part:legacy-support-beams). At the top of each leg, build a second Joint-A hinge. The two legs lean towards each other. Between their tops, slide in a Support-A on which you have threaded the [Joint-D](part:legacy-joint-d), the cradle that will hold the lift. Each pair of Joint-A is tightened with a bolt and a nut, see [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a).
+
+::scene lite 3 | 3D view 3: the trestle, two Support-E legs joined at the top by a Support-A that carries the Joint-D
+
+The lift is built starting from the unit: the [Lift-Segment-A](part:legacy-lift-segment-a), the curve at the foot, the [Lift-Segment-B](part:legacy-lift-segment-b), straight, two [Lift-Segment-C](part:legacy-lift-segment-c), which make the crest and tip the track into the descent, and the [Lift-Segment-E](part:legacy-lift-top), the small block that closes the top of the lift and in which the chain turns back. Each of the five junctions, the one with the unit included, is screwed with four M2x4 screws. Then rest the underside of the first Lift-Segment-C in the Joint-D of the trestle.
+
+::scene lite 4 | 3D view 4: the five parts of the lift screwed from the unit, the crest resting on the trestle
+
+## 3. Support construction
+
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep lite 3
+
+</details>
+
+Each track support starts from a Fundament and ends with a head that will carry the spine: a [Track-B](part:legacy-track-b) or a [Track-C](part:legacy-track-c). A hinge of two Joint-A lets you lean the head towards the track. The Track-C plugs into the end of a support. The Track-B mounts directly on the hinge, see [Track-B and Track-C](/legacy/basics#track-b-and-track-c). On the views, the supports carry their letter.
+
+Start with the three tallest supports.
+
+- **Platform 6**, in the first lobe: a Support-D, a hinge, a Support-A, a Track-C.
+- **Platform 9**: a Support-B, a hinge, a Track-B.
+- **Platform 12**: a Support-B, a hinge, a Support-C, a Track-C. This support gets a brace: a Support-C leaves a hinge placed on the Fundament of the nearby Feet-B and climbs to a [Joint-B](part:legacy-joint-b) clamped on the upper Support-C. The Joint-B bolts onto a Joint-A, see [Joint-A to Joint-B](/legacy/basics#joint-a-to-joint-b).
+
+::scene lite 5 | 3D view 5: the supports of platforms 6, 9 and 12, with the brace
+
+Then build the five supports of the descent and the second lobe.
+
+- **Platform 14**: a Support-B, a hinge, a Support-B, a Track-C.
+- **Fundament of the Feet-B of platform 14**: a hinge and a Track-B, with no support.
+- **Platforms 16, 18 and 21**: a hinge and a Track-B, with no support.
+
+Do not tighten the bolts fully yet: the heads are aligned once the spine is in place.
+
+::scene lite 6 | 3D view 6: the five supports of the descent and the second lobe
+
+## 4. Track-spine installation
+
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep lite 4
+
+</details>
+
+The spine is the central tube of the track. It leaves the exit of the lift, after the crest, passes over each support head in this order, platforms 6, 9, 12 and 14, the Feet-B of platform 14, then platforms 16, 18 and 21, and enters the lift unit at its left end. On each head, a [spine clip](part:legacy-spine-clip) holds it.
+
+Lay the spine without forcing it and let it take even curves. Turn each head so that it lines up with the spine, then tighten the bolts of the hinges. Cut the spine to length at the entry of the unit. The useful techniques are in the [Assembly tips](/legacy/tips#spine).
+
+::scene lite 7 | 3D view 7: the spine laid from the exit of the lift to the entry of the unit, held by a spine clip on each head
+
+## 5. Track assembly
+
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep lite 5
+
+</details>
+
+The ties, the [Track-A](part:legacy-track-a), clip onto the spine one after the other, from the exit of the lift to the entry of the unit. Keep an even gap, about one tie width, and skip the support heads, which already hold the spine. In the curves, each tie stays square to the spine: this is what banks the track towards the inside of the curve. The assembly is shown in [The track](/legacy/basics#the-track).
+
+::scene lite 8 | 3D view 8: the ties clipped along the whole length of the spine
+
+## 6. Rail installation
+
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep lite 6
+
+</details>
+
+Each rail is pressed into the ends of the ties. Start from the entry of the lift unit, go up the lift, go round the layout and come back to the starting point, where the rail is cut to length. Lay one rail completely before starting the second. The techniques that help to lay and trim the rails are in the [Assembly tips](/legacy/tips#rails).
+
+::scene lite 9 | 3D view 9: the two rails laid on the lift and round the whole layout
+
+## 7. Chain assembly & installation
+
+<details class="pfold" open><summary>Parts for this chapter</summary>
+
+::kitstep lite 7
+
+</details>
+
+The layout is closed. This chapter assembles the chain and feeds it into the lift. The chain is made of two kinds of links: flat links, and hook links that catch the train. The manual says: lay out all the chain pieces in this order. The order drawn on plate 6 is one hook link, then four flat links.
 
 ![Plate 6: the order of the links, the chain lowered into the top of the lift (1), then guided downwards with a tool (2)](manual:lite/06)
 
-![Plate 7: the instruction to stop the engine; the last link folded onto the first (6), closed with a click (7)](manual:lite/07)
+Use a tool to guide the chain from the top down until it reaches the gear. Then turn the crank slowly: the gear drives the chain, which goes round under the lift and comes back up. Stop turning before the chain reaches the entry at the top, and connect it to the first piece. The last link closes with a click.
 
-:::note The manual speaks of an engine, the kit has a hand crank
-Plate 7 says: stop the engine before the chain reaches the entrance at the top. Plate 5 shows a hand crank, and the kit sheet describes a manual lift. The steps of this chapter are numbered 1, 2, 6 and 7: steps 3 to 5 are not in this manual.
-:::
+![Plate 7: the last link folded onto the first (6), closed with a click (7)](manual:lite/07)
 
-The order of the links, the handling and the differences between the three manuals are explained on [Assembling and fitting the chain](/legacy/chain).
+The manual prints "Stop the engine" on plate 7: on the Lite, stop turning the crank. The steps of its plates are numbered 1, 2, 6 and 7: there is nothing to do between 2 and 6 except turn the crank. The plates give the order of the links, not their number: the grid of this chapter gives it. The whole technique is explained on the page [Assembling and fitting the chain](/legacy/chain#on-the-starter-kit-lite-a-hand-crank).
 
-## 7. Coach assembly guide
+## 8. Train assembly
 
-Under this title, printed "7. Coach assemply guide" on plate 8, the manual builds the underside of the train: the four wheel assemblies, the front chassis and the three coach chassis.
+<details class="pfold" open><summary>Parts for this chapter</summary>
 
-![Plate 8: the items list of the train, step 1, a wheel assembly to build four times, and the instruction to keep all fasteners half way in](manual:lite/08)
+::kitstep lite 8
+
+</details>
+
+The train has a front chassis and three coaches. The manual prints the number 7 on both of its halves, the chassis then the bodies, and the number 6 on the chain: here they are chapters 8 and 7.
+
+### The chassis
+
+First build the four wheel assemblies: step 1 is done four times. Then build the front chassis, then the three coach chassis, and couple them in a line. Plate 8 prints "Keep all fasteners half way in": the instruction applies only to the two M2x5 screws of the front chassis, which stay half way in. The M2x4 screws of the coach chassis are tightened until the stack closes, without forcing.
+
+![Plate 8: the items list of the train, and step 1, a wheel assembly to build four times](manual:lite/08)
 
 ![Plate 9: the front chassis (2), the three coach chassis with their couplings (3, 4, 5), then the four coupled in a line (6)](manual:lite/09)
 
-## 7. Chassis assembly guide
+### The bodies
 
-The manual gives the number 7 to this chapter too, printed "7. Chassis assemply guide" on plate 10. It builds the top of the train. The manual says that all the parts interlock and that the assembly is done without glue.
+The seats and their lap bars push onto the floor of each coach, three times. The front cover and the three bodies then go onto the four chassis. Everything pushes together, without glue.
 
 ![Plate 10: the seats and their lap bars on the floor of a coach, to build three times (1), and the front cover with its bracket](manual:lite/10)
 
 ![Plate 11: the front cover and the three coach bodies placed on the four chassis (2)](manual:lite/11)
 
-The assembly of the wheels, the chassis and the bodies, the glue the manual allows and the care of the train are explained on [The Legacy train](/legacy/train).
-
-## The manual and the kit sheet
-
-The Starter Kit Lite sheet follows the archived pages of the official shop. The table sets side by side what the manual shows and what the sheet writes.
-
-| Subject | Manual | Kit sheet |
-|---|---|---|
-| Name | "Lite-Kit", on the cover | Starter Kit Lite, teased under the name Legacy-Lite |
-| Number of pieces | 184, on the cover, with no detail | No total. 45 platforms, 4 feet, 46 joints, 11 supports, 107 track pieces |
-| Lift | A hand crank, plate 5. An engine in the text of plate 7 | 1 segment, manual, with a hand crank |
-| Brake run | None on plate 4 | No |
-| Train | Three coaches, plates 4, 10 and 11 | 3 coaches |
-| Track length | Not given | 1 m of V-Track, 4 m of rail in total |
-| Scale | Not given | 1:78 |
-| Dates | © 2025, on the back | Revealed on 12 April 2025, withdrawn on 23 October 2025 |
-
-The two sources agree on the hand-cranked lift, the absence of a brake run and the three-coach train.
-
-They do not agree on the number of pieces. The families of the sheet make 45 + 4 + 46 + 11 = 106 structure pieces, and 213 with the 107 track pieces, without the lift or the train. That is already more than the 184 of the cover. The sheet also gives "165 pieces" for the platform system, a figure it does not detail. The manual does not say what its figure counts.
-
-The page [Legacy Series kits](/legacy/kits#starter-kit-lite) sums up the sheet and shows other photos of the layout and a video of the kit running.
+The train is the same for all Legacy kits. Each step is explained on its page: [The Legacy train](/legacy/train#assembly).
 
 ## After the build
 
-The manual has no page about the first run or about adjustments. Its page 13 only says that the layout can grow with extra track, supports and platforms, new elements or expansion packs. It points to the official website, the Discord server and the YouTube channel of MicroCoaster. The kit sheet says the kit takes every Legacy expansion: see [Legacy Series expansions](/legacy/expansions).
+Your layout should now look like this view, and like the photo of plate 4.
 
-If the train does not finish the lap, go to [Troubleshooting](/help/troubleshooting). To build another layout with the same parts, see [Designing a layout](/layout/design). The [General index](/start/index) leads to each subject.
+::scene lite 10 | 3D view 10: the finished layout, with the chain and the train on the lift
+
+Before the first full run:
+
+1. Roll the train by hand round the whole layout. It must not catch anywhere.
+2. Put the train at the foot of the lift and turn the crank. A hook of the chain catches the train and carries it up to the crest.
+
+If the train does not finish the run, go to [Troubleshooting](/help/troubleshooting). Once this layout works, every part can be reused for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
+
+The two other manuals: [Legacy Kit manual](/legacy/manual) and [Starter Kit manual](/legacy/starter-manual).
+
+## The manual and the kit sheet
+
+The cover of the manual names this kit "Lite-Kit". It was announced as Legacy-Lite and it is sold as the Starter Kit Lite: it is the same kit. Its sheet, with other photos of the layout and a video of the kit running, is summarised on the page [The Legacy Series kits](/legacy/kits#starter-kit-lite).
+
+## Parts index
+
+Every part of the build, with its quantity and the chapters that use it. The index is added up from the grids of the chapters above.
+
+::kitindex lite
+
+This count adds every part of the build chapters: structure, track, spine, rails, chain links, fasteners and the parts of the train. Extensions are counted apart. The cover of the manual prints 184 pieces.
+
+The lift unit with its crank and the bolts and nuts of the joints are in the box without being counted.
 
 ## Sources
 
-- Starter Kit Lite manual ("Lite-Kit"), reference 150325, 16 pages. Plates 4 to 11 reproduced. Pages 1, 13 and 16 read and reported as text.
-- Pages not reproduced: page 2 (welcome text), page 3 (acknowledgements), page 12 (layout photos), pages 14 and 15 (notes, blank).
-- Starter Kit manual, reference 130325, plates 34 and 36, for the chapter numbers.
-- Starter Kit Lite sheet in the parts catalogue of this site. The sheet follows the archived pages of the official shop of 22 April and 5 August 2025. It takes the date of 12 April 2025 from the MicroCoaster newsletter of that day, and the withdrawal of 23 October 2025 from the MicroCoaster forum, Legacy Series.
+- Starter Kit Lite manual ("Lite-Kit"), reference 150325, 16 pages: plates 4 to 11.
+- Photos of the finished layout, plates 4 and 5 of the manual and the kit sheet: the route, the base, the trestle, the supports and the lift of chapters 1 to 6.
+- Official 3D models of the Legacy Kit parts, supplied by the team: the 3D views and the quantities of chapters 1 to 6, counted on the scene.
+- Starter Kit manual, reference 130325: the same lift, with the order of its segments and the four M2x4 screws per junction.
+- Advice from the team and from owners is gathered on the page [Assembly tips](/legacy/tips).

@@ -39,8 +39,8 @@ Un tournevis électrique de précision avec un jeu d'embouts facilite les longue
 
 | Vis | Où elle va |
 | --- | --- |
-| M2x4 | Segments du lift, et les quatre Catwalk-Link de la passerelle du lift |
-| M2x5 | Consoles de passerelle |
+| M2x4 | Segments du lift, les trois châssis de wagon du train, et les Catwalk-Link de la passerelle du lift |
+| M2x5 | Consoles de passerelle, et le châssis avant du train |
 | Boulon M3x10 avec écrou | Joints |
 
 ::cards legacy-m2-screws legacy-bolt-nut
@@ -51,7 +51,7 @@ Triez-les avant de commencer. Les segments du lift prennent les M2x4. Quand un p
 
 ## L'alimentation
 
-Le bloc du lift fonctionne avec un accu lithium 18650, 3,7 V, ou avec un câble USB-C. L'accu n'est pas fourni. Voir [Batteries et alimentation](/drive/batteries). La planche du manuel qui montre l'accu et les commandes est expliquée dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
+Le bloc du lift fonctionne avec un accu lithium 18650, 3,7 V. L'accu n'est pas fourni, et il se charge à part, dans un chargeur. La prise USB-C du bloc du lift ne le charge pas et n'est pas un moyen de faire tourner le lift. Voir [Batteries et alimentation](/drive/batteries). La planche du manuel qui montre l'accu et les commandes est expliquée dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
 
 ## Pendant le montage
 

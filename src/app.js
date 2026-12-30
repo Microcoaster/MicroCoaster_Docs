@@ -151,6 +151,11 @@ function create() {
   // Les fichiers des pages internes ne sont servis qu'à l'équipe : pour le public, ils n'existent pas.
   app.use((req, res, next) => (!req.team && TEAM_FILES.test(req.path) ? next() : statics(req, res, next)));
 
+  // Les scènes 3D des pages de montage (data/scenes/<kit>.json), lues par assets/js/scene.js.
+  app.get('/scenes/:kit([a-z0-9-]+).json', (req, res, next) => {
+    res.sendFile(path.join(root, 'data', 'scenes', `${req.params.kit}.json`), { maxAge: production ? '1d' : 0 }, (err) => err && next());
+  });
+
   const prefix = (lang) => (lang === DEFAULT_LANG ? '' : `/${lang}`);
 
   /** Variables communes à toutes les pages. */

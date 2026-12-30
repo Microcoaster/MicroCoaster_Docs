@@ -15,6 +15,8 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **18650 cell** (glossary): [Batteries and power](/drive/batteries)
 - **airtime** (glossary): [G-forces](/layout/physics#g-forces), in Coaster physics
 - **assembly tips**: [Assembly tips for the Legacy Series](/legacy/tips)
+- **ball bearing** (glossary): [Step 6: the coupling](/legacy/train#step-6-the-coupling), in The Legacy train
+- **banked turns**: [5.5 Banked Turns](/layout/physics#5-5-banked-turns), in Coaster physics
 - **base** (glossary): [The platform connection](/legacy/basics#the-platform-connection), in System fundamentals
 - **basic assemblies**: [The six assemblies of plate 6](/legacy/basics#the-six-assemblies-of-plate-6), in System fundamentals
 - **before you build: time, space, tools**: [Before you build](/start/before-you-build)
@@ -25,6 +27,7 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **brake-run catwalk**: [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
 - **brake-run segment** (glossary): [Brake run](/drive/brake-run)
 - **buying safely**: [Buying safely](/legacy/kits#buying-safely), in Legacy Series kits
+- **calculating forces, worked figures**: [6.1 Calculating Forces](/layout/physics#6-1-calculating-forces), in Coaster physics
 - **care of the train**: [Care](/legacy/train#care), in The Legacy train
 - **catwalk** (glossary): [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
 - **catwalk link** (glossary): [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation), in Legacy Kit manual
@@ -40,7 +43,8 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **coach** (glossary): [What it is](/legacy/train#what-it-is), in The Legacy train
 - **coach body** (glossary): [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
 - **coach chassis** (glossary): [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis), in The Legacy train
-- **corkscrew** (glossary): [4. Corkscrew inversion construction](/legacy/manual#4-corkscrew-inversion-construction), in Legacy Kit manual
+- **corkscrew** (glossary): [5.3 Corkscrews](/layout/physics#5-3-corkscrews), in Coaster physics
+- **corkscrew, building it**: [4. Corkscrew inversion construction](/legacy/manual#4-corkscrew-inversion-construction), in Legacy Kit manual
 - **coupling** (glossary): [Step 6: the coupling](/legacy/train#step-6-the-coupling), in The Legacy train
 - **crest** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift hill
 - **crosstie** (glossary): [The track](/legacy/basics#the-track), in System fundamentals
@@ -49,21 +53,24 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **differences between the manuals, chapter 1**: [What differs between the two manuals](/legacy/basics#what-differs-between-the-two-manuals), in System fundamentals
 - **differences between the manuals, the chain**: [What changes from one manual to the next](/legacy/chain#what-changes-from-one-manual-to-the-next), in Assembling and fitting the chain
 - **drawbar** (glossary): [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis), in The Legacy train
+- **drops and hills**: [5.1 Drops and Hills](/layout/physics#5-1-drops-and-hills), in Coaster physics
 - **element** (glossary): [The art of shaping](/layout/physics#the-art-of-shaping), in Coaster physics
 - **energy**: [Energy](/layout/physics#energy), in Coaster physics
 - **expansions**: [Legacy Series expansions](/legacy/expansions)
 - **eye** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
 - **fence** (glossary): [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
 - **finished layout of the Starter Kit Lite**: [The finished layout](/legacy/lite-manual#the-finished-layout), in Starter Kit Lite manual
-- **first run, Legacy Kit**: [First run](/legacy/manual#first-run), in Legacy Kit manual. The two other manuals have no page about it
-- **first run, Starter Kit**: [8. Chassis assembly guide](/legacy/starter-manual#8-chassis-assembly-guide), in Starter Kit manual
+- **first run, Legacy Kit**: [First run](/legacy/manual#first-run), in Legacy Kit manual
+- **first run, Starter Kit**: [First run](/legacy/starter-manual#first-run), in Starter Kit manual
 - **first run, Starter Kit Lite**: [After the build](/legacy/lite-manual#after-the-build), in Starter Kit Lite manual
 - **flange** (glossary): [Joint-C](/legacy/basics#joint-c), in System fundamentals
-- **flat helix** (glossary): [5. Flat helix construction](/legacy/manual#5-flat-helix-construction), in Legacy Kit manual
+- **flat helix** (glossary): [5.4 Helixes](/layout/physics#5-4-helixes), in Coaster physics
+- **flat helix, building it**: [5. Flat helix construction](/legacy/manual#5-flat-helix-construction), in Legacy Kit manual
 - **flat link** (glossary): [What the chain is made of](/legacy/chain#what-the-chain-is-made-of), in Assembling and fitting the chain
 - **foot** (glossary): [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a), in System fundamentals
 - **forces**: [Forces](/layout/physics#forces), in Coaster physics
 - **friction** (glossary): [Friction](/layout/physics#friction), in Coaster physics
+- **friction, reducing it**: [3.2 Minimizing Friction](/layout/physics#3-2-minimizing-friction), in Coaster physics
 - **front chassis** (glossary): [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis), in The Legacy train
 - **front cover** (glossary): [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
 - **Fundament** (glossary): [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a), in System fundamentals
@@ -72,9 +79,9 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **glue for the fences**: [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
 - **gravity** (glossary): [Forces](/layout/physics#forces), in Coaster physics
 - **guide** (glossary): [Coaster physics](/layout/physics)
-- **guide, what it does not cover**: [What the guide does not cover](/layout/physics#what-the-guide-does-not-cover), in Coaster physics
 - **hand crank** (glossary): [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank), in Assembling and fitting the chain
 - **heartline** (glossary): [The heartline](/layout/physics#the-heartline), in Coaster physics
+- **helixes**: [5.4 Helixes](/layout/physics#5-4-helixes), in Coaster physics
 - **Immelmann** (glossary): [3. Immelmann construction](/legacy/manual#3-immelmann-construction), in Legacy Kit manual
 - **inertia** (glossary): [Forces](/layout/physics#forces), in Coaster physics
 - **inset** (glossary): [Reading a manual page](/start/manuals#reading-a-manual-page), in The manuals and the guide
@@ -93,22 +100,25 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **layout, how much track**: [How much track](/layout/design#how-much-track), in Designing a layout
 - **Legacy Kit manual**: [Legacy Kit manual](/legacy/manual)
 - **lift** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift hill
-- **lift catwalk**: [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation), in Legacy Kit manual
+- **lift catwalk**: [Extension: the lift catwalk](/legacy/manual#extension-the-lift-catwalk), in Legacy Kit manual
 - **lift segment** (glossary): [Parts](/drive/lift-hill#parts), in Lift hill
 - **lift unit** (glossary): [The lift unit](/legacy/basics#the-lift-unit), in System fundamentals
 - **lift, adding a segment**: [Adding a segment](/drive/lift-hill#adding-a-segment), in Lift hill
-- **lift, setting the speed**: [Setting the speed](/drive/lift-hill#setting-the-speed), in Lift hill
+- **lift, speed control**: [The speed control](/drive/lift-hill#the-speed-control), in Lift hill
 - **Lift-Segment-E** (glossary): [Lift-Segment-E](part:legacy-lift-top)
 - **link with hook** (glossary): [The order of the links](/legacy/chain#the-order-of-the-links), in Assembling and fitting the chain
 - **looping** (glossary): [The shape](/layout/looping#the-shape), in Building a looping
 - **looping, parts list**: [The parts](/layout/looping#the-parts), in Building a looping
 - **looping, supports**: [The supports](/layout/looping#the-supports), in Building a looping
+- **loops, the physics**: [5.2 Loops](/layout/physics#5-2-loops), in Coaster physics
 - **M2x4 and M2x5 fasteners** (glossary): [Fasteners](/start/before-you-build#fasteners), in Before you build
 - **manual** (glossary): [The four documents](/start/manuals#the-four-documents), in The manuals and the guide
 - **mount** (glossary): [Track-B and Track-C](/legacy/basics#track-b-and-track-c), in System fundamentals
 - **official documents**: [The four documents](/start/manuals#the-four-documents), in The manuals and the guide
 - **ordering a part**: [Ordering](/legacy/parts#ordering), in Legacy Series parts
 - **part names depending on the source**: [One part, three names](/legacy/parts#one-part-three-names), in Legacy Series parts
+- **parts index, Legacy Kit**: [Parts index](/legacy/manual#parts-index), in Legacy Kit manual
+- **parts index, Starter Kit**: [9. Components index](/legacy/starter-manual#9-components-index), in Starter Kit manual
 - **parts, illustrated index**: [Legacy Series parts](/legacy/parts)
 - **pin** (glossary): [Step 1: the four wheel assemblies](/legacy/train#step-1-the-four-wheel-assemblies), in The Legacy train
 - **plate** (glossary): [Reading a manual page](/start/manuals#reading-a-manual-page), in The manuals and the guide
@@ -124,7 +134,6 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **rails, fitting them**: [12. Rail installation](/legacy/manual#12-rail-installation), in Legacy Kit manual
 - **rails, tips**: [Rails](/legacy/tips#rails), in Assembly tips for the Legacy Series
 - **reading order by kit**: [Where to start with your kit](/start/manuals#where-to-start-with-your-kit), in The manuals and the guide
-- **ring** (glossary): [The parts of the train](/legacy/train#the-parts-of-the-train), in The Legacy train
 - **seat** (glossary): [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
 - **seats and coach bodies**: [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
 - **shaping the track, according to the guide**: [The art of shaping](/layout/physics#the-art-of-shaping), in Coaster physics
@@ -154,11 +163,13 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **train that loses speed**: [The train loses speed over time](/legacy/train#the-train-loses-speed-over-time), in The Legacy train
 - **train, the assembly**: [Assembly](/legacy/train#assembly), in The Legacy train
 - **train, the parts**: [The parts of the train](/legacy/train#the-parts-of-the-train), in The Legacy train
+- **train, weight distribution**: [7.1 Train Design and Weight Distribution](/layout/physics#7-1-train-design-and-weight-distribution), in Coaster physics
 - **trestle** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
 - **troubleshooting**: [Troubleshooting](/help/troubleshooting)
+- **USB-C socket of the lift unit**: [The lift unit](/legacy/basics#the-lift-unit), in System fundamentals
 - **V-Track** (glossary): [The system](/legacy/kits#the-system), in Legacy Series kits
 - **wheel assembly** (glossary): [Step 1: the four wheel assemblies](/legacy/train#step-1-the-four-wheel-assemblies), in The Legacy train
-- **wordings of the guide to read with care**: [Wordings to read with care](/layout/physics#wordings-to-read-with-care), in Coaster physics
+- **wheels**: [The wheels](/legacy/train#the-wheels), in The Legacy train
 
 ## Parts
 

@@ -1,0 +1,38 @@
+{
+ "legacy": [
+  {
+   "qty": 39,
+   "label": "Chain-Link with Hook",
+   "pic": "chain-link"
+  },
+  {
+   "qty": 156,
+   "label": "Chain-Link Flat",
+   "pic": "chain-link"
+  }
+ ],
+ "starter": [
+  {
+   "qty": 27,
+   "label": "Chain-Link with Hook",
+   "pic": "chain-link"
+  },
+  {
+   "qty": 108,
+   "label": "Chain-Link Flat",
+   "pic": "chain-link"
+  }
+ ],
+ "lite": [
+  {
+   "qty": 27,
+   "label": "Chain-Link with Hook",
+   "pic": "chain-link"
+  },
+  {
+   "qty": 108,
+   "label": "Chain-Link Flat",
+   "pic": "chain-link"
+  }
+ ]
+}

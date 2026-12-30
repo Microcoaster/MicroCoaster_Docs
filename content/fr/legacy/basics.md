@@ -20,17 +20,17 @@ La planche 6 est faite de six vignettes. Chacune porte en titre le nom des pièc
 
 ### Joint-A sur Joint-A
 
-Deux [Joint-A](part:legacy-joint-a) se font face. Un boulon traverse l'œil de chacun, et un écrou le ferme de l'autre côté. D'après le dessin, l'écrou se loge dans un creux du second joint. La planche ne donne pas la taille du boulon. La boutique officielle le vend sous le nom [Bolt & Nut Fastener M3](part:legacy-bolt-nut).
+Deux [Joint-A](part:legacy-joint-a) se font face. Un boulon traverse l'œil de chacun, et un écrou le ferme de l'autre côté. L'écrou se loge dans un creux du second joint. La planche ne donne pas la taille du boulon. La boutique officielle le vend sous le nom [Bolt & Nut Fastener M3](part:legacy-bolt-nut).
 
 Chaque Joint-A a aussi un tenon, qui entre dans le bout d'un support. La vignette de la planche 11 du manuel du Starter Kit le montre : le sommet du premier chevalet y est dessiné démonté, avec un Joint-A, un support court, un [Joint-D](part:legacy-joint-d) et un second Joint-A. Selon sa fiche, le Joint-D est un collier surmonté d'une pince ouverte, placé là où la structure porte les segments du lift. Un chevalet est une paire de jambes en supports qui porte le lift.
 
-Cet assemblage revient dans tous les chapitres de structure. D'après le dessin de la planche 13 du manuel du Legacy Kit, chaque support penché part d'une paire de joints boulonnés. C'est notre lecture, pas une indication du manuel : le boulon fait l'articulation qui laisse un support prendre son angle.
+Cet assemblage revient dans tous les chapitres de structure. Sur la planche 13 du manuel du Legacy Kit, chaque support penché part d'une paire de joints boulonnés : le boulon fait l'articulation qui laisse un support prendre son angle. Il faut donc un boulon et un écrou par paire de joints.
 
 ### Joint-A sur Joint-B
 
 Le [Joint-B](part:legacy-joint-b) est un collier qui porte un œil sur le côté. La vignette le boulonne à un Joint-A, de la même façon que deux Joint-A.
 
-Déduit de la forme : sur la planche 13 du manuel du Legacy Kit, les supports obliques partent de colliers de ce type, enfilés sur les deux Support-E. Le Joint-B donne donc à un support un point d'attache ailleurs qu'à ses bouts.
+Sur la planche 13 du manuel du Legacy Kit, les supports obliques partent de colliers de ce type, enfilés sur les deux Support-E. Le Joint-B donne à un support un point d'attache ailleurs qu'à ses bouts.
 
 ### Joint-C
 
@@ -40,9 +40,9 @@ Il sert à mettre deux supports bout à bout. La planche 13 du manuel du Legacy 
 
 ### Track-B et Track-C
 
-Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont deux embases rondes, l'une plus haute que l'autre. La vignette les dessine côte à côte sans dire laquelle est laquelle. Sur chacune, une pièce à deux bras descend dans le logement du sommet. Déduit de la forme : cette pièce est le [clip de spine](part:legacy-spine-clip), que la case de la planche 30 du manuel du Legacy Kit compte 20 fois.
+Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont deux embases rondes. Le Track-B est la plus basse, le Track-C la plus haute. La vignette les dessine côte à côte. Sur chacune, une pièce à deux bras descend dans le logement du sommet : c'est le [clip de spine](part:legacy-spine-clip). Il en faut un par embase.
 
-C'est par ces embases que la voie repose sur la structure. La planche 15 du manuel du Legacy Kit en enfonce une dans le bout d'un support, et la planche 18 fait de même sur l'Immelmann. Au chapitre 8, la planche 30 pose les clips de spine sur ces embases, avec la spine. D'après les dessins, la spine est la longue pièce qui passe au milieu de la voie. Sa fiche, [Rails&Spine Replacement](part:legacy-rails-spine), la liste sous le nom « Black Spine ». Dans le manuel du Starter Kit, les embases se posent aux planches 26 et 27, et les clips aux planches 28 et 29.
+C'est par ces embases que la voie repose sur la structure. La planche 15 du manuel du Legacy Kit en enfonce une dans le bout d'un support, et la planche 18 fait de même sur l'Immelmann. Au chapitre 8, la planche 30 pose les clips de spine sur ces embases, avec la spine. La spine est la longue pièce qui passe au milieu de la voie. Sa fiche, [Rails&Spine Replacement](part:legacy-rails-spine), la liste sous le nom « Black Spine ». Dans le manuel du Starter Kit, les embases se posent aux planches 26 et 27, et les clips aux planches 28 et 29.
 
 ### La voie
 
@@ -50,7 +50,7 @@ La vignette « Track » montre une rangée de traverses et deux rails. Une flèc
 
 La vignette ne donne pas l'ordre de pose. Il se lit dans les chapitres suivants : la spine d'abord, puis les traverses, puis les rails.
 
-Dans le manuel du Legacy Kit, ce sont les chapitres 8, 10 et 12, aux planches 30, 34 et 38. Dans le manuel du Starter Kit, ce sont les chapitres 4, 5 et 6 du sommaire, aux planches 28, 30 et 32. La case de la planche 34 du manuel du Legacy Kit donne le nombre de traverses : environ 285. Le détail de ces chapitres se trouve dans le [manuel du Legacy Kit](/legacy/manual#10-monter-la-voie) et dans le [manuel du Starter Kit](/legacy/starter-manual).
+Dans le manuel du Legacy Kit, ce sont les chapitres 8, 10 et 12, aux planches 30, 34 et 38. Dans le manuel du Starter Kit, ce sont les chapitres 4, 5 et 6 du sommaire, aux planches 28, 30 et 32. Le nombre de traverses est dans la grille du chapitre 10 du manuel du Legacy Kit. Le détail de ces chapitres se trouve dans le [manuel du Legacy Kit](/legacy/manual#10-monter-la-voie) et dans le [manuel du Starter Kit](/legacy/starter-manual).
 
 ### Feet-A sur Platform-A
 
@@ -72,11 +72,11 @@ Le dessin de droite nomme trois organes sur le boîtier :
 - « On/Off », un levier : l'interrupteur marche/arrêt ;
 - « USB-C », une prise sur le flanc du boîtier.
 
-La planche nomme la prise USB-C sans dire à quoi elle sert. Elle ne dit pas non plus quel accu choisir au-delà de la capacité. Ces deux points sont traités sur la page [Batteries et alimentation](/drive/batteries), d'après les réponses de l'équipe.
+La planche nomme la prise USB-C sans dire à quoi elle sert. De l'équipe : elle est prévue pour alimenter le moteur seulement. Elle ne charge pas l'accu 18650, et en pratique elle ne fonctionne pas vraiment. Ne comptez pas dessus : utilisez un accu 18650 chargé à part, dans un chargeur. Le choix de l'accu est traité sur la page [Batteries et alimentation](/drive/batteries).
 
 Le bloc du lift est le point de départ du montage dans les deux manuels. La planche 10 accroche la première plateforme à l'anneau de son boîtier. Le segment bas du lift s'y visse ensuite avec des vis M2x4, à la planche 11 du manuel du Legacy Kit et à la planche 12 du manuel du Starter Kit.
 
-Le bouton de vitesse resservira à la pose de la chaîne. Les planches 41 du manuel du Legacy Kit et 35 du manuel du Starter Kit demandent de mettre « the potentiometer » à zéro avant de démarrer le moteur. Les manuels ne disent pas que ce potentiomètre est le bouton « Speed-Controll » de la planche 7 : c'est notre lecture. Voir [Monter et poser la chaîne](/legacy/chain).
+Le bouton de vitesse resservira à la pose de la chaîne. Les planches 41 du manuel du Legacy Kit et 35 du manuel du Starter Kit demandent de mettre « the potentiometer » à zéro avant de démarrer le moteur. Ce potentiomètre est le bouton de vitesse, le bouton « Speed-Controll » de la planche 7. Le tourner ne change pas grand-chose à l'œil : le lift reste lent, c'est normal. Voir [Monter et poser la chaîne](/legacy/chain).
 
 ## Les cinq longueurs de supports
 
@@ -100,7 +100,7 @@ Le guide « Rollercoaster Physics and Kinematics » emploie les mêmes noms dans
 
 Les plateformes sont les plaques posées sur la table. Mises bout à bout, elles forment la base du circuit. Chacune a un anneau à un bout et un disque à l'autre. La vignette de droite de la planche 8, « Platform connection », montre la liaison : le disque d'une plateforme descend dans l'anneau de la suivante.
 
-Le boîtier du bloc du lift porte le même anneau. C'est là que la base commence : à la planche 10 des deux manuels, le disque de la première plateforme descend dans cet anneau. Les plateformes plus longues se lient de la même façon, comme le montre la planche 12 du manuel du Legacy Kit. Sa planche 25 est une vue de détail de cette liaison, avec une flèche à chaque jonction.
+Le boîtier du bloc du lift porte le même anneau. C'est là que la base commence : à la planche 10 des deux manuels, le disque de la première plateforme descend dans cet anneau. Les plateformes plus longues se lient de la même façon, comme le montre la planche 12 du manuel du Legacy Kit. Sa planche 25 montre cette liaison vue par-dessous, avec une flèche à chaque jonction.
 
 ## Ce qui diffère entre les deux manuels
 
@@ -128,4 +128,5 @@ Le manuel du Starter Kit Lite (référence 150325) n'a pas de chapitre 1. Ses ch
 - Manuel du Starter Kit Lite, référence 150325, pour l'absence de chapitre 1.
 - Guide « Rollercoaster Physics and Kinematics », page 13.
 - Boutique officielle, relevée le 27 décembre 2026 : le nom du boulon et le nom « Black Spine ».
+- De l'équipe : le rôle du bouton de vitesse et celui de la prise USB-C.
 - La page 9 des deux manuels est une page de notes vierge. Elle n'est pas reprise.

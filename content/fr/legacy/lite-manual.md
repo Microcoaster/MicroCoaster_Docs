@@ -1,124 +1,219 @@
 ---
 title: Manuel du Starter Kit Lite
 nav: Manuel Starter Kit Lite
-description: Le manuel officiel du Starter Kit Lite planche par planche, avec ce que ses deux photos établissent du circuit et ce qu'il ne couvre pas.
+description: Le montage complet du Starter Kit Lite, de la première plateforme au train, avec les pièces de chaque chapitre, des vues 3D et les planches du manuel.
 forum: legacy
 updated: 2026-12-30
 ---
 
-Voici le manuel officiel du [Starter Kit Lite](part:kit-starter-kit-lite), planche par planche. Sa couverture porte la référence 150325, 184 pièces, dès 8 ans, et le nom « Lite-Kit ». Cliquez sur une planche pour l'agrandir. Chaque planche porte le numéro de sa page dans le manuel.
+Voici le montage complet du [Starter Kit Lite](part:kit-starter-kit-lite) (référence 150325, dès 8 ans), de la première plateforme au train. Le manuel imprimé ne montre que le circuit terminé, la chaîne et le train. Il n'a aucune planche pour la base, le lift, les supports et la voie : pour ces chapitres, les images de cette page sont des vues 3D faites pour cette documentation. Sur ces vues, les pièces grises sont déjà montées et les pièces noires sont celles que vous ajoutez. Le bouton « Voir en 3D » ouvre la même vue, que vous pouvez faire tourner.
 
-C'est un manuel de 16 pages, sans sommaire. Il montre le circuit terminé en deux photos (planches 4 et 5), puis la chaîne (planches 6 et 7) et le train (planches 8 à 11). Cette page reproduit ces huit planches. Elle ne reproduit pas la couverture, le mot de bienvenue de la page 2, les remerciements de la page 3, les photos de circuits de la page 12, la page 13 et ses QR codes, les pages de notes 14 et 15 et le dos de couverture. Ce que dit la page 13 est rapporté dans [Après le montage](/legacy/lite-manual#apres-le-montage).
+Cliquez sur une image pour l'agrandir. Les planches du manuel portent le numéro de leur page.
 
 :::note Avant de commencer
-Comptez vos pièces avec l'[index des pièces](/legacy/parts) et lisez [Avant de monter](/start/before-you-build). Les mots du produit sont expliqués dans le [Glossaire](/start/glossary), et les trois manuels sont présentés ensemble dans [Les manuels et le guide](/start/manuals).
+Comptez vos pièces avec l'[index des pièces](/legacy/lite-manual#index-des-pieces) de cette page et lisez [Avant de monter](/start/before-you-build). Les assemblages qui reviennent partout, deux Joint-A boulonnés, un support dans un joint, deux plateformes accrochées, sont expliqués sur la page [Les bases du système](/legacy/basics). Les mots du système sont définis dans le [Glossaire](/start/glossary).
 :::
-
-## Ce que ce manuel couvre
-
-Le manuel n'a aucune planche de montage pour la base, les supports, le lift ou la voie. Il n'a ni case « Required Components », ni liste de pièces du circuit, ni page sur le bloc du lift. Ses chapitres portent les numéros 6 et 7, et rien ne les précède que les deux photos.
-
-| Partie du montage | Dans ce manuel | Où la trouver expliquée |
-|---|---|---|
-| Assemblages de base : joints, supports, plateformes | Aucune planche | [Les bases du système](/legacy/basics) |
-| Base, supports et lift de ce circuit | Les photos des planches 4 et 5 | Aucun document ne les dessine |
-| Spine, traverses et rails | Les photos des planches 4 et 5 | Manuel du Legacy Kit : [spine](/legacy/manual#8-raccorder-la-spine-de-la-voie), [traverses](/legacy/manual#10-monter-la-voie), [rails](/legacy/manual#12-installer-les-rails) |
-| Chaîne | Planches 6 et 7 | [Monter et poser la chaîne](/legacy/chain) |
-| Train | Planches 8 à 11 | [Le train Legacy](/legacy/train) |
-
-Le manuel ne dit pas pourquoi ses numéros commencent à 6. Les planches 34 et 36 du [manuel du Starter Kit](/legacy/starter-manual) impriment ces mêmes numéros, 6 et 7, sur les mêmes chapitres.
 
 ## Le circuit terminé
 
-Ces deux photos sont la seule référence que le manuel donne pour monter la base, les supports, le lift et la voie. Elles n'ont ni légende ni texte.
+Le manuel montre le circuit terminé en deux photos. Le lift monte en ligne droite depuis le bloc du lift et bascule à la crête. La voie redescend aussitôt en tournant à gauche, fait demi-tour au-dessus du premier lobe de la base, traverse en S vers le bloc, contourne son bout par un virage bas au-dessus du second lobe et rentre dans le bloc.
 
 ![Planche 4 : le circuit terminé vu de trois quarts, avec la base de plateformes, le lift sur son chevalet, la voie et le train de trois wagons sur le lift](manual:lite/04)
 
-D'après la photo de la planche 4 :
-
-- **La base.** Les plateformes forment une ligne fermée sur elle-même, posée à plat. Le boîtier du bloc du lift fait partie de cette ligne : des plateformes s'y accrochent à ses deux bouts.
-- **Les supports.** La plupart partent d'une plateforme. Quelques-uns partent d'un socle rond placé à l'écart, relié à la ligne par une barre plate. Déduit de la forme et de l'index des pièces : cette barre est un pied.
-- **Le lift.** Le bloc du lift est à un bout du circuit. Le lift monte en ligne droite jusqu'à la crête. La crête est portée par un chevalet, dont on voit deux longs supports écartés.
-- **La voie.** Après la crête, la voie descend en faisant un demi-tour. Elle revient le long du lift en dessinant un S, contourne le bout du bloc du lift par un virage bas et rentre dans le bloc. Le circuit est fermé. La photo ne montre aucune inversion, aucun segment de freinage et aucun endroit où la voie passe au-dessus d'elle-même.
-- **Les couleurs.** La spine et les traverses sont noires, les deux rails sont blancs et translucides.
-- **Le train.** Il a trois wagons derrière son châssis avant. Les planches 10 et 11 dessinent le même train.
-
-La photo ne permet pas de compter les plateformes, les joints, les supports ni les traverses : elle est prise d'un seul côté et des pièces en cachent d'autres. Les seuls chiffres connus viennent de la fiche du kit. Ils sont donnés dans [Le manuel et la fiche du kit](/legacy/lite-manual#le-manuel-et-la-fiche-du-kit).
+Le bloc du lift de ce kit n'a ni moteur ni accu : une manivelle entraîne la chaîne. Elle est fixée sur la grande roue dentée du flanc du bloc.
 
 ![Planche 5 : le bloc du lift vu de près, avec la manivelle sur sa grande roue dentée, le petit pignon au-dessus, et le train engagé sur le bas du lift](manual:lite/05)
 
-D'après la photo de la planche 5 :
+## 1. Construire la base
 
-- **La manivelle.** Une poignée grise est fixée sur une grande roue dentée, sur le flanc du bloc du lift. Cette roue engrène avec un pignon plus petit placé au-dessus d'elle. La photo ne montre ni logement d'accu, ni interrupteur, ni bouton de vitesse, mais elle ne montre qu'un côté du bloc.
-- **Le bas du lift.** Le premier segment du lift est vissé au bloc : on voit deux paires de vis sur son flanc. Des pièces blanches se voient dans la rainure au milieu du segment. Déduit de la forme : ce sont les maillons de la chaîne.
-- **Le train.** Son capot avant porte deux trous, comme celui que dessine la planche 10.
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
 
-Le manuel n'écrit rien sur la manivelle : ni son montage, ni le sens dans lequel la tourner.
+::kitstep lite 1
 
-La planche 6 dessine le lift avec ses traverses et ses rails déjà en place. D'après ce dessin, la structure et la voie sont terminées quand le chapitre 6 commence. Les manuels du [Legacy Kit](/legacy/manual) et du [Starter Kit](/legacy/starter-manual) suivent le même ordre : la structure, la spine, les traverses, les rails, puis la chaîne et le train.
+</details>
 
-## 6. Monter et poser la chaîne
+La base est une ligne de plateformes fermée sur elle-même. Le bloc du lift en fait partie : la ligne part d'un de ses bouts et revient à l'autre. Posez le bloc devant vous, la manivelle vers vous. Le lift montera vers la droite.
 
-Le manuel dit : disposez toutes les pièces de la chaîne dans cet ordre, puis servez-vous d'un outil pour guider la chaîne de haut en bas jusqu'à ce qu'elle atteigne le pignon.
+Accrochez les plateformes dans cet ordre, en partant du bout droit du bloc. La liaison est montrée dans [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes).
+
+1. En ligne droite, sous le futur lift : deux [Platform-A](part:legacy-platform-a), puis la [Platform-C](part:legacy-platform-c).
+2. Le premier lobe, un demi-tour large qui s'éloigne de vous : cinq Platform-A.
+3. Le retour vers le bloc, qui se resserre pour former la taille de la base : deux Platform-A, une [Platform-B](part:legacy-platform-b), puis trois Platform-A.
+4. Le second lobe : une Platform-B, puis sept Platform-A qui contournent le bout gauche du bloc et s'y accrochent.
+
+::scene lite 1 | Vue 3D 1 : la ligne de plateformes fermée, avec le bloc du lift à manivelle
+
+Les pieds et les Fundament se posent ensuite. Un [Fundament](part:legacy-fundament) est le socle dans lequel se plante un support. Comptez les plateformes à partir du bout droit du bloc, dans l'ordre où vous les avez posées.
+
+- Deux [Feet-B](part:legacy-feet-b) partent des deux côtés de la Platform-C, la troisième plateforme. Chacun porte un Fundament.
+- Un Feet-B part de la plateforme 12 et un autre de la plateforme 14, tous les deux vers l'intérieur de la boucle. Chacun porte un Fundament.
+- Sept Fundament se posent directement sur les plateformes 6, 9, 12, 14, 16, 18 et 21.
+
+::scene lite 2 | Vue 3D 2 : les quatre pieds et les onze Fundament en place
+
+## 2. Monter le lift
+
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep lite 2
+
+</details>
+
+Le lift est porté par un chevalet, une paire de jambes en supports. Il se monte sur les deux Fundament de la Platform-C.
+
+Sur chaque Fundament, boulonnez deux [Joint-A](part:legacy-joint-a) pour faire une articulation, puis plantez-y un Support-E, le plus long des [supports](part:legacy-support-beams). Au sommet de chaque jambe, montez une seconde articulation en Joint-A. Les deux jambes se penchent l'une vers l'autre. Entre leurs sommets, glissez un Support-A sur lequel vous aurez enfilé le [Joint-D](part:legacy-joint-d), le berceau qui recevra le lift. Chaque paire de Joint-A se serre avec un boulon et un écrou, voir [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a).
+
+::scene lite 3 | Vue 3D 3 : le chevalet, deux jambes en Support-E reliées au sommet par un Support-A qui porte le Joint-D
+
+Le lift se monte en partant du bloc : le [Lift-Segment-A](part:legacy-lift-segment-a), courbe du pied, le [Lift-Segment-B](part:legacy-lift-segment-b), droit, deux [Lift-Segment-C](part:legacy-lift-segment-c), qui font la crête et basculent la voie vers la descente, et le [Lift-Segment-E](part:legacy-lift-top), le petit bloc qui ferme le haut du lift et dans lequel la chaîne fait demi-tour. Chacune des cinq jonctions, celle du bloc comprise, se visse avec quatre vis M2x4. Posez ensuite le dessous du premier Lift-Segment-C dans le Joint-D du chevalet.
+
+::scene lite 4 | Vue 3D 4 : les cinq pièces du lift vissées depuis le bloc, la crête posée sur le chevalet
+
+## 3. Monter les supports
+
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep lite 3
+
+</details>
+
+Chaque support de la voie part d'un Fundament et se termine par une tête qui portera la spine : un [Track-B](part:legacy-track-b) ou un [Track-C](part:legacy-track-c). Une articulation de deux Joint-A permet de pencher la tête vers la voie. Le Track-C se plante au bout d'un support. Le Track-B se monte directement sur l'articulation, voir [Track-B et Track-C](/legacy/basics#track-b-et-track-c). Sur les vues, les supports portent leur lettre.
+
+Commencez par les trois supports les plus hauts.
+
+- **Plateforme 6**, dans le premier lobe : un Support-D, une articulation, un Support-A, un Track-C.
+- **Plateforme 9** : un Support-B, une articulation, un Track-B.
+- **Plateforme 12** : un Support-B, une articulation, un Support-C, un Track-C. Ce support reçoit une jambe de force : un Support-C part d'une articulation posée sur le Fundament du Feet-B voisin et monte jusqu'à un [Joint-B](part:legacy-joint-b) serré sur le Support-C du haut. Le Joint-B se boulonne sur un Joint-A, voir [Joint-A sur Joint-B](/legacy/basics#joint-a-sur-joint-b).
+
+::scene lite 5 | Vue 3D 5 : les supports des plateformes 6, 9 et 12, avec la jambe de force
+
+Montez ensuite les cinq supports de la descente et du second lobe.
+
+- **Plateforme 14** : un Support-B, une articulation, un Support-B, un Track-C.
+- **Fundament du Feet-B de la plateforme 14** : une articulation et un Track-B, sans support.
+- **Plateformes 16, 18 et 21** : une articulation et un Track-B, sans support.
+
+Ne serrez pas encore les boulons à fond : les têtes s'orientent quand la spine est posée.
+
+::scene lite 6 | Vue 3D 6 : les cinq supports de la descente et du second lobe
+
+## 4. Poser la spine
+
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep lite 4
+
+</details>
+
+La spine est le tube central de la voie. Elle part de la sortie du lift, après la crête, passe sur chaque tête de support dans cet ordre, plateformes 6, 9, 12 et 14, Feet-B de la plateforme 14, puis plateformes 16, 18 et 21, et rentre dans le bloc du lift par son bout gauche. Sur chaque tête, un [clip de spine](part:legacy-spine-clip) la retient.
+
+Posez la spine sans la forcer et laissez-la prendre des courbes régulières. Orientez chaque tête pour qu'elle soit dans l'axe de la spine, puis serrez les boulons des articulations. Coupez la spine à la longueur à l'entrée du bloc. Les gestes utiles sont dans les [Conseils de montage](/legacy/tips#spine).
+
+::scene lite 7 | Vue 3D 7 : la spine posée de la sortie du lift à l'entrée du bloc, tenue par un clip de spine sur chaque tête
+
+## 5. Monter la voie
+
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep lite 5
+
+</details>
+
+Les traverses, les [Track-A](part:legacy-track-a), se clipsent sur la spine l'une après l'autre, de la sortie du lift à l'entrée du bloc. Gardez un écart régulier, d'environ une largeur de traverse, et sautez les têtes de support, qui tiennent déjà la spine. Dans les courbes, chaque traverse reste perpendiculaire à la spine : c'est ce qui incline la voie vers l'intérieur du virage. L'assemblage est montré dans [La voie](/legacy/basics#la-voie).
+
+::scene lite 8 | Vue 3D 8 : les traverses clipsées sur toute la longueur de la spine
+
+## 6. Poser les rails
+
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep lite 6
+
+</details>
+
+Chaque rail se presse dans les extrémités des traverses. Partez de l'entrée du bloc du lift, montez le lift, faites le tour du circuit et revenez au point de départ, où le rail se coupe à la longueur. Posez un rail en entier avant de commencer le second. Les gestes qui aident à poser et à recouper les rails sont dans les [Conseils de montage](/legacy/tips#rails).
+
+::scene lite 9 | Vue 3D 9 : les deux rails posés sur le lift et sur tout le circuit
+
+## 7. Monter et poser la chaîne
+
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+
+::kitstep lite 7
+
+</details>
+
+Le circuit est fermé. Ce chapitre assemble la chaîne et la fait entrer dans le lift. La chaîne est faite de deux sortes de maillons : des maillons plats, et des maillons à crochet qui attrapent le train. Le manuel dit : disposez toutes les pièces de la chaîne dans cet ordre. L'ordre dessiné sur la planche 6 est un maillon à crochet, puis quatre maillons plats.
 
 ![Planche 6 : l'ordre des maillons, la chaîne descendue dans le haut du lift (1), puis guidée vers le bas avec un outil (2)](manual:lite/06)
 
-![Planche 7 : la consigne d'arrêt du moteur ; le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:lite/07)
+Servez-vous d'un outil pour guider la chaîne de haut en bas jusqu'à ce qu'elle atteigne le pignon. Tournez ensuite la manivelle lentement : le pignon entraîne la chaîne, qui fait le tour par le dessous du lift et remonte. Arrêtez de tourner avant que la chaîne atteigne l'entrée en haut, et reliez-la à la première pièce. Le dernier maillon se ferme avec un clic.
 
-:::note Le manuel parle d'un moteur, le kit a une manivelle
-La planche 7 dit : arrêtez le moteur avant que la chaîne atteigne l'entrée en haut. La planche 5 montre une manivelle, et la fiche du kit décrit un lift manuel. Les étapes de ce chapitre sont numérotées 1, 2, 6 et 7 : les étapes 3 à 5 ne sont pas dans ce manuel.
-:::
+![Planche 7 : le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:lite/07)
 
-L'ordre des maillons, le geste et les écarts entre les trois manuels sont expliqués sur la page [Monter et poser la chaîne](/legacy/chain).
+Le manuel imprime « Stop the engine » sur la planche 7 : sur le Lite, arrêtez de tourner la manivelle. Les étapes de ses planches sont numérotées 1, 2, 6 et 7 : il n'y a rien à faire entre la 2 et la 6, sinon tourner la manivelle. Les planches donnent l'ordre des maillons, pas leur nombre : la grille de ce chapitre le donne. Tout le geste est expliqué sur la page [Monter et poser la chaîne](/legacy/chain#sur-le-starter-kit-lite-une-manivelle).
 
-## 7. Monter les wagons
+## 8. Monter le train
 
-Sous ce titre, imprimé « 7. Coach assemply guide » sur la planche 8, le manuel monte le dessous du train : les quatre ensembles de roues, le châssis avant et les trois châssis de wagon.
+<details class="pfold" open><summary>Pièces de ce chapitre</summary>
 
-![Planche 8 : la liste des pièces du train, l'étape 1, un ensemble de roues à monter quatre fois, et la consigne de laisser toutes les vis à moitié engagées](manual:lite/08)
+::kitstep lite 8
+
+</details>
+
+Le train a un châssis avant et trois wagons. Le manuel imprime le numéro 7 sur ses deux moitiés, les châssis puis les caisses, et le numéro 6 sur la chaîne : ce sont ici les chapitres 8 et 7.
+
+### Les châssis
+
+Montez d'abord les quatre ensembles de roues : l'étape 1 se fait quatre fois. Montez ensuite le châssis avant, puis les trois châssis de wagon, et attelez-les en ligne. La planche 8 imprime « Keep all fasteners half way in » : la consigne vaut seulement pour les deux vis M2x5 du châssis avant, qui restent engagées à moitié. Les vis M2x4 des châssis de wagon se serrent jusqu'à fermer l'empilement, sans forcer.
+
+![Planche 8 : la liste des pièces du train, et l'étape 1, un ensemble de roues à monter quatre fois](manual:lite/08)
 
 ![Planche 9 : le châssis avant (2), les trois châssis de wagon avec leurs attelages (3, 4, 5), puis les quatre attelés en ligne (6)](manual:lite/09)
 
-## 7. Monter les châssis
+### Les caisses
 
-Le manuel donne aussi le numéro 7 à ce chapitre, imprimé « 7. Chassis assemply guide » sur la planche 10. Il monte le dessus du train. Le manuel dit que toutes les pièces s'emboîtent et que le montage se fait sans colle.
+Les sièges et leurs barres de maintien s'emboîtent sur le plancher de chaque wagon, trois fois. Le capot avant et les trois caisses se posent ensuite sur les quatre châssis. Tout s'emboîte, sans colle.
 
 ![Planche 10 : les sièges et leurs barres de maintien sur le plancher d'un wagon, à monter trois fois (1), et le capot avant avec sa patte](manual:lite/10)
 
 ![Planche 11 : le capot avant et les trois caisses de wagon posés sur les quatre châssis (2)](manual:lite/11)
 
-Le montage des roues, des châssis et des caisses, la colle que le manuel autorise et l'entretien sont expliqués sur la page [Le train Legacy](/legacy/train).
-
-## Le manuel et la fiche du kit
-
-La fiche du Starter Kit Lite reprend les pages archivées de la boutique officielle. Le tableau met côte à côte ce que le manuel montre et ce que la fiche écrit.
-
-| Sujet | Manuel | Fiche du kit |
-|---|---|---|
-| Nom | « Lite-Kit », sur la couverture | Starter Kit Lite, annoncé sous le nom Legacy-Lite |
-| Nombre de pièces | 184, sur la couverture, sans détail | Pas de total. 45 plateformes, 4 pieds, 46 joints, 11 supports, 107 pièces de voie |
-| Lift | Une manivelle, planche 5. Un moteur dans le texte de la planche 7 | 1 segment, manuel, à manivelle |
-| Zone de freinage | Aucune sur la planche 4 | Non |
-| Train | Trois wagons, planches 4, 10 et 11 | 3 wagons |
-| Longueur de voie | Non donnée | 1 m de V-Track, 4 m de rail au total |
-| Échelle | Non donnée | 1:78 |
-| Dates | © 2025, au dos | Présenté le 12 avril 2025, retiré le 23 octobre 2025 |
-
-Les deux sources s'accordent sur le lift à manivelle, l'absence de zone de freinage et le train de trois wagons.
-
-Elles ne s'accordent pas sur le nombre de pièces. Les familles de la fiche font 45 + 4 + 46 + 11 = 106 pièces de structure, et 213 avec les 107 pièces de voie, sans le lift ni le train. C'est déjà plus que les 184 de la couverture. La fiche donne aussi « 165 pièces » pour le système de plateformes, un chiffre qu'elle ne détaille pas. Le manuel ne dit pas ce que son chiffre compte.
-
-La page [Les kits Legacy Series](/legacy/kits#starter-kit-lite) résume la fiche et montre d'autres photos du circuit et une vidéo du kit en marche.
+Le train est le même pour tous les kits Legacy. Chaque étape est expliquée sur sa page : [Le train Legacy](/legacy/train#montage).
 
 ## Après le montage
 
-Le manuel n'a pas de page sur le premier tour ni sur les réglages. Sa page 13 dit seulement que le circuit peut grandir avec de la voie, des supports et des plateformes en plus, de nouveaux éléments ou des lots d'extension. Elle renvoie au site officiel, au serveur Discord et à la chaîne YouTube de MicroCoaster. La fiche du kit dit qu'il accepte toutes les extensions Legacy : voir [Les extensions Legacy Series](/legacy/expansions).
+Votre circuit doit maintenant ressembler à cette vue, et à la photo de la planche 4.
 
-Si le train ne termine pas le tour, allez à [Dépannage](/help/troubleshooting). Pour refaire un circuit avec les mêmes pièces, voir [Concevoir un circuit](/layout/design). L'[Index général](/start/index) mène à chaque sujet.
+::scene lite 10 | Vue 3D 10 : le circuit terminé, avec la chaîne et le train sur le lift
+
+Avant le premier tour complet :
+
+1. Faites rouler le train à la main sur tout le circuit. Il ne doit accrocher nulle part.
+2. Placez le train au pied du lift et tournez la manivelle. Un crochet de la chaîne attrape le train et le monte jusqu'à la crête.
+
+Si le train ne finit pas le tour, allez au [Dépannage](/help/troubleshooting). Une fois que ce circuit fonctionne, chaque pièce peut être réutilisée pour un circuit de votre création. Voir [Concevoir un circuit](/layout/design) et les [extensions](/legacy/expansions).
+
+Les deux autres manuels : [Manuel du Legacy Kit](/legacy/manual) et [Manuel du Starter Kit](/legacy/starter-manual).
+
+## Le manuel et la fiche du kit
+
+La couverture du manuel nomme ce kit « Lite-Kit ». Il a été annoncé sous le nom Legacy-Lite et il est vendu sous le nom Starter Kit Lite : c'est le même kit. Sa fiche, avec d'autres photos du circuit et une vidéo du kit en marche, est résumée sur la page [Les kits Legacy Series](/legacy/kits#starter-kit-lite).
+
+## Index des pièces
+
+Chaque pièce du montage, avec sa quantité et les chapitres qui s'en servent. L'index est additionné à partir des grilles des chapitres ci-dessus.
+
+::kitindex lite
+
+Ce total additionne toutes les pièces des chapitres de montage : structure, voie, spine, rails, maillons de chaîne, visserie et pièces du train. Les extensions sont comptées à part. La couverture du manuel imprime 184 pièces.
+
+Le bloc du lift avec sa manivelle et les boulons et écrous des joints sont dans la boîte sans être comptés.
 
 ## Sources
 
-- Manuel du Starter Kit Lite (« Lite-Kit »), référence 150325, 16 pages. Planches 4 à 11 reproduites. Pages 1, 13 et 16 lues et rapportées en texte.
-- Pages non reprises : la page 2 (mot de bienvenue), la page 3 (remerciements), la page 12 (photos de circuits), les pages 14 et 15 (notes, vierges).
-- Manuel du Starter Kit, référence 130325, planches 34 et 36, pour les numéros de chapitre.
-- Fiche du Starter Kit Lite dans le catalogue de ce site. La fiche reprend les pages archivées de la boutique officielle du 22 avril et du 5 août 2025. Elle tient la date du 12 avril 2025 de la lettre d'information MicroCoaster de ce jour, et le retrait du 23 octobre 2025 du forum MicroCoaster, Legacy Series.
+- Manuel du Starter Kit Lite (« Lite-Kit »), référence 150325, 16 pages : planches 4 à 11.
+- Photos du circuit terminé, planches 4 et 5 du manuel et fiche du kit : le tracé, la base, le chevalet, les supports et le lift des chapitres 1 à 6.
+- Modèles 3D officiels des pièces du Legacy Kit, fournis par l'équipe : les vues 3D et les quantités des chapitres 1 à 6, comptées sur la scène.
+- Manuel du Starter Kit, référence 130325 : le même lift, avec l'ordre de ses segments et les quatre vis M2x4 par jonction.
+- Les conseils de l'équipe et des propriétaires sont réunis sur la page [Conseils de montage](/legacy/tips).

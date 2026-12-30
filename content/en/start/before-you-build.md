@@ -39,8 +39,8 @@ An electric precision screwdriver with a set of bits makes the long screwing ses
 
 | Fastener | Where it goes |
 | --- | --- |
-| M2x4 | Lift segments, and the four catwalk links of the lift catwalk |
-| M2x5 | Catwalk brackets |
+| M2x4 | Lift segments, the three coach chassis of the train, and the catwalk links of the lift catwalk |
+| M2x5 | Catwalk brackets, and the front chassis of the train |
 | M3x10 bolt with nut | Joints |
 
 ::cards legacy-m2-screws legacy-bolt-nut
@@ -51,7 +51,7 @@ Sort them before you start. The lift segments take the M2x4. When an owner repor
 
 ## Power
 
-The lift unit runs on one 18650 lithium cell, 3.7 V, or on a USB-C cable. The cell is not included. See [Batteries and power](/drive/batteries). The plate of the manual that shows the cell and the controls is explained in [The lift unit](/legacy/basics#the-lift-unit).
+The lift unit runs on one 18650 lithium cell, 3.7 V. The cell is not included, and it is charged apart, in a charger. The USB-C socket of the lift unit does not charge it and is not a way to run the lift. See [Batteries and power](/drive/batteries). The plate of the manual that shows the cell and the controls is explained in [The lift unit](/legacy/basics#the-lift-unit).
 
 ## While you build
 

@@ -17,7 +17,7 @@
   const priceTitle = retired || priceTable ? t('parts.prices') : t('parts.price');
   const twin = item.twin ? cat.byId.get(item.twin) : null;
   const showTwin = Boolean(twin) && twin.edition !== item.edition;
-  const steps = item.steps ? cat.legacyKitSteps.filter((s) => s.parts.length) : [];
+  const steps = item.steps ? cat.kitOf(item.id).steps.filter((s) => s.parts.length) : [];
   // Le sommaire de la fiche, rangé sous son entrée dans le sommaire de gauche.
   const toc = [
     item.role && ['role', t('parts.role')],
@@ -148,7 +148,7 @@
           <h2 id="used-in"><%= t('parts.usedin') %></h2>
           <ul class="pused">
             <% item.usedIn.forEach((u) => { const host = cat.byId.get(u.id); if (!host) return; %>
-              <li><a href="<%= url('parts/' + host.id) %><%= u.step ? '#step-' + u.step : '' %>"><b><%= cat.about(u).qty %> ×</b><span><% if (u.step) { %><%= t('parts.usedin_step') %> <%= u.step %><%= colon %><%= tr(cat.legacyKitSteps.find((s) => s.n === u.step).title) %><% } else { %><%= host.name %><% } %><% if (cat.about(u).label) { %> <small>(<%= cat.about(u).label %>)</small><% } %></span><%- icon('arrow-right') %></a></li>
+              <li><a href="<%= url('parts/' + host.id) %><%= u.step ? '#step-' + u.step : '' %>"><b><%= cat.about(u).qty %> ×</b><span><% if (u.step) { %><%= host.name %>, <%= t('parts.usedin_chapter') %> <%= u.step %><%= colon %><%= tr(cat.kitOf(host.id).steps.find((s) => s.n === u.step).title) %><% } else { %><%= host.name %><% } %><% if (cat.about(u).label) { %> <small>(<%= cat.about(u).label %>)</small><% } %></span><%- icon('arrow-right') %></a></li>
             <% }) %>
           </ul>
         <% } %>

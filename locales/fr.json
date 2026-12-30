@@ -47,7 +47,7 @@
   },
   "home": {
     "kicker": "Documentation officielle",
-    "title": "Monter, régler, faire\u00a0rouler.",
+    "title": "Monter, régler, faire rouler.",
     "lede": "Manuels de montage, catalogue des pièces et astuces de construction. Tout ce que MicroCoaster publie sur ses produits, au même endroit.",
     "cta": "Ouvrir le manuel du Legacy Kit",
     "cta2": "Quelle génération ai-je ?",
@@ -63,7 +63,7 @@
     "help_text": "Le forum est l'endroit où les monteurs et l'équipe répondent. Cherchez-y d'abord : la plupart des problèmes ont déjà un sujet résolu.",
     "help_forum": "Poser la question sur le forum",
     "help_support": "Garantie et pièces détachées",
-    "hero_tag": "610 pièces · 15 chapitres"
+    "hero_tag": "Le manuel en 15 chapitres"
   },
   "doc": {
     "updated": "Mis à jour le",
@@ -173,7 +173,6 @@
     "includes": "Contenu",
     "includes_src": "Liste telle qu'écrite sur la page officielle.",
     "usedin": "Utilisation",
-    "usedin_step": "Legacy Kit, chapitre",
     "twin": "Même forme dans l'autre édition",
     "twin_note": "Les deux éditions ont des voies différentes, et l'équipe déconseille de les mélanger. Une forme identique ne garantit pas que les pièces s'emboîtent.",
     "alias": "Nom dans les sources du manuel du Legacy Kit",
@@ -189,7 +188,7 @@
     "zoom": "Agrandir",
     "credit": "Image : MicroCoaster",
     "steps": "Composition, chapitre par chapitre",
-    "steps_note": "Compté d'après les cases « Required Components » du manuel officiel, chapitre par chapitre. La case du chapitre 10 donne les traverses à environ 285. Le chapitre 13 n'a pas de case : ses maillons de chaîne sont les deux quantités de l'index d'une édition antérieure du manuel, et cet index donne pour plusieurs pièces des totaux différents de la somme des cases. Les chapitres 1, 9 et 15 n'ont pas de case et ne sont pas listés. Le chapitre 14 pose la passerelle du lift, vendue à part des kits.",
+    "steps_note": "Les pièces de chaque chapitre du manuel, avec leurs quantités. Elles sont comptées d'après les cases « Required Components » du manuel officiel et vérifiées sur ses dessins, et l'index des pièces de la page du manuel les additionne. Le nombre de traverses est approximatif. Les chapitres qui n'ajoutent aucune pièce ne sont pas listés. Dans le manuel du Legacy Kit, le chapitre 14 pose la passerelle du lift : c'est une extension vendue à part, et ses pièces ne sont pas dans la boîte.",
     "sources": "Sources",
     "src_shop": "Page produit officielle",
     "src_manual": "Manuel du Legacy Kit, référence 140325",
@@ -228,6 +227,14 @@
     "v_teaser": "Image d'annonce",
     "video_credit": "Vidéo : MicroCoaster.",
     "video_by": "Filmé par Tom,",
-    "video_source": "Voir sur Instagram"
+    "video_source": "Voir sur Instagram",
+    "index_head": [
+      "N°",
+      "Pièce",
+      "Quantité",
+      "Chapitres",
+      "Total"
+    ],
+    "usedin_chapter": "chapitre"
   }
 }

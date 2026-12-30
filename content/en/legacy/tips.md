@@ -14,7 +14,7 @@ Each tip says where it comes from: the team, or owners on the MicroCoaster Disco
 
 **A joint is too loose.** From the team and from owners. Wrap a small piece of electrical tape around the male end. On the Founders Edition it was mostly the Joint-C that needed it, and the team sent new connectors when the tape was not enough. If a connector really does not hold, [open a ticket](/help/support).
 
-**One B missing, one C left over.** From the team. A beam is mislabelled in the printed manual: use the C. The letters and lengths are in [The five support lengths](/legacy/basics#the-five-support-lengths).
+**Starter Kit: a Support-B on plate 13.** The box of plate 12 of the Starter Kit manual prints two Support-C for the second trestle and leaves out a Support-B. The drawing of plate 13 is right: the upper part of the brace is a Support-B. See [chapter 2 of the Starter Kit manual](/legacy/starter-manual#2-lift-assembly). In the Legacy Kit manual, the letters drawn on the plates and the boxes agree everywhere. The letters and lengths are in [The five support lengths](/legacy/basics#the-five-support-lengths).
 
 ## Rails
 
@@ -41,6 +41,8 @@ From the team. Slide a flexible rod into the hollow of both ends and glue it. A 
 ## Chain
 
 **Opening links.** From owners. Use a very small flat screwdriver. Fitting the chain, step by step, is in [Assembling and fitting the chain](/legacy/chain).
+
+**The lift is slow.** From the team. The knob of the lift unit changes the speed of the chain very little, and the lift stays slow. This is normal.
 
 **Keep the lift together.** From owners. When you change layout, leave the lift assembled with its chain and only change the supports under it.
 

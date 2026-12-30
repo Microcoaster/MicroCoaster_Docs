@@ -16,9 +16,9 @@ Le bloc du lift entraîne une chaîne qui circule dans une rainure au-dessus et 
 
 | | |
 | --- | --- |
-| Alimentation | Un accu lithium 18650, 3,7 V, ou un câble USB-C. Les deux fonctionnent |
-| Accu | Non fourni. Voir [Batteries et alimentation](/drive/batteries) |
-| Vitesse de chaîne | Réglable sur le bloc du lift |
+| Alimentation | Un accu lithium 18650, 3,7 V. La prise USB-C du bloc du lift ne le remplace pas |
+| Accu | Non fourni, et chargé à part dans un chargeur. Voir [Batteries et alimentation](/drive/batteries) |
+| Vitesse de chaîne | Lente. Le bouton du bloc du lift la change très peu |
 | Voie utilisée par le lift | 500 mm, sur les 4000 mm que l'équipe donne pour un Legacy Kit |
 | Chaîne | Maillons à crochet et maillons plats. Pas de tendeur |
 | Vis des segments du lift | M2x4 |
@@ -28,7 +28,7 @@ Le bloc du lift entraîne une chaîne qui circule dans une rainure au-dessus et 
 Les pièces du lift, chacune avec sa fiche dans le catalogue :
 
 - les trois segments de la Legacy Series : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) et [Lift-Segment-C](part:legacy-lift-segment-c), chacun vendu avec ses maillons ;
-- un petit bloc avec un galet, listé avec les segments du lift dans le manuel : [Lift-Segment-E](part:legacy-lift-top) ;
+- l'embout qui ferme le haut du lift, dans lequel la chaîne fait demi-tour : [Lift-Segment-E](part:legacy-lift-top) ;
 - la passerelle en option : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
 La pose de la chaîne a sa page : [Monter et poser la chaîne](/legacy/chain). Le bloc du lift, son accu et ses commandes sont montrés dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
@@ -58,15 +58,15 @@ La Founders Edition a ses propres segments de lift, listés dans le [catalogue d
 
 ## Utilisation
 
-### Régler la vitesse
+### Le bouton de vitesse
 
-Un potentiomètre sur le bloc du lift règle la vitesse de la chaîne, et une chaîne plus rapide donne plus de vitesse à tout le circuit. Commencez bas, faites rouler le train, et montez la vitesse jusqu'à ce que le train finisse le tour.
+Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitesse. Les planches de la chaîne des manuels l'appellent le potentiomètre. Le tourner ne change pas grand-chose à l'œil : le lift reste lent d'un bout à l'autre de sa course, et c'est normal. Un train qui ne finit pas le tour n'est pas une affaire de bouton : voir [Le train ne revient pas jusqu'au lift](/drive/lift-hill#le-train-ne-revient-pas-jusqu-au-lift).
 
 ::gallery kit-starter-kit 5 | Le bloc du lift du Starter Kit, avec son bouton et son interrupteur
 
 ### Ajouter un segment
 
-La chaîne n'a pas de tendeur, le nombre de maillons doit donc correspondre exactement au nombre de segments. Chaque segment est vendu avec les maillons qui correspondent à sa longueur. Ces maillons sont comptés dans [Combien de maillons](/legacy/chain#combien-de-maillons).
+La chaîne n'a pas de tendeur, le nombre de maillons doit donc correspondre exactement au nombre de segments. Chaque segment est vendu avec les maillons qui correspondent à sa longueur : un Lift-Segment-B ajoute 12 maillons à crochet et 48 maillons plats. Gardez l'ordre de la chaîne, un maillon à crochet puis quatre maillons plats. Le compte de chaque kit est dans [Combien de maillons](/legacy/chain#combien-de-maillons).
 
 ## Problèmes courants
 
@@ -76,7 +76,7 @@ Décrochez la chaîne, démontez le lift et cherchez des résidus dans les rainu
 
 ### La chaîne n'accroche pas le train
 
-1. Vérifiez le crochet sous le train, et qu'aucune roue n'est sortie.
+1. Vérifiez le taquet sous le train, et qu'aucune roue n'est sortie.
 2. Pincez le rail pour qu'il soit bien en place sur le lift. Cela règle la plupart des cas.
 3. Si un tronçon de voie en est la cause, placez-le plus loin dans le circuit.
 4. Une rotule desserrée sur le train a le même effet : voir [Le train](/legacy/train#la-rotule-semble-lache).
@@ -99,4 +99,5 @@ Vérifiez que les segments du lift sont vissés avec des vis M2x4 et non M2x5.
 
 - Forum MicroCoaster, section Lift Hill et Launch Track : réponses de l'équipe entre mai 2024 et février 2026 sur l'accu, les segments, l'angle, la chaîne et le calage au pied du lift. Les conseils de propriétaires sont donnés comme tels.
 - Manuel du Legacy Kit : la chaîne, sa pose et les vis des segments du lift.
+- De l'équipe : le bouton de vitesse et la prise USB-C du bloc du lift.
 - Catalogue des pièces de ce site, d'après la boutique officielle : les segments et les extensions.

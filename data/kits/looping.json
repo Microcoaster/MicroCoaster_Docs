@@ -1,0 +1,115 @@
+{
+ "id": "looping",
+ "page": "layout/looping",
+ "steps": [
+  {
+   "n": 1,
+   "title": {
+    "en": "Building a looping",
+    "fr": "Construire un looping"
+   },
+   "pages": "12–13",
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-d"
+    },
+    {
+     "qty": 12,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 36,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-E"
+    },
+    {
+     "qty": 22,
+     "part": "legacy-bolt-nut"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-c"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-spine-clip"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-rails-spine",
+     "label": "Spine"
+    },
+    {
+     "qty": 120,
+     "part": "legacy-track-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-rails-spine",
+     "label": "Rail"
+    }
+   ]
+  }
+ ]
+}

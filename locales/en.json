@@ -47,7 +47,7 @@
   },
   "home": {
     "kicker": "Official documentation",
-    "title": "Build\u00a0it, tune\u00a0it, run\u00a0it.",
+    "title": "Build it, tune it, run it.",
     "lede": "Assembly manuals, the parts catalogue and building tips. Everything MicroCoaster publishes about its products, in one place.",
     "cta": "Open the Legacy Kit manual",
     "cta2": "Which generation do I have?",
@@ -63,7 +63,7 @@
     "help_text": "The forum is where builders and the team answer. Search it first: most problems already have a solved thread.",
     "help_forum": "Ask on the forum",
     "help_support": "Warranty and spare parts",
-    "hero_tag": "610 pieces · 15 chapters"
+    "hero_tag": "The manual in 15 chapters"
   },
   "doc": {
     "updated": "Updated",
@@ -173,7 +173,6 @@
     "includes": "What is in the box",
     "includes_src": "List as written on the official page.",
     "usedin": "Where it is used",
-    "usedin_step": "Legacy Kit, chapter",
     "twin": "Same shape in the other edition",
     "twin_note": "The two editions use different tracks, and the team does not recommend mixing them. A matching shape is not a promise that the parts fit together.",
     "alias": "Name in the Legacy Kit manual sources",
@@ -189,7 +188,7 @@
     "zoom": "Enlarge",
     "credit": "Image: MicroCoaster",
     "steps": "Composition, chapter by chapter",
-    "steps_note": "Counted from the Required Components boxes of the official manual, chapter by chapter. The box of chapter 10 gives the crossties as about 285. Chapter 13 has no box: its chain links are the two quantities of the index of an earlier edition of the manual, and that index gives totals that differ from the sum of the boxes for several parts. Chapters 1, 9 and 15 have no box and are not listed. Chapter 14 fits the lift hill catwalk, which is sold separately from the kits.",
+    "steps_note": "The parts of each chapter of the manual, with their quantities. They are counted from the Required Components boxes of the official manual and checked on its drawings, and the parts index of the manual page adds them up. The crossties are an approximate count. Chapters that add no part are not listed. In the Legacy Kit manual, chapter 14 fits the lift catwalk: it is an extension sold separately, and its parts are not in the box.",
     "sources": "Sources",
     "src_shop": "Official product page",
     "src_manual": "Legacy Kit manual, reference 140325",
@@ -228,6 +227,14 @@
     "v_teaser": "Announcement image",
     "video_credit": "Video: MicroCoaster.",
     "video_by": "Filmed by Tom,",
-    "video_source": "See it on Instagram"
+    "video_source": "See it on Instagram",
+    "index_head": [
+      "No.",
+      "Part",
+      "Quantity",
+      "Chapters",
+      "Total"
+    ],
+    "usedin_chapter": "chapter"
   }
 }

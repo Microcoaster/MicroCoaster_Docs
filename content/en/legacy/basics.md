@@ -20,17 +20,17 @@ Plate 6 is made of six insets. Each one is titled with the names of the parts it
 
 ### Joint-A to Joint-A
 
-Two [Joint-A](part:legacy-joint-a) face each other. A bolt goes through the eye of each, and a nut closes it on the other side. From the drawing, the nut sits in a recess of the second joint. The plate does not give the size of the bolt. The official shop sells it as [Bolt & Nut Fastener M3](part:legacy-bolt-nut).
+Two [Joint-A](part:legacy-joint-a) face each other. A bolt goes through the eye of each, and a nut closes it on the other side. The nut sits in a recess of the second joint. The plate does not give the size of the bolt. The official shop sells it as [Bolt & Nut Fastener M3](part:legacy-bolt-nut).
 
 Each Joint-A also has a plug, which goes into the end of a support. The inset on plate 11 of the Starter Kit manual shows it: the top of the first trestle is drawn taken apart, with a Joint-A, a short support, a [Joint-D](part:legacy-joint-d) and a second Joint-A. According to its sheet, the Joint-D is a collar with an open clip on top, placed where the structure carries the lift segments. A trestle is a pair of legs made of supports that carries the lift.
 
-This assembly comes back in every structure chapter. From the drawing on plate 13 of the Legacy Kit manual, each leaning support starts from a pair of bolted joints. This is our reading, not a statement of the manual: the bolt makes the hinge that lets a support take its angle.
+This assembly comes back in every structure chapter. On plate 13 of the Legacy Kit manual, each leaning support starts from a pair of bolted joints: the bolt makes the hinge that lets a support take its angle. Each pair of joints therefore needs one bolt and one nut.
 
 ### Joint-A to Joint-B
 
 The [Joint-B](part:legacy-joint-b) is a collar with an eye on its side. The inset bolts it to a Joint-A, the same way as two Joint-A.
 
-Deduced from the shape: on plate 13 of the Legacy Kit manual, the slanted supports start from collars of this kind, slid over the two Support-E. The Joint-B therefore gives a support an attachment point away from its ends.
+On plate 13 of the Legacy Kit manual, the slanted supports start from collars of this kind, slid over the two Support-E. The Joint-B gives a support an attachment point away from its ends.
 
 ### Joint-C
 
@@ -40,9 +40,9 @@ It joins two supports end to end. Plate 13 of the Legacy Kit manual pushes a Joi
 
 ### Track-B and Track-C
 
-The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are two round mounts, one taller than the other. The inset draws them side by side without saying which is which. On each, a part with two arms comes down into the recess on top. Deduced from the shape: this part is the [spine clip](part:legacy-spine-clip), which the box on plate 30 of the Legacy Kit manual counts 20 times.
+The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are two round mounts. The Track-B is the lower one, the Track-C the taller one. The inset draws them side by side. On each, a part with two arms comes down into the recess on top: it is the [spine clip](part:legacy-spine-clip). Each mount takes one.
 
-The track rests on the structure through these mounts. Plate 15 of the Legacy Kit manual pushes one into the end of a support, and plate 18 does the same on the Immelmann. In chapter 8, plate 30 sets the spine clips on these mounts, with the spine. From the drawings, the spine is the long part that runs through the middle of the track. Its sheet, [Rails&Spine Replacement](part:legacy-rails-spine), lists it as "Black Spine". In the Starter Kit manual, the mounts go on at plates 26 and 27, and the clips at plates 28 and 29.
+The track rests on the structure through these mounts. Plate 15 of the Legacy Kit manual pushes one into the end of a support, and plate 18 does the same on the Immelmann. In chapter 8, plate 30 sets the spine clips on these mounts, with the spine. The spine is the long part that runs through the middle of the track. Its sheet, [Rails&Spine Replacement](part:legacy-rails-spine), lists it as "Black Spine". In the Starter Kit manual, the mounts go on at plates 26 and 27, and the clips at plates 28 and 29.
 
 ### The track
 
@@ -50,7 +50,7 @@ The "Track" inset shows a row of crossties and two rails. An arrow presses each 
 
 The inset does not give the order of work. It is read from the later chapters: the spine first, then the crossties, then the rails.
 
-In the Legacy Kit manual, these are chapters 8, 10 and 12, on plates 30, 34 and 38. In the Starter Kit manual, these are chapters 4, 5 and 6 of the table of contents, on plates 28, 30 and 32. The box on plate 34 of the Legacy Kit manual gives the number of crossties: about 285. The detail of these chapters is in the [Legacy Kit manual](/legacy/manual#10-track-assembly) and in the [Starter Kit manual](/legacy/starter-manual).
+In the Legacy Kit manual, these are chapters 8, 10 and 12, on plates 30, 34 and 38. In the Starter Kit manual, these are chapters 4, 5 and 6 of the table of contents, on plates 28, 30 and 32. The number of crossties is in the grid of chapter 10 of the Legacy Kit manual. The detail of these chapters is in the [Legacy Kit manual](/legacy/manual#10-track-assembly) and in the [Starter Kit manual](/legacy/starter-manual).
 
 ### Feet-A to Platform-A
 
@@ -72,11 +72,11 @@ The right drawing names three controls on the housing:
 - "On/Off", a lever: the on/off switch;
 - "USB-C", a port on the side of the housing.
 
-The plate names the USB-C port without saying what it is for. Nor does it say which cell to choose beyond the capacity. Both points are covered on the page [Batteries and power](/drive/batteries), from answers by the team.
+The plate names the USB-C port without saying what it is for. From the team: it is meant to power the motor only. It does not charge the 18650 cell, and in practice it does not really work. Do not rely on it: use an 18650 cell charged apart, in a charger. The choice of the cell is covered on the page [Batteries and power](/drive/batteries).
 
 The lift unit is the starting point of the build in both manuals. Plate 10 hooks the first platform to the ring of its housing. The lower lift segment is then screwed to it with M2x4 fasteners, on plate 11 of the Legacy Kit manual and plate 12 of the Starter Kit manual.
 
-The speed control is used again when the chain goes on. Plate 41 of the Legacy Kit manual and plate 35 of the Starter Kit manual ask to turn "the potentiometer" to zero before starting the motor. The manuals do not say that this potentiometer is the "Speed-Controll" knob of plate 7: this is our reading. See [Assembling and fitting the chain](/legacy/chain).
+The speed control is used again when the chain goes on. Plate 41 of the Legacy Kit manual and plate 35 of the Starter Kit manual ask to turn "the potentiometer" to zero before starting the motor. This potentiometer is the speed control, the "Speed-Controll" knob of plate 7. Turning it changes little to the eye: the lift stays slow, and that is normal. See [Assembling and fitting the chain](/legacy/chain).
 
 ## The five support lengths
 
@@ -100,7 +100,7 @@ The guide "Rollercoaster Physics and Kinematics" uses the same names in the part
 
 Platforms are the plates laid on the table. Put end to end, they form the base of the circuit. Each has a ring at one end and a disc at the other. The right inset of plate 8, "Platform connection", shows the connection: the disc of one platform comes down into the ring of the next.
 
-The housing of the lift unit carries the same ring. This is where the base begins: on plate 10 of both manuals, the disc of the first platform comes down into this ring. Longer platforms connect the same way, as plate 12 of the Legacy Kit manual shows. Its plate 25 is a detail view of this connection, with an arrow at each junction.
+The housing of the lift unit carries the same ring. This is where the base begins: on plate 10 of both manuals, the disc of the first platform comes down into this ring. Longer platforms connect the same way, as plate 12 of the Legacy Kit manual shows. Its plate 25 shows this connection from below, with an arrow at each junction.
 
 ## What differs between the two manuals
 
@@ -128,4 +128,5 @@ The Starter Kit Lite manual (reference 150325) has no chapter 1. Its chapters st
 - Starter Kit Lite manual, reference 150325, for the absence of chapter 1.
 - Guide "Rollercoaster Physics and Kinematics", page 13.
 - Official shop, read on 27 December 2026: the name of the bolt and the name "Black Spine".
+- From the team: the role of the speed control and that of the USB-C port.
 - Page 9 of both manuals is a blank notes page. It is not reproduced.

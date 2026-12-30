@@ -19,6 +19,8 @@ The references, part counts and ages are those printed on the covers.
 | Starter Kit Lite manual | 150325, 184 pieces, age 8 and up, under the name "Lite-Kit" | 16 | [Starter Kit Lite manual](/legacy/lite-manual) |
 | Guide "Rollercoaster Physics and Kinematics" | No reference | 16 | [Coaster physics](/layout/physics), [The Legacy train](/legacy/train) and [Building a looping](/layout/looping) |
 
+The parts of a kit are counted in the index of its manual page, added up from the chapters: the [parts index](/legacy/manual#parts-index) of the Legacy Kit and the [components index](/legacy/starter-manual#9-components-index) of the Starter Kit.
+
 None of these documents carries the name of the Legacy Plus Kit. The page [Legacy Series kits](/legacy/kits#legacy-plus-kit) describes it as the Legacy Kit with two expansions in the box. The Founders Edition and the Zephyr are not covered by these documents: see [Which generation do I have?](/start/generations).
 
 ## Reading a manual page
@@ -42,9 +44,9 @@ In every case, read [Before you build](/start/before-you-build) first: time, spa
 1. [System fundamentals](/legacy/basics): chapter 1 of the manual, explained once for all kits.
 2. [Legacy Kit manual](/legacy/manual), chapters 2 to 12: the structure, the spine, the crossties, the brake-run catwalk and the rails.
 3. [Assembling and fitting the chain](/legacy/chain): chapter 13.
-4. [Chapter 14 of the manual](/legacy/manual#14-lift-hill-catwalk-installation), if you have the lift catwalk.
-5. [The Legacy train](/legacy/train): chapter 15.
-6. [First run](/legacy/manual#first-run), at the end of the manual page.
+4. [The Legacy train](/legacy/train): chapter 15.
+5. [First run](/legacy/manual#first-run), on the manual page.
+6. [Extension: the lift catwalk](/legacy/manual#extension-the-lift-catwalk): chapter 14. The lift catwalk is an extension sold separately. It is not in the box of the Legacy Kit.
 
 ### Starter Kit
 
@@ -52,7 +54,7 @@ In every case, read [Before you build](/start/before-you-build) first: time, spa
 2. [Starter Kit manual](/legacy/starter-manual), chapters 2 to 6: the structure, the spine, the crossties and the rails.
 3. [Assembling and fitting the chain](/legacy/chain): chapter 7.
 4. [The Legacy train](/legacy/train): chapter 8.
-5. The first run: the manual has no page about it. See the end of [8. Chassis assembly guide](/legacy/starter-manual#8-chassis-assembly-guide).
+5. [First run](/legacy/starter-manual#first-run), on the manual page.
 
 ### Starter Kit Lite
 
@@ -84,7 +86,7 @@ The manuals share some plates. Each shared subject is explained on a single page
 | Layout of the Starter Kit Lite | Starter Kit Lite, plates 4 and 5 | [Starter Kit Lite manual](/legacy/lite-manual) |
 | Lift chain | Legacy Kit, plates 40 and 41. Starter Kit, plates 34 and 35. Starter Kit Lite, plates 6 and 7 | [Assembling and fitting the chain](/legacy/chain) |
 | Train | Legacy Kit, plates 44 and 45. Starter Kit, plates 36 and 37. Starter Kit Lite, plates 8 to 11. Guide, plate 7 | [The Legacy train](/legacy/train) |
-| Forces, energy, friction, g-forces, heartline | Guide, pages 3 to 6, 9 and 10, plates 8 and 11 | [Coaster physics](/layout/physics) |
+| Forces, energy, friction, g-forces, the elements, worked figures, the train on the track | Guide, pages 4 to 12, completed and corrected, with plates 7, 8, 11, 12 and 13 | [Coaster physics](/layout/physics) |
 | Looping | Guide, plates 12 and 13 | [Building a looping](/layout/looping) |
 | Role, name and price of a part | Outside the documents: the official shop | [Legacy Series parts](/legacy/parts) |
 | Advice from the team and from owners | Outside the documents: the forum | [Assembly tips](/legacy/tips) |
@@ -92,22 +94,22 @@ The manuals share some plates. Each shared subject is explained on a single page
 
 ## What depends on what
 
-The table says what must be read or built before each subject, and where that dependency comes from. When it is read from the order of the plates without being written, it is a deduction and the row says so.
+The table says what must be read or built before each subject, and where that dependency comes from.
 
 | Subject | To read or build first | Where the dependency comes from |
 |---|---|---|
 | The fundamentals | Nothing | The manuals make them their chapter 1 |
 | The structure: base, supports, lift | The fundamentals | The build starts from the lift unit: plate 10 of the Legacy Kit and Starter Kit manuals hooks the first platform to it |
-| Track-B and Track-C on top of the supports | The supports | Deduced from the plates: these parts are pushed into the end of a support already in place |
-| The spine | The whole structure, with its Track-B and Track-C | Deduced from the plates: the spine clips go onto the Track-B and the Track-C |
+| Track-B and Track-C on top of the supports | The supports | These parts are pushed into the end of a support already in place |
+| The spine | The whole structure, with its Track-B and Track-C | The spine clips go onto the Track-B and the Track-C |
 | The crossties | The spine | The crossties clip onto the spine |
-| The rails | The crossties and the Track-Bridge | The rails are pressed into the ends of the crossties. From the plates, the work starts at the Track-Bridge |
-| The brake-run catwalk, on the Legacy Kit | The brake run, chapter 6 | From plate 37 of the Legacy Kit manual, the catwalk is screwed to the brake run |
+| The rails | The crossties and the Track-Bridge | The rails are pressed into the ends of the crossties. The work starts at the Track-Bridge |
+| The brake-run catwalk, on the Legacy Kit | The brake run, chapter 6 | On plate 37 of the Legacy Kit manual, the catwalk is screwed to the brake run |
 | The chain | The lift, the finished track, and power for the lift unit: an 18650 cell, which is not supplied. The Starter Kit Lite needs none: its lift is turned by a hand crank | In the Legacy Kit and Starter Kit manuals, the chain chapter follows the rail chapter. Step 5 of plate 41 of the Legacy Kit manual and of plate 35 of the Starter Kit manual starts the motor. Plate 7 of both writes "not included" for the cell |
-| The lift catwalk, on the Legacy Kit | The lift. According to the team and the official shop, the catwalk is sold separately. The manual builds it in its chapter 14, plates 42 and 43, without saying that it is optional. See [Catwalk for the lift hill](/legacy/expansions#catwalk-for-the-lift-hill) | From plates 42 and 43 of the Legacy Kit manual, its brackets are screwed to the lift |
-| The train | Nothing from the layout | Deduced from the plates: the train is built on its own. The three manuals place it last |
-| The first run | The closed chain and the built train | The "First run" section of the Legacy Kit manual page, which names no source |
-| The physics | Nothing | The guide is an introduction without formulas |
+| The lift catwalk, on the Legacy Kit | The lift, and the catwalk itself: it is an extension sold separately, not in the box. The manual gives it its chapter 14, plates 42 and 43. See [Catwalk for the lift hill](/legacy/expansions#catwalk-for-the-lift-hill) | On plates 42 and 43 of the Legacy Kit manual, its brackets are screwed to the lift |
+| The train | Nothing from the layout | The train is built on its own. The three manuals place it last |
+| The first run | The closed chain and the built train | The chain carries the train to the top of the lift |
+| The physics | Nothing | The page starts from the forces and ends with worked figures |
 | The looping of the guide | The fundamentals, and the build order of a manual | The guide gives two plates and a parts list, with no step by step |
 | Designing your own layout | The layout of the manual, built once | The page Designing a layout asks for it in its first sentence |
 
@@ -119,5 +121,5 @@ In a manual, the order is therefore always the same: the fundamentals, the struc
 - Starter Kit manual, reference 130325, 40 pages: cover and table of contents (pages 1 and 4), plates 7, 10, 26 and 35.
 - Starter Kit Lite manual, reference 150325, 16 pages: cover. This manual has no table of contents.
 - Guide "Rollercoaster Physics and Kinematics, A Comprehensive Guide", MicroCoaster, 2025, 16 pages: table of contents (page 3).
-- The team and the official shop, sheet "Catwalk for Lift-Hill" as read on 27 December 2026: the lift catwalk sold separately.
+- The team and the official shop, sheet "Catwalk for Lift-Hill" as read on 27 December 2026: the lift catwalk, an extension sold separately.
 - The pages of this site named in the tables, for the detail of each subject and the plates cited.

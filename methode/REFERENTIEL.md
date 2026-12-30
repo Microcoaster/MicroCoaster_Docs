@@ -68,7 +68,7 @@ Les blocs suivent cet ordre. Un bloc absent se saute, on n'écrit rien à sa pla
    </details>
    ```
 
-   `::kitstep 3` lit le Legacy Kit dans `data/catalogue.json` (`legacyKitSteps`). `::kitstep <kit> 3` lit `data/manual-steps.json`. Les lignes vides autour de la directive sont obligatoires. En anglais : « Parts for this chapter ».
+   `::kitstep 3` lit le Legacy Kit, `::kitstep <kit> 3` un autre kit, toujours dans `data/kits/<kit>.json` (voir 2.4). Les lignes vides autour de la directive sont obligatoires. En anglais : « Parts for this chapter ».
 3. **Une à trois phrases d'ouverture** : ce que le chapitre monte, sur quoi il s'appuie, ce qu'il prépare. Si la source ne permet rien de plus que la planche, on n'écrit pas de phrase.
 4. **Les planches**, toutes, dans l'ordre imprimé, chacune seule sur sa ligne avec sa légende. Entre deux planches, une phrase seulement quand la planche porte une consigne écrite, une quantité à retenir ou un piège.
 5. **Au plus un encart** (voir 2.6).
@@ -79,13 +79,23 @@ Un chapitre du manuel qui ne monte rien (les bases) se traite de la même façon
 
 Après le dernier chapitre de structure et avant le premier chapitre de voie, une phrase de transition dit où on en est et ce qui vient, avec les numéros de chapitre. C'est le seul texte placé entre deux chapitres.
 
-### 2.4 La grille de pièces
+### 2.4 La grille de pièces et la source unique des quantités
 
-- Les pièces d'un chapitre se montrent toujours avec `::kitstep`. Jamais de tableau markdown de pièces, jamais de liste à puces de pièces.
-- Les quantités sont celles des cases « Required Components » des planches du chapitre, additionnées. La donnée vit dans le fichier JSON, pas dans le markdown.
-- Quand une case dessine une pièce sans la nommer, la ligne garde le nom générique (`"label": "Feet"`) et une phrase sous la grille dit ce qui a été regroupé et pourquoi.
-- Quand une case donne une quantité approchée (« ~285x »), la page écrit « environ 285 » et dit que c'est le chiffre de la case.
-- Un chapitre sans case n'a pas de grille. Si une planche liste des pièces sans case (les roues du train), ses quantités se donnent en une phrase qui cite la planche.
+**Règle : une quantité de pièce n'existe qu'à un seul endroit, dans les données.** Aucune page ne l'écrit en dur si elle est dans les données.
+
+- `data/kits/<kit>.json` porte, pour chaque kit (legacy, starter, lite, looping) : `id`, `item` (la fiche du kit), `page`, `cover` (`ref`, `pieces`) et `steps`. Une étape a `n`, `title` (`en`, `fr`), `pages`, `parts` (`qty`, `part` ou `label`, `pic`, `thumb`), et au besoin `extension: true` ou `include`.
+- `data/sets/train.json` et `data/sets/chain.json` portent les lots communs. Une étape avec `include: "train"` ou `include: "chain.legacy"` y prend ses pièces. Le train est le même pour tous les kits : une seule liste.
+- Le `title` d'une étape est exactement le texte du titre `## N. Titre` de la page : l'index fabrique ses ancres avec.
+- `::kitstep <kit> <n>` affiche la grille d'une étape (`::kitstep 3` lit le Legacy Kit). Jamais de tableau markdown de pièces, jamais de liste à puces de pièces.
+- `::kitindex <kit>` affiche l'index complet du kit (visuel, nom, quantité, chapitres) et son total, calculés sur les étapes. Il ne peut pas contredire les grilles.
+- Une étape `extension: true` (la passerelle du lift du Legacy Kit) est hors du total et hors de l'index. Sa grille s'affiche dans une section « Extension ».
+- `::scene <kit> <n> | légende` affiche une planche de montage tirée d'une scène 3D (`data/scenes/<kit>.json`), avec le bouton « Voir en 3D ». Chaque scène pose, à chaque étape, exactement les pièces de la liste de cette étape.
+- Un total cité dans une phrase est égal au total calculé. Le plus sûr est de ne pas l'écrire et de renvoyer à l'index.
+- La règle de comptage s'écrit une fois, près de l'index : « Ce total additionne toutes les pièces des chapitres de montage : structure, voie, spine, rails, maillons de chaîne, visserie et pièces du train. Les extensions sont comptées à part. »
+- Le chiffre d'une couverture se cite tel quel et sans explication : « La couverture du manuel imprime 610 pièces. »
+- Quand une case du manuel se trompe, la grille porte la bonne valeur et une phrase sobre dit ce que la case imprime (« La case de la planche 12 imprime deux Support-C. Le dessin de la planche 13 a raison »).
+- Quand une case donne une quantité approchée (« ~285x »), la donnée garde ce chiffre et la page dit que le compte est approximatif.
+- `node scripts/check-kits.js` contrôle le tout : pièces connues, index égal à la somme des étapes, un titre et une grille par étape dans les deux langues, aucun tableau de pièces à la main, scènes conformes aux listes.
 
 Un tableau markdown reste permis pour autre chose qu'une liste de pièces : une correspondance (lettre du support et longueur), une fiche clé et valeur.
 
@@ -147,15 +157,17 @@ Une page thématique est la page de référence d'un sujet (les pièces, le trai
 
 Modèle : `content/fr/layout/physics.md`.
 
-Un guide est un document de texte, pas une suite de dessins de montage. La page le restitue par notion.
+Un guide est un document de texte, pas une suite de dessins de montage. La page le restitue en entier, complété et corrigé.
 
-- **Ouverture** : le titre exact du guide entre guillemets, son éditeur, son année, sa nature (introduction, sans formule), et un renvoi vers la page pratique voisine.
-- **Une section de niveau 2 par notion du guide**, dans l'ordre du guide. Le titre est la notion (« La heartline »), pas le numéro de chapitre du guide.
-- **Chaque section** restitue ce que le guide dit, avec ses mots simples et ses chiffres. Chaque paragraphe se rattache au guide par une formule (« Le guide en cite trois », « Le guide ajoute », « Le guide en conclut »). Ce que le guide ne dit pas n'est pas complété par des connaissances générales.
+- **Ouverture** : le titre exact du guide entre guillemets, son éditeur, son année, ce que la page en fait (elle suit le sommaire, corrige et complète), et un renvoi vers la page pratique voisine.
+- **Le plan est le sommaire du guide.** Une section de niveau 2 par partie, une de niveau 3 par sous-partie numérotée, avec le numéro et le titre du guide (« 5.3 Corkscrews »).
+- **Ce que le guide dit est restitué** avec des mots simples et ses chiffres.
+- **Ce que le guide dit mal est corrigé** dans le texte, sans réserve. Quand le lecteur a le guide sous les yeux, une phrase sobre dit ce que le guide imprime (« La page 6 du guide donne les exemples à l'envers. La version ci-dessus est la bonne »).
+- **Ce que le sommaire annonce et que le texte ne traite pas est écrit pour la documentation**, à sa place dans le plan. Il n'y a plus de section « Ce que le guide ne couvre pas » ni de section « Des formulations à lire avec prudence ».
+- **Les chiffres viennent d'un calcul ou d'une mesure**, dont les données sont dites (hauteur d'un kit, longueur d'un support, rayon mesuré sur une planche).
 - **Une planche du guide** se montre quand elle porte un schéma : `![Planche 8 du guide : légende](manual:guide/08)`.
-- **Ce qui relève d'une autre page y renvoie** : une phrase qui dit quel contenu du guide se trouve où (« Ce que le guide dit des roues se trouve sur la page Le train »).
-- **Dernière section avant les sources : « Ce que le guide ne couvre pas »**. Elle liste ce que le sommaire du guide annonce et que le texte ne traite pas. C'est un fait sur la source, pas un encart « à compléter ».
-- **Fin** : `## Sources`.
+- **Ce qui relève d'une autre page y renvoie.**
+- **Fin** : `## Sources`. Elle dit ce qui est repris du guide, ce qui est corrigé et ce qui est écrit pour la documentation.
 
 ## 4. Règles de rédaction
 
@@ -226,7 +238,7 @@ Un terme qui manque à ce tableau se prend dans le glossaire commun tenu par l'a
 2. Les emoji et les symboles décoratifs.
 3. Le ton publicitaire, les slogans, les superlatifs (« incroyable », « facile », « il suffit de »).
 4. Une section creuse : un titre suivi d'un simple renvoi, ou d'une seule phrase qui annonce une autre page.
-5. Un encart « à compléter », un `:::todo`, une mention « bientôt ». Ce qui manque va dans `methode/QUESTIONS.md`, pas dans la page.
+5. Un encart « à compléter », un `:::todo`, une mention « bientôt », et toute réserve visible : « à confirmer », « c'est notre lecture », « le manuel ne dit pas », « deux décomptes ». Ce qui manque va dans `methode/QUESTIONS.md`, pas dans la page.
 6. La répétition : la même consigne ou le même conseil écrit deux fois dans la page, ou recopié d'une autre page.
 7. Les encarts colorés en série (voir 2.6).
 8. Un tableau markdown de pièces.
@@ -234,7 +246,8 @@ Un terme qui manque à ce tableau se prend dans le glossaire commun tenu par l'a
 10. Un QR code, une photo d'un vrai parc, une photo de la communauté. Si une planche en contient, elle n'est pas montrée et l'introduction le dit.
 11. Toute information interne : chemin de fichier, nom de dépôt, outil utilisé, remarque sur la fabrication de la page.
 12. Un « pourquoi » supposé. Sans source, on décrit et on s'arrête.
-13. Une connaissance générale ajoutée pour combler un silence de la source.
+13. Une connaissance générale ajoutée pour combler un silence de la source, sauf sur la page tirée d'un guide, qui complète le guide selon la section 3.2.
+14. Une quantité de pièce ou un total écrit en dur alors qu'il est dans les données (voir 2.4).
 
 ## 5. Conventions de nommage
 
@@ -286,16 +299,15 @@ Formes à employer :
 | Autre document | Le guide, planche 7, … | The guide, plate 7, … |
 | Hors documents | De l'équipe. / Des propriétaires. | From the team. / From owners. |
 
-### 6.2 Marquer une déduction
+### 6.2 Une déduction ne se voit pas dans la page
 
-Une déduction est tout ce que la source ne dit pas en toutes lettres : une pièce reconnue à sa forme, un total calculé, un lien entre deux planches. Elle se marque dans la phrase même, par l'une de ces formules, et dit sur quoi elle repose :
+Décision du propriétaire, 30 décembre 2026 : le lecteur ne voit ni « à confirmer », ni question ouverte, ni « c'est notre lecture ». La page écrit la bonne valeur, simplement.
 
-- « Déduit de la forme : … » / « Deduced from the shape: … »
-- « D'après le dessin, … » quand la planche montre sans écrire.
-- « C'est notre lecture, pas une indication du manuel. » / « This is our reading, not a statement of the manual. »
-- Pour un calcul : les termes du calcul sont donnés (« quatre ensembles de six roues feraient les 24 »).
-
-Une déduction ne devient jamais une consigne. Elle ne s'écrit ni dans une légende, ni dans un titre, ni dans un `warning`.
+- Chaque chiffre vient d'un comptage, d'une mesure ou d'un calcul. Le calcul peut être donné quand il aide le lecteur (« quatre ensembles de six roues, soit 24 »).
+- Une valeur qui reste une déduction s'écrit sans réserve, avec la valeur la plus logique. Elle est notée dans `methode/QUESTIONS.md` comme déduction à vérifier sur un vrai kit, avec la façon dont elle a été obtenue.
+- Ce qu'aucun document ne tranche et qu'aucune déduction solide ne donne ne s'écrit pas. On retire la phrase au lieu de signaler le doute.
+- Les modèles 3D officiels donnent des comptages fiables (sièges par wagon, roues par ensemble, ordre des maillons). Une dimension tirée d'un modèle se recoupe avec un PDF ou la boutique avant d'être écrite.
+- La section « Sources » dit d'où vient chaque famille d'informations : c'est là que l'origine se lit, pas dans une réserve au fil du texte.
 
 ### 6.3 Expliquer un pourquoi
 
@@ -352,13 +364,13 @@ Quand deux manuels montrent la même planche à l'identique (même dessin, même
 
 Il y a contradiction quand deux sources donnent deux versions d'un même fait : deux documents entre eux, deux planches d'un même document, une case et son dessin, un document et le catalogue.
 
-**On ne tranche pas.** On écrit les deux versions, chacune avec son document et sa planche.
+**On tranche.** Décision du propriétaire, 30 décembre 2026 : les erreurs des manuels sont corrigées directement dans la documentation. La page écrit la bonne valeur. Quand le lecteur a le manuel sous les yeux, une phrase sobre dit ce que le manuel imprime (« Le manuel imprime "Stop the engine" ; sur le Lite, arrêtez de tourner la manivelle »). Les deux versions et la valeur retenue se gardent dans `methode/CONTRADICTIONS.md`, avec la ligne « RÉSOLUE le <date> : <valeur> ».
 
 **Dans la page**, à l'endroit où le lecteur rencontre le fait :
 
-- en une ou deux phrases dans le texte si l'écart est petit ;
-- dans un `:::note` si le lecteur risque de se tromper en montant. Le titre nomme le sujet (« Deux écarts entre les cases et les dessins »). L'encart compte dans la limite de la section 2.6.
-- On peut ajouter ce que le lecteur peut faire sans trancher (« Commandez d'après l'image, pas d'après la lettre »), seulement si une source le permet.
+- la bonne valeur, et en une phrase ce que le manuel imprime si le lecteur l'a sous les yeux ;
+- dans un `:::note` ou un `:::warning` seulement si le lecteur risque de se tromper en montant. L'encart compte dans la limite de la section 2.6.
+- On peut ajouter ce que le lecteur peut faire (« Commandez d'après l'image, pas d'après la lettre »), seulement si une source le permet.
 
 **Dans `methode/CONTRADICTIONS.md`**, en fin de fichier, sous le titre de son périmètre, une entrée par contradiction :
 
@@ -412,8 +424,8 @@ L'agent méthode passe cette liste sur chaque page, dans les deux langues. Une p
 
 **Pièces**
 
-13. Chaque chapitre qui a une case a sa grille `::kitstep`, dans le bloc repliable.
-14. Les quantités de la grille sont celles des cases, additionnées, et le fichier de données a été vérifié contre les planches.
+13. Chaque chapitre qui a des pièces a sa grille `::kitstep`, dans le bloc repliable, et la page a son index `::kitindex`. `node scripts/check-kits.js` passe.
+14. Les quantités viennent de `data/kits/<kit>.json` et de `data/sets/`, vérifiés contre les planches. Aucune quantité ni aucun total en dur dans la page (section 2.4).
 15. Aucun tableau markdown ni liste à puces ne sert de liste de pièces.
 16. Les noms de pièces suivent 5.3, partout.
 
@@ -421,9 +433,9 @@ L'agent méthode passe cette liste sur chaque page, dans les deux langues. Une p
 
 17. Chaque affirmation se rattache à une planche ou nomme son origine (section 6.1).
 18. Chaque conseil qui ne vient pas du document dit d'où il vient.
-19. Chaque déduction est marquée (section 6.2). Aucune n'est dans une légende, un titre ou un `warning`.
+19. Aucune réserve visible dans la page (section 6.2). Les déductions à vérifier sur un vrai kit sont notées dans `methode/QUESTIONS.md`.
 20. Aucun « pourquoi » n'est supposé.
-21. Chaque contradiction donne les deux versions avec leurs planches, dans la page et dans `methode/CONTRADICTIONS.md`.
+21. Chaque contradiction est tranchée dans la page (section 8.1). Les deux versions et la valeur retenue sont dans `methode/CONTRADICTIONS.md`.
 22. Ce qui manque est dans `methode/QUESTIONS.md`, pas dans la page.
 
 **Rédaction**
@@ -476,7 +488,7 @@ L'agent méthode passe cette liste sur chaque page, dans les deux langues. Une p
 
 1. Pour chaque chapitre, lire les cases « Required Components » de chacune de ses planches et additionner. Noter la planche de chaque quantité.
 2. Reconnaître chaque pièce dessinée. Une pièce reconnue à sa forme seule est une déduction : la noter comme telle.
-3. Écrire les listes dans `data/manual-steps.json` sous la clé du kit (`{ "n": 3, "parts": [ { "qty": 4, "part": "legacy-joint-b" } ] }`). Une pièce sans fiche prend `label` et `thumb`.
+3. Écrire les listes dans `data/kits/<kit>.json`, une étape par chapitre (`{ "n": 3, "parts": [ { "qty": 4, "part": "legacy-joint-b" } ] }`). Une pièce sans fiche prend `label` et `thumb`.
 4. Additionner les chapitres et comparer au nombre de pièces de la couverture. Un écart est une contradiction, pas une erreur à corriger.
 
 ### 10.4 Découper en périmètres
@@ -524,15 +536,26 @@ La version d'origine (commit `f23921c`) et la version actuelle ont la même idé
 | Section finale « D'autres circuits » avec une planche de photos | Section retirée, sa phrase de sortie gardée sous « Premier tour » | Pas de photos de la communauté, pas de section faite d'une image et d'un renvoi |
 | Le collage des garde-corps du lift après la galerie | Avant la planche 42, avec la croix rouge de la planche | La consigne se lit avant la planche qui la montre |
 
-Écarts entre la page de référence actuelle et ce référentiel. Ils sont signalés, la page n'est pas modifiée :
+Écarts corrigés le 30 décembre 2026. La page du manuel du Legacy Kit a été réécrite et n'est plus figée. Les dix écarts relevés lors de l'audit sont tous traités :
 
-1. Elle n'a pas de section `## Sources` (règle 7 de la liste).
-2. Elle a sept encarts, dont deux à la suite au chapitre 13 et deux au chapitre 2 (règle 29).
-3. Les conseils sur les rails (chapitre 12) et l'encart sur les supports (chapitre 2) reprennent la page « Conseils de montage » sans dire leur origine (règles 18, 28 et 35).
-4. Les chapitres 3 à 7 n'ont aucune phrase, et certaines légendes se réduisent à « supports » (règles 11 et 39).
-5. Le même organe s'appelle « bouton de vitesse » au chapitre 1 et « potentiomètre » aux chapitres 13 et « Premier tour » (règle 26).
-6. Le collage des garde-corps est expliqué deux fois, aux chapitres 11 et 14 (règle 28).
-7. L'encart sur la chaîne ne donne qu'un des décomptes connus (45 et 150), alors que `SOURCES.md` en relève un second (39 et 156) (règle 21).
-8. Elle ne dit pas quelles pages du manuel ne sont pas reprises (règle 9).
-9. Elle ne dit pas que la deuxième vidéo couvre les chapitres 3 à 7 et la troisième les chapitres 8 à 10 et 12.
-10. Les pièces du chapitre 15, listées sur la planche 44, ne sont ni comptées ni citées, alors que les pages des deux autres manuels donnent ces quantités.
+1. Elle a une section `## Sources`.
+2. Elle n'a plus d'encarts à la suite.
+3. Les conseils de montage sont renvoyés à la page « Conseils de montage », par un lien.
+4. Chaque chapitre a son texte et des légendes qui nomment les pièces.
+5. Le « potentiometer » est le bouton de vitesse, le bouton « Speed-Controll » du bloc du lift, sur toutes les pages.
+6. Le collage des garde-corps est expliqué une fois, au chapitre 11.
+7. La chaîne compte 39 maillons à crochet et 156 maillons plats. La grille du chapitre 13 vient de `data/sets/chain.json`.
+8. Elle dit quelles pages du manuel ne sont pas reprises.
+9. Elle dit quels chapitres chaque vidéo couvre.
+10. Les pièces du chapitre 15 sont comptées : la grille vient de `data/sets/train.json`.
+
+Autres changements du même jour :
+
+| Avant | Maintenant | Raison |
+|---|---|---|
+| Les quantités dans `data/catalogue.json` (`legacyKitSteps`) et `data/manual-steps.json` | `data/kits/<kit>.json` et `data/sets/` | Source unique des quantités, voir 2.4 |
+| « 610 pièces » écrit comme le total du kit | Total calculé par `::kitindex legacy`. La couverture se cite seulement : « La couverture du manuel imprime 610 pièces » | Aucun total en dur |
+| Pas d'index des pièces | Section « Index des pièces », calculée | Le manuel officiel n'imprime pas d'index |
+| Chapitre 14 dans le fil du montage | Section « Extension : la passerelle du lift », après l'index, hors total | La passerelle du lift est une extension vendue à part, hors de la boîte |
+| Prise USB-C présentée comme une alimentation | Prévue pour le moteur seulement, ne charge pas l'accu, ne fonctionne pas vraiment | Réponse de l'équipe |
+| « Montez la vitesse jusqu'à ce que le train finisse le tour » | Le bouton change peu, le lift reste lent, c'est normal | Réponse de l'équipe |

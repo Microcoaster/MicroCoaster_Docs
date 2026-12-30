@@ -39,7 +39,6 @@ const fail = (where, what) => errors.push(`${where} : ${what}`);
 function checkSources() {
   const cat = catalogue.load();
   const plates = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'img', 'manual', 'manifest.json'), 'utf8'));
-  const steps = JSON.parse(fs.readFileSync(path.join(root, 'data', 'manual-steps.json'), 'utf8'));
   const slugs = content.NAV.flatMap((section) => section.pages);
   const seen = new Set();
   let files = 0;
@@ -81,7 +80,7 @@ function checkSources() {
       for (const m of source.matchAll(/^::kitstep[ \t]+(.+)$/gm)) {
         const args = m[1].trim().split(/\s+/);
         const [kit, n] = args.length > 1 ? args : [null, args[0]];
-        const list = kit ? steps[kit] || [] : cat.legacyKitSteps;
+        const list = ((cat.kits[kit || 'legacy'] || {}).steps) || [];
         if (!list.some((step) => String(step.n) === n)) fail(where, `::kitstep ${m[1].trim()} ne trouve pas son chapitre`);
       }
       shapes[lang] = shape(source);

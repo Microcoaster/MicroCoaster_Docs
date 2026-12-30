@@ -1,14 +1,14 @@
 ---
 title: Building a looping
 nav: Looping
-description: The loop of the official MicroCoaster guide, plates 12 and 13. Its shape, its supports, its base and the list of parts it takes.
+description: The loop of the official MicroCoaster guide, plates 12 and 13. Its shape, its dimensions, the complete list of parts and the order of assembly.
 forum: circuits
 updated: 2026-12-30
 ---
 
-The official guide "Rollercoaster Physics and Kinematics, A Comprehensive Guide", published by MicroCoaster in 2025, ends with one worked element: a vertical loop built with Legacy Series parts. It gives it plates 12 and 13, under the title "Building a looping". These two plates give three paragraphs on the shape, three drawings and a list of parts. They give no step by step. Click a plate to enlarge it. Its number is the one printed on the page of the guide.
+The official guide "Rollercoaster Physics and Kinematics, A Comprehensive Guide", published by MicroCoaster in 2025, ends with one worked element: a vertical loop built with Legacy Series parts. It gives it plates 12 and 13, under the title "Building a looping": three paragraphs on the shape, three drawings and a list of parts. This page adds what the drawings let us count and measure: the dimensions, the complete list and the order of assembly. Click a plate to enlarge it. Its number is the one printed on the page of the guide.
 
-The other ideas of the guide are on the page [Coaster physics](/layout/physics). The assemblies that the drawings take as known are explained on the page [System fundamentals](/legacy/basics).
+The physics of the loop is explained in [5.2 Loops](/layout/physics#5-2-loops). The assemblies used here are shown one by one on the page [System fundamentals](/legacy/basics).
 
 ## The shape
 
@@ -16,86 +16,93 @@ Plate 12 of the guide describes the shape in three points.
 
 - **A gradual entrance and exit.** They are designed so that the train enters and leaves the loop smoothly.
 - **A teardrop or egg shape.** The loop looks like a teardrop, or an egg turned upside down. The entrance and the exit are rounded, in a half circle. The top is a more elongated curve.
-- **Curved track before and after.** The track that leads into the loop and the track that leaves it are curved. They guide the train into the inversion, then back onto the regular track.
-
-The guide gives a reason for the third point: the curvature of these sections is shaped to keep a constant force. It does not say which force. Its page 6 gives going through a loop as an example of positive g: see [G-forces](/layout/physics#g-forces).
+- **Curved track before and after.** The track that leads into the loop and the track that leaves it are curved. They guide the train into the inversion, then back onto the regular track. The guide adds that their curvature is shaped to keep a constant force.
 
 ![Plate 12 of the guide: the loop seen from the side, its supports marked with the letters A to E, a Track-B on the side and a Track-C on a low support](manual:guide/12)
 
-From the drawing, the two branches of the loop cross above the base, and the track goes on at each side with a curve that comes down towards it.
+The track comes in from one side, 8 cm above the table. It rises, crosses the other branch, climbs one side, goes over the top, comes down the other side, crosses the first branch again and leaves on the far side at the same height. The two branches do not touch: plate 13 shows that they pass side by side. The loop is therefore slightly twisted, and its base shifts about 11 cm sideways between the entrance and the exit.
+
+The guide gives no dimension. Those in the table are measured on plates 12 and 13, at the scale of the drawn supports, whose lengths are known.
+
+| | |
+|---|---|
+| Total height above the table | about 40 cm |
+| Height of the loop, from the lowest rail to the rail at the top | about 31 cm |
+| Inner width of the teardrop | about 13 cm |
+| Radius at the top | about 6 cm |
+| Height of the crossing of the two branches | about 17 cm |
+| Height of the track at the entrance and at the exit | about 8 cm |
+| Footprint of the base, feet included | about 51 × 24 cm |
+| Length of track | about 1.12 m |
 
 ## The supports
 
-On plate 12, a circled letter set on a tube gives its length. These are the letters of the [supports](part:legacy-support-beams), from Support-A to Support-E: see [The five support lengths](/legacy/basics#the-five-support-lengths).
+On plate 12, a circled letter set on a tube gives its length. These are the letters of the [supports](part:legacy-support-beams), from Support-A to Support-E: see [The five support lengths](/legacy/basics#the-five-support-lengths). The plate marks the left half and the low supports on the right. The right half is the same, turned half a turn: what is in front on the left is behind on the right.
 
-The plate carries ten letters: one A, three B, one C, three D and two E. The A has two arrows. Not every tube has a letter. From the drawing, the right-hand leg, under the Track-B, and the tube that braces it carry none.
+Each half has six assemblies.
 
-This is what the drawing shows of the structure. Each point is a reading of the drawing, not a written statement of the guide.
+- **A tall leaning leg** rises from a foot to the side of the loop, 28 cm above the table. It is made of three tubes set end to end, a Support-D, a Support-E and a Support-B from bottom to top, with a [Joint-C](part:legacy-joint-c) at each coupling.
+- **A leg under the crossing**: a Support-E that rises from a foot to the track, right next to the point where the branches cross.
+- **A strut** links the two legs. It is a Support-D, hung at the top from a [Joint-B](part:legacy-joint-b) slid over the Support-B of the tall leg, and at the bottom from a Joint-B slid over the top of the leg under the crossing.
+- **A brace** starts from a third foot and meets the leg under the crossing two thirds of the way up. It is made of a Support-D and a Support-B joined by a Joint-C.
+- **A low support** holds the curve near the crossing: a leaning Support-C, started from a short foot, propped by a post made of two Support-A and a Joint-C. This is why the A label of the plate has two arrows: one for each tube.
+- **An end post** holds the end of the curve: a Support-B standing in a platform.
 
-- **Two tall leaning legs** rise from the base to the sides of the loop, one on each side. The left one is made of three tubes set end to end, marked D, E and B from bottom to top, with a flange at each coupling. Deduced from the shape: these couplings are [Joint-C](part:legacy-joint-c).
-- **Slanted tubes** brace these legs. They start from collars slid over them. Deduced from the shape: these collars are [Joint-B](part:legacy-joint-b).
-- **Two mounts** hold the track where the branches of the loop cross, one for each branch. Under this crossing, a tube marked E comes down to the base.
-- **Low supports** hold the entrance and exit curves. The letters A, B and C can be read there on the right, B and D on the left.
-- **Each hinge** is drawn with a bolt head.
+The plate names two track pieces. The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are the round mounts through which the track rests on a support. The "Track-B" arrow points to the mount of the right-hand side: it is carried by a [Joint-A](part:legacy-joint-a), which lets it take the angle of the track. The "Track-C" arrow points to the mount of the low support: it is pushed straight into the end of the Support-C. The loop rests on eight mounts. The six Track-B are on the two sides, on each side of the crossing and on the two end posts. The two Track-C are on the two low supports.
 
-The plate names two track pieces. A "Track-B" arrow points to the mount at the top of the right-hand leg, where it meets the side of the loop. A "Track-C" arrow points to the top of a low support, under the right-hand curve. The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are the round mounts through which the track rests on a support. From the drawing, the plate shows eight mounts under the track, one of them half faded at the left edge.
-
-The guide does not say why the loop takes so many supports. Its only rule on the matter, about one support every 15 cm, is given on the page [The Legacy train](/legacy/train).
+Eight mounts on 1.12 m of track make one rest about every 16 cm. This is the rule of the guide, one support every 15 cm: see [The Legacy train](/legacy/train#the-train-loses-speed-over-time).
 
 ## The parts
 
-Plate 13 prints the list under the title "Instruction:". It has fourteen lines. Here they are, in the printed order, read again on an enlargement of the plate.
+Plate 13 prints a list of fourteen lines under the title "Instruction:". It stops at the platforms, the joints, the supports A to D, the Fundament and the Track parts. The list below is complete: it adds the Support-E that plate 12 draws, the feet, the bolts, the spine clips, the spine and the rails.
 
 ::kitstep looping 1
 
-The fourteen quantities add up to 216 parts. The guide does not give this total. The list gives eight mounts, six Track-B and two Track-C, which is the number of mounts we count on the drawing of plate 12.
+This makes 261 parts. A bolt counts as one part with its nut.
 
-:::note The letter E is on the drawing, not in the list
-Plate 12 marks two tubes with the letter E. The list on plate 13 stops at Support-D and counts no Support-E. The guide does not say which of the two plates is right.
+:::note Two lines of the guide are corrected
+The guide prints 38 Joint-A and 6 Joint-C. The drawings show 36 and 8: a Joint-A on each side of the 22 bolts, except at the eight places where the bolt goes through a Joint-B, and a Joint-C at each coupling between two tubes. The twelve other lines of the guide are confirmed by the count.
 :::
+
+The spine and each rail are 1.15 m long, which leaves a 3 cm margin to trim. They come from the [Rails&Spine Replacement](part:legacy-rails-spine) set, sold in lengths of 2 m and more. The 120 [Track-A](part:legacy-track-a) and the eight [spine clips](part:legacy-spine-clip) make 128 crossties, one every 8.7 mm: this is the pitch measured on plate 12.
 
 ## The base and the end view
 
 ![Plate 13 of the guide: the list of parts, the base seen from above with seven arms, and the loop seen from the end on its base](manual:guide/13)
 
-The middle drawing shows the base alone, seen from above. It is a line of platforms set end to end, which changes direction twice. Deduced from the shape: it has six platforms, two short ones with one socket, two longer ones with one socket and two with three sockets. These are the two [Platform-A](part:legacy-platform-a), the two [Platform-B](part:legacy-platform-b) and the two [Platform-C](part:legacy-platform-c) of the list. The way they link is described in [The platform connection](/legacy/basics#the-platform-connection).
+The middle drawing shows the base alone, seen from above. It is a line of six platforms set end to end: a [Platform-A](part:legacy-platform-a), a [Platform-B](part:legacy-platform-b), two [Platform-C](part:legacy-platform-c), a Platform-B and a Platform-A. The two Platform-C are turned one notch from the others, which shifts the line sideways. The way platforms link is described in [The platform connection](/legacy/basics#the-platform-connection).
 
-Seven arms leave the sides of this line, four on one side and three on the other. They are not all the same length, and each ends in a hexagon. Deduced from the shape: these are feet, with a [Fundament](part:legacy-fundament) at the end of each. A foot carries a support away from the line of platforms: see [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a).
+The arms that leave the sides are feet, with a [Fundament](part:legacy-fundament) at the end of each. A foot carries a support away from the line of platforms: see [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a). Their length tells which they are: a [Feet-B](part:legacy-feet-b) on each Platform-A, a [Feet-C](part:legacy-feet-c) on each Platform-B, a [Feet-D](part:legacy-feet-d) and a [Feet-A](part:legacy-feet-a) on each Platform-C. The view from above draws seven feet. The eighth, the second Feet-A, can be seen on plate 12, under the right-hand Support-C.
 
-The right-hand drawing shows the loop seen from the end. From this drawing, the two branches pass side by side, and the supports spread out on both sides of the track down to the base. The line of platforms changes direction for the same reason, this is our reading: the two branches are not in the same plane.
+The twelve Fundament are placed as follows: eight on the feet and four in the platforms, under the two end posts and under the two posts made of Support-A.
 
-## What the list does not count
+The right-hand drawing shows the loop seen from the end. The two branches pass side by side there, and the legs spread out on both sides of the track down to the feet.
 
-The list names platforms, joints, supports, Fundament and Track parts. The drawings also show parts that it does not name.
+## Assembly
 
-- **The rails and the spine.** Plates 12 and 13 draw the complete track. The list counts 120 [Track-A](part:legacy-track-a), the crossties, but neither the two rails nor the spine, the long part that runs through the middle of the track. The guide does not give the length of track of the loop.
-- **The feet.** The seven arms of the view from above have no line in the list.
-- **The bolts and nuts.** Plate 12 draws a bolt at each hinge. The list counts none.
-- **The spine clips.** The manuals set a spine clip on the Track-B and Track-C mounts: see [Track-B and Track-C](/legacy/basics#track-b-and-track-c). The list has none.
-- **The Support-E.** See the note in [The parts](/layout/looping#the-parts).
+The guide shows the finished loop. The order below is the one of the manuals: the base, the supports, the mounts, the spine, the crossties, then the rails. The two halves are identical. Build the first one, then the second one turned half a turn. Each bolt takes its nut.
 
-For the 12 Fundament, the view from above shows seven hexagons at the ends of the arms. It does not show which sockets of the platforms receive one.
+1. **The base.** Link the six platforms in the order A, B, C, C, B, A. Turn the connection between each Platform-B and the Platform-C next to it by one notch, in the same direction at both ends.
+2. **The feet.** On one half, fit on the same side a Feet-B on the Platform-A, a Feet-C in the notch of the Platform-B nearest the Platform-A, and a Feet-D in the notch of the Platform-C nearest the middle of the base. Fit the Feet-A on the other side, in the notch of the Platform-C nearest the Platform-B. On the other half, swap the sides.
+3. **The Fundament.** Press one onto each foot, one into each Platform-A, and one into the socket of each Platform-C nearest the Platform-B.
+4. **The posts.** In the Fundament of each Platform-A, stand a Support-B, with a Joint-A at its top. In the one of each Platform-C, stand a Support-A, a Joint-C, a second Support-A, then a Joint-A.
+5. **The low supports.** Push a Joint-A into the Fundament of the Feet-A and another into the bottom of a Support-C, then bolt them together. Slide a Joint-B over the Support-C and bolt it to the Joint-A of the post next to it.
+6. **The legs under the crossing.** Same start on the Feet-D, with a Support-E. Slide two Joint-B over it, one two thirds of the way up, the other at the very top, then close the tube with a Joint-A.
+7. **The braces.** Same start on the Feet-C, with a Support-D, a Joint-C and a Support-B. A Joint-A at the top is bolted to the Joint-B set two thirds of the way up the leg under the crossing.
+8. **The tall legs.** Same start on the Feet-B, with a Support-D, a Joint-C, a Support-E, a Joint-C and a Support-B. Slide a Joint-B over the Support-B and close the tube with a Joint-A.
+9. **The struts.** Put a Joint-A at each end of a Support-D. Bolt it to the Joint-B of the tall leg and to the Joint-B at the top of the leg under the crossing.
+10. **The mounts.** Push a Track-C into each Support-C. Push a Joint-A into each of the six Track-B, then bolt them to the Joint-A of the end posts, of the legs under the crossing and of the tall legs.
+11. **The spine.** Lay it from one mount to the next, in this order: end post, low support, crossing, side, top, side, crossing, low support, end post. Fix it on each mount with a spine clip.
+12. **The crossties.** Clip the 120 Track-A onto the spine, between the clips.
+13. **The rails.** Press the two rails into the ends of the crossties, from one end to the other.
 
-## Before you build it
+The handling of the track is detailed in the [Legacy Kit manual](/legacy/manual), in chapters 8 to 12.
 
-The guide stops at the two plates. To build this loop, the order of assembly has to be read elsewhere. The Legacy Kit manual and the Starter Kit manual follow the same one: the base, then the supports, then the mounts under the track, the spine, the crossties and the rails. The page [System fundamentals](/legacy/basics#the-track) gives the detail, and the [Legacy Kit manual](/legacy/manual) shows it plate by plate on a whole layout.
-
-A loop is paid for in speed. This does not come from the guide but from owners: the page [Designing a layout](/layout/design#speed) says what to do when a loop takes too much. The same page explains why a track that is not held well slows the train, in [Supports](/layout/design#supports).
-
-## What the guide does not cover
-
-- The order of assembly of the loop. The plates show the result, not the steps.
-- The dimensions: neither the height of the loop, nor the room it takes, nor the length of track.
-- The speed or the starting height the train needs to get through it.
-- The position of each support. Plate 12 gives a letter to only some of the tubes.
-- Which kit holds these parts. The guide does not say whether the list fits in a kit or has to be bought separately.
-
-Pages 14 and 15 of the guide are blank notes pages, and page 16 carries only the logo and the copyright notice. They are not reproduced.
-
-Going further: [The manuals and the guide](/start/manuals) gives the reading order, the [Glossary](/start/glossary) defines the words and the [General index](/start/index) leads to each subject.
+A loop is paid for in speed. The page [Designing a layout](/layout/design#speed) says what to do when it takes too much.
 
 ## Sources
 
-- Guide "Rollercoaster Physics and Kinematics, A Comprehensive Guide", MicroCoaster, 2025, pages 12 and 13, and page 6 for positive g.
-- Pages 14 to 16 of the guide: read, not reproduced, because they have no content.
-- The names and shapes of the parts are those of the catalogue sheets and of the page System fundamentals.
+- Guide "Rollercoaster Physics and Kinematics, A Comprehensive Guide", MicroCoaster, 2025, pages 12 and 13: the text on the shape, the three drawings, the letters of the supports, the names Track-B and Track-C, and twelve of the quantities of the list.
+- Counted for this documentation on the drawings of plates 12 and 13: the Support-E, the Joint-A, the Joint-C, the feet, the bolts, the spine clips and the place of each Fundament.
+- Measured and calculated for this documentation: the dimensions, the length of track, the pitch of the crossties and the lengths of spine and rails. The scale is that of the supports, whose lengths are printed on plate 8 of the Legacy Kit manual.
+- Legacy Kit manual, reference 140325, for the order of assembly and the spine clip set on each mount.

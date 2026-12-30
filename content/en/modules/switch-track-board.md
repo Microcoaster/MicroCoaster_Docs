@@ -72,7 +72,7 @@ One consequence: after the cells are inserted, or after a safety cut, the protec
 | Charging | Value |
 | --- | --- |
 | End of charge | 8.4 V, that is 4.2 V per cell |
-| Charge current on the cell side | About 0.5 A, to be confirmed |
+| Charge current on the cell side | About 0.5 A |
 | Full charge | 5 to 6 hours, estimated |
 | Charging allowed | Between 2 and 45 °C, measured near the cells |
 | Reduced current | Below 8 °C |
@@ -152,7 +152,7 @@ The seven LEDs are on the bottom edge, from left to right. The five LEDs driven 
 | LED | Colour | Driven by | Meaning |
 | --- | --- | --- | --- |
 | ALIM | White | The 3.3 V rail | Board powered, switch on ON |
-| CHARGE | Red | The charger | Steady: charging. Off: charge finished, no USB, or charge not authorised. Blinking: charge suspended, or fault. To be confirmed on a board |
+| CHARGE | Red | The charger | Steady: charging. Off: charge finished, no USB, or charge not authorised. Blinking: charge suspended, or fault |
 | WIFI | Green | IO22 | To be defined by the firmware |
 | TRAIN | White | IO23 | To be defined by the firmware |
 | ERR | Red | IO15 | Fault: cell too low, inconsistent measurement, actuator fault |

@@ -1,8 +1,8 @@
 ---
 title: Batteries et alimentation
-description: Quel accu prend le lift, la capacité conseillée par l'équipe, l'alimentation par USB-C, et les précautions de base avec les accus lithium.
+description: Quel accu prend le lift, quelle capacité choisir, comment l'accu se charge, et les précautions de base avec les accus lithium.
 forum: propulsion
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 Sur un circuit, c'est le bloc du lift du kit qui a besoin de courant.
@@ -16,11 +16,10 @@ Ces valeurs sont celles du Lift-Unit-2 de la Legacy Series. Le Starter Kit Lite 
 | | |
 | --- | --- |
 | Accu | Un accu lithium 18650, 3,7 V |
-| Capacité | 3000 à 3500 mAh est l'idéal. L'équipe utilise 3300 mAh |
-| Alternative | Un câble USB-C, sans aucun accu |
+| Capacité | Le manuel conseille 2000 mAh ou plus. Pour l'équipe, 3000 à 3500 mAh est l'idéal, et elle utilise 3300 mAh |
 | Fourni | Non. L'accu s'achète séparément |
-| Charge | L'accu se recharge dans le Lift-Unit-2, par son port USB-C |
-| Chargeur | 5 V. L'accu se charge pendant qu'il alimente le moteur |
+| Charge | À part, dans un chargeur pour accus 18650. Le bloc du lift ne charge pas l'accu |
+| Prise USB-C du bloc du lift | Prévue pour alimenter le moteur seulement. Elle ne charge pas l'accu et, en pratique, elle ne fonctionne pas vraiment. Ne comptez pas dessus |
 | Accu placé à l'envers | N'abîme pas le bloc du lift |
 
 Le conseil de l'équipe est d'acheter un bon accu, qui servira aussi pour de futures constructions.
@@ -37,12 +36,14 @@ Ce sont des précautions générales pour tout accu lithium. Ce ne sont pas des 
 
 ## Le lift ne tourne pas
 
-Vérifiez le sens de l'accu dans son logement et sa charge, puis essayez avec un câble USB-C seul.
+Vérifiez le sens de l'accu dans son logement, puis sa charge : sortez-le et chargez-le dans son chargeur. Vérifiez que l'interrupteur « On/Off » du bloc du lift est relevé.
 
 Pour le reste, posez la question dans le [forum Lift Hill et Launch Track](forum:f/propulsion).
 
 ## Sources
 
-- Forum MicroCoaster, réponses de l'équipe : le Lift-Unit-2, la charge dans le bloc du lift, l'accu placé à l'envers et la capacité de 3000 à 3500 mAh, juin 2025 ; l'accu de 3300 mAh et le fonctionnement sur USB, octobre 2025 ; le 3,7 V, novembre 2025 ; la charge sous 5 V, décembre 2025.
+- Forum MicroCoaster, réponses de l'équipe : le Lift-Unit-2, l'accu placé à l'envers et la capacité de 3000 à 3500 mAh, juin 2025 ; l'accu de 3300 mAh, octobre 2025 ; le 3,7 V, novembre 2025.
+- De l'équipe : la prise USB-C du bloc du lift, prévue pour le moteur seulement, qui ne charge pas l'accu.
+- Manuel du Legacy Kit, référence 140325, page 7 : la capacité conseillée de 2000 mAh ou plus.
 - L'accu non fourni est rapporté par des propriétaires sur le forum, juin et septembre 2025.
 - Catalogue des pièces de ce site, d'après la boutique officielle : le lift à manivelle du Starter Kit Lite.

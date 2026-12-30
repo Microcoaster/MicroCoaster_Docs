@@ -8,6 +8,8 @@ const path = require('path');
 const { esc } = require('./view');
 
 const file = path.join(__dirname, '..', 'data', 'catalogue.json');
+const setsDir = path.join(__dirname, '..', 'data', 'sets');
+const kitsDir = path.join(__dirname, '..', 'data', 'kits');
 // Taille réelle des dessins du manuel (assets/img/parts) : le catalogue ne l'écrit pas.
 const PART_SIZES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'img', 'parts', 'manifest.json'), 'utf8'));
 
@@ -58,6 +60,26 @@ function about(line) {
   return { label: label.replace(/\s*\(≈\)$/, ''), qty: line.qty ? `${near ? '≈' : ''}${line.qty}` : '' };
 }
 
+/** Total d'un kit : la somme des quantités de ses étapes. Les étapes marquées `extension` sont comptées à part. */
+function kitTotal(kit, extension = false) {
+  return kit.steps.filter((s) => !!s.extension === extension).reduce((sum, s) => sum + s.parts.reduce((n, l) => n + (Number(l.qty) || 0), 0), 0);
+}
+
+/** Index d'un kit : une ligne par pièce (et par repère), sa quantité totale et les étapes où elle sert. Hors extensions. */
+function kitIndex(kit) {
+  const rows = new Map();
+  for (const step of kit.steps.filter((s) => !s.extension)) {
+    for (const line of step.parts) {
+      const key = `${line.part || ''}|${line.label || ''}`;
+      if (!rows.has(key)) rows.set(key, { ...line, qty: 0, steps: [] });
+      const row = rows.get(key);
+      row.qty += Number(line.qty) || 0;
+      if (!row.steps.includes(step.n)) row.steps.push(step.n);
+    }
+  }
+  return [...rows.values()];
+}
+
 function load() {
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   const byId = new Map();
@@ -93,9 +115,28 @@ function load() {
   for (const item of data.items) {
     for (const line of item.includes || []) if (line.part) push(line.part, { id: item.id, qty: line.qty, label: line.label || '' });
   }
-  for (const step of data.legacyKitSteps) {
-    for (const line of step.parts) if (line.part) push(line.part, { id: 'kit-legacy-kit', step: step.n, qty: line.qty, label: line.label || '' });
+  // Les kits : une seule source par kit (data/kits/<kit>.json) pour les étapes, l'index et les totaux.
+  data.kits = {};
+  for (const name of fs.readdirSync(kitsDir).filter((f) => f.endsWith('.json')).sort()) {
+    const kit = JSON.parse(fs.readFileSync(path.join(kitsDir, name), 'utf8'));
+    data.kits[kit.id] = kit;
+    // `include` : les pièces d'une étape viennent d'un lot commun (data/sets), par exemple "train" ou "chain.legacy".
+    for (const step of kit.steps) {
+      if (!step.include) continue;
+      const [set, key] = step.include.split('.');
+      const lot = JSON.parse(fs.readFileSync(path.join(setsDir, `${set}.json`), 'utf8'));
+      step.parts = (key ? lot[key] : lot).map((line) => ({ ...line }));
+    }
+    if (kit.item && byId.has(kit.item) && kit.steps.some((s) => s.parts.length)) byId.get(kit.item).steps = true;
+    for (const step of kit.steps) {
+      if (!kit.item) break;
+      for (const line of step.parts) if (line.part) push(line.part, { id: kit.item, step: step.n, qty: line.qty, label: line.label || '' });
+    }
   }
+  data.legacyKitSteps = data.kits.legacy.steps;
+  data.kitOf = (itemId) => Object.values(data.kits).find((k) => k.item === itemId);
+  data.kitTotal = kitTotal;
+  data.kitIndex = kitIndex;
   data.byId = byId;
   // Les gabarits reçoivent le catalogue, pas ce module.
   data.refs = refs;

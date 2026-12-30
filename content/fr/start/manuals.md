@@ -19,6 +19,8 @@ Les références, les nombres de pièces et les âges sont ceux qui sont imprim�
 | Manuel du Starter Kit Lite | 150325, 184 pièces, dès 8 ans, sous le nom « Lite-Kit » | 16 | [Manuel du Starter Kit Lite](/legacy/lite-manual) |
 | Guide « Rollercoaster Physics and Kinematics » | Pas de référence | 16 | [La physique d'un coaster](/layout/physics), [Le train Legacy](/legacy/train) et [Construire un looping](/layout/looping) |
 
+Les pièces d'un kit sont comptées dans l'index de la page de son manuel, calculé à partir des chapitres : l'[index des pièces](/legacy/manual#index-des-pieces) du Legacy Kit et l'[index des pièces](/legacy/starter-manual#9-index-des-pieces) du Starter Kit.
+
 Aucun de ces documents ne porte le nom du Legacy Plus Kit. La page [Les kits Legacy Series](/legacy/kits#legacy-plus-kit) le décrit comme le Legacy Kit avec deux extensions dans la boîte. La Founders Edition et le Zephyr ne sont pas couverts par ces documents : voir [Quelle génération ai-je ?](/start/generations).
 
 ## Lire une page de manuel
@@ -42,9 +44,9 @@ Dans tous les cas, lisez d'abord [Avant de monter](/start/before-you-build) : le
 1. [Les bases du système](/legacy/basics) : le chapitre 1 du manuel, expliqué une fois pour tous les kits.
 2. [Manuel du Legacy Kit](/legacy/manual), chapitres 2 à 12 : la structure, la spine, les traverses, la passerelle de freinage et les rails.
 3. [Monter et poser la chaîne](/legacy/chain) : le chapitre 13.
-4. [Le chapitre 14 du manuel](/legacy/manual#14-installer-la-passerelle-du-lift), si vous avez la passerelle du lift.
-5. [Le train Legacy](/legacy/train) : le chapitre 15.
-6. [Premier tour](/legacy/manual#premier-tour), à la fin de la page du manuel.
+4. [Le train Legacy](/legacy/train) : le chapitre 15.
+5. [Premier tour](/legacy/manual#premier-tour), sur la page du manuel.
+6. [Extension : la passerelle du lift](/legacy/manual#extension-la-passerelle-du-lift) : le chapitre 14. La passerelle du lift est une extension vendue à part. Elle n'est pas dans la boîte du Legacy Kit.
 
 ### Starter Kit
 
@@ -52,7 +54,7 @@ Dans tous les cas, lisez d'abord [Avant de monter](/start/before-you-build) : le
 2. [Manuel du Starter Kit](/legacy/starter-manual), chapitres 2 à 6 : la structure, la spine, les traverses et les rails.
 3. [Monter et poser la chaîne](/legacy/chain) : le chapitre 7.
 4. [Le train Legacy](/legacy/train) : le chapitre 8.
-5. Le premier tour : le manuel n'a pas de page à ce sujet. Voir la fin de [8. Monter les châssis](/legacy/starter-manual#8-monter-les-chassis).
+5. [Premier tour](/legacy/starter-manual#premier-tour), sur la page du manuel.
 
 ### Starter Kit Lite
 
@@ -84,7 +86,7 @@ Les manuels ont des planches en commun. Chaque sujet commun est expliqué sur un
 | Circuit du Starter Kit Lite | Starter Kit Lite, planches 4 et 5 | [Manuel du Starter Kit Lite](/legacy/lite-manual) |
 | Chaîne du lift | Legacy Kit, planches 40 et 41. Starter Kit, planches 34 et 35. Starter Kit Lite, planches 6 et 7 | [Monter et poser la chaîne](/legacy/chain) |
 | Train | Legacy Kit, planches 44 et 45. Starter Kit, planches 36 et 37. Starter Kit Lite, planches 8 à 11. Guide, planche 7 | [Le train Legacy](/legacy/train) |
-| Forces, énergie, frottement, forces g, heartline | Guide, pages 3 à 6, 9 et 10, planches 8 et 11 | [La physique d'un coaster](/layout/physics) |
+| Forces, énergie, frottement, forces g, figures, calculs chiffrés, train sur la voie | Guide, pages 4 à 12, complété et corrigé, avec les planches 7, 8, 11, 12 et 13 | [La physique d'un coaster](/layout/physics) |
 | Looping | Guide, planches 12 et 13 | [Construire un looping](/layout/looping) |
 | Rôle, nom et prix d'une pièce | Hors des documents : la boutique officielle | [Les pièces de la Legacy Series](/legacy/parts) |
 | Conseils de l'équipe et des propriétaires | Hors des documents : le forum | [Conseils de montage](/legacy/tips) |
@@ -92,22 +94,22 @@ Les manuels ont des planches en commun. Chaque sujet commun est expliqué sur un
 
 ## Ce qui dépend de quoi
 
-Le tableau dit ce qu'il faut avoir lu ou monté avant chaque sujet, et d'où vient cette dépendance. Quand elle se lit dans l'ordre des planches sans être écrite, c'est une déduction et la ligne le dit.
+Le tableau dit ce qu'il faut avoir lu ou monté avant chaque sujet, et d'où vient cette dépendance.
 
 | Sujet | À lire ou à monter avant | D'où vient la dépendance |
 |---|---|---|
 | Les bases | Rien | Les manuels en font leur chapitre 1 |
 | La structure : base, supports, lift | Les bases | Le montage part du bloc du lift : la planche 10 des manuels du Legacy Kit et du Starter Kit y accroche la première plateforme |
-| Track-B et Track-C au sommet des supports | Les supports | Déduit des planches : ces pièces s'enfoncent dans le bout d'un support déjà posé |
-| La spine | La structure entière, avec ses Track-B et Track-C | Déduit des planches : les clips de spine se posent sur les Track-B et les Track-C |
+| Track-B et Track-C au sommet des supports | Les supports | Ces pièces s'enfoncent dans le bout d'un support déjà posé |
+| La spine | La structure entière, avec ses Track-B et Track-C | Les clips de spine se posent sur les Track-B et les Track-C |
 | Les traverses | La spine | Les traverses se clipsent sur la spine |
-| Les rails | Les traverses et le Track-Bridge | Les rails se pressent dans les extrémités des traverses. D'après les planches, la pose part du Track-Bridge |
-| La passerelle de freinage, sur le Legacy Kit | La zone de freinage, chapitre 6 | D'après la planche 37 du manuel du Legacy Kit, la passerelle se visse sur la zone de freinage |
+| Les rails | Les traverses et le Track-Bridge | Les rails se pressent dans les extrémités des traverses. La pose part du Track-Bridge |
+| La passerelle de freinage, sur le Legacy Kit | La zone de freinage, chapitre 6 | Sur la planche 37 du manuel du Legacy Kit, la passerelle se visse sur la zone de freinage |
 | La chaîne | Le lift, la voie terminée, et de quoi alimenter le bloc du lift : un accu 18650, qui n'est pas fourni. Le Starter Kit Lite n'en a pas besoin : son lift tourne à la manivelle | Dans les manuels du Legacy Kit et du Starter Kit, le chapitre de la chaîne suit celui des rails. L'étape 5 de la planche 41 du manuel du Legacy Kit et de la planche 35 du manuel du Starter Kit met le moteur en marche. La planche 7 des deux écrit « not included » pour l'accu |
-| La passerelle du lift, sur le Legacy Kit | Le lift. Selon l'équipe et la boutique officielle, la passerelle est vendue à part. Le manuel la monte à son chapitre 14, planches 42 et 43, sans dire qu'elle est en option. Voir [Passerelle du lift](/legacy/expansions#passerelle-du-lift) | D'après les planches 42 et 43 du manuel du Legacy Kit, ses consoles se vissent sur le lift |
-| Le train | Rien du circuit | Déduit des planches : le train se monte à part. Les trois manuels le placent en dernier |
-| Le premier tour | La chaîne fermée et le train monté | La section « Premier tour » de la page du manuel du Legacy Kit, qui ne nomme pas de source |
-| La physique | Rien | Le guide est une introduction sans formule |
+| La passerelle du lift, sur le Legacy Kit | Le lift, et la passerelle elle-même : c'est une extension vendue à part, hors de la boîte. Le manuel lui consacre son chapitre 14, planches 42 et 43. Voir [Passerelle du lift](/legacy/expansions#passerelle-du-lift) | Sur les planches 42 et 43 du manuel du Legacy Kit, ses consoles se vissent sur le lift |
+| Le train | Rien du circuit | Le train se monte à part. Les trois manuels le placent en dernier |
+| Le premier tour | La chaîne fermée et le train monté | La chaîne emmène le train en haut du lift |
+| La physique | Rien | La page part des forces et finit par des calculs chiffrés |
 | Le looping du guide | Les bases, et l'ordre de montage d'un manuel | Le guide donne deux planches et une liste de pièces, sans pas à pas |
 | Concevoir son circuit | Le circuit du manuel, monté une fois | La page Concevoir un circuit le demande dans sa première phrase |
 
@@ -119,5 +121,5 @@ Dans un manuel, l'ordre est donc toujours le même : les bases, la structure, la
 - Manuel du Starter Kit, référence 130325, 40 pages : couverture et sommaire (pages 1 et 4), planches 7, 10, 26 et 35.
 - Manuel du Starter Kit Lite, référence 150325, 16 pages : couverture. Ce manuel n'a pas de sommaire.
 - Guide « Rollercoaster Physics and Kinematics, A Comprehensive Guide », MicroCoaster, 2025, 16 pages : sommaire (page 3).
-- L'équipe et la boutique officielle, fiche « Catwalk for Lift-Hill » relevée le 27 décembre 2026 : la passerelle du lift vendue à part.
+- L'équipe et la boutique officielle, fiche « Catwalk for Lift-Hill » relevée le 27 décembre 2026 : la passerelle du lift, extension vendue à part.
 - Les pages de ce site nommées dans les tableaux, pour le détail de chaque sujet et les planches citées.

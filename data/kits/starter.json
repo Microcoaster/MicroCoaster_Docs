@@ -1,7 +1,19 @@
 {
- "starter": [
+ "id": "starter",
+ "item": "kit-starter-kit",
+ "page": "legacy/starter-manual",
+ "cover": {
+  "ref": "130325",
+  "pieces": 335
+ },
+ "steps": [
   {
    "n": 2,
+   "title": {
+    "en": "Lift assembly",
+    "fr": "Monter le lift"
+   },
+   "pages": "10–15",
    "parts": [
     {
      "qty": 29,
@@ -29,12 +41,12 @@
      "label": "Support-A"
     },
     {
-     "qty": 1,
+     "qty": 2,
      "part": "legacy-support-beams",
      "label": "Support-B"
     },
     {
-     "qty": 5,
+     "qty": 4,
      "part": "legacy-support-beams",
      "label": "Support-C"
     },
@@ -60,21 +72,27 @@
      "part": "legacy-platform-d"
     },
     {
-     "qty": 5,
-     "label": "Feet",
-     "thumb": "legacy-feet-a"
+     "qty": 3,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-feet-b"
     },
     {
      "qty": 1,
-     "part": "legacy-lift-segment-a"
+     "part": "legacy-lift-segment-a",
+     "label": "Lift-Segment-A"
     },
     {
      "qty": 1,
-     "part": "legacy-lift-segment-b"
+     "part": "legacy-lift-segment-b",
+     "label": "Lift-Segment-B"
     },
     {
      "qty": 2,
-     "part": "legacy-lift-segment-c"
+     "part": "legacy-lift-segment-c",
+     "label": "Lift-Segment-C"
     },
     {
      "qty": 1,
@@ -90,6 +108,11 @@
   },
   {
    "n": 3,
+   "title": {
+    "en": "Corkscrew construction",
+    "fr": "Construire le corkscrew"
+   },
+   "pages": "16–27",
    "parts": [
     {
      "qty": 34,
@@ -140,9 +163,16 @@
      "part": "legacy-platform-e"
     },
     {
-     "qty": 7,
-     "label": "Feet",
-     "thumb": "legacy-feet-a"
+     "qty": 3,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
     },
     {
      "qty": 7,
@@ -156,15 +186,30 @@
   },
   {
    "n": 4,
+   "title": {
+    "en": "Track spine installation",
+    "fr": "Poser la spine"
+   },
+   "pages": "28–29",
    "parts": [
     {
      "qty": 10,
      "part": "legacy-spine-clip"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-rails-spine",
+     "label": "Spine"
     }
    ]
   },
   {
    "n": 5,
+   "title": {
+    "en": "Track assembly",
+    "fr": "Monter la voie"
+   },
+   "pages": "30–31",
    "parts": [
     {
      "qty": 168,
@@ -178,6 +223,11 @@
   },
   {
    "n": 6,
+   "title": {
+    "en": "Rail connection",
+    "fr": "Poser les rails"
+   },
+   "pages": "32–33",
    "parts": [
     {
      "qty": 2,
@@ -185,73 +235,26 @@
      "label": "Rail"
     }
    ]
-  }
- ],
- "looping": [
+  },
   {
-   "n": 1,
-   "parts": [
-    {
-     "qty": 2,
-     "part": "legacy-platform-a"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-platform-b"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-platform-c"
-    },
-    {
-     "qty": 38,
-     "part": "legacy-joint-a"
-    },
-    {
-     "qty": 8,
-     "part": "legacy-joint-b"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-joint-c"
-    },
-    {
-     "qty": 4,
-     "part": "legacy-support-beams",
-     "label": "Support-A"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-support-beams",
-     "label": "Support-B"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-support-beams",
-     "label": "Support-C"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-support-beams",
-     "label": "Support-D"
-    },
-    {
-     "qty": 12,
-     "part": "legacy-fundament"
-    },
-    {
-     "qty": 120,
-     "part": "legacy-track-a"
-    },
-    {
-     "qty": 6,
-     "part": "legacy-track-b"
-    },
-    {
-     "qty": 2,
-     "part": "legacy-track-c"
-    }
-   ]
+   "n": 7,
+   "title": {
+    "en": "Chain assembly & installation",
+    "fr": "Monter et poser la chaîne"
+   },
+   "pages": "34–35",
+   "include": "chain.starter",
+   "parts": []
+  },
+  {
+   "n": 8,
+   "title": {
+    "en": "Chassis assembly guide",
+    "fr": "Monter les châssis"
+   },
+   "pages": "36–37",
+   "include": "train",
+   "parts": []
   }
  ]
 }
