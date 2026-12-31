@@ -3,7 +3,7 @@ title: Les extensions Legacy Series
 nav: Extensions
 description: Les extensions Length, Height et Brake-Run, la passerelle du lift, les lots de voie et les track bridges, avec le contenu exact de chaque lot.
 forum: legacy
-photo: expansion
+photo: liftwalk
 updated: 2026-12-31
 ---
 
@@ -19,7 +19,7 @@ Ajoute de la voie, avec les plateformes et les supports pour la porter.
 
 Fiche : [Length-Expansion](part:legacy-length-expansion).
 
-::gallery legacy-length-expansion 1
+::gallery legacy-length-expansion 2 | La Length Expansion montée
 
 ::prices legacy-length-expansion
 
@@ -31,7 +31,7 @@ Un segment de lift de plus, un Lift-Segment-B, avec sa chaîne de 12 maillons à
 
 Fiche : [Height-Expansion](part:legacy-height-expansion).
 
-::gallery legacy-height-expansion 1
+::gallery legacy-height-expansion 4 | Le segment ajouté, sur ses deux chevalets
 
 ::prices legacy-height-expansion
 
@@ -43,7 +43,7 @@ Un frein à friction de force réglable, en nylon, pour le Starter Kit et le Leg
 
 Fiche : [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-::gallery legacy-brake-run-expansion 6 | Le segment de frein et sa passerelle, de profil
+::gallery legacy-brake-run-expansion 6 | Le segment de frein et sa passerelle
 
 ::prices legacy-brake-run-expansion
 
@@ -57,9 +57,11 @@ La passerelle du lift est une extension vendue à part. Elle n'est dans la boît
 
 Fiche : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-::gallery legacy-lift-catwalk 1,2,3,4,5,6 | La passerelle au sommet du lift, puis ses cinq longueurs, de un à cinq segments de lift
+::gallery legacy-lift-catwalk 7 | La passerelle au sommet du lift
 
 ::prices legacy-lift-catwalk
+
+::gallery legacy-lift-catwalk 8 | Les cinq longueurs, de un à cinq segments de lift
 
 Elle comprend une plateforme avec garde-corps pour le sommet, des marches pour le début de la pente, et de longues marches le long du lift. Sa pose est [le chapitre 14 du manuel du Legacy Kit](/legacy/manual#14-installer-la-passerelle-du-lift), avec les pièces de la passerelle à deux segments.
 
@@ -69,7 +71,7 @@ Rails, spine et traverses Track-A pour allonger un circuit sans nouveaux support
 
 Fiche : [Track-Bundles](part:legacy-track-bundles).
 
-::gallery legacy-track-bundles 1
+::gallery legacy-track-bundles 2 | Deux rails, la spine et ses traverses Track-A
 
 ::prices legacy-track-bundles
 
@@ -79,7 +81,7 @@ Un pont courbé vers le haut, un droit et un courbé vers le bas.
 
 Fiche : [Track-Bridges](part:legacy-track-bridges).
 
-::gallery legacy-track-bridges 1
+::gallery legacy-track-bridges 2 | De gauche à droite : courbé vers le haut, droit, courbé vers le bas
 
 ::prices legacy-track-bridges
 

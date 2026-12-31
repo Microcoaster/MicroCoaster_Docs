@@ -2864,6 +2864,17 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bundles_3dcaa7d1-db37-469c-88b0-3c6fd1028f19.jpg"
+    },
+    {
+     "file": "legacy-track-bundles-studio-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 1067,
+     "caption": {
+      "en": "A length of track: two rails, the spine and its Track-A, in 3D.",
+      "fr": "Un tronçon de voie : deux rails, la spine et ses Track-A, en 3D."
+     },
+     "studio": true
     }
    ],
    "basis": "shop",
@@ -2912,6 +2923,17 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bridge-Bundle.jpg"
+    },
+    {
+     "file": "legacy-track-bridges-studio-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 1067,
+     "caption": {
+      "en": "The three track bridges: up-curved, straight and down-curved, in 3D.",
+      "fr": "Les trois ponts de voie : courbé vers le haut, droit et courbé vers le bas, en 3D."
+     },
+     "studio": true
     }
    ],
    "basis": "shop",
@@ -3178,10 +3200,10 @@
      "file": "legacy-brake-run-expansion-studio-3",
      "view": "3d",
      "w": 1600,
-     "h": 1600,
+     "h": 1067,
      "caption": {
-      "en": "The brake segment and its catwalk in profile, in 3D.",
-      "fr": "Le segment de frein et sa passerelle de profil, en 3D."
+      "en": "The brake segment and its catwalk, in 3D.",
+      "fr": "Le segment de frein et sa passerelle, en 3D."
      },
      "studio": true
     }
@@ -3289,6 +3311,17 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Bonus_Height_Pack_clean_1x1_26e6b2bf-435a-4d40-9d75-862dfaea6fa6.webp"
+    },
+    {
+     "file": "legacy-height-expansion-studio-3",
+     "view": "3d",
+     "w": 1600,
+     "h": 1067,
+     "caption": {
+      "en": "The added lift segment on its two trestles, in 3D.",
+      "fr": "Le segment de lift ajouté sur ses deux chevalets, en 3D."
+     },
+     "studio": true
     }
    ],
    "basis": "shop",
@@ -3409,6 +3442,17 @@
      "w": 1080,
      "h": 1080,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/BonusLengthPackclean1x1_c4e4e64a-d821-479c-a9c2-5fc0008c6a70.webp"
+    },
+    {
+     "file": "legacy-length-expansion-studio-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 1067,
+     "caption": {
+      "en": "The Length Expansion assembled, in 3D.",
+      "fr": "La Length Expansion montée, en 3D."
+     },
+     "studio": true
     }
    ],
    "basis": "shop",
@@ -3595,6 +3639,28 @@
      "w": 1104,
      "h": 1104,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segments-5_c05f148c-2124-4740-b8a1-d7f736fc3f0b.webp"
+    },
+    {
+     "file": "legacy-lift-catwalk-studio-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 1067,
+     "caption": {
+      "en": "The catwalk at the top of the lift, in 3D.",
+      "fr": "La passerelle au sommet du lift, en 3D."
+     },
+     "studio": true
+    },
+    {
+     "file": "legacy-lift-catwalk-studio-2",
+     "view": "3d",
+     "w": 1600,
+     "h": 1067,
+     "caption": {
+      "en": "The five catwalk lengths, from one to five lift segments, in 3D.",
+      "fr": "Les cinq longueurs de passerelle, de un à cinq segments de lift, en 3D."
+     },
+     "studio": true
     }
    ],
    "basis": "shop",

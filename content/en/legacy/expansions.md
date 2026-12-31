@@ -3,7 +3,7 @@ title: Legacy Series expansions
 nav: Expansions
 description: The Length, Height and Brake-Run expansions, the lift hill catwalk, track bundles and track bridges, with the exact contents of each pack.
 forum: legacy
-photo: expansion
+photo: liftwalk
 updated: 2026-12-31
 ---
 
@@ -19,7 +19,7 @@ Adds track, with the platforms and the supports to carry it.
 
 Page: [Length-Expansion](part:legacy-length-expansion).
 
-::gallery legacy-length-expansion 1
+::gallery legacy-length-expansion 2 | The Length Expansion assembled
 
 ::prices legacy-length-expansion
 
@@ -31,7 +31,7 @@ One more lift segment, a Lift-Segment-B, with its chain of 12 links with hook an
 
 Page: [Height-Expansion](part:legacy-height-expansion).
 
-::gallery legacy-height-expansion 1
+::gallery legacy-height-expansion 4 | The added segment, on its two trestles
 
 ::prices legacy-height-expansion
 
@@ -43,7 +43,7 @@ A friction brake with adjustable strength, in nylon, for the Starter Kit and the
 
 Page: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-::gallery legacy-brake-run-expansion 6 | The brake segment and its catwalk, in profile
+::gallery legacy-brake-run-expansion 6 | The brake segment and its catwalk
 
 ::prices legacy-brake-run-expansion
 
@@ -57,9 +57,11 @@ The catwalk of the lift is an extension sold separately. It is not in the box of
 
 Page: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-::gallery legacy-lift-catwalk 1,2,3,4,5,6 | The catwalk at the top of the lift, then its five lengths, from one to five lift segments
+::gallery legacy-lift-catwalk 7 | The catwalk at the top of the lift
 
 ::prices legacy-lift-catwalk
+
+::gallery legacy-lift-catwalk 8 | The five lengths, from one to five lift segments
 
 It has a platform with fences for the top section, steps for the beginning of the slope, and long steps along the lift. Fitting it is [chapter 14 of the Legacy Kit manual](/legacy/manual#14-lift-hill-catwalk-installation), with the parts of the two-segment catwalk.
 
@@ -69,7 +71,7 @@ Rails, spine and Track-A crossties to lengthen a layout without new supports.
 
 Page: [Track-Bundles](part:legacy-track-bundles).
 
-::gallery legacy-track-bundles 1
+::gallery legacy-track-bundles 2 | Two rails, the spine and its Track-A crossties
 
 ::prices legacy-track-bundles
 
@@ -79,7 +81,7 @@ One up-curved, one straight and one down-curved bridge.
 
 Page: [Track-Bridges](part:legacy-track-bridges).
 
-::gallery legacy-track-bridges 1
+::gallery legacy-track-bridges 2 | From left to right: up-curved, straight, down-curved
 
 ::prices legacy-track-bridges
 
