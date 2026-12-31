@@ -40,7 +40,7 @@ Le plus petit kit : un mètre de voie et un lift tourné à la main. Son dernier
 
 Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Starter Kit Lite](/legacy/lite-manual).
 
-::gallery kit-starter-kit-lite 2,3 | Le circuit terminé et la manivelle du lift
+::gallery kit-starter-kit-lite 2,3,4 | En images 3D : le circuit entier, le train au milieu du parcours, et le bloc du lift avec sa manivelle
 
 ::video starter-kit-lite
 

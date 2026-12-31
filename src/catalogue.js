@@ -43,7 +43,7 @@ function availability(item) {
 function tone(image) {
   if (image.dir === 'parts') return 'cutout';
   if (image.view === 'drawing' || image.view === 'dimensions') return 'drawing';
-  if (image.view === '3d' && image.w === image.h && !image.compare) return 'render'; // `compare` : la vue d'un kit entier garde ses couleurs
+  if (image.view === '3d' && image.w === image.h && !image.compare && !image.studio) return 'render'; // `compare`, `studio` : la vue d'un kit garde ses couleurs
   return 'photo';
 }
 

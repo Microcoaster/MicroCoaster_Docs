@@ -40,7 +40,7 @@ The smallest kit: one metre of track and a lift turned by hand. Its last price w
 
 Page: [Starter Kit Lite](part:kit-starter-kit-lite). Manual: [Starter Kit Lite manual](/legacy/lite-manual).
 
-::gallery kit-starter-kit-lite 2,3 | The finished layout and the hand crank of the lift
+::gallery kit-starter-kit-lite 2,3,4 | In 3D: the whole layout, the train halfway round, and the lift unit with its hand crank
 
 ::video starter-kit-lite
 

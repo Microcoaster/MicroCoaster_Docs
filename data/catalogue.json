@@ -4428,6 +4428,39 @@
      "compare": true
     },
     {
+     "file": "kit-starter-kit-lite-studio-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The whole layout, in 3D.",
+      "fr": "Le circuit entier, en 3D."
+     },
+     "studio": true
+    },
+    {
+     "file": "kit-starter-kit-lite-studio-2",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The train halfway round the layout, in 3D.",
+      "fr": "Le train au milieu du parcours, en 3D."
+     },
+     "studio": true
+    },
+    {
+     "file": "kit-starter-kit-lite-studio-3",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The crank unit at the foot of the lift, in 3D.",
+      "fr": "Le bloc à manivelle au pied du lift, en 3D."
+     },
+     "studio": true
+    },
+    {
      "file": "kit-starter-kit-lite-photo-1",
      "view": "photo",
      "w": 1600,
@@ -4435,7 +4468,8 @@
      "caption": {
       "en": "The finished layout.",
       "fr": "Le circuit terminé."
-     }
+     },
+     "hidden": true
     },
     {
      "file": "kit-starter-kit-lite-photo-2",
@@ -4458,7 +4492,8 @@
      "caption": {
       "en": "The hand crank of the manual lift unit.",
       "fr": "La manivelle du lift manuel."
-     }
+     },
+     "hidden": true
     },
     {
      "file": "kit-starter-kit-lite-photo-4",
