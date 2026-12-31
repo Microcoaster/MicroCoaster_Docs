@@ -102,6 +102,8 @@ The line does not follow the rails. It runs above the track, on the side where t
 
 On a model the same rule holds for the train. Its mass sits above the rails. A roll drawn around a line a little above the track shakes the train less than a roll drawn around the spine.
 
+::assembly roll-axis | The same roll, taken at the same speed. At the back, the track turns around the spine: the line, which follows the riders' hearts, makes a corkscrew. At the front, it turns around the heartline: the line stays straight. Time is slowed down
+
 ### 5.1 Drops and Hills
 
 **A drop** turns height into speed. Without losses the speed at the bottom is v = √(2·g·h). It depends on the height lost, not on the slope and not on the mass of the train. A steeper drop reaches the same speed over less track, so it loses less on the way.
@@ -238,6 +240,8 @@ The train has three coaches behind a front chassis. It is 120 mm long and rides 
 **Wheels.** The train rides on four wheel assemblies of six wheels each. Two wheels run on top of the rails, two against their sides and two under them. They hold the train on the track in every position, upside down included. Each kind takes its load in turn: the top wheels in a valley, the side wheels in a flat curve, the wheels under the rails over a fast crest. Their assembly and care are in [The Legacy train](/legacy/train).
 
 **Length.** The train is not a point. Over a crest, the front coaches are already going down while the rear ones still climb. Its centre of mass never rises quite as high as the track, nor sinks as low. At the top of the 31 cm loop, the train covers about 115 degrees of the curve and its centre passes about 1 cm below the top of the track. The figures of 6.1 are therefore slightly on the safe side. The other side of the coin is the tight curve: the shorter the radius against the length of a coach, the more the coaches angle against each other and the harder the side wheels work.
+
+::assembly curve-angle | The angle between two neighbouring coaches, seen from above: closed on a straight, about 10 degrees in a curve of 28 cm radius, about 22 degrees in a curve of 12.5 cm. Time is slowed down
 
 **Weight distribution.** The load on a curve is shared between the four wheel assemblies. It is shared evenly when each coach weighs the same and when the weight sits between the two rails. If you load the train, with figures for example, put the same weight in each coach and the same on both sides. Weight placed high moves the centre of mass away from the rails. The train then leans harder on its side wheels in every curve that is not banked exactly.
 

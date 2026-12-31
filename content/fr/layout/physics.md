@@ -102,6 +102,8 @@ La ligne ne suit pas les rails. Elle passe au-dessus de la voie, du côté où s
 
 Sur un modèle, la même règle vaut pour le train. Sa masse est au-dessus des rails. Une vrille dessinée autour d'une ligne située un peu au-dessus de la voie secoue moins le train qu'une vrille dessinée autour de la spine.
 
+::assembly roll-axis | La même vrille, prise à la même vitesse. Derrière, la voie tourne autour de la spine : le trait, qui suit le cœur des passagers, fait un tire-bouchon. Devant, elle tourne autour de la heartline : le trait reste droit. Le temps est ralenti
+
 ### 5.1 Descentes et bosses
 
 **Une descente** change la hauteur en vitesse. Sans pertes, la vitesse en bas vaut v = √(2·g·h). Elle dépend de la hauteur perdue, pas de la pente ni de la masse du train. Une descente plus raide atteint la même vitesse sur moins de voie : elle perd donc moins en route.
@@ -238,6 +240,8 @@ Le train compte trois wagons derrière un châssis avant. Il mesure 120 mm de lo
 **Les roues.** Le train roule sur quatre ensembles de roues de six roues chacun. Deux roues roulent sur le dessus des rails, deux contre leurs flancs et deux dessous. Elles tiennent le train sur la voie dans toutes les positions, tête en bas comprise. Chaque sorte prend la charge à son tour : les roues du dessus dans un creux, les roues de côté dans une courbe à plat, les roues du dessous sur un sommet pris vite. Leur montage et leur entretien sont dans [Le train Legacy](/legacy/train).
 
 **La longueur.** Le train n'est pas un point. Sur un sommet, les wagons de tête descendent déjà quand ceux de queue montent encore. Son centre de masse ne monte jamais tout à fait aussi haut que la voie, et ne descend jamais aussi bas. Au sommet du looping de 31 cm, le train couvre environ 115 degrés de la courbe et son centre passe environ 1 cm sous le sommet de la voie. Les chiffres du point 6.1 sont donc légèrement du côté de la sécurité. Le revers est la courbe serrée : plus le rayon est court par rapport à la longueur d'un wagon, plus les wagons font un angle entre eux et plus les roues de côté travaillent.
+
+::assembly curve-angle | L'angle entre deux wagons voisins, vu de dessus : fermé en ligne droite, environ 10 degrés dans une courbe de 28 cm de rayon, environ 22 degrés dans une courbe de 12,5 cm. Le temps est ralenti
 
 **La répartition du poids.** Dans une courbe, la charge se partage entre les quatre ensembles de roues. Elle se partage également quand chaque wagon pèse le même poids et quand ce poids est entre les deux rails. Si vous chargez le train, avec des figurines par exemple, mettez le même poids dans chaque wagon et le même des deux côtés. Un poids placé haut éloigne le centre de masse des rails. Le train s'appuie alors plus fort sur ses roues de côté dans toute courbe qui n'est pas inclinée exactement.
 
