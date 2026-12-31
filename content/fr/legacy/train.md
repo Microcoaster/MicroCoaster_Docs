@@ -7,7 +7,7 @@ photo: legacytrain
 updated: 2026-12-31
 ---
 
-Cette page est la référence du train : ce que c'est, comment il se monte à partir des roues, comment l'entretenir, et que faire en cas de problème. Le train est le même dans tous les kits de la Legacy Series : cette page vaut pour le Legacy Kit, le Starter Kit et le Starter Kit Lite.
+Cette page est la référence du train : ce que c'est, comment il se monte à partir des roues, comment l'entretenir, et que faire en cas de problème. Le train est le même dans tous les kits de la Legacy Series.
 
 ## Ce que c'est
 
@@ -34,8 +34,6 @@ Un ensemble de roues porte six roues, de deux tailles. Chacune a son rôle sur l
 | Roue porteuse, la grande | 2 | 8 | environ 6 mm | Elle roule sur le dessus du rail et porte le train |
 | Roue latérale, la petite | 2 | 8 | environ 5 mm | Elle roule contre le flanc du rail et guide le train dans les courbes |
 | Roue de dessous, la petite | 2 | 8 | environ 5 mm | Elle roule sous le rail et retient le train dans les inversions |
-
-Le train compte donc 8 grandes roues et 16 petites, soit 24 roues. Le quatrième ensemble est celui du châssis avant.
 
 Les roues sont faites d'un matériau à faible frottement, l'acier inoxydable poli, pour limiter la résistance.
 
@@ -128,8 +126,6 @@ Les trois châssis ne sont pas identiques. Triez les pièces avant de commencer.
 2. Entrez la boule du deuxième wagon dans le clip du premier.
 3. Entrez la boule du troisième wagon dans le clip du deuxième.
 
-L'attelage entre deux wagons est donc une boule tenue dans un clip. Cette liaison est souple et sûre.
-
 ### Étape 7 : les sièges
 
 ::assembly train-seats | La barre de maintien sur la tour, la tour sur le siège, puis le siège dans la caisse
@@ -213,4 +209,4 @@ Les roues sont en acier inoxydable usiné CNC et la boutique ne les vend pas au 
 
 D'autres cas sur la page [Dépannage](/help/troubleshooting).
 
-La chaîne se pose avant le premier tour : [Monter et poser la chaîne](/legacy/chain). Les assemblages du circuit sont dans [Les bases du système](/legacy/basics). Pour aller plus loin : [Les manuels et le guide](/start/manuals) donne l'ordre de lecture, le [Glossaire](/start/glossary) définit les mots et l'[Index général](/start/index) mène à chaque sujet.
+La chaîne se pose avant le premier tour : [Monter et poser la chaîne](/legacy/chain). Les assemblages du circuit sont dans [Les bases du système](/legacy/basics).

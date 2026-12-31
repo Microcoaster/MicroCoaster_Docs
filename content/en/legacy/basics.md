@@ -38,7 +38,7 @@ In the Legacy Kit, the slanted supports of the tall trestle start from collars o
 
 The [Joint-C](part:legacy-joint-c) has a plug on each side and a flange in the middle. It goes between two supports: one tube comes down onto the top plug, another comes up onto the bottom plug.
 
-It joins two supports end to end. The Legacy Kit pushes a Joint-C into the top of each Support-E, then sets a Support-D on each. The Starter Kit places the same flange between a Support-D and a Support-C, on both legs of the first trestle.
+It joins two supports end to end. The Legacy Kit pushes a Joint-C into the top of each Support-E, then sets a Support-D on each. The Starter Kit places the same joint between a Support-D and a Support-C, on both legs of the first trestle.
 
 ### Track-B and Track-C
 
@@ -56,7 +56,7 @@ The crosstie, the part [Track-A](part:legacy-track-a), joins the spine to the tw
 
 The order of work is: the spine first, then the crossties, then the rails.
 
-These are chapters 8, 10 and 12 of the Legacy Kit, and chapters 4, 5 and 6 of the Starter Kit. The number of crossties is in the grid of chapter 10 of the Legacy Kit. The detail of these chapters is in the [Legacy Kit manual](/legacy/manual#10-track-assembly) and in the [Starter Kit manual](/legacy/starter-manual).
+These are chapters 8, 10 and 12 of the [Legacy Kit manual](/legacy/manual#8-track-spine-connection), and chapters 4, 5 and 6 of the [Starter Kit manual](/legacy/starter-manual#4-track-spine-installation) and of the [Starter Kit Lite manual](/legacy/lite-manual#4-track-spine-installation).
 
 ### Feet-A to Platform-A
 
@@ -64,7 +64,11 @@ These are chapters 8, 10 and 12 of the Legacy Kit, and chapters 4, 5 and 6 of th
 
 The [Feet-A](part:legacy-feet-a) is an arm with a square end and a round end. The square end goes down into a notch in the side of a [Platform-A](part:legacy-platform-a). The round end carries a socket, away from the line of platforms.
 
-In chapter 2 of the Legacy Kit, four feet are engaged in the sides of the platforms, and a [Fundament](part:legacy-fundament) is pressed onto the round end of each. The Fundament is the hexagonal pad on which a support meets the ground. The supports that brace the trestle on its sides then start from these feet.
+At the base of the tall trestle of the Legacy Kit, four feet are engaged in the sides of the platforms, and a [Fundament](part:legacy-fundament) is pressed onto the round end of each. The Fundament is the hexagonal pad on which a support meets the ground. The supports that brace the trestle on its sides then start from these feet.
+
+A Fundament also goes straight onto a platform.
+
+::assembly fundament | A Fundament set on the hole of a platform, then a support pushed into it
 
 ## The lift unit
 
@@ -80,13 +84,13 @@ The right drawing names three controls on the housing:
 - "On/Off", a lever: the on/off switch;
 - "USB-C", a port on the side of the housing.
 
-The USB-C port is meant to power the motor only. It does not charge the 18650 cell, and in practice it does not really work. Do not rely on it: use an 18650 cell charged apart, in a charger. The choice of the cell is covered in [The lift's cell](/drive/lift-hill#the-cell).
+The USB-C port is meant to power the motor only. It does not charge the cell, and in practice it does not really work: use an 18650 cell charged separately, in a charger. The choice of the cell is covered in [The lift's cell](/drive/lift-hill#the-cell).
 
-The lift unit is the starting point of the build in both kits. The first platform hooks to the ring of its housing. The lower lift segment is then screwed to it with M2x4 fasteners.
+The lift unit is the starting point of the build in every kit. The first platform hooks to the ring of its housing. The lower lift segment is then screwed to it with M2x4 fasteners.
 
 ::assembly lift | Two lift segments: the second engages the end of the first, then two M2x4 screws on each side
 
-The speed control is used again when the chain goes on: turn the potentiometer to zero before starting the motor. This potentiometer is the speed control, marked "Speed-Controll". Turning it changes little to the eye: the lift stays slow, and that is normal. See [Assembling and fitting the chain](/legacy/chain).
+The speed control is used when [fitting the chain](/legacy/chain#fitting-the-chain). Its effect on the speed of the lift is described in [The speed control](/drive/lift-hill#the-speed-control).
 
 ## The five support lengths
 
@@ -94,7 +98,9 @@ A support is a round tube. Supports make the legs and the braces of the structur
 
 ![The five supports lined up from Support-A to Support-E with their length; a platform lowered onto the ring of a row of three](manual:legacy/08)
 
-::assembly fundament | A Fundament set on the hole of a platform, then a support pushed into it
+Sort yours before you build: the right length is then found at a glance.
+
+::assembly support-sort | Loose supports, lined up from the shortest to the longest, from A to E
 
 | Support | Length |
 |---|---|
@@ -106,12 +112,12 @@ A support is a round tube. Supports make the legs and the braces of the structur
 
 The letters are used all the way through. The build drawings write them on each tube. The supports are sold together as [Support-Beams A / B / C / D / E](part:legacy-support-beams).
 
-The same letters name the supports of the looping, see [Building a looping](/layout/looping). The rule on the spacing between two supports is on the page [The Legacy train](/legacy/train). If a length is missing or does not fit, see [Supports and joints](/legacy/tips#supports-and-joints).
+The same letters name the supports of the looping, see [Building a looping](/layout/looping). The spacing to keep between two supports is given in [The train loses speed](/legacy/train#the-train-loses-speed-over-time). If a length is missing or does not fit, see [Supports and joints](/legacy/tips#supports-and-joints).
 
 ## The platform connection
 
 ::assembly platforms | Platform connection: the disc of one goes down into the ring of the next
 
-Platforms are the plates laid on the table. Put end to end, they form the base of the circuit. Each has a ring at one end and a disc at the other. The disc of one platform comes down into the ring of the next.
+Platforms are the plates laid on the table. Put end to end, they form the base of the layout. Each has a ring at one end and a disc at the other. The disc of one platform comes down into the ring of the next.
 
 The housing of the lift unit carries the same ring. This is where the base begins: the disc of the first platform comes down into this ring. Longer platforms connect the same way.

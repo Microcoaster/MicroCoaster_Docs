@@ -1,0 +1,283 @@
+{
+ "id": "legacy-plus",
+ "page": "legacy/plus-layout",
+ "views": [
+  1,
+  8,
+  9
+ ],
+ "steps": [
+  {
+   "n": 2,
+   "title": {
+    "en": "Extend the base",
+    "fr": "Allonger la base"
+   },
+   "parts": [
+    {
+     "qty": 4,
+     "part": "legacy-platform-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-platform-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-platform-c"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": {
+    "en": "Two trestles under the lift",
+    "fr": "Deux chevalets sous le lift"
+   },
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 20,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-joint-d"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-E"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": {
+    "en": "The third lift segment and the crest",
+    "fr": "Le troisième segment et la crête"
+   },
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 20,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 6,
+     "part": "legacy-joint-c"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-joint-d"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-joint-e"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 5,
+     "part": "legacy-support-beams",
+     "label": "Support-D"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-E"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-lift-segment-b",
+     "label": "Lift-Segment-B"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-lift-segment-c",
+     "label": "Lift-Segment-C"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-lift-top"
+    },
+    {
+     "qty": 16,
+     "part": "legacy-m2-screws",
+     "label": "M2x4",
+     "pic": "m2"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-track-c"
+    },
+    {
+     "qty": 3,
+     "part": "legacy-spine-clip"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": {
+    "en": "The four supports of the hills",
+    "fr": "Les quatre supports des bosses"
+   },
+   "parts": [
+    {
+     "qty": 2,
+     "part": "legacy-feet-a"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-feet-c"
+    },
+    {
+     "qty": 8,
+     "part": "legacy-fundament"
+    },
+    {
+     "qty": 24,
+     "part": "legacy-joint-a"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-joint-b"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-A"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-support-beams",
+     "label": "Support-B"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-support-beams",
+     "label": "Support-C"
+    },
+    {
+     "qty": 4,
+     "part": "legacy-track-b"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": {
+    "en": "The spine",
+    "fr": "La spine"
+   },
+   "parts": [
+    {
+     "qty": 1,
+     "part": "legacy-track-bridges"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-rails-spine",
+     "label": "Spine"
+    },
+    {
+     "qty": 21,
+     "part": "legacy-spine-clip"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": {
+    "en": "Ties and rails",
+    "fr": "Les traverses et les rails"
+   },
+   "parts": [
+    {
+     "qty": 345,
+     "part": "legacy-track-a"
+    },
+    {
+     "qty": 1,
+     "part": "legacy-track-bridge"
+    },
+    {
+     "qty": 2,
+     "part": "legacy-rails-spine",
+     "label": "Rail"
+    }
+   ]
+  }
+ ]
+}

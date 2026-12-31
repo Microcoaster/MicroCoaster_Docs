@@ -92,4 +92,4 @@ The order of assembly is the one of the manuals: the base, the supports, the mou
 
 The handling of the track is detailed in the [Legacy Kit manual](/legacy/manual), in chapters 8 to 12.
 
-A loop is paid for in speed. The page [Designing a layout](/layout/design#speed) says what to do when it takes too much.
+A loop costs speed. If yours takes too much, see [Designing a layout](/layout/design#speed).

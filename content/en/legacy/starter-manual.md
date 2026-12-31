@@ -9,7 +9,7 @@ toc: 2
 
 ::scene starter 1 roule | The finished layout
 
-The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an extension sold separately.
+The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
 The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
 
@@ -23,7 +23,7 @@ Count your parts against the [index](/legacy/starter-manual#9-components-index) 
 
 ## 1. Fundamentals
 
-Bolting two joints, fitting a support, hooking two platforms: these moves are the same in every kit. They are shown once and for all in [System fundamentals](/legacy/basics).
+Bolting two joints, fitting a support, hooking two platforms: these moves are the same in every kit. They are shown in [System fundamentals](/legacy/basics).
 
 Have an 18650 cell ready for [the lift unit](/legacy/basics#the-lift-unit): it is not included. The letters in the views, from A to D, are the [support lengths](/legacy/basics#the-five-support-lengths).
 
@@ -105,7 +105,7 @@ Fit the [Platform-D](part:legacy-platform-d) into the side of the first Platform
 
 ### 3.1 Feet of the branch
 
-Slide the Feet-C, the longest, and a Feet-A into the base, each with its Fundament. Stand a Support-A in the platform.
+Slide the Feet-C, the longest in the kit, and a Feet-A into the base, each with its Fundament. Stand a Support-A in the platform.
 
 ::kitstep starter 3 12
 
@@ -211,7 +211,7 @@ It ends in the collar of the lift unit. More useful moves are in the [Assembly t
 
 ## 5. Track assembly
 
-### 5.1 Cross ties of the corkscrew
+### 5.1 Crossties of the corkscrew
 
 Clip the [Track-A](part:legacy-track-a) onto the spine, one after the other, starting from the top of the lift.
 
@@ -219,7 +219,7 @@ Clip the [Track-A](part:legacy-track-a) onto the spine, one after the other, sta
 
 ::scene starter 26 sans | The crossties clipped on from the top of the lift to the end of the corkscrew
 
-### 5.2 Cross ties of the second loop
+### 5.2 Crossties of the second loop
 
 Carry on to the lift unit. The [Track-Bridge](part:legacy-track-bridge) goes next to the last support: the rails will start and end there. There are about 168 crossties in all.
 
@@ -259,7 +259,7 @@ Once this layout runs, every part can be used for a layout of your own. See [Des
 
 ## 9. Components index
 
-Every part of the build, with its quantity and the chapters that use it. Extensions are counted apart.
+Every part of the build, with its quantity and the chapters that use it. Expansions are counted separately.
 
 ::kitindex starter
 

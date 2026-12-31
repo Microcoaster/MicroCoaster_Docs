@@ -46,7 +46,7 @@ The structure carries the track. The manuals build all of it before the track go
 | **Platform** (plateforme) | A plate laid on the table, with a ring at one end and a disc at the other. The disc of one platform comes down into the ring of the next. | [The platform connection](/legacy/basics#the-platform-connection) |
 | **Platform-D and Platform-E** (Platform-D et Platform-E) | The two short end pieces of the base. Platform-D has a closed disc and Platform-E a ring. The Founders Edition uses the opposite letters. | [The base](/legacy/parts#the-base) |
 | **Plug** (tenon) | The part of a joint that goes into the end of a support. | [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a) |
-| **Socket** (emplacement) | The round recess of a platform or of the end of a foot. A Platform-A has one and a Platform-C three. The seat is something else: a part of the train. | [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a) |
+| **Socket** (emplacement) | The round recess of a platform or of the end of a foot. A Platform-A has one and a Platform-C three. | [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a) |
 | **Structure** | What carries the track: the base, the supports with their joints, and the lift. | [What depends on what](/start/manuals#what-depends-on-what) |
 | **Support** | A round tube. Supports make the legs and the braces of the structure. They come in five lengths, from Support-A (23 mm) to Support-E (156 mm). | [The five support lengths](/legacy/basics#the-five-support-lengths) |
 | **Trestle** (chevalet) | A pair of legs made of supports that carries the lift. | [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a) |
@@ -66,10 +66,10 @@ The lift is the climb of the layout. The build of a kit starts from its unit.
 | **Hand crank** (manivelle) | The handle that turns the lift of the Starter Kit Lite by hand. | [The hand-cranked version](/drive/lift-hill#the-hand-cranked-version) |
 | **Lift** | The climb of the layout. A chain catches the train there and carries it to the top. | [How it works](/drive/lift-hill#how-it-works) |
 | **Lift segment** (segment du lift) | A section of the lift. Lift-Segment-A is the curve at the foot, Lift-Segment-B the straight section and Lift-Segment-C the curve at the crest. The shop sells each with its links. | [Parts](/drive/lift-hill#parts) |
-| **Lift unit** (bloc du lift) | The motorised housing that drives the lift chain. It carries the cell, the speed control and the switch. Its USB-C socket does not charge the cell and is not a way to run the lift. | [The lift unit](/legacy/basics#the-lift-unit) |
+| **Lift unit** (bloc du lift) | The motorised housing that drives the lift chain. It carries the cell, the speed control and the switch. The one in the Starter Kit Lite has no motor: it is turned with a crank. | [The lift unit](/legacy/basics#the-lift-unit) |
 | **Lift-Segment-E** | The end piece that closes the top of the lift. The chain turns back inside it. | [Lift-Segment-E](part:legacy-lift-top) |
 | **Link with hook** (maillon à crochet) | The link that carries a hook. The hook catches the chain dog under the train. The chain has one every five links. | [The order of the links](/legacy/chain#the-order-of-the-links) |
-| **Speed control** (bouton de vitesse) | The rotary knob of the lift unit. It is marked "Speed-Controll", and the chain plates call it the potentiometer. Turning it changes little to the eye: the lift stays slow. | [The lift unit](/legacy/basics#the-lift-unit) |
+| **Speed control** (bouton de vitesse) | The rotary knob of the lift unit. It is marked "Speed-Controll", and the chain plates call it the potentiometer. | [The speed control](/drive/lift-hill#the-speed-control) |
 
 ## The track
 
@@ -80,7 +80,7 @@ The track goes onto the structure in this order: the spine, the crossties, the r
 | **Bracket** (console) | The part that carries a catwalk. It is screwed on with M2x5 fasteners. | [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation) |
 | **Brake run** (zone de freinage) | The part of the layout where the brake-run segment slows the train. The Legacy Kit manual builds it in its chapter 6. | [Brake run](/drive/brake-run) |
 | **Brake-run segment** (segment de freinage) | The friction brake of the kit: an adjustable bar rubs under the train and slows it. | [Brake run](/drive/brake-run) |
-| **Catwalk** (passerelle) | The walkway with fences fitted along the brake run or the lift. The brake run one is in the box of the Legacy Kit. The lift one is an extension sold separately, built in chapter 14 of the Legacy Kit manual. | [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation) |
+| **Catwalk** (passerelle) | The walkway with fences fitted along the brake run or the lift. The brake run one is in the box of the Legacy Kit. The lift one is an expansion sold separately, built in chapter 14 of the Legacy Kit manual. | [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation) |
 | **Catwalk link** (lien de passerelle) | The small part that joins two sections of the lift catwalk, with M2x4 fasteners. There are two kinds that look alike. | [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation) |
 | **Crosstie** (traverse) | The part Track-A. It clips onto the spine, and the two rails are pressed into its ends. | [The track](/legacy/basics#the-track) |
 | **Fence** (garde-corps) | The railing of a catwalk. Its posts are glued. | [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation) |
@@ -141,7 +141,7 @@ The plates and the shop do not always use the word kept on this site. This table
 | What you read | On this site | Where it is explained |
 |---|---|---|
 | "Required Components" | the parts to take | [Reading a manual page](/start/manuals#reading-a-manual-page) |
-| "potentiometer", on the chain plates | speed control, the "Speed-Controll" knob of the lift unit | [The lift unit](/legacy/basics#the-lift-unit) |
+| "potentiometer", on the chain plates | speed control, the "Speed-Controll" knob of the lift unit | [The speed control](/drive/lift-hill#the-speed-control) |
 | "engine", on the chain plates | the motor of the lift unit | [Fitting the chain](/legacy/chain#fitting-the-chain) |
 | "LiPo-18650" | 18650 cell | [The lift unit](/legacy/basics#the-lift-unit) |
 | "Lift-Unit-2" | lift unit | [The lift unit](/legacy/basics#the-lift-unit) |

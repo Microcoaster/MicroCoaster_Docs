@@ -22,13 +22,15 @@ Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème
 
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
-| La chaîne se bloque | Résidus dans les rainures de la chaîne | Décrochez la chaîne, démontez le lift, nettoyez les rainures. |
+| La chaîne se bloque | Résidus dans les rainures de la chaîne | Décrochez la chaîne, démontez le lift, nettoyez les rainures |
 | La chaîne n'avance pas, ou patine | Chaîne trop longue ou trop courte, ou mal alignée | Ajustez [le nombre de maillons](/legacy/chain#combien-de-maillons) à la longueur du lift. Un tout petit tournevis plat ouvre les maillons |
-| La chaîne n'accroche pas le train | Rail pas bien en place sur le lift, problème de taquet ou de roue sous le train | Vérifiez le taquet et les roues. Pincez le rail sur le lift. Placez ce tronçon de voie plus loin |
-| Le train cale au pied du lift | Pas assez de vitesse pour sauter sur le segment droit. Connu sur tous les kits | Aidez-le avec un doigt. Voir [Lift V1](/drive/lift-hill#le-train-cale-au-pied-du-lift) |
+| La chaîne n'accroche pas le train | Chaîne posée à l'envers, rail pas bien en place sur le lift, problème de taquet ou de roue sous le train | Vérifiez [le sens de la chaîne](/legacy/chain#le-sens-de-la-chaine), le taquet et les roues. Pincez le rail sur le lift. Placez ce tronçon de voie plus loin |
+| Le train cale au pied du lift | Pas assez de vitesse pour sauter sur le segment droit. Connu sur tous les kits | Aidez-le avec un doigt |
 | Les wagons se détachent sur le lift | Mauvaises vis dans les segments du lift | Utilisez des M2x4 |
 | Le lift reste lent quel que soit le réglage du bouton | Le bouton de vitesse change très peu la vitesse de la chaîne | Rien à corriger : c'est normal |
-| Le lift ne tourne pas | Accu vide ou placé à l'envers | Vérifiez le sens de l'accu, puis chargez-le à part, dans un chargeur. La prise USB-C du bloc du lift ne le charge pas. Voir [L'accu du lift](/drive/lift-hill#l-accu) |
+| Le lift ne tourne pas | Accu vide ou placé à l'envers | Vérifiez le sens de l'accu, puis chargez-le à part, dans un chargeur. Voir [L'accu du lift](/drive/lift-hill#l-accu) |
+
+Les détails sont sur [Lift V1](/drive/lift-hill#problemes-courants).
 
 ## Le train lui-même
 
@@ -36,9 +38,9 @@ Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème
 | --- | --- | --- |
 | Un wagon pend, jeu à l'articulation | Résidu de plastique sur le crochet | Ouvrez et nettoyez le crochet. Si besoin, une toute petite goutte de colle cyanoacrylate (super glue), bien sèche avant d'atteler |
 | La rotule est desserrée | Clip pas complètement fermé, ou pièce forcée au montage | Pincez un peu le connecteur de l'articulation |
-| Une pièce tombe pendant le montage | La pièce ne s'emboîte pas à fond | Ouvrez un ticket avant de couper ou de coller. Voir [Le train](/legacy/train#une-piece-ne-tient-pas-en-place) |
+| Une pièce tombe pendant le montage | La pièce ne s'emboîte pas à fond | [Ouvrez un ticket](/help/support) avant de couper ou de coller. Voir [Le train](/legacy/train#une-piece-ne-tient-pas-en-place) |
 | Clip supérieur coincé après un axe entré dans le mauvais sens | Erreur de montage | Faites levier avec un tournevis fin pour l'enlever |
-| Une roue manque ou est abîmée | Les roues ne sont pas vendues au détail | Ouvrez un ticket en précisant la taille de la roue, grande ou petite |
+| Une roue manque ou est abîmée | Les roues ne sont pas vendues au détail | [Ouvrez un ticket](/help/support) en précisant la taille de la roue, grande ou petite |
 
 Les détails sont sur [Le train](/legacy/train#en-cas-de-probleme).
 
@@ -46,10 +48,12 @@ Les détails sont sur [Le train](/legacy/train#en-cas-de-probleme).
 
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
-| Les rails ne se clipsent pas | Rail vrillé ou raide | Dévrillez le rail, alignez sa fente, appuyez avec les pouces. Chauffez-le doucement au sèche-cheveux |
+| Les rails ne se clipsent pas | Rail vrillé ou raide | Détordez le rail, alignez sa fente, appuyez avec les pouces. Chauffez-le doucement au sèche-cheveux |
 | Un support est trop serré | Joints conçus pour serrer fort | Tournez-le en place avec l'outil métallique du kit. Poncez légèrement |
 | Un support est trop lâche | Tolérances | Ruban isolant sur l'embout mâle |
-| Les connecteurs de spine sautent | Spine trop raide ou trop longue | Dévrillez la spine, ajustez sa longueur tronçon par tronçon |
+| Les connecteurs de spine sautent | Spine trop raide ou trop longue | Détordez la spine, ajustez sa longueur tronçon par tronçon |
 | Deux longueurs de spine ne restent pas assemblées | Les clips seuls ne tiennent pas la tension | Collez une tige dans les deux extrémités : du filament de 1,75 mm, ou une tige de cuivre de 2 mm |
-| Traverses lâches sur un rail qui était sur le lift ou la zone de freinage | Les traverses du lift et du frein ont élargi la rainure du rail | Ouvrez un ticket si cela bloque votre montage |
+| Traverses lâches sur un rail qui était sur le lift ou la zone de freinage | Les traverses du lift et du frein ont élargi la rainure du rail | [Ouvrez un ticket](/help/support) si cela bloque votre montage |
 | Tout le circuit glisse sur la table | Table lisse | Tapis de tiroir en caoutchouc sous les plateformes |
+
+Les gestes sont montrés dans les [Conseils de montage](/legacy/tips).

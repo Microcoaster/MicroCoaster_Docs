@@ -6,7 +6,7 @@ forum: entraide
 updated: 2026-12-31
 ---
 
-MicroCoaster has released its coasters in three generations. A guide written for one does not apply to the others, and each has its own track.
+MicroCoaster coasters come in three generations. A guide written for one does not apply to the others, and each has its own track.
 
 | | Founders Edition | Legacy Series | Zephyr |
 | --- | --- | --- | --- |
@@ -38,11 +38,11 @@ Pages: [Collectors Edition](part:collector-edition) and [Collectors Edition with
 
 ## Legacy Series
 
-The second generation, presented in March 2025. It uses the V-Track system at about 1:78, with a track gauge of 18.42 mm, between H0 and S. The train is injection moulded. If your manual says "V-Track-System ~1:78" on its contents page, you have a Legacy kit.
+The second generation, presented in March 2025. It uses the V-Track system at about 1:78, between H0 and S, with a track gauge of 18.42 mm. The train is injection moulded. If your manual says "V-Track-System ~1:78" on its contents page, you have a Legacy kit.
 
 Go to [Legacy Series kits](/legacy/kits) or straight to the [assembly manual](/legacy/manual).
 
-::gallery kit-legacy-kit 1,2,3
+::gallery kit-legacy-kit 5,3
 
 The Legacy Kit, the third of the four kits of the series, between the Starter Kit and the Legacy Plus Kit.
 
@@ -54,7 +54,7 @@ Go to [Zephyr](/zephyr/overview).
 
 ::shots zephyr-train-hero zephyr-train-front zephyr-train-top | The Zephyr train, mint and black, on its track
 
-The Zephyr train, five mint and black cars: on a mini brick layout, then from the front and from above. Renders: the train is still in development.
+The Zephyr train, five mint and black coaches: on a mini brick layout, then from the front and from above. Renders: the train is still in development.
 
 ## Can I mix generations?
 

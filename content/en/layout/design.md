@@ -8,6 +8,10 @@ updated: 2026-12-31
 
 Build the layout of the manual first. It teaches how the rails take a shape and how much speed each element costs. Then take it apart and draw your own. The manuals are presented in [The manuals and the guide](/start/manuals). The notions behind these tips, forces, energy and friction, are in [Coaster physics](/layout/physics).
 
+Here is the Legacy Kit layout, seen from the front of the train.
+
+::assembly on-ride | One full lap: the lift, the drop, the Immelmann, the corkscrew, the helix, the brake run and the final curve
+
 ## How much track
 
 A Legacy Kit has 4000 mm of track, of which 500 mm go into the lift and 160 mm into the brake run. About 3500 mm are left to shape freely.
@@ -16,7 +20,7 @@ A Legacy Kit has 4000 mm of track, of which 500 mm go into the lift and 160 mm i
 
 - The layout of the manual takes 150 × 65 cm for the Legacy Kit and 80 × 30 cm for the Starter Kit.
 - A table of 66 × 122 cm (26 × 48 in) is too short for the Legacy Kit layout of the manual.
-- For a compact layout with interlocking elements, 1 m x 0.5 m to 1.5 m x 0.5 m is enough with some experience.
+- For a compact layout with interlocking elements, 1 × 0.5 m to 1.5 × 0.5 m is enough with some experience.
 - In height, at 1:78, a real coaster 300 ft high would be 117 cm tall.
 
 ## The lift comes first
@@ -38,7 +42,7 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 
 ## Shaping the track
 
-- Hold the rail in the direction it has to connect, and let it twist by itself. It is practice more than anything.
+- Hold the rail in the direction it has to connect, and let it twist by itself. It mostly takes practice.
 - Keep the spacing between crossties even.
 - Make the transitions smooth, in and out of each element.
 - Offset the banking, the way coaster design games do.

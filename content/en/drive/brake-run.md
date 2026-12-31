@@ -16,7 +16,7 @@ Two hex socket screws, on the side of the segment, set its height. Tighten them 
 
 ::gallery legacy-brake-run-expansion 4,5 | The brake segment, without and with its catwalk
 
-It is purely mechanical. It has no motor and no sensor.
+The brake run is purely mechanical, with no motor and no sensor.
 
 ## Specifications
 
@@ -31,7 +31,7 @@ It is purely mechanical. It has no motor and no sensor.
 The parts, each with its sheet in the catalogue:
 
 - the segment installed in chapter 6 of the Legacy Kit manual: [Brake-Run segment](part:legacy-brake-run-segment);
-- the add-on sold on its own, with its supports: [Brake-Run Expansion](part:legacy-brake-run-expansion).
+- the expansion sold on its own, with its supports: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
 The spine does not pass through the brake run. It is cut at its entrance: see [chapter 9 of the manual](/legacy/manual#9-track-spine-adjustment).
 

@@ -16,7 +16,7 @@ Deux vis à six pans creux, sur le côté du segment, règlent sa hauteur. Serre
 
 ::gallery legacy-brake-run-expansion 4,5 | Le segment de frein, sans et avec sa passerelle
 
-Elle est purement mécanique. Elle n'a ni moteur ni capteur.
+La zone de freinage est purement mécanique, sans moteur ni capteur.
 
 ## Caractéristiques
 

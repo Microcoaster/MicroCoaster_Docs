@@ -12,7 +12,7 @@ Le Lift V1 est le lift à chaîne de la Legacy Series. Il existe en deux version
 
 | | Électrique | À manivelle |
 | --- | --- | --- |
-| Kits | Starter Kit et Legacy Kit | Starter Kit Lite |
+| Kits | Starter Kit, Legacy Kit et Legacy Plus Kit | Starter Kit Lite |
 | Ce qui entraîne la chaîne | Un moteur, dans le bloc du lift | Votre main, avec une manivelle et ses engrenages |
 | Alimentation | Un accu 18650 | Aucune |
 | Commandes | L'interrupteur « On/Off » et le bouton « Speed-Controll » | La manivelle |
@@ -55,8 +55,6 @@ Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitess
 | Charge | À part, dans un chargeur pour accus 18650. Le bloc du lift ne charge pas l'accu |
 | Prise USB-C du bloc du lift | Elle ne charge pas l'accu. Ne comptez pas dessus pour faire tourner le lift |
 | Accu placé à l'envers | N'abîme pas le bloc du lift |
-
-Achetez un bon accu : il servira aussi pour de futures constructions.
 
 ### Précautions avec les accus lithium
 
@@ -105,15 +103,15 @@ La pose de la chaîne a sa page : [Monter et poser la chaîne](/legacy/chain).
 
 Sur la Founders Edition, un lift réglé à plus de 80 degrés oblige à pousser le train à la main au sommet.
 
-La [Height-Expansion](part:legacy-height-expansion) ajoute un segment avec sa chaîne et les supports pour rehausser le lift.
-
-::gallery legacy-height-expansion 2 | Le segment ajouté et ses supports
-
-La Founders Edition a ses propres segments de lift, listés dans le [catalogue des pièces](/parts).
+La Founders Edition a ses propres segments de lift, listés dans [Pièces à commander](/founders/overview#pieces-a-commander).
 
 ## Ajouter un segment
 
-La chaîne n'a pas de tendeur, elle doit donc avoir la longueur du lift. Chaque segment est vendu avec ses maillons : un Lift-Segment-B ajoute 12 maillons à crochet et 48 maillons plats. Gardez l'ordre de la chaîne, un maillon à crochet puis quatre maillons plats. Le compte de chaque kit est dans [Combien de maillons](/legacy/chain#combien-de-maillons).
+La [Height-Expansion](part:legacy-height-expansion) ajoute un Lift-Segment-B avec sa chaîne, et les supports pour rehausser le lift.
+
+::gallery legacy-height-expansion 2 | Le segment ajouté et ses supports
+
+La chaîne n'a pas de tendeur, elle doit donc avoir la longueur du lift. Chaque segment est vendu avec ses maillons : leur nombre est dans [Combien de maillons](/legacy/chain#combien-de-maillons), et leur ordre dans [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons).
 
 ## Problèmes courants
 

@@ -12,9 +12,7 @@ This page is the reference for the lift chain of the Legacy Series: what it is m
 
 The chain is made of two kinds of links: the flat link and the link with hook. In the shop they are called "Chain-Link Flat" and "Chain-Link with Hook". The hook catches the chain dog under the train and carries it to the top of the lift: the [Lift V1](/drive/lift-hill) page describes how this works.
 
-In the Legacy Series, the links come with the lift segments: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) and [Lift-Segment-C](part:legacy-lift-segment-c) each come with their links.
-
-The quantities are in [How many links](#how-many-links).
+In the Legacy Series, the links come with the lift segments: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) and [Lift-Segment-C](part:legacy-lift-segment-c) each come with their links. The quantities are in [How many links](#how-many-links).
 
 ## The order of the links
 
@@ -49,12 +47,12 @@ The order of the steps follows from the way the chain travels. It is pushed by h
 This step is [chapter 13 of the Legacy Kit manual](/legacy/manual#13-chain-assembly-installation) and [chapter 7 of the Starter Kit manual](/legacy/starter-manual#7-chain-assembly-installation).
 
 :::note The knob changes little
-Turning the "Speed-Controll" knob does not change much to the eye. The lift stays slow from one end of the knob to the other, and this is normal. Do not look for a fault if the chain moves at almost the same pace whatever the setting.
+The chain moves at almost the same pace whatever the setting: see [The speed control](/drive/lift-hill#the-speed-control).
 :::
 
 ## How many links
 
-A link breaks from time to time. Each kit therefore holds a few more than needed:
+A link breaks from time to time. Each kit therefore holds spare links:
 
 | Kit | In the box | On the lift, about | Spare, about |
 | --- | --- | --- | --- |
@@ -96,12 +94,10 @@ Here is the whole operation, in order:
 4. Stop turning before the chain reaches the entrance at the top. Both ends must stay within reach.
 5. Fold the last link onto the first. It closes with a click, and the chain is a closed loop.
 
-::assembly chain-lift-lite | Fitting on the Starter Kit Lite, lift seen through: the Allen key pushes the chain from below, then the crank brings it back up
+::assembly chain-lift-lite | Fitting on the Starter Kit Lite, with a see-through lift: the Allen key pushes the chain from below, then the crank brings it back up
 
 ## Reopening the chain, or keeping it fitted
 
-Open a link with a very small flat screwdriver. When you change layout, keep the lift assembled with its chain. These two tips are detailed in [Assembly tips](/legacy/tips#chain).
+Open a link with a very small flat screwdriver. If you are only changing layout, there is no need to reopen the chain: keep the lift assembled, as in the [Assembly tips](/legacy/tips#chain).
 
 A chain that jams or does not grab the train is dealt with on the [Lift V1](/drive/lift-hill#common-problems) page. Once the chain is closed, the layout is waiting for its train: see [The Legacy train](/legacy/train).
-
-Going further: [The manuals and the guide](/start/manuals) gives the reading order, the [Glossary](/start/glossary) defines the words and the [General index](/start/index) leads to each subject.

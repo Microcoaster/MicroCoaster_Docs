@@ -38,7 +38,7 @@ Dans le Legacy Kit, les supports obliques du grand chevalet partent de colliers 
 
 Le [Joint-C](part:legacy-joint-c) a un tenon de chaque côté et une collerette au milieu. Il se place entre deux supports : un tube descend sur le tenon du haut, un autre monte sur le tenon du bas.
 
-Il sert à mettre deux supports bout à bout. Le Legacy Kit enfonce un Joint-C au sommet de chaque Support-E, puis pose un Support-D sur chacun. Le Starter Kit place la même collerette entre un Support-D et un Support-C, sur les deux jambes du premier chevalet.
+Il sert à mettre deux supports bout à bout. Le Legacy Kit enfonce un Joint-C au sommet de chaque Support-E, puis pose un Support-D sur chacun. Le Starter Kit place le même joint entre un Support-D et un Support-C, sur les deux jambes du premier chevalet.
 
 ### Track-B et Track-C
 
@@ -56,7 +56,7 @@ La traverse, la pièce [Track-A](part:legacy-track-a), relie la spine aux deux r
 
 L'ordre de pose est le suivant : la spine d'abord, puis les traverses, puis les rails.
 
-Ce sont les chapitres 8, 10 et 12 du Legacy Kit, et les chapitres 4, 5 et 6 du Starter Kit. Le nombre de traverses est dans la grille du chapitre 10 du Legacy Kit. Le détail de ces chapitres se trouve dans le [manuel du Legacy Kit](/legacy/manual#10-monter-la-voie) et dans le [manuel du Starter Kit](/legacy/starter-manual).
+Ce sont les chapitres 8, 10 et 12 du [manuel du Legacy Kit](/legacy/manual#8-raccorder-la-spine-de-la-voie), et les chapitres 4, 5 et 6 du [manuel du Starter Kit](/legacy/starter-manual#4-poser-la-spine) et du [manuel du Starter Kit Lite](/legacy/lite-manual#4-poser-la-spine).
 
 ### Feet-A sur Platform-A
 
@@ -64,7 +64,11 @@ Ce sont les chapitres 8, 10 et 12 du Legacy Kit, et les chapitres 4, 5 et 6 du S
 
 Le [Feet-A](part:legacy-feet-a) est un bras avec un bout carré et un bout rond. Le bout carré descend dans une encoche sur le côté d'une [Platform-A](part:legacy-platform-a). Le bout rond porte un emplacement, à l'écart de la ligne de plateformes.
 
-Au chapitre 2 du Legacy Kit, quatre pieds sont engagés dans les côtés des plateformes, et un [Fundament](part:legacy-fundament) est pressé sur le bout rond de chacun. Le Fundament est le socle hexagonal sur lequel un support touche le sol. Les supports qui étayent le chevalet sur les côtés partent ensuite de ces pieds.
+À la base du grand chevalet du Legacy Kit, quatre pieds sont engagés dans les côtés des plateformes, et un [Fundament](part:legacy-fundament) est pressé sur le bout rond de chacun. Le Fundament est le socle hexagonal sur lequel un support touche le sol. Les supports qui étayent le chevalet sur les côtés partent ensuite de ces pieds.
+
+Un Fundament se pose aussi directement sur une plateforme.
+
+::assembly fundament | Un Fundament posé sur le trou d'une plateforme, puis un support planté dedans
 
 ## Le bloc du lift
 
@@ -80,13 +84,13 @@ Le dessin de droite nomme trois organes sur le boîtier :
 - « On/Off », un levier : l'interrupteur marche/arrêt ;
 - « USB-C », une prise sur le flanc du boîtier.
 
-La prise USB-C est prévue pour alimenter le moteur seulement. Elle ne charge pas l'accu 18650, et en pratique elle ne fonctionne pas vraiment. Ne comptez pas dessus : utilisez un accu 18650 chargé à part, dans un chargeur. Le choix de l'accu est traité dans [L'accu du lift](/drive/lift-hill#l-accu).
+La prise USB-C est prévue pour alimenter le moteur seulement. Elle ne charge pas l'accu, et en pratique elle ne fonctionne pas vraiment : utilisez un accu 18650 chargé à part, dans un chargeur. Le choix de l'accu est traité dans [L'accu du lift](/drive/lift-hill#l-accu).
 
-Le bloc du lift est le point de départ du montage dans les deux kits. La première plateforme s'accroche à l'anneau de son boîtier. Le segment bas du lift s'y visse ensuite avec des vis M2x4.
+Le bloc du lift est le point de départ du montage de tous les kits. La première plateforme s'accroche à l'anneau de son boîtier. Le segment bas du lift s'y visse ensuite avec des vis M2x4.
 
 ::assembly lift | Deux segments du lift : le second s'engage au bout du premier, puis deux vis M2x4 de chaque côté
 
-Le bouton de vitesse resservira à la pose de la chaîne : mettez le potentiomètre à zéro avant de démarrer le moteur. Ce potentiomètre est le bouton de vitesse, marqué « Speed-Controll ». Le tourner ne change pas grand-chose à l'œil : le lift reste lent, c'est normal. Voir [Monter et poser la chaîne](/legacy/chain).
+Le bouton de vitesse sert à la [pose de la chaîne](/legacy/chain#poser-la-chaine). Son effet sur la vitesse du lift est décrit dans [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse).
 
 ## Les cinq longueurs de supports
 
@@ -94,7 +98,9 @@ Un support est un tube rond. Les supports font les jambes et les entretoises de 
 
 ![Les cinq supports rangés du Support-A au Support-E avec leur longueur ; une plateforme descendue sur l'anneau d'une rangée de trois](manual:legacy/08)
 
-::assembly fundament | Un Fundament posé sur le trou d'une plateforme, puis un support planté dedans
+Triez les vôtres avant de monter : la bonne longueur se trouve alors d'un coup d'œil.
+
+::assembly support-sort | Des supports en vrac, rangés du plus court au plus long, de A à E
 
 | Support | Longueur |
 |---|---|
@@ -106,7 +112,7 @@ Un support est un tube rond. Les supports font les jambes et les entretoises de 
 
 Les lettres servent dans toute la suite. Les dessins de montage les écrivent sur chaque tube. Les supports sont vendus ensemble sous le nom [Support-Beams A / B / C / D / E](part:legacy-support-beams).
 
-Les mêmes lettres désignent les supports du looping, voir [Construire un looping](/layout/looping). La règle sur l'écart entre deux supports se trouve sur la page [Le train Legacy](/legacy/train). Si une longueur manque ou ne rentre pas, voir [Supports et joints](/legacy/tips#supports-et-joints).
+Les mêmes lettres désignent les supports du looping, voir [Construire un looping](/layout/looping). L'écart à garder entre deux supports est donné dans [Le train perd de la vitesse](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps). Si une longueur manque ou ne rentre pas, voir [Supports et joints](/legacy/tips#supports-et-joints).
 
 ## La liaison des plateformes
 

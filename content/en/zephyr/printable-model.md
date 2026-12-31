@@ -35,7 +35,7 @@ Choose the file that matches the nozzle of your printer. The coaster's supports 
 
 - No print supports are needed.
 - Check for unsupported sections in your slicer before printing.
-- Count one to two days of printing.
+- Allow one to two days of printing.
 
 ## Can I print a MicroCoaster kit?
 

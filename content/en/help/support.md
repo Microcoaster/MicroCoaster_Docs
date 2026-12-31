@@ -31,7 +31,7 @@ A good question says which kit you own, what happens and what you have already t
 
 ## Activate your warranty
 
-On 19 November 2025 the team announced an official warranty of one year, activated with a code sent by email. For the codes sent that day, the warranty started that day. Its terms are not published on microcoaster.com. The Founders Edition was sold with a guarantee of 2 years on all parts.
+On 19 November 2025 the team announced an official warranty of one year, activated with a code sent by email. For the codes sent that day, the warranty started that day. The Founders Edition was sold with a guarantee of 2 years on all parts.
 
 1. Find the activation code you received by email.
 2. Open the [activation page](forum:activate) of the forum and sign in.
@@ -47,7 +47,7 @@ MicroCoaster's Satisfaction Guarantee covers parts that break or stop working un
 2. Name the kit and the part. The names are on the [Parts](/legacy/parts) page.
 3. Add a photo of the part, and of where it sits on the layout if that helps.
 
-The guarantee does not mention missing parts. If a part is missing from the box, contact the team at once.
+If a part is missing from the box, [contact the team](#contact) at once.
 
 ## Spare parts
 
@@ -69,7 +69,3 @@ The spare parts shops are not open all the time, and some parts go out of stock.
 MicroCoaster ships worldwide, except to countries with shipping restrictions. Shipping is free within the United States and the European Union. Elsewhere it costs more, and local import taxes of 40 to 150 EUR may apply.
 
 The details are in the [shipping policy](https://microcoaster.com/policies/shipping-policy). Returns and refunds follow the [refund policy](https://microcoaster.com/policies/refund-policy): you have 14 days after receipt to request a return. Do not send anything back without asking first. A return that was not requested beforehand is not accepted.
-
-## Buying safely
-
-microcoaster.com is the only official shop. A site that sells "MicroCoaster" kits under another address is not MicroCoaster.

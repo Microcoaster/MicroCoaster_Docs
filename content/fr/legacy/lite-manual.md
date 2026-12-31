@@ -11,7 +11,7 @@ toc: 2
 
 La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
-Le montage du [Starter Kit Lite](part:kit-starter-kit-lite) (dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
+Le montage du [Starter Kit Lite](part:kit-starter-kit-lite) (référence 150325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
 
 ::assembly lite-build | Tout le montage du Starter Kit Lite, dans l'ordre des chapitres, puis un tour de train
 
@@ -169,7 +169,7 @@ Partez de l'entrée du bloc, revenez-y, et coupez là le rail à la longueur. D'
 
 ## 7. Monter et poser la chaîne
 
-L'ordre des maillons est sur la page [Monter et poser la chaîne](/legacy/chain#l-ordre-des-maillons), et la pose à la manivelle dans [Sur le Starter Kit Lite, une manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle). La boîte en contient quelques-uns de plus que nécessaire : voyez [Combien de maillons](/legacy/chain#combien-de-maillons).
+L'ordre des maillons est sur la page [Monter et poser la chaîne](/legacy/chain#l-ordre-des-maillons), et la pose à la manivelle dans [Sur le Starter Kit Lite, une manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle). La boîte contient des maillons de rechange : voyez [Combien de maillons](/legacy/chain#combien-de-maillons).
 
 ::kitstep lite 7
 

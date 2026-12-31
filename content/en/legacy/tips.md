@@ -10,7 +10,7 @@ These tips add to the manuals, presented in [The manuals and the guide](/start/m
 
 ## Supports and joints
 
-**A joint is too tight.** The joints grip hard on purpose, because the rails put the whole structure under tension, and they ease with use. Use the metal tool from the kit as a lever and twist the support into place. A light pass of sandpaper also works.
+**A joint is too tight.** The joints grip hard on purpose: the rails put the whole structure under tension. They ease with use. Use the metal tool from the kit as a lever and twist the support into place. A light pass of sandpaper also works.
 
 **A joint is too loose.** Wrap a small piece of electrical tape around the male end. If a connector really does not hold, [open a ticket](/help/support).
 
@@ -20,9 +20,9 @@ These tips add to the manuals, presented in [The manuals and the guide](/start/m
 
 ## Rails
 
-**Pressing them in.** It takes a lot of thumb force. A hair dryer helps, without overheating.
+**Before you press.** Lay the rail along the layout, then turn it so that its slit faces the crossties squarely. A rail left in the sun for a while is easier to work.
 
-**Before you press.** Lay the rail along the layout, then turn it so that its slit is as straight as possible in front of the crossties. A rail left in the sun for a while is easier to work.
+**Pressing them in.** It takes a lot of thumb force. A hair dryer helps, without overheating.
 
 ::assembly rail-press | The rail turns until its slit faces the ties, then it is pressed on, tie after tie
 
@@ -30,7 +30,7 @@ These tips add to the manuals, presented in [The manuals and the guide](/start/m
 
 **Trimming.** Expect to trim: in a roll or a loop one rail is shorter than the other. Keep the offcuts.
 
-**Crossties.** Every Track-A must sit balanced, and the clips well aligned with the rails. The banking decides everything.
+**Crossties.** Every Track-A must sit balanced, and the clips well aligned with the rails. The banking of the crossties makes the banking of the track.
 
 ## Spine
 
@@ -46,13 +46,9 @@ Slide a flexible rod into the hollow of both ends and glue it. A length of 1.75 
 
 ## Chain
 
-**Opening links.** Use a very small flat screwdriver. Fitting the chain, step by step, is in [Assembling and fitting the chain](/legacy/chain).
-
-**The lift is slow.** The knob of the lift unit changes the speed of the chain very little, and the lift stays slow. This is normal.
-
 **Keep the lift together.** When you change layout, leave the lift assembled with its chain and only change the supports under it.
 
-**The chain jams.** Take the lift apart and look for remains in the chain channels. A toothbrush cleans the channel.
+The order of the links, the fitting and how to reopen the chain are in [Assembling and fitting the chain](/legacy/chain). If it jams, see [The chain jams](/drive/lift-hill#the-chain-jams).
 
 ## Catwalks
 

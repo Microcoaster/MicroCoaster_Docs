@@ -40,6 +40,10 @@ In reality, friction turns part of the energy into heat at every metre. The bala
 
 v = √(2·g·h·(1 − p))
 
+Released on a slope, the train therefore climbs a little less high on the other side at each pass.
+
+::assembly energy-swing | The height h turns into speed v, then back again. A line marks each height reached, here with 20 % of the energy lost at each crossing. Time is slowed down
+
 Two rules for the designer come from this. No point of the layout can be higher than the top of the lift, and every high point must be lower than the one before it. A train that just comes back to the foot of the lift has spent in losses exactly the height the lift gave it.
 
 How much lift a layout needs is in [The lift comes first](/layout/design#the-lift-comes-first) and in [Lift V1](/drive/lift-hill).
@@ -110,15 +114,15 @@ A crest reached with almost no speed is where a train stops and rolls back. Keep
 
 ### 5.2 Loops
 
-A loop is a full vertical turn, with the train upside down at the top. Its shape comes down to three points: a gradual entrance and exit, the shape of a teardrop or of an egg turned upside down, and curved track before and after to lead the train in and out.
+A loop is a full vertical turn, with the train upside down at the top. It is shaped like a teardrop rather than a circle: see [The shape](/layout/looping#the-shape).
 
 At the top, gravity points to the centre of the curve. It can do all the turning alone if the train goes at v = √(g·r), where r is the radius at the top. This is the minimum speed. Faster, the train presses on the rails. Slower, it hangs from the wheels under the rails. This is a stall, which asks more of the supports: see [Supports](/layout/design#supports).
 
 This explains the teardrop. A small radius at the top asks for little speed there. A large radius at the bottom keeps the load low where the train is fastest. A round loop of the same height does worse on both counts: the figures are in [6.1 Calculating Forces](/layout/physics#6-1-calculating-forces).
 
-The loop of the page [Building a looping](/layout/looping) is about 31 cm high from the lowest point of the track to the top. Its radius is about 6 cm at the top and about 30 cm in the valleys on each side.
+::assembly loop-shapes | A round loop, then a teardrop of the same height, taken in one run without losses. The longer the line, the greater the force felt. Time is slowed down
 
-The two branches pass side by side: the loop is slightly twisted so that the exit clears the entrance. The parts, the supports and the base are described in [Building a looping](/layout/looping).
+The loop of the page [Building a looping](/layout/looping) is about 31 cm high from the lowest point of the track to the top. Its radius is about 6 cm at the top and about 30 cm in the valleys on each side.
 
 ### 5.3 Corkscrews
 
@@ -154,7 +158,9 @@ Banking tilts the track so that the push of the rails does this work. At the rig
 
 tan(angle) = v²/(r·g)
 
-The train then feels heavier, by 1/cos(angle), and nothing else.
+The force felt is then 1/cos(angle), and it presses the train straight onto the track.
+
+::assembly bank-turn | The same curve at the same speed, flat, then banked. In caramel, the force that pushes the train sideways. In black, the one that presses it onto the track. Time is slowed down
 
 - The right angle depends on the speed. A fast curve needs more banking than a slow one of the same radius.
 - A tighter curve needs more banking at the same speed.

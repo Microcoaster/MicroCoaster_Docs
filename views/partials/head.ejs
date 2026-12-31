@@ -38,6 +38,9 @@
   <%_ if (team) { -%>
   <link rel="stylesheet" href="<%= asset('css/diagrams.css') %>">
   <%_ } -%>
+  <%_ if (locals.page && page.html && page.html.includes('data-plan')) { -%>
+  <link rel="stylesheet" href="<%= asset('css/plan.css') %>">
+  <%_ } -%>
   <link rel="stylesheet" href="<%= asset('css/rail.css') %>">
   <link rel="icon" href="/img/emblem-64.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/img/emblem-192.png">

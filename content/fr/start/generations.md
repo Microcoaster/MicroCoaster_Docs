@@ -6,7 +6,7 @@ forum: entraide
 updated: 2026-12-31
 ---
 
-MicroCoaster a sorti ses montagnes russes en trois générations. Un guide écrit pour l'une ne s'applique pas aux autres, et chacune a sa propre voie.
+Les montagnes russes MicroCoaster existent en trois générations. Un guide écrit pour l'une ne s'applique pas aux autres, et chacune a sa propre voie.
 
 | | Founders Edition | Legacy Series | Zephyr |
 | --- | --- | --- | --- |
@@ -38,11 +38,11 @@ Fiches : [Collectors Edition](part:collector-edition) et [Collectors Edition wit
 
 ## Legacy Series
 
-La deuxième génération, présentée en mars 2025. Elle utilise le système V-Track à environ 1:78, avec un écartement de voie de 18,42 mm, entre H0 et S. Le train est moulé par injection. Si la page de sommaire de votre manuel indique « V-Track-System ~1:78 », vous avez un kit Legacy.
+La deuxième génération, présentée en mars 2025. Elle utilise le système V-Track à environ 1:78, entre H0 et S, avec un écartement de voie de 18,42 mm. Le train est moulé par injection. Si la page de sommaire de votre manuel indique « V-Track-System ~1:78 », vous avez un kit Legacy.
 
 Aller aux [kits Legacy Series](/legacy/kits) ou directement au [manuel de montage](/legacy/manual).
 
-::gallery kit-legacy-kit 1,2,3
+::gallery kit-legacy-kit 5,3
 
 Le Legacy Kit, le troisième des quatre kits de la série, entre le Starter Kit et le Legacy Plus Kit.
 

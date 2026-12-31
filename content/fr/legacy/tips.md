@@ -10,7 +10,7 @@ Ces conseils complètent les manuels, présentés dans [Les manuels et le guide]
 
 ## Supports et joints
 
-**Un joint est trop serré.** Les joints serrent fort, et c'est voulu, car les rails mettent toute la structure sous tension, et ils s'assouplissent à l'usage. Servez-vous de l'outil métallique du kit comme d'un levier et tournez le support pour le mettre en place. Un léger coup de papier de verre fonctionne aussi.
+**Un joint est trop serré.** Les joints serrent fort, et c'est voulu : les rails mettent toute la structure sous tension. Ils s'assouplissent à l'usage. Servez-vous de l'outil métallique du kit comme d'un levier et tournez le support pour le mettre en place. Un léger coup de papier de verre fonctionne aussi.
 
 **Un joint est trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle. Si un raccord ne tient vraiment pas, [ouvrez un ticket](/help/support).
 
@@ -20,9 +20,9 @@ Ces conseils complètent les manuels, présentés dans [Les manuels et le guide]
 
 ## Rails
 
-**Les enfoncer.** Il faut beaucoup forcer avec les pouces. Un sèche-cheveux aide, sans surchauffer.
+**Avant d'appuyer.** Étendez le rail le long du circuit, puis tournez-le pour que sa fente soit bien en face des traverses. Un rail laissé un moment au soleil est plus facile à travailler.
 
-**Avant d'appuyer.** Étendez le rail le long du circuit, puis tournez-le pour que sa fente soit le plus droit possible face aux traverses. Un rail laissé un moment au soleil est plus facile à travailler.
+**Les enfoncer.** Il faut beaucoup forcer avec les pouces. Un sèche-cheveux aide, sans surchauffer.
 
 ::assembly rail-press | Le rail tourne jusqu'à présenter sa fente aux traverses, puis se presse, traverse après traverse
 
@@ -30,7 +30,7 @@ Ces conseils complètent les manuels, présentés dans [Les manuels et le guide]
 
 **Recouper.** Attendez-vous à recouper : dans un tonneau ou un looping, un rail est plus court que l'autre. Gardez les chutes.
 
-**Les traverses.** Chaque Track-A doit être posée bien équilibrée, et les clips bien alignés avec les rails. L'inclinaison décide de tout.
+**Les traverses.** Chaque Track-A doit être posée bien équilibrée, et les clips bien alignés avec les rails. L'inclinaison des traverses fait celle de la voie.
 
 ## Spine
 
@@ -46,13 +46,9 @@ Glissez une tige souple dans le creux des deux extrémités et collez-la. Un mor
 
 ## Chaîne
 
-**Ouvrir les maillons.** Utilisez un très petit tournevis plat. La pose de la chaîne, étape par étape, est dans [Monter et poser la chaîne](/legacy/chain).
-
-**Le lift est lent.** Le bouton du bloc du lift change très peu la vitesse de la chaîne, et le lift reste lent. C'est normal.
-
 **Gardez le lift assemblé.** Quand vous changez de circuit, laissez le lift assemblé avec sa chaîne et changez seulement les supports en dessous.
 
-**La chaîne se bloque.** Démontez le lift et cherchez des résidus dans les rainures de la chaîne. Une brosse à dents permet de nettoyer la rainure.
+L'ordre des maillons, la pose et la façon de rouvrir la chaîne sont dans [Monter et poser la chaîne](/legacy/chain). Si elle se bloque, voyez [La chaîne se bloque](/drive/lift-hill#la-chaine-se-bloque).
 
 ## Passerelles
 

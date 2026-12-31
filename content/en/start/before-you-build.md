@@ -8,7 +8,7 @@ photo: workshop
 
 ## Time
 
-To rebuild a Founders Edition you have already built once, count six to eight hours. A first build can take a week, a few hours at a time. Count about thirty minutes to assemble one train.
+To rebuild a Founders Edition you have already built once, allow six to eight hours. A first build can take a week, a few hours at a time. Allow about thirty minutes to assemble one train.
 
 ## Space
 
@@ -28,7 +28,7 @@ Worth having next to you:
 
 - a very small flat screwdriver, the kind used for glasses, to open chain links;
 - hobby tweezers for the train;
-- super glue for the fences of the catwalks. It is not in the box. One drop of about 1 mm per fence post is enough;
+- super glue for the fences of the [catwalks](/legacy/tips#catwalks). It is not in the box;
 - fine sandpaper for a joint that is too tight;
 - electrical tape for a joint that is too loose;
 - a hair dryer, used gently, to soften a rail that resists.
@@ -51,7 +51,7 @@ Sort them before you start. The lift segments take the M2x4. With M2x5 instead, 
 
 ## Power
 
-The lift unit runs on one 18650 lithium cell, 3.7 V. The cell is not included, and it is charged apart, in a charger. The USB-C socket of the lift unit does not charge it and is not a way to run the lift. The Starter Kit Lite has a hand-cranked lift and takes no cell. See [The lift's cell](/drive/lift-hill#the-cell). The cell and the controls are shown in [The lift unit](/legacy/basics#the-lift-unit).
+The lift unit runs on one 18650 lithium cell, 3.7 V. The cell is not included, and it is charged separately, in a charger. The Starter Kit Lite has a hand-cranked lift and takes no cell. See [The lift's cell](/drive/lift-hill#the-cell). The cell and the controls are shown in [The lift unit](/legacy/basics#the-lift-unit).
 
 ## While you build
 

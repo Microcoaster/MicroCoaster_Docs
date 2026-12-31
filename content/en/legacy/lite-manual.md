@@ -9,9 +9,9 @@ toc: 2
 
 ::scene lite 1 roule | The finished layout
 
-The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an extension sold separately.
+The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
-The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
+The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (reference 150325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
 
 ::assembly lite-build | The whole build of the Starter Kit Lite, in the order of the chapters, then a lap of the train
 
@@ -169,7 +169,7 @@ Start at the entry of the unit, come back to it, and cut the rail to length ther
 
 ## 7. Chain assembly & installation
 
-The order of the links is on the page [Assembling and fitting the chain](/legacy/chain#the-order-of-the-links), and the fitting with the crank in [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank). The box holds a few more than needed: see [How many links](/legacy/chain#how-many-links).
+The order of the links is on the page [Assembling and fitting the chain](/legacy/chain#the-order-of-the-links), and the fitting with the crank in [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank). The box holds spare links: see [How many links](/legacy/chain#how-many-links).
 
 ::kitstep lite 7
 
@@ -187,7 +187,7 @@ Once this layout runs, every part can be used for a layout of your own. See [Des
 
 ## 9. Parts index
 
-Every part of the build, with its quantity and the chapters that use it. Extensions are counted apart.
+Every part of the build, with its quantity and the chapters that use it. Expansions are counted separately.
 
 ::kitindex lite
 

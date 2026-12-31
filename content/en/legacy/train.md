@@ -7,7 +7,7 @@ photo: legacytrain
 updated: 2026-12-31
 ---
 
-This page is the reference for the train: what it is, how it is built from the wheels up, how to care for it, and what to do when something is wrong. The train is the same in every kit of the Legacy Series: this page applies to the Legacy Kit, the Starter Kit and the Starter Kit Lite.
+This page is the reference for the train: what it is, how it is built from the wheels up, how to care for it, and what to do when something is wrong. The train is the same in every kit of the Legacy Series.
 
 ## What it is
 
@@ -35,13 +35,11 @@ A wheel assembly carries six wheels, in two sizes. Each has its own job on the r
 | Side wheel, the small one | 2 | 8 | about 5 mm | It rolls against the side of the rail and guides the train through curves |
 | Up-stop wheel, the small one | 2 | 8 | about 5 mm | It rolls under the rail and holds the train in inversions |
 
-The train therefore has 8 large wheels and 16 small ones, 24 wheels in all. The fourth assembly is the one of the front chassis.
-
 The wheels are made of a low-friction material, polished stainless steel, to keep resistance low.
 
 ## How it is sold
 
-The train exists in two forms: assembled, or as spare parts with a build guide. Count about thirty minutes to assemble one train. A screwdriver is included.
+The train exists in two forms: assembled, or as spare parts with a build guide. Allow about thirty minutes to assemble one train. A screwdriver is included.
 
 ::prices legacy-python-coach
 
@@ -49,7 +47,7 @@ Prices in euros. The display track in the photos is not included.
 
 Page: [Python coach](part:legacy-python-coach).
 
-In the kits, the train came with three coaches as standard, two more as an add-on, and assembled as an add-on too: see [Kits](/legacy/kits).
+In the kits, the train came with three coaches as standard, two more as an option, and assembled as an option too: see [Kits](/legacy/kits).
 
 ## What it looks like
 
@@ -128,8 +126,6 @@ The three chassis are not identical. Sort the parts before you start.
 2. Push the ball of the second coach into the clip of the first.
 3. Push the ball of the third coach into the clip of the second.
 
-The coupling between two coaches is therefore a ball held in a clip. This joint is flexible and secure.
-
 ### Step 7: the seats
 
 ::assembly train-seats | The lap bar onto the tower, the tower onto the seat, then the seat into the body
@@ -168,7 +164,7 @@ On the Starter Kit and the Legacy Kit, the train goes onto the track at the Trac
 
 ::gallery kit-legacy-kit 6 | The train at the foot of the lift, picked up by the chain
 
-If the train does not finish the run, go to [Troubleshooting](/help/troubleshooting).
+If the train does not finish the lap, go to [Troubleshooting](/help/troubleshooting).
 
 ## Care
 
@@ -213,4 +209,4 @@ The wheels are CNC-machined stainless steel and the shop does not sell them sing
 
 More cases on the [Troubleshooting](/help/troubleshooting) page.
 
-The chain goes on before the first run: [Assembling and fitting the chain](/legacy/chain). The assemblies of the layout are in [System fundamentals](/legacy/basics). Going further: [The manuals and the guide](/start/manuals) gives the reading order, the [Glossary](/start/glossary) defines the words and the [General index](/start/index) leads to each subject.
+The chain goes on before the first run: [Assembling and fitting the chain](/legacy/chain). The assemblies of the layout are in [System fundamentals](/legacy/basics).

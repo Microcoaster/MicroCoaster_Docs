@@ -23,7 +23,7 @@ Comptez vos pièces avec l'[index](/legacy/starter-manual#9-index-des-pieces) et
 
 ## 1. Les bases
 
-Boulonner deux joints, planter un support, accrocher deux plateformes : ces gestes sont les mêmes dans tous les kits. Ils sont montrés une fois pour toutes dans [Les bases du système](/legacy/basics).
+Boulonner deux joints, planter un support, accrocher deux plateformes : ces gestes sont les mêmes dans tous les kits. Ils sont montrés dans [Les bases du système](/legacy/basics).
 
 Prévoyez un accu 18650 pour [le bloc du lift](/legacy/basics#le-bloc-du-lift) : il n'est pas fourni. Les lettres des vues, de A à D, sont les [longueurs de support](/legacy/basics#les-cinq-longueurs-de-supports).
 
@@ -105,7 +105,7 @@ Emboîtez la [Platform-D](part:legacy-platform-d) dans le côté de la Platform-
 
 ### 3.1 Pieds de la branche
 
-Glissez le Feet-C, le plus long, et un Feet-A dans la base, chacun avec son Fundament. Plantez un Support-A dans la plateforme.
+Glissez le Feet-C, le plus long du kit, et un Feet-A dans la base, chacun avec son Fundament. Plantez un Support-A dans la plateforme.
 
 ::kitstep starter 3 12
 

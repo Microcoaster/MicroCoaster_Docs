@@ -40,6 +40,10 @@ En réalité, le frottement change une partie de l'énergie en chaleur à chaque
 
 v = √(2·g·h·(1 − p))
 
+Lâché sur une pente, le train remonte donc en face un peu moins haut à chaque passage.
+
+::assembly energy-swing | La hauteur h se change en vitesse v, puis l'inverse. Un trait marque chaque hauteur atteinte, avec ici 20 % d'énergie perdus par traversée. Le temps est ralenti
+
 Deux règles en sortent pour celui qui dessine un circuit. Aucun point du circuit ne peut être plus haut que le sommet du lift, et chaque point haut doit être plus bas que le précédent. Un train qui revient tout juste au pied du lift a dépensé en pertes exactement la hauteur que le lift lui a donnée.
 
 Ce qu'il faut de lift se lit dans [Le lift d'abord](/layout/design#le-lift-d-abord) et dans [Lift V1](/drive/lift-hill).
@@ -110,15 +114,15 @@ Un sommet atteint presque sans vitesse est l'endroit où un train s'arrête et r
 
 ### 5.2 Loopings
 
-Un looping est un tour vertical complet, avec le train la tête en bas au sommet. Sa forme tient en trois points : une entrée et une sortie progressives, la forme d'une goutte ou d'un œuf retourné, et de la voie courbe avant et après pour amener le train et le ramener.
+Un looping est un tour vertical complet, avec le train la tête en bas au sommet. Il a la forme d'une goutte plutôt que d'un cercle : voir [La forme](/layout/looping#la-forme).
 
 Au sommet, la gravité pointe vers le centre de la courbe. Elle peut faire tout le virage seule si le train passe à v = √(g·r), où r est le rayon au sommet. C'est la vitesse minimale. Plus vite, le train appuie sur les rails. Moins vite, il est suspendu aux roues qui passent sous les rails. C'est un stall, qui demande plus aux supports : voir [Les supports](/layout/design#les-supports).
 
 Cela explique la goutte. Un petit rayon au sommet demande peu de vitesse à cet endroit. Un grand rayon en bas garde la charge basse là où le train est le plus rapide. Un looping rond de même hauteur fait moins bien sur les deux points : les chiffres sont dans [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces).
 
-Le looping de la page [Construire un looping](/layout/looping) fait environ 31 cm de haut, du point le plus bas de la voie au sommet. Son rayon est d'environ 6 cm au sommet et d'environ 30 cm dans les creux de chaque côté.
+::assembly loop-shapes | Un looping rond, puis une goutte de même hauteur, pris du même élan et sans pertes. Plus le trait est long, plus la force ressentie est grande. Le temps est ralenti
 
-Les deux branches passent côte à côte : le looping est légèrement vrillé pour que la sortie évite l'entrée. Les pièces, les supports et la base sont décrits dans [Construire un looping](/layout/looping).
+Le looping de la page [Construire un looping](/layout/looping) fait environ 31 cm de haut, du point le plus bas de la voie au sommet. Son rayon est d'environ 6 cm au sommet et d'environ 30 cm dans les creux de chaque côté.
 
 ### 5.3 Corkscrews
 
@@ -154,7 +158,9 @@ L'inclinaison penche la voie pour que la poussée des rails fasse ce travail. Au
 
 tan(angle) = v²/(r·g)
 
-Le train se sent alors plus lourd, de 1/cos(angle), et rien d'autre.
+La force ressentie vaut alors 1/cos(angle), et elle plaque le train tout droit sur la voie.
+
+::assembly bank-turn | Le même virage à la même vitesse, à plat puis incliné. En caramel, la force qui pousse le train sur le côté. En noir, celle qui le plaque sur la voie. Le temps est ralenti
 
 - Le bon angle dépend de la vitesse. Une courbe rapide demande plus d'inclinaison qu'une courbe lente de même rayon.
 - Une courbe plus serrée demande plus d'inclinaison à la même vitesse.

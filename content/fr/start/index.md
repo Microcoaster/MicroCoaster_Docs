@@ -6,11 +6,11 @@ forum: entraide
 updated: 2026-12-31
 ---
 
-Cet index range les sujets et les pièces par ordre alphabétique. Chaque ligne mène à la page de référence du sujet, à la section qui le traite. Pour une définition courte, passez par le [Glossaire](/start/glossary). Pour l'ordre de lecture, partez de [Les manuels et le guide](/start/manuals).
+Cet index range les sujets et les pièces par ordre alphabétique. Chaque ligne mène à la section qui traite le sujet. Pour une définition courte, passez par le [Glossaire](/start/glossary). Pour l'ordre de lecture, partez de [Les manuels et le guide](/start/manuals).
 
 ## Sujets
 
-Chaque sujet ouvre la section qui l'explique. Le nom de la page est écrit à côté.
+Le nom de la page est écrit à côté de chaque sujet.
 
 - [Accu 18650](/drive/lift-hill#l-accu) Lift V1
 - [Acheter en toute sécurité](/legacy/kits#acheter-en-toute-securite) Les kits Legacy Series
@@ -24,7 +24,7 @@ Chaque sujet ouvre la section qui l'explique. Le nom de la page est écrit à c�
 - [Base](/legacy/basics#la-liaison-des-plateformes) Les bases du système
 - [Bloc du lift](/legacy/basics#le-bloc-du-lift) Les bases du système
 - [Boulon et écrou](/legacy/basics#joint-a-sur-joint-a) Les bases du système
-- [Bouton de vitesse](/legacy/basics#le-bloc-du-lift) Les bases du système
+- [Bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) Lift V1
 - [Caisse de wagon](/legacy/train#etape-8-le-capot-avant-et-les-caisses) Le train Legacy
 - [Calcul des forces, exemples chiffrés](/layout/physics#6-1-calculer-les-forces) La physique d'un coaster
 - [Capot avant](/legacy/train#etape-8-le-capot-avant-et-les-caisses) Le train Legacy
@@ -34,6 +34,7 @@ Chaque sujet ouvre la section qui l'explique. Le nom de la page est écrit à c�
 - [Chaîne, ordre des maillons](/legacy/chain#l-ordre-des-maillons) Monter et poser la chaîne
 - [Chaîne, pose en sept étapes](/legacy/chain#poser-la-chaine) Monter et poser la chaîne
 - [Chaîne, rouvrir un maillon](/legacy/chain#rouvrir-la-chaine-ou-la-garder-montee) Monter et poser la chaîne
+- [Chaîne, sens de montage](/legacy/chain#le-sens-de-la-chaine) Monter et poser la chaîne
 - [Chapitre](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
 - [Châssis avant](/legacy/train#etape-2-le-chassis-avant) Le train Legacy
 - [Châssis de wagon](/legacy/train#etapes-3-a-5-les-trois-chassis-de-wagon) Le train Legacy
@@ -52,7 +53,6 @@ Chaque sujet ouvre la section qui l'explique. Le nom de la page est écrit à c�
 - [Dépannage](/help/troubleshooting)
 - [Dépendances entre les sujets](/start/manuals#ce-qui-depend-de-quoi) Les manuels et le guide
 - [Descentes et bosses](/layout/physics#5-1-descentes-et-bosses) La physique d'un coaster
-- [Manuels et guide](/start/manuals#les-quatre-documents) Les manuels et le guide
 - [Élément](/layout/physics#l-art-de-la-mise-en-forme) La physique d'un coaster
 - [Embase](/legacy/basics#track-b-et-track-c) Les bases du système
 - [Emplacement](/legacy/basics#feet-a-sur-platform-a) Les bases du système
@@ -110,6 +110,7 @@ Chaque sujet ouvre la section qui l'explique. Le nom de la page est écrit à c�
 - [Manuel du Legacy Kit](/legacy/manual)
 - [Manuel du Starter Kit](/legacy/starter-manual)
 - [Manuel du Starter Kit Lite](/legacy/lite-manual)
+- [Manuels et guide](/start/manuals#les-quatre-documents) Les manuels et le guide
 - [Mise en forme de la voie, les gestes](/layout/design#mettre-la-voie-en-forme) Concevoir un circuit
 - [Mise en forme de la voie, l'aspect](/layout/physics#l-art-de-la-mise-en-forme) La physique d'un coaster
 - [Noms des pièces d'une gamme à l'autre](/legacy/parts#une-piece-trois-noms) Les pièces de la Legacy Series

@@ -4,7 +4,7 @@ nav: Overview
 description: The next generation of MicroCoaster, in H0, built on mini bricks with The Atom Brick. Its train, its track and the first model announced.
 forum: zephyr
 status: dev
-photo: cat:zephyr-train-hero
+photo: cat:zephyr-train-profile
 updated: 2026-12-31
 ---
 

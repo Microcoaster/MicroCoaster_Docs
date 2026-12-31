@@ -6,11 +6,11 @@ forum: entraide
 updated: 2026-12-31
 ---
 
-This index lists subjects and parts in alphabetical order. Each line leads to the reference page of the subject, at the section that covers it. For a short definition, go through the [Glossary](/start/glossary). For the reading order, start from [The manuals and the guide](/start/manuals).
+This index lists subjects and parts in alphabetical order. Each line leads to the section that covers the subject. For a short definition, go through the [Glossary](/start/glossary). For the reading order, start from [The manuals and the guide](/start/manuals).
 
 ## Subjects
 
-Each subject opens the section that explains it. The name of the page is written next to it.
+The name of the page is written next to each subject.
 
 - [18650 cell](/drive/lift-hill#the-cell) Lift V1
 - [Airtime](/layout/physics#g-forces) Coaster physics
@@ -38,6 +38,7 @@ Each subject opens the section that explains it. The name of the page is written
 - [Chain, number of links](/legacy/chain#how-many-links) Assembling and fitting the chain
 - [Chain, order of the links](/legacy/chain#the-order-of-the-links) Assembling and fitting the chain
 - [Chain, reopening a link](/legacy/chain#reopening-the-chain-or-keeping-it-fitted) Assembling and fitting the chain
+- [Chain, which way round](/legacy/chain#which-way-round-the-chain-goes) Assembling and fitting the chain
 - [Chapter](/start/manuals#reading-a-manual-page) The manuals and the guide
 - [Coach](/legacy/train#what-it-is) The Legacy train
 - [Coach body](/legacy/train#step-8-the-front-cover-and-the-bodies) The Legacy train
@@ -107,8 +108,8 @@ Each subject opens the section that explains it. The name of the page is written
 - [Loops, the physics](/layout/physics#5-2-loops) Coaster physics
 - [M2x4 and M2x5 fasteners](/start/before-you-build#fasteners) Before you build
 - [Manual](/start/manuals#the-four-documents) The manuals and the guide
-- [Mount](/legacy/basics#track-b-and-track-c) System fundamentals
 - [Manuals and guide](/start/manuals#the-four-documents) The manuals and the guide
+- [Mount](/legacy/basics#track-b-and-track-c) System fundamentals
 - [Ordering a part](/legacy/parts#ordering) Legacy Series parts
 - [Part names across the ranges](/legacy/parts#one-part-three-names) Legacy Series parts
 - [Parts index, Legacy Kit](/legacy/manual#16-parts-index) Legacy Kit manual
@@ -134,7 +135,7 @@ Each subject opens the section that explains it. The name of the page is written
 - [Shaping the track, the handling](/layout/design#shaping-the-track) Designing a layout
 - [Sheet](/legacy/parts) Legacy Series parts
 - [Socket](/legacy/basics#feet-a-to-platform-a) System fundamentals
-- [Speed control](/legacy/basics#the-lift-unit) System fundamentals
+- [Speed control](/drive/lift-hill#the-speed-control) Lift V1
 - [Speed of the layout](/layout/design#speed) Designing a layout
 - [Spine](/legacy/manual#8-track-spine-connection) Legacy Kit manual
 - [Spine clip](/legacy/basics#track-b-and-track-c) System fundamentals

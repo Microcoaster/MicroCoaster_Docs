@@ -11,7 +11,7 @@ toc: 2
 
 La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
-Le montage du [Legacy Kit](part:kit-legacy-kit) (dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
+Le montage du [Legacy Kit](part:kit-legacy-kit) (référence 140325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
 
 [Télécharger le manuel d'origine (PDF, 27 Mo)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
 
@@ -23,7 +23,7 @@ Comptez vos pièces avec l'[index](/legacy/manual#16-index-des-pieces) et lisez 
 
 ## 1. Les bases
 
-Boulonner deux joints, planter un support, accrocher deux plateformes : ces gestes sont les mêmes dans tous les kits. Ils sont montrés une fois pour toutes dans [Les bases du système](/legacy/basics).
+Boulonner deux joints, planter un support, accrocher deux plateformes : ces gestes sont les mêmes dans tous les kits. Ils sont montrés dans [Les bases du système](/legacy/basics).
 
 Prévoyez un accu 18650 pour [le bloc du lift](/legacy/basics#le-bloc-du-lift) : il n'est pas fourni. Les lettres des vues, de A à E, sont les [longueurs de support](/legacy/basics#les-cinq-longueurs-de-supports).
 
@@ -51,7 +51,7 @@ Le sommet se monte dans cet ordre : un coude de deux Joint-A, le Support-A, le [
 
 ::scene legacy 4 sans | Le sommet du chevalet, pièces écartées : coude, Support-A, Joint-D, coude
 
-Chaque jonction du lift se visse avec quatre vis M2x4, deux de chaque côté. Les M2x5, plus longues, servent aux passerelles.
+Chaque jonction du lift se visse avec quatre vis M2x4, deux de chaque côté. Les M2x5, plus longues, servent aux passerelles et au châssis avant du train.
 
 ::scene legacy 5 sans | Deux vis M2x4 devant leurs trous, entre le Lift-Segment-A et le bloc du lift
 
@@ -303,7 +303,7 @@ Posez la passerelle sur ses consoles et vissez-la par-dessous, avec deux vis M2x
 
 ::assembly walk-set | Les deux consoles vissées sur le côté du segment, puis la passerelle posée et vissée par-dessous
 
-::gallery kit-legacy-kit 7,8 | La zone de freinage avec sa passerelle, le train arrêté dessus
+::gallery kit-legacy-kit 8 | La zone de freinage avec sa passerelle, le train arrêté dessus
 
 ## 12. Installer les rails
 

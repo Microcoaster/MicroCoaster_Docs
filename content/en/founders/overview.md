@@ -4,13 +4,13 @@ nav: Overview and parts
 description: The first generation of MicroCoaster. What makes it different from the Legacy Series, the parts you can still order, and assembly advice.
 forum: founders
 status: legacy
-photo: cat:founders-kit-photo-8
+photo: cat:founders-kit-photo-1
 updated: 2026-12-31
 ---
 
 The Founders Edition is the first MicroCoaster, sold to the first customers. It is no longer produced. Its owners are still supported with spare parts.
 
-::gallery founders-kit 1,7
+::gallery founders-kit 2,4
 
 Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a voucher) in May 2023, then at €1,200 in 2024. It was limited to 100 units. 80 orders were shipped, over six months in 2023. The train was printed in yellow or grey. Its history is on the sheet of the [MicroCoaster Founders Edition](part:founders-kit). The train was also sold on its own: [Coasters: Maveriq train](part:founders-train-maveriq).
 
@@ -39,7 +39,7 @@ Prices in euros. The shop for Founders parts is not open all the time. Each part
 
 ::grid founders support,joint,platform,foot,base
 
-The Founders Joint-F is practically the same part as the Legacy Joint-E. The Legacy shop lists its counterpart as Joint-E. In its own layouts, the team uses 70 % of Joint-B and 30 % of Joint-F (Joint-E in the Legacy Series).
+The Founders Joint-F is practically the same part as the Legacy Joint-E. In its own layouts, the team uses 70 % of Joint-B and 30 % of Joint-F.
 
 :::warning Drawing and 3D view do not always match
 For Joint-D, Joint-E, Platform-D and Platform-E, the 3D view of the Founders shop shows the Legacy part of the same letter, which is a different part. Rely on the line drawing, which the sheets follow.

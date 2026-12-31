@@ -3860,7 +3860,7 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Bracket that carries a catwalk. The Legacy Kit has 2, for the brake-run catwalk. The lift catwalk, an extension sold separately, takes 7 on a lift of two straight segments.",
+    "en": "Bracket that carries a catwalk. The Legacy Kit has 2, for the brake-run catwalk. The lift catwalk, an expansion sold separately, takes 7 on a lift of two straight segments.",
     "fr": "Console qui porte une passerelle. Le Legacy Kit en a 2, pour la passerelle de freinage. La passerelle du lift, extension vendue à part, en prend 7 sur un lift de deux segments droits."
    },
    "place": {
@@ -4062,7 +4062,7 @@
      "fr": "Chaque pièce du montage, avec sa quantité, est dans l'index des pièces du manuel du Starter Kit."
     },
     {
-     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged apart, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
+     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged separately, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
      "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift est prévue pour le moteur seulement : elle ne charge pas l'accu et, en pratique, elle ne fonctionne pas vraiment."
     }
    ],
@@ -4384,11 +4384,11 @@
      "fr": "Le kit contient 4000 mm de voie en tout, dont 500 mm dans le lift et 160 mm dans la zone de freinage. Environ 3,5 m se mettent en forme librement."
     },
     {
-     "en": "The lift catwalk is not in the box. It is an extension sold separately, the Catwalk for Lift-Hill.",
+     "en": "The lift catwalk is not in the box. It is an expansion sold separately, the Catwalk for Lift-Hill.",
      "fr": "La passerelle du lift n'est pas dans la boîte. C'est une extension vendue à part, la Catwalk for Lift-Hill."
     },
     {
-     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged apart, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
+     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged separately, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
      "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift est prévue pour le moteur seulement : elle ne charge pas l'accu et, en pratique, elle ne fonctionne pas vraiment."
     }
    ],

@@ -45,7 +45,7 @@ La structure porte la voie. Les manuels la montent en entier avant de poser la v
 | **Œil** (eye) | Le trou d'un joint que traverse le boulon. | [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a) |
 | **Pied** (foot) | La pièce Feet-A, Feet-B, Feet-C ou Feet-D : un bras accroché au côté d'une plateforme. Son bout rond porte un support à l'écart de la ligne de plateformes. Leur longueur les distingue, et le Feet-A est le plus court. | [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a) |
 | **Plateforme** (platform) | Une plaque posée sur la table, avec un anneau à un bout et un disque à l'autre. Le disque d'une plateforme descend dans l'anneau de la suivante. | [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes) |
-| **Platform-D et Platform-E** (Platform-D and Platform-E) | Les deux petites pièces d'extrémité de la base, La Platform-D a un disque fermé et la Platform-E un anneau. La Founders Edition emploie les lettres inverses. | [La base](/legacy/parts#la-base) |
+| **Platform-D et Platform-E** (Platform-D and Platform-E) | Les deux petites pièces d'extrémité de la base. La Platform-D a un disque fermé et la Platform-E un anneau. La Founders Edition emploie les lettres inverses. | [La base](/legacy/parts#la-base) |
 | **Structure** | Ce qui porte la voie : la base, les supports avec leurs joints, et le lift. | [Ce qui dépend de quoi](/start/manuals#ce-qui-depend-de-quoi) |
 | **Support** | Un tube rond. Les supports font les jambes et les entretoises de la structure. Ils existent en cinq longueurs, du Support-A (23 mm) au Support-E (156 mm). | [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports) |
 | **Tenon** (plug) | La partie d'un joint qui entre dans le bout d'un support. | [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a) |
@@ -58,8 +58,8 @@ Le lift est la montée du circuit. Le montage d'un kit part de son bloc.
 | Terme | Définition | Page de référence |
 |---|---|---|
 | **Accu 18650** (18650 cell) | L'accu lithium du bloc du lift. Il n'est pas fourni. Prenez 2000 mAh ou plus. | [L'accu du lift](/drive/lift-hill#l-accu) |
-| **Bloc du lift** (lift unit) | Le boîtier motorisé qui entraîne la chaîne du lift. Il porte l'accu, le bouton de vitesse et l'interrupteur. Sa prise USB-C ne charge pas l'accu et n'est pas un moyen de faire tourner le lift. | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
-| **Bouton de vitesse** (speed control) | Le bouton rotatif du bloc du lift. Il est marqué « Speed-Controll », et les planches de la chaîne l'appellent le potentiomètre. Le tourner ne change pas grand-chose à l'œil : le lift reste lent. | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
+| **Bloc du lift** (lift unit) | Le boîtier motorisé qui entraîne la chaîne du lift. Il porte l'accu, le bouton de vitesse et l'interrupteur. Celui du Starter Kit Lite n'a pas de moteur : il se tourne à la manivelle. | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
+| **Bouton de vitesse** (speed control) | Le bouton rotatif du bloc du lift. Il est marqué « Speed-Controll », et les planches de la chaîne l'appellent le potentiomètre. | [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) |
 | **Chaîne** (chain) | La boucle de maillons qui circule dans le lift et monte le train. Elle n'a pas de tendeur. | [Monter et poser la chaîne](/legacy/chain) |
 | **Crête** (crest) | Le haut du lift, où le train est lâché. Elle est faite de Lift-Segment-C. | [Fonctionnement](/drive/lift-hill#fonctionnement) |
 | **Lift** | La montée du circuit. Une chaîne y accroche le train et l'emmène jusqu'en haut. | [Fonctionnement](/drive/lift-hill#fonctionnement) |
@@ -119,7 +119,7 @@ Les noms de figures restent en anglais. Les manuels montent les figures, et la p
 |---|---|---|
 | **Airtime** | La sensation d'apesanteur des g négatifs, où le passager flotte un instant au-dessus de son siège. | [Les forces g](/layout/physics#les-forces-g) |
 | **Corkscrew** | Une inversion où la voie s'enroule comme un ressort couché sur le côté. Elle est montée au chapitre 4 du manuel du Legacy Kit et au chapitre 3 du manuel du Starter Kit. | [5.3 Corkscrews](/layout/physics#5-3-corkscrews) |
-| **Élément** (element) | Une partie du circuit qui porte un nom, comme l'Immelmann, le corkscrew, l'hélice à plat ou le looping. Ce glossaire dit aussi figure. | [L'art de la mise en forme](/layout/physics#l-art-de-la-mise-en-forme) |
+| **Élément** (element) | Une partie du circuit qui porte un nom, comme l'Immelmann, le corkscrew, l'hélice à plat ou le looping. On dit aussi figure. | [L'art de la mise en forme](/layout/physics#l-art-de-la-mise-en-forme) |
 | **Énergie cinétique** (kinetic energy) | L'énergie du mouvement, proportionnelle à la masse et au carré de la vitesse. | [L'énergie](/layout/physics#l-energie) |
 | **Énergie potentielle** (potential energy) | L'énergie due à la hauteur du train, proportionnelle à sa masse et à sa hauteur. | [L'énergie](/layout/physics#l-energie) |
 | **Force centripète** (centripetal force) | La force qui pointe vers le centre d'une courbe et garde le train sur sa trajectoire. | [Les forces](/layout/physics#les-forces) |
@@ -141,7 +141,7 @@ Les planches et la boutique n'emploient pas toujours le mot retenu sur ce site. 
 | Ce que vous lisez | Sur ce site | Où c'est expliqué |
 |---|---|---|
 | « Required Components » | les pièces à prendre | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
-| « potentiometer », sur les planches de la chaîne | bouton de vitesse, le bouton « Speed-Controll » du bloc du lift | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
+| « potentiometer », sur les planches de la chaîne | bouton de vitesse, le bouton « Speed-Controll » du bloc du lift | [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) |
 | « engine », sur les planches de la chaîne | le moteur du bloc du lift | [Poser la chaîne](/legacy/chain#poser-la-chaine) |
 | « LiPo-18650 » | accu 18650 | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
 | « Lift-Unit-2 » | bloc du lift | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |

@@ -8,6 +8,10 @@ updated: 2026-12-31
 
 Montez d'abord le circuit du manuel. Il vous apprend comment les rails prennent forme et combien de vitesse coûte chaque élément. Puis démontez-le et dessinez le vôtre. Les manuels sont présentés dans [Les manuels et le guide](/start/manuals). Les notions derrière ces conseils, forces, énergie et frottement, sont dans [La physique d'un coaster](/layout/physics).
 
+Voici le circuit du Legacy Kit, vu de l'avant du train.
+
+::assembly on-ride | Un tour complet : le lift, la descente, l'Immelmann, le corkscrew, l'hélice, la zone de freinage et la courbe finale
+
 ## Combien de voie
 
 Un Legacy Kit compte 4000 mm de voie, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage. Il reste environ 3500 mm à mettre en forme librement.
@@ -16,7 +20,7 @@ Un Legacy Kit compte 4000 mm de voie, dont 500 mm vont dans le lift et 160 mm da
 
 - Le circuit du manuel occupe 150 × 65 cm pour le Legacy Kit et 80 × 30 cm pour le Starter Kit.
 - Une table de 66 × 122 cm (26 × 48 in) est trop courte pour le circuit du manuel du Legacy Kit.
-- Pour un circuit compact avec des éléments imbriqués, de 1 m x 0,5 m à 1,5 m x 0,5 m suffisent avec un peu d'expérience.
+- Pour un circuit compact avec des éléments imbriqués, une surface de 1 × 0,5 m à 1,5 × 0,5 m suffit avec un peu d'expérience.
 - En hauteur, à l'échelle 1:78, un vrai coaster de 300 ft de haut mesurerait 117 cm.
 
 ## Le lift d'abord
@@ -39,7 +43,7 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 ## Mettre la voie en forme
 
 - Tenez le rail dans la direction où il doit se raccorder, et laissez-le se vriller tout seul. C'est avant tout de la pratique.
-- Gardez un espacement régulier entre les traverses.
+- Espacez les traverses régulièrement.
 - Faites des transitions douces, à l'entrée et à la sortie de chaque élément.
 - Décalez l'inclinaison, comme le font les jeux de conception de coasters.
 - Les rails sont très souples. Les virages serrés et les corkscrews serrés sont possibles, et le train passe sous les supports du lift.
@@ -52,7 +56,7 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 
 **Le train ne revient pas au lift.** Un virage incliné placé avant un stall peut prendre trop de vitesse. Corrigez l'inclinaison des sections basses, ou rehaussez la colline qui précède plutôt que la dernière hélice. Desserrez le frein pour que le train atteigne tout juste le lift.
 
-**Le circuit roulait et maintenant le train reste coincé dans un creux.** La température de la pièce peut en être la cause, par exemple autour de 38 °C (100 °F). Remodelez la voie.
+**Le circuit roulait et maintenant le train reste coincé dans un creux.** La température de la pièce peut en être la cause, par exemple autour de 38 °C (100 °F). Reprenez alors la forme de la voie.
 
 ## Aller plus loin
 

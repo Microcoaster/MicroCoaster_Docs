@@ -67,9 +67,9 @@ for (const kit of Object.values(cat.kits)) {
     }
     const text = fs.readFileSync(file, 'utf8');
     const where = `content/${lang}/${kit.page}.md`;
-    const shown = [...text.matchAll(/^::kitstep\s+(?:([a-z]+)\s+)?(\S+)\s*$/gm)].filter((m) => (m[1] || 'legacy') === kit.id).map((m) => m[2]);
+    const shown = [...text.matchAll(/^::kitstep\s+(?:([a-z-]+)\s+)?(\S+)\s*$/gm)].filter((m) => (m[1] || 'legacy') === kit.id).map((m) => m[2]);
     // `::kitstep lite 1 4` : les pièces de la vue 4 seulement. Les vues d'une étape doivent alors poser toutes ses pièces.
-    const byView = [...text.matchAll(/^::kitstep\s+([a-z]+)\s+(\S+)\s+(\d+)\s*$/gm)].filter((m) => m[1] === kit.id);
+    const byView = [...text.matchAll(/^::kitstep\s+([a-z-]+)\s+(\S+)\s+(\d+)\s*$/gm)].filter((m) => m[1] === kit.id);
     const sceneOf = path.join(root, 'data', 'scenes', `${kit.id}.json`);
     if (byView.length && fs.existsSync(sceneOf)) {
       const scene = JSON.parse(fs.readFileSync(sceneOf, 'utf8'));
@@ -109,6 +109,7 @@ for (const kit of Object.values(cat.kits)) {
     const scene = JSON.parse(fs.readFileSync(sceneFile, 'utf8'));
     for (const st of scene.steps || []) {
       const step = kit.steps.find((s) => String(s.n) === String(st.n));
+      if (!step && (kit.views || []).includes(st.n)) continue; // une vue sans liste : circuit terminé, chaîne, passerelles
       if (!step) {
         fail(`scène ${kit.id}`, `étape ${st.n} inconnue du kit`);
         continue;

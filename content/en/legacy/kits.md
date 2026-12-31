@@ -61,7 +61,7 @@ Page: [Legacy Kit](part:kit-legacy-kit).
 
 The Legacy Kit has 4000 mm of track in all, of which 500 mm go into the lift and 160 mm into the brake run. The 3.5 m in the table are the track without the lift.
 
-The brake run catwalk is in the box. The catwalk of the lift hill is not in the standard box, although the photos above show it. It is an extension sold separately, see [Expansions](/legacy/expansions#catwalk-for-the-lift-hill). The first pre-orders, in spring 2025, came with a free bonus to choose among the lift catwalk, the Length Expansion and the Height Expansion.
+The brake run catwalk is in the box. The catwalk of the lift hill is not in the standard box, although the photos above show it. It is an expansion sold separately, see [Expansions](/legacy/expansions#catwalk-for-the-lift-hill). The first pre-orders, in spring 2025, came with a free bonus to choose among the lift catwalk, the Length Expansion and the Height Expansion.
 
 ::video legacy-unboxing
 
@@ -71,7 +71,7 @@ Parts chapter by chapter: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Every
 
 The Legacy Kit with the Length Expansion and the Height Expansion in the box. It was announced on 12 April 2025 as the Legacy+ Kit. On 17 April 2025 the early European pre-orders of the Legacy Kit were upgraded to it at no cost. The lift catwalk is not included.
 
-Page: [Legacy Plus Kit](part:kit-legacy-plus-kit).
+Page: [Legacy Plus Kit](part:kit-legacy-plus-kit). A complete layout, with its dimensioned plan: [The Legacy Plus layout](/legacy/plus-layout).
 
 ::includes kit-legacy-plus-kit
 

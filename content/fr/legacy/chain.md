@@ -12,9 +12,7 @@ Cette page est la référence pour la chaîne du lift de la Legacy Series : de q
 
 La chaîne est faite de deux sortes de maillons : le maillon plat et le maillon à crochet. En boutique, ils s'appellent « Chain-Link Flat » et « Chain-Link with Hook ». Le crochet attrape le taquet situé sous le train et l'emmène en haut du lift : la page [Lift V1](/drive/lift-hill) décrit ce fonctionnement.
 
-Dans la Legacy Series, les maillons sont livrés avec les segments du lift : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) et [Lift-Segment-C](part:legacy-lift-segment-c) viennent chacun avec leurs maillons.
-
-Les quantités sont dans [Combien de maillons](#combien-de-maillons).
+Dans la Legacy Series, les maillons sont livrés avec les segments du lift : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) et [Lift-Segment-C](part:legacy-lift-segment-c) viennent chacun avec leurs maillons. Les quantités sont dans [Combien de maillons](#combien-de-maillons).
 
 ## L'ordre des maillons
 
@@ -49,12 +47,12 @@ L'ordre des étapes suit le trajet de la chaîne. Elle est poussée à la main s
 Cette étape est le [chapitre 13 du manuel du Legacy Kit](/legacy/manual#13-monter-et-installer-la-chaine) et le [chapitre 7 du manuel du Starter Kit](/legacy/starter-manual#7-monter-et-poser-la-chaine).
 
 :::note Le bouton change peu de chose
-Tourner le bouton « Speed-Controll » ne change pas grand-chose à l'œil. Le lift reste lent d'un bout à l'autre de la course du bouton, et c'est normal. Ne cherchez pas de panne si la chaîne avance presque à la même allure quel que soit le réglage.
+La chaîne avance presque à la même allure quel que soit le réglage : voir [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse).
 :::
 
 ## Combien de maillons
 
-Un maillon casse de temps en temps. Chaque kit en contient donc quelques-uns de plus que nécessaire :
+Un maillon casse de temps en temps. Chaque kit contient donc des maillons de rechange :
 
 | Kit | Dans la boîte | Sur le lift, environ | De rechange, environ |
 | --- | --- | --- | --- |
@@ -100,8 +98,6 @@ Voici toute l'opération, dans l'ordre :
 
 ## Rouvrir la chaîne, ou la garder montée
 
-Ouvrez un maillon avec un très petit tournevis plat. Quand vous changez de circuit, gardez le lift assemblé avec sa chaîne. Ces deux conseils sont détaillés dans [Conseils de montage](/legacy/tips#chaine).
+Ouvrez un maillon avec un très petit tournevis plat. Si vous changez seulement de circuit, il n'est pas nécessaire de rouvrir la chaîne : gardez le lift assemblé, comme dans les [Conseils de montage](/legacy/tips#chaine).
 
 Une chaîne qui se bloque ou qui n'accroche pas le train se traite sur la page [Lift V1](/drive/lift-hill#problemes-courants). Une fois la chaîne fermée, le circuit attend son train : voir [Le train Legacy](/legacy/train).
-
-Pour aller plus loin : [Les manuels et le guide](/start/manuals) donne l'ordre de lecture, le [Glossaire](/start/glossary) définit les mots et l'[Index général](/start/index) mène à chaque sujet.

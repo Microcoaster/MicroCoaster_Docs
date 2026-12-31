@@ -19,20 +19,20 @@ import { trainOnLift } from './tour.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
-const V = (x, y, z) => new T.Vector3(x, y, z);
+export const V = (x, y, z) => new T.Vector3(x, y, z);
 const Y = V(0, 1, 0);
 const rad = (d) => (d * Math.PI) / 180;
 const deg = (r) => (r * 180) / Math.PI;
 const dir = (h) => V(Math.cos(rad(h)), 0, -Math.sin(rad(h))); // cap h, à plat
 const M4 = () => new T.Matrix4();
 const MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-const say = (...a) => { if (MAIN) console.log(...a); };
+const say = (...a) => { if (MAIN || process.env.SCENE_LOG) console.log(...a); };
 
 /* ---------- Le modèle : points d'accroche de chaque pièce ---------- */
 
 const glb = fs.readFileSync(path.join(root, 'assets', 'models', 'legacy-kit.glb'));
 const gltf = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString('utf8'));
-const MODELS = {};
+export const MODELS = {};
 for (const index of gltf.scenes[0].nodes) {
   const node = gltf.nodes[index];
   const snaps = {};
@@ -64,7 +64,7 @@ const PART = {
   'foot-a': 'legacy-feet-a', 'foot-b': 'legacy-feet-b', 'foot-c': 'legacy-feet-c', 'foot-d': 'legacy-feet-d', 'base-hex': 'legacy-fundament',
   'joint-a': 'legacy-joint-a', 'joint-b': 'legacy-joint-b', 'joint-c': 'legacy-joint-c', 'joint-d': 'legacy-joint-d', 'joint-f': 'legacy-joint-e',
   'hub-b': 'legacy-track-b', 'hub-c': 'legacy-track-c', 'tie-mount': 'legacy-spine-clip', tie: 'legacy-track-a',
-  'bridge-straight': 'legacy-track-bridge', 'lift-end': 'legacy-lift-top', 'brake-run': 'legacy-brake-run-segment',
+  'bridge-straight': 'legacy-track-bridge', 'bridge-up': 'legacy-track-bridges', 'lift-end': 'legacy-lift-top', 'brake-run': 'legacy-brake-run-segment',
   'catwalk-bracket': 'legacy-catwalk-bracket', 'catwalk-link': 'legacy-catwalk-link', 'catwalk-link-top': 'legacy-catwalk-link',
 };
 const LABELLED = { 'lift-low': ['legacy-lift-segment-a', 'Lift-Segment-A'], 'lift-straight': ['legacy-lift-segment-b', 'Lift-Segment-B'], 'lift-top': ['legacy-lift-segment-c', 'Lift-Segment-C'] };
@@ -227,7 +227,8 @@ export function assemble(over = {}, stage = 'all') {
     joint('languette dans la fente', piece, 'tongue', platforms[on], slot.id);
     return piece;
   }
-  const endM = chain(UNIT.ring, ['M1', 'M2', 'M3', 'M4'], (n) => ({ M1: 10, M2: 11, M3: 12, M4: 12 }[n]));
+  const PLUS = D.plus; // le Legacy Plus : build-plus.mjs ajoute les pièces de la Height et de la Length Expansion
+  const endM = chain(UNIT.ring, PLUS ? PLUS.base : ['M1', 'M2', 'M3', 'M4'], (n) => ({ M1: 10, M2: 11, M3: 12, M4: 12 }[n] || PLUS.page(n)));
   chain(endM, ['N1', 'N2', 'N3', 'N4', 'N5'], 16);
   setTag('base', 12);
   const E1 = branch('platform-e', 'E1');
@@ -292,6 +293,7 @@ export function assemble(over = {}, stage = 'all') {
     const f = floorOf(on);
     setTag('post', t);
     const top = tube('a', f.P, Y, drawn);
+    top.piece.name = on;
     joint('tube dans le trou', top.piece, 'end_a', f.pl, f.h.floor);
     return (posts[on] = { top, piece: top.piece });
   }
@@ -508,8 +510,8 @@ export function assemble(over = {}, stage = 'all') {
     return { P: V().setFromMatrixPosition(m).addScaledVector(n, -BELLY), n, piece };
   };
   const BELLY = 18.8;
-  function trestle(name, { crown: [i, u0], slack = 0 }, [a, b], letters, pages, crownPage) {
-    const reach = -snapOf('joint-d', 'cradle').elements[13] * -1, half = LENGTH.a / 2 + JA, span = 2 * JA + lengthOf(letters) + slack;
+  function trestle(name, { crown: [i, u0], slack = 0 }, [a, b], letters, pages, crownPage, bar0 = 'a') {
+    const reach = -snapOf('joint-d', 'cradle').elements[13] * -1, half = LENGTH[bar0] / 2 + JA, span = 2 * JA + lengthOf(letters) + slack;
     const crown = (u) => { const B = bellyAt(i, u); return { ...B, C: B.P.clone().addScaledVector(B.n, -reach) }; };
     const Qa = boltOn(a), full = LIFT[i].sweep.bend ? rad(Math.abs(LIFT[i].sweep.bend)) * LIFT[i].sweep.radius : LIFT[i].sweep.length;
     const best = solve((u) => crown(u).C.add(V(0, 0, half)).distanceTo(Qa) - span, 3, full - 3, u0, 0.5), B = crown(best.x);
@@ -518,7 +520,7 @@ export function assemble(over = {}, stage = 'all') {
     const T = { u: best.x, B, C: B.C, legs: {}, P: {} };
     foot(a); foot(b);
     setTag(`sup:${name}`, crownPage);
-    const bar = tube('a', B.C.clone().add(V(0, 0, -LENGTH.a / 2)), V(0, 0, 1));
+    const bar = tube(bar0, B.C.clone().add(V(0, 0, -LENGTH[bar0] / 2)), V(0, 0, 1));
     const saddle = add('joint-d', oriented(B.C, V(0, 0, 1), V(0, 0, 1), Y, B.n));
     joint('Joint-D sur tube', saddle, 'clamp', bar.piece, 'axis');
     JOINTS.push({ kind: 'Joint-D sous le lift', A: saddle, a: 'cradle', at: B.P, axis: B.n });
@@ -539,6 +541,7 @@ export function assemble(over = {}, stage = 'all') {
   function rung(name, T, [a, b], letter, stub, t, k0) {
     const A = T.legs[a], B = T.legs[b], span = 2 * JA + LENGTH[letter];
     const pair = (k) => { const KA = A.Q.clone().addScaledVector(A.a, k), KB = B.Q.clone().addScaledVector(B.a, k); return [collarAt(A, k, KB), collarAt(B, k, KA)]; };
+    if (PLUS) k0 = solve((k) => { const [x, y] = pair(k); return x.pivot.distanceTo(y.pivot) - span; }, 20, A.length - 6, k0, 1).x; // la traverse se pose là où elle arrive juste
     const [ca, cb] = pair(k0), wide = ca.pivot.distanceTo(cb.pivot) - span;
     MISS[`${name} traverse (tube)`] = wide;
     setTag(`sup:${name}`, t);
@@ -546,6 +549,7 @@ export function assemble(over = {}, stage = 'all') {
     const ja = onCollar(ca, collar(A, ca), d, A), bar = tube(letter, ca.pivot.clone().addScaledVector(d, JA), d, LENGTH[letter] + wide);
     joint('Joint-A sur tube', ja, 'plug', bar.piece, 'end_a');
     joint('Joint-A sur tube', onCollar(cb, collar(B, cb), d.clone().negate(), B), 'plug', bar.piece, 'end_b');
+    if (!stub) return;
     let K = ca.pivot.clone().lerp(cb.pivot, 0.5), q = facing(K, D.heads[name][0]);
     for (let i = 0; i < 6; i++) { K = ca.pivot.clone().addScaledVector(d, q.spine.clone().sub(ca.pivot).dot(d)); q = facing(K, D.heads[name][0]); } // le Joint-E glisse jusqu'en face de la voie
     const slack = q.d - JE - LENGTH[stub] - TOP_C;
@@ -575,13 +579,21 @@ export function assemble(over = {}, stage = 'all') {
   const S = D.supports;
   trestle('T1', S.T1, ['T1a', 'T1b'], 'c', [11], 11);
   for (const n of ['T2c', 'T2d']) foot(n);
-  trestle('T2', S.T2, ['T2a', 'T2b'], 'edb', [13, 13, 14, 14, 14], 14);
+  if (PLUS) for (const t of PLUS.trestles) {
+    trestle(t.name, S[t.name], t.feet, t.legs, [t.page], t.page, t.bar);
+    rung(`${t.name} plain`, out[t.name], t.feet, t.rung, null, t.page, 100);
+  }
+  trestle('T2', S.T2, ['T2a', 'T2b'], PLUS ? PLUS.crest : 'edb', [13, 13, 14, 14, 14], 14);
   setTag('sup:T2', 13);
-  brace('T2 +Z', out.T2.legs.T2a, 'T2c', 'dc', S.T2.k);
-  brace('T2 -Z', out.T2.legs.T2b, 'T2d', 'dc', S.T2.k);
+  /** Où serrer le collier d'une jambe de force pour que ses tubes arrivent juste. */
+  const fit = (L, on, letters, k0) => (PLUS ? solve((k) => { const Q = footing(on).Q; return collarAt(L, k, Q).pivot.distanceTo(Q) - 2 * JA - lengthOf(letters); }, L.from + 6, L.from + L.length - 6, k0, 0.5).x : k0);
+  brace('T2 +Z', out.T2.legs.T2a, 'T2c', 'dc', fit(out.T2.legs.T2a, 'T2c', 'dc', S.T2.k));
+  brace('T2 -Z', out.T2.legs.T2b, 'T2d', 'dc', fit(out.T2.legs.T2b, 'T2d', 'dc', S.T2.k));
   rung('U1', out.T2, ['T2a', 'T2b'], 'b', 'a', 14, S.T2.high);
   rung('U2', out.T2, ['T2a', 'T2b'], 'd', 'b', 13, S.T2.low);
   upright('U3', 'M4:2', 'b', 13);
+
+  if (PLUS) PLUS.supports({ foot, post, upright, leg, footing, reachB, headB, brace, fit, facing, setTag, D });
 
   /* ===================================================================================================================
      CHAPITRE 3 : L'IMMELMANN
@@ -863,10 +875,26 @@ export function build(over = {}) {
   const SPINES = [[0, brake[0] + Math.round(D.spineIn / S0)], [brake[1] - Math.round(D.spineIn / S0), end]];
 
   /* Les traverses, à pas régulier entre deux clips ou deux pièces rigides. Le pas est celui qui pose le compte du sachet. */
+  /* Le Track-Bridge Up-curved de la Length Expansion : là où la voie a déjà sa courbure, dans un creux du tronçon ajouté. */
+  const second = [];
+  if (D.plus) {
+    const [, out1] = ['track_in', 'track_out'].map((id) => V().setFromMatrixPosition(snapOf('bridge-up', id))), R = (out1.x ** 2 + out1.y ** 2) / (2 * out1.y);
+    let best = [1e9, 0];
+    for (let i = index(D.plus.splice[0]); i < index(D.plus.splice[1]); i++) {
+      if (mountAt.some((k) => k > i - 12 && k < i + 22)) continue;
+      const inv = onTrack(PATH[i].P, PATH[i].t, PATH[i].n).invert();
+      let off = 0;
+      for (let k = 0; k * S0 <= BRIDGE; k++) for (const z of [-9, 9]) { const p = PATH[i + k].P.clone().addScaledVector(PATH[i + k].t.clone().cross(PATH[i + k].n), z).applyMatrix4(inv); off = Math.max(off, Math.hypot(p.y - (R - Math.sqrt(R * R - p.x * p.x)), p.z - z)); }
+      if (off < best[0]) best = [off, i];
+    }
+    A.MISS['Track-Bridge Up-curved à côté de la voie'] = best[0];
+    A.bridgeUp = PATH[best[1]];
+    second.push([best[1] * S0, best[1] * S0 + BRIDGE]);
+  }
   const lay = (pitch) => {
     const out = [], bridge = [bridgeIndex * S0, bridgeIndex * S0 + BRIDGE];
-    const stops = [[-pitch * 0.45, 0], ...mountAt.map((i) => [i * S0, i * S0]), bridge, [D.brake, D.brake + BRAKE], [LENGTH_ALL - 2, LENGTH_ALL]].sort((a, b) => a[0] - b[0]);
-    const soft = (k) => (stops[k] === bridge || k === 0 || k === stops.length - 1 || stops[k][1] - stops[k][0] > 100 ? 0.55 : 1); // le vide laissé au bord d'une pièce rigide
+    const stops = [[-pitch * 0.45, 0], ...mountAt.map((i) => [i * S0, i * S0]), bridge, ...second, [D.brake, D.brake + BRAKE], [LENGTH_ALL - 2, LENGTH_ALL]].sort((a, b) => a[0] - b[0]);
+    const soft = (k) => (stops[k] === bridge || second.includes(stops[k]) || k === 0 || k === stops.length - 1 || stops[k][1] - stops[k][0] > 100 ? 0.55 : 1); // le vide laissé au bord d'une pièce rigide
     for (let k = 0; k + 1 < stops.length; k++) {
       const a = stops[k][1], b = stops[k + 1][0], g0 = soft(k), g1 = soft(k + 1), n = Math.round((b - a) / pitch - g0 - g1) + 1;
       if (n < 1) continue;
@@ -876,7 +904,7 @@ export function build(over = {}) {
     return out;
   };
   let TIE_PITCH = 0, ties = [];
-  for (let p = 8; p < 11; p += 0.002) { const t = lay(p); if (t.length === D.ties) { TIE_PITCH = p; ties = t; break; } }
+  for (let p = 8; p < 14; p += 0.002) { const t = lay(p); if (t.length === D.ties) { TIE_PITCH = p; ties = t; break; } }
   if (!ties.length) throw new Error(`aucun pas ne pose ${D.ties} traverses`);
   const place = (s) => { const x = Math.min(end - 0.001, s / S0), i = Math.floor(x), f = x - i, a = PATH[i], b = PATH[i + 1]; return onTrack(a.P.clone().lerp(b.P, f), a.t.clone().lerp(b.t, f).normalize(), a.n.clone().lerp(b.n, f).normalize()); };
   const cutTies = HEADS.Q1.q.s - 4, groups = [[34, ties.filter((s) => s < cutTies)], [35, ties.filter((s) => s >= cutTies && s < D.brake)], [36, ties.filter((s) => s > D.brake)]];
@@ -885,6 +913,7 @@ export function build(over = {}) {
     if (t === 34) A.lastTie = add('tie', place(list.pop()));
     add('tie', M4(), { instances: list.map(place), qty: list.length });
   }
+  if (A.bridgeUp) { setTag('splice', 61); add('bridge-up', onTrack(A.bridgeUp.P, A.bridgeUp.t, A.bridgeUp.n)); setTag('ties', 36); }
   A.bridge = add('bridge-straight', onTrack(PATH[bridgeIndex].P, PATH[bridgeIndex].t, PATH[bridgeIndex].n));
 
   /* Les vis du lift : deux de chaque côté à chaque raccord ; celles du premier se posent avec le segment du bas (planche 11). */
@@ -927,12 +956,12 @@ export function build(over = {}) {
   setTag('rails', 38);
   add('rail', M4(), { part: 'legacy-rails-spine', label: 'Rail', qty: 2 });
 
-  ['low', 'straight', 'straight', 'top-a', 'top-b'].forEach((k, i) => walk(LIFT[i], `catwalk-${k}`, `railing-${k}`, 42, `lift${i}`));
+  ['low', ...LIFT.filter((p) => p.model === 'lift-straight').map(() => 'straight'), 'top-a', 'top-b'].forEach((k, i) => walk(LIFT[i], `catwalk-${k}`, `railing-${k}`, 42, `lift${i}`));
   /* Un lien à chaque joint entre deux tabliers, sur la face extérieure du longeron qui est du côté du lift. */
-  A.links = LIFT.slice(0, 4).map((seg, i) => {
+  A.links = LIFT.slice(0, -2).map((seg, i) => {
     const m = seg.out.clone().multiply(oriented(V(0, LINK.y, LINK.z), Y, V(0, 0, -1), V(1, 0, 0), V(1, 0, 0)));
     setTag('link', 42);
-    const piece = add(i === 3 ? 'catwalk-link-top' : 'catwalk-link', m, { walk: 'link' });
+    const piece = add(i === LIFT.length - 3 ? 'catwalk-link-top' : 'catwalk-link', m, { walk: 'link' });
     piece.pins = [-1, 1].map((x) => along(V(x * LINK.x, LINK.top, 0).applyMatrix4(m), V(0, 1, 0).transformDirection(m)));
     setTag('link-screws', 42);
     add('screw-m2x4', M4(), { instances: piece.pins, qty: 2, walk: 'link', of: piece });
@@ -1090,9 +1119,9 @@ function vertices(model) {
 
 export function controlLift(B) {
   const unit = { model: 'lift-unit', m: M4(), out: B.LIFT[0].m }, chain = [unit, ...B.LIFT];
-  const names = ['bloc / A', 'A / B', 'B / C', 'C / C', 'C / fin'], report = [];
+  const label = { 'lift-unit': 'bloc', 'lift-low': 'A', 'lift-straight': 'B', 'lift-top': 'C', 'lift-end': 'fin' }, names = chain.slice(1).map((p, i) => `${label[chain[i].model]} / ${label[p.model]}`), report = [];
   let failed = 0;
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < B.LIFT.length; i++) {
     const inv = chain[i].out.clone().invert();
     const seen = (piece) => vertices(piece.model).map((p) => (piece.bend ? rebent(p, piece.bend) : p).applyMatrix4(piece.m).applyMatrix4(inv)).filter((p) => Math.abs(p.x) < 12 && p.y > -20 && p.y < 1);
     const a = seen(chain[i]), b = seen(chain[i + 1]);

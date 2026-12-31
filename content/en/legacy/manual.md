@@ -9,9 +9,9 @@ toc: 2
 
 ::scene legacy 1 roule | The finished layout
 
-The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an extension sold separately.
+The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
-The build of the [Legacy Kit](part:kit-legacy-kit) (age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
+The build of the [Legacy Kit](part:kit-legacy-kit) (reference 140325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
 
 [Download the original manual (PDF, 27 MB)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
 
@@ -23,7 +23,7 @@ Count your parts against the [index](/legacy/manual#16-parts-index) and read [Be
 
 ## 1. Fundamentals
 
-Bolting two joints, fitting a support, hooking two platforms: these moves are the same in every kit. They are shown once and for all in [System fundamentals](/legacy/basics).
+Bolting two joints, fitting a support, hooking two platforms: these moves are the same in every kit. They are shown in [System fundamentals](/legacy/basics).
 
 Have an 18650 cell ready for [the lift unit](/legacy/basics#the-lift-unit): it is not included. The letters in the views, from A to E, are the [support lengths](/legacy/basics#the-five-support-lengths).
 
@@ -51,7 +51,7 @@ The top goes together in this order: an elbow of two Joint-A, the Support-A, the
 
 ::scene legacy 4 sans | The top of the trestle, taken apart: elbow, Support-A, Joint-D, elbow
 
-Each joint of the lift is screwed with four M2x4 screws, two on each side. The M2x5, which are longer, are for the catwalks.
+Each joint of the lift is screwed with four M2x4 screws, two on each side. The M2x5, which are longer, are for the catwalks and the front chassis of the train.
 
 ::scene legacy 5 sans | Two M2x4 screws in front of their holes, between the Lift-Segment-A and the lift unit
 
@@ -143,7 +143,7 @@ Four Fundament go on the platforms, with a Support-A in each. The [Joint-E](part
 
 ### 5.1 The ring
 
-One Platform-B, twelve Platform-A, a [Platform-D](part:legacy-platform-d) and a Platform-E make up the ring. Four Feet-A point outwards.
+One Platform-B, twelve Platform-A, a [Platform-D](part:legacy-platform-d) and a Platform-E form an almost closed ring. Four Feet-A point outwards.
 
 ::kitstep legacy 5 16
 
@@ -303,7 +303,7 @@ Set the catwalk on its brackets and screw it from below, with two M2x5 screws fo
 
 ::assembly walk-set | The two brackets screwed to the side of the segment, then the catwalk set down and screwed from below
 
-::gallery kit-legacy-kit 7,8 | The brake run with its catwalk, the train stopped on it
+::gallery kit-legacy-kit 8 | The brake run with its catwalk, the train stopped on it
 
 ## 12. Rail installation
 
@@ -364,7 +364,7 @@ Once this layout runs, every part can be used for a layout of your own. See [Des
 
 ## 16. Parts index
 
-Every part of the build, with its quantity and the chapters that use it. Extensions are counted apart.
+Every part of the build, with its quantity and the chapters that use it. Expansions are counted separately.
 
 ::kitindex legacy
 

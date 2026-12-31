@@ -12,7 +12,7 @@ The Lift V1 is the chain lift of the Legacy Series. It comes in two versions. Th
 
 | | Electric | Hand-cranked |
 | --- | --- | --- |
-| Kits | Starter Kit and Legacy Kit | Starter Kit Lite |
+| Kits | Starter Kit, Legacy Kit and Legacy Plus Kit | Starter Kit Lite |
 | What drives the chain | A motor, in the lift unit | Your hand, with a crank and its gears |
 | Power | One 18650 cell | None |
 | Controls | The "On/Off" switch and the "Speed-Controll" knob | The crank |
@@ -52,11 +52,9 @@ The knob that the lift unit labels "Speed-Controll" is the speed control. The ch
 | Cell | One 18650 lithium cell, 3.7 V |
 | Capacity | 2000 mAh at least. The ideal is 3000 to 3500 mAh |
 | Included | No. The cell is bought separately |
-| Charging | Apart, in an 18650 charger. The lift unit does not charge the cell |
+| Charging | Separately, in an 18650 charger. The lift unit does not charge the cell |
 | USB-C socket of the lift unit | It does not charge the cell. Do not rely on it to run the lift |
 | Cell put in the wrong way round | Does not damage the lift unit |
-
-Buy a good cell: it will also serve for future builds.
 
 ### Precautions with lithium cells
 
@@ -105,15 +103,15 @@ Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/c
 
 On the Founders Edition, a lift set at more than 80 degrees means pushing the train over the top by hand.
 
-The [Height-Expansion](part:legacy-height-expansion) adds one segment with its chain and the supports to raise the lift.
-
-::gallery legacy-height-expansion 2 | The added segment and its supports
-
-The Founders Edition has its own lift segments, listed in the [parts catalogue](/parts).
+The Founders Edition has its own lift segments, listed in [Parts you can order](/founders/overview#parts-you-can-order).
 
 ## Adding a segment
 
-The chain has no tensioner, so it must be the length of the lift. Each segment is sold with its links: a Lift-Segment-B adds 12 links with hook and 48 flat links. Keep the order of the chain, one link with hook then four flat links. The count for each kit is in [How many links](/legacy/chain#how-many-links).
+The [Height-Expansion](part:legacy-height-expansion) adds one Lift-Segment-B with its chain, and the supports to raise the lift.
+
+::gallery legacy-height-expansion 2 | The added segment and its supports
+
+The chain has no tensioner, so it must be the length of the lift. Each segment is sold with its links: their number is in [How many links](/legacy/chain#how-many-links), and their order in [The order of the links](/legacy/chain#the-order-of-the-links).
 
 ## Common problems
 
@@ -135,7 +133,7 @@ Unhook the chain, take the lift apart and look for remains in the chain channels
 
 ### The train stalls at the foot of the lift
 
-This happens on every set. The train needs enough speed to jump onto the straight segment. Help it with a finger.
+This happens on every kit. The train needs enough speed to jump onto the straight segment. Help it with a finger.
 
 ### The train does not come back to the lift
 

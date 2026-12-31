@@ -13,6 +13,8 @@ Every expansion uses the same V-Track parts as the kits. Prices are in euros. St
 
 For a first expansion, take the Length Expansion: the height of the lift already gives enough speed. One Length Expansion is about the equivalent of one corkscrew.
 
+To see the Length and the Height built together on a Legacy Kit: [The Legacy Plus layout](/legacy/plus-layout).
+
 ## Length Expansion
 
 Adds track, with the platforms and the supports to carry it.
@@ -53,7 +55,7 @@ Setting it up: [Brake run](/drive/brake-run).
 
 ## Catwalk for the lift hill
 
-The catwalk of the lift is an extension sold separately. It is not in the box of any kit, the Legacy Kit included. The first pre-orders, in spring 2025, could take it as their free bonus, chosen among the catwalk, the Length Expansion and the Height Expansion. It is sold by number of lift segments: one for the Starter Kit, two for the Legacy Kit, three for the Legacy Plus Kit, four and five for layouts of your own, under the name Creator-Mode.
+The catwalk of the lift is an expansion sold separately. It is not in the box of any kit, the Legacy Kit included. The first pre-orders, in spring 2025, could take it as their free bonus, chosen among the catwalk, the Length Expansion and the Height Expansion. It is sold by number of lift segments: one for the Starter Kit, two for the Legacy Kit, three for the Legacy Plus Kit, four and five for layouts of your own, under the name Creator-Mode.
 
 Page: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
@@ -81,7 +83,7 @@ One up-curved, one straight and one down-curved bridge.
 
 Page: [Track-Bridges](part:legacy-track-bridges).
 
-::gallery legacy-track-bridges 2 | From left to right: up-curved, straight, down-curved
+::assembly bridge-three | The three bridges in place: in a dip, on straight track, on a hill
 
 ::prices legacy-track-bridges
 

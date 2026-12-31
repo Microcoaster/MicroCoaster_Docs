@@ -28,7 +28,10 @@ durations += [round(1000 * fade / n)] * n
 # Une image clé toutes les quatre images au plus : sans cela, les pièces en mouvement laissent une traînée sur le fond
 # et les fondus se pavent de petits carrés.
 target = os.path.join(out, f'{name}.webp')
-kept[0].save(target, save_all=True, append_images=kept[1:], duration=durations, loop=0, quality=QUALITY, method=6, kmin=2, kmax=4)
+# ASSEMBLY_KEY=all : chaque image est entière. À employer quand tout le cadre bouge (on-ride) : une image partielle
+# laisse des rectangles visibles dans le dégradé du ciel.
+kmin, kmax = (0, 1) if os.environ.get('ASSEMBLY_KEY') == 'all' else (2, 4)
+kept[0].save(target, save_all=True, append_images=kept[1:], duration=durations, loop=0, quality=QUALITY, method=6, kmin=kmin, kmax=kmax)
 still = Image.open(os.path.join(src, 'still.png')).convert('RGB')
 for w in (1680, 840):
     still.resize((w, round(w * still.height / still.width)), Image.LANCZOS).save(os.path.join(out, f'{name}-{w}.webp'), quality=86, method=6)

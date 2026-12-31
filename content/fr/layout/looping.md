@@ -92,4 +92,4 @@ L'ordre de montage est celui des manuels : la base, les supports, les embases, l
 
 Les gestes de la voie sont détaillés dans le [manuel du Legacy Kit](/legacy/manual), aux chapitres 8 à 12.
 
-Un looping se paie en vitesse. La page [Concevoir un circuit](/layout/design#la-vitesse) dit quoi faire quand il en prend trop.
+Un looping coûte de la vitesse. Si le vôtre en prend trop, voyez [Concevoir un circuit](/layout/design#la-vitesse).

@@ -4,7 +4,7 @@ nav: Présentation
 description: La prochaine génération de MicroCoaster, en H0, construite en mini briques avec The Atom Brick. Son train, sa voie et le premier modèle annoncé.
 forum: zephyr
 status: dev
-photo: cat:zephyr-train-hero
+photo: cat:zephyr-train-profile
 updated: 2026-12-31
 ---
 
@@ -43,7 +43,7 @@ Le châssis et la carrosserie sont deux pièces séparées. Le châssis assure l
 - La voie se courbe, et le train reste en place quel que soit l'angle. Les loopings et les corkscrews sont possibles.
 - L'espacement idéal entre les traverses est de 3 cm.
 - L'inclinaison est réglée par des clips de traverse pré-inclinés.
-- La voie conserve son heartline quand elle s'incline.
+- La voie conserve sa heartline quand elle s'incline.
 - Les clips arriveront sur des grappes, avec des clips en plus que le kit n'utilise pas.
 
 ## Le premier modèle

@@ -22,13 +22,15 @@ Find your symptom, try the fix. If it does not solve it, ask in the [Help forum]
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| The chain jams | Remains in the chain channels | Unhook the chain, take the lift apart, clean the channels. |
+| The chain jams | Remains in the chain channels | Unhook the chain, take the lift apart, clean the channels |
 | The chain does not move, or slips | Chain too long or too short, or out of line | Adjust [the number of links](/legacy/chain#how-many-links) to the length of the lift. A very small flat screwdriver opens the links |
-| The chain does not grab the train | Rail not fully seated on the lift, chain dog or wheel problem under the train | Check the chain dog and the wheels. Squeeze the rail onto the lift. Move that track section further back |
-| The train stalls at the foot of the lift | Not enough speed to jump onto the straight segment. Known on every set | Help it with a finger. See [Lift V1](/drive/lift-hill#the-train-stalls-at-the-foot-of-the-lift) |
+| The chain does not grab the train | Chain fitted the wrong way round, rail not fully seated on the lift, chain dog or wheel problem under the train | Check [which way round the chain goes](/legacy/chain#which-way-round-the-chain-goes), the chain dog and the wheels. Squeeze the rail onto the lift. Move that track section further back |
+| The train stalls at the foot of the lift | Not enough speed to jump onto the straight segment. Known on every kit | Help it with a finger |
 | Coaches come apart on the lift | Wrong fasteners in the lift segments | Use M2x4 |
 | The lift stays slow whatever the knob | The speed control changes the speed of the chain very little | Nothing to fix: this is normal |
-| The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, then charge it apart, in a charger. The USB-C socket of the lift unit does not charge it. See [The lift's cell](/drive/lift-hill#the-cell) |
+| The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, then charge it separately, in a charger. See [The lift's cell](/drive/lift-hill#the-cell) |
+
+Details on [Lift V1](/drive/lift-hill#common-problems).
 
 ## The train itself
 
@@ -36,9 +38,9 @@ Find your symptom, try the fix. If it does not solve it, ask in the [Help forum]
 | --- | --- | --- |
 | A coach hangs loose, gap at the joint | Plastic residue on the hook | Open and clean the hook. If needed, a very small drop of super glue, fully dry before coupling |
 | The ball joint is loose | Clip not fully closed, or part strained during assembly | Squeeze the joint connector a little |
-| A piece falls off during assembly | The piece does not seat fully | Open a ticket before you cut or glue. See [The train](/legacy/train#a-piece-will-not-stay-on) |
+| A piece falls off during assembly | The piece does not seat fully | [Open a ticket](/help/support) before you cut or glue. See [The train](/legacy/train#a-piece-will-not-stay-on) |
 | Top clip stuck after the axle went in wrong | Assembly error | Lever it off with a thin screwdriver |
-| A wheel is missing or damaged | The wheels are not sold singly | Open a ticket and say which size of wheel, large or small |
+| A wheel is missing or damaged | The wheels are not sold singly | [Open a ticket](/help/support) and say which size of wheel, large or small |
 
 Details on [The train](/legacy/train#when-something-is-wrong).
 
@@ -51,5 +53,7 @@ Details on [The train](/legacy/train#when-something-is-wrong).
 | A support is too loose | Tolerances | Electrical tape on the male end |
 | The spine connectors pop off | Spine too stiff or too long | Untwist the spine, adjust its length section by section |
 | Two lengths of spine will not stay joined | The clips alone do not hold the tension | Glue a rod inside both ends: 1.75 mm filament, or a 2 mm copper rod |
-| Crossties loose on a rail that was on the lift or the brake run | The lift and brake crossties have widened the groove of the rail | Open a ticket if it blocks your build |
+| Crossties loose on a rail that was on the lift or the brake run | The lift and brake crossties have widened the groove of the rail | [Open a ticket](/help/support) if it blocks your build |
 | The whole layout slides on the table | Smooth table | Rubber drawer liner under the platforms |
+
+The moves are shown in the [Assembly tips](/legacy/tips).

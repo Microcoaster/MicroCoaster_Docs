@@ -23,11 +23,10 @@ Le Legacy Plus Kit est le Legacy Kit avec deux extensions dans la boîte : voir 
 
 ## Lire une page de manuel
 
-- Un **chapitre** est une division numérotée du manuel. Une **étape** est une action numérotée à l'intérieur d'une planche.
-- Une **planche** est une page du manuel reproduite en image. Cliquez dessus pour l'agrandir.
-- Une **vignette** est un dessin de détail à l'intérieur d'une planche.
-- La grille de pièces d'un chapitre donne les pièces à prendre et leur quantité.
-- Sur la plupart des images de structure et de voie, les pièces grises sont déjà montées et les pièces noires sont celles que vous ajoutez. Chaque page de manuel dit à quels chapitres cette convention s'applique.
+- Un **chapitre** est une division numérotée du manuel. Une **étape** est un moment du montage à l'intérieur d'un chapitre.
+- La grille de pièces donne les pièces à prendre pour l'étape, avec leur quantité.
+- La vue qui suit montre ces pièces en place. Les noires sont celles que vous ajoutez, les grises sont déjà montées.
+- Le bouton « Voir en 3D » vous laisse tourner autour de la vue. Un clic sur l'image l'agrandit.
 
 Les noms de pièces employés sur ce site sont ceux des fiches du catalogue : voir [Les pièces de la Legacy Series](/legacy/parts).
 
@@ -62,7 +61,7 @@ Dans tous les cas, lisez d'abord [Avant de monter](/start/before-you-build) : le
 
 ### Legacy Plus Kit
 
-Partez de l'ordre du Legacy Kit. Les deux extensions de la boîte sont décrites sur la page [Les extensions Legacy Series](/legacy/expansions).
+Partez de l'ordre du Legacy Kit. Les deux extensions de la boîte sont décrites sur la page [Les extensions Legacy Series](/legacy/expansions). Pour les placer, suivez [Le circuit Legacy Plus](/legacy/plus-layout), étape par étape.
 
 ### Sans kit entre les mains
 
@@ -76,6 +75,7 @@ Chaque sujet commun à plusieurs kits est expliqué sur une seule page. Les page
 |---|---|
 | Assemblages de base, bloc du lift, longueurs des supports, liaison des plateformes | [Les bases du système](/legacy/basics) |
 | Structure et voie du Legacy Kit | [Manuel du Legacy Kit](/legacy/manual) |
+| Circuit du Legacy Plus Kit | [Le circuit Legacy Plus](/legacy/plus-layout) |
 | Structure et voie du Starter Kit | [Manuel du Starter Kit](/legacy/starter-manual) |
 | Structure et voie du Starter Kit Lite | [Manuel du Starter Kit Lite](/legacy/lite-manual) |
 | Chaîne du lift | [Monter et poser la chaîne](/legacy/chain) |

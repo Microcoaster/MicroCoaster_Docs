@@ -71,7 +71,7 @@ Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#
 
 Le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte. Il a été annoncé le 12 avril 2025 sous le nom Legacy+ Kit. Le 17 avril 2025, les premières précommandes européennes du Legacy Kit sont passées à cette version sans supplément. La passerelle du lift n'est pas incluse.
 
-Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit).
+Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit). Un tracé complet, avec son plan coté : [Le circuit Legacy Plus](/legacy/plus-layout).
 
 ::includes kit-legacy-plus-kit
 

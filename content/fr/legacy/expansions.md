@@ -13,6 +13,8 @@ Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont 
 
 Pour une première extension, prenez la Length Expansion : la hauteur du lift donne déjà assez de vitesse. Une Length Expansion équivaut à peu près à un corkscrew.
 
+Pour voir la Length et la Height montées ensemble sur un Legacy Kit : [Le circuit Legacy Plus](/legacy/plus-layout).
+
 ## Length Expansion
 
 Ajoute de la voie, avec les plateformes et les supports pour la porter.
@@ -81,7 +83,7 @@ Un pont courbé vers le haut, un droit et un courbé vers le bas.
 
 Fiche : [Track-Bridges](part:legacy-track-bridges).
 
-::gallery legacy-track-bridges 2 | De gauche à droite : courbé vers le haut, droit, courbé vers le bas
+::assembly bridge-three | Les trois ponts à leur place : dans un creux, sur une voie droite, sur une bosse
 
 ::prices legacy-track-bridges
 

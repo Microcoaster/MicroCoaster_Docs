@@ -23,11 +23,10 @@ The Legacy Plus Kit is the Legacy Kit with two expansions in the box: see [Legac
 
 ## Reading a manual page
 
-- A **chapter** is a numbered division of the manual. A **step** is a numbered action inside a plate.
-- A **plate** is a page of the manual reproduced as an image. Click it to enlarge it.
-- An **inset** is a detail drawing inside a plate.
-- The parts grid of a chapter gives the parts to take and their quantity.
-- On most structure and track images, grey parts are already in place and black parts are the ones you add. Each manual page says which chapters follow this convention.
+- A **chapter** is a numbered division of the manual. A **step** is one moment of the build inside a chapter.
+- The parts grid gives the parts to take for the step, with their quantity.
+- The view that follows shows these parts in place. The black ones are those you add, the grey ones are already built.
+- The "View in 3D" button lets you turn around the view. Click the image to enlarge it.
 
 The part names used on this site are those of the catalogue sheets: see [Legacy Series parts](/legacy/parts).
 
@@ -42,7 +41,7 @@ In every case, read [Before you build](/start/before-you-build) first: time, spa
 3. [Assembling and fitting the chain](/legacy/chain): chapter 13.
 4. [The Legacy train](/legacy/train): chapter 15.
 5. [First run](/legacy/train#first-run), on the train page.
-6. [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation): chapter 14. The lift catwalk is an extension sold separately. It is not in the box of the Legacy Kit.
+6. [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation): chapter 14. The lift catwalk is an expansion sold separately. It is not in the box of the Legacy Kit.
 
 ### Starter Kit
 
@@ -62,7 +61,7 @@ In every case, read [Before you build](/start/before-you-build) first: time, spa
 
 ### Legacy Plus Kit
 
-Start from the order of the Legacy Kit. The two expansions in the box are described on the page [Legacy Series expansions](/legacy/expansions).
+Start from the order of the Legacy Kit. The two expansions in the box are described on the page [Legacy Series expansions](/legacy/expansions). To place them, follow [The Legacy Plus layout](/legacy/plus-layout), step by step.
 
 ### With no kit in hand
 
@@ -76,6 +75,7 @@ Each subject shared by several kits is explained on a single page. The manual pa
 |---|---|
 | Basic assemblies, lift unit, support lengths, platform connection | [System fundamentals](/legacy/basics) |
 | Structure and track of the Legacy Kit | [Legacy Kit manual](/legacy/manual) |
+| Legacy Plus Kit layout | [The Legacy Plus layout](/legacy/plus-layout) |
 | Structure and track of the Starter Kit | [Starter Kit manual](/legacy/starter-manual) |
 | Structure and track of the Starter Kit Lite | [Starter Kit Lite manual](/legacy/lite-manual) |
 | Lift chain | [Assembling and fitting the chain](/legacy/chain) |
