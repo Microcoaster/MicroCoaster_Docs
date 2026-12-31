@@ -1,6 +1,6 @@
 ---
 title: A complete layout
-description: "A layout to build around the lift of the Legacy Kit: loop, wide banked turn, corkscrew, hill and final turn. Dimensions, track length and on-board view."
+description: A layout to build around the lift of the Legacy Kit: loop, wide banked turn, corkscrew, hill and final turn. Dimensions, track length and on-board view.
 forum: circuits
 updated: 2026-12-31
 toc: 2

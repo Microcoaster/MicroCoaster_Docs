@@ -1,6 +1,6 @@
 ---
 title: Un circuit complet
-description: "Un tracé à construire autour du lift du Legacy Kit : looping, grand virage incliné, corkscrew, bosse et virage final. Dimensions, longueur de voie et vue à bord."
+description: Un tracé à construire autour du lift du Legacy Kit : looping, grand virage incliné, corkscrew, bosse et virage final. Dimensions, longueur de voie et vue à bord.
 forum: circuits
 updated: 2026-12-31
 toc: 2
