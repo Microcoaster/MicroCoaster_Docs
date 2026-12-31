@@ -165,7 +165,7 @@ Partez de l'entrée du bloc, revenez-y, et coupez là le rail à la longueur. D'
 
 ## 7. Monter et poser la chaîne
 
-L'ordre des maillons est sur la page [Monter et poser la chaîne](/legacy/chain#l-ordre-des-maillons), et la pose à la manivelle dans [Sur le Starter Kit Lite, une manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle). Le nombre de maillons est exact.
+L'ordre des maillons est sur la page [Monter et poser la chaîne](/legacy/chain#l-ordre-des-maillons), et la pose à la manivelle dans [Sur le Starter Kit Lite, une manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle). La boîte en contient quelques-uns de plus que nécessaire : voyez [Combien de maillons](/legacy/chain#combien-de-maillons).
 
 ::kitstep lite 7
 

@@ -18,7 +18,7 @@ Les quantités sont dans [Combien de maillons](#combien-de-maillons).
 
 ## L'ordre des maillons
 
-Disposez toutes les pièces de la chaîne dans cet ordre : un maillon à crochet, puis quatre maillons plats, et le motif recommence. Sur le dessin ci-dessous, la chaîne assemblée à gauche répète ce motif trois fois. Les cinq maillons séparés à droite le montrent une fois.
+Disposez les maillons dans cet ordre : un maillon à crochet, puis quatre maillons plats, et le motif recommence. Sur le dessin ci-dessous, la chaîne assemblée à gauche répète ce motif trois fois. Les cinq maillons séparés à droite le montrent une fois.
 
 ![Un maillon à crochet puis quatre maillons plats ; la chaîne descendue sur le haut du lift (1), guidée vers le bas avec un outil (2)](manual:legacy/40)
 
@@ -48,19 +48,27 @@ Tourner le bouton « Speed-Controll » ne change pas grand-chose à l'œil. Le l
 
 ## Combien de maillons
 
-La chaîne n'a pas de tendeur. Elle circule sur le dessus des segments du lift et revient à l'intérieur, sa longueur est donc fixée par les segments du lift. Un maillon de trop ou de moins, et elle se bloque ou patine.
+Un maillon casse de temps en temps. Chaque kit en contient donc quelques-uns de plus que nécessaire :
 
-Le Legacy Kit a un Lift-Segment-A, deux Lift-Segment-B et deux Lift-Segment-C. Sa chaîne compte 195 maillons :
+| Kit | Dans la boîte | Sur le lift, environ | De rechange, environ |
+| --- | --- | --- | --- |
+| Legacy Kit | 195 | 190 | 5 |
+| Starter Kit | 135 | 130 | 5 |
+| Starter Kit Lite | 135 | 110 | 25 |
+
+La chaîne n'a pas de tendeur : sa longueur est fixée par les segments du lift. Trop longue ou trop courte, elle se bloque ou patine. Avant de la fermer, vérifiez que ses deux bouts se rejoignent. S'il en manque, ajoutez un groupe de cinq maillons, un à crochet et quatre plats. S'il y a du mou, retirez-en un. Par groupes de cinq, le motif se referme toujours sans crochet décalé.
+
+Gardez les maillons restants : ils remplaceront ceux qui cassent.
+
+Le contenu de la boîte du Legacy Kit :
 
 ::kitstep legacy 13
 
-Le Starter Kit a un Lift-Segment-A, un Lift-Segment-B et deux Lift-Segment-C. Sa chaîne compte 135 maillons :
+Celui du Starter Kit, le même que dans le Starter Kit Lite :
 
 ::kitstep starter 7
 
-Le Starter Kit Lite a les mêmes segments de lift que le Starter Kit, sur un bloc du lift à manivelle. Sa chaîne est la même que celle du Starter Kit : 27 maillons à crochet et 108 maillons plats.
-
-Chaque segment est livré avec ses maillons, quatre maillons plats pour un maillon à crochet :
+Les maillons sont livrés avec les segments du lift, quatre maillons plats pour un maillon à crochet :
 
 | Segment | Maillons à crochet | Maillons plats |
 | --- | --- | --- |
@@ -68,9 +76,7 @@ Chaque segment est livré avec ses maillons, quatre maillons plats pour un maill
 | Lift-Segment-B | 12 | 48 |
 | Lift-Segment-C | 5 | 20 |
 
-Additionnez les lignes des segments d'un kit et vous obtenez sa chaîne. La [Height-Expansion](part:legacy-height-expansion) suit la même règle : elle ajoute un Lift-Segment-B à un lift et vient avec 12 maillons à crochet et 48 maillons plats.
-
-Chacun de ces totaux est un multiple de cinq, le motif du dessin se referme donc sur lui-même sans trou ni crochet décalé.
+La [Height-Expansion](part:legacy-height-expansion) ajoute un Lift-Segment-B à un lift et vient avec 12 maillons à crochet et 48 maillons plats.
 
 ## Sur le Starter Kit Lite, une manivelle
 

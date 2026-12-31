@@ -317,7 +317,7 @@ Partez du Track-Bridge, revenez-y, et coupez là le rail à la longueur avec une
 
 ## 13. Monter et installer la chaîne
 
-L'ordre des maillons et la pose, étape par étape, sont sur la page [Monter et poser la chaîne](/legacy/chain). Le nombre de maillons est exact : la chaîne n'a pas de tendeur, et un maillon de trop ou de moins la bloque ou la fait patiner.
+L'ordre des maillons et la pose, étape par étape, sont sur la page [Monter et poser la chaîne](/legacy/chain). La boîte en contient quelques-uns de plus que nécessaire : voyez [Combien de maillons](/legacy/chain#combien-de-maillons).
 
 ::kitstep legacy 13
 

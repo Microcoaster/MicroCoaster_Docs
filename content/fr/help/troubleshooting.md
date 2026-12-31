@@ -23,7 +23,7 @@ Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
 | La chaîne se bloque | Résidus dans les rainures de la chaîne | Décrochez la chaîne, démontez le lift, nettoyez les rainures. |
-| La chaîne n'avance pas, ou patine | Mauvais nombre de maillons, chaîne mal alignée | Le nombre de maillons doit correspondre au nombre de segments du lift. Un tout petit tournevis plat ouvre les maillons |
+| La chaîne n'avance pas, ou patine | Chaîne trop longue ou trop courte, ou mal alignée | Ajustez [le nombre de maillons](/legacy/chain#combien-de-maillons) à la longueur du lift. Un tout petit tournevis plat ouvre les maillons |
 | La chaîne n'accroche pas le train | Rail pas bien en place sur le lift, problème de taquet ou de roue sous le train | Vérifiez le taquet et les roues. Pincez le rail sur le lift. Placez ce tronçon de voie plus loin |
 | Le train cale au pied du lift | Pas assez de vitesse pour sauter sur le segment droit. Connu sur tous les kits | Aidez-le avec un doigt. Voir [Lift](/drive/lift-hill#le-train-cale-au-pied-du-lift) |
 | Les wagons se détachent sur le lift | Mauvaises vis dans les segments du lift | Utilisez des M2x4 |

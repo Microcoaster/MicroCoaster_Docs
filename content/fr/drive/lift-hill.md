@@ -64,7 +64,7 @@ Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitess
 
 ### Ajouter un segment
 
-La chaîne n'a pas de tendeur, le nombre de maillons doit donc correspondre exactement au nombre de segments. Chaque segment est vendu avec les maillons qui correspondent à sa longueur : un Lift-Segment-B ajoute 12 maillons à crochet et 48 maillons plats. Gardez l'ordre de la chaîne, un maillon à crochet puis quatre maillons plats. Le compte de chaque kit est dans [Combien de maillons](/legacy/chain#combien-de-maillons).
+La chaîne n'a pas de tendeur, elle doit donc avoir la longueur du lift. Chaque segment est vendu avec ses maillons : un Lift-Segment-B ajoute 12 maillons à crochet et 48 maillons plats. Gardez l'ordre de la chaîne, un maillon à crochet puis quatre maillons plats. Le compte de chaque kit est dans [Combien de maillons](/legacy/chain#combien-de-maillons).
 
 ## Problèmes courants
 

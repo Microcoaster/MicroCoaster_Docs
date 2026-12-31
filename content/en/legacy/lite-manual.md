@@ -165,7 +165,7 @@ Start at the entry of the unit, come back to it, and cut the rail to length ther
 
 ## 7. Chain assembly & installation
 
-The order of the links is on the page [Assembling and fitting the chain](/legacy/chain#the-order-of-the-links), and the fitting with the crank in [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank). The number of links is exact.
+The order of the links is on the page [Assembling and fitting the chain](/legacy/chain#the-order-of-the-links), and the fitting with the crank in [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank). The box holds a few more than needed: see [How many links](/legacy/chain#how-many-links).
 
 ::kitstep lite 7
 

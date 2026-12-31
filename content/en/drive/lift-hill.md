@@ -64,7 +64,7 @@ The knob that the lift unit labels "Speed-Controll" is the speed control. The ch
 
 ### Adding a segment
 
-The chain has no tensioner, so the number of links must match the number of segments exactly. Each segment is sold with the links for its length: a Lift-Segment-B adds 12 links with hook and 48 flat links. Keep the order of the chain, one link with hook then four flat links. The count for each kit is in [How many links](/legacy/chain#how-many-links).
+The chain has no tensioner, so it must be the length of the lift. Each segment is sold with its links: a Lift-Segment-B adds 12 links with hook and 48 flat links. Keep the order of the chain, one link with hook then four flat links. The count for each kit is in [How many links](/legacy/chain#how-many-links).
 
 ## Common problems
 

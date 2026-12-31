@@ -48,19 +48,27 @@ Turning the "Speed-Controll" knob does not change much to the eye. The lift stay
 
 ## How many links
 
-The chain has no tensioner. It runs on top of the lift segments and comes back inside them, so its length is fixed by the segments of the lift. One link too many or too few and it jams or slips.
+A link breaks from time to time. Each kit therefore holds a few more than needed:
 
-The Legacy Kit has one Lift-Segment-A, two Lift-Segment-B and two Lift-Segment-C. Its chain has 195 links:
+| Kit | In the box | On the lift, about | Spare, about |
+| --- | --- | --- | --- |
+| Legacy Kit | 195 | 190 | 5 |
+| Starter Kit | 135 | 130 | 5 |
+| Starter Kit Lite | 135 | 110 | 25 |
+
+The chain has no tensioner: its length is fixed by the segments of the lift. Too long or too short, it jams or slips. Before you close it, check that its two ends meet. If it falls short, add a group of five links, one with hook and four flat. If it is slack, remove one. In groups of five, the pattern always closes with no hook out of step.
+
+Keep the links left over: they will replace the ones that break.
+
+What the box of the Legacy Kit holds:
 
 ::kitstep legacy 13
 
-The Starter Kit has one Lift-Segment-A, one Lift-Segment-B and two Lift-Segment-C. Its chain has 135 links:
+And that of the Starter Kit, the same as in the Starter Kit Lite:
 
 ::kitstep starter 7
 
-The Starter Kit Lite has the same lift segments as the Starter Kit, on a lift unit with a hand crank. Its chain is the same as that of the Starter Kit: 27 links with hook and 108 flat links.
-
-Each segment comes with its links, four flat links for one link with hook:
+The links come with the lift segments, four flat links for one link with hook:
 
 | Segment | Links with hook | Flat links |
 | --- | --- | --- |
@@ -68,9 +76,7 @@ Each segment comes with its links, four flat links for one link with hook:
 | Lift-Segment-B | 12 | 48 |
 | Lift-Segment-C | 5 | 20 |
 
-Add the lines of the segments of a kit and you get its chain. The [Height-Expansion](part:legacy-height-expansion) follows the same rule: it adds one Lift-Segment-B to a lift and comes with 12 links with hook and 48 flat links.
-
-Each of these totals is a multiple of five, so the pattern of the drawing closes on itself with no gap and no hook out of step.
+The [Height-Expansion](part:legacy-height-expansion) adds one Lift-Segment-B to a lift and comes with 12 links with hook and 48 flat links.
 
 ## On the Starter Kit Lite, a hand crank
 

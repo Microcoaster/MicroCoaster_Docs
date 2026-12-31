@@ -239,7 +239,7 @@ Start at the Track-Bridge, come back to it, and cut the rail to length there wit
 
 ## 7. Chain assembly & installation
 
-The order of the links and the fitting, step by step, are on the page [Assembling and fitting the chain](/legacy/chain). The number of links is exact: the chain has no tensioner, and one link too many or too few makes it jam or slip.
+The order of the links and the fitting, step by step, are on the page [Assembling and fitting the chain](/legacy/chain). The box holds a few more than needed: see [How many links](/legacy/chain#how-many-links).
 
 ::kitstep starter 7
 
