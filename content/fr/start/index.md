@@ -29,7 +29,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **calcul des forces, exemples chiffrés** : [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces), dans La physique d'un coaster
 - **capot avant** (glossaire) : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
 - **chaîne** (glossaire) : [Monter et poser la chaîne](/legacy/chain)
-- **chaîne qui se bloque** : [La chaîne se bloque](/drive/lift-hill#la-chaine-se-bloque), dans Lift
+- **chaîne qui se bloque** : [La chaîne se bloque](/drive/lift-hill#la-chaine-se-bloque), dans Lift V1
 - **chaîne, nombre de maillons** : [Combien de maillons](/legacy/chain#combien-de-maillons), dans Monter et poser la chaîne
 - **chaîne, ordre des maillons** : [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons), dans Monter et poser la chaîne
 - **chaîne, pose en sept étapes** : [Poser la chaîne](/legacy/chain#poser-la-chaine), dans Monter et poser la chaîne
@@ -48,7 +48,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **console** (glossaire) : [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage), dans Manuel du Legacy Kit
 - **corkscrew** (glossaire) : [5.3 Corkscrews](/layout/physics#5-3-corkscrews), dans La physique d'un coaster
 - **corkscrew, le monter** : [4. Construire le corkscrew](/legacy/manual#4-construire-le-corkscrew), dans Manuel du Legacy Kit
-- **crête** (glossaire) : [Fonctionnement](/drive/lift-hill#fonctionnement), dans Lift
+- **crête** (glossaire) : [Fonctionnement](/drive/lift-hill#fonctionnement), dans Lift V1
 - **dépannage** : [Dépannage](/help/troubleshooting)
 - **dépendances entre les sujets** : [Ce qui dépend de quoi](/start/manuals#ce-qui-depend-de-quoi), dans Les manuels et le guide
 - **descentes et bosses** : [5.1 Descentes et bosses](/layout/physics#5-1-descentes-et-bosses), dans La physique d'un coaster
@@ -93,9 +93,9 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **kits de la Legacy Series** : [Les kits](/legacy/kits#les-kits), dans Les kits Legacy Series
 - **liaison des plateformes** : [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes), dans Les bases du système
 - **lien de passerelle** (glossaire) : [14. Installer la passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift), dans Manuel du Legacy Kit
-- **lift** (glossaire) : [Fonctionnement](/drive/lift-hill#fonctionnement), dans Lift
-- **lift, ajouter un segment** : [Ajouter un segment](/drive/lift-hill#ajouter-un-segment), dans Lift
-- **lift, bouton de vitesse** : [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse), dans Lift
+- **lift** (glossaire) : [Fonctionnement](/drive/lift-hill#fonctionnement), dans Lift V1
+- **lift, ajouter un segment** : [Ajouter un segment](/drive/lift-hill#ajouter-un-segment), dans Lift V1
+- **lift, bouton de vitesse** : [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse), dans Lift V1
 - **Lift-Segment-E** (glossaire) : [Lift-Segment-E](part:legacy-lift-top)
 - **liste « Items »** (glossaire) : [Les pièces du train](/legacy/train#les-pieces-du-train), dans Le train Legacy
 - **longueurs des supports** : [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports), dans Les bases du système
@@ -134,7 +134,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **roues** : [Les roues](/legacy/train#les-roues), dans Le train Legacy
 - **roulement à billes** (glossaire) : [Étape 6 : l'attelage](/legacy/train#etape-6-l-attelage), dans Le train Legacy
 - **segment de freinage** (glossaire) : [Zone de freinage](/drive/brake-run)
-- **segment du lift** (glossaire) : [Pièces](/drive/lift-hill#pieces), dans Lift
+- **segment du lift** (glossaire) : [Pièces](/drive/lift-hill#pieces), dans Lift V1
 - **siège** (glossaire) : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
 - **sièges et caisses de wagon** : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
 - **spine** (glossaire) : [8. Raccorder la spine de la voie](/legacy/manual#8-raccorder-la-spine-de-la-voie), dans Manuel du Legacy Kit
@@ -145,7 +145,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **structure** (glossaire) : [Ce qui dépend de quoi](/start/manuals#ce-qui-depend-de-quoi), dans Les manuels et le guide
 - **support** (glossaire) : [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports), dans Les bases du système
 - **support et garantie** : [Support et garantie](/help/support)
-- **taquet** (glossaire) : [Fonctionnement](/drive/lift-hill#fonctionnement), dans Lift
+- **taquet** (glossaire) : [Fonctionnement](/drive/lift-hill#fonctionnement), dans Lift V1
 - **tenon** (glossaire) : [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a), dans Les bases du système
 - **Track-B et Track-C** (glossaire) : [Track-B et Track-C](/legacy/basics#track-b-et-track-c), dans Les bases du système
 - **Track-Bridge** (glossaire) : [10. Monter la voie](/legacy/manual#10-monter-la-voie), dans Manuel du Legacy Kit
@@ -187,10 +187,10 @@ Chaque nom ouvre la fiche de la pièce. Le second lien mène à la section qui m
 - [Joint-D](part:legacy-joint-d) : [2. Monter le lift](/legacy/starter-manual#2-monter-le-lift), dans Manuel du Starter Kit
 - [Joint-E](part:legacy-joint-e) : [La structure](/legacy/parts#la-structure), dans Les pièces de la Legacy Series
 - [Length-Expansion](part:legacy-length-expansion) : [Length Expansion](/legacy/expansions#length-expansion), dans Les extensions Legacy Series
-- [Lift-Segment-A](part:legacy-lift-segment-a) : [Pièces](/drive/lift-hill#pieces), dans Lift
-- [Lift-Segment-B](part:legacy-lift-segment-b) : [Pièces](/drive/lift-hill#pieces), dans Lift
-- [Lift-Segment-C](part:legacy-lift-segment-c) : [Pièces](/drive/lift-hill#pieces), dans Lift
-- [Lift-Segment-E](part:legacy-lift-top) : [Pièces](/drive/lift-hill#pieces), dans Lift
+- [Lift-Segment-A](part:legacy-lift-segment-a) : [Pièces](/drive/lift-hill#pieces), dans Lift V1
+- [Lift-Segment-B](part:legacy-lift-segment-b) : [Pièces](/drive/lift-hill#pieces), dans Lift V1
+- [Lift-Segment-C](part:legacy-lift-segment-c) : [Pièces](/drive/lift-hill#pieces), dans Lift V1
+- [Lift-Segment-E](part:legacy-lift-top) : [Pièces](/drive/lift-hill#pieces), dans Lift V1
 - [M2x4 and M2x5 screws](part:legacy-m2-screws) : [Les vis](/start/before-you-build#les-vis), dans Avant de monter
 - [Platform-A](part:legacy-platform-a) : [La base](/legacy/parts#la-base), dans Les pièces de la Legacy Series
 - [Platform-B](part:legacy-platform-b) : [La base](/legacy/parts#la-base), dans Les pièces de la Legacy Series
@@ -226,5 +226,5 @@ Les pages de la documentation, dans l'ordre du sommaire.
 - **Founders Edition** : [Founders Edition](/founders/overview)
 - **Zephyr** : [Zephyr](/zephyr/overview), [Modèle tout-en-un à imprimer](/zephyr/printable-model)
 - **Circuits** : [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics), [Construire un looping](/layout/looping)
-- **Lift, freins et launch** : [Lift](/drive/lift-hill), [Zone de freinage](/drive/brake-run), [Batteries et alimentation](/drive/batteries)
+- **Lift, freins et launch** : [Lift V1](/drive/lift-hill), [Zone de freinage](/drive/brake-run), [Batteries et alimentation](/drive/batteries)
 - **Aide** : [Dépannage](/help/troubleshooting), [Support et garantie](/help/support)

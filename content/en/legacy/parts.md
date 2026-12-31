@@ -39,7 +39,7 @@ Track-A is the standard crosstie. Track-B and Track-C are the round mounts pushe
 
 ## The lift
 
-Lift-Segment A, B and C are each sold with the chain links that go with their length. The Lift-Segment-E is the end piece of the lift, inside which the chain turns back. The Brake-Run segment and the Lift-Segment-E are not sold alone and have no chain. The Brake-Run segment comes in the Legacy Kit, the Legacy Plus Kit and the Brake-Run Expansion, the Lift-Segment-E only in the kits. See [Lift hill](/drive/lift-hill), and [Assembling and fitting the chain](/legacy/chain) for the chain.
+Lift-Segment A, B and C are each sold with the chain links that go with their length. The Lift-Segment-E is the end piece of the lift, inside which the chain turns back. The Brake-Run segment and the Lift-Segment-E are not sold alone and have no chain. The Brake-Run segment comes in the Legacy Kit, the Legacy Plus Kit and the Brake-Run Expansion, the Lift-Segment-E only in the kits. See [Lift V1](/drive/lift-hill), and [Assembling and fitting the chain](/legacy/chain) for the chain.
 
 ::grid legacy lift,catwalk
 

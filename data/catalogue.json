@@ -3227,6 +3227,28 @@
    ],
    "images": [
     {
+     "file": "legacy-height-expansion-studio-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The added segment on its supports, in 3D.",
+      "fr": "Le segment ajouté sur ses supports, en 3D."
+     },
+     "studio": true
+    },
+    {
+     "file": "legacy-height-expansion-studio-2",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The added segment, close up, in 3D.",
+      "fr": "Le segment ajouté, de près, en 3D."
+     },
+     "studio": true
+    },
+    {
      "file": "legacy-height-expansion-photo-1",
      "view": "photo",
      "w": 1080,
@@ -3906,6 +3928,17 @@
       "fr": "Le circuit terminé en 3D."
      },
      "compare": true
+    },
+    {
+     "file": "kit-starter-kit-studio-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The lift unit with its knob and its switch, in 3D.",
+      "fr": "Le bloc du lift avec son bouton et son interrupteur, en 3D."
+     },
+     "studio": true
     }
    ],
    "basis": "shop",
@@ -4202,6 +4235,28 @@
       "fr": "Le circuit terminé en 3D."
      },
      "compare": true
+    },
+    {
+     "file": "kit-legacy-kit-studio-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The train picked up at the foot of the lift, in 3D.",
+      "fr": "Le train pris au pied du lift, en 3D."
+     },
+     "studio": true
+    },
+    {
+     "file": "kit-legacy-kit-studio-2",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The train at the top of the lift, in 3D.",
+      "fr": "Le train en haut du lift, en 3D."
+     },
+     "studio": true
     }
    ],
    "basis": "shop",

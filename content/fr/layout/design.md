@@ -28,7 +28,7 @@ La longueur compte plus que la hauteur.
 - trois segments à 35 degrés, c'est la meilleure utilisation du lift ;
 - avec cinq segments, la vitesse n'est plus entièrement exploitée.
 
-Plus de détails dans [Lift](/drive/lift-hill).
+Plus de détails dans [Lift V1](/drive/lift-hill).
 
 ## Les supports
 

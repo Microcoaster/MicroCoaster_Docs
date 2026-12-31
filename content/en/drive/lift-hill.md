@@ -1,16 +1,18 @@
 ---
-title: Lift hill
+title: Lift V1
 description: How the chain lift works and is powered, how many segments to use and at what angle, what to do when the chain jams or lets the train go.
 forum: propulsion
 photo: lifthill
 updated: 2026-12-31
 ---
 
+The Lift V1 is the motorised lift of the Legacy Series, the one in the Starter Kit and the Legacy Kit. The Starter Kit Lite has [a hand-cranked lift](/legacy/chain#on-the-starter-kit-lite-a-hand-crank).
+
 ## How it works
 
 The lift unit drives a chain that runs in a groove above and below the lift segments. Some links carry a hook. The hook catches the chain dog under the train and carries it to the top, where the crest lets the train go.
 
-::gallery kit-legacy-kit 6,2 | The train picked up at the foot of the lift, and at the top
+::gallery kit-legacy-kit 16,17 | The train picked up at the foot of the lift, and at the top
 
 ## Specifications
 
@@ -50,7 +52,7 @@ On the Founders Edition, a lift set at more than 80 degrees means pushing the tr
 
 The [Height-Expansion](part:legacy-height-expansion) adds one segment with its chain and the supports to raise the lift.
 
-::gallery legacy-height-expansion 1 | The Height-Expansion on its supports
+::gallery legacy-height-expansion 2 | The added segment, on top of its supports
 
 The Founders Edition has its own lift segments, listed in the [parts catalogue](/parts).
 
@@ -60,7 +62,7 @@ The Founders Edition has its own lift segments, listed in the [parts catalogue](
 
 The knob that the lift unit labels "Speed-Controll" is the speed control. The chain plates of the manuals call it the potentiometer. Turning it changes little to the eye: the lift stays slow from one end of the knob to the other, and that is normal. A train that does not finish the lap is not a matter of this knob: see [The train does not come back to the lift](/drive/lift-hill#the-train-does-not-come-back-to-the-lift).
 
-::gallery kit-starter-kit 5 | The lift unit of the Starter Kit, with its knob and its switch
+::gallery kit-starter-kit 9 | The lift unit of the Starter Kit, with its knob and its switch
 
 ### Adding a segment
 

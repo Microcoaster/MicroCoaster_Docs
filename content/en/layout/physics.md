@@ -42,7 +42,7 @@ v = √(2·g·h·(1 − p))
 
 Two rules for the designer come from this. No point of the layout can be higher than the top of the lift, and every high point must be lower than the one before it. A train that just comes back to the foot of the lift has spent in losses exactly the height the lift gave it.
 
-How much lift a layout needs is in [The lift comes first](/layout/design#the-lift-comes-first) and in [Lift hill](/drive/lift-hill).
+How much lift a layout needs is in [The lift comes first](/layout/design#the-lift-comes-first) and in [Lift V1](/drive/lift-hill).
 
 ## Friction
 

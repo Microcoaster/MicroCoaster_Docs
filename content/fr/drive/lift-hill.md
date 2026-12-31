@@ -1,16 +1,18 @@
 ---
-title: Lift
+title: Lift V1
 description: Comment le lift à chaîne fonctionne et s'alimente, combien de segments utiliser et à quel angle, que faire quand la chaîne se bloque ou lâche le train.
 forum: propulsion
 photo: lifthill
 updated: 2026-12-31
 ---
 
+Le Lift V1 est le lift motorisé de la Legacy Series, celui du Starter Kit et du Legacy Kit. Le Starter Kit Lite a [un lift à manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle).
+
 ## Fonctionnement
 
 Le bloc du lift entraîne une chaîne qui circule dans une rainure au-dessus et au-dessous des segments du lift. Certains maillons portent un crochet. Le crochet attrape le taquet situé sous le train et l'emmène jusqu'en haut, où la crête lâche le train.
 
-::gallery kit-legacy-kit 6,2 | Le train pris au pied du lift, puis en haut
+::gallery kit-legacy-kit 16,17 | Le train pris au pied du lift, puis en haut
 
 ## Caractéristiques
 
@@ -50,7 +52,7 @@ Sur la Founders Edition, un lift réglé à plus de 80 degrés oblige à pousser
 
 La [Height-Expansion](part:legacy-height-expansion) ajoute un segment avec sa chaîne et les supports pour rehausser le lift.
 
-::gallery legacy-height-expansion 1 | La Height-Expansion sur ses supports
+::gallery legacy-height-expansion 2 | Le segment ajouté, en haut de ses supports
 
 La Founders Edition a ses propres segments de lift, listés dans le [catalogue des pièces](/parts).
 
@@ -60,7 +62,7 @@ La Founders Edition a ses propres segments de lift, listés dans le [catalogue d
 
 Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitesse. Les planches de la chaîne des manuels l'appellent le potentiomètre. Le tourner ne change pas grand-chose à l'œil : le lift reste lent d'un bout à l'autre de sa course, et c'est normal. Un train qui ne finit pas le tour n'est pas une affaire de bouton : voir [Le train ne revient pas jusqu'au lift](/drive/lift-hill#le-train-ne-revient-pas-jusqu-au-lift).
 
-::gallery kit-starter-kit 5 | Le bloc du lift du Starter Kit, avec son bouton et son interrupteur
+::gallery kit-starter-kit 9 | Le bloc du lift du Starter Kit, avec son bouton et son interrupteur
 
 ### Ajouter un segment
 

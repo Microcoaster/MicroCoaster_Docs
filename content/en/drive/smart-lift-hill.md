@@ -1,13 +1,13 @@
 ---
-title: Smart lift hill
-description: The connected lift under development: what it drives, its pins, its settings and its rules.
+title: Lift V2
+description: The Lift V2, the connected lift under development: what it drives, its pins, its settings and its rules.
 forum: propulsion
 access: team
 status: prototype
 updated: 2026-12-31
 ---
 
-A connected version of the lift, driven from the Web App, is being developed. It drives the chain motor, watches the real speed and detects the arrival at the top.
+The Lift V2 is the connected version of the lift, built around its own circuit board (PCB) and driven from the Web App. It is being developed. The [Lift V1](/drive/lift-hill) is the one already released with the Legacy Series. It drives the chain motor, watches the real speed and detects the arrival at the top.
 
 ::diagram lift
 

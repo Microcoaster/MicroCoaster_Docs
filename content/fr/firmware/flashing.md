@@ -22,7 +22,7 @@ Chaque module a son propre dépôt dans l'[organisation MicroCoaster sur GitHub]
 | `Switch-Track` | L'[aiguillage](/modules/switch-track), version 2.0.0 |
 | `ESP-32-led` | Banc de test de l'aiguillage, avec deux LED à la place du vérin |
 | `Launch-Track` | Le [launch](/drive/launch-track). Squelette 0.1.0 |
-| `Lift-Hill` | Le [lift connecté](/drive/smart-lift-hill). Squelette 0.1.0 |
+| `Lift-Hill` | Le [Lift V2](/drive/smart-lift-hill). Squelette 0.1.0 |
 | `Module-Audio` | Le [lecteur audio](/modules/audio-module), version 0.0.0 |
 | `Smoke-Machine` | La [machine à fumée](/modules/smoke-machine). Spécification seulement |
 | `MicroCoasterWebApp` | La Web App |

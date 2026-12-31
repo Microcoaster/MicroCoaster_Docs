@@ -1,13 +1,13 @@
 ---
-title: Lift connecté
-description: Le lift connecté en cours de développement : ce qu'il pilote, ses broches, ses réglages et ses règles.
+title: Lift V2
+description: Le Lift V2, le lift connecté en cours de développement : ce qu'il pilote, ses broches, ses réglages et ses règles.
 forum: propulsion
 access: team
 status: prototype
 updated: 2026-12-31
 ---
 
-Une version connectée du lift, pilotée depuis la Web App, est en cours de développement. Elle pilote le moteur de la chaîne, surveille la vitesse réelle et détecte l'arrivée au sommet.
+Le Lift V2 est la version connectée du lift, construite autour de sa propre carte électronique (PCB) et pilotée depuis la Web App. Il est en cours de développement. Le [Lift V1](/drive/lift-hill) est celui déjà sorti avec la Legacy Series. Elle pilote le moteur de la chaîne, surveille la vitesse réelle et détecte l'arrivée au sommet.
 
 ::diagram lift
 

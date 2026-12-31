@@ -6,11 +6,11 @@ forum: legacy
 updated: 2026-12-31
 ---
 
-This page is the reference for the lift chain of the Legacy Series: what it is made of, in what order its links go together, how many links each kit needs and how the chain is fitted. It applies to every kit, and each manual refers to it. How the lift works, how it is powered and what goes wrong with it are on the [Lift hill](/drive/lift-hill) page.
+This page is the reference for the lift chain of the Legacy Series: what it is made of, in what order its links go together, how many links each kit needs and how the chain is fitted. It applies to every kit, and each manual refers to it. How the lift works, how it is powered and what goes wrong with it are on the [Lift V1](/drive/lift-hill) page.
 
 ## What the chain is made of
 
-The chain is made of two kinds of links: the flat link and the link with hook. In the shop they are called "Chain-Link Flat" and "Chain-Link with Hook". The hook catches the chain dog under the train and carries it to the top of the lift: the [Lift hill](/drive/lift-hill) page describes how this works.
+The chain is made of two kinds of links: the flat link and the link with hook. In the shop they are called "Chain-Link Flat" and "Chain-Link with Hook". The hook catches the chain dog under the train and carries it to the top of the lift: the [Lift V1](/drive/lift-hill) page describes how this works.
 
 In the Legacy Series, the links come with the lift segments: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) and [Lift-Segment-C](part:legacy-lift-segment-c) each come with their links.
 
@@ -96,6 +96,6 @@ Going down and closing work as in [the animation of the motorised lift](#fitting
 
 Open a link with a very small flat screwdriver. When you change layout, keep the lift assembled with its chain. These two tips are detailed in [Assembly tips](/legacy/tips#chain).
 
-A chain that jams or does not grab the train is dealt with on the [Lift hill](/drive/lift-hill#common-problems) page. Once the chain is closed, the layout is waiting for its train: see [The Legacy train](/legacy/train).
+A chain that jams or does not grab the train is dealt with on the [Lift V1](/drive/lift-hill#common-problems) page. Once the chain is closed, the layout is waiting for its train: see [The Legacy train](/legacy/train).
 
 Going further: [The manuals and the guide](/start/manuals) gives the reading order, the [Glossary](/start/glossary) defines the words and the [General index](/start/index) leads to each subject.

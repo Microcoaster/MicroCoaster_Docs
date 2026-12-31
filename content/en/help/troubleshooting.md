@@ -25,7 +25,7 @@ Find your symptom, try the fix. If it does not solve it, ask in the [Help forum]
 | The chain jams | Remains in the chain channels | Unhook the chain, take the lift apart, clean the channels. |
 | The chain does not move, or slips | Chain too long or too short, or out of line | Adjust [the number of links](/legacy/chain#how-many-links) to the length of the lift. A very small flat screwdriver opens the links |
 | The chain does not grab the train | Rail not fully seated on the lift, chain dog or wheel problem under the train | Check the chain dog and the wheels. Squeeze the rail onto the lift. Move that track section further back |
-| The train stalls at the foot of the lift | Not enough speed to jump onto the straight segment. Known on every set | Help it with a finger. See [Lift hill](/drive/lift-hill#the-train-stalls-at-the-foot-of-the-lift) |
+| The train stalls at the foot of the lift | Not enough speed to jump onto the straight segment. Known on every set | Help it with a finger. See [Lift V1](/drive/lift-hill#the-train-stalls-at-the-foot-of-the-lift) |
 | Coaches come apart on the lift | Wrong fasteners in the lift segments | Use M2x4 |
 | The lift stays slow whatever the knob | The speed control changes the speed of the chain very little | Nothing to fix: this is normal |
 | The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, then charge it apart, in a charger. The USB-C socket of the lift unit does not charge it. See [Batteries and power](/drive/batteries) |

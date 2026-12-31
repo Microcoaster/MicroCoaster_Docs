@@ -42,7 +42,7 @@ v = √(2·g·h·(1 − p))
 
 Deux règles en sortent pour celui qui dessine un circuit. Aucun point du circuit ne peut être plus haut que le sommet du lift, et chaque point haut doit être plus bas que le précédent. Un train qui revient tout juste au pied du lift a dépensé en pertes exactement la hauteur que le lift lui a donnée.
 
-Ce qu'il faut de lift se lit dans [Le lift d'abord](/layout/design#le-lift-d-abord) et dans [Lift hill](/drive/lift-hill).
+Ce qu'il faut de lift se lit dans [Le lift d'abord](/layout/design#le-lift-d-abord) et dans [Lift V1](/drive/lift-hill).
 
 ## Le frottement
 

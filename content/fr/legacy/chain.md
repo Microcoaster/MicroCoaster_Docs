@@ -6,11 +6,11 @@ forum: legacy
 updated: 2026-12-31
 ---
 
-Cette page est la référence pour la chaîne du lift de la Legacy Series : de quoi elle est faite, dans quel ordre ses maillons s'assemblent, combien de maillons demande chaque kit et comment elle se pose. Elle vaut pour tous les kits, et chaque manuel y renvoie. Le fonctionnement du lift, son alimentation et ses pannes sont sur la page [Lift](/drive/lift-hill).
+Cette page est la référence pour la chaîne du lift de la Legacy Series : de quoi elle est faite, dans quel ordre ses maillons s'assemblent, combien de maillons demande chaque kit et comment elle se pose. Elle vaut pour tous les kits, et chaque manuel y renvoie. Le fonctionnement du lift, son alimentation et ses pannes sont sur la page [Lift V1](/drive/lift-hill).
 
 ## De quoi la chaîne est faite
 
-La chaîne est faite de deux sortes de maillons : le maillon plat et le maillon à crochet. En boutique, ils s'appellent « Chain-Link Flat » et « Chain-Link with Hook ». Le crochet attrape le taquet situé sous le train et l'emmène en haut du lift : la page [Lift](/drive/lift-hill) décrit ce fonctionnement.
+La chaîne est faite de deux sortes de maillons : le maillon plat et le maillon à crochet. En boutique, ils s'appellent « Chain-Link Flat » et « Chain-Link with Hook ». Le crochet attrape le taquet situé sous le train et l'emmène en haut du lift : la page [Lift V1](/drive/lift-hill) décrit ce fonctionnement.
 
 Dans la Legacy Series, les maillons sont livrés avec les segments du lift : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) et [Lift-Segment-C](part:legacy-lift-segment-c) viennent chacun avec leurs maillons.
 
@@ -96,6 +96,6 @@ La descente et la fermeture se font comme dans [l'animation du lift motorisé](#
 
 Ouvrez un maillon avec un très petit tournevis plat. Quand vous changez de circuit, gardez le lift assemblé avec sa chaîne. Ces deux conseils sont détaillés dans [Conseils de montage](/legacy/tips#chaine).
 
-Une chaîne qui se bloque ou qui n'accroche pas le train se traite sur la page [Lift](/drive/lift-hill#problemes-courants). Une fois la chaîne fermée, le circuit attend son train : voir [Le train Legacy](/legacy/train).
+Une chaîne qui se bloque ou qui n'accroche pas le train se traite sur la page [Lift V1](/drive/lift-hill#problemes-courants). Une fois la chaîne fermée, le circuit attend son train : voir [Le train Legacy](/legacy/train).
 
 Pour aller plus loin : [Les manuels et le guide](/start/manuals) donne l'ordre de lecture, le [Glossaire](/start/glossary) définit les mots et l'[Index général](/start/index) mène à chaque sujet.

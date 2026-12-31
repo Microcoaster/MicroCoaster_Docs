@@ -32,8 +32,8 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **catwalk link** (glossary): [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation), in Legacy Kit manual
 - **centripetal force** (glossary): [Forces](/layout/physics#forces), in Coaster physics
 - **chain** (glossary): [Assembling and fitting the chain](/legacy/chain)
-- **chain dog** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift hill
-- **chain that jams**: [The chain jams](/drive/lift-hill#the-chain-jams), in Lift hill
+- **chain dog** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift V1
+- **chain that jams**: [The chain jams](/drive/lift-hill#the-chain-jams), in Lift V1
 - **chain, fitting in seven steps**: [Fitting the chain](/legacy/chain#fitting-the-chain), in Assembling and fitting the chain
 - **chain, number of links**: [How many links](/legacy/chain#how-many-links), in Assembling and fitting the chain
 - **chain, order of the links**: [The order of the links](/legacy/chain#the-order-of-the-links), in Assembling and fitting the chain
@@ -45,7 +45,7 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **corkscrew** (glossary): [5.3 Corkscrews](/layout/physics#5-3-corkscrews), in Coaster physics
 - **corkscrew, building it**: [4. Corkscrew inversion construction](/legacy/manual#4-corkscrew-inversion-construction), in Legacy Kit manual
 - **coupling** (glossary): [Step 6: the coupling](/legacy/train#step-6-the-coupling), in The Legacy train
-- **crest** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift hill
+- **crest** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift V1
 - **crosstie** (glossary): [The track](/legacy/basics#the-track), in System fundamentals
 - **crossties, fitting them**: [10. Track assembly](/legacy/manual#10-track-assembly), in Legacy Kit manual
 - **dependencies between subjects**: [What depends on what](/start/manuals#what-depends-on-what), in The manuals and the guide
@@ -93,12 +93,12 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **layout, how much room**: [How much room](/layout/design#how-much-room), in Designing a layout
 - **layout, how much track**: [How much track](/layout/design#how-much-track), in Designing a layout
 - **Legacy Kit manual**: [Legacy Kit manual](/legacy/manual)
-- **lift** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift hill
+- **lift** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift V1
 - **lift catwalk**: [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation), in Legacy Kit manual
-- **lift segment** (glossary): [Parts](/drive/lift-hill#parts), in Lift hill
+- **lift segment** (glossary): [Parts](/drive/lift-hill#parts), in Lift V1
 - **lift unit** (glossary): [The lift unit](/legacy/basics#the-lift-unit), in System fundamentals
-- **lift, adding a segment**: [Adding a segment](/drive/lift-hill#adding-a-segment), in Lift hill
-- **lift, speed control**: [The speed control](/drive/lift-hill#the-speed-control), in Lift hill
+- **lift, adding a segment**: [Adding a segment](/drive/lift-hill#adding-a-segment), in Lift V1
+- **lift, speed control**: [The speed control](/drive/lift-hill#the-speed-control), in Lift V1
 - **Lift-Segment-E** (glossary): [Lift-Segment-E](part:legacy-lift-top)
 - **link with hook** (glossary): [The order of the links](/legacy/chain#the-order-of-the-links), in Assembling and fitting the chain
 - **looping** (glossary): [The shape](/layout/looping#the-shape), in Building a looping
@@ -187,10 +187,10 @@ Each name opens the sheet of the part. The second link leads to the section that
 - [Joint-D](part:legacy-joint-d): [2. Lift assembly](/legacy/starter-manual#2-lift-assembly), in Starter Kit manual
 - [Joint-E](part:legacy-joint-e): [The structure](/legacy/parts#the-structure), in Legacy Series parts
 - [Length-Expansion](part:legacy-length-expansion): [Length Expansion](/legacy/expansions#length-expansion), in Legacy Series expansions
-- [Lift-Segment-A](part:legacy-lift-segment-a): [Parts](/drive/lift-hill#parts), in Lift hill
-- [Lift-Segment-B](part:legacy-lift-segment-b): [Parts](/drive/lift-hill#parts), in Lift hill
-- [Lift-Segment-C](part:legacy-lift-segment-c): [Parts](/drive/lift-hill#parts), in Lift hill
-- [Lift-Segment-E](part:legacy-lift-top): [Parts](/drive/lift-hill#parts), in Lift hill
+- [Lift-Segment-A](part:legacy-lift-segment-a): [Parts](/drive/lift-hill#parts), in Lift V1
+- [Lift-Segment-B](part:legacy-lift-segment-b): [Parts](/drive/lift-hill#parts), in Lift V1
+- [Lift-Segment-C](part:legacy-lift-segment-c): [Parts](/drive/lift-hill#parts), in Lift V1
+- [Lift-Segment-E](part:legacy-lift-top): [Parts](/drive/lift-hill#parts), in Lift V1
 - [M2x4 and M2x5 screws](part:legacy-m2-screws): [Fasteners](/start/before-you-build#fasteners), in Before you build
 - [Platform-A](part:legacy-platform-a): [The base](/legacy/parts#the-base), in Legacy Series parts
 - [Platform-B](part:legacy-platform-b): [The base](/legacy/parts#the-base), in Legacy Series parts
@@ -226,5 +226,5 @@ The pages of the documentation, in the order of the table of contents.
 - **Founders Edition**: [Founders Edition](/founders/overview)
 - **Zephyr**: [Zephyr](/zephyr/overview), [Printable all-in-one model](/zephyr/printable-model)
 - **Layouts**: [Designing a layout](/layout/design), [Coaster physics](/layout/physics), [Building a looping](/layout/looping)
-- **Lift, brakes and launch**: [Lift hill](/drive/lift-hill), [Brake run](/drive/brake-run), [Batteries and power](/drive/batteries)
+- **Lift, brakes and launch**: [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run), [Batteries and power](/drive/batteries)
 - **Help**: [Troubleshooting](/help/troubleshooting), [Support and warranty](/help/support)

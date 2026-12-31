@@ -28,7 +28,7 @@ Length matters more than height.
 - three segments at 35 degrees is the best use of the lift;
 - with five segments, the speed is no longer fully used.
 
-More in [Lift hill](/drive/lift-hill).
+More in [Lift V1](/drive/lift-hill).
 
 ## Supports
 
