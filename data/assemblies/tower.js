@@ -1,7 +1,8 @@
-/* La tour d'un top hat de launch : deux grands cadres en A, un derrière la montée, un derrière la descente, reliés entre eux.
-   Chaque cadre a deux jambes sur des pieds écartés et des barres en travers ; la voie se pose sur ces barres par un collier à
-   embout, qui tourne autour de la barre et suit donc n'importe quelle pente. Un chevalet tient le sommet, quatre jambes de
-   force descendent vers l'avant et l'arrière. Mêmes pièces que la flèche (spike-scene.js). */
+/* La tour d'un top hat : quatre jambes, deux derrière la montée, deux derrière la descente, sur des pieds écartés. Des étages
+   réguliers les relient : à chaque étage, une barre en travers porte la voie de chaque côté, et une barre file d'une jambe à
+   l'autre. La voie se pose sur les barres par un collier à embout, qui tourne et suit donc n'importe quelle pente. Un portique,
+   deux poteaux et une barre, tient le sommet. Mêmes pièces que la flèche (spike-scene.js).
+   `gantry` : à la place, ce nombre de portiques au-dessus d'une voie à l'envers. */
 
 import { V, HEAD, frame } from './rig.js';
 import { REACH, SLOT } from './ground.js';
@@ -12,7 +13,7 @@ const SUITES = []; // toutes les suites de un à cinq tubes
 for (const grow = (s, from) => { if (s) SUITES.push(s); if (s.length < 5) for (let i = from; i < 5; i++) grow(s + 'abcde'[i], i); }; !SUITES.length;) grow('', 0);
 const suite = (L) => SUITES.reduce((p, q) => { const a = Math.abs(long(q) - L) / L + q.length * 0.004, b = Math.abs(long(p) - L) / L + p.length * 0.004; return a < b ? q : p; });
 
-export function tower(tools, { read, L, base }) {
+export function tower(tools, { read, L, base, options }) {
   const legs = [], grounds = [], arms = [], heads = [], stretch = [], S = Array.from({ length: Math.floor(L / 2) }, (_, i) => read(i * 2)), apex = S.reduce((p, q) => (q.P.y > p.P.y ? q : p));
   const rod = (a, b) => { const l = a.distanceTo(b), s = suite(l); stretch.push(Math.round((l / long(s) - 1) * 1000) / 10); tools.tube(a, b, undefined, s); legs.push([a, b]); };
   const seat = (q) => q.P.clone().addScaledVector(q.n, -SEAT);
@@ -47,52 +48,61 @@ export function tower(tools, { read, L, base }) {
     return at.clone().setY(4 + 5.6 + JA);
   };
 
-  // Un cadre : ses têtes sont aux abscisses `spots`, la plus haute d'abord ; `lower` : ses barres sans tête, en hauteur.
-  const BAR = 96, half = BAR / 2 + JA;
-  const build = (spots, lower) => {
-    const seats = spots.map((s) => seat(read(s))), top = seats[0], last = seats[seats.length - 1], slope = (top.x - last.x) / (top.y - last.y), y0 = 4 + 5.6 + JA, foot = nearest(top.x + (y0 - top.y) * slope), miss = foot.at.x - (top.x + (y0 - top.y) * slope);
+  const BAR = 96, half = BAR / 2 + JA, y0 = 4 + 5.6 + JA, UNDER = 24; // UNDER : d'une barre en travers à celle qui file
+  // Des portiques : la voie à l'envers est suspendue sous une barre, entre deux jambes, le train passe entre elles.
+  if (options.gantry) {
+    const upside = S.filter((q) => q.n.y < -0.93), x0 = upside[0].P.x, x1 = upside[upside.length - 1].P.x, info = [];
+    for (let i = 0; i < options.gantry; i++) {
+      const hole = nearest(x0 + ((x1 - x0) * i) / (options.gantry - 1)), q = upside.reduce((p, o) => (Math.abs(seat(o).x - hole.at.x) < Math.abs(seat(p).x - hole.at.x) ? o : p)), c = seat(q);
+      for (const z of [1, -1]) {
+        const low = ground(hole, z, options.foot), high = V(c.x, c.y, z * half), u = high.clone().sub(low).normalize();
+        tools.hinge(low, V(0, -1, 0), u);
+        tools.hinge(high, u.clone().negate(), V(0, 0, -z), undefined, V(1, 0, 0));
+        rod(low.clone().addScaledVector(u, JA), high.clone().addScaledVector(u, -JA));
+      }
+      rod(V(c.x, c.y, -BAR / 2), V(c.x, c.y, BAR / 2));
+      head(q);
+      info.push([Math.round(c.x - hole.at.x), Math.round(c.y)]);
+    }
+    return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { heads, info, stretch } };
+  }
+
+  // Les deux flancs, là où la voie est droite à quelques degrés près. `rise(y)` : la voie dont la barre passe à la hauteur y.
+  const flank = (way) => {
+    const side = S.filter((q) => (q.s - apex.s) * way > 0), steep = side.reduce((p, q) => (q.t.x < p.t.x ? q : p)).t, ramp = way < 0 ? side.reduce((p, q) => (q.t.y > p.t.y ? q : p)).t : steep;
+    const line = side.filter((q) => (Math.acos(Math.min(1, q.t.dot(ramp))) * 180) / Math.PI < 7);
+    const rise = (y) => { let lo = line[0].s, hi = line[line.length - 1].s; const up = seat(read(lo)).y < seat(read(hi)).y; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (seat(read(m)).y < y === up) lo = m; else hi = m; } return read((lo + hi) / 2); };
+    const ends = [line[0], line[line.length - 1]].map(seat);
+    return { rise, slope: (ends[1].x - ends[0].x) / (ends[1].y - ends[0].y), high: Math.max(...line.map((q) => seat(q).y)), low: Math.min(...line.map((q) => seat(q).y)) };
+  };
+  const flanks = [flank(-1), flank(1)], top = options.top || Math.min(...flanks.map((f) => f.high)) - 1, bottom = options.bottom || Math.max(...flanks.map((f) => f.low)) + 2, N = options.floors, floors = Array.from({ length: N }, (_, i) => top - (i * (top - bottom)) / Math.max(1, N - 1));
+  const frames = flanks.map(({ rise, slope: straight }) => {
+    const seats = floors.map((y) => seat(rise(y))), last = seats[N - 1], slope = N > 1 ? (seats[0].x - last.x) / (seats[0].y - last.y) : straight, want = seats[0].x + (y0 - top) * slope, foot = nearest(want);
     const sides = [1, -1].map((z) => {
-      const low = ground(foot, z, 'd'), high = V(top.x, top.y, z * half), u = high.clone().sub(low).normalize();
+      const low = ground(foot, z, options.foot), high = V(seats[0].x, top, z * half), u = high.clone().sub(low).normalize();
       tools.hinge(low, V(0, -1, 0), u);
       tools.hinge(high, u.clone().negate(), V(0, 0, -z), undefined, V(1, 0, 0));
       rod(low.clone().addScaledVector(u, JA), high.clone().addScaledVector(u, -JA));
       return { low, high, u, at: (y) => [low.clone().lerp(high, (y - low.y) / (high.y - low.y)), u] };
     });
-    rod(V(top.x, top.y, -BAR / 2), V(top.x, top.y, BAR / 2));
-    for (const y of [...seats.slice(1).map((p) => p.y), ...lower]) link(sides[0].at(y), sides[1].at(y));
-    spots.forEach((s) => head(read(s)));
-    const drift = seats.map((p) => Math.round((p.x - sides[0].at(p.y)[0].x) * 10) / 10);
-    return { sides, top, foot, miss, drift };
-  };
-  // Le haut d'un cadre : là où la voie n'est plus qu'à quelques degrés de sa pente droite.
-  const after = S.filter((q) => q.s > apex.s), end = after.reduce((p, q) => (q.t.x < p.t.x ? q : p)).t, off = (q, t) => (Math.acos(Math.min(1, q.t.dot(t))) * 180) / Math.PI;
-  const upTop = S.filter((q) => q.s < apex.s && off(q, V(0, 1, 0)) < 7).pop().s, downTop = after.find((q) => off(q, end) < 6).s;
-  const up = build([upTop, upTop - 150, upTop - 300], []), down = build([downTop, downTop + 130, downTop + 260], []);
-
-  // D'un cadre à l'autre : une barre par étage, de chaque côté.
-  const gap = (y) => down.sides[0].at(y)[0].x - up.sides[0].at(y)[0].x, level = (tube) => { let a = 30, b = up.top.y; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (gap(m) < long(tube) + 2 * (COLLAR + JA)) a = m; else b = m; } return a; };
-  const floors = [...['c', 'd'].map(level), Math.min(up.top.y, down.top.y) - 27]; // là où l'écart des jambes vaut juste un tube du kit
-  for (const i of [0, 1]) {
-    for (const y of floors) link(up.sides[i].at(y), down.sides[i].at(y));
-  }
-  // Le sommet : une barre tenue par quatre jambes, sur les deux barres du haut.
-  const crown = seat(apex), Z = V(0, 0, 1), on = (p, z) => [V(p.x, p.y, z), Z];
-  rod(on(crown, -BAR / 2)[0], on(crown, BAR / 2)[0]);
+    rod(V(seats[0].x, top, -BAR / 2), V(seats[0].x, top, BAR / 2));
+    for (const y of floors.slice(1)) link(sides[0].at(y), sides[1].at(y));
+    for (const y of floors) head(rise(y));
+    return { sides, foot, miss: Math.round((foot.at.x - want) * 10) / 10, drift: seats.map((p) => Math.round((p.x - sides[0].at(p.y)[0].x) * 10) / 10) };
+  });
+  for (const i of [0, 1]) for (const y of floors) link(frames[0].sides[i].at(y - UNDER), frames[1].sides[i].at(y - UNDER));
+  // Le sommet : une barre sur deux poteaux, posés au milieu des deux barres du dernier étage.
+  const crown = seat(apex);
+  rod(V(crown.x, crown.y, -BAR / 2), V(crown.x, crown.y, BAR / 2));
   head(apex);
-  for (const z of [1, -1]) { link(on(crown, z * 21), on(up.top, z * 21)); link(on(crown, z * 37), on(down.top, z * 37)); }
-  // Les jambes de force, vers l'avant et vers l'arrière.
-  for (const [f, way] of [[up, -1], [down, 1]]) {
-    const hole = nearest(f.foot.at.x + way * 250);
-    for (const side of f.sides) {
-      const z = Math.sign(side.low.z), low = ground(hole, z, 'd'), [K, a] = side.at(265), e = low.clone().sub(K);
-      e.addScaledVector(a, -e.dot(a)).normalize();
-      const pin = K.clone().addScaledVector(e, COLLAR), u = pin.clone().sub(low).normalize(), h = e.clone().cross(a).normalize();
-      tools.piece('joint-b', frame(K, a, e));
-      tools.piece('joint-a', frame(pin.clone().addScaledVector(u, -JA), u, h));
-      tools.hinge(low, V(0, -1, 0), u, undefined, h);
-      rod(low.clone().addScaledVector(u, JA), pin.clone().addScaledVector(u, -JA));
-    }
+  for (const i of [0, 1]) {
+    const z = i ? -1 : 1, a = frames[0].sides[i].at(top - UNDER)[0], b = frames[1].sides[i].at(top - UNDER)[0], K = V(crown.x, a.y, a.z), X = b.clone().sub(a).normalize(), hang = V(crown.x, crown.y, z * half);
+    const e = hang.clone().sub(K).normalize(), pin = K.clone().addScaledVector(e, COLLAR), u = hang.clone().sub(pin).normalize();
+    tools.piece('joint-b', frame(K, X, e));
+    tools.piece('joint-a', frame(pin.clone().addScaledVector(u, JA), u.clone().negate(), V(0, 0, 1)));
+    tools.hinge(hang, u.clone().negate(), V(0, 0, -z), undefined, V(1, 0, 0));
+    rod(pin.clone().addScaledVector(u, JA), hang.clone().addScaledVector(u, -JA));
   }
   heads.sort((a, b) => a - b);
-  return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { heads, miss: [up.miss, down.miss], feet: [up.foot.at.x, down.foot.at.x], drift: [up.drift, down.drift], stretch, floors: floors.map(Math.round), tops: [up.top.y, down.top.y, crown.y].map(Math.round) } };
+  return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { want: frames.map((f) => Math.round((f.foot.at.x - f.miss) * 10) / 10), holes: base.holes.map((h) => Math.round(h.at.x * 10) / 10), range: flanks.map((f) => [f.low, f.high].map(Math.round)), heads, miss: frames.map((f) => f.miss), drift: frames.map((f) => f.drift), stretch, floors: floors.map(Math.round), crown: Math.round(crown.y) } };
 }

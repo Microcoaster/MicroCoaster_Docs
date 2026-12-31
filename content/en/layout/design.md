@@ -3,7 +3,7 @@ title: Designing a layout
 description: How much track you have, how much room you need, and what makes a layout run: supports, shaping, banking and speed.
 forum: circuits
 photo: cat:kit-legacy-kit-photo-1
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Build the layout of the manual first. It teaches how the rails take a shape and how much speed each element costs. Then take it apart and draw your own. The manuals are presented in [The manuals and the guide](/start/manuals). The notions behind these tips, forces, energy and friction, are in [Coaster physics](/layout/physics).
@@ -40,7 +40,7 @@ Put as many supports as you can. A track that flexes or moves takes kinetic ener
 
 ::assembly track-sag | In front, a support about every 15 cm. Behind, three supports instead of eight: the track bends under the train, which slows down. The bending is exaggerated
 
-A stall, where the train hangs upside down at low speed, needs more supports on both sides.
+A stall, where the train hangs upside down at low speed, needs more supports on both sides: see [Stall](/layout/elements#stall).
 
 ## Shaping the track
 
@@ -50,7 +50,7 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 - Offset the banking, the way coaster design games do.
 - The rails are very flexible. Tight turns and tight corkscrews are possible, and the train passes under the supports of the lift.
 
-Thirteen shapes to try, from the camelback to the spike, are animated in [Elements](/layout/elements). [A complete layout](/layout/classic) links several of them.
+Sixteen shapes to try, from the camelback to the spike, are animated in [Elements](/layout/elements). [A complete layout](/layout/classic) links several of them.
 
 ## Speed
 

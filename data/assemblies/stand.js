@@ -32,6 +32,7 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     let best = null;
     for (let d = 0; d <= slip; d += 2) for (const x of d ? [s - d, s + d] : [s]) {
       const q = read(x), top = q.P.clone().addScaledVector(q.n, -32.6), b = V(-q.t.z, 0, q.t.x);
+      const wide = q.n.y < 0 ? 26 : 19; // voie à l'envers : le train passe entre les jambes, la barre est plus longue
       if (top.y < TALL || b.length() < 0.02) continue;
       b.normalize();
       if (Math.abs(q.n.dot(b)) > 0.04) continue; // voie penchée : la barre ne serait plus à plat
@@ -41,10 +42,10 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
         const foot = Object.keys(REACH).reduce((p, m) => (Math.abs(REACH[m] + SLOT - top.y * 0.36) < Math.abs(REACH[p] + SLOT - top.y * 0.36) ? m : p));
         const pair = [1, -1].map((side) => places.find((p) => p.hole === hole && p.s === side && p.foot === foot));
         if (!pair.every(free)) continue;
-        const ways = pair.map((p) => { const w = hole.side.clone().multiplyScalar(p.s); return { p, w, leg: [p.at.clone().setY(17.1), top.clone().addScaledVector(w, 19)] }; });
+        const ways = pair.map((p) => { const w = hole.side.clone().multiplyScalar(p.s); return { p, w, leg: [p.at.clone().setY(17.1), top.clone().addScaledVector(w, wide)] }; });
         if (ways.some(({ leg }) => clearOf(leg[0], leg[1], q.s, 40) < 24 || legs.some((l) => apart(l, leg) < 15))) continue;
         const cost = lean + Math.abs(x - s) * 0.5;
-        if (!best || cost < best.cost) best = { cost, q, top, ways };
+        if (!best || cost < best.cost) best = { cost, q, top, ways, wide };
       }
     }
     if (!best) return false;
@@ -57,8 +58,8 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
       tools.tube(leg[0].clone().addScaledVector(u, 7.5), leg[1].clone().addScaledVector(u, -7.5));
       legs.push(leg);
     }
-    const [a, b] = ways.map(({ w }) => top.clone().addScaledVector(w, 11.5));
-    tools.tube(a, b, undefined, 'a');
+    const [a, b] = ways.map(({ w }) => top.clone().addScaledVector(w, best.wide - 7.5));
+    tools.tube(a, b, undefined, best.wide > 19 ? 'b' : 'a');
     tools.piece('joint-f', frame(top, ways[0].w, q.n));
     tools.piece('tie-mount', frame(q.P, q.n, q.t));
     tools.piece('hub-b', frame(q.P.clone().addScaledVector(q.n, -HEAD), q.n, q.t));

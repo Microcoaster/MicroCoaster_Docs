@@ -92,5 +92,8 @@ export const FIGURES = {
   'zero-g': { make: () => ({ hill: [[90, 230, 33], [250, 730, -66], [750, 890, 33]], roll: [[190, 790, 360]], length: 980 }) },
   immelmann,
   'dive-loop': { ...immelmann, back: true },
+  stall: { make: () => ({ hill: [[90, 230, 30], [250, 850, -60], [870, 1010, 30]], roll: [[110, 430, 180], [670, 990, -180]], length: 1100 }) }, // à l'envers, tout droit, le temps du sommet
+  'cobra-roll': { twin: 'mirror', free: [180, SCREW, SCREW], make: (p, r, q) => ({ pitch: [[150, 442, p], [408, 657, q]], roll: [[408, 657, r]], length: 666 }), want: (e) => [e.t[0], e.t[1], e.n[0]] },
+  'sea-serpent': { twin: 'spin', free: [180, SCREW, SCREW], make: (p, r, q) => ({ pitch: [[150, 442, p], [408, 657, q]], roll: [[408, 657, r]], length: 666 }), want: (e) => [e.t[1], e.n[0], e.n[2]] },
   'heartline-roll': { make: () => ({ roll: [[130, 750, 360]], length: 880 }) },
 };

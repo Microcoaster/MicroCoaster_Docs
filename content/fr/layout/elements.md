@@ -1,13 +1,13 @@
 ---
 title: Les figures
-description: Treize figures de roller coaster en animation, avec leurs supports : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
+description: Seize figures de roller coaster en animation, avec leurs supports : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
 forum: circuits
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti.
 
-Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire, sauf la flèche et le top hat à 101 degrés, qui demandent un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les tracés des dix autres sont des propositions, dessinées en 3D et pas encore testées.
+Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire, sauf la flèche et le top hat à 101 degrés, qui demandent un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les autres tracés sont des propositions, dessinées en 3D et pas encore testées.
 
 ## Bosses et descentes
 
@@ -43,13 +43,14 @@ Les plus grands top hats lancés montent à la verticale, et leur descente passe
 
 ::assembly fig-top-hat-launch | Une montée à 90 degrés, une descente à 101 degrés
 
-La voie repose sur une tour, montée dans cet ordre :
+La voie repose sur une tour à quatre jambes, montée dans cet ordre :
 
-1. Un grand cadre en A derrière la montée, un autre derrière la descente.
-2. Des barres en travers de chaque cadre. La voie se clipse sur trois d'entre elles.
-3. Des barres d'un cadre à l'autre, des deux côtés.
-4. Un chevalet pour le sommet, posé sur les deux barres du haut.
-5. Quatre jambes de force, deux vers l'avant et deux vers l'arrière.
+1. Deux jambes derrière la montée, deux derrière la descente, sur des pieds écartés.
+2. Trois étages, à intervalles réguliers. À chaque étage, une barre en travers de chaque côté, et la voie se clipse dessus.
+3. Juste sous ces barres, deux autres relient l'avant et l'arrière de la tour.
+4. Un portique au dernier étage, deux poteaux et une barre, pour tenir le sommet.
+
+Le grand top hat de 28 cm tient sur la même tour, avec un seul étage.
 
 ## Virages
 
@@ -90,6 +91,30 @@ La voie s'enroule comme un ressort couché. Le train passe la tête en bas en tr
 Une bosse et une vrille en même temps. Le train se retourne au sommet, là où il flotte déjà.
 
 ::assembly fig-zero-g | La vrille se fait pendant que le train passe la bosse
+
+### Stall
+
+Le train se retourne en montant, franchit le sommet la tête en bas, puis revient à l'endroit en descendant. Entre les deux vrilles, il file tout droit, à l'envers.
+
+::assembly fig-stall | Le train passe le sommet à l'envers, suspendu sous la voie
+
+La voie à l'envers ne peut pas se poser sur un poteau. Elle est suspendue sous trois portiques, et le train passe entre leurs jambes.
+
+## Doubles inversions
+
+Deux demi-loopings et deux demi-corkscrews à la suite. Il faut environ 25 cm de descente : ces figures se placent donc juste après celle du lift. Dans les deux, un portique tient chaque sommet et un pont de plateformes relie les deux lignes de la base.
+
+### Cobra roll
+
+Le train monte dans un demi-looping, plonge en vrille vers le côté, puis refait le même chemin en miroir. Il repart d'où il vient. De face, la voie dessine la tête d'un cobra.
+
+::assembly fig-cobra-roll | Deux inversions, puis le train repart en sens inverse
+
+### Sea serpent
+
+La même entrée que le cobra roll, mais la seconde moitié tourne de l'autre côté. Le train continue dans le même sens, décalé de 27 cm.
+
+::assembly fig-sea-serpent | Deux inversions, et le train continue dans le même sens
 
 ## Demi-tours
 
@@ -137,6 +162,9 @@ La hauteur est mesurée du point le plus bas au point le plus haut de la voie. L
 | Corkscrew | 20 cm | 12 cm | 0,89 m | 1 | Même sens | Legacy Kit et Starter Kit |
 | Heartline roll | 6 cm | 3 cm | 0,89 m | 1 | Même sens | Non |
 | Zero-g roll | 23 cm | 17 cm | 1,01 m | 1 | Même sens | Non |
+| Stall | 23 cm | 18 cm | 1,14 m | 1 | Même sens | Non |
+| Cobra roll | 25 cm | 16 cm | 1,50 m | 2 | Demi-tour | Non |
+| Sea serpent | 25 cm | 16 cm | 1,50 m | 2 | Même sens | Non |
 | Immelmann | 25 cm | 16 cm | 1,16 m | 1 | Demi-tour | Legacy Kit |
 | Dive loop | Entrée à 16 cm de haut | 16 cm | 1,16 m | 1 | Demi-tour | Non |
 | Flèche | Launch | 39 cm | 0,89 m | 0 | Par où il est venu | Non |

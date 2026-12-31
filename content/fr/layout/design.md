@@ -3,7 +3,7 @@ title: Concevoir un circuit
 description: De combien de voie vous disposez, quelle place il vous faut, et ce qui fait qu'un circuit roule : supports, mise en forme, inclinaison et vitesse.
 forum: circuits
 photo: cat:kit-legacy-kit-photo-1
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Montez d'abord le circuit du manuel. Il vous apprend comment les rails prennent forme et combien de vitesse coûte chaque élément. Puis démontez-le et dessinez le vôtre. Les manuels sont présentés dans [Les manuels et le guide](/start/manuals). Les notions derrière ces conseils, forces, énergie et frottement, sont dans [La physique d'un coaster](/layout/physics).
@@ -40,7 +40,7 @@ Mettez autant de supports que possible. Une voie qui fléchit ou qui bouge prend
 
 ::assembly track-sag | Devant, un support tous les 15 cm environ. Derrière, trois supports au lieu de huit : la voie plie sous le train, qui ralentit. La flexion est exagérée
 
-Un stall, où le train est suspendu la tête en bas à basse vitesse, demande plus de supports des deux côtés.
+Un stall, où le train est suspendu la tête en bas à basse vitesse, demande plus de supports des deux côtés : voir [Stall](/layout/elements#stall).
 
 ## Mettre la voie en forme
 
@@ -50,7 +50,7 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 - Décalez l'inclinaison, comme le font les jeux de conception de coasters.
 - Les rails sont très souples. Les virages serrés et les corkscrews serrés sont possibles, et le train passe sous les supports du lift.
 
-Treize formes à essayer, du camelback à la flèche, sont animées dans [Les figures](/layout/elements). [Un circuit complet](/layout/classic) en enchaîne plusieurs.
+Seize formes à essayer, du camelback à la flèche, sont animées dans [Les figures](/layout/elements). [Un circuit complet](/layout/classic) en enchaîne plusieurs.
 
 ## La vitesse
 

@@ -1,13 +1,13 @@
 ---
 title: Elements
-description: Thirteen roller coaster elements as animations, with their supports: the drop each one needs before it, its height and its track length.
+description: Sixteen roller coaster elements as animations, with their supports: the drop each one needs before it, its height and its track length.
 forum: circuits
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Here are elements to place in your layouts. Each one is drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion.
 
-Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the kits can do, except the spike and the 101-degree top hat, which need a launch. The Immelmann, the corkscrew and the helix already run in a kit. The shapes of the ten others are proposals, drawn in 3D and not tested yet.
+Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the kits can do, except the spike and the 101-degree top hat, which need a launch. The Immelmann, the corkscrew and the helix already run in a kit. The other shapes are proposals, drawn in 3D and not tested yet.
 
 ## Hills and drops
 
@@ -43,13 +43,14 @@ The biggest launched top hats climb straight up, and their drop goes past vertic
 
 ::assembly fig-top-hat-launch | A 90-degree climb, a 101-degree drop
 
-The track rests on a tower, built in this order:
+The track rests on a tower with four legs, built in this order:
 
-1. A large A-frame behind the climb, another behind the drop.
-2. Bars across each frame. The track clips onto three of them.
-3. Bars from one frame to the other, on both sides.
-4. A trestle for the top, set on the two upper bars.
-5. Four raking legs, two towards the front and two towards the back.
+1. Two legs behind the climb, two behind the drop, on feet set wide apart.
+2. Three levels, evenly spaced. At each level, one bar across on either side, and the track clips onto it.
+3. Just below these bars, two more link the front and the back of the tower.
+4. A portal on the top level, two posts and a bar, to hold the top.
+
+The 28 cm top hat stands on the same tower, with a single level.
 
 ## Turns
 
@@ -90,6 +91,30 @@ The track winds like a spring laid on its side. The train goes upside down acros
 A hill and a roll at the same time. The train turns over at the top, where it is already floating.
 
 ::assembly fig-zero-g | The roll happens while the train goes over the hill
+
+### Stall
+
+The train turns over on the way up, crosses the top upside down, then comes back upright on the way down. Between the two rolls it runs straight on, upside down.
+
+::assembly fig-stall | The train crosses the top upside down, hanging under the track
+
+A track that is upside down cannot rest on a post. It hangs under three portals, and the train runs between their legs.
+
+## Double inversions
+
+Two half loopings and two half corkscrews in a row. They take a drop of about 25 cm, so they go right after the drop of the lift. In both, a portal holds each top and a bridge of platforms links the two lines of the base.
+
+### Cobra roll
+
+The train climbs into half a looping, dives sideways in a roll, then takes the same path mirrored. It heads back where it came from. Seen from the front, the track draws the head of a cobra.
+
+::assembly fig-cobra-roll | Two inversions, then the train heads back the other way
+
+### Sea serpent
+
+The same entry as the cobra roll, but the second half turns to the other side. The train carries on in the same direction, shifted by 27 cm.
+
+::assembly fig-sea-serpent | Two inversions, and the train carries on in the same direction
 
 ## Half-turns
 
@@ -137,6 +162,9 @@ The height goes from the lowest to the highest point of the track. The length in
 | Corkscrew | 20 cm | 12 cm | 0.89 m | 1 | Same way | Legacy Kit and Starter Kit |
 | Heartline roll | 6 cm | 3 cm | 0.89 m | 1 | Same way | No |
 | Zero-g roll | 23 cm | 17 cm | 1.01 m | 1 | Same way | No |
+| Stall | 23 cm | 18 cm | 1.14 m | 1 | Same way | No |
+| Cobra roll | 25 cm | 16 cm | 1.50 m | 2 | Half-turn | No |
+| Sea serpent | 25 cm | 16 cm | 1.50 m | 2 | Same way | No |
 | Immelmann | 25 cm | 16 cm | 1.16 m | 1 | Half-turn | Legacy Kit |
 | Dive loop | Entry 16 cm up | 16 cm | 1.16 m | 1 | Half-turn | No |
 | Spike | Launch | 39 cm | 0.89 m | 0 | The way it came in | No |
