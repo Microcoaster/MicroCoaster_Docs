@@ -289,7 +289,7 @@ Glue the fence to the deck with super glue, which is not included. How much to p
 
 ### 11.2 The brackets
 
-Screw the two [brackets](part:legacy-catwalk-bracket) to the side of the brake-run segment, with two M2x5 screws each. The other four screws are for step 11.3.
+Screw the two [brackets](part:legacy-catwalk-bracket) to the side of the brake-run segment, with two M2x5 screws each. The other four screws are for step 11.3. The brackets go on the right of the segment in the direction of travel, on the outside of the curve.
 
 ::kitstep legacy 11 35
 

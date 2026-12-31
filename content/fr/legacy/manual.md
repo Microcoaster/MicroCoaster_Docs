@@ -289,7 +289,7 @@ Collez le garde-corps sur le tablier à la colle cyanoacrylate (super glue), qui
 
 ### 11.2 Les consoles
 
-Vissez les deux [consoles](part:legacy-catwalk-bracket) sur le côté du segment de freinage, avec deux vis M2x5 chacune. Les quatre autres vis servent à l'étape 11.3.
+Vissez les deux [consoles](part:legacy-catwalk-bracket) sur le côté du segment de freinage, avec deux vis M2x5 chacune. Les quatre autres vis servent à l'étape 11.3. Les consoles se placent à droite du segment dans le sens du train, à l'extérieur de la courbe.
 
 ::kitstep legacy 11 35
 

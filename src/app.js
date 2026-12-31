@@ -157,7 +157,10 @@ function create() {
   app.use((req, res, next) => {
     const send = res.send;
     res.send = function sendStamped(body) {
-      return send.call(this, typeof body === 'string' && /html/.test(this.get('Content-Type') || 'html') ? stampPage(body) : body);
+      if (typeof body !== 'string' || !/html/.test(this.get('Content-Type') || 'html')) return send.call(this, body);
+      // Une page est toujours revérifiée : après une publication, personne ne reste sur l'ancienne.
+      if (!this.get('Cache-Control')) this.set('Cache-Control', 'no-cache');
+      return send.call(this, stampPage(body));
     };
     next();
   });

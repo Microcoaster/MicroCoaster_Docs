@@ -15,12 +15,13 @@
      "unit": { … },                        les cotes du bloc à manivelle, dessiné par crankUnit()
      "extent": 620,                        facultatif : demi-largeur de la zone ombrée (480 par défaut)
      "chain": { "pitch", "loop", "links" },   la boucle de chaîne telle qu'elle est dessinée
-     "train": { "model": "/models/train-pieces.bin", "detail": "leger", "tones": { nom: { color, roughness, metal } },
-                "head": 100, "vehicles": [0, -33.6, …],
+     "train": { "model": "/models/train-pieces.bin", "detail": "leger", "fine": [clé, …], "tones": { nom: { color, roughness, metal } },
+                "head": 100, "vehicles": [0, -33.6, …], "coupling": { "ball", "hook", "z" },
                 "parts": [ { "key", "tone", "of": [0, 1, …], "instances": [ [x, y, z, qx, qy, qz, qw], … ] } ] },
                                            le train de la page du train, visible sur les vues "final". `head` : de combien
                                            de millimètres son avant est sous la crête ; `vehicles` : le recul de
-                                           chaque véhicule ; une pièce est placée dans le repère de son véhicule (`of`)
+                                           chaque véhicule à plat ; `coupling` : la rotule et le
+                                           crochet d'un wagon ; une pièce est placée dans le repère de son véhicule (`of`)
      "plates": [ { "n": 3, "step": 2, "camera": [x, y, z], "target": [x, y, z], "fov": 30,
                    "also": [2]?,           gros plan : les pièces de ces planches restent noires, comme celles de l'étape
                    "pointers": [ [ [x, y, z], [x, y, z] ], … ]?,   des flèches, d'un point à un autre
@@ -115,8 +116,8 @@ function model(url, GLTFLoader) {
   return files.get(url);
 }
 
-/** Les volumes du train (voir assets/js/train3d.js pour le format) : rend une fonction clé → géométrie. */
-function trainPieces(url, detail, THREE) {
+/** Les volumes du train (voir assets/js/train3d.js pour le format) : rend une fonction clé → géométrie. `fine` : les pièces à prendre dans la version détaillée. */
+function trainPieces({ model: url, detail, fine }, THREE) {
   const id = `${url} ${detail}`;
   if (!files.has(id)) {
     files.set(
@@ -133,7 +134,7 @@ function trainPieces(url, detail, THREE) {
           const made = new Map();
           return (key) => {
             if (made.has(key)) return made.get(key);
-            const d = index.niveaux[detail][key];
+            const d = index.niveaux[fine.includes(key) ? 'moyen' : detail][key];
             const g = new THREE.BufferGeometry();
             const q = new Uint16Array(b, o + d.p, 3 * d.n);
             const p = new Float32Array(3 * d.n);
@@ -495,8 +496,8 @@ function tagSprite(THREE, tag) {
 /* ---------- Le train sur la voie ---------- */
 
 /**
- * La boucle entière, lift puis voie, mesurée au fil du parcours. `frame(s)` : le repère d'un véhicule à s millimètres du
- * début du lift, x vers l'avant et z vers le haut ; `height(s)` : l'altitude de la voie.
+ * La boucle entière, lift puis voie, mesurée au fil du parcours. `height(s)` : l'altitude de la voie à s millimètres du
+ * début du lift. `poses(s, train)` : les repères des véhicules attelés, l'avant du train à s ; x vers l'avant, z vers le haut.
  */
 function course(THREE, track) {
   const loop = track.lift.slice(0, -1).concat(track.path.slice(0, -1));
@@ -520,18 +521,43 @@ function course(THREE, track) {
     const k = (d - start[low]) / (start[low + 1] - start[low] || 1);
     return a.map((v, i) => v + (b[i] - v) * k);
   };
-  const frame = (s) => {
-    const [x, y, z, nx, ny, nz] = at(s);
-    const a = at(s - 3);
-    const b = at(s + 3);
-    const t = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
-    const n = new THREE.Vector3(nx, ny, nz);
-    n.addScaledVector(t, -n.dot(t)).normalize();
-    return new THREE.Matrix4().makeBasis(t, n.clone().cross(t), n).setPosition(x, y, z);
+  // Un ensemble de roues tient le rail en un point : il fixe la place et le dévers d'un véhicule, l'attelage fixe son axe.
+  const poses = (s, { vehicles, coupling }) => {
+    const spot = (d) => {
+      const q = at(d);
+      return { p: new THREE.Vector3(q[0], q[1], q[2]), n: new THREE.Vector3(q[3], q[4], q[5]) };
+    };
+    const basis = (p, x, n) => {
+      const y = n.clone().cross(x).normalize();
+      return new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)).setPosition(p);
+    };
+    // Le point du rail à la distance `reach` de `target`, en partant de `d` : quelques pas de Newton suffisent.
+    const reachFrom = (target, reach, d) => {
+      for (let i = 0; i < 6; i++) d += spot(d).p.distanceTo(target) - reach;
+      return d;
+    };
+    const front = spot(s);
+    // Le nez et le premier wagon sont enfilés sur le même axe : ils ne tournent l'un par rapport à l'autre que sur lui.
+    let d = reachFrom(front.p, -vehicles[1], s + vehicles[1]);
+    let here = spot(d);
+    const axis = front.p.clone().sub(here.p).normalize();
+    const list = [basis(front.p, axis, front.n), basis(here.p, axis, here.n)];
+    // Les suivants tirent sur la rotule, prise dans le crochet du wagon de devant.
+    const reach = Math.hypot(coupling.ball, coupling.z);
+    const tilt = Math.atan2(coupling.z, coupling.ball);
+    for (let i = 2; i < vehicles.length; i++) {
+      const hook = new THREE.Vector3(coupling.hook, 0, coupling.z).applyMatrix4(list[i - 1]);
+      d = reachFrom(hook, reach, d + vehicles[i] - vehicles[i - 1]);
+      here = spot(d);
+      const pull = hook.sub(here.p).normalize();
+      const side = here.n.clone().cross(pull).normalize();
+      list.push(basis(here.p, pull.applyAxisAngle(side, tilt), here.n));
+    }
+    return list;
   };
   // Le freinage : le tronçon que la spine ne traverse pas (Legacy Kit), en millimètres depuis le début du lift.
   const gap = track.spine && track.spine.length > 1 ? [track.spine[0][1], track.spine[1][0]].map((i) => start[track.lift.length - 1 + i]) : null;
-  return { length, crest: start[track.lift.length - 1], frame, height: (s) => at(s)[1], gap };
+  return { length, crest: start[track.lift.length - 1], poses, height: (s) => at(s)[1], gap };
 }
 
 /**
@@ -776,7 +802,7 @@ export async function view(canvas, options) {
   // Le train, sur les vues du circuit fini : les volumes de la page du train, aux teintes de leurs matières.
   let train = null;
   if (plate.final && data.train && !check) {
-    const geometry = await trainPieces(data.train.model, data.train.detail, THREE);
+    const geometry = await trainPieces(data.train, THREE);
     const tones = {};
     for (const [name, t] of Object.entries(data.train.tones)) tones[name] = new THREE.MeshStandardMaterial({ color: t.color, roughness: t.metal ? 0.38 : t.roughness + 0.1, metalness: t.metal ? 0.5 : 0 });
     const line = course(THREE, data.track);
@@ -793,7 +819,7 @@ export async function view(canvas, options) {
       at: line.crest - data.train.head,
       speed: options.run ? pace(line, data.train.vehicles) : null,
       place() {
-        const frames = data.train.vehicles.map((x) => line.frame(train.at + x));
+        const frames = line.poses(train.at, data.train);
         for (const { mesh, of, seats } of cars) {
           seats.forEach((seat, i) => mesh.setMatrixAt(i, m.multiplyMatrices(frames[of[i]], seat)));
           mesh.instanceMatrix.needsUpdate = true;

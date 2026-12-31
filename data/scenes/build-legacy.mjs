@@ -704,11 +704,14 @@ export function assemble(over = {}, stage = 'all') {
   {
     const q = on(D.brake), q2 = on(D.brake + 203), t = q2.P.clone().sub(q.P).normalize();
     setTag('brake', 27);
-    const run203 = add('brake-run', onTrack(q.P, t, q.n));
+    // Le segment est le même par ses deux bouts, sauf les perçages des consoles, d'un seul côté. Il se pose avec ce côté à
+    // droite du train, à l'extérieur de la courbe : un demi-tour autour de son milieu. `brakeFrame` : le sens de la marche.
+    const frame = (out.brakeFrame = onTrack(q.P, t, q.n));
+    const run203 = add('brake-run', frame.clone().multiply(M4().makeTranslation(203, 0, 0)).multiply(M4().makeRotationY(Math.PI)));
     out.brake = run203;
     out.brakeEnds = [q, q2];
-    MISS['freinage à côté de la voie'] = Math.max(V(203, 0, 0).applyMatrix4(run203.m).distanceTo(q2.P), V(101, 0, 0).applyMatrix4(run203.m).distanceTo(on(D.brake + 101).P));
-    for (const [name, id, letters] of [['B1', 'tube_l1', 'ba'], ['B2', 'tube_r1', 'ba'], ['B3', 'tube_l2', 'b'], ['B4', 'tube_r2', 'b']]) {
+    MISS['freinage à côté de la voie'] = Math.max(V(203, 0, 0).applyMatrix4(frame).distanceTo(q2.P), V(101, 0, 0).applyMatrix4(frame).distanceTo(on(D.brake + 101).P));
+    for (const [name, id, letters] of [['B1', 'tube_r2', 'ba'], ['B2', 'tube_l2', 'ba'], ['B3', 'tube_r1', 'b'], ['B4', 'tube_l1', 'b']]) {
       const socket = at(run203, id), P0 = V().setFromMatrixPosition(socket), o = V(0, 1, 0).transformDirection(socket), P = P0.clone().addScaledVector(o, JA);
       const span = 2 * JA + lengthOf(letters);
       foot(name);
@@ -837,7 +840,7 @@ export function build(over = {}) {
   const moved = straighten(PATH, bridgeIndex, bridgeIndex + Math.ceil(BRIDGE / S0), [F3]);
   {
     // Le segment de freinage est droit : la voie y passe exactement sur son axe.
-    const X = V(1, 0, 0).transformDirection(A.brake.m), N = V(0, 1, 0).transformDirection(A.brake.m), O = V().setFromMatrixPosition(A.brake.m);
+    const X = V(1, 0, 0).transformDirection(A.brakeFrame), N = V(0, 1, 0).transformDirection(A.brakeFrame), O = V().setFromMatrixPosition(A.brakeFrame);
     let off = 0;
     for (let i = brake[0]; i <= brake[1]; i++) { const q = PATH[i], P = O.clone().addScaledVector(X, q.P.clone().sub(O).dot(X)); off = Math.max(off, P.distanceTo(q.P)); q.P.copy(P); q.t.copy(X); q.n.copy(N); }
     say(`voie : dévers corrigé de ${rolled.toFixed(1)}° au plus aux têtes, déplacée de ${moved.toFixed(2)} mm autour du Track-Bridge et de ${off.toFixed(2)} mm dans le segment de freinage`);
@@ -1190,7 +1193,7 @@ if (MAIN) {
   const T1 = B.T1, crown = (p) => p.tag === 'sup:T1' && (p.model === 'joint-d' || p.model === 'support-a' || (p.model === 'joint-a' && (near(T1.P.T1a, 14)(p) || near(T1.P.T1b, 14)(p))));
   const foot11 = V().applyMatrix4(LIFT[0].m), topEnd = PATH[0].P.clone(), lowEnd = PATH[PATH.length - 1].P.clone();
   const along2 = LIFTPATH, crest = along2[Math.round(along2.length - 1 - 150 / STEP)].P.clone();
-  const [brakeIn, brakeOut] = B.brakeEnds.map((q) => q.P.clone().addScaledVector(q.n, -8)), heading = V(1, 0, 0).transformDirection(B.brake.m), beside = V(heading.z, 0, -heading.x).normalize(); // `beside` : la gauche du segment, côté passerelle
+  const [brakeIn, brakeOut] = B.brakeEnds.map((q) => q.P.clone().addScaledVector(q.n, -8)), heading = V(1, 0, 0).transformDirection(B.brakeFrame), beside = V(-heading.z, 0, heading.x).normalize(); // `beside` : la droite du train, côté passerelle
   const ring7 = find('joint-c', (p) => p.page === 13), legAxis = dirY(ring7);
   const mast = find('support-a', (p) => p.tag === 'post' && p.page === 17 && pos(p).distanceTo(HEADS.I2.head.m ? pos(HEADS.I2.head) : V()) < 40);
   const lifted = (name, y) => (p) => {
@@ -1246,8 +1249,8 @@ if (MAIN) {
     { step: 8, black: (p) => p.tag === 'spine', from: [0.75, -0.1, -0.7], at: topEnd.clone().setY(topEnd.y - 8), half: 30 },
     { step: 8, pick: on(31), black: (p) => p.tag === 'spine', ...manual(31, mid('H5', 'H11')), apart: (p) => { const v = clip(p), d = V(...ISO).normalize(); return v && Math.abs(v.clone().normalize().dot(d)) > 0.8 ? v.multiplyScalar(0.4).add(V(0, 30, 0)) : v; /* dans l'axe du regard, la flèche ne se verrait pas */ } },
     // 9. L'ajustement de la spine
-    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().negate().addScaledVector(heading, -1.5).setY(0.25).toArray(), at: brakeIn.clone().addScaledVector(heading, -8), half: 34 },
-    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().negate().addScaledVector(heading, 1.5).setY(0.25).toArray(), at: brakeOut.clone().addScaledVector(heading, 8), half: 34 },
+    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, -1.5).setY(0.25).toArray(), at: brakeIn.clone().addScaledVector(heading, -8), half: 34 },
+    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, 1.5).setY(0.25).toArray(), at: brakeOut.clone().addScaledVector(heading, 8), half: 34 },
     { step: 9, black: (p) => p.tag === 'spine', from: [-0.6, 0.6, -0.75], at: lowEnd.clone().setY(lowEnd.y - 6), half: 30 },
     { step: 9, pick: on(33), black: (p) => p.tag === 'spine', ...manual(33, mid('G4')), apart: clip },
     // 10. Les traverses

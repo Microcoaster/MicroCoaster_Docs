@@ -19,9 +19,12 @@ const pq = (m) => {
   return [r2(p.x), r2(p.y), r2(p.z), r5(q.x), r5(q.y), r5(q.z), r5(q.w)];
 };
 
+// Les pièces dont on voit l'arête : la version légère les ébrèche, on garde pour elles la version détaillée.
+const FINE = ['nez', 'caisse', 'chariot', ...['avant', 'arriere'].flatMap((x) => ['-1 1', '-1 -1', '1 1', '1 -1'].map((y) => `coquille_${x} ${y}`))];
+
 /** Le montage du train n'est écrit qu'une fois, dans assets/js/train3d.js (la page du train) : ce script le lit là.
     `head` : de combien de millimètres l'avant du train est sous la crête du lift. `vehicles` : le
-    recul de chaque véhicule. Chaque pièce est notée dans le repère de son véhicule (`of`) : x vers l'avant, y vers sa
+    recul de chaque véhicule à plat. `coupling` : dans le repère d'un wagon, la rotule devant, le crochet derrière, leur hauteur. Chaque pièce est notée dans le repère de son véhicule (`of`) : x vers l'avant, y vers sa
     gauche, z vers le haut, les rails en z = 0. */
 export async function trainOnLift(head) {
   const source = fs.readFileSync(path.join(here, '../../assets/js/train3d.js'), 'utf8');
@@ -31,7 +34,7 @@ export function __assemble(three) {
   T = three;
   const t = train((key) => key);
   t.groupe.updateMatrixWorld(true);
-  return { tones: Object.fromEntries(Object.entries(FICHES).map(([k, f]) => [k, { color: COULEURS[f.c], roughness: f.r, metal: f.m }])),
+  return { cotes: COTES, tones: Object.fromEntries(Object.entries(FICHES).map(([k, f]) => [k, { color: COULEURS[f.c], roughness: f.r, metal: f.m }])),
     vehicles: t.vehicules.map((v) => ({ x: v.position.x, parts: v.userData.noeuds.map((n) => ({ key: n.userData.geo, tone: MATIERE[n.userData.piece], m: new T.Matrix4().copy(v.matrixWorld).invert().multiply(n.matrixWorld) })) })) };
 }
 `);
@@ -47,7 +50,8 @@ export function __assemble(three) {
     }
   });
   made.tones.blanc.color = TRAIN_WHITE;
-  return { model: '/models/train-pieces.bin', detail: 'leger', tones: made.tones, head, vehicles: made.vehicles.map((v) => r2(v.x)), parts: [...byKey.values()] };
+  return { model: '/models/train-pieces.bin', detail: 'leger', fine: FINE, tones: made.tones, head, vehicles: made.vehicles.map((v) => r2(v.x)),
+    coupling: { ball: r2(made.cotes.xRotule), hook: r2(made.cotes.xCrochet), z: made.cotes.zAttelage }, parts: [...byKey.values()] };
 }
 
 /** Le même enroulement que `rebend` dans assets/js/scene.js, sur un point. */
