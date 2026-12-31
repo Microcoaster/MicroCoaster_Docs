@@ -70,6 +70,10 @@ A [Platform-D](part:legacy-platform-d), a small part with a disc that fits into 
 
 ![A Platform-D, a Platform-C and a Platform-B join the main line, near the lift unit, to the end of the curve](manual:starter/17)
 
+::scene starter 1 | 3D view 1: the base of chapter 2, a loop of fourteen platforms closed on the lift unit, with seven feet and their Fundament
+
+::scene starter 2 | 3D view 2: the lift on its two trestles, then the two supports of the curve, each tube marked with its letter
+
 ## 3. Corkscrew construction
 
 <details class="pfold" open><summary>Parts for this chapter</summary>
@@ -106,6 +110,8 @@ The [Track-B](part:legacy-track-b) and [Track-C](part:legacy-track-c) go on top 
 
 ![Three Track-B and two Track-C on the supports of the last loop](manual:starter/27)
 
+::scene starter 3 | 3D view 3: the twelve platforms of the second loop, the seven supports of chapter 3 and the ten heads, seven Track-B and three Track-C
+
 The structure now stands. The next chapters lay the track on it: first the spine (chapter 4), then the crossties that clip onto the spine (chapter 5), then the two rails (chapter 6).
 
 ## 4. Track spine installation
@@ -121,6 +127,8 @@ The spine is the black tube that runs through the middle of the track. It starts
 ![The spine pushed into the top of the lift, in the inset, then held by five clips through the corkscrew](manual:starter/28)
 
 ![The spine on the last loop, with five clips, and in the inset its other end pushed into the lift unit](manual:starter/29)
+
+::scene starter 4 | 3D view 4: the spine laid from the top of the lift to the entry of the lift unit, held by a clip on each of the ten heads
 
 The advice of the team and of owners for the spine is in [Assembly tips](/legacy/tips#spine).
 
@@ -138,6 +146,8 @@ The crossties, the [Track-A](part:legacy-track-a), clip onto the spine, one afte
 
 ![Crossties on the last loop, and the Track-Bridge just before the lift unit](manual:starter/31)
 
+::scene starter 5 | 3D view 5: the crossties clipped onto the spine, from the top of the lift to the lift unit, seen from the corkscrew side
+
 ## 6. Rail connection
 
 <details class="pfold" open><summary>Parts for this chapter</summary>
@@ -151,6 +161,8 @@ Each rail is pressed into the ends of the crossties. The rail starts at the Trac
 ![The rails start at the Track-Bridge, shown in the inset](manual:starter/32)
 
 ![Both rails laid, and cut to length with a blade at the Track-Bridge](manual:starter/33)
+
+::scene starter 6 | 3D view 6: both rails laid on the crossties, all around the layout
 
 The moves that help to press in and trim the rails are in [Assembly tips](/legacy/tips#rails).
 
@@ -174,9 +186,13 @@ Then turn the speed control of the lift unit to zero and slowly start the motor 
 
 The number of links in the grid of this chapter is exact, because the chain has no tensioner. How it is worked out is explained in [How many links](/legacy/chain#how-many-links).
 
+::scene starter 7 | 3D view 7: the chain in the lift, from the sprocket of the lift unit up to the crest
+
 ## 8. Chassis assembly guide
 
 The train is the same for every kit of the Legacy Series. Its assembly, its parts and its care are on one page: [The Legacy train](/legacy/train#assembly).
+
+::scene starter 8 | 3D view 8: the finished layout, with the train on the lift
 
 ## First run
 

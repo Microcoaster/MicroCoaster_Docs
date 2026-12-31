@@ -70,6 +70,10 @@ Une [Platform-D](part:legacy-platform-d), petite pièce à disque qui s'emboîte
 
 ![Une Platform-D, une Platform-C et une Platform-B relient la ligne principale, près du bloc du lift, au bout de la courbe](manual:starter/17)
 
+::scene starter 1 | Vue 3D 1 : la base du chapitre 2, une boucle de quatorze plateformes fermée sur le bloc du lift, avec sept pieds et leur Fundament
+
+::scene starter 2 | Vue 3D 2 : le lift sur ses deux chevalets, puis les deux supports de la courbe, chaque tube marqué de sa lettre
+
 ## 3. Construire le corkscrew
 
 <details class="pfold" open><summary>Pièces de ce chapitre</summary>
@@ -106,6 +110,8 @@ Les [Track-B](part:legacy-track-b) et [Track-C](part:legacy-track-c) se posent a
 
 ![Trois Track-B et deux Track-C sur les supports de la dernière boucle](manual:starter/27)
 
+::scene starter 3 | Vue 3D 3 : les douze plateformes de la seconde boucle, les sept supports du chapitre 3 et les dix têtes, sept Track-B et trois Track-C
+
 La structure est maintenant debout. Les chapitres suivants posent la voie dessus : d'abord la spine (chapitre 4), puis les traverses qui se clipsent sur la spine (chapitre 5), puis les deux rails (chapitre 6).
 
 ## 4. Poser la spine
@@ -121,6 +127,8 @@ La spine est le tube noir qui passe au milieu de la voie. Elle part du haut du l
 ![La spine engagée dans le haut du lift, en vignette, puis tenue par cinq clips jusqu'à la fin du corkscrew](manual:starter/28)
 
 ![La spine sur la dernière boucle, avec cinq clips, et en vignette son autre extrémité engagée dans le bloc du lift](manual:starter/29)
+
+::scene starter 4 | Vue 3D 4 : la spine posée du haut du lift à l'entrée du bloc du lift, tenue par un clip sur chacune des dix têtes
 
 Les conseils de l'équipe et des propriétaires pour la spine sont dans les [Conseils de montage](/legacy/tips#spine).
 
@@ -138,6 +146,8 @@ Les traverses, les [Track-A](part:legacy-track-a), se clipsent sur la spine, l'u
 
 ![Les traverses sur la dernière boucle, et le Track-Bridge juste avant le bloc du lift](manual:starter/31)
 
+::scene starter 5 | Vue 3D 5 : les traverses clipsées sur la spine, du haut du lift au bloc du lift, vues du côté du corkscrew
+
 ## 6. Poser les rails
 
 <details class="pfold" open><summary>Pièces de ce chapitre</summary>
@@ -151,6 +161,8 @@ Chaque rail se presse dans les extrémités des traverses. La pose part du Track
 ![Les rails partent du Track-Bridge, montré en vignette](manual:starter/32)
 
 ![Les deux rails posés, et coupés à la longueur avec une lame au niveau du Track-Bridge](manual:starter/33)
+
+::scene starter 6 | Vue 3D 6 : les deux rails posés sur les traverses, sur tout le circuit
 
 Les gestes qui aident à poser et à recouper les rails sont dans les [Conseils de montage](/legacy/tips#rails).
 
@@ -174,9 +186,13 @@ Mettez ensuite le bouton de vitesse du bloc du lift à zéro et démarrez lentem
 
 Le nombre de maillons de la grille de ce chapitre est exact, car la chaîne n'a pas de tendeur. Le calcul est expliqué dans [Combien de maillons](/legacy/chain#combien-de-maillons).
 
+::scene starter 7 | Vue 3D 7 : la chaîne dans le lift, du pignon du bloc du lift jusqu'à la crête
+
 ## 8. Monter les châssis
 
 Le train est le même pour tous les kits de la Legacy Series. Son montage, ses pièces et son entretien sont sur une seule page : [Le train Legacy](/legacy/train#montage).
+
+::scene starter 8 | Vue 3D 8 : le circuit terminé, avec le train sur le lift
 
 ## Premier tour
 

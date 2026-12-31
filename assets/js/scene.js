@@ -12,6 +12,7 @@
      "units": "mm",                        repère : +Y vers le haut, +X dans le sens de marche sur le lift
      "model": "/models/legacy-kit.glb",    les pièces : un nœud par pièce, à l'origine, en mètres
      "unit": { … },                        les cotes du bloc à manivelle, dessiné par crankUnit()
+     "extent": 620,                        facultatif : demi-largeur de la zone ombrée (480 par défaut)
      "chain": { "pitch", "loop", "links" },   la boucle de chaîne telle qu'elle est dessinée
      "train": { "model": "/models/train-pieces.bin", "detail": "leger", "tones": { nom: { color, roughness, metal } },
                 "parts": [ { "key", "tone", "instances": [ [x, y, z, qx, qy, qz, qw], … ] } ] },
@@ -398,7 +399,8 @@ export async function view(canvas, options) {
   key.shadow.radius = 7;
   key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.6;
-  Object.assign(key.shadow.camera, { left: -480, right: 480, top: 480, bottom: -480, near: 50, far: 2400 });
+  const reach = data.extent || 480; // demi-largeur de la zone ombrée, en millimètres : un circuit plus étendu la donne dans sa scène
+  Object.assign(key.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 50, far: 2400 });
   scene.add(key, key.target, fill);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.ShadowMaterial({ opacity: 0.2 }));
   floor.rotation.x = -Math.PI / 2;
