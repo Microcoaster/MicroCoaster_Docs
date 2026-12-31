@@ -3,7 +3,7 @@ title: Coaster physics
 nav: Physics
 description: The physics of a MicroCoaster layout. Forces, energy, friction, g-forces, the elements, worked figures and the train.
 forum: circuits
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 This page explains the physics of a MicroCoaster layout: forces, energy, friction, g-forces, the elements, the calculations and the train.
@@ -224,6 +224,8 @@ A layout is driven first by engineering, but what is seen counts too. Six points
 ![A hill of track coming down on three supports and a line of platforms](manual:guide/11)
 
 The physics sets the order of the elements. The tall ones and the fast ones come first, while the train has its energy. The low and slow ones come last. The gestures for forming the track are in [Shaping the track](/layout/design#shaping-the-track).
+
+::assembly element-order | The same three hills. At the back, from the tallest to the lowest: the train gets through. At the front, in the opposite order: it stalls. The line marks the height the train can still reach, here with 6% of the distance travelled lost in height. Time is slowed down
 
 ## Dynamics
 

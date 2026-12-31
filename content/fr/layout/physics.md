@@ -3,7 +3,7 @@ title: La physique d'un coaster
 nav: Physique
 description: La physique d'un circuit MicroCoaster. Forces, énergie, frottement, forces g, éléments, exemples chiffrés et train.
 forum: circuits
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Cette page explique la physique d'un circuit MicroCoaster : les forces, l'énergie, le frottement, les forces g, les éléments, le calcul et le train.
@@ -224,6 +224,8 @@ Un tracé est dicté d'abord par l'ingénierie, mais ce qu'on en voit compte aus
 ![Une bosse de voie qui descend sur trois supports et une ligne de plateformes](manual:guide/11)
 
 La physique fixe l'ordre des éléments. Les plus hauts et les plus rapides viennent en premier, tant que le train a son énergie. Les plus bas et les plus lents viennent à la fin. Les gestes pour former la voie sont dans [Mettre la voie en forme](/layout/design#mettre-la-voie-en-forme).
+
+::assembly element-order | Les trois mêmes bosses. Derrière, de la plus haute à la plus basse : le train passe. Devant, dans l'ordre inverse : il cale. Le trait marque la hauteur que le train peut encore atteindre, avec ici 6 % de la distance parcourue perdus en hauteur. Le temps est ralenti
 
 ## La dynamique
 
