@@ -35,6 +35,8 @@ A wheel assembly carries six wheels, in two sizes. Each has its own job on the r
 | Side wheel, the small one | 2 | 8 | about 5 mm | It rolls against the side of the rail and guides the train through curves |
 | Up-stop wheel, the small one | 2 | 8 | about 5 mm | It rolls under the rail and holds the train in inversions |
 
+::assembly wheel-grip | The arrow shows the weight. In caramel, the wheel that carries it: the large one on level track, the side one when the track lies on its side, the lower one when the train is upside down
+
 The wheels are made of a low-friction material, polished stainless steel, to keep resistance low.
 
 ## How it is sold

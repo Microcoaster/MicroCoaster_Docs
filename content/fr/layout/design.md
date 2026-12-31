@@ -38,6 +38,8 @@ Plus de détails dans [Lift V1](/drive/lift-hill).
 
 Mettez autant de supports que possible. Une voie qui fléchit ou qui bouge prend de l'énergie cinétique au train. Les longueurs disponibles sont dans [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports).
 
+::assembly track-sag | Devant, un support tous les 15 cm environ. Derrière, trois supports au lieu de huit : la voie plie sous le train, qui ralentit. La flexion est exagérée
+
 Un stall, où le train est suspendu la tête en bas à basse vitesse, demande plus de supports des deux côtés.
 
 ## Mettre la voie en forme
@@ -47,6 +49,8 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 - Faites des transitions douces, à l'entrée et à la sortie de chaque élément.
 - Décalez l'inclinaison, comme le font les jeux de conception de coasters.
 - Les rails sont très souples. Les virages serrés et les corkscrews serrés sont possibles, et le train passe sous les supports du lift.
+
+Onze formes à essayer, du camelback à l'Immelmann, sont animées dans [Les figures](/layout/elements).
 
 ## La vitesse
 

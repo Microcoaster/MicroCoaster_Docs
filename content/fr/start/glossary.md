@@ -119,7 +119,7 @@ Les noms de figures restent en anglais. Les manuels montent les figures, et la p
 |---|---|---|
 | **Airtime** | La sensation d'apesanteur des g négatifs, où le passager flotte un instant au-dessus de son siège. | [Les forces g](/layout/physics#les-forces-g) |
 | **Corkscrew** | Une inversion où la voie s'enroule comme un ressort couché sur le côté. Elle est montée au chapitre 4 du manuel du Legacy Kit et au chapitre 3 du manuel du Starter Kit. | [5.3 Corkscrews](/layout/physics#5-3-corkscrews) |
-| **Élément** (element) | Une partie du circuit qui porte un nom, comme l'Immelmann, le corkscrew, l'hélice à plat ou le looping. On dit aussi figure. | [L'art de la mise en forme](/layout/physics#l-art-de-la-mise-en-forme) |
+| **Élément** (element) | Une partie du circuit qui porte un nom, comme l'Immelmann, le corkscrew, l'hélice à plat ou le looping. On dit aussi figure. | [Les figures](/layout/elements) |
 | **Énergie cinétique** (kinetic energy) | L'énergie du mouvement, proportionnelle à la masse et au carré de la vitesse. | [L'énergie](/layout/physics#l-energie) |
 | **Énergie potentielle** (potential energy) | L'énergie due à la hauteur du train, proportionnelle à sa masse et à sa hauteur. | [L'énergie](/layout/physics#l-energie) |
 | **Force centripète** (centripetal force) | La force qui pointe vers le centre d'une courbe et garde le train sur sa trajectoire. | [Les forces](/layout/physics#les-forces) |

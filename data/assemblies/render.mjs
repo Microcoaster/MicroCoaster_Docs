@@ -68,6 +68,7 @@ try {
     const [, dir, id, times, view] = args;
     fs.mkdirSync(dir, { recursive: true });
     const info = await evaluate(`window.info(${JSON.stringify(id)})`);
+    if (process.env.INFO) console.log(id, JSON.stringify(info.more));
     for (const t of times.split(',')) {
       const time = t === 'end' ? -1 : t.endsWith('%') ? (parseFloat(t) / 100) * info.done : Number(t);
       await save(path.join(dir, `${id}-${t.replace('%', 'p')}${view ? `-v${view.replace(/,/g, '_')}` : ''}.png`), id, time, Number(process.env.SHOT_WIDTH) || 1120, view ? view.split(',').map(Number) : null);

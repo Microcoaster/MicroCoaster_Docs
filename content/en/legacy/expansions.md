@@ -45,7 +45,7 @@ A friction brake with adjustable strength, in nylon, for the Starter Kit and the
 
 Page: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-::gallery legacy-brake-run-expansion 6 | The brake segment and its catwalk
+::assembly brake-build | The Brake-Run Expansion goes together: three Platform-B, four Feet-A and their Fundament, the four legs, then the brake segment
 
 ::prices legacy-brake-run-expansion
 

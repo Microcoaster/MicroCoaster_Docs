@@ -1,0 +1,113 @@
+---
+title: Elements
+description: Eleven roller coaster elements as animations, chosen to run under the lift of a Legacy Kit: the drop each one needs before it, its height and its track length.
+forum: circuits
+updated: 2026-12-31
+---
+
+Here are elements to place in your layouts. Each one is drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion.
+
+Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the kits can do. The Immelmann, the corkscrew and the helix already run in a kit. The shapes of the eight others are proposals, drawn in 3D and not tested yet.
+
+## Hills and drops
+
+### Camelback
+
+A single large hill, rounded like the back of a camel. The train gets light at the top: this is the airtime element.
+
+::assembly fig-camelback | The train climbs, floats at the top and comes down
+
+### Bunny hops
+
+A row of small hills, each a little lower than the one before. They go at the end of a layout, when little speed is left.
+
+::assembly fig-bunny | Three small hills in a row
+
+### Double down
+
+A drop cut in two by a short flat part. The train lifts a second time at the edge of the flat part.
+
+::assembly fig-double-down | A drop, a flat part, a second drop
+
+### Top hat
+
+A very steep climb, a tight top, then the same slope on the other side. It goes right after the drop of the lift, when the train has all its speed.
+
+::assembly fig-top-hat | A 72-degree climb, the top, then the same slope on the way down
+
+## Turns
+
+### Helix
+
+A turn that keeps going for one full lap while it goes down.
+
+::assembly fig-helix | One full lap, the track passes under itself
+
+### S-curve
+
+A right turn, a left turn, and the track tilts from one side to the other between them. The change of banking has to follow the change of curve.
+
+::assembly fig-s-curve | The track tilts to one side, then to the other
+
+### Overbanked turn
+
+A climbing half-turn, banked past the vertical. At the top the train leans further than on its side, without being fully upside down.
+
+::assembly fig-overbank | The half-turn, banked past 90 degrees at the top
+
+## Rolls
+
+### Corkscrew
+
+The track winds like a spring laid on its side. The train goes upside down across its path, then leaves in the same direction, shifted sideways.
+
+::assembly fig-corkscrew | One coil of the spring, upside down at the top
+
+### Zero-g roll
+
+A hill and a roll at the same time. The train turns over at the top, where it is already floating.
+
+::assembly fig-zero-g | The roll happens while the train goes over the hill
+
+## Half-turns
+
+### Immelmann
+
+Half a looping, then a half roll at the top to come back upright. The train comes out high up and heads back where it came from.
+
+::assembly fig-immelmann | The half looping, then the half roll
+
+### Dive loop
+
+The Immelmann taken backwards: the train arrives high up, turns over with a half roll, then dives into half a looping.
+
+::assembly fig-dive-loop | The half roll at the top, then the dive
+
+## Comparing the elements
+
+The height goes from the lowest to the highest point of the track. The length includes the straight parts at the entry and at the exit.
+
+| Element | Drop needed before it | Height | Track length | Inversions | Exit | Already in a kit |
+|---|---|---|---|---|---|---|
+| Camelback | 21 cm | 15 cm | 1.00 m | 0 | Same way | No |
+| Bunny hops | 12 cm | 7 cm | 1.26 m | 0 | Same way | No |
+| Double down | It is the drop | 25 cm | 0.90 m | 0 | Same way | No |
+| Top hat | 24 cm | 17 cm | 0.78 m | 0 | Same way | No |
+| Helix | No climb | 10 cm | 1.11 m | 0 | Same way | Legacy Kit |
+| S-curve | No climb | 1 cm | 1.08 m | 0 | Same way | No |
+| Overbanked turn | 19 cm | 13 cm | 0.88 m | 0 | Half-turn | No |
+| Corkscrew | 20 cm | 12 cm | 0.89 m | 1 | Same way | Legacy Kit and Starter Kit |
+| Zero-g roll | 23 cm | 17 cm | 1.01 m | 1 | Same way | No |
+| Immelmann | 25 cm | 16 cm | 1.16 m | 1 | Half-turn | Legacy Kit |
+| Dive loop | Entry 16 cm up | 16 cm | 1.16 m | 1 | Half-turn | No |
+
+The drop needed goes from the highest point down to the bottom of the element. It counts 20% of the energy lost on the way and a margin to get over the top: see [6.1 Calculating Forces](/layout/physics#6-1-calculating-forces). The drop of the Legacy Kit is about 26 cm. Only one of the tall elements can follow it. The others come later, and lower.
+
+A Legacy Kit leaves about 3.5 m of track to shape: see [How much track](/layout/design#how-much-track).
+
+## The two elements detailed elsewhere
+
+- The vertical looping: its shape and physics in [5.2 Loopings](/layout/physics#5-2-loops), its assembly in [Building a looping](/layout/looping).
+- The banked turn: [5.5 Banked turns](/layout/physics#5-5-banked-turns).
+
+Tips for shaping the track are in [Shaping the track](/layout/design#shaping-the-track). Show your elements in the [Layouts forum](forum:f/circuits).

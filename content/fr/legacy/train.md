@@ -35,6 +35,8 @@ Un ensemble de roues porte six roues, de deux tailles. Chacune a son rôle sur l
 | Roue latérale, la petite | 2 | 8 | environ 5 mm | Elle roule contre le flanc du rail et guide le train dans les courbes |
 | Roue de dessous, la petite | 2 | 8 | environ 5 mm | Elle roule sous le rail et retient le train dans les inversions |
 
+::assembly wheel-grip | La flèche montre le poids. En caramel, la roue qui le porte : la grande à plat, la latérale quand la voie est sur le côté, celle de dessous quand le train est à l'envers
+
 Les roues sont faites d'un matériau à faible frottement, l'acier inoxydable poli, pour limiter la résistance.
 
 ## Comment il est vendu

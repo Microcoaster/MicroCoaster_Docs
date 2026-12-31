@@ -1,10 +1,11 @@
 /* Les boucles des extensions et de la spine (directive ::assembly) :
-     length-build, height-build   l'extension se monte pièce par pièce, comme les circuits des kits (build-scene.js)
+     length-build, height-build, brake-build   l'extension se monte pièce par pièce, comme les circuits des kits (build-scene.js)
      spine-untwist                une spine encore enroulée se pose et pousse les raccords de travers ; elle se détord, tout se remet droit
    Pièces et places : data/scenes/expansions.json. Cotes en millimètres. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage, hose } from './cut-scene.js';
+import { frame } from './rig.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (u) => Math.min(1, Math.max(0, u));
@@ -30,8 +31,8 @@ function shapesOf(kit, line, material, count, scene) {
   return list;
 }
 
-function build(kit, name, view) {
-  const data = kit.expansions[name], set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 420 });
+function build(kit, name, view, data = kit.expansions[name]) {
+  const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 420 });
   const black = new THREE.Color(kit.INK.fresh), grey = new THREE.Color(kit.INK.built), steel = new THREE.Color(kit.INK.metal);
   const plastic = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.05, shadowSide: THREE.DoubleSide });
   const flights = [], tubes = [];
@@ -76,6 +77,26 @@ function build(kit, name, view) {
   return { scene: set.scene, camera: set.camera, pose, total: DONE + 2.4, done: DONE + 0.6, blur: 8, fps: 20, info: { pieces: flights.length } };
 }
 
+/* ---------- La zone de freinage ---------- La Brake-Run Expansion telle qu'elle est vendue (`includes` du catalogue), montée à plat.
+   Les emboîtements sont ceux du segment dans data/scenes/legacy.json : quatre joints dans ses flancs, à 26 et 177 mm. */
+function brake() {
+  const JA = 7.5, TIP = 51.2, SPAN = 37 + 1.6 + 23 + 2 * JA, LOW = 4 + 5.6 + JA, WIDE = 10.2 + JA, DOWN = 14, SHIFT = -101.5, B = 75.2;
+  const q = new THREE.Quaternion(), at = (model, m, sy) => { const p = V().setFromMatrixPosition(m); q.setFromRotationMatrix(m); return { model, at: [p.x, p.y, p.z, q.x, q.y, q.z, q.w], ...(sy ? { sy } : {}) }; };
+  const ends = [26, 177], feet = [-B, B], legs = [];
+  const drop = Math.max(...ends.map((x, i) => Math.hypot(x + SHIFT - feet[i], TIP - WIDE))), top = LOW + Math.sqrt(SPAN ** 2 - drop ** 2), HIGH = top + DOWN;
+  const ground = [], bases = [], groups = [[-1, 0, 1].map((i) => at('platform-b', frame(V(i * B - B / 2, 0, 0), V(0, 1, 0), V(1, 0, 0))))];
+  for (const side of [1, -1]) ends.forEach((x, i) => {
+    const foot = V(feet[i], LOW, side * TIP), knee = V(x + SHIFT, top, side * WIDE), u = knee.clone().sub(foot).normalize(), long = foot.distanceTo(knee) - 2 * JA - 1.6, k = long / 60, down = V(0, -1, 0), pull = V(0, 0, -side);
+    const pair = (p, a, b) => { const axis = a.clone().cross(b).normalize(); return [at('joint-a', frame(p.clone().addScaledVector(a, JA), a.clone().negate(), axis)), at('joint-a', frame(p.clone().addScaledVector(b, JA), b.clone().negate(), axis.clone().negate()))]; };
+    ground.push(at('foot-a', frame(V(foot.x, 0, foot.z), V(0, 1, 0), V(0, 0, side))));
+    bases.push(at('base-hex', frame(V(foot.x, 4, foot.z), V(0, 1, 0), V(1, 0, 0))));
+    const a = foot.clone().addScaledVector(u, JA), b = a.clone().addScaledVector(u, 37 * k), c = b.clone().addScaledVector(u, 1.6), [j0, j1] = pair(foot, down, u), [j2, j3] = pair(knee, u.clone().negate(), pull);
+    legs.push([j0, j1, at('support-b', frame(a, u, V(1, 0, 0)), (37 * k) / 36.2), at('joint-c', frame(b.clone().addScaledVector(u, 0.8), u, V(1, 0, 0))), at('support-a', frame(c, u, V(1, 0, 0)), (23 * k) / 22.6), j2, j3]);
+  });
+  groups.push(ground, bases, ...legs, [at('brake-run', frame(V(SHIFT, HIGH, 0), V(0, 1, 0), V(1, 0, 0)))]);
+  return { groups, tubes: [] };
+}
+
 /* ---------- La spine ---------- */
 
 function untwist(kit) {
@@ -104,11 +125,11 @@ function untwist(kit) {
   }
   const up = V(0, 1, 0), WAVE = 150; // le pas de l'enroulement qui reste dans la spine
   const X = { come: 0.5, on: 2.0, look: 3.3, off: 4.4, turn: 4.7, straight: 7.2, back: 7.5, home: 8.9, total: 11.2 }, HIGH = 62;
-  const frame = (i) => { const b = T[i].clone().cross(up).normalize(); return { n: b.clone().cross(T[i]).normalize(), b }; };
+  const across = (i) => { const b = T[i].clone().cross(up).normalize(); return { n: b.clone().cross(T[i]).normalize(), b }; };
   const shape = (t) => {
     const lift = 1 - smooth((t - X.come) / (X.on - X.come)) + smooth((t - X.look) / (X.off - X.look)) - smooth((t - X.back) / (X.home - X.back));
     const u = smooth((t - X.turn) / (X.straight - X.turn)), amp = (1 - u) * (11 + 11 * lift), spin = u * 5 * Math.PI, coil = 1 - 0.55 * u;
-    return P.map((q, i) => { const { n, b } = frame(i), a = (2 * Math.PI * coil * (i - N / 2) * step) / WAVE + spin + 0.9; return q.clone().addScaledVector(n, amp * Math.sin(a)).addScaledVector(b, amp * Math.cos(a)).add(V(0, HIGH * lift, 0)); });
+    return P.map((q, i) => { const { n, b } = across(i), a = (2 * Math.PI * coil * (i - N / 2) * step) / WAVE + spin + 0.9; return q.clone().addScaledVector(n, amp * Math.sin(a)).addScaledVector(b, amp * Math.cos(a)).add(V(0, HIGH * lift, 0)); });
   };
   const m = new THREE.Matrix4(), bent = shape(X.on), black = new THREE.Color(kit.INK.fresh), grey = new THREE.Color(kit.INK.built);
   for (const k of mounts) { // le raccord poussé : tourné avec la spine, autour de son point de tenue
@@ -134,5 +155,6 @@ function untwist(kit) {
 export const EXPAND = {
   'length-build': (kit) => build(kit, 'length', { target: [-22, 98, 0], dir: [0.34, 0.45, 0.93], far: 1720, pace: 0.09, high: 34 }),
   'height-build': (kit) => build(kit, 'height', { target: [138, 214, 0], dir: [-0.75, 0.3, 0.66], far: 2060, pace: 0.11, high: 44 }),
+  'brake-build': (kit) => build(kit, 'brake', { target: [0, 42, 0], dir: [0.5, 0.52, 0.93], far: 900, pace: 0.16, high: 30 }, brake()),
   'spine-untwist': untwist,
 };

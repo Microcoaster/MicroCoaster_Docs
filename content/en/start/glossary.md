@@ -120,7 +120,7 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 | **Airtime** | The sensation of weightlessness of negative g, where the rider floats for a moment above the seat. | [G-forces](/layout/physics#g-forces) |
 | **Centripetal force** (force centripète) | The force that points to the centre of a curve and keeps the train on its path. | [Forces](/layout/physics#forces) |
 | **Corkscrew** | An inversion in which the track winds like a spring laid on its side. It is built in chapter 4 of the Legacy Kit manual and chapter 3 of the Starter Kit manual. | [5.3 Corkscrews](/layout/physics#5-3-corkscrews) |
-| **Element** (élément) | A named part of a layout, such as the Immelmann, the corkscrew, the flat helix or the looping. | [The art of shaping](/layout/physics#the-art-of-shaping) |
+| **Element** (élément) | A named part of a layout, such as the Immelmann, the corkscrew, the flat helix or the looping. | [Elements](/layout/elements) |
 | **Flat helix** (hélice à plat) | A curve that keeps turning for a full circle, close to the table. It is built in chapter 5 of the Legacy Kit manual. | [5.4 Helixes](/layout/physics#5-4-helixes) |
 | **Friction** (frottement) | The force that opposes motion between two surfaces in contact. | [Friction](/layout/physics#friction) |
 | **G-forces** (forces g) | The forces the rider feels, counted in g. One g is the acceleration of gravity on Earth, about 9.8 m/s². | [G-forces](/layout/physics#g-forces) |

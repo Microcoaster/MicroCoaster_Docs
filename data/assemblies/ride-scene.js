@@ -1,5 +1,6 @@
 /* La boucle du tour embarqué (directive ::assembly) :
-     on-ride   un tour du circuit du Legacy Kit, vu depuis l'avant du train
+     on-ride        un tour du circuit du Legacy Kit, vu depuis l'avant du train
+     on-ride-plus   le même tour sur le Legacy Plus
    Pièces, places et tracé : data/scenes/legacy.json, sans la passerelle du lift, vendue à part. Allure : celle de la vue 3D du
    site (pace, assets/js/scene.js), accélérée. Le ciel est une vraie sphère : l'horizon penche avec le train. */
 
@@ -11,9 +12,9 @@ import { V, clamp, smooth, rig } from './rig.js';
 
 const HURRY = 0.7, LIFT = 120, HOME = 60, EYE = { back: 24, up: 31, ahead: 95, dip: 0.17, lead: 0.18 }; // l'œil : derrière le nez, au-dessus des rails ; la voie qu'il suit, à quel point il pique et anticipe
 
-function ride(kit) {
-  const data = { ...kit.legacy, steps: kit.legacy.steps.filter((s) => !s.parts.some((l) => /^catwalk-low/.test(l.model))) }, T = data.track;
-  const set = stage({ ...kit, legacy: data }, { fov: 68 }, V(300, 0, -200), 5000, { models: /^(?!chain|spine|rail$)/, black: /./, shade: 620 }), { scene, camera } = set, tools = rig(kit, set);
+function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filter((s) => !s.parts.some((l) => /^catwalk-low/.test(l.model))) }, STILL = 8.4) { // `STILL` : l'instant de l'image fixe
+  const data = source, T = data.track;
+  const set = stage({ ...kit, legacy: data }, { fov: 68 }, V(300, 0, -200), 5000, { models: /^(?!chain|spine|rail$)/, black: /./, shade: source === kit.plus ? 950 : 620 }), { scene, camera } = set, tools = rig(kit, set);
   // Le ciel et la table, d'une seule teinte à l'horizon.
   const c = document.createElement('canvas');
   c.width = 4;
@@ -75,7 +76,6 @@ function ride(kit) {
   camera.near = 1.5;
   camera.far = 6000;
   camera.updateProjectionMatrix();
-  const STILL = 8.4; // l'image fixe : le corkscrew qui arrive
   const pose = (time) => {
     const t = time >= total ? STILL : time, s = where(t);
     train.place(line.poses(s, data.train));
@@ -93,4 +93,4 @@ function ride(kit) {
   return { scene, camera, pose, total, done: total, blur: 14, fps: 17, info: { run, turns, length: line.length, crest: line.crest, STILL } };
 }
 
-export const RIDE = { 'on-ride': ride };
+export const RIDE = { 'on-ride': (kit) => ride(kit), 'on-ride-plus': (kit) => ride(kit, kit.plus, 10) };

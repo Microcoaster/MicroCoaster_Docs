@@ -104,6 +104,10 @@ La passerelle du freinage vient avec le Legacy Kit. [Celle du lift](/legacy/expa
 
 ::scene legacy-plus 9 sans | La passerelle du lift, du bas de la montée à la crête
 
+## À bord
+
+::assembly on-ride-plus | Un tour complet du Legacy Plus, vu de l'avant du train : les deux passages de bosses entourent l'Immelmann
+
 ## Les pièces qui restent
 
 | Pièce | Quantité |

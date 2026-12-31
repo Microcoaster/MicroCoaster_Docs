@@ -1,0 +1,113 @@
+---
+title: Les figures
+description: Onze figures de roller coaster en animation, choisies pour rouler sous le lift d'un Legacy Kit : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
+forum: circuits
+updated: 2026-12-31
+---
+
+Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti.
+
+Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les tracés des huit autres sont des propositions, dessinées en 3D et pas encore testées.
+
+## Bosses et descentes
+
+### Camelback
+
+Une seule grande bosse, arrondie comme le dos d'un chameau. Le train s'allège au sommet : c'est la figure de l'airtime.
+
+::assembly fig-camelback | Le train monte, flotte au sommet et redescend
+
+### Bunny hops
+
+Une suite de petites bosses, chacune un peu plus basse que la précédente. Elles se placent en fin de circuit, quand il reste peu de vitesse.
+
+::assembly fig-bunny | Trois petites bosses à la suite
+
+### Double down
+
+Une descente coupée en deux par un court replat. Le train se soulève une deuxième fois au bord du replat.
+
+::assembly fig-double-down | Une descente, un replat, une seconde descente
+
+### Top hat
+
+Une montée très raide, un sommet serré, puis la même pente de l'autre côté. Il se place juste après la descente du lift, quand le train a toute sa vitesse.
+
+::assembly fig-top-hat | Une montée à 72 degrés, le sommet, puis la même pente en descendant
+
+## Virages
+
+### Hélice
+
+Un virage qui continue sur un tour complet en descendant.
+
+::assembly fig-helix | Un tour complet, la voie passe sous elle-même
+
+### Virages en S
+
+Un virage à droite, un virage à gauche, et la voie bascule d'un côté à l'autre entre les deux. Le changement d'inclinaison doit suivre le changement de courbe.
+
+::assembly fig-s-curve | La voie bascule d'un côté, puis de l'autre
+
+### Overbanked turn
+
+Un demi-tour en montée, incliné au-delà de la verticale. Au sommet, le train penche plus que couché, sans être tout à fait à l'envers.
+
+::assembly fig-overbank | Le demi-tour, incliné à plus de 90 degrés au sommet
+
+## Vrilles
+
+### Corkscrew
+
+La voie s'enroule comme un ressort couché. Le train passe la tête en bas en travers de sa route, puis repart dans la même direction, décalé sur le côté.
+
+::assembly fig-corkscrew | Un tour de ressort, la tête en bas au sommet
+
+### Zero-g roll
+
+Une bosse et une vrille en même temps. Le train se retourne au sommet, là où il flotte déjà.
+
+::assembly fig-zero-g | La vrille se fait pendant que le train passe la bosse
+
+## Demi-tours
+
+### Immelmann
+
+Un demi-looping, puis une demi-vrille au sommet pour revenir à l'endroit. Le train ressort en hauteur et repart d'où il vient.
+
+::assembly fig-immelmann | Le demi-looping, puis la demi-vrille
+
+### Dive loop
+
+L'Immelmann pris à l'envers : le train arrive en haut, se retourne d'une demi-vrille, puis plonge dans un demi-looping.
+
+::assembly fig-dive-loop | La demi-vrille en haut, puis le plongeon
+
+## Comparer les figures
+
+La hauteur est mesurée du point le plus bas au point le plus haut de la voie. La longueur compte les bouts droits de l'entrée et de la sortie.
+
+| Figure | Descente à prévoir avant | Hauteur | Longueur de voie | Inversions | Sortie | Déjà dans un kit |
+|---|---|---|---|---|---|---|
+| Camelback | 21 cm | 15 cm | 1,00 m | 0 | Même sens | Non |
+| Bunny hops | 12 cm | 7 cm | 1,26 m | 0 | Même sens | Non |
+| Double down | Elle est la descente | 25 cm | 0,90 m | 0 | Même sens | Non |
+| Top hat | 24 cm | 17 cm | 0,78 m | 0 | Même sens | Non |
+| Hélice | Pas de montée | 10 cm | 1,11 m | 0 | Même sens | Legacy Kit |
+| Virages en S | Pas de montée | 1 cm | 1,08 m | 0 | Même sens | Non |
+| Overbanked turn | 19 cm | 13 cm | 0,88 m | 0 | Demi-tour | Non |
+| Corkscrew | 20 cm | 12 cm | 0,89 m | 1 | Même sens | Legacy Kit et Starter Kit |
+| Zero-g roll | 23 cm | 17 cm | 1,01 m | 1 | Même sens | Non |
+| Immelmann | 25 cm | 16 cm | 1,16 m | 1 | Demi-tour | Legacy Kit |
+| Dive loop | Entrée à 16 cm de haut | 16 cm | 1,16 m | 1 | Demi-tour | Non |
+
+La descente à prévoir part du point le plus haut et arrive au bas de la figure. Elle compte 20 % d'énergie perdue en route et une marge pour passer le sommet : voir [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces). Celle du Legacy Kit fait environ 26 cm. Une seule des figures hautes peut donc la suivre. Les autres viennent plus tard, plus basses.
+
+Un Legacy Kit laisse environ 3,5 m de voie à mettre en forme : voir [Combien de voie](/layout/design#combien-de-voie).
+
+## Les deux figures détaillées ailleurs
+
+- Le looping vertical : sa forme et sa physique dans [5.2 Loopings](/layout/physics#5-2-loopings), son montage dans [Construire un looping](/layout/looping).
+- Le virage incliné : [5.5 Virages inclinés](/layout/physics#5-5-virages-inclines).
+
+Les conseils pour former la voie sont dans [Mettre la voie en forme](/layout/design#mettre-la-voie-en-forme). Montrez vos figures dans le [forum Circuits](forum:f/circuits).

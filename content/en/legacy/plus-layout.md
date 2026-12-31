@@ -104,6 +104,10 @@ The brake catwalk comes with the Legacy Kit. [The lift catwalk](/legacy/expansio
 
 ::scene legacy-plus 9 sans | The lift catwalk, from the foot of the climb to the crest
 
+## On board
+
+::assembly on-ride-plus | One full lap of the Legacy Plus, seen from the front of the train: the two hill passages surround the Immelmann
+
 ## Parts left over
 
 | Part | Quantity |
