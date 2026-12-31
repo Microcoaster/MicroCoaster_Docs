@@ -180,7 +180,7 @@ function tube(THREE, points, radius, closed) {
 }
 
 /** Points du tracé décalés : `side` le long de la traverse, `down` le long de la normale. */
-function offset(THREE, path, side, down, closed) {
+export function offset(THREE, path, side, down, closed) {
   const p = path.map((q) => new THREE.Vector3(q[0], q[1], q[2]));
   return path.map((q, i) => {
     const a = p[closed ? (i - 1 + p.length) % p.length : Math.max(0, i - 1)];
@@ -649,7 +649,7 @@ const CHAIN = 85; // la vitesse de la chaîne du lift, en millimètres par secon
  * hâte ; passé la crête, il prend sa vitesse de la hauteur perdue, moins les frottements, puis ralentit au freinage et avant
  * le bloc. La pesanteur est réduite : à la vraie vitesse, le tour durerait trois secondes.
  */
-function pace(line, vehicles) {
+export function pace(line, vehicles) {
   const PULL = 1150;
   const LOSS = 0.022;
   const middle = vehicles.reduce((sum, x) => sum + x, 0) / vehicles.length;

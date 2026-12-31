@@ -80,7 +80,7 @@ for (const kit of Object.values(cat.kits)) {
         else shown.push(n);
       }
       // Une vue peut céder sa place à l'animation du même geste : celle-ci doit alors être sur la page.
-      const animated = { legacy: { 34: 'glue-brake', 36: 'walk-set' } }[kit.id] || {};
+      const animated = { legacy: { 34: 'glue-brake', 36: 'walk-set', 41: 'glue-lift', 42: 'walk-lift', 43: 'walk-lift', 44: 'walk-lift' } }[kit.id] || {};
       for (const plate of scene.plates) {
         const loop = animated[plate.n];
         if (!new RegExp(loop ? `^::assembly\\s+${loop}\\s` : `^::scene\\s+${kit.id}\\s+${plate.n}\\s`, 'm').test(text)) fail(where, loop ? `animation ${loop} absente de la page` : `vue 3D ${plate.n} absente de la page`);

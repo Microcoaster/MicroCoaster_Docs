@@ -14,6 +14,8 @@ These tips add to the manuals, presented in [The manuals and the guide](/start/m
 
 **A joint is too loose.** Wrap a small piece of electrical tape around the male end. If a connector really does not hold, [open a ticket](/help/support).
 
+::assembly joint-tape | The support has some play: one turn of electrical tape around the male end, and it holds
+
 **Starter Kit: the brace of the second trestle.** The upper part of the brace is a Support-B. See [chapter 2 of the Starter Kit manual](/legacy/starter-manual#2-lift-assembly). The letters and lengths are in [The five support lengths](/legacy/basics#the-five-support-lengths).
 
 ## Rails
@@ -21,6 +23,8 @@ These tips add to the manuals, presented in [The manuals and the guide](/start/m
 **Pressing them in.** It takes a lot of thumb force. A hair dryer helps, without overheating.
 
 **Before you press.** Lay the rail along the layout, then turn it so that its slit is as straight as possible in front of the crossties. A rail left in the sun for a while is easier to work.
+
+::assembly rail-press | The rail turns until its slit faces the ties, then it is pressed on, tie after tie
 
 **Twist rather than force.** Turn the rail so that it follows the direction of the track by itself. A rail forced sideways slides off the crossties.
 

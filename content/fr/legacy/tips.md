@@ -14,6 +14,8 @@ Ces conseils complètent les manuels, présentés dans [Les manuels et le guide]
 
 **Un joint est trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle. Si un raccord ne tient vraiment pas, [ouvrez un ticket](/help/support).
 
+::assembly joint-tape | Le support a du jeu : un tour de ruban isolant sur l'embout mâle, et il tient
+
 **Starter Kit : l'entretoise du second chevalet.** Le haut de l'entretoise est un Support-B. Voir [le chapitre 2 du manuel du Starter Kit](/legacy/starter-manual#2-monter-le-lift). Les lettres et les longueurs sont dans [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports).
 
 ## Rails
@@ -21,6 +23,8 @@ Ces conseils complètent les manuels, présentés dans [Les manuels et le guide]
 **Les enfoncer.** Il faut beaucoup forcer avec les pouces. Un sèche-cheveux aide, sans surchauffer.
 
 **Avant d'appuyer.** Étendez le rail le long du circuit, puis tournez-le pour que sa fente soit le plus droit possible face aux traverses. Un rail laissé un moment au soleil est plus facile à travailler.
+
+::assembly rail-press | Le rail tourne jusqu'à présenter sa fente aux traverses, puis se presse, traverse après traverse
 
 **Tourner plutôt que forcer.** Tournez le rail pour qu'il suive de lui-même la direction de la voie. Un rail forcé sur le côté glisse hors des traverses.
 

@@ -15,6 +15,8 @@ The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+),
 
 [Download the original manual (PDF, 15 MB)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 
+::assembly starter-build | The whole build of the Starter Kit, in the order of the chapters, then a lap of the train
+
 :::note Before you start
 Count your parts against the [index](/legacy/starter-manual#9-components-index) and read [Before you build](/start/before-you-build).
 :::

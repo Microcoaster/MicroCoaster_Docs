@@ -98,17 +98,17 @@ La voie se pose sur la structure dans cet ordre : la spine, les traverses, les r
 | Terme | Définition | Page de référence |
 |---|---|---|
 | **Attelage** (coupling) | La liaison entre deux véhicules du train : une boule qui entre dans un clip. | [Étape 6 : l'attelage](/legacy/train#etape-6-l-attelage) |
-| **Barre d'attelage** (drawbar) | La pièce d'un châssis de wagon qui finit par une tige ou par une boule. | [Étapes 2 à 5 : le châssis avant et les trois châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon) |
-| **Barre de maintien** (lap bar) | La retenue d'un siège. Elle se pose sur sa tour, et la tour sur le siège. | [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) |
-| **Caisse de wagon** (coach body) | Le dessus d'un wagon. Elle porte quatre sièges et se pose sur un châssis de wagon. | [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) |
-| **Capot avant** (front cover) | Le dessus du châssis avant. | [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) |
-| **Châssis avant** (front chassis) | Le véhicule de tête du train, avec deux roulements à billes. On l'appelle aussi Zero-Coach. | [Étapes 2 à 5 : le châssis avant et les trois châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon) |
-| **Châssis de wagon** (coach chassis) | Le dessous d'un wagon : un ensemble de roues et une barre d'attelage entre deux pièces fermées par quatre vis. | [Étapes 2 à 5 : le châssis avant et les trois châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon) |
+| **Barre d'attelage** (drawbar) | La pièce d'un châssis de wagon qui finit par une tige ou par une boule. | [Étapes 3 à 5 : les trois châssis de wagon](/legacy/train#etapes-3-a-5-les-trois-chassis-de-wagon) |
+| **Barre de maintien** (lap bar) | La retenue d'un siège. Elle se pose sur sa tour, et la tour sur le siège. | [Étape 7 : les sièges](/legacy/train#etape-7-les-sieges) |
+| **Caisse de wagon** (coach body) | Le dessus d'un wagon. Elle porte quatre sièges et se pose sur un châssis de wagon. | [Étape 8 : le capot avant et les caisses](/legacy/train#etape-8-le-capot-avant-et-les-caisses) |
+| **Capot avant** (front cover) | Le dessus du châssis avant. | [Étape 8 : le capot avant et les caisses](/legacy/train#etape-8-le-capot-avant-et-les-caisses) |
+| **Châssis avant** (front chassis) | Le véhicule de tête du train, avec deux roulements à billes. On l'appelle aussi Zero-Coach. | [Étape 2 : le châssis avant](/legacy/train#etape-2-le-chassis-avant) |
+| **Châssis de wagon** (coach chassis) | Le dessous d'un wagon : un ensemble de roues et une barre d'attelage entre deux pièces fermées par quatre vis. | [Étapes 3 à 5 : les trois châssis de wagon](/legacy/train#etapes-3-a-5-les-trois-chassis-de-wagon) |
 | **Ensemble de roues** (wheel assembly) | Le bloc qui porte les six roues d'un véhicule : deux grandes roues porteuses, deux petites roues de côté et deux petites roues de dessous. Le train de trois wagons en a quatre. | [Étape 1 : les quatre ensembles de roues](/legacy/train#etape-1-les-quatre-ensembles-de-roues) |
 | **Goupille** (pin) | Une des 16 tiges fines de la liste « Items ». Quatre ferment chaque ensemble de roues. | [Étape 1 : les quatre ensembles de roues](/legacy/train#etape-1-les-quatre-ensembles-de-roues) |
 | **Python coach** | Le train de la Legacy Series, construit pour le système V-Track. | [Ce que c'est](/legacy/train#ce-que-c-est) |
 | **Roulement à billes** (ball bearing) | Un des 2 roulements à billes de la liste « Items ». Les deux se logent dans le châssis avant, qui pivote dessus. | [Étape 6 : l'attelage](/legacy/train#etape-6-l-attelage) |
-| **Siège** (seat) | La place d'un passager sur le train. Une caisse de wagon en porte quatre, et le train à trois wagons douze. | [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) |
+| **Siège** (seat) | La place d'un passager sur le train. Une caisse de wagon en porte quatre, et le train à trois wagons douze. | [Étape 7 : les sièges](/legacy/train#etape-7-les-sieges) |
 | **Wagon** (coach) | Un véhicule du train qui porte des sièges. Le train standard en a trois derrière son châssis avant. | [Ce que c'est](/legacy/train#ce-que-c-est) |
 
 ## Les figures et les notions du guide

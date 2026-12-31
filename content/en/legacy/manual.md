@@ -15,6 +15,8 @@ The build of the [Legacy Kit](part:kit-legacy-kit) (age 8+), step by step. In ea
 
 [Download the original manual (PDF, 27 MB)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
 
+::assembly legacy-build | The whole build of the Legacy Kit, in the order of the chapters, then a lap of the train
+
 :::note Before you start
 Count your parts against the [index](/legacy/manual#16-parts-index) and read [Before you build](/start/before-you-build).
 :::
@@ -331,33 +333,24 @@ This catwalk is an expansion sold separately, the [Catwalk for Lift-Hill](part:l
 
 ### 14.1 The fences
 
-The catwalk has five sections, each with its fence, glued as in chapter 11. At the lower end of the three sections of the foot and the slope, one slot stays empty. On the two straight sections, the fence overhangs at the top.
+The catwalk has five sections, each with its own fence, glued as in chapter 11. Glue each fence to its section before you fit the section to the lift.
 
-::scene legacy 41 sans | The five sections of the catwalk along the lift, fences set apart. Cross: slot to leave empty
+::assembly glue-lift | One drop in each slot, section after section. Cross: slot to leave empty, with no glue
 
-::assembly glue-lift | A straight section: the first slot, at the lower end, stays empty and without glue
+Three slots get no glue: the first one, at the bottom, of the foot section and of the two straight sections. At the top of the section below, the last post of the fence sticks out. It drops into the empty slot of the straight section when the two meet. At the foot of the lift, the slot stays empty.
 
-### 14.2 The brackets
-
-Each bracket is screwed to the side of the lift with two M2x5 screws. The other fourteen screws are for step 14.3.
+### 14.2 The brackets, the sections and the links
 
 ::kitstep legacy 14 42
 
-::scene legacy 42 sans | A bracket and its two M2x5 screws, on the side of the lift
-
-### 14.3 The sections
-
-Screw the sections onto the brackets, from below, with two M2x5 screws for each bracket.
-
-::scene legacy 43 sans | A catwalk section screwed onto its bracket from below
-
-### 14.4 The links
-
-A [link](part:legacy-catwalk-link) joins two neighbouring sections, with two M2x4 screws. There are two kinds that look alike: one for the top, three for the rest of the catwalk.
-
 ::kitstep legacy 14 44
 
-::scene legacy 44 sans | A catwalk link and its two M2x4 screws
+::assembly walk-lift | The brackets, the five sections, their screws from below, then the links
+
+1. Screw each bracket to the side of the lift with two M2x5 screws.
+2. Set the sections on the brackets, starting from the top. The post that sticks out of each one drops into the empty slot of the section above.
+3. Screw the sections from below, with two M2x5 screws for each bracket.
+4. Join neighbouring sections with a [link](part:legacy-catwalk-link) and two M2x4 screws. There are two kinds of link that look alike: one for the top, three for the rest of the catwalk.
 
 ::gallery legacy-lift-catwalk 1 | The catwalk fitted at the top of the lift
 

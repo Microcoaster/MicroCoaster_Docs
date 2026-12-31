@@ -40,8 +40,8 @@ Each subject opens the section that explains it. The name of the page is written
 - [Chain, reopening a link](/legacy/chain#reopening-the-chain-or-keeping-it-fitted) Assembling and fitting the chain
 - [Chapter](/start/manuals#reading-a-manual-page) The manuals and the guide
 - [Coach](/legacy/train#what-it-is) The Legacy train
-- [Coach body](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
-- [Coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis) The Legacy train
+- [Coach body](/legacy/train#step-8-the-front-cover-and-the-bodies) The Legacy train
+- [Coach chassis](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
 - [Corkscrew](/layout/physics#5-3-corkscrews) Coaster physics
 - [Corkscrew, building it](/legacy/manual#4-corkscrew-inversion-construction) Legacy Kit manual
 - [Coupling](/legacy/train#step-6-the-coupling) The Legacy train
@@ -49,7 +49,7 @@ Each subject opens the section that explains it. The name of the page is written
 - [Crosstie](/legacy/basics#the-track) System fundamentals
 - [Crossties, fitting them](/legacy/manual#10-track-assembly) Legacy Kit manual
 - [Dependencies between subjects](/start/manuals#what-depends-on-what) The manuals and the guide
-- [Drawbar](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis) The Legacy train
+- [Drawbar](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
 - [Drops and hills](/layout/physics#5-1-drops-and-hills) Coaster physics
 - [Element](/layout/physics#the-art-of-shaping) Coaster physics
 - [Energy](/layout/physics#energy) Coaster physics
@@ -65,8 +65,8 @@ Each subject opens the section that explains it. The name of the page is written
 - [Forces](/layout/physics#forces) Coaster physics
 - [Friction](/layout/physics#friction) Coaster physics
 - [Friction, reducing it](/layout/physics#3-2-minimizing-friction) Coaster physics
-- [Front chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis) The Legacy train
-- [Front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
+- [Front chassis](/legacy/train#step-2-the-front-chassis) The Legacy train
+- [Front cover](/legacy/train#step-8-the-front-cover-and-the-bodies) The Legacy train
 - [Fundament](/legacy/basics#feet-a-to-platform-a) System fundamentals
 - [G-forces](/layout/physics#g-forces) Coaster physics
 - [Gear](/legacy/chain#fitting-the-chain) Assembling and fitting the chain
@@ -89,7 +89,7 @@ Each subject opens the section that explains it. The name of the page is written
 - [Joint-E](part:legacy-joint-e) Joint-E
 - [Kinetic energy](/layout/physics#energy) Coaster physics
 - [Kits of the Legacy Series](/legacy/kits#the-kits) Legacy Series kits
-- [Lap bar](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
+- [Lap bar](/legacy/train#step-7-the-seats) The Legacy train
 - [Layout, how much room](/layout/design#how-much-room) Designing a layout
 - [Layout, how much track](/layout/design#how-much-track) Designing a layout
 - [Legacy Kit manual](/legacy/manual)
@@ -128,8 +128,8 @@ Each subject opens the section that explains it. The name of the page is written
 - [Rails, fitting them](/legacy/manual#12-rail-installation) Legacy Kit manual
 - [Rails, tips](/legacy/tips#rails) Assembly tips for the Legacy Series
 - [Reading order by kit](/start/manuals#where-to-start-with-your-kit) The manuals and the guide
-- [Seat](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
-- [Seats and coach bodies](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
+- [Seat](/legacy/train#step-7-the-seats) The Legacy train
+- [Seats and coach bodies](/legacy/train#step-7-the-seats) The Legacy train
 - [Shaping the track, the look](/layout/physics#the-art-of-shaping) Coaster physics
 - [Shaping the track, the handling](/layout/design#shaping-the-track) Designing a layout
 - [Sheet](/legacy/parts) Legacy Series parts

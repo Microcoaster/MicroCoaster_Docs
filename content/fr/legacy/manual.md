@@ -15,6 +15,8 @@ Le montage du [Legacy Kit](part:kit-legacy-kit) (dès 8 ans), étape par étape.
 
 [Télécharger le manuel d'origine (PDF, 27 Mo)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
 
+::assembly legacy-build | Tout le montage du Legacy Kit, dans l'ordre des chapitres, puis un tour de train
+
 :::note Avant de commencer
 Comptez vos pièces avec l'[index](/legacy/manual#16-index-des-pieces) et lisez [Avant de monter](/start/before-you-build).
 :::
@@ -331,33 +333,24 @@ Cette passerelle est une extension vendue à part, la [Catwalk for Lift-Hill](pa
 
 ### 14.1 Les garde-corps
 
-La passerelle a cinq sections, chacune avec son garde-corps, collé comme au chapitre 11. Au bas des trois sections du pied et de la pente, un logement reste vide. Sur les deux sections droites, le garde-corps dépasse en haut.
+La passerelle a cinq sections, chacune avec son garde-corps, collé comme au chapitre 11. Collez chaque garde-corps sur sa section avant de la poser sur le lift.
 
-::scene legacy 41 sans | Les cinq sections de la passerelle le long du lift, garde-corps écartés. Croix : logement à laisser vide
+::assembly glue-lift | Une goutte par logement, section après section. Croix : logement à laisser vide et sans colle
 
-::assembly glue-lift | Une section droite : le premier logement, en bas, reste vide et sans colle
+Trois logements restent sans colle : le premier, en bas, de la section du pied et des deux sections droites. En haut de la section du dessous, le dernier poteau du garde-corps dépasse. Il vient se loger dans la case vide de la section droite quand les deux se rejoignent. Au pied du lift, la case reste vide.
 
-### 14.2 Les consoles
-
-Chaque console se visse sur le côté du lift avec deux vis M2x5. Les quatorze autres vis servent à l'étape 14.3.
+### 14.2 Les consoles, les sections et les liens
 
 ::kitstep legacy 14 42
 
-::scene legacy 42 sans | Une console et ses deux vis M2x5, sur le côté du lift
-
-### 14.3 Les sections
-
-Vissez les sections sur les consoles, par-dessous, avec deux vis M2x5 par console.
-
-::scene legacy 43 sans | Une section de passerelle vissée par-dessous sur sa console
-
-### 14.4 Les liens
-
-Un [lien](part:legacy-catwalk-link) réunit deux sections voisines, avec deux vis M2x4. Il y en a deux sortes qui se ressemblent : un pour le sommet, trois pour le reste de la passerelle.
-
 ::kitstep legacy 14 44
 
-::scene legacy 44 sans | Un lien de passerelle et ses deux vis M2x4
+::assembly walk-lift | Les consoles, les cinq sections, leurs vis par le dessous, puis les liens
+
+1. Vissez chaque console sur le côté du lift avec deux vis M2x5.
+2. Posez les sections sur les consoles, en commençant par le haut. Le poteau qui dépasse de chacune descend dans la case vide de la section du dessus.
+3. Vissez les sections par le dessous, avec deux vis M2x5 par console.
+4. Réunissez les sections voisines avec un [lien](part:legacy-catwalk-link) et deux vis M2x4. Il y a deux sortes de liens qui se ressemblent : un pour le sommet, trois pour le reste de la passerelle.
 
 ::gallery legacy-lift-catwalk 1 | La passerelle montée au sommet du lift
 

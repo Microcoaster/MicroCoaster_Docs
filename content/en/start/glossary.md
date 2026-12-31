@@ -99,16 +99,16 @@ The track goes onto the structure in this order: the spine, the crossties, the r
 |---|---|---|
 | **Ball bearing** (roulement à billes) | One of the 2 ball bearings of the "Items" list. Both sit in the front chassis, which pivots on them. | [Step 6: the coupling](/legacy/train#step-6-the-coupling) |
 | **Coach** (wagon) | A vehicle of the train that carries seats. The standard train has three behind its front chassis. | [What it is](/legacy/train#what-it-is) |
-| **Coach body** (caisse de wagon) | The top of a coach. It holds four seats and sits on a coach chassis. | [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) |
-| **Coach chassis** (châssis de wagon) | The underside of a coach: a wheel assembly and a drawbar between two parts closed by four screws. | [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis) |
+| **Coach body** (caisse de wagon) | The top of a coach. It holds four seats and sits on a coach chassis. | [Step 8: the front cover and the bodies](/legacy/train#step-8-the-front-cover-and-the-bodies) |
+| **Coach chassis** (châssis de wagon) | The underside of a coach: a wheel assembly and a drawbar between two parts closed by four screws. | [Steps 3 to 5: the three coach chassis](/legacy/train#steps-3-to-5-the-three-coach-chassis) |
 | **Coupling** (attelage) | The link between two vehicles of the train: a ball that goes into a clip. | [Step 6: the coupling](/legacy/train#step-6-the-coupling) |
-| **Drawbar** (barre d'attelage) | The part of a coach chassis that ends in a rod or in a ball. | [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis) |
-| **Front chassis** (châssis avant) | The leading vehicle of the train, with two ball bearings. It is also called the Zero-Coach. | [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis) |
-| **Front cover** (capot avant) | The top of the front chassis. | [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) |
-| **Lap bar** (barre de maintien) | The restraint of a seat. It goes onto its tower, and the tower onto the seat. | [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) |
+| **Drawbar** (barre d'attelage) | The part of a coach chassis that ends in a rod or in a ball. | [Steps 3 to 5: the three coach chassis](/legacy/train#steps-3-to-5-the-three-coach-chassis) |
+| **Front chassis** (châssis avant) | The leading vehicle of the train, with two ball bearings. It is also called the Zero-Coach. | [Step 2: the front chassis](/legacy/train#step-2-the-front-chassis) |
+| **Front cover** (capot avant) | The top of the front chassis. | [Step 8: the front cover and the bodies](/legacy/train#step-8-the-front-cover-and-the-bodies) |
+| **Lap bar** (barre de maintien) | The restraint of a seat. It goes onto its tower, and the tower onto the seat. | [Step 7: the seats](/legacy/train#step-7-the-seats) |
 | **Pin** (goupille) | One of the 16 thin pins of the "Items" list. Four close each wheel assembly. | [Step 1: the four wheel assemblies](/legacy/train#step-1-the-four-wheel-assemblies) |
 | **Python coach** | The train of the Legacy Series, built for the V-Track system. | [What it is](/legacy/train#what-it-is) |
-| **Seat** (siège) | The place of a rider on the train. A coach body holds four, and the three-coach train twelve. | [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) |
+| **Seat** (siège) | The place of a rider on the train. A coach body holds four, and the three-coach train twelve. | [Step 7: the seats](/legacy/train#step-7-the-seats) |
 | **Wheel assembly** (ensemble de roues) | The block that carries the six wheels of a vehicle: two large road wheels, two small side wheels and two small up-stop wheels. The three-coach train has four. | [Step 1: the four wheel assemblies](/legacy/train#step-1-the-four-wheel-assemblies) |
 
 ## Elements and notions of the guide

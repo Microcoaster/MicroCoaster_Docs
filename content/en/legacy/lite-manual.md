@@ -13,6 +13,8 @@ The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the clim
 
 The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
 
+::assembly lite-build | The whole build of the Starter Kit Lite, in the order of the chapters, then a lap of the train
+
 :::note Before you start
 Count your parts against the [index](/legacy/lite-manual#9-parts-index) and read [Before you build](/start/before-you-build). The moves common to every kit, bolting two joints, fitting a support, hooking two platforms, are shown in [System fundamentals](/legacy/basics). The letters in the views, from A to D, are the [support lengths](/legacy/basics#the-five-support-lengths).
 :::

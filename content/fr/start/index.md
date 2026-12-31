@@ -19,15 +19,15 @@ Chaque sujet ouvre la section qui l'explique. Le nom de la page est écrit à c�
 - [Assemblages de base](/legacy/basics#les-six-assemblages) Les bases du système
 - [Attelage](/legacy/train#etape-6-l-attelage) Le train Legacy
 - [Avant de monter : temps, place, outils](/start/before-you-build)
-- [Barre d'attelage](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon) Le train Legacy
-- [Barre de maintien](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
+- [Barre d'attelage](/legacy/train#etapes-3-a-5-les-trois-chassis-de-wagon) Le train Legacy
+- [Barre de maintien](/legacy/train#etape-7-les-sieges) Le train Legacy
 - [Base](/legacy/basics#la-liaison-des-plateformes) Les bases du système
 - [Bloc du lift](/legacy/basics#le-bloc-du-lift) Les bases du système
 - [Boulon et écrou](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Bouton de vitesse](/legacy/basics#le-bloc-du-lift) Les bases du système
-- [Caisse de wagon](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
+- [Caisse de wagon](/legacy/train#etape-8-le-capot-avant-et-les-caisses) Le train Legacy
 - [Calcul des forces, exemples chiffrés](/layout/physics#6-1-calculer-les-forces) La physique d'un coaster
-- [Capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
+- [Capot avant](/legacy/train#etape-8-le-capot-avant-et-les-caisses) Le train Legacy
 - [Chaîne](/legacy/chain) Monter et poser la chaîne
 - [Chaîne qui se bloque](/drive/lift-hill#la-chaine-se-bloque) Lift V1
 - [Chaîne, nombre de maillons](/legacy/chain#combien-de-maillons) Monter et poser la chaîne
@@ -35,8 +35,8 @@ Chaque sujet ouvre la section qui l'explique. Le nom de la page est écrit à c�
 - [Chaîne, pose en sept étapes](/legacy/chain#poser-la-chaine) Monter et poser la chaîne
 - [Chaîne, rouvrir un maillon](/legacy/chain#rouvrir-la-chaine-ou-la-garder-montee) Monter et poser la chaîne
 - [Chapitre](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
-- [Châssis avant](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon) Le train Legacy
-- [Châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon) Le train Legacy
+- [Châssis avant](/legacy/train#etape-2-le-chassis-avant) Le train Legacy
+- [Châssis de wagon](/legacy/train#etapes-3-a-5-les-trois-chassis-de-wagon) Le train Legacy
 - [Chevalet](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Circuit, combien de voie](/layout/design#combien-de-voie) Concevoir un circuit
 - [Circuit, quelle place](/layout/design#quelle-place) Concevoir un circuit
@@ -135,8 +135,8 @@ Chaque sujet ouvre la section qui l'explique. Le nom de la page est écrit à c�
 - [Roulement à billes](/legacy/train#etape-6-l-attelage) Le train Legacy
 - [Segment de freinage](/drive/brake-run) Zone de freinage
 - [Segment du lift](/drive/lift-hill#pieces) Lift V1
-- [Siège](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
-- [Sièges et caisses de wagon](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
+- [Siège](/legacy/train#etape-7-les-sieges) Le train Legacy
+- [Sièges et caisses de wagon](/legacy/train#etape-7-les-sieges) Le train Legacy
 - [Spine](/legacy/manual#8-raccorder-la-spine-de-la-voie) Manuel du Legacy Kit
 - [Spine, la couper](/legacy/manual#9-ajuster-la-spine) Manuel du Legacy Kit
 - [Spine, la raccorder](/legacy/manual#8-raccorder-la-spine-de-la-voie) Manuel du Legacy Kit

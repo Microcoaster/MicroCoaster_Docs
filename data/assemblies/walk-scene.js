@@ -1,10 +1,12 @@
-/* La boucle de la passerelle de freinage (directive ::assembly) :
-     walk-set   deux consoles vissées sur le côté du segment, puis la passerelle posée dessus et vissée par-dessous
+/* Les boucles des passerelles (directive ::assembly) :
+     walk-set    zone de freinage : deux consoles vissées sur le côté du segment, puis la passerelle posée et vissée par-dessous
+     walk-lift   lift : les sept consoles, les cinq sections, leurs vis par-dessous, puis les liens entre deux sections
    Pièces, places et vis : data/scenes/legacy.json. Cotes en millimètres. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage, find } from './cut-scene.js';
 import { allenKey } from './chain-scene.js';
+import { catwalk, slope } from './lift-glue-scene.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (u) => Math.min(1, Math.max(0, u));
@@ -77,4 +79,87 @@ function walk(kit) {
   return { scene: set.scene, camera: set.camera, pose, total: T.end, done: T.end, blur: 10, fps: 20, info: { wall: wall.length, deck: deck.length, size } };
 }
 
-export const WALK = { 'walk-set': walk };
+/* ---------- La passerelle du lift ---------- */
+
+function liftWalk(kit) {
+  const data = kit.legacy, turn = (a) => new THREE.Quaternion(a[3], a[4], a[5], a[6]);
+  const set = stage(kit, { fov: 15 }, V(270, 190, 0), 420, { models: /^(platform|foot|base|support|joint|hub|tie|bridge|lift)/ });
+  const fresh = set.paint.fresh.color, built = set.paint.built.color;
+  const add = (model, a, material) => {
+    const o = kit.parts.get(model).clone(true);
+    o.scale.setScalar(1000);
+    o.position.set(a[0], a[1], a[2]);
+    o.quaternion.copy(turn(a));
+    o.traverse((n) => { if (n.isMesh) { n.material = material; n.castShadow = n.receiveShadow = true; } });
+    set.scene.add(o);
+    return { o, home: o.position.clone(), rest: o.quaternion.clone(), up: V(0, 1, 0).applyQuaternion(o.quaternion) };
+  };
+  const parts = data.steps.find((s) => s.n === 14).parts;
+  const brackets = parts.filter((l) => l.model === 'catwalk-bracket').map((l) => add('catwalk-bracket', l.at, set.paint.fresh.clone()));
+  const pairs = (model, test) => parts.filter((l) => l.model === model && test(l.instances[0])).map((l) => l.instances.map((a) => add(model, a, set.paint.metal)));
+  const wall = pairs('screw-m2x5', (a) => a[2] > -10), deck = pairs('screw-m2x5', (a) => a[2] < -10), pins = pairs('screw-m2x4', () => true);
+  const links = parts.filter((l) => /^catwalk-link/.test(l.model)).map((l) => add(l.model, l.at, set.paint.fresh.clone()));
+  const world = new THREE.Group();
+  set.scene.add(world);
+  const sections = catwalk(kit, set, world);
+  const size = new THREE.Box3().setFromObject(kit.parts.get('screw-m2x5')).max.y * 1000, key = allenKey(new THREE.MeshStandardMaterial({ color: kit.INK.fresh, roughness: 0.4, metalness: 0.3 }));
+  key.scale.setScalar(0.6);
+  set.scene.add(key);
+
+  // La console, puis le lien que l'on suit de près ; les autres se posent à la suite, sans la clé.
+  const B = 2, L = 1, T = { slide: 0.8, wall: [1.9, 3.4], rest: 5.2, deck: 7.4, under: [11.4, 12.9], rest2: 14.7, link: 16.2, pins: [17.3, 18.8], rest3: 20.5, wide: 22.2, end: 24.2 }, SCREW = 1.5, FAST = 0.7;
+  const order = (n, k) => Array.from({ length: n }, (_, i) => i).filter((i) => i !== k);
+  const slide = brackets.map((_, k) => (k === B ? T.slide : T.rest + 0.16 * order(7, B).indexOf(k))), come = links.map((_, k) => (k === L ? T.link : T.rest3 + 0.16 * order(4, L).indexOf(k)));
+  const jobs = [];
+  wall.forEach((s, k) => s.forEach((q, i) => jobs.push(k === B ? [q, T.wall[i], true, SCREW] : [q, slide[k] + 0.6 + 0.1 * i, false, FAST])));
+  deck.forEach((s, k) => s.forEach((q, i) => jobs.push(k === B ? [q, T.under[i], true, SCREW] : [q, T.rest2 + 0.12 * order(7, B).indexOf(k) + 0.08 * i, false, FAST])));
+  pins.forEach((s, k) => s.forEach((q, i) => jobs.push(k === L ? [q, T.pins[i], false, SCREW, true] : [q, come[k] + 0.7 + 0.1 * i, false, FAST, true])));
+  const normal = V(-Math.sin(slope), Math.cos(slope), 0), q = new THREE.Quaternion(), spin = Math.PI * 0.8;
+  const wide = { p: V(268, 178, 0), d: V(-0.3, 0.16, -1), far: 1650 };
+  const lookWall = { p: brackets[B].home.clone().add(V(0, 3, -10)), d: V(0.62, 0.22, -1), far: 260 };
+  const lookSet = { p: V(228, 200, -20), d: V(-0.35, 0.5, -1), far: 460 };
+  const lookDeck = { p: brackets[B].home.clone().add(V(0, 5, -16)), d: V(-0.35, -0.3, -1), far: 230 };
+  const lookLink = { p: links[L].home.clone(), d: V(0.75, -0.5, -1), far: 165 };
+  const stops = [[0, wide], [0.3, wide], [1.7, lookWall], [4.9, lookWall], [6.1, wide], [T.deck, wide], [T.deck + 1.3, lookSet], [10.0, lookSet], [11.3, lookDeck], [14.4, lookDeck], [15.9, lookLink], [20.3, lookLink], [21.3, wide], [99, wide]];
+  const pose = (t) => {
+    const done = ramp(t, T.wide - 0.4, T.wide + 0.2);
+    brackets.forEach(({ o, home }, k) => {
+      const u = ramp(t, slide[k], slide[k] + 0.8);
+      o.visible = t > slide[k];
+      o.position.copy(home).add(V(0, 0, -40 * (1 - u)));
+      o.traverse((n) => { if (n.isMesh) n.material.color.copy(fresh).lerp(built, ramp(t, 15, 15.6) - done); });
+    });
+    sections.forEach((s, k) => { // celle du haut d'abord : le poteau du bas de chacune descend dans la case de la suivante
+      const from = T.deck + 0.35 * (4 - k), u = ramp(t, from, from + 1.1);
+      s.group.visible = t > from;
+      s.group.position.set(0, 60 * (1 - u), 0);
+      s.deckInk.color.copy(built).lerp(fresh, done);
+      s.railInk.color.copy(fresh).lerp(built, ramp(t, 10.2, 10.8) - done); // gris une fois posé : le lien noir se lit devant
+    });
+    links.forEach(({ o, home }, k) => { // par-dessous, entre la paroi et le rebord, puis à plat contre la paroi
+      const u = ramp(t, come[k], come[k] + 0.7), v = ramp(t, come[k] + 0.6, come[k] + 0.95);
+      o.visible = t > come[k];
+      o.position.copy(home).addScaledVector(normal, -26 * (1 - u)).add(V(0, 0, -4.5 * (1 - v)));
+    });
+    key.visible = false;
+    for (const [s, from, keyed, time, below] of jobs) { // `below` : le rebord barre l'axe de la vis, elle arrive par-dessous
+      const u = (t - from) / time, close = smooth(u / 0.35), drive = smooth((u - 0.35) / 0.55), out = (below ? 4 : 5) * (1 - drive) + (below ? 0 : 20 * (1 - close));
+      s.o.visible = u > 0;
+      s.o.position.copy(s.home).addScaledVector(s.up, out).addScaledVector(normal, below ? -24 * (1 - close) : 0);
+      s.o.quaternion.copy(s.rest).multiply(q.setFromAxisAngle(V(0, 1, 0), -spin * (below ? 3 : 1) * drive));
+      if (keyed && u > 0 && u < 1.25) {
+        const y = s.up.clone().negate(), ref = Math.abs(y.z) > 0.8 ? V(0, 1, 0) : V(0, 0, 1), x = ref.addScaledVector(y, -ref.dot(y)).normalize().applyAxisAngle(s.up, 0.9 - spin * drive), leave = smooth((u - 0.95) / 0.3);
+        key.visible = true;
+        key.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)));
+        key.position.copy(s.o.position).addScaledVector(s.up, size - 1 + 24 * leave);
+      }
+    }
+    let k = 0;
+    while (stops[k + 1][0] <= t) k++;
+    const [t0, a] = stops[k], [t1, b] = stops[k + 1], u = ramp(t, t0, t1), p = a.p.clone().lerp(b.p, u);
+    set.look(p.clone().addScaledVector(a.d.clone().lerp(b.d, u).normalize(), a.far * (b.far / a.far) ** u), p);
+  };
+  return { scene: set.scene, camera: set.camera, pose, total: T.end, done: T.end, blur: 10, fps: 20 };
+}
+
+export const WALK = { 'walk-set': walk, 'walk-lift': liftWalk };

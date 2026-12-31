@@ -63,7 +63,7 @@ The "View in 3D" button replaces the picture with the train, which you can turn.
 
 ::video python-coach-assembly
 
-The train is built from the bottom up, in two parts. The underside comes first: four wheel assemblies, then the front chassis and the three coach chassis, then the coupling. The top comes last: the seats, the coach bodies and the front cover.
+The train is built from the bottom up, in two parts. The underside comes first: four wheel assemblies, then the front chassis and the three coach chassis, then the coupling. The top comes last: the seats, then the front cover and the bodies, screwed on from below.
 
 ### The parts of the train
 
@@ -73,7 +73,7 @@ Here are all the parts of the three-coach train. On the exploded view, each numb
 
 ::kitindex train
 
-Numbers 7 and 8 share one marker: they are the two halves that close around the wheels. For the chassis, markers 9 to 16 show where each part sits once the chassis is closed. The drawing of the chassis, further down, shows these parts apart. Marker 22 points to the bracket, housed under the front cover.
+Numbers 7 and 8 share one marker: they are the two halves that close around the wheels. For the chassis, markers 9 to 16 show where each part sits once the chassis is closed. The animations of the chassis, further down, show these parts apart. Marker 22 points to the bracket, housed under the front cover.
 
 The first six lines of the index are the metal parts. The screws have a cylindrical head with a hex socket. The 12 short ones are M2x4 and the 2 long ones are M2x5. The pins are thin, with a slotted head. The other lines are the plastic parts.
 
@@ -89,24 +89,40 @@ A wheel assembly is the block that carries the wheels of one vehicle. It is buil
 
 Each wheel has a point at its centre. Check that every wheel turns freely before you go on.
 
-### Steps 2 to 5: the front chassis and the three coach chassis
+### Step 2: the front chassis
 
-Each of these steps uses one of the four wheel assemblies. The drawing below shows each chassis the right way up, with its parts spread apart: the screws go in from below, through the base.
+::assembly train-front | The bearing in its seat, the wheel assembly, the cover, then the two M2x5 screws half way
 
-![The front chassis (2), the three coach chassis with four screws each (3, 4, 5), the four coupled in a line (6)](manual:legacy/45)
+1. Lay the small holder flat and drop one ball bearing into its seat.
+2. Put a wheel assembly on top.
+3. Close it with the cover.
+4. Turn the whole thing over and drive the two M2x5 screws in **half way only**. They are tightened at the end, into the front cover.
 
-- **Step 2, the front chassis.** A cover goes onto a wheel assembly. Under the assembly, a small holder receives one ball bearing and is fixed from below with the two M2x5 screws.
-- **Step 3, the first coach chassis.** The stack has four parts, from top to bottom: a top part that ends in an open clip, the wheel assembly, a drawbar, and a base with its own half of the clip. The drawbar of this coach ends in a plain rod: slide the second ball bearing onto it. Four M2x4 screws close the stack from below.
-- **Step 4, the second coach chassis.** The same stack, with a drawbar that ends in a ball. Four M2x4 screws.
-- **Step 5, the third coach chassis.** The drawbar ends in a ball. The top part and the base have no clip, because nothing is coupled behind the last coach. Four M2x4 screws.
+### Steps 3 to 5: the three coach chassis
 
-The three coach chassis are therefore not identical. Sort the parts before you start: one drawbar with a rod and two with a ball, two pairs of parts with a clip and one pair without.
+All three are built the same way. The animation shows the first one.
 
-Drive the two M2x5 screws of step 2 in half way only. The M2x4 screws of steps 3 to 5 are tightened until the stack is closed, without forcing.
+::assembly train-chassis | The first chassis: the drawbar, the wheel assembly, the top part that snaps in, then the four M2x4 screws half way
+
+1. Lay the base flat, hollow side up.
+2. Lay the drawbar in the hollow. For the first coach, slide the second ball bearing onto its rod beforehand.
+3. Put the wheel assembly across the base.
+4. Press the top part in: it goes over the wheel axle and snaps into the base. The two halves of the coupling clip then sit on top of each other.
+5. Turn the chassis over and drive the four M2x4 screws in **half way only**. They are tightened at the end, once the body is on.
+
+The three chassis are not identical. Sort the parts before you start.
+
+| Step | Drawbar | Top part and base |
+| --- | --- | --- |
+| 3. First coach | A plain rod, with the bearing | With a clip |
+| 4. Second coach | A ball | With a clip |
+| 5. Third coach | A ball | No clip, because nothing is coupled behind it |
+
+::assembly train-variants | From left to right, the first, second and third coach chassis
 
 ### Step 6: the coupling
 
-::assembly train-coupling | The rod of the first coach, then the two balls in their clips. The front cover and the coach bodies go on last
+::assembly train-coupling | The rod of the first coach, then the two balls in their clips
 
 1. Push the rod of the first coach, with its bearing, into the front chassis. Both ball bearings now sit in the front chassis, which pivots freely ahead of the train.
 2. Push the ball of the second coach into the clip of the first.
@@ -114,21 +130,26 @@ Drive the two M2x5 screws of step 2 in half way only. The M2x4 screws of steps 3
 
 The coupling between two coaches is therefore a ball held in a clip. This joint is flexible and secure.
 
-### The seats, the coach bodies and the front cover
+### Step 7: the seats
 
-The top of the train is built without screws and without glue. The parts snap together.
-
-![Step 1: lap bar, tower and seat into a coach body with four seats, three times, and the front cover with its bracket](manual:lite/10)
+::assembly train-seats | The lap bar onto the tower, the tower onto the seat, then the seat into the body
 
 1. Put a lap bar onto its tower.
 2. Put the tower onto a seat.
 3. Press the seat into the coach body. A coach body holds four seats, in two rows of two.
 4. Do the same for the three bodies.
-5. Push the small bracket into the front cover, from below.
 
 For more stability, you can put very small drops of super glue on certain connections, used sparingly. Never glue a lap bar to its tower: it must still open.
 
-To finish, put the front cover onto the front chassis and one body onto each coach chassis. The train is complete.
+### Step 8: the front cover and the bodies
+
+::assembly train-bodies | The front cover and the three bodies go on, then the fourteen screws are tightened from below
+
+1. Push the small bracket into the front cover, from below.
+2. Put the front cover onto the front chassis, and one body onto each coach chassis.
+3. Turn the train over. Tighten the two M2x5 screws of the front chassis and the four M2x4 screws of each coach. They go through the chassis and hold the cover and the bodies. Do not force them.
+
+The train is complete.
 
 ### Assembly tips
 

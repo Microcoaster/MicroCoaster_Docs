@@ -1,7 +1,6 @@
-/* Les trois boucles de la colle (directive ::assembly) :
+/* Deux boucles de la colle (directive ::assembly) :
      spine-join   une tige souple collée dans le creux de deux longueurs de spine
      glue-brake   la passerelle de freinage : une goutte dans chaque logement, puis le garde-corps descend
-     glue-lift    une section droite de la passerelle du lift : même geste, le premier logement reste vide
    Le tablier et le garde-corps viennent du modèle ; son bord y est plein. Le rebord et ses encoches, une par poteau, sont
    dessinés ici d'après les planches du manuel. Repère du tablier, millimètres : x le long, z < 0 le bord extérieur. */
 
@@ -19,7 +18,6 @@ const TOP = 9.7, IN = -27.8, OUT = -29.3; // le dessus du bord, et l'épaisseur 
 /** `lean` : ce qu'un poteau avance en x par millimètre de haut ; `foot` : le bas des poteaux ; `at` : leur place au ras du dessus. */
 const SPECS = {
   'glue-brake': { deck: 'catwalk-brake', rail: 'railing-brake', x: [11.5, 191.5], at: Array.from({ length: 14 }, (_, i) => 17.95 + 12.857 * i), lean: 0, foot: 5.1, half: 0.72, empty: null },
-  'glue-lift': { deck: 'catwalk-straight', rail: 'railing-straight', x: [0, 165.4], at: Array.from({ length: 13 }, (_, i) => 10.95 + 12.72 * i), lean: 1, foot: 4.7, half: 0.98, empty: 1.7 },
 };
 
 function rim(spec, material) {

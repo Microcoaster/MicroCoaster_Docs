@@ -63,7 +63,7 @@ Le bouton « Voir en 3D » remplace l'image par le train, que l'on fait tourner.
 
 ::video python-coach-assembly
 
-Le train se monte de bas en haut, en deux parties. Le dessous vient d'abord : quatre ensembles de roues, puis le châssis avant et les trois châssis de wagon, puis l'attelage. Le dessus vient en dernier : les sièges, les caisses de wagon et le capot avant.
+Le train se monte de bas en haut, en deux parties. Le dessous vient d'abord : quatre ensembles de roues, puis le châssis avant et les trois châssis de wagon, puis l'attelage. Le dessus vient en dernier : les sièges, puis le capot avant et les caisses, vissés par le dessous.
 
 ### Les pièces du train
 
@@ -73,7 +73,7 @@ Voici toutes les pièces du train de trois wagons. Sur la vue éclatée, chaque 
 
 ::kitindex train
 
-Les numéros 7 et 8 partagent un repère : ce sont les deux moitiés qui se referment sur les roues. Pour les châssis, les repères 9 à 16 montrent où se trouve chaque pièce une fois le châssis fermé. Le dessin des châssis, plus bas, montre ces pièces séparées. Le repère 22 désigne la patte, logée sous le capot avant.
+Les numéros 7 et 8 partagent un repère : ce sont les deux moitiés qui se referment sur les roues. Pour les châssis, les repères 9 à 16 montrent où se trouve chaque pièce une fois le châssis fermé. Les animations des châssis, plus bas, montrent ces pièces séparées. Le repère 22 désigne la patte, logée sous le capot avant.
 
 Les six premières lignes de l'index sont les pièces en métal. Les vis ont une tête cylindrique à six pans creux. Les 12 courtes sont des M2x4 et les 2 longues des M2x5. Les goupilles sont fines, avec une tête fendue. Les autres lignes sont les pièces en plastique.
 
@@ -89,24 +89,40 @@ Un ensemble de roues est le bloc qui porte les roues d'un véhicule. Il se monte
 
 Chaque roue porte une pointe en son centre. Vérifiez que chacune tourne librement avant de passer à la suite.
 
-### Étapes 2 à 5 : le châssis avant et les trois châssis de wagon
+### Étape 2 : le châssis avant
 
-Chacune de ces étapes utilise un des quatre ensembles de roues. Le dessin ci-dessous montre chaque châssis à l'endroit, pièces écartées : les vis entrent par le dessous, à travers la base.
+::assembly train-front | Le roulement dans son logement, l'ensemble de roues, le couvercle, puis les deux vis M2x5 à moitié
 
-![Le châssis avant (2), les trois châssis de wagon avec quatre vis chacun (3, 4, 5), les quatre attelés en ligne (6)](manual:legacy/45)
+1. Posez le petit support à plat et placez un roulement à billes dans son logement.
+2. Posez un ensemble de roues dessus.
+3. Refermez avec le couvercle.
+4. Retournez le tout et vissez les deux vis M2x5 **à moitié seulement**. Elles se serrent à la fin, dans le capot avant.
 
-- **Étape 2, le châssis avant.** Un couvercle se pose sur un ensemble de roues. Sous l'ensemble, un petit support reçoit un roulement à billes et se fixe par le dessous avec les deux vis M2x5.
-- **Étape 3, le premier châssis de wagon.** L'empilement compte quatre pièces, de haut en bas : une pièce du dessus qui finit par un clip ouvert, l'ensemble de roues, une barre d'attelage, et une base qui porte sa propre moitié du clip. La barre d'attelage de ce wagon finit par une tige lisse : enfilez-y le second roulement à billes. Quatre vis M2x4 ferment l'empilement par le dessous.
-- **Étape 4, le deuxième châssis de wagon.** Le même empilement, avec une barre d'attelage qui finit par une boule. Quatre vis M2x4.
-- **Étape 5, le troisième châssis de wagon.** La barre d'attelage finit par une boule. La pièce du dessus et la base n'ont pas de clip, car rien ne s'attelle derrière le dernier wagon. Quatre vis M2x4.
+### Étapes 3 à 5 : les trois châssis de wagon
 
-Les trois châssis de wagon ne sont donc pas identiques. Triez les pièces avant de commencer : une barre d'attelage à tige et deux à boule, deux paires de pièces à clip et une paire sans clip.
+Les trois se montent de la même façon. L'animation montre le premier.
 
-Vissez les deux vis M2x5 de l'étape 2 à moitié seulement. Les vis M2x4 des étapes 3 à 5 se serrent jusqu'à fermer l'empilement, sans forcer.
+::assembly train-chassis | Le premier châssis : la barre d'attelage, l'ensemble de roues, la pièce du dessus qui se clipse, puis les quatre vis M2x4 à moitié
+
+1. Posez la base à plat, le creux vers le haut.
+2. Couchez la barre d'attelage dans le creux. Pour le premier wagon, enfilez d'abord le second roulement à billes sur sa tige.
+3. Posez l'ensemble de roues en travers de la base.
+4. Enfoncez la pièce du dessus : elle passe par-dessus l'axe des roues et se clipse dans la base. Les deux moitiés du clip d'attelage se retrouvent alors l'une sur l'autre.
+5. Retournez le châssis et vissez les quatre vis M2x4 **à moitié seulement**. Elles se serrent à la fin, une fois la caisse posée.
+
+Les trois châssis ne sont pas identiques. Triez les pièces avant de commencer.
+
+| Étape | Barre d'attelage | Pièce du dessus et base |
+| --- | --- | --- |
+| 3. Premier wagon | Une tige lisse, avec le roulement | Avec clip |
+| 4. Deuxième wagon | Une boule | Avec clip |
+| 5. Troisième wagon | Une boule | Sans clip, car rien ne s'attelle derrière |
+
+::assembly train-variants | De gauche à droite, le premier, le deuxième et le troisième châssis de wagon
 
 ### Étape 6 : l'attelage
 
-::assembly train-coupling | La tige du premier wagon, puis les deux rotules dans leurs clips. Le capot avant et les caisses se posent en dernier
+::assembly train-coupling | La tige du premier wagon, puis les deux boules dans leurs clips
 
 1. Entrez la tige du premier wagon, avec son roulement, dans le châssis avant. Les deux roulements à billes se retrouvent ainsi dans le châssis avant, qui pivote librement devant le train.
 2. Entrez la boule du deuxième wagon dans le clip du premier.
@@ -114,21 +130,26 @@ Vissez les deux vis M2x5 de l'étape 2 à moitié seulement. Les vis M2x4 des é
 
 L'attelage entre deux wagons est donc une boule tenue dans un clip. Cette liaison est souple et sûre.
 
-### Les sièges, les caisses de wagon et le capot avant
+### Étape 7 : les sièges
 
-Le dessus du train se monte sans vis et sans colle. Les pièces s'emboîtent.
-
-![Étape 1 : barre de maintien, tour et siège dans une caisse de wagon à quatre sièges, trois fois, et le capot avant avec sa patte](manual:lite/10)
+::assembly train-seats | La barre de maintien sur la tour, la tour sur le siège, puis le siège dans la caisse
 
 1. Posez une barre de maintien sur sa tour.
 2. Posez la tour sur un siège.
 3. Emboîtez le siège dans la caisse du wagon. Une caisse porte quatre sièges, en deux rangs de deux.
 4. Faites de même pour les trois caisses.
-5. Entrez la petite patte dans le capot avant, par le dessous.
 
 Pour plus de tenue, vous pouvez mettre de très petites gouttes de super glue sur certaines liaisons, avec parcimonie. Ne collez jamais une barre de maintien sur sa tour : elle doit continuer à s'ouvrir.
 
-Pour finir, posez le capot avant sur le châssis avant et une caisse sur chaque châssis de wagon. Le train est terminé.
+### Étape 8 : le capot avant et les caisses
+
+::assembly train-bodies | Le capot avant et les trois caisses se posent, puis les quatorze vis se serrent par le dessous
+
+1. Entrez la petite patte dans le capot avant, par le dessous.
+2. Posez le capot avant sur le châssis avant, et une caisse sur chaque châssis de wagon.
+3. Retournez le train. Serrez les deux vis M2x5 du châssis avant et les quatre vis M2x4 de chaque wagon. Elles traversent le châssis et tiennent le capot et les caisses. Serrez sans forcer.
+
+Le train est terminé.
 
 ### Astuces de montage
 
