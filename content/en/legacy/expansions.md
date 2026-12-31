@@ -19,7 +19,7 @@ Adds track, with the platforms and the supports to carry it.
 
 Page: [Length-Expansion](part:legacy-length-expansion).
 
-::gallery legacy-length-expansion 2 | The Length Expansion assembled
+::assembly length-build | The Length Expansion goes together: the base and its feet, the four supports, the spine, the ties, then the two rails
 
 ::prices legacy-length-expansion
 
@@ -31,7 +31,7 @@ One more lift segment, a Lift-Segment-B, with its chain of 12 links with hook an
 
 Page: [Height-Expansion](part:legacy-height-expansion).
 
-::gallery legacy-height-expansion 4 | The added segment, on its two trestles
+::assembly height-build | The Height Expansion goes together: two Platform-C and their feet, the two trestles, then the Lift-Segment-B
 
 ::prices legacy-height-expansion
 

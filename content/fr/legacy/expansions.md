@@ -19,7 +19,7 @@ Ajoute de la voie, avec les plateformes et les supports pour la porter.
 
 Fiche : [Length-Expansion](part:legacy-length-expansion).
 
-::gallery legacy-length-expansion 2 | La Length Expansion montée
+::assembly length-build | La Length Expansion se monte : la base et ses pieds, les quatre supports, la spine, les traverses, puis les deux rails
 
 ::prices legacy-length-expansion
 
@@ -31,7 +31,7 @@ Un segment de lift de plus, un Lift-Segment-B, avec sa chaîne de 12 maillons à
 
 Fiche : [Height-Expansion](part:legacy-height-expansion).
 
-::gallery legacy-height-expansion 4 | Le segment ajouté, sur ses deux chevalets
+::assembly height-build | La Height Expansion se monte : deux Platform-C et leurs pieds, les deux chevalets, puis le Lift-Segment-B
 
 ::prices legacy-height-expansion
 

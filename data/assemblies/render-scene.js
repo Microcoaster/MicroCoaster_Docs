@@ -20,6 +20,8 @@ import { RAIL } from './rail-scene.js';
 import { TAPE } from './tape-scene.js';
 import { CATCH } from './catch-scene.js';
 import { ENTER } from './enter-scene.js';
+import { EXPAND } from './expand-scene.js';
+import { CELL_IN } from './cell-scene.js';
 
 const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4, spine: 0x3d4047, chain: 0xd3d5da }; // assets/js/scene.js
 const canvas = document.getElementById('c');
@@ -262,9 +264,9 @@ const made = new Map();
 const logo = new Image();
 logo.src = '/img/logo.svg';
 await logo.decode();
-const kit = { INK, parts, backdrop, rebend, crankUnit, course, logo, lite: await (await fetch('/scenes/lite.json')).json(), starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
+const kit = { INK, parts, backdrop, rebend, crankUnit, course, logo, lite: await (await fetch('/scenes/lite.json')).json(), starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json(), expansions: await (await fetch('/scenes/expansions.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
 kit.train = await trainPieces(kit.legacy.train, THREE);
-const OWN = { ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...BUILD, ...RAIL, ...TAPE, ...CATCH, ...ENTER };
+const OWN = { ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...BUILD, ...RAIL, ...TAPE, ...CATCH, ...ENTER, ...EXPAND, ...CELL_IN };
 const get = (id) => {
   if (!made.has(id)) made.set(id, OWN[id] ? OWN[id](kit) : build(data.assemblies[id]));
   return made.get(id);

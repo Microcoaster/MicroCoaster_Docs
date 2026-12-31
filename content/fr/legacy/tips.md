@@ -36,6 +36,8 @@ Ces conseils complètent les manuels, présentés dans [Les manuels et le guide]
 
 **Détordez-la.** Une spine qui garde sa forme enroulée pousse les raccords hors de leur place. Détordez-la et ajustez la longueur section par section.
 
+::assembly spine-untwist | Une spine encore enroulée pousse les raccords de travers. Détordue, elle se pose et tout reste droit
+
 ### Raccorder deux longueurs de spine
 
 Glissez une tige souple dans le creux des deux extrémités et collez-la. Un morceau de filament d'imprimante de 1,75 mm fonctionne. Une tige de cuivre de 2 mm est très stable.

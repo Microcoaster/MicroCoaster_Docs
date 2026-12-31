@@ -36,6 +36,8 @@ These tips add to the manuals, presented in [The manuals and the guide](/start/m
 
 **Untwist it.** A spine that keeps its coil pushes the connectors off. Untwist it and adjust the length section by section.
 
+::assembly spine-untwist | A spine that is still coiled pushes the connectors askew. Untwisted, it goes on and everything stays straight
+
 ### Joining two lengths of spine
 
 Slide a flexible rod into the hollow of both ends and glue it. A length of 1.75 mm printer filament works. A 2 mm copper rod is very stable.
