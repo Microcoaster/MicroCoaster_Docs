@@ -47,7 +47,7 @@ La voie repose sur une tour, montée dans cet ordre :
 
 1. Un grand cadre en A derrière la montée, un autre derrière la descente.
 2. Des barres en travers de chaque cadre. La voie se clipse sur trois d'entre elles.
-3. Des barres et des diagonales d'un cadre à l'autre, des deux côtés.
+3. Des barres d'un cadre à l'autre, des deux côtés.
 4. Un chevalet pour le sommet, posé sur les deux barres du haut.
 5. Quatre jambes de force, deux vers l'avant et deux vers l'arrière.
 

@@ -47,7 +47,7 @@ The track rests on a tower, built in this order:
 
 1. A large A-frame behind the climb, another behind the drop.
 2. Bars across each frame. The track clips onto three of them.
-3. Bars and diagonals from one frame to the other, on both sides.
+3. Bars from one frame to the other, on both sides.
 4. A trestle for the top, set on the two upper bars.
 5. Four raking legs, two towards the front and two towards the back.
 

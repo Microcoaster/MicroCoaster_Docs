@@ -67,19 +67,13 @@ export function tower(tools, { read, L, base }) {
   // Le haut d'un cadre : là où la voie n'est plus qu'à quelques degrés de sa pente droite.
   const after = S.filter((q) => q.s > apex.s), end = after.reduce((p, q) => (q.t.x < p.t.x ? q : p)).t, off = (q, t) => (Math.acos(Math.min(1, q.t.dot(t))) * 180) / Math.PI;
   const upTop = S.filter((q) => q.s < apex.s && off(q, V(0, 1, 0)) < 7).pop().s, downTop = after.find((q) => off(q, end) < 6).s;
-  const up = build([upTop, upTop - 150, upTop - 300], [130]), down = build([downTop, downTop + 130, downTop + 260], [130]);
+  const up = build([upTop, upTop - 150, upTop - 300], []), down = build([downTop, downTop + 130, downTop + 260], []);
 
-  // D'un cadre à l'autre : une barre et une diagonale par étage, de chaque côté.
+  // D'un cadre à l'autre : une barre par étage, de chaque côté.
   const gap = (y) => down.sides[0].at(y)[0].x - up.sides[0].at(y)[0].x, level = (tube) => { let a = 30, b = up.top.y; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (gap(m) < long(tube) + 2 * (COLLAR + JA)) a = m; else b = m; } return a; };
-  const floors = [...['c', 'd', 'ad'].map(level), Math.min(up.top.y, down.top.y) - 27]; // là où l'écart des jambes vaut juste un tube du kit
+  const floors = [...['c', 'd'].map(level), Math.min(up.top.y, down.top.y) - 27]; // là où l'écart des jambes vaut juste un tube du kit
   for (const i of [0, 1]) {
     for (const y of floors) link(up.sides[i].at(y), down.sides[i].at(y));
-    for (let k = 0; k < 2; k++) {
-      const [a, b] = [up.sides[i], down.sides[i]], [p, q] = k % 2 ? [a, b] : [b, a], A = p.at(floors[k] + 26);
-      let best = null;
-      for (let d = 24; d < 60; d += 0.5) { const B = q.at(floors[k + 1] - d), l = A[0].distanceTo(B[0]) - 2 * JA - 2, e = Math.abs(l / long(suite(l)) - 1) * 100 + d * 0.02; if (!best || e < best.e) best = { e, B }; }
-      link(A, best.B);
-    }
   }
   // Le sommet : une barre tenue par quatre jambes, sur les deux barres du haut.
   const crown = seat(apex), Z = V(0, 0, 1), on = (p, z) => [V(p.x, p.y, z), Z];

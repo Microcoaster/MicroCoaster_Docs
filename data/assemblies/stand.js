@@ -1,10 +1,11 @@
 /* Les supports d'une voie dessinée pour la documentation. Chacun se plante dans un trou de la base (ground.js), ou sur un pied
-   accroché dans une fente ; il monte jusqu'à une tête, avec deux contrefiches dès qu'il est haut. Sa place est cherchée pour que
+   accroché dans une fente. Une voie basse tient sur un simple poteau, une voie haute sur un chevalet en A. Sa place est cherchée pour que
    ses tubes passent au large de la voie et des autres supports. */
 
-import { V, BOLT, clamp, frame } from './rig.js';
+import { V, BOLT, HEAD, clamp, frame } from './rig.js';
 import { FLOOR, REACH, SLOT, elbow } from './ground.js';
 
+const TALL = 120, BRACED = 135; // à partir d'où un poteau devient un chevalet, et où un poteau seul prend deux contrefiches
 const HEX = 31; // entre deux Fundament
 const near = (a, b, p) => { const d = b.clone().sub(a), u = clamp(p.clone().sub(a).dot(d) / d.lengthSq()); return p.distanceTo(a.clone().addScaledVector(d, u)); };
 const apart = (a, b) => { let m = 1e9; for (let i = 0; i <= 14; i++) m = Math.min(m, near(b[0], b[1], a[0].clone().lerp(a[1], i / 14)), near(a[0], a[1], b[0].clone().lerp(b[1], i / 14))); return m; };
@@ -25,6 +26,45 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     return p.at.clone().setY(p.y);
   };
   const clearOf = (a, b, s, skip) => { let m = 1e9; for (const q of soft) if (Math.abs(q.s - s) > skip) m = Math.min(m, near(a, b, q.P)); return m; };
+
+  /** Un chevalet : deux jambes symétriques, une barre entre elles, et la tête sur un collier qui tourne avec la pente. */
+  const trestle = (s, slip) => {
+    let best = null;
+    for (let d = 0; d <= slip; d += 2) for (const x of d ? [s - d, s + d] : [s]) {
+      const q = read(x), top = q.P.clone().addScaledVector(q.n, -32.6), b = V(-q.t.z, 0, q.t.x);
+      if (top.y < TALL || b.length() < 0.02) continue;
+      b.normalize();
+      if (Math.abs(q.n.dot(b)) > 0.04) continue; // voie penchée : la barre ne serait plus à plat
+      for (const hole of base.holes) {
+        const lean = low(hole.at).distanceTo(low(top));
+        if (lean > 17 || Math.abs(hole.side.dot(b)) < 0.995) continue;
+        const foot = Object.keys(REACH).reduce((p, m) => (Math.abs(REACH[m] + SLOT - top.y * 0.36) < Math.abs(REACH[p] + SLOT - top.y * 0.36) ? m : p));
+        const pair = [1, -1].map((side) => places.find((p) => p.hole === hole && p.s === side && p.foot === foot));
+        if (!pair.every(free)) continue;
+        const ways = pair.map((p) => { const w = hole.side.clone().multiplyScalar(p.s); return { p, w, leg: [p.at.clone().setY(17.1), top.clone().addScaledVector(w, 19)] }; });
+        if (ways.some(({ leg }) => clearOf(leg[0], leg[1], q.s, 40) < 24 || legs.some((l) => apart(l, leg) < 15))) continue;
+        const cost = lean + Math.abs(x - s) * 0.5;
+        if (!best || cost < best.cost) best = { cost, q, top, ways };
+      }
+    }
+    if (!best) return false;
+    const { q, top, ways } = best;
+    for (const { p, w, leg } of ways) {
+      const u = leg[1].clone().sub(leg[0]).normalize();
+      tools.base(take(p));
+      tools.hinge(leg[0], V(0, -1, 0), u);
+      tools.hinge(leg[1], u.clone().negate(), w.clone().negate());
+      tools.tube(leg[0].clone().addScaledVector(u, 7.5), leg[1].clone().addScaledVector(u, -7.5));
+      legs.push(leg);
+    }
+    const [a, b] = ways.map(({ w }) => top.clone().addScaledVector(w, 11.5));
+    tools.tube(a, b, undefined, 'a');
+    tools.piece('joint-f', frame(top, ways[0].w, q.n));
+    tools.piece('tie-mount', frame(q.P, q.n, q.t));
+    tools.piece('hub-b', frame(q.P.clone().addScaledVector(q.n, -HEAD), q.n, q.t));
+    held.push(Math.round(q.s));
+    return true;
+  };
 
   const place = (s, slip) => {
     let best = null;
@@ -56,12 +96,12 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     placed.push(best);
     tools.support({ ...best.q, n: best.q.n.clone() }, best.g);
   };
-  for (const [s, slip] of spots) place(s, slip);
+  for (const [s, slip] of spots) if (!trestle(s, slip)) place(s, slip);
 
   // Les contrefiches des poteaux hauts : deux jambes, de part et d'autre, chacune d'une place libre à un collier sous la tête.
   for (const p of placed) {
     const post = [p.foot, p.top], tall = p.top.distanceTo(p.foot), own = legs.find((l) => l[0] === p.foot), want = Math.min(125, 25 + tall * 0.32), put = [];
-    if (tall <= 84) continue;
+    if (tall <= BRACED) continue;
     for (const drop of [26, 40]) {
       let best = null;
       for (const c of places) {

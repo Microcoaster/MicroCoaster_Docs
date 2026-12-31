@@ -13,21 +13,21 @@ import { FIGURES, lay } from './figure-paths.mjs';
 const SHIFT = 6.0; // pour qu'un trou tombe sous la tour
 const G = 9810, SLOW = 0.17;
 
-/** `view` : la direction de l'œil ; `ground` : par où passe la base, si elle ne suit pas simplement la voie. */
+/** `view` : la direction de l'œil ; `every` : l'écart visé entre deux supports ; `ground` : par où passe la base, si elle ne suit pas simplement la voie. */
 const LOOK = {
   camelback: { view: [-0.45, 0.32, 1] },
   'top-hat': { view: [-0.45, 0.32, 1] },
   'top-hat-tall': { view: [-0.45, 0.32, 1] },
   'top-hat-launch': { view: [-0.62, 0.24, 1], tower: true, ground: (at, L, read) => ({ main: [V(read(0).P.x - 15 + SHIFT, 0, 0), V(read(L).P.x + 15, 0, 0)] }) },
-  bunny: { view: [-0.45, 0.32, 1] },
+  bunny: { every: 150, view: [-0.45, 0.32, 1] },
   'double-down': { view: [-0.4, 0.3, 1] },
   helix: { view: [0.5, 0.62, 1], ground: (at, L) => ({ main: [at(-15, 0), at(522, 0)], ring: { from: 366, to: 150, points: [[395, 745]] } }) },
   's-curve': { view: [-0.25, 0.6, 1] },
   overbank: { view: [-1, 0.42, 0.75], ground: (at, L) => ({ main: [[-15, 110], at(180, -6), at(270, 0), at(330, 38), at(350, 98), at(322, 158), at(262, 188), at(200, 192), [L - 130, L + 15]] }) },
   corkscrew: { view: [-1, 0.42, 0.75], ground: (at, L) => ({ main: [[-15, 235], at(290, -4), at(322, 18), at(334, 62), at(332, 112), at(350, 155), at(392, 172), [L - 235, L + 15]] }) },
-  'zero-g': { view: [-0.5, 0.3, 1], ground: (at) => ({ main: [at(-15, 0), at(880, 0)] }) },
-  immelmann: { view: [-0.4, 0.3, 1], ground: (at) => ({ main: [at(-480, 30), at(-300, 24), at(-20, 6), at(20, 0), at(300, 0)] }) },
-  'dive-loop': { view: [-0.4, 0.3, 1], ground: (at) => ({ main: [at(-500, 31), at(-300, 24), at(-20, 6), at(10, 0), at(300, 0)] }) },
+  'zero-g': { every: 130, view: [-0.5, 0.3, 1], ground: (at) => ({ main: [at(-15, 0), at(880, 0)] }) },
+  immelmann: { every: 130, view: [-0.4, 0.3, 1], ground: (at) => ({ main: [at(-480, 30), at(-300, 24), at(-20, 6), at(20, 0), at(300, 0)] }) },
+  'dive-loop': { every: 155, view: [-0.4, 0.3, 1], ground: (at) => ({ main: [at(-500, 31), at(-300, 24), at(-20, 6), at(10, 0), at(300, 0)] }) },
   'heartline-roll': { view: [-0.55, 0.34, 1], ground: (at) => ({ main: [at(-15, 0), at(900, 0)] }) },
 };
 
@@ -39,8 +39,8 @@ function figure(kit, name) {
   const L = raw[raw.length - 1].s, read = reader(raw), thin = raw.filter((_, i) => i % 4 === 0 || i === raw.length - 1);
   tools.track(thin, { length: L, at: (u) => read(u * L), spine: paint.fresh });
 
-  // La base, sous le tracé, puis les supports, tous les 13 cm environ, là où une tête peut s'appuyer vers le bas ou sur le côté.
-  const eye = V(...want.view).normalize(), n = Math.max(2, Math.round((L - 60) / 125)), at = (x, z) => V(x - mid.x, 0, z - mid.z);
+  // La base, sous le tracé, puis les supports, tous les 17 cm environ, là où une tête peut s'appuyer vers le bas ou sur le côté.
+  const eye = V(...want.view).normalize(), n = Math.max(2, Math.round((L - 60) / (want.every || 170))), at = (x, z) => V(x - mid.x, 0, z - mid.z);
   const lines = want.ground ? want.ground(at, L, read) : { main: [[-15, L + 15]] }, main = chain(guide(read, lines.main)), base = ground(tools, main), offs = [Math.max(...main.off)];
   if (lines.ring) { // une boucle accrochée à la ligne par une Platform-E et une Platform-D
     const slot = (x) => base.holes.reduce((p, q) => (Math.abs(q.at.x - x) < Math.abs(p.at.x - x) ? q : p)), way = (h) => Math.sign(h.side.z), from = slot(at(lines.ring.from, 0).x), to = slot(at(lines.ring.to, 0).x);
