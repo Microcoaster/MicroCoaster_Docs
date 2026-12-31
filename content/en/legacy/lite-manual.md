@@ -49,8 +49,8 @@ Hook the platforms in this order, starting from the left end of the unit, the on
 
 The feet and the Fundament come next. A [Fundament](part:legacy-fundament) is the socket a support stands in. Count the platforms from the left end of the unit, in the order you placed them.
 
-- Two [Feet-A](part:legacy-feet-a) leave the two sides of platform 3, the one after the Platform-C. Each carries a Fundament: they are the footings of the lift trestle.
-- One Feet-A leaves platform 12 and one [Feet-B](part:legacy-feet-b) leaves platform 14, both towards the inside of the loop. Each carries a Fundament.
+- Two [Feet-B](part:legacy-feet-b) leave the two sides of platform 3, the one after the Platform-C. Each carries a Fundament: they are the footings of the lift trestle.
+- One [Feet-A](part:legacy-feet-a) leaves platform 12 and another leaves platform 14, both towards the inside of the loop. Each carries a Fundament.
 - Seven Fundament sit directly on platforms 6, 9, 12, 14, 16, 18 and 21.
 
 ::scene lite 3 | 3D view 3: the four feet and the eleven Fundament in place
@@ -65,7 +65,7 @@ The feet and the Fundament come next. A [Fundament](part:legacy-fundament) is th
 
 </details>
 
-The lift is carried by a trestle, a pair of legs made of supports. It is built on the two Fundament of the Feet-A of platform 3.
+The lift is carried by a trestle, a pair of legs made of supports. It is built on the two Fundament of the Feet-B of platform 3.
 
 On each Fundament, bolt two [Joint-A](part:legacy-joint-a) to make a hinge, then stand a Support-D in it, 96 mm long: it is the longest of the [supports](part:legacy-support-beams) in this kit. At the top of each leg, build a second Joint-A hinge. The two legs lean towards each other. Between their tops, slide in a Support-A, the shortest, on which you have threaded the [Joint-D](part:legacy-joint-d), the cradle that will hold the lift. Each pair of Joint-A is tightened with a bolt and a nut, see [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a).
 
@@ -98,8 +98,8 @@ Start with the two supports of the first lobe.
 
 The two supports in the middle are the only ones with a brace. They are built the same way.
 
-- **Platform 12**: a Support-A, a hinge, a Support-B, a Track-C. The brace starts from the Fundament of the nearby Feet-A: a hinge, a Support-C, then a Joint-A bolted onto a [Joint-B](part:legacy-joint-b) clamped on the upper Support-B, see [Joint-A to Joint-B](/legacy/basics#joint-a-to-joint-b).
-- **Platform 14**: the same assembly, leaning more, with its brace on the Fundament of the Feet-B.
+- **Platform 12**: a Support-A, a hinge, a second Support-A, a Track-C. The brace starts from the Fundament of the nearby Feet-A: a hinge, a Support-B, then a Joint-A bolted onto a [Joint-B](part:legacy-joint-b) clamped on the upper Support-A, see [Joint-A to Joint-B](/legacy/basics#joint-a-to-joint-b).
+- **Platform 14**: the same assembly, leaning more, with its brace on the Fundament of its own Feet-A.
 
 ::scene lite 9 | 3D view 9: the supports of platforms 12 and 14, each with its brace
 
@@ -173,6 +173,8 @@ Use a tool to guide the chain from the top down until it reaches the gear. Then 
 
 The manual prints "Stop the engine" on plate 7: on the Lite, stop turning the crank. The steps of its plates are numbered 1, 2, 6 and 7: there is nothing to do between 2 and 6 except turn the crank. The plates give the order of the links, not their number: the grid of this chapter gives it. The whole technique is explained on the page [Assembling and fitting the chain](/legacy/chain#on-the-starter-kit-lite-a-hand-crank).
 
+::scene lite 17 | 3D view 17: the chain in the lift, round the gear of the unit at the foot and round the crest at the top, with one hook link every five links
+
 ## 8. Train assembly
 
 The train is the same for every kit of the Legacy Series. Its assembly, its parts and its care are on one page: [The Legacy train](/legacy/train#assembly). The printed manual covers it in plates 8 to 11.
@@ -181,9 +183,9 @@ The train is the same for every kit of the Legacy Series. Its assembly, its part
 
 Your layout should now look like this view, and like the photo of plate 4.
 
-::scene lite 17 | 3D view 17: the finished layout, with the train on the lift
+::scene lite 18 | 3D view 18: the finished layout, with the train on the lift
 
-::scene lite 18 | 3D view 18: close up, the train on the slope of the lift, just under the crest
+::scene lite 19 | 3D view 19: close up, the train on the slope of the lift, just under the crest
 
 Before the first full run:
 

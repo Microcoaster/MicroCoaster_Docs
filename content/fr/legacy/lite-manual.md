@@ -49,8 +49,8 @@ Accrochez les plateformes dans cet ordre, en partant du bout gauche du bloc, cel
 
 Les pieds et les Fundament se posent ensuite. Un [Fundament](part:legacy-fundament) est le socle dans lequel se plante un support. Comptez les plateformes à partir du bout gauche du bloc, dans l'ordre où vous les avez posées.
 
-- Deux [Feet-A](part:legacy-feet-a) partent des deux côtés de la plateforme 3, celle qui suit la Platform-C. Chacun porte un Fundament : ce sont les appuis du chevalet du lift.
-- Un Feet-A part de la plateforme 12 et un [Feet-B](part:legacy-feet-b) de la plateforme 14, tous les deux vers l'intérieur de la boucle. Chacun porte un Fundament.
+- Deux [Feet-B](part:legacy-feet-b) partent des deux côtés de la plateforme 3, celle qui suit la Platform-C. Chacun porte un Fundament : ce sont les appuis du chevalet du lift.
+- Un [Feet-A](part:legacy-feet-a) part de la plateforme 12 et un autre de la plateforme 14, tous les deux vers l'intérieur de la boucle. Chacun porte un Fundament.
 - Sept Fundament se posent directement sur les plateformes 6, 9, 12, 14, 16, 18 et 21.
 
 ::scene lite 3 | Vue 3D 3 : les quatre pieds et les onze Fundament en place
@@ -65,7 +65,7 @@ Les pieds et les Fundament se posent ensuite. Un [Fundament](part:legacy-fundame
 
 </details>
 
-Le lift est porté par un chevalet, une paire de jambes en supports. Il se monte sur les deux Fundament des Feet-A de la plateforme 3.
+Le lift est porté par un chevalet, une paire de jambes en supports. Il se monte sur les deux Fundament des Feet-B de la plateforme 3.
 
 Sur chaque Fundament, boulonnez deux [Joint-A](part:legacy-joint-a) pour faire une articulation, puis plantez-y un Support-D, long de 96 mm : c'est le plus long des [supports](part:legacy-support-beams) de ce kit. Au sommet de chaque jambe, montez une seconde articulation en Joint-A. Les deux jambes se penchent l'une vers l'autre. Entre leurs sommets, glissez un Support-A, le plus court, sur lequel vous aurez enfilé le [Joint-D](part:legacy-joint-d), le berceau qui recevra le lift. Chaque paire de Joint-A se serre avec un boulon et un écrou, voir [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a).
 
@@ -98,8 +98,8 @@ Commencez par les deux supports du premier lobe.
 
 Les deux supports du milieu sont les seuls à avoir une jambe de force. Ils se montent de la même façon.
 
-- **Plateforme 12** : un Support-A, une articulation, un Support-B, un Track-C. La jambe de force part du Fundament du Feet-A voisin : une articulation, un Support-C, puis un Joint-A boulonné sur un [Joint-B](part:legacy-joint-b) serré sur le Support-B du haut, voir [Joint-A sur Joint-B](/legacy/basics#joint-a-sur-joint-b).
-- **Plateforme 14** : le même montage, plus penché, avec sa jambe de force sur le Fundament du Feet-B.
+- **Plateforme 12** : un Support-A, une articulation, un second Support-A, un Track-C. La jambe de force part du Fundament du Feet-A voisin : une articulation, un Support-B, puis un Joint-A boulonné sur un [Joint-B](part:legacy-joint-b) serré sur le Support-A du haut, voir [Joint-A sur Joint-B](/legacy/basics#joint-a-sur-joint-b).
+- **Plateforme 14** : le même montage, plus penché, avec sa jambe de force sur le Fundament de son propre Feet-A.
 
 ::scene lite 9 | Vue 3D 9 : les supports des plateformes 12 et 14, chacun avec sa jambe de force
 
@@ -173,6 +173,8 @@ Servez-vous d'un outil pour guider la chaîne de haut en bas jusqu'à ce qu'elle
 
 Le manuel imprime « Stop the engine » sur la planche 7 : sur le Lite, arrêtez de tourner la manivelle. Les étapes de ses planches sont numérotées 1, 2, 6 et 7 : il n'y a rien à faire entre la 2 et la 6, sinon tourner la manivelle. Les planches donnent l'ordre des maillons, pas leur nombre : la grille de ce chapitre le donne. Tout le geste est expliqué sur la page [Monter et poser la chaîne](/legacy/chain#sur-le-starter-kit-lite-une-manivelle).
 
+::scene lite 17 | Vue 3D 17 : la chaîne dans le lift, autour du pignon du bloc en bas et de la crête en haut, avec un maillon à crochet tous les cinq maillons
+
 ## 8. Monter le train
 
 Le train est le même pour tous les kits de la Legacy Series. Son montage, ses pièces et son entretien sont sur une seule page : [Le train Legacy](/legacy/train#montage). Le manuel imprimé lui consacre ses planches 8 à 11.
@@ -181,9 +183,9 @@ Le train est le même pour tous les kits de la Legacy Series. Son montage, ses p
 
 Votre circuit doit maintenant ressembler à cette vue, et à la photo de la planche 4.
 
-::scene lite 17 | Vue 3D 17 : le circuit terminé, avec le train sur le lift
+::scene lite 18 | Vue 3D 18 : le circuit terminé, avec le train sur le lift
 
-::scene lite 18 | Vue 3D 18 : de près, le train sur la pente du lift, juste sous la crête
+::scene lite 19 | Vue 3D 19 : de près, le train sur la pente du lift, juste sous la crête
 
 Avant le premier tour complet :
 

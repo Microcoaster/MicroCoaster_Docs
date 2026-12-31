@@ -110,9 +110,9 @@ const onTrack = (p, tangent, normal) => oriented(p, V(1, 0, 0), tangent, Y, norm
 const UNIT = {
   length: 138.6, // d'une articulation à l'autre
   entryX: -75, // où la voie entre dans le bloc, à plat
-  exitX: -12, // où le premier segment du lift se visse
+  exitX: -22.4, // où le berceau s'arrête : juste avant le premier segment du lift, sans le toucher
   railY: 46, // hauteur de l'axe des rails sur le bloc
-  sprocketX: -40, // l'axe du pignon de la chaîne
+  sprocketX: -45.4, // l'axe du pignon de la chaîne
 };
 tag = 'unit';
 const unit = add('crank-unit', M4(), { free: true });
@@ -159,35 +159,60 @@ const slotIds = (p) => Object.keys(MODELS[p.model].snaps).filter((id) => id.star
    LE LIFT
    ===================================================================================================================== */
 
-/* Le modèle 3D ne contient que des segments de lift à 45°. Sur la photo, le lift du Lite monte à 30° : un segment
-   cintré en bas (A), le long segment droit (B), deux segments cintrés en haut (C) qui ramènent la voie à plat puis
-   l'inclinent de 30° vers la descente, et le bout (E). La visionneuse dessine ces segments aux cotes ci-dessous,
-   relevées sur la photo (profil de la poutre reprojeté dans le plan du lift). */
-const LIFTDRAW = { width: 19.8, wall: 2.4, top: 0.8, floor: 6, depth: 15 };
+/* Les segments du lift sont ceux du modèle 3D, avec tous leurs détails. Le modèle les cintre à 45° ; sur la photo, le
+   lift du Lite monte à 30° et ses segments cintrés sont plus courts (35 mm entre deux raccords, contre 54 et 70 dans le
+   modèle). Les segments cintrés du modèle sont donc recintrés à l'angle et au rayon relevés sur la photo (`bend` : la
+   visionneuse enroule le même maillage sur le nouvel arc) ; le segment droit et le bout sont ceux du modèle, tels quels. */
 const LIFT_START = -22; // où le segment A commence, à plat sur le bloc
 const LIFT_RADIUS = 67;
+const MODEL_BEND = { 'lift-low': [45, 69.3], 'lift-top': [-45, 89.2] }; // angle et rayon des segments cintrés du modèle
 const LIFT_PARTS = [
   ['lift-low', { bend: 30, radius: LIFT_RADIUS }],
   ['lift-straight', { length: 165.4 }],
   ['lift-top', { bend: -26, radius: 77.1 }], // la crête : sur la photo, le premier coude s'arrête un peu avant l'horizontale
   ['lift-top', { bend: -30, radius: LIFT_RADIUS }],
-  ['lift-end', { length: 11 }],
+  ['lift-end', { length: 16.2 }],
 ];
 const sweepOut = (sw) => {
   if (!sw.bend) return M4().makeTranslation(sw.length, 0, 0);
   const a = rad(Math.abs(sw.bend)), s = Math.sign(sw.bend);
   return M4().makeTranslation(sw.radius * Math.sin(a), s * sw.radius * (1 - Math.cos(a)), 0).multiply(M4().makeRotationZ(rad(sw.bend)));
 };
+/* La patte de raccord au bout de chaque segment du modèle : elle dépasse sur le segment suivant, de chaque côté.
+   x le long de la voie depuis le raccord, y sous l'axe des rails, z la face extérieure de la patte. */
+const LAP = { x0: -3.4, x1: 4.4, y0: -14.8, y1: -7.8, y: -11.3, z: 6, screws: [-1.5, 2.5], ends: 6 };
+/* Les pattes du bloc à manivelle, qui prennent le premier segment entre elles (cotes depuis le début du lift et l'axe des rails). */
+const UNIT_LAP = { x0: -3.4, x1: 5.2, y0: -13.4, y1: -2.2, z0: 5.3, z1: 8, screwX: 2.6, screws: [-4.4, -10.4] };
 const LIFT = [];
 tag = 'lift';
 {
   let m = M4().makeTranslation(LIFT_START, UNIT.railY, 0);
   for (const [model, sweep] of LIFT_PARTS) {
-    const piece = add(model, m, { sweep });
+    const piece = add(model, m, { sweep, ...(sweep.bend ? { bend: { from: MODEL_BEND[model], to: [sweep.bend, sweep.radius], ends: LAP.ends } } : {}) });
     piece.out = m.clone().multiply(sweepOut(sweep));
     LIFT.push(piece);
     m = piece.out;
   }
+}
+
+const liftOut = LIFT[LIFT.length - 1].out;
+const liftEnd = { P: V().setFromMatrixPosition(liftOut), t: V(1, 0, 0).transformDirection(liftOut), n: V(0, 1, 0).transformDirection(liftOut) };
+const STEP = 2; // pas des tracés, en millimètres
+/* Le tour complet des rails passe aussi sur le bloc et sur le lift. */
+const LIFTPATH = [];
+{
+  const push = (P, n) => LIFTPATH.push({ P, n });
+  for (let x = UNIT.entryX; x < LIFT_START - 0.01; x += STEP) push(V(x, UNIT.railY, 0), Y.clone());
+  for (const piece of LIFT) {
+    const sw = piece.sweep, len = sw.bend ? rad(Math.abs(sw.bend)) * sw.radius : sw.length, n = Math.max(1, Math.round(len / STEP));
+    for (let i = 0; i < n; i++) {
+      const k = i / n;
+      const local = !i ? M4() : sw.bend ? sweepOut({ bend: sw.bend * k, radius: sw.radius }) : M4().makeTranslation(sw.length * k, 0, 0);
+      const m = piece.m.clone().multiply(local);
+      push(V().setFromMatrixPosition(m), V(0, 1, 0).transformDirection(m));
+    }
+  }
+  push(liftEnd.P.clone(), liftEnd.n.clone());
 }
 
 /* =====================================================================================================================
@@ -231,51 +256,73 @@ const toPhoto = (P) => {
    tube ; le clip de la spine se visse sur la tête.
    ===================================================================================================================== */
 
-const SEAT = 5.6, FUND = 8.3, SLEEVE = 7.4, JA = 7.5, TUBE_IN = 3.5, HUB = 9.4, CLIP = 15.2, GAP = 3.5, JB = 14.7;
-const HEAD_B = JA + GAP + HUB + CLIP; // du boulon de l'articulation à l'axe de la voie
+const SEAT = 5.6, FUND = 8.3, JA = 7.5, HUB = 9.4, CLIP = 15.2, JB = 14.7;
+/* Trois cotes d'emboîtement. Le premier relevé, celui qui a donné le tracé de la voie, les avait lues sur la photo
+   (SURVEY) ; les pièces sont montées avec celles du modèle 3D (FITTED), pour que chaque téton entre dans son logement
+   sans traverser sa voisine : le téton d'un Joint-A descend au fond du logement du Fundament, un tube bute contre le
+   corps du Joint-A, la tête Track-B bute contre le corps du Joint-A. */
+const SURVEY = { SLEEVE: 7.4, TUBE_IN: 3.5, GAP: 3.5 }, FITTED = { SLEEVE: 4.7, TUBE_IN: 0, GAP: 0 };
+let { SLEEVE, TUBE_IN, GAP } = FITTED;
+let HEAD_B = JA + GAP + HUB + CLIP; // du boulon de l'articulation à l'axe de la voie
+const stack = (c) => { ({ SLEEVE, TUBE_IN, GAP } = c); HEAD_B = JA + GAP + HUB + CLIP; };
 const HEAD_C = HUB + CLIP; // du bout du tube à l'axe de la voie
 const KNOTS = {}; // points de passage de la voie donnés par les têtes des supports
+const AIM = {}; // une fois la voie tracée : l'axe de chaque tête ({ a }) et le sens de la voie au-dessus d'elle ({ t })
+const JOINTS = []; // les emboîtements, pour le contrôle final
 const TRACE_LOG = [];
 const trace = (...a) => { if (TRACE) console.log(...a); };
 
 const holeOf = (i, k = 0) => posOf(platforms[i], holeIds(platforms[i])[k]);
-function fundament(base, heading = 0) {
-  add('base-hex', M4().makeRotationY(rad(heading)).setPosition(base));
-  return { socket: base.clone().add(V(0, SEAT, 0)), top: base.clone().add(V(0, FUND, 0)) };
+/** Note un emboîtement pour le contrôle final : l'accroche `a` de la pièce A est sur l'accroche `b` de la pièce B, à `depth` mm le long de l'axe de B. */
+const joint = (kind, A, a, B, b, depth = 0, hinge = false) => JOINTS.push({ kind, A, a, B, b, depth, hinge });
+/** Un Fundament dans le trou d'une plateforme, ou sur l'œil d'un pied. */
+function fundament(on, id, heading = 0) {
+  const base = posOf(on, id);
+  const piece = add('base-hex', M4().makeRotationY(rad(heading)).setPosition(base));
+  joint(on.model.startsWith('foot') ? 'Fundament sur pied' : 'Fundament sur plateforme', piece, 'bottom', on, id);
+  return { piece, socket: base.clone().add(V(0, SEAT, 0)), top: base.clone().add(V(0, FUND, 0)) };
 }
 /** Un tube de lettre donnée, de `origin` le long de `axis`. Rend son autre bout. */
 function tube(letter, origin, axis) {
-  add(`support-${letter}`, along(origin, axis));
-  return origin.clone().addScaledVector(axis, LENGTH[letter]);
+  const piece = add(`support-${letter}`, along(origin, axis));
+  const end = origin.clone().addScaledVector(axis, LENGTH[letter]);
+  end.piece = piece;
+  return end;
 }
 const hingeOf = (a, b) => { const h = a.clone().cross(b); return h.lengthSq() < 1e-6 ? V(1, 0, 0) : h.normalize(); };
-/** Articulation de deux Joint-A autour du boulon `Q` : l'un arrive le long de `inAxis`, l'autre repart le long de `outAxis`. */
+/** Articulation de deux Joint-A autour du boulon `Q` : l'un arrive le long de `inAxis`, l'autre repart le long de `outAxis`. Rend les deux. */
 function elbow(Q, inAxis, outAxis) {
   const h = hingeOf(inAxis, outAxis);
-  add('joint-a', along(Q.clone().addScaledVector(inAxis, -JA), inAxis, h));
-  add('joint-a', along(Q.clone().addScaledVector(outAxis, JA), outAxis.clone().negate(), h.clone().negate()));
+  const lower = add('joint-a', along(Q.clone().addScaledVector(inAxis, -JA), inAxis, h));
+  const upper = add('joint-a', along(Q.clone().addScaledVector(outAxis, JA), outAxis.clone().negate(), h.clone().negate()));
+  joint('articulation', upper, 'pivot', lower, 'pivot', 0, true);
+  return { lower, upper };
 }
+const inTube = (j, t, end) => joint('Joint-A sur tube', j, 'plug', t, end, -TUBE_IN);
 /** Tête Track-B au bout d'une articulation : rend le point de la voie. */
-function headB(name, Q, n) {
-  add('hub-b', along(Q.clone().addScaledVector(n, JA + GAP), n));
-  KNOTS[name] = { P: Q.clone().addScaledVector(n, HEAD_B), n: n.clone() };
+function headB(name, Q, n, e) {
+  const head = add('hub-b', along(Q.clone().addScaledVector(n, JA + GAP), n, AIM[name] ? AIM[name].t : undefined));
+  joint('tête Track-B sur Joint-A', head, 'socket', e.upper, 'plug', GAP);
+  KNOTS[name] = { P: Q.clone().addScaledVector(n, HEAD_B), n: n.clone(), pivot: Q.clone(), R: HEAD_B, head };
 }
-function headC(name, end, n) {
-  add('hub-c', along(end, n));
-  KNOTS[name] = { P: end.clone().addScaledVector(n, HEAD_C), n: n.clone() };
+function headC(name, end, n, Q, R) {
+  const head = add('hub-c', along(end, n, AIM[name] ? AIM[name].t : undefined));
+  joint('tête Track-C sur tube', head, 'plug', end.piece, 'end_b');
+  KNOTS[name] = { P: end.clone().addScaledVector(n, HEAD_C), n: n.clone(), pivot: Q.clone(), R, head };
 }
-/** Un pied accroché à la fente d'une plateforme, du côté `side` (-1 : côté caméra de la photo, +1 : l'autre). Rend le haut de son Fundament. */
+/** Un pied accroché à la fente d'une plateforme, du côté `side` (-1 : côté caméra de la photo, +1 : l'autre). Rend la pièce. */
 function foot(type, platform, slotIndex, side) {
   const ids = slotIds(platforms[platform]).filter((id) => id.endsWith(String(slotIndex + 1)));
-  const slots = ids.map((id) => at(platforms[platform], id));
   const out = (m) => V(0, 1, 0).transformDirection(m);
-  const slot = slots.sort((a, b) => side * (out(a).z - out(b).z))[1];
+  const id = ids.sort((a, b) => side * (out(at(platforms[platform], a)).z - out(at(platforms[platform], b)).z))[1];
+  const slot = at(platforms[platform], id);
   const o = out(slot), from = V().setFromMatrixPosition(slot);
   const reach = -snapOf(`foot-${type}`, 'tongue').elements[12];
   const center = from.clone().addScaledVector(o, reach);
-  add(`foot-${type}`, oriented(center, V(-1, 0, 0), o.clone().negate(), Y, Y));
+  const piece = add(`foot-${type}`, oriented(center, V(-1, 0, 0), o.clone().negate(), Y, Y));
+  joint('pied sur plateforme', piece, 'tongue', platforms[platform], id);
   trace('pied', type, platform, 'fente', from.toArray().map(Math.round), 'vers', o.toArray().map((x) => x.toFixed(2)), 'centre', center.toArray().map(Math.round), toPhoto(center));
-  return center.clone().add(V(0, 4, 0));
+  return piece;
 }
 
 if (TRACE) {
@@ -292,70 +339,83 @@ if (TRACE) {
 /* Support direct : Fundament, deux Joint-A, tête Track-B. `px` : où l'axe de la voie passe au-dessus de la tête, sur la photo. */
 function direct(name, platform, px, far = false) {
   tag = 'fund';
-  const f = fundament(holeOf(platform), platforms[platform].heading);
+  const f = fundament(platforms[platform], holeIds(platforms[platform])[0], platforms[platform].heading);
   tag = `sup:${name}`;
   const Q = f.top.clone().add(V(0, SLEEVE + JA, 0));
-  const n = atDistance(Q, HEAD_B, px[0], px[1], far).sub(Q).normalize();
-  elbow(Q, Y, n);
-  headB(name, Q, n);
-  trace(name, 'boulon', toPhoto(Q), 'voie', KNOTS[name].P.toArray().map(Math.round), 'penche de', deg(Math.acos(n.y)).toFixed(0), '°');
+  const n = AIM[name] ? AIM[name].a.clone() : atDistance(Q, HEAD_B, px[0], px[1], far).sub(Q).normalize();
+  const e = elbow(Q, Y, n);
+  joint('Joint-A sur Fundament', e.lower, 'plug', f.piece, 'top', FUND - SEAT + SLEEVE);
+  headB(name, Q, n, e);
 }
 /* Poteau : Fundament, tube vertical, articulation, tête Track-B. */
 function post(name, platform, letter, px, far = false) {
   tag = 'fund';
-  const f = fundament(holeOf(platform), platforms[platform].heading);
+  const f = fundament(platforms[platform], holeIds(platforms[platform])[0], platforms[platform].heading);
   tag = `sup:${name}`;
   const top = tube(letter, f.socket, Y);
+  joint('tube dans Fundament', top.piece, 'end_a', f.piece, 'top');
   const Q = top.clone().add(V(0, JA - TUBE_IN, 0));
-  const n = atDistance(Q, HEAD_B, px[0], px[1], far).sub(Q).normalize();
-  elbow(Q, Y, n);
-  headB(name, Q, n);
-  trace(name, 'boulon', toPhoto(Q), 'voie', KNOTS[name].P.toArray().map(Math.round), 'penche de', deg(Math.acos(n.y)).toFixed(0), '°');
+  const n = AIM[name] ? AIM[name].a.clone() : atDistance(Q, HEAD_B, px[0], px[1], far).sub(Q).normalize();
+  const e = elbow(Q, Y, n);
+  inTube(e.lower, top.piece, 'end_b');
+  headB(name, Q, n, e);
 }
 /* Poteau en deux tubes, épaulé par une jambe de force : Fundament, tube vertical, articulation, second tube incliné,
    tête Track-C ; la jambe part d'un pied (Fundament, articulation, tube) et se boulonne sur un Joint-B serré sur le
    second tube. */
 function braced(name, platform, lower, upper, px, far, footSpec, braceLetter) {
   tag = 'fund';
-  const f = fundament(holeOf(platform), platforms[platform].heading);
+  const f = fundament(platforms[platform], holeIds(platforms[platform])[0], platforms[platform].heading);
   tag = `sup:${name}`;
   const top = tube(lower, f.socket, Y);
+  joint('tube dans Fundament', top.piece, 'end_a', f.piece, 'top');
   const Q = top.clone().add(V(0, JA - TUBE_IN, 0));
   const reach = JA - TUBE_IN + LENGTH[upper] + HEAD_C;
-  const a = atDistance(Q, reach, px[0], px[1], far).sub(Q).normalize();
-  elbow(Q, Y, a);
+  const a = AIM[name] ? AIM[name].a.clone() : atDistance(Q, reach, px[0], px[1], far).sub(Q).normalize();
+  const e = elbow(Q, Y, a);
+  inTube(e.lower, top.piece, 'end_b');
   const start = Q.clone().addScaledVector(a, JA - TUBE_IN);
   const end = tube(upper, start, a);
-  headC(name, end, a);
+  inTube(e.upper, end.piece, 'end_a');
+  headC(name, end, a, Q, reach);
   // La jambe de force.
   tag = 'feet';
-  const seat = foot(footSpec[0], footSpec[1], footSpec[2], footSpec[3]);
+  const shoe = foot(footSpec[0], footSpec[1], footSpec[2], footSpec[3]);
   tag = 'fund';
-  const ff = fundament(seat, 0);
+  const ff = fundament(shoe, 'seat', 0);
   tag = `sup:${name}`;
   const Qb = ff.top.clone().add(V(0, SLEEVE + JA, 0));
-  const fit = (letter) => {
-    const want = LENGTH[letter] + 2 * (JA - TUBE_IN);
-    let found = null;
-    for (let k = 8; k <= LENGTH[upper] - 8; k += 0.25) {
-      const K = start.clone().addScaledVector(a, k);
-      const e = Qb.clone().sub(K); e.addScaledVector(a, -e.dot(a)).normalize();
-      const pivot = K.clone().addScaledVector(e, JB);
-      const miss = Math.abs(pivot.distanceTo(Qb) - want);
-      if (!found || miss < found.miss) found = { miss, K, e, pivot, k };
-    }
-    return found;
+  /* Le collier glisse le long du second tube (`k`, sa distance au bas du tube), et la jambe s'emmanche plus ou moins sur
+     les tétons de ses deux Joint-A (`push`, de combien le tube dépasse la base du téton : 0, le tube bute contre le
+     corps du joint). On prend le collier le plus haut possible avec des tubes emmanchés à fond ou presque. */
+  const COLLAR = [7, LENGTH[upper] - 7], PUSH = [-1.5, 0.3];
+  const reachOf = (k) => {
+    const K = Q.clone().addScaledVector(a, JA - TUBE_IN + k);
+    const e2 = Qb.clone().sub(K); e2.addScaledVector(a, -e2.dot(a)).normalize();
+    const pivot = K.clone().addScaledVector(e2, JB);
+    return { K, e: e2, pivot, k, push: (LENGTH[braceLetter] + 2 * JA - pivot.distanceTo(Qb)) / 2 };
   };
-  trace(name, 'jambe : écart par lettre', Object.keys(LENGTH).map((l) => `${l} ${fit(l).miss.toFixed(1)}`).join(', '));
-  const best = fit(braceLetter);
+  let best = null;
+  for (let k = COLLAR[1]; k >= COLLAR[0] - 1e-9; k -= 0.25) {
+    const r = reachOf(k);
+    if (!best || Math.abs(r.push) < Math.abs(best.push) - 1e-9) best = r;
+    if (Math.abs(r.push) <= 1) { best = r; break; }
+  }
+  if (AIM[name] && (best.push < PUSH[0] || best.push > PUSH[1])) throw new Error(`la jambe de force de ${name} ne se ferme pas : il faudrait emmancher le tube de ${best.push.toFixed(1)} mm`);
   const b = best.pivot.clone().sub(Qb).normalize();
-  elbow(Qb, Y, b);
-  tube(braceLetter, Qb.clone().addScaledVector(b, JA - TUBE_IN), b);
+  const eb = elbow(Qb, Y, b);
+  joint('Joint-A sur Fundament', eb.lower, 'plug', ff.piece, 'top', FUND - SEAT + SLEEVE);
+  const braceEnd = tube(braceLetter, Qb.clone().addScaledVector(b, JA - best.push), b);
+  joint('Joint-A sur tube', eb.upper, 'plug', braceEnd.piece, 'end_a', -best.push);
   const hb = best.e.clone().cross(a).normalize();
-  add('joint-b', oriented(best.K, Y, a, V(1, 0, 0), best.e));
-  add('joint-a', along(best.pivot.clone().addScaledVector(b, -JA), b, hb));
-  trace(name, 'boulon', toPhoto(Q), 'voie', KNOTS[name].P.toArray().map(Math.round), 'penche de', deg(Math.acos(a.y)).toFixed(0), '° ; jambe', braceLetter, 'écart', best.miss.toFixed(1), 'mm, collier à', best.k.toFixed(0), 'mm ; pied', toPhoto(seat), 'boulon', toPhoto(Qb));
+  const collar = add('joint-b', oriented(best.K, Y, a, V(1, 0, 0), best.e));
+  joint('Joint-B sur tube', collar, 'clamp', end.piece, 'axis');
+  const last = add('joint-a', along(best.pivot.clone().addScaledVector(b, -JA), b, hb));
+  joint('Joint-A sur tube', last, 'plug', braceEnd.piece, 'end_b', -best.push);
+  joint('jambe de force sur Joint-B', last, 'pivot', collar, 'pivot', 0, true);
+  BRACE[name] = `collier à ${best.k.toFixed(1)} mm du bas du tube, tube emmanché de ${best.push.toFixed(2)} mm`;
 }
+const BRACE = {};
 
 /* Les sept supports de la voie, dans le sens de marche après le lift. Les numéros sont ceux des plateformes dans la
    boucle (0 : la première après le bloc). */
@@ -363,40 +423,89 @@ const S = {
   backLeft: { platform: 5 }, frontLeft: { platform: 8 }, centre: { platform: 11 }, waist: { platform: 13 },
   right1: { platform: 15 }, right2: { platform: 17 }, right3: { platform: 20 },
 };
-post('backLeft', 5, 'c', [434, 453]);
-post('frontLeft', 8, 'a', [322, 705]);
-braced('centre', 11, 'a', 'b', [852, 656], false, ['a', 11, 0, 1], 'c');
-braced('waist', 13, 'a', 'b', [1246, 845], false, ['b', 13, 0, 1], 'c');
-direct('right1', 15, [1392, 1140]);
-direct('right2', 17, [1832, 1198]);
-direct('right3', 20, [2122, 1066]);
+let SURVEYING = true;
+function supports() {
+  for (const k of Object.keys(KNOTS)) delete KNOTS[k];
+  post('backLeft', 5, 'c', [434, 453]);
+  post('frontLeft', 8, 'a', [322, 705]);
+  if (SURVEYING) {
+    // Première passe : la composition du premier relevé, qui a donné le tracé de la voie.
+    braced('centre', 11, 'a', 'b', [852, 656], false, ['a', 11, 0, 1], 'c');
+    braced('waist', 13, 'a', 'b', [1246, 845], false, ['b', 13, 0, 1], 'c');
+  } else {
+    braced('centre', 11, 'a', 'a', [852, 656], false, ['a', 11, 0, 1], 'b');
+    braced('waist', 13, 'a', 'a', [1246, 845], false, ['a', 13, 0, 1], 'b');
+  }
+  direct('right1', 15, [1392, 1140]);
+  direct('right2', 17, [1832, 1198]);
+  direct('right3', 20, [2122, 1066]);
+}
 
 /* Le chevalet du lift : deux pieds accrochés à la plateforme qui suit la Platform-C, sur chacun un Fundament, une
    articulation, un Support-D, une articulation ; un Support-A horizontal réunit les deux têtes et porte le Joint-D,
    dont le berceau reçoit le lift. */
-const TRESTLE = { x: 201, half: LENGTH.a / 2 + JA - TUBE_IN, leg: 'd', in: 6.6 }; // `in` : sur la photo, les tubes des jambes entrent presque jusqu'au boulon des Joint-A
+const BELLY = 18.8, CRADLE = 8; // du dessous de la poutre du lift à l'axe des rails ; du tube au berceau du Joint-D
+const TRESTLE = { x: 201, half: LENGTH.a / 2 + JA - TUBE_IN, leg: 'd', in: 0, foot: ['b', 2, 0], sleeve: 0 }; // `sleeve` : ici le téton des Joint-A descend à fond dans le Fundament, l'épaulement sur le bord // `in` : sur la photo, les tubes des jambes entrent presque jusqu'au boulon des Joint-A
 {
   const span = LENGTH[TRESTLE.leg] + 2 * (JA - TRESTLE.in);
+  /* Où le chevalet touche le lift : la barre du haut est à hauteur fixe au-dessus des pieds (les jambes ont une longueur),
+     et le berceau du Joint-D doit porter le dessous de la poutre. Le long du lift, près de l'endroit lu sur la photo,
+     un seul point convient. */
+  {
+    const feetAt = [-1, 1].map((side) => {
+      const [type, platform, slotIndex] = TRESTLE.foot;
+      const ids = slotIds(platforms[platform]).filter((id) => id.endsWith(String(slotIndex + 1)));
+      const out = (m) => V(0, 1, 0).transformDirection(m);
+      const id = ids.sort((a, b) => side * (out(at(platforms[platform], a)).z - out(at(platforms[platform], b)).z))[1];
+      const slot = at(platforms[platform], id);
+      return V().setFromMatrixPosition(slot).addScaledVector(out(slot), -snapOf(`foot-${type}`, 'tongue').elements[12]).add(V(0, 4 + FUND + TRESTLE.sleeve + JA, 0));
+    });
+    const miss = (q) => {
+      const B = q.P.clone().addScaledVector(q.n, -(BELLY + CRADLE));
+      const Q = feetAt[0], dx = B.x - Q.x, dz = -TRESTLE.half - Q.z;
+      return { B, f: B.y - (Q.y + Math.sqrt(span * span - dx * dx - dz * dz)) };
+    };
+    let best = null;
+    for (let i = 0; i < LIFTPATH.length - 1; i++) {
+      const a = miss(LIFTPATH[i]), b = miss(LIFTPATH[i + 1]);
+      if (Number.isNaN(a.f) || Number.isNaN(b.f) || a.f * b.f > 0) continue;
+      const u = a.f / (a.f - b.f), B = a.B.clone().lerp(b.B, u), n = LIFTPATH[i].n.clone().lerp(LIFTPATH[i + 1].n, u).normalize();
+      if (!best || Math.abs(B.x - TRESTLE.x) < Math.abs(best.B.x - TRESTLE.x)) best = { B, n };
+    }
+    console.log(`chevalet : barre à x ${best.B.x.toFixed(1)} (lu sur la photo : ${TRESTLE.x}), y ${best.B.y.toFixed(1)}`);
+    TRESTLE.x = best.B.x;
+    TRESTLE.n = best.n;
+  }
   let barY = 0;
+  const heads = [];
   for (const side of [-1, 1]) {
     tag = 'feet';
-    const seat = foot('a', 2, 0, side);
+    const shoe = foot(...TRESTLE.foot, side);
     tag = 'fund';
-    const f = fundament(seat, 0);
+    const f = fundament(shoe, 'seat', 0);
     tag = 'trestle';
-    const Q = f.top.clone().add(V(0, SLEEVE + JA, 0));
+    const Q = f.top.clone().add(V(0, TRESTLE.sleeve + JA, 0));
     const dx = TRESTLE.x - Q.x, dz = side * TRESTLE.half - Q.z;
     const top = V(TRESTLE.x, Q.y + Math.sqrt(span * span - dx * dx - dz * dz), side * TRESTLE.half);
     const leg = top.clone().sub(Q).normalize();
-    elbow(Q, Y, leg);
-    tube(TRESTLE.leg, Q.clone().addScaledVector(leg, JA - TRESTLE.in), leg);
-    elbow(top, leg, V(0, 0, -side));
+    const e = elbow(Q, Y, leg);
+    joint('Joint-A sur Fundament', e.lower, 'plug', f.piece, 'top', FUND - SEAT + TRESTLE.sleeve);
+    const legEnd = tube(TRESTLE.leg, Q.clone().addScaledVector(leg, JA - TRESTLE.in), leg);
+    joint('Joint-A sur tube', e.upper, 'plug', legEnd.piece, 'end_a', -TRESTLE.in);
+    const e2 = elbow(top, leg, V(0, 0, -side));
+    joint('Joint-A sur tube', e2.lower, 'plug', legEnd.piece, 'end_b', -TRESTLE.in);
+    heads.push(e2.upper);
     barY = top.y;
-    trace('chevalet', side, 'pied', toPhoto(seat), 'boulon bas', toPhoto(Q), 'boulon haut', toPhoto(top), 'y', top.y.toFixed(1));
+    trace('chevalet', side, 'boulon bas', toPhoto(Q), 'boulon haut', toPhoto(top), 'y', top.y.toFixed(1));
   }
   tag = 'trestle';
-  tube('a', V(TRESTLE.x, barY, -LENGTH.a / 2), V(0, 0, 1));
-  add('joint-d', oriented(V(TRESTLE.x, barY, 0), Y, Y, V(0, 0, 1), V(0, 0, 1)));
+  const bar = tube('a', V(TRESTLE.x, barY, -LENGTH.a / 2), V(0, 0, 1));
+  inTube(heads[0], bar.piece, 'end_a');
+  inTube(heads[1], bar.piece, 'end_b');
+  const saddle = add('joint-d', oriented(V(TRESTLE.x, barY, 0), V(0, 0, 1), V(0, 0, 1), Y, TRESTLE.n));
+  joint('Joint-D sous le lift', saddle, 'cradle', null, 'belly');
+  joint('Joint-D sur tube', saddle, 'clamp', bar.piece, 'axis');
+  TRESTLE.saddle = saddle;
   TRESTLE.y = barY;
 }
 
@@ -408,13 +517,19 @@ const TRESTLE = { x: 201, half: LENGTH.a / 2 + JA - TUBE_IN, leg: 'd', in: 6.6 }
    et à l'entrée du bloc.
    ===================================================================================================================== */
 
-const liftOut = LIFT[LIFT.length - 1].out;
-const liftEnd = { P: V().setFromMatrixPosition(liftOut), t: V(1, 0, 0).transformDirection(liftOut), n: V(0, 1, 0).transformDirection(liftOut) };
+/* Première passe : les supports visés d'après la photo donnent les points de passage de la voie. Leurs pièces sont
+   retirées ensuite : une fois la voie tracée, chaque support est remonté en visant la voie (voir plus bas). */
+const BEFORE_SUPPORTS = [pieces.length, JOINTS.length];
+const dry = () => { supports(); pieces.length = BEFORE_SUPPORTS[0]; JOINTS.length = BEFORE_SUPPORTS[1]; };
+stack(SURVEY);
+dry();
+const SURVEYED = { ...KNOTS };
+
 const unitIn = { P: V(UNIT.entryX, UNIT.railY, 0), t: V(1, 0, 0), n: Y.clone() };
 /* Un point relevé sur la photo, entre deux supports : sa hauteur est interpolée entre celles de ses voisins (plus `dy`). */
 const free = (u, v, dy = 0, bank = null) => ({ u, v, dy, bank }); // `bank` : dévers lu sur la photo, en degrés, positif vers la gauche du sens de marche
 const COURSE = [
-  { P: liftEnd.P, n: liftEnd.n }, { P: liftEnd.P.clone().addScaledVector(liftEnd.t, 14), n: liftEnd.n },
+  { P: liftEnd.P, n: liftEnd.n }, { P: liftEnd.P.clone().addScaledVector(liftEnd.t, 14 - 5.2), n: liftEnd.n }, // 5,2 mm : le bout du lift du modèle est plus long que celui du premier relevé, la voie part du même point
   free(700, 296, 0, 3), free(611, 346, 0, 10), free(513, 397, 0, 20),
   { ...KNOTS.backLeft, bank: 28 }, // le dévers se lit à l'écart des deux rails : la tête, elle, penche davantage
   free(378, 500, 0, 42), free(325, 552, 0, 58), free(305, 602, 0, 66), free(308, 645, 0, 66), free(325, 675, 0, 58),
@@ -450,7 +565,6 @@ COURSE.forEach((k, i) => {
   k.n = up.multiplyScalar(Math.cos(rad(k.bank))).addScaledVector(left, Math.sin(rad(k.bank))).normalize();
 });
 const PATH = []; // { P, t, n } tous les STEP mm
-const STEP = 2;
 {
   // Les normales manquantes : interpolées entre les voisines connues, le long de la voie.
   const acc = [0];
@@ -489,44 +603,88 @@ const STEP = 2;
   };
   smooth('P', 8, 3);
   smooth('n', 16, 3);
-  PATH.forEach((q, i) => {
+  const frame = () => PATH.forEach((q, i) => {
     const a = PATH[Math.max(0, i - 1)].P, b = PATH[Math.min(PATH.length - 1, i + 1)].P;
     q.t = b.clone().sub(a).normalize();
     q.n = q.n.clone().addScaledVector(q.t, -q.n.dot(q.t)).normalize();
   });
-  // La position de chaque tête le long de la voie.
-  for (const [name, k] of Object.entries(KNOTS)) {
-    let best = 0;
-    PATH.forEach((q, i) => { if (q.P.distanceTo(k.P) < PATH[best].P.distanceTo(k.P)) best = i; });
-    k.index = best;
+  frame();
+  /* La voie passe exactement sur chaque tête. Une tête pivote autour du boulon de son articulation : son clip décrit une
+     sphère autour de ce boulon, et l'axe de la tête est perpendiculaire à la voie. Pour chaque tête, on prend le point
+     de la voie qui demande le plus petit déplacement, surtout tel qu'on le voit sur la photo (la photo ne dit rien de
+     la profondeur : un déplacement le long de sa visée compte moitié moins). Le déplacement de chaque tête est ensuite
+     réparti en douceur jusqu'aux têtes voisines, au bout du lift et à l'entrée du bloc, qui ne bougent pas : la voie
+     garde son allure, sans bosse, et sa direction sur chaque tête ne change pas. Le dévers suit l'axe des têtes. */
+  const DEEP = 0.5; // ce que pèse un millimètre le long de la visée, contre un millimètre en travers
+  const report = {};
+  // Les boulons et les portées sont ceux des supports tels qu'ils sont montés (cotes du modèle), non ceux du premier relevé.
+  stack(FITTED);
+  SURVEYING = false;
+  dry();
+  const names = Object.keys(KNOTS);
+  for (const name of names) {
+    const k = KNOTS[name], was = SURVEYED[name].P;
+    let near = 0;
+    PATH.forEach((q, i) => { if (q.P.distanceTo(was) < PATH[near].P.distanceTo(was)) near = i; });
+    k.near = near;
   }
-}
-const TRACK_LENGTH = (PATH.length - 1) * STEP;
-
-/* Le tour complet des rails passe aussi sur le bloc et sur le lift. */
-const LIFTPATH = [];
-{
-  const push = (P, n) => LIFTPATH.push({ P, n });
-  for (let x = UNIT.entryX; x < LIFT_START - 0.01; x += STEP) push(V(x, UNIT.railY, 0), Y.clone());
-  for (const piece of LIFT) {
-    const sw = piece.sweep, len = sw.bend ? rad(Math.abs(sw.bend)) * sw.radius : sw.length, n = Math.max(1, Math.round(len / STEP));
-    for (let i = 0; i < n; i++) {
-      const k = i / n;
-      const local = !i ? M4() : sw.bend ? sweepOut({ bend: sw.bend * k, radius: sw.radius }) : M4().makeTranslation(sw.length * k, 0, 0);
-      const m = piece.m.clone().multiply(local);
-      push(V().setFromMatrixPosition(m), V(0, 1, 0).transformDirection(m));
+  /** Où la tête `k` porte la voie si elle la prend au point `q` : l'axe de la tête, perpendiculaire à la voie, et le déplacement. */
+  const seat = (k, q) => {
+    const d = q.P.clone().sub(k.pivot);
+    const a = d.addScaledVector(q.t, -d.dot(q.t)).normalize();
+    return { a, move: k.pivot.clone().addScaledVector(a, k.R).sub(q.P) };
+  };
+  names.forEach((name, order) => {
+    const k = KNOTS[name];
+    const before = order ? KNOTS[names[order - 1]].near : 0, after = order < names.length - 1 ? KNOTS[names[order + 1]].near : PATH.length - 1;
+    let best = null;
+    for (let i = Math.max(before + 26, k.near - 30); i <= Math.min(after - 26, k.near + 30); i++) {
+      const q = PATH[i], view = q.P.clone().sub(EYE).normalize();
+      const { a, move } = seat(k, q), deep = move.dot(view);
+      const cost = move.lengthSq() - (1 - DEEP) * deep * deep;
+      if (!best || cost < best.cost) best = { cost, i, move, deep, bank: deg(a.angleTo(q.n)) };
     }
+    k.index = best.i;
+    report[name] = `déplacée de ${Math.sqrt(best.move.lengthSq() - best.deep ** 2).toFixed(1)} mm en travers de la visée de la photo et de ${Math.abs(best.deep).toFixed(1)} mm le long, dévers retouché de ${best.bank.toFixed(1)}°`;
+  });
+  const ease = (u) => u * u * u * (u * (u * 6 - 15) + 10);
+  for (let pass = 0; pass < 6; pass++) {
+    const anchors = [{ i: 0, shift: V(), turn: V() }];
+    for (const name of names) {
+      const k = KNOTS[name], q = PATH[k.index], { a, move } = seat(k, q);
+      k.aim = a;
+      anchors.push({ i: k.index, shift: move, turn: a.clone().sub(q.n) });
+    }
+    anchors.push({ i: PATH.length - 1, shift: V(), turn: V() });
+    for (let s = 0; s < anchors.length - 1; s++) {
+      const A = anchors[s], B = anchors[s + 1];
+      for (let i = A.i + (s ? 1 : 0); i <= B.i; i++) {
+        const w = ease((i - A.i) / (B.i - A.i)), o = PATH[i];
+        o.P = o.P.clone().add(A.shift.clone().lerp(B.shift, w));
+        o.n = o.n.clone().add(A.turn.clone().lerp(B.turn, w)).normalize();
+      }
+    }
+    frame();
   }
-  push(liftEnd.P.clone(), liftEnd.n.clone());
+  for (const name of names) {
+    const k = KNOTS[name], q = PATH[k.index], a = q.P.clone().sub(k.pivot).normalize();
+    AIM[name] = { a: k.aim, t: q.t.clone(), index: k.index };
+    console.log(`voie sur la tête ${name.padEnd(10)} ${report[name]} ; reste ${Math.abs(q.P.distanceTo(k.pivot) - k.R).toFixed(3)} mm, ${deg(Math.abs(Math.asin(q.t.dot(k.aim)))).toFixed(2)}° et ${deg(a.angleTo(k.aim)).toFixed(2)}°`);
+  }
 }
+/* Seconde passe : chaque support remonté en visant la voie. */
+supports();
+for (const [name, text] of Object.entries(BRACE)) console.log(`jambe de force ${name} : ${text}`);
+const TRACK_LENGTH = (PATH.length - 1) * STEP;
 
 /* Chapitre 4 : un clip sur chaque tête, puis la spine. Chapitre 5 : les traverses. Chapitre 6 : les deux rails. */
 tag = 'mounts';
 const mountAt = new Set();
-for (const k of Object.values(KNOTS)) {
-  const q = PATH[k.index];
-  add('tie-mount', onTrack(q.P, q.t, q.n));
-  mountAt.add(k.index);
+for (const [name, k] of Object.entries(KNOTS)) {
+  k.clip = add('tie-mount', mate('tie-mount', 'foot', k.head, 'face'));
+  joint('clip sur tête', k.clip, 'foot', k.head, 'face');
+  joint('spine dans le clip', k.clip, 'spine', null, 'spine');
+  mountAt.add(AIM[name].index);
 }
 tag = 'spine';
 add('spine', M4(), { part: 'legacy-rails-spine', label: 'Spine' });
@@ -548,12 +706,112 @@ tag = 'screws';
 {
   const screws = [];
   const seams = [M4().makeTranslation(LIFT_START, UNIT.railY, 0), ...LIFT.slice(0, -1).map((p) => p.out)];
-  for (const m of seams) for (const side of [-1, 1]) for (const dx of [-3.2, 3.2]) {
-    const p = V(dx, -7.5, side * (LIFTDRAW.width / 2)).applyMatrix4(m);
-    const outward = V(0, 0, side).transformDirection(m);
-    screws.push(along(p, outward.clone().negate()));
-  }
+  // Deux vis par flanc à chaque raccord, dans la patte du segment d'avant : l'une le tient, l'autre prend le segment suivant.
+  seams.forEach((m, i) => {
+    // Au premier raccord, les pattes sont celles du bloc : deux vis l'une au-dessus de l'autre, comme sur la photo.
+    const spots = i ? LAP.screws.map((dx) => [dx, LAP.y, LAP.z]) : UNIT_LAP.screws.map((dy) => [UNIT_LAP.screwX, dy, UNIT_LAP.z1]);
+    for (const side of [-1, 1]) for (const [dx, dy, z] of spots) {
+      const p = V(dx, dy, side * z).applyMatrix4(m);
+      screws.push(along(p, V(0, 0, side).transformDirection(m)));
+    }
+  });
   add('screw-m2x4', M4(), { instances: screws, qty: screws.length });
+}
+
+/* Chapitre 7 : la chaîne. Le brin du haut court dans le canal du lift, à 3,4 mm sous l'axe des rails, du pignon du bloc
+   jusqu'au bout de la crête ; elle y fait demi-tour et revient par le dessous, à 13,9 mm. Un maillon à crochet, puis
+   quatre plats, au pas de 5,9 mm. La liste du kit (data/sets/chain.json) donne le nombre de maillons du sachet. */
+tag = 'chain';
+const CHAIN = { pitch: 5.9, up: -3.4, down: -13.9 };
+{
+  const run = LIFTPATH.filter((q) => q.P.x >= UNIT.sprocketX - 1e-6).map((q) => ({ P: q.P, n: q.n })).slice(0, -3);
+  run.forEach((q, i) => {
+    const a = run[Math.max(0, i - 1)].P, b = run[Math.min(run.length - 1, i + 1)].P;
+    q.t = b.clone().sub(a).normalize();
+    q.s = i ? run[i - 1].s + q.P.distanceTo(run[i - 1].P) : 0;
+  });
+  const length = run[run.length - 1].s, radius = (CHAIN.up - CHAIN.down) / 2, turn = Math.PI * radius, mid = (CHAIN.up + CHAIN.down) / 2;
+  CHAIN.loop = 2 * length + 2 * turn;
+  const where = (d) => {
+    let k = run.findIndex((q) => q.s >= d);
+    if (k <= 0) k = 1;
+    const a = run[k - 1], b = run[k], u = (d - a.s) / (b.s - a.s || 1);
+    return { P: a.P.clone().lerp(b.P, u), t: a.t.clone().lerp(b.t, u).normalize(), n: a.n.clone().lerp(b.n, u).normalize() };
+  };
+  const place = (d) => { // d : distance le long de la boucle, depuis le pignon, par le brin du haut
+    if (d < length) { const q = where(d); return onTrack(q.P.clone().addScaledVector(q.n, CHAIN.up), q.t, q.n); }
+    if (d < length + turn) {
+      const q = where(length), a = (d - length) / radius, c = Math.cos(a), sn = Math.sin(a);
+      return onTrack(q.P.clone().addScaledVector(q.n, mid + radius * c).addScaledVector(q.t, radius * sn), q.t.clone().multiplyScalar(c).addScaledVector(q.n, -sn), q.n.clone().multiplyScalar(c).addScaledVector(q.t, sn));
+    }
+    if (d < 2 * length + turn) { const q = where(2 * length + turn - d); return onTrack(q.P.clone().addScaledVector(q.n, CHAIN.down), q.t.clone().negate(), q.n.clone().negate()); }
+    const q = where(0), a = (d - 2 * length - turn) / radius, c = Math.cos(a), sn = Math.sin(a);
+    return onTrack(q.P.clone().addScaledVector(q.n, mid - radius * c).addScaledVector(q.t, -radius * sn), q.t.clone().multiplyScalar(-c).addScaledVector(q.n, sn), q.n.clone().multiplyScalar(-c).addScaledVector(q.t, -sn));
+  };
+  const links = { hook: [], flat: [] };
+  CHAIN.links = Math.round(CHAIN.loop / CHAIN.pitch);
+  for (let i = 0; i < CHAIN.links; i++) (i % 5 === 0 ? links.hook : links.flat).push(place((i * CHAIN.loop) / CHAIN.links));
+  const listed = JSON.parse(fs.readFileSync(path.join(here, '../sets/chain.json'), 'utf8')).lite;
+  const qty = (label) => listed.find((l) => l.label === label).qty;
+  add('chain-link-dog', M4(), { instances: links.hook, label: 'Chain-Link with Hook', qty: qty('Chain-Link with Hook') });
+  add('chain-link', M4(), { instances: links.flat, label: 'Chain-Link Flat', qty: qty('Chain-Link Flat') });
+  console.log(`chaîne : boucle de ${CHAIN.loop.toFixed(1)} mm, ${CHAIN.links} maillons dessinés (${links.hook.length} à crochet, ${links.flat.length} plats) ; la liste du kit en compte ${qty('Chain-Link with Hook') + qty('Chain-Link Flat')}`);
+}
+
+/* ---------- Contrôle des emboîtements ----------
+   Chaque emboîtement noté pendant le montage est mesuré sur les pièces telles qu'elles sont posées : l'écart entre les
+   deux accroches (en millimètres) et le désaxage (en degrés). Au-delà de 0,3 mm ou de 2°, le script s'arrête. */
+{
+  const world = (piece, id) => {
+    if (id === 'axis') return piece.m.clone();
+    const m = piece.m.clone().multiply(snapOf(piece.model, id));
+    const tubeLetter = piece.model.match(/^support-([a-e])$/);
+    if (tubeLetter && id === 'end_b') m.setPosition(V().setFromMatrixPosition(piece.m).addScaledVector(V(0, 1, 0).transformDirection(piece.m), LENGTH[tubeLetter[1]]));
+    return m;
+  };
+  const worst = new Map();
+  let failed = 0;
+  for (const j of JOINTS) {
+    const mA = world(j.A, j.a), pA = V().setFromMatrixPosition(mA), yA = V(0, 1, 0).transformDirection(mA);
+    let gap, angle;
+    const fold = (x) => Math.min(x, 180 - x);
+    if (j.b === 'spine' || j.b === 'belly') {
+      const line = j.b === 'spine' ? PATH : LIFTPATH, off = j.b === 'spine' ? -10.8 : -BELLY;
+      let best = null;
+      line.forEach((q, i) => {
+        const t = line[Math.min(line.length - 1, i + 1)].P.clone().sub(line[Math.max(0, i - 1)].P).normalize();
+        const n = q.n.clone().addScaledVector(t, -q.n.dot(t)).normalize();
+        const d = pA.clone().sub(q.P.clone().addScaledVector(n, off));
+        const along = d.dot(t);
+        if (!best || Math.abs(along) < best.along) best = { along: Math.abs(along), gap: d.addScaledVector(t, -along).length(), t, n };
+      });
+      gap = best.gap;
+      angle = j.b === 'spine' ? fold(deg(yA.angleTo(best.t))) : deg(yA.angleTo(best.n));
+    } else {
+      const mB = world(j.B, j.b), pB = V().setFromMatrixPosition(mB), yB = V(0, 1, 0).transformDirection(mB);
+      if (j.b === 'axis') {
+        const d = pA.clone().sub(pB);
+        gap = d.addScaledVector(yB, -d.dot(yB)).length();
+        angle = fold(deg(yA.angleTo(yB)));
+      } else {
+        gap = pA.distanceTo(pB.clone().addScaledVector(yB, j.depth));
+        angle = j.hinge ? fold(deg(yA.angleTo(yB))) : deg(yA.angleTo(yB.clone().negate()));
+      }
+    }
+    const w = worst.get(j.kind) || { n: 0, gap: 0, angle: 0 };
+    worst.set(j.kind, { n: w.n + 1, gap: Math.max(w.gap, gap), angle: Math.max(w.angle, angle) });
+    if (gap > 0.3 || angle > 2) failed++;
+  }
+  let top = { gap: 0, angle: 0 };
+  for (const [kind, w] of worst) {
+    console.log(`  ${String(w.n).padStart(3)} × ${kind.padEnd(28)} écart ${w.gap.toFixed(3)} mm, désaxage ${w.angle.toFixed(2)}°`);
+    top = { gap: Math.max(top.gap, w.gap), angle: Math.max(top.angle, w.angle) };
+  }
+  console.log(`emboîtements : ${JOINTS.length} contrôlés, pire écart ${top.gap.toFixed(3)} mm, pire désaxage ${top.angle.toFixed(2)}°`);
+  if (failed) {
+    console.error(`${failed} emboîtement(s) hors tolérance (0,3 mm, 2°)`);
+    if (!process.argv.includes('--loose')) process.exit(1);
+  }
 }
 
 /* ---------- Écriture ---------- */
@@ -567,7 +825,7 @@ const pq = (m) => {
 };
 
 /* Les étapes du manuel, et les étiquettes des pièces que chacune pose. */
-const CHAPTER = (t) => (/^(base|unit|feet|fund)$/.test(t) ? 1 : /^(lift|trestle|screws)$/.test(t) ? 2 : /^sup:/.test(t) ? 3 : /^(mounts|spine)$/.test(t) ? 4 : t === 'ties' ? 5 : 6);
+const CHAPTER = (t) => (/^(base|unit|feet|fund)$/.test(t) ? 1 : /^(lift|trestle|screws)$/.test(t) ? 2 : /^sup:/.test(t) ? 3 : /^(mounts|spine)$/.test(t) ? 4 : t === 'ties' ? 5 : t === 'chain' ? 7 : 6);
 
 /* Les planches. `tags` : les étiquettes des pièces que la planche pose. `also` : un gros plan sur les pièces d'une planche
    précédente, qui restent en noir. Seules la première et la dernière montrent le circuit entier. */
@@ -588,8 +846,9 @@ const PLATES = [
   { n: 14, step: 5, also: [13], camera: [-390, 210, -330], target: [-150, 55, -120], fov: 26 },
   { n: 15, step: 6, tags: ['rails'], camera: [-150, 260, -400], target: [140, 95, -40], fov: 28 },
   { n: 16, step: 6, also: [15], camera: [-330, 150, -250], target: [-95, 40, -40], fov: 26 },
-  { n: 17, final: true, camera: [-330, 250, -520], target: [60, 62, -70], fov: 30 },
-  { n: 18, final: true, camera: [-20, 215, -215], target: [128, 108, 0], fov: 26 },
+  { n: 17, step: 7, tags: ['chain'], camera: [-175, 215, -250], target: [10, 62, 0], fov: 26 },
+  { n: 18, final: true, camera: [-330, 250, -520], target: [60, 62, -70], fov: 30 },
+  { n: 19, final: true, camera: [-20, 215, -215], target: [128, 108, 0], fov: 26 },
 ];
 /*__/PLATES__*/
 for (const piece of pieces) {
@@ -606,13 +865,22 @@ const line = (piece) => {
   if (piece.qty) out.qty = piece.qty;
   if (piece.sy) out.sy = r5(piece.sy);
   if (piece.length) out.length = piece.length;
-  if (piece.sweep) out.sweep = piece.sweep;
+  if (piece.bend) out.bend = piece.bend;
   if (piece.instances) out.instances = piece.instances.map(pq);
   else if (!['spine', 'rail'].includes(piece.model)) out.at = pq(piece.m);
   return out;
 };
 const sample = (q) => [r2(q.P.x), r2(q.P.y), r2(q.P.z), r5(q.n.x), r5(q.n.y), r5(q.n.z)];
-const UNITDRAW = { ...UNIT, base: { inset: 14, half: 20, height: 8.5 }, body: { x0: -128, x1: -14, half: 15, height: 24, dome: 30 }, wheel: { x: -62, y: 22, z: 14.5, radius: 17, teeth: 40, depth: 3.5, handle: 15, crank: [-9, -9] }, pinion: { x: -40, y: 37, radius: 6, teeth: 12, depth: 5 } };
+const UNITDRAW = {
+  ...UNIT,
+  base: { inset: 5, half: 15, ledge: 1.6, step: 3.6, height: 7 }, // le socle, en deux gradins
+  body: { x0: -121, x1: -27, half: 12.5, height: 28.5 },
+  tower: { x: -40, radius: 13.4, height: 30.2 }, // la tour ronde sous le premier segment du lift
+  screw: { x: -100, z: -7 },
+  lap: { x0: LIFT_START + UNIT_LAP.x0, x1: LIFT_START + UNIT_LAP.x1, y0: UNIT_LAP.y0, y1: UNIT_LAP.y1, z0: UNIT_LAP.z0, z1: UNIT_LAP.z1 }, // les pattes qui prennent le lift
+  wheel: { x: -62, y: 23.5, z: 13.9, radius: 17, teeth: 40, depth: 3.5, handle: 15, crank: [-9, -9] },
+  pinion: { x: UNIT.sprocketX, y: UNIT.railY - 8.65, radius: 6, teeth: 12, depth: 5 }, // sur l'axe du pignon de la chaîne
+};
 const DEBUG = { points: {} };
 platforms.forEach((p, i) => {
   DEBUG.points[`p${i}.j0`] = V().setFromMatrixPosition(p.m).add(V(0, 10, 0)).toArray();
@@ -652,6 +920,7 @@ export function __assemble(three) {
       byKey.get(k).instances.push(pq(frame.clone().multiply(part.m)));
     }
   }
+  made.tones.blanc.color = '#ece8df'; // les caisses de la photo de la page 4 sont plus blanches que la matière de la page du train
   return { model: '/models/train-pieces.bin', detail: 'leger', tones: made.tones, parts: [...byKey.values()] };
 }
 
@@ -661,13 +930,13 @@ const scene = {
   model: '/models/legacy-kit.glb',
   unit: UNITDRAW,
   train: await trainOnLift(104),
-  lift: LIFTDRAW,
   plates: PLATES.map(({ tags, ...rest }) => rest),
   track: {
     gauge: 18, railRadius: 1.7, spineOffset: -10.8, spineRadius: 2,
     path: PATH.map(sample), lift: LIFTPATH.map(sample), length: Math.round(TRACK_LENGTH), liftLength: Math.round((LIFTPATH.length - 1) * STEP),
   },
-  steps: [1, 2, 3, 4, 5, 6].map((n) => ({ n, parts: pieces.filter((p) => p.chapter === n).map(line) })),
+  chain: { pitch: CHAIN.pitch, loop: Math.round(CHAIN.loop * 10) / 10, links: CHAIN.links },
+  steps: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ n, parts: pieces.filter((p) => p.chapter === n).map(line) })),
   overview: [],
 };
 fs.writeFileSync(path.join(here, 'lite.json'), `${JSON.stringify(scene)}\n`);

@@ -12,7 +12,7 @@
      "units": "mm",                        repère : +Y vers le haut, +X dans le sens de marche sur le lift
      "model": "/models/legacy-kit.glb",    les pièces : un nœud par pièce, à l'origine, en mètres
      "unit": { … },                        les cotes du bloc à manivelle, dessiné par crankUnit()
-     "lift": { "width", "wall", "top", "floor", "depth" },   la section de la poutre du lift, dessinée par liftBeam()
+     "chain": { "pitch", "loop", "links" },   la boucle de chaîne telle qu'elle est dessinée
      "train": { "model": "/models/train-pieces.bin", "detail": "leger", "tones": { nom: { color, roughness, metal } },
                 "parts": [ { "key", "tone", "instances": [ [x, y, z, qx, qy, qz, qw], … ] } ] },
                                            le train de la page du train, posé sur le lift ; visible sur les vues "final"
@@ -32,12 +32,11 @@
 
    PIÈCE :
      "model"      nom du nœud dans le fichier .glb, ou une des formes dessinées ici : "crank-unit" (le bloc du lift à
-                  manivelle, absent du modèle), "spine", "rail" (tubes tirés le long du tracé), ou un segment du lift
-                  quand la ligne porte "sweep"
+                  manivelle, absent du modèle), "spine", "rail" (tubes tirés le long du tracé)
      "plate"      numéro de la planche où la pièce est posée : noire sur cette planche, grise sur les suivantes
      "at"         [x, y, z, qx, qy, qz, qw] : position et rotation de la pièce
      "instances"  à la place de "at", pour une pièce répétée (traverses, vis) : une liste de positions
-     "sweep"      segment du lift : { "length" } ou { "bend" (degrés), "radius" }
+     "bend"       segment cintré du lift : { "from": [angle, rayon] du modèle, "to": [angle, rayon] voulus, "ends": longueur gardée à chaque bout } (voir rebend)
      "sy"         étirement le long de l'axe de la pièce : les tubes du modèle prennent leur longueur réelle
      "length"     longueur d'un support, en millimètres : sa lettre est écrite à mi-longueur
      "part"       identifiant de la fiche du catalogue (data/catalogue.json) ; absent si la pièce n'est pas comptée
@@ -133,7 +132,7 @@ function trainPieces(url, detail, THREE) {
 
 /* ---------- Couleurs : celles des planches du manuel ---------- */
 
-const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4 };
+const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4, chain: 0xd3d5da };
 
 function backdrop(THREE) {
   const c = document.createElement('canvas');
@@ -176,15 +175,17 @@ function offset(THREE, path, side, down, closed) {
 const thin = (path) => path.filter((q, i) => i % 2 === 0 || i === path.length - 1);
 
 /**
- * Le bloc du lift à manivelle. Le modèle ne contient que le bloc motorisé : celui-ci est dessiné d'après les planches 4
- * et 5 du manuel du Starter Kit Lite, aux cotes de `unit` (data/scenes/lite.json). Repère : l'origine est l'articulation
- * avant du bloc, +X vers le lift, la manivelle du côté +Z.
+ * Le bloc du lift à manivelle. Le modèle ne contient que le bloc motorisé : celui-ci est dessiné d'après les photos des
+ * pages 4 et 5 du manuel du Starter Kit Lite, aux cotes de `unit` (data/scenes/lite.json). Repère : l'origine est
+ * l'articulation avant du bloc, +X vers le lift, la manivelle du côté +Z.
  *
- * De bas en haut : un socle allongé aux bouts arrondis, terminé par un œil à chaque bout pour les plateformes ; un corps
- * plus étroit, aux bouts arrondis ; le berceau qui porte la voie, avec ses deux flasques ajourés ; sur le flanc, la
- * grande roue dentée grise et sa poignée, qui entraîne le petit pignon de l'axe de la chaîne.
+ * De bas en haut : un socle étroit en deux gradins, aux bouts arrondis, terminé par un œil à chaque bout pour les
+ * plateformes ; un corps aux bouts arrondis, avec une vis sur le dessus ; du côté du lift, une tour ronde sous le
+ * premier segment ; le berceau de la voie, deux flasques en treillis, où entre la spine ; sur le flanc, la grande roue
+ * dentée grise dans son carter noir, sa poignée conique, et le petit pignon noir de l'axe de la chaîne. Aucune pièce ne
+ * partage une face avec une autre ni avec le lift : deux faces confondues scintillent à l'écran.
  */
-function crankUnit(THREE, unit, metal) {
+function crankUnit(THREE, unit) {
   const group = new THREE.Group();
   const L = unit.length;
   const stadium = (x0, x1, half) => {
@@ -197,7 +198,7 @@ function crankUnit(THREE, unit, metal) {
     return shape;
   };
   const slab = (shape, y0, y1, bevel = 1) => {
-    const g = new THREE.ExtrudeGeometry(shape, { depth: y1 - y0 - 2 * bevel, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 20 });
+    const g = new THREE.ExtrudeGeometry(shape, { depth: y1 - y0 - 2 * bevel, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 24 });
     g.rotateX(-Math.PI / 2); // l'épaisseur vers le haut
     g.translate(0, y0 + bevel, 0);
     return new THREE.Mesh(g);
@@ -207,60 +208,74 @@ function crankUnit(THREE, unit, metal) {
     m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
     return m;
   };
-  const drum = (x, y, z, radius, depth, segments = 28) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, depth, segments));
+  const drum = (x, y, z0, z1, radius, segments = 32) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, z1 - z0, segments));
     m.rotation.x = Math.PI / 2;
-    m.position.set(x, y, z);
+    m.position.set(x, y, (z0 + z1) / 2);
     return m;
   };
-  const disc = (x, radius, y0, y1) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, y1 - y0, 28));
-    m.position.set(x, (y0 + y1) / 2, 0);
+  const post = (x, z, radius, y0, y1, top = radius) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(top, radius, y1 - y0, 40));
+    m.position.set(x, (y0 + y1) / 2, z);
     return m;
   };
-  // Le socle : il dépasse le corps aux deux bouts et se termine par l'œil d'une plateforme.
+  const metal = (...nodes) => {
+    for (const node of nodes) {
+      node.traverse((n) => { if (n.isMesh) n.userData.tone = 'metal'; });
+      group.add(node);
+    }
+  };
+
+  // Le socle : deux gradins, et à chaque bout une patte vers l'articulation de la plateforme voisine.
   const b = unit.base;
-  group.add(slab(stadium(-L + b.inset, -b.inset, b.half), 0, b.height));
-  for (const x of [0, -L]) {
-    group.add(disc(x, 11.5, 0, b.height + 1.2));
-    group.add(disc(x, 7.5, 0, b.height + 2.2));
-    const neck = box(Math.min(x, x + (x ? b.inset + b.half : -b.inset - b.half)), Math.max(x, x + (x ? b.inset + b.half : -b.inset - b.half)), 0, b.height - 1, -8, 8);
-    group.add(neck);
-  }
-  // Le corps : une coque basse, puis le dôme rond qui porte l'axe de la roue.
+  group.add(slab(stadium(-L + b.inset, -b.inset, b.half), 0, b.step, 0.6));
+  group.add(slab(stadium(-L + b.inset + b.ledge, -b.inset - b.ledge, b.half - b.ledge), b.step - 0.8, b.height, 0.8));
+  for (const end of [0, -L]) group.add(post(end, 0, 6.4, 0.15, b.step + 5.2));
+
+  // Le corps, et la tour ronde du côté du lift.
   const c = unit.body;
-  group.add(slab(stadium(c.x0, c.x1, c.half), b.height, c.height, 2.2));
-  const dome = new THREE.Mesh(new THREE.CylinderGeometry(c.half - 1, c.half + 1.5, c.dome - c.height + 4, 32));
-  dome.position.set(unit.wheel.x, (c.height + c.dome) / 2 - 2, 0);
-  group.add(dome);
-  // Le berceau de la voie : deux flasques de part et d'autre de la chaîne, du dôme jusqu'à la sortie vers le lift.
+  group.add(slab(stadium(c.x0, c.x1, c.half), b.height - 0.8, c.height, 2));
+  const t = unit.tower;
+  group.add(post(t.x, 0, t.radius, b.height - 0.6, t.height - 1.3));
+  group.add(post(t.x, 0, t.radius - 1.3, t.height - 1.7, t.height, t.radius - 2.5));
+  metal(post(unit.screw.x, unit.screw.z, 1.7, c.height - 0.3, c.height + 1.1));
+
+  // Le berceau de la voie : deux flasques en treillis posés sur le corps, de l'entrée de la voie jusqu'au lift.
   const r = unit.railY;
+  const top = r - 1.9;
+  const foot = c.height - 0.7;
   const cheek = (z) => {
     const shape = new THREE.Shape();
-    shape.moveTo(unit.entryX, r - 16);
-    shape.lineTo(unit.exitX, r - 19);
-    shape.lineTo(unit.exitX, r - 1.5);
-    shape.lineTo(unit.entryX, r - 1.5);
+    shape.moveTo(unit.entryX, foot);
+    shape.lineTo(unit.exitX, foot);
+    shape.lineTo(unit.exitX, top);
+    shape.lineTo(unit.entryX, top);
     shape.closePath();
-    const holes = Math.max(2, Math.round((unit.exitX - unit.entryX) / 22));
-    for (let i = 0; i < holes; i++) {
-      const x = unit.entryX + ((i + 0.5) * (unit.exitX - unit.entryX)) / holes;
+    const bays = Math.max(2, Math.round((unit.exitX - unit.entryX) / 13));
+    const w = (unit.exitX - unit.entryX) / bays;
+    for (let i = 0; i < bays; i++) {
+      const x = unit.entryX + i * w;
+      const up = i % 2 === 0;
       const hole = new THREE.Path();
-      hole.moveTo(x - 6, r - 12.5);
-      hole.lineTo(x + 6, r - 12.5);
-      hole.lineTo(x + 3, r - 5.5);
-      hole.lineTo(x - 5, r - 5.5);
+      // un triangle par travée, tête en haut puis tête en bas : les montants dessinent un treillis
+      hole.moveTo(x + 2.2, up ? foot + 2.6 : top - 2.6);
+      hole.lineTo(x + w - 2.2, up ? foot + 2.6 : top - 2.6);
+      hole.lineTo(x + (up ? w - 2.2 : 2.2), up ? top - 2.6 : foot + 2.6);
       hole.closePath();
       shape.holes.push(hole);
     }
-    const g = new THREE.ExtrudeGeometry(shape, { depth: 2.2, bevelEnabled: false });
-    g.translate(0, 0, z - 1.1);
+    const g = new THREE.ExtrudeGeometry(shape, { depth: 2, bevelEnabled: false });
+    g.translate(0, 0, z - 1);
     return new THREE.Mesh(g);
   };
-  group.add(cheek(-8.8), cheek(8.8));
-  group.add(box(unit.entryX + 4, unit.exitX - 2, r - 19, r - 14, -8.8, 8.8)); // le fond du canal de la chaîne
-  group.add(box(unit.wheel.x - 16, unit.wheel.x + 24, c.height - 1, r - 15, -7.5, 7.5)); // la colonne entre le corps et le berceau
-  // La manivelle, du côté +Z : le petit pignon sur l'axe de la chaîne, la grande roue en dessous, la poignée sur la roue.
+  group.add(cheek(-8.7), cheek(8.7));
+  // Les deux pattes qui prennent le premier segment du lift entre elles ; les vis du raccord s'y vissent.
+  const l = unit.lap;
+  for (const side of [-1, 1]) group.add(box(l.x0, l.x1, r + l.y0, r + l.y1, Math.min(side * l.z0, side * l.z1), Math.max(side * l.z0, side * l.z1)));
+  // Le manchon où entre la spine, à l'entrée de la voie.
+  group.add(box(unit.entryX - 1.6, unit.entryX + 7, r - 15.2, r - 6.4, -7.5, 7.5));
+
+  // La manivelle, du côté +Z : le carter noir, la grande roue grise et sa vis, la poignée, puis le petit pignon.
   const gear = (radius, teeth, depth, tooth) => {
     const shape = new THREE.Shape();
     for (let i = 0; i < teeth * 4; i++) {
@@ -271,58 +286,58 @@ function crankUnit(THREE, unit, metal) {
     return new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
   };
   const w = unit.wheel;
-  const grey = new THREE.Group();
-  const wheel = new THREE.Mesh(gear(w.radius, w.teeth, w.depth, 1.5));
+  group.add(drum(w.x, w.y, c.half - 1.5, w.z - 0.4, w.radius + 1.3, 48));
+  const wheel = new THREE.Mesh(gear(w.radius, w.teeth, w.depth, 1.4));
   wheel.position.set(w.x, w.y, w.z);
-  grey.add(wheel);
-  grey.add(drum(w.x, w.y, w.z + w.depth + 0.6, w.radius - 3.2, 1.2, 40));
-  grey.add(drum(w.x, w.y, w.z + w.depth + 2, 2.6, 3, 16)); // la vis de l'axe
-  const handle = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 3.6, w.handle, 18));
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 3.7, w.handle, 20));
   handle.rotation.x = Math.PI / 2;
-  handle.position.set(w.x + w.crank[0], w.y + w.crank[1], w.z + w.depth + w.handle / 2);
-  grey.add(handle);
-  grey.traverse((node) => { if (node.isMesh) node.userData.tone = 'metal'; });
-  group.add(grey);
+  handle.position.set(w.x + w.crank[0], w.y + w.crank[1], w.z + w.depth + 0.4 + w.handle / 2);
+  metal(wheel, drum(w.x, w.y, w.z + w.depth - 0.3, w.z + w.depth + 0.9, w.radius - 3.4, 48), drum(w.x, w.y, w.z + w.depth + 0.6, w.z + w.depth + 3.4, 2.4, 16), handle);
   const p = unit.pinion;
   const pinion = new THREE.Mesh(gear(p.radius, p.teeth, p.depth, 1.3));
-  pinion.position.set(p.x, p.y, w.z - 0.5);
+  pinion.position.set(p.x, p.y, w.z + 0.3);
   group.add(pinion);
-  group.add(drum(p.x, p.y, w.z + p.depth + 0.5, 2.2, 2, 14));
-  group.add(drum(p.x, p.y, (w.z + 8.8) / 2, 3, w.z - 8.8, 14)); // l'axe du pignon, jusqu'au berceau
-  group.add(drum(w.x, w.y, w.z / 2 + c.half / 2, 5, w.z - c.half + 2, 20)); // le palier de la grande roue
-  void metal;
+  group.add(drum(p.x, p.y, -10.4, w.z + p.depth + 1.6, 2.3, 16)); // l'axe du pignon : il traverse le berceau et porte la roue de la chaîne
+  group.add(drum(p.x, p.y, -2.1, 2.1, 3.3, 20)); // la roue de la chaîne, entre les deux flasques
   return group;
 }
 
 /**
- * Un segment du lift : une poutre en U (deux flancs et un fond, la chaîne court entre les flancs), droite ou cintrée dans
- * son plan. Le modèle 3D ne contient que des segments à 45° : le lift du Starter Kit Lite monte à 30°, ses segments
- * sont donc dessinés ici, aux cotes relevées sur la photo du manuel. Repère : l'origine est l'entrée du segment, +X dans
- * le sens de marche, +Y vers les rails. `sweep` : { length } ou { bend (degrés, positif vers le haut), radius }.
+ * Un segment cintré du lift : le maillage du modèle, enroulé sur un autre arc. Le modèle cintre ses segments à 45° ; le
+ * lift du Starter Kit Lite monte à 30°, avec des segments plus courts. Chaque point garde sa place dans la section de
+ * la poutre et sa part du parcours le long de l'arc : rainure de chaîne, nervures et pattes de vissage restent celles du
+ * modèle. `bend` : { from: [angle, rayon] du modèle, to: [angle, rayon] voulus }, angle positif quand la voie monte.
+ * Repère : l'origine est l'entrée du segment, +X dans le sens de marche, +Y vers les rails ; cotes en millimètres.
  */
-function liftBeam(THREE, sweep, lift) {
-  const group = new THREE.Group();
-  const bend = ((sweep.bend || 0) * Math.PI) / 180;
-  const s = Math.sign(bend) || 1;
-  const steps = bend ? Math.max(6, Math.ceil(Math.abs(sweep.bend) / 3)) : 1;
-  const point = (k, off) => {
-    if (!bend) return [k * sweep.length, off];
-    const a = Math.abs(bend) * k;
-    return [sweep.radius * Math.sin(a) - s * Math.sin(a) * off, s * sweep.radius * (1 - Math.cos(a)) + Math.cos(a) * off];
-  };
-  const band = (top, bottom, z0, z1) => {
-    const shape = new THREE.Shape();
-    for (let i = 0; i <= steps; i++) shape[i ? 'lineTo' : 'moveTo'](...point(i / steps, top));
-    for (let i = steps; i >= 0; i--) shape.lineTo(...point(i / steps, bottom));
-    shape.closePath();
-    const g = new THREE.ExtrudeGeometry(shape, { depth: z1 - z0, bevelEnabled: false });
-    g.translate(0, 0, z0);
-    return new THREE.Mesh(g);
-  };
-  const half = lift.width / 2;
-  group.add(band(lift.top, -lift.depth, -half, -half + lift.wall), band(lift.top, -lift.depth, half - lift.wall, half));
-  group.add(band(-lift.floor, -lift.depth, -half + lift.wall, half - lift.wall));
-  return group;
+function rebend(THREE, geometry, bend) {
+  const [a0, r0] = bend.from;
+  const [a1, r1] = bend.to;
+  const up = Math.sign(a0); // +1 : le centre de l'arc est au-dessus de la voie
+  const rad = Math.PI / 180;
+  const l0 = Math.abs(a0) * rad * r0; // longueur de l'arc du modèle
+  const l1 = Math.abs(a1) * rad * r1; // longueur de l'arc voulu
+  const ends = bend.ends || 0; // longueur gardée telle quelle à chaque bout : les pattes de raccord ne sont pas raccourcies
+  const along = (s) => (s < ends ? s : s > l0 - ends ? l1 - (l0 - s) : ends + ((s - ends) * (l1 - 2 * ends)) / (l0 - 2 * ends));
+  const p = geometry.attributes.position;
+  const n = geometry.attributes.normal;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i);
+    const y = p.getY(i);
+    const angle = Math.atan2(x, r0 - up * y); // la place du point le long de l'arc du modèle
+    const height = up * (r0 - Math.hypot(x, r0 - up * y)); // sa hauteur au-dessus de l'axe de la voie
+    const turned = along(angle * r0) / r1;
+    const reach = r1 - up * height;
+    p.setXY(i, reach * Math.sin(turned), up * (r1 - reach * Math.cos(turned)));
+    if (n) {
+      const d = up * (turned - angle);
+      const nx = n.getX(i);
+      const ny = n.getY(i);
+      n.setXY(i, nx * Math.cos(d) - ny * Math.sin(d), nx * Math.sin(d) + ny * Math.cos(d));
+    }
+  }
+  p.needsUpdate = true;
+  geometry.computeBoundingSphere();
+  return geometry;
 }
 
 /** La lettre d'un support, écrite sur le tube comme sur les planches du manuel. */
@@ -395,6 +410,7 @@ export async function view(canvas, options) {
     built: new THREE.MeshStandardMaterial({ color: INK.built, roughness: 0.8, metalness: 0 }),
     rail: new THREE.MeshStandardMaterial({ color: INK.rail, roughness: 0.45, metalness: 0 }),
     metal: new THREE.MeshStandardMaterial({ color: INK.metal, roughness: 0.4, metalness: 0.55 }),
+    chain: new THREE.MeshStandardMaterial({ color: INK.chain, roughness: 0.6, metalness: 0 }),
   };
   const checkPaint = new Map();
   const checkTone = (name) => {
@@ -413,11 +429,10 @@ export async function view(canvas, options) {
     if (!plate.final && line.plate > plate.n) continue;
     if (check && check.only && !new RegExp(check.only).test(line.model)) continue;
     const fresh = line.plate === plate.n || (plate.also || []).includes(line.plate);
-    // Sur la vue du circuit fini, tout est monté : structure noire, rails clairs, visserie grise.
-    const tone = check ? checkTone(line.model) : plate.final ? (line.model === 'rail' ? paint.rail : /^(screw|chain)/.test(line.model) ? paint.metal : paint.fresh) : fresh ? paint.fresh : paint.built;
+    // Sur la vue du circuit fini, tout est monté : structure noire, rails et chaîne clairs, visserie grise.
+    const tone = check ? checkTone(line.model) : plate.final ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : paint.fresh) : fresh ? paint.fresh : paint.built;
     let object = null;
     if (line.model === 'crank-unit') object = crankUnit(THREE, data.unit);
-    else if (line.sweep) object = liftBeam(THREE, line.sweep, data.lift);
     else if (line.model === 'spine') object = new THREE.Mesh(tube(THREE, offset(THREE, thin(data.track.path), 0, data.track.spineOffset, false), data.track.spineRadius, false));
     else if (line.model === 'rail') {
       // Les deux rails font le tour entier : sur le bloc et le lift, puis sur la voie.
@@ -442,6 +457,13 @@ export async function view(canvas, options) {
           mesh.userData.painted = true;
           object.add(mesh);
         });
+      } else if (line.bend) {
+        object = new THREE.Group();
+        proto.updateMatrixWorld(true);
+        const local = new THREE.Matrix4().makeScale(1000, 1000, 1000).multiply(new THREE.Matrix4().copy(proto.matrixWorld).invert());
+        proto.traverse((node) => {
+          if (node.isMesh) object.add(new THREE.Mesh(rebend(THREE, node.geometry.clone().applyMatrix4(local.clone().multiply(node.matrixWorld)), line.bend), node.material));
+        });
       } else {
         object = proto.clone(true);
         object.scale.set(1000, 1000 * (line.sy || 1), 1000);
@@ -461,6 +483,7 @@ export async function view(canvas, options) {
       node.castShadow = true;
       node.receiveShadow = false;
     });
+    object.name = line.model;
     world.add(object);
     // Le repère d'un support, comme sur les planches du manuel : sa lettre, à mi-longueur, sur les pièces de l'étape.
     if (!check && !plate.final && fresh && line.length && /^Support-/.test(line.label || '')) {
