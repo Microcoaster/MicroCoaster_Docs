@@ -235,7 +235,7 @@ Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rai
 
 ::scene starter 28 sans | Les deux rails posés sur tout le circuit
 
-Partez du Track-Bridge, revenez-y, et coupez là le rail à la longueur avec une lame. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
+Partez du milieu du Track-Bridge et revenez-y, puis coupez là les deux rails avec une lame : le geste est animé dans [le manuel du Legacy Kit](/legacy/manual#12-installer-les-rails). D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
 ::scene starter 29 sans | Les rails sur le Track-Bridge, de près
 

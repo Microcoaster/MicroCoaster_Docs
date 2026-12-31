@@ -235,7 +235,7 @@ Press each rail into the ends of the crossties, all the way round. Fit one rail 
 
 ::scene starter 28 sans | The two rails fitted on the whole layout
 
-Start at the Track-Bridge, come back to it, and cut the rail to length there with a blade. More useful moves are in the [Assembly tips](/legacy/tips#rails).
+Start at the middle of the Track-Bridge and come back to it, then cut both rails there with a blade: the move is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation). More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
 ::scene starter 29 sans | The rails on the Track-Bridge, close up
 

@@ -1257,7 +1257,7 @@ if (MAIN) {
     { step: 8, black: (p) => p.tag === 'spine', from: [0.75, -0.1, -0.7], at: topEnd.clone().setY(topEnd.y - 8), half: 30, pointers: [into(0, 1)] },
     { step: 8, pick: on(31), black: (p) => p.tag === 'spine', ...manual(31, mid('H5', 'H11')), apart: (p) => { const v = clip(p), d = V(...ISO).normalize(); return v && Math.abs(v.clone().normalize().dot(d)) > 0.8 ? v.multiplyScalar(0.4).add(V(0, 30, 0)) : v; /* dans l'axe du regard, la flèche ne se verrait pas */ } },
     // 9. L'ajustement de la spine
-    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, -1.5).setY(0.25).toArray(), at: brakeIn.clone().addScaledVector(heading, -8), half: 34, pointers: [into(cutIn, -1)] },
+    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, -1.5).setY(0.25).toArray(), at: brakeIn.clone().addScaledVector(heading, -8), half: 34, shown: false },
     { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, 1.5).setY(0.25).toArray(), at: brakeOut.clone().addScaledVector(heading, 8), half: 34, pointers: [into(cutOut, 1)] },
     { step: 9, black: (p) => p.tag === 'spine', from: [-0.6, 0.6, -0.75], at: lowEnd.clone().setY(lowEnd.y - 6), half: 30, pointers: [into(PATH.length - 1, -1)] },
     { step: 9, pick: on(33), black: (p) => p.tag === 'spine', ...manual(33, mid('G4')), apart: clip },
@@ -1271,7 +1271,7 @@ if (MAIN) {
     { step: 11, black: walkOf('brake'), hide: (p) => p.walk === 'brake' && p.tag === 'deck-screws', from: [0.08, 0.8, -1], at: local(B.brake, 101, 0, -8), half: 118, apart: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)) && far(inDir(p, 0, 40, 0), 0), pointers: brakeWalk.consoles.map((c) => ({ from: topOf(c, 36), to: topOf(c, 3) })) },
     // 12. Les rails : la structure en noir, les rails clairs
     { step: 12, pick: on(38), colour: true, from: [0.12, 0.72, -1] },
-    { step: 12, colour: true, from: [-0.5, 0.4, -1], at: pos(B.bridge).addScaledVector(V(1, 0, 0).transformDirection(B.bridge.m), 10), half: 20 },
+    { step: 12, colour: true, from: [-0.5, 0.4, -1], at: pos(B.bridge).addScaledVector(V(1, 0, 0).transformDirection(B.bridge.m), 10), half: 20, shown: false },
     // 13. La chaîne, puis le train
     { step: 13, pick: on(40), colour: true, from: [-1, 0.75, -0.42], at: along2[Math.round(along2.length - 1 - 45 / STEP)].P.clone(), half: 62 },
     { final: true, from: [0.62, 0.62, -0.8], at: crest, half: 56 },

@@ -235,7 +235,7 @@ Carry on with nine clips. If the spine keeps its coiled shape and pushes the cli
 
 The spine does not run through the brake run. Cut it with a blade at the beginning of the segment and push the end in. Cut too short, it can only be extended with a [glued joint](/legacy/tips#joining-two-lengths-of-spine).
 
-::scene legacy 27 sans | The cut end of the spine goes into the entry of the brake-run segment
+::assembly cut-spine | Hold the spine beside the segment, cut off what sticks out, then push the end into its slot
 
 The piece you cut off starts again from the other end of the segment.
 
@@ -313,9 +313,9 @@ Press each rail into the ends of the crossties, all the way round. Fit one rail 
 
 ::scene legacy 37 sans | The two rails fitted on the whole layout
 
-Start at the Track-Bridge, come back to it, and cut the rail to length there with a blade. More useful moves are in the [Assembly tips](/legacy/tips#rails).
+Start at the middle of the Track-Bridge and come back to it. Cut both rails there, left and right, with a blade, then clip their ends onto the piece. This is where the rails come off easily, to put the train on the track. More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
-::scene legacy 38 sans | The rails on the Track-Bridge, close up
+::assembly cut-rail | Both rails are cut at the middle of the Track-Bridge, then their ends clip onto it
 
 ## 13. Chain assembly & installation
 

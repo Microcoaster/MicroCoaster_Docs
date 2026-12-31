@@ -51,7 +51,8 @@ export function number(PLATES, pieces, fixed) {
 }
 
 /** Les vues telles que assets/js/scene.js les lit. */
-export const plates = (PLATES) => PLATES.map(({ pick, hide, from, near, at, half, unit, black, apart, seat, screws, only, pointers, signs, words, tagUp, ...rest }) => ({ ...rest, ...(only ? { only: true } : {}), ...(pointers ? { pointers: pointers.map((a) => [a.from, a.to].map((P) => P.toArray().map(r2))) } : {}), ...(signs ? { signs: signs.map((s) => ({ ...s, at: s.at.toArray().map(r2) })) } : {}), ...(words ? { tags: (rest.tags || []).concat(words.map((w) => ({ size: 1.6, ...w, at: w.at.toArray().map(r2) }))) } : {}) }));
+/** `shown: false` : la vue garde son numéro, mais une boucle ::assembly la remplace sur la page. */
+export const plates = (PLATES) => PLATES.filter((def) => def.shown !== false).map(({ pick, hide, from, near, at, half, unit, black, apart, seat, screws, only, pointers, signs, words, tagUp, ...rest }) => ({ ...rest, ...(only ? { only: true } : {}), ...(pointers ? { pointers: pointers.map((a) => [a.from, a.to].map((P) => P.toArray().map(r2))) } : {}), ...(signs ? { signs: signs.map((s) => ({ ...s, at: s.at.toArray().map(r2) })) } : {}), ...(words ? { tags: (rest.tags || []).concat(words.map((w) => ({ size: 1.6, ...w, at: w.at.toArray().map(r2) }))) } : {}) }));
 
 /** Ce qu'une ligne de pièce ajoute au fichier de la scène. */
 export const marks = (piece) => ({

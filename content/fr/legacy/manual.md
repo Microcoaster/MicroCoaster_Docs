@@ -235,7 +235,7 @@ Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les 
 
 La spine ne traverse pas la zone de freinage. Coupez-la avec une lame au début du segment et engagez-y le bout. Coupée trop court, elle ne se rallonge qu'avec un [raccord collé](/legacy/tips#raccorder-deux-longueurs-de-spine).
 
-::scene legacy 27 sans | Le bout coupé de la spine s'engage dans l'entrée du segment de freinage
+::assembly cut-spine | Présentez la spine à côté du segment, coupez ce qui dépasse, puis engagez le bout dans son logement
 
 Le morceau coupé repart de l'autre bout du segment.
 
@@ -313,9 +313,9 @@ Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rai
 
 ::scene legacy 37 sans | Les deux rails posés sur tout le circuit
 
-Partez du Track-Bridge, revenez-y, et coupez là le rail à la longueur avec une lame. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
+Partez du milieu du Track-Bridge et revenez-y. Coupez là les deux rails, le gauche et le droit, avec une lame, puis clipsez leurs bouts sur la pièce. C'est l'endroit où les rails se retirent facilement, pour mettre le train sur la voie. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
-::scene legacy 38 sans | Les rails sur le Track-Bridge, de près
+::assembly cut-rail | Les deux rails se coupent au milieu du Track-Bridge, puis leurs bouts se clipsent dessus
 
 ## 13. Monter et installer la chaîne
 
