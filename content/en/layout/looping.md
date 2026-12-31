@@ -3,7 +3,7 @@ title: Building a looping
 nav: Looping
 description: A vertical loop built with Legacy Series parts. Its shape, its dimensions, the complete list of parts and the order of assembly.
 forum: circuits
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 This page builds a vertical loop with Legacy Series parts: its shape, its dimensions, the complete list of parts and the order of assembly. Click an image to enlarge it.
@@ -43,7 +43,7 @@ Each half has six assemblies.
 - **A leg under the crossing**: a Support-E that rises from a foot to the track, right next to the point where the branches cross.
 - **A strut** links the two legs. It is a Support-D, hung at the top from a [Joint-B](part:legacy-joint-b) slid over the Support-B of the tall leg, and at the bottom from a Joint-B slid over the top of the leg under the crossing.
 - **A brace** starts from a third foot and meets the leg under the crossing two thirds of the way up. It is made of a Support-D and a Support-B joined by a Joint-C.
-- **A low support** holds the curve near the crossing: a leaning Support-C, started from a short foot, propped by a post made of two Support-A and a Joint-C. This is why the A label of the drawing has two arrows: one for each tube.
+- **A low support** holds the curve near the crossing: a leaning Support-C, started from a short foot, propped by a post made of two Support-A. The first one stands in the platform, the second one leans towards the Support-C, and two Joint-A make the bend between them. This is why the A label of the drawing has two arrows: one for each tube.
 - **An end post** holds the end of the curve: a Support-B standing in a platform.
 
 The drawing names two track pieces. The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are the round mounts through which the track rests on a support. The "Track-B" arrow points to the mount of the right-hand side: it is carried by a [Joint-A](part:legacy-joint-a), which lets it take the angle of the track. The "Track-C" arrow points to the mount of the low support: it is pushed straight into the end of the Support-C. The loop rests on eight mounts. The six Track-B are on the two sides, on each side of the crossing and on the two end posts. The two Track-C are on the two low supports.
@@ -56,7 +56,7 @@ The list below is complete, fasteners and track included.
 
 ::kitstep looping 1
 
-This makes 261 parts. A bolt counts as one part with its nut.
+This makes 265 parts. A bolt counts as one part with its nut.
 
 The spine and each rail are 1.15 m long, which leaves a 3 cm margin to trim. They come from the [Rails&Spine Replacement](part:legacy-rails-spine) set, sold in lengths of 2 m and more. The 120 [Track-A](part:legacy-track-a) and the eight [spine clips](part:legacy-spine-clip) make 128 crossties, that is one every 8.7 mm.
 
@@ -74,12 +74,14 @@ The right-hand drawing shows the loop seen from the end. The two branches pass s
 
 ## Assembly
 
+::assembly looping-build | The looping is built in the order of the steps below, then the train runs through it
+
 The order of assembly is the one of the manuals: the base, the supports, the mounts, the spine, the crossties, then the rails. The two halves are identical. Build the first one, then the second one turned half a turn. Each bolt takes its nut.
 
 1. **The base.** Link the six platforms in the order A, B, C, C, B, A. Turn the connection between each Platform-B and the Platform-C next to it by one notch, in the same direction at both ends.
 2. **The feet.** On one half, fit on the same side a Feet-B on the Platform-A, a Feet-C in the notch of the Platform-B nearest the Platform-A, and a Feet-D in the notch of the Platform-C nearest the middle of the base. Fit the Feet-A on the other side, in the notch of the Platform-C nearest the Platform-B. On the other half, swap the sides.
 3. **The Fundament.** Press one onto each foot, one into each Platform-A, and one into the socket of each Platform-C nearest the Platform-B.
-4. **The posts.** In the Fundament of each Platform-A, stand a Support-B, with a Joint-A at its top. In the one of each Platform-C, stand a Support-A, a Joint-C, a second Support-A, then a Joint-A.
+4. **The posts.** In the Fundament of each Platform-A, stand a Support-B, with a Joint-A at its top. In the one of each Platform-C, stand a Support-A and two Joint-A bolted to each other, then a second Support-A with a Joint-A at its top.
 5. **The low supports.** Push a Joint-A into the Fundament of the Feet-A and another into the bottom of a Support-C, then bolt them together. Slide a Joint-B over the Support-C and bolt it to the Joint-A of the post next to it.
 6. **The legs under the crossing.** Same start on the Feet-D, with a Support-E. Slide two Joint-B over it, one two thirds of the way up, the other at the very top, then close the tube with a Joint-A.
 7. **The braces.** Same start on the Feet-C, with a Support-D, a Joint-C and a Support-B. A Joint-A at the top is bolted to the Joint-B set two thirds of the way up the leg under the crossing.

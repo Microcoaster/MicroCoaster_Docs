@@ -43,7 +43,7 @@
      "part": "legacy-fundament"
     },
     {
-     "qty": 36,
+     "qty": 40,
      "part": "legacy-joint-a"
     },
     {
@@ -51,7 +51,7 @@
      "part": "legacy-joint-b"
     },
     {
-     "qty": 8,
+     "qty": 6,
      "part": "legacy-joint-c"
     },
     {
@@ -80,7 +80,7 @@
      "label": "Support-E"
     },
     {
-     "qty": 22,
+     "qty": 24,
      "part": "legacy-bolt-nut"
     },
     {

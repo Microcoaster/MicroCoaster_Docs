@@ -3,7 +3,7 @@ title: Construire un looping
 nav: Looping
 description: Un looping vertical monté avec des pièces de la Legacy Series. Sa forme, ses dimensions, la liste complète des pièces et l'ordre de montage.
 forum: circuits
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Cette page monte un looping vertical avec des pièces de la Legacy Series : sa forme, ses dimensions, la liste complète des pièces et l'ordre de montage. Cliquez sur une image pour l'agrandir.
@@ -43,7 +43,7 @@ Chaque moitié compte six ensembles.
 - **Une jambe sous le croisement** : un Support-E qui monte d'un pied jusqu'à la voie, juste à côté du point où les branches se croisent.
 - **Une entretoise** relie les deux jambes. C'est un Support-D, accroché en haut à un [Joint-B](part:legacy-joint-b) enfilé sur le Support-B de la grande jambe, et en bas à un Joint-B enfilé au sommet de la jambe du croisement.
 - **Un étai** part d'un troisième pied et rejoint la jambe du croisement aux deux tiers de sa hauteur. Il est fait d'un Support-D et d'un Support-B réunis par un Joint-C.
-- **Un support bas** tient la courbe près du croisement : un Support-C penché, parti d'un pied court, étayé par un poteau fait de deux Support-A et d'un Joint-C. L'étiquette A du dessin a deux flèches pour cette raison : une par tube.
+- **Un support bas** tient la courbe près du croisement : un Support-C penché, parti d'un pied court, étayé par un poteau fait de deux Support-A. Le premier est debout dans la plateforme, le second penche vers le Support-C, et deux Joint-A font le coude entre les deux. L'étiquette A du dessin a deux flèches pour cette raison : une par tube.
 - **Un poteau d'extrémité** tient le bout de la courbe : un Support-B debout dans une plateforme.
 
 Le dessin nomme deux pièces de voie. Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont les embases rondes par lesquelles la voie repose sur un support. La flèche « Track-B » désigne l'embase du flanc droit : elle est portée par un [Joint-A](part:legacy-joint-a), ce qui lui laisse prendre l'angle de la voie. La flèche « Track-C » désigne l'embase du support bas : elle s'enfonce directement dans le bout du Support-C. Le looping repose sur huit embases. Les six Track-B sont sur les deux flancs, de chaque côté du croisement et sur les deux poteaux d'extrémité. Les deux Track-C sont sur les deux supports bas.
@@ -56,7 +56,7 @@ La liste ci-dessous est complète, vis et voie comprises.
 
 ::kitstep looping 1
 
-Cela fait 261 pièces. Un boulon compte pour une pièce avec son écrou.
+Cela fait 265 pièces. Un boulon compte pour une pièce avec son écrou.
 
 La spine et chaque rail mesurent 1,15 m, ce qui laisse 3 cm de marge à recouper. Ils viennent du lot [Rails&Spine Replacement](part:legacy-rails-spine), vendu en longueurs de 2 m et plus. Les 120 [Track-A](part:legacy-track-a) et les huit [clips de spine](part:legacy-spine-clip) donnent 128 traverses, soit une tous les 8,7 mm.
 
@@ -74,12 +74,14 @@ Le dessin de droite montre le looping vu en bout. Les deux branches y passent c�
 
 ## Le montage
 
+::assembly looping-build | Le looping se monte dans l'ordre des étapes ci-dessous, puis le train le passe
+
 L'ordre de montage est celui des manuels : la base, les supports, les embases, la spine, les traverses, puis les rails. Les deux moitiés sont identiques. Montez la première, puis la seconde tournée d'un demi-tour. Chaque boulon reçoit son écrou.
 
 1. **La base.** Liez les six plateformes dans l'ordre A, B, C, C, B, A. Tournez d'un cran la liaison entre chaque Platform-B et la Platform-C voisine, dans le même sens des deux côtés.
 2. **Les pieds.** Sur une moitié, posez du même côté un Feet-B sur la Platform-A, un Feet-C dans l'encoche de la Platform-B la plus proche de la Platform-A, et un Feet-D dans l'encoche de la Platform-C la plus proche du milieu de la base. Posez le Feet-A de l'autre côté, dans l'encoche de la Platform-C la plus proche de la Platform-B. Sur l'autre moitié, inversez les côtés.
 3. **Les Fundament.** Pressez-en un sur chaque pied, un dans chaque Platform-A, et un dans l'emplacement de chaque Platform-C le plus proche de la Platform-B.
-4. **Les poteaux.** Dans le Fundament de chaque Platform-A, plantez un Support-B, avec un Joint-A au sommet. Dans celui de chaque Platform-C, plantez un Support-A, un Joint-C, un second Support-A, puis un Joint-A.
+4. **Les poteaux.** Dans le Fundament de chaque Platform-A, plantez un Support-B, avec un Joint-A au sommet. Dans celui de chaque Platform-C, plantez un Support-A et deux Joint-A boulonnés l'un à l'autre, puis un second Support-A et un Joint-A au sommet.
 5. **Les supports bas.** Enfoncez un Joint-A dans le Fundament du Feet-A et un autre dans le bas d'un Support-C, puis boulonnez-les. Enfilez un Joint-B sur le Support-C et boulonnez-le au Joint-A du poteau voisin.
 6. **Les jambes du croisement.** Même départ sur le Feet-D, avec un Support-E. Enfilez-y deux Joint-B, l'un aux deux tiers de la hauteur, l'autre tout en haut, puis fermez le tube par un Joint-A.
 7. **Les étais.** Même départ sur le Feet-C, avec un Support-D, un Joint-C et un Support-B. Un Joint-A au sommet se boulonne au Joint-B placé aux deux tiers de la jambe du croisement.

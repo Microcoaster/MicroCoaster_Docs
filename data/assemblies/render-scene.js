@@ -26,6 +26,8 @@ import { CELL_IN } from './cell-scene.js';
 import { ENERGY } from './energy-scene.js';
 import { BANK } from './bank-scene.js';
 import { LOOP } from './loop-scene.js';
+import { ORDER } from './order-scene.js';
+import { LOOPING } from './looping-scene.js';
 import { RIDE } from './ride-scene.js';
 import { BRIDGE } from './bridge-scene.js';
 import { SORT } from './sort-scene.js';
@@ -278,7 +280,7 @@ logo.src = '/img/logo.svg';
 await logo.decode();
 const kit = { INK, parts, backdrop, rebend, crankUnit, course, logo, lite: await (await fetch('/scenes/lite.json')).json(), starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json(), expansions: await (await fetch('/scenes/expansions.json')).json(), plus: await (await fetch('/scenes/legacy-plus.json')).json(), moves: await (await fetch('/scenes/legacy-plus-moves.json')).json(), spike: await (await fetch('/scenes/spike.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
 kit.train = await trainPieces(kit.legacy.train, THREE);
-const OWN = { ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...BUILD, ...RAIL, ...TAPE, ...CATCH, ...ENTER, ...EXPAND, ...PLUS, ...CELL_IN, ...ENERGY, ...BANK, ...LOOP, ...RIDE, ...BRIDGE, ...SORT, ...GRIP, ...SAG, ...FIGURE, ...SPIKE, ...CIRCUIT };
+const OWN = { ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...BUILD, ...RAIL, ...TAPE, ...CATCH, ...ENTER, ...EXPAND, ...PLUS, ...CELL_IN, ...ENERGY, ...BANK, ...LOOP, ...ORDER, ...LOOPING, ...RIDE, ...BRIDGE, ...SORT, ...GRIP, ...SAG, ...FIGURE, ...SPIKE, ...CIRCUIT };
 const get = (id) => {
   if (!made.has(id)) made.set(id, OWN[id] ? OWN[id](kit) : build(data.assemblies[id]));
   return made.get(id);
