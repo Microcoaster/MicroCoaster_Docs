@@ -18,9 +18,9 @@ The quantities are in [How many links](#how-many-links).
 
 ## The order of the links
 
-Arrange all chain pieces in this order: one link with hook, then four flat links, and the pattern starts again. In the drawing below, the assembled chain on the left repeats this pattern three times. The five separate links on the right show it once.
+Arrange all chain pieces in this order: one link with hook, then four flat links, and the pattern starts again. To join two links, hold the pin of the new link above the open clip of the previous one, then press: it goes in and stays.
 
-![One link with hook then four flat links; the chain lowered onto the top of the lift (1), guided down with a tool (2)](manual:legacy/40)
+::assembly chain-links | One link with hook, four flat links, then the next hook: each pin goes into the clip of the link before it
 
 Once the chain is closed, the pattern runs all the way round: every fifth link carries a hook, and the last four flat links meet the first link with hook.
 
@@ -36,7 +36,7 @@ The chain is fitted on a layout whose track is finished. The steps below are tho
 6. Stop the motor before the chain reaches the entrance at the top. Fold the last link onto the first.
 7. The link closes with a click. The chain is now a closed loop.
 
-![The knob of the lift unit turned (3), the switch flipped (4), the chain moving up (5); the last link folded onto the first (6), closed with a click (7)](manual:legacy/41)
+::assembly chain-lift | Fitting the chain, with a see-through lift: the chain goes down to the gear, the motor brings it back up, and the last link folds onto the first
 
 The order of the steps follows from the way the chain travels. It is pushed by hand only as far as the gear. Once it is engaged there, the motor pulls the rest and brings it back towards the top. The motor stops before the entrance at the top because both ends must stay within reach to be connected.
 
@@ -90,7 +90,7 @@ Here is the whole operation, in order:
 4. Stop turning before the chain reaches the entrance at the top. Both ends must stay within reach.
 5. Fold the last link onto the first. It closes with a click, and the chain is a closed loop.
 
-![The last link folded onto the first (6), closed with a click (7)](manual:lite/07)
+Going down and closing work as in [the animation of the motorised lift](#fitting-the-chain): the crank simply takes the place of the motor.
 
 ## Reopening the chain, or keeping it fitted
 

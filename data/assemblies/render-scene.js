@@ -7,8 +7,10 @@
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { GLTFLoader } from '/vendor/three/addons/GLTFLoader.js';
+import { rebend } from '/js/scene.js';
+import { CHAIN } from './chain-scene.js';
 
-const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4, spine: 0x3d4047 }; // assets/js/scene.js
+const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4, spine: 0x3d4047, chain: 0xd3d5da }; // assets/js/scene.js
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
@@ -246,16 +248,32 @@ function build(def) {
 }
 
 const made = new Map();
+const kit = { INK, parts, backdrop, rebend, starter: await (await fetch('/scenes/starter.json')).json() }; // ce que chain-scene.js prend ici
 const get = (id) => {
-  if (!made.has(id)) made.set(id, build(data.assemblies[id]));
+  if (!made.has(id)) made.set(id, CHAIN[id] ? CHAIN[id](kit) : build(data.assemblies[id]));
   return made.get(id);
 };
-window.info = (id) => ({ total: get(id).total, done: get(id).done, size: data.assemblies[id].size });
+const sizeOf = (id) => (CHAIN[id] ? [1680, 1050] : data.assemblies[id].size);
+window.info = (id) => ({ total: get(id).total, done: get(id).done, size: sizeOf(id), fps: get(id).fps, more: get(id).info });
+const sum = document.createElement('canvas'); // plusieurs instants dans une même image : le flou du mouvement
 /** Dessine l'image de l'instant `t` (secondes) ; `t` < 0 : l'assemblage terminé. `view` : [azimut, hauteur, recul], pour le contrôle. */
 window.frame = (id, t, width, view = null) => {
   const def = data.assemblies[id];
   const s = get(id);
-  renderer.setSize(width, Math.round((width * def.size[1]) / def.size[0]), true);
+  const size = sizeOf(id);
+  renderer.setSize(width, Math.round((width * size[1]) / size[0]), true);
+  if (s.blur && t >= 0) {
+    sum.width = canvas.width;
+    sum.height = canvas.height;
+    const g = sum.getContext('2d');
+    for (let i = 0; i < s.blur; i++) {
+      s.pose(t + (i / s.blur) * (0.45 / s.fps));
+      renderer.render(s.scene, s.camera);
+      g.globalAlpha = 1 / (i + 1);
+      g.drawImage(canvas, 0, 0);
+    }
+    return sum.toDataURL('image/png');
+  }
   s.pose(t < 0 ? s.total : t);
   let cam = s.camera;
   if (view) {
@@ -268,4 +286,4 @@ window.frame = (id, t, width, view = null) => {
   renderer.render(s.scene, cam);
   return canvas.toDataURL('image/png');
 };
-window.ready = Object.keys(data.assemblies);
+window.ready = Object.keys(data.assemblies).concat(Object.keys(CHAIN));

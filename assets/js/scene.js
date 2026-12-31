@@ -342,7 +342,7 @@ function crankUnit(THREE, unit) {
  * modèle. `bend` : { from: [angle, rayon] du modèle, to: [angle, rayon] voulus }, angle positif quand la voie monte.
  * Repère : l'origine est l'entrée du segment, +X dans le sens de marche, +Y vers les rails ; cotes en millimètres.
  */
-function rebend(THREE, geometry, bend) {
+export function rebend(THREE, geometry, bend) {
   const [a0, r0] = bend.from;
   const [a1, r1] = bend.to;
   const up = Math.sign(a0); // +1 : le centre de l'arc est au-dessus de la voie

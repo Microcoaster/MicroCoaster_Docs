@@ -18,9 +18,9 @@ Les quantités sont dans [Combien de maillons](#combien-de-maillons).
 
 ## L'ordre des maillons
 
-Disposez les maillons dans cet ordre : un maillon à crochet, puis quatre maillons plats, et le motif recommence. Sur le dessin ci-dessous, la chaîne assemblée à gauche répète ce motif trois fois. Les cinq maillons séparés à droite le montrent une fois.
+Disposez les maillons dans cet ordre : un maillon à crochet, puis quatre maillons plats, et le motif recommence. Pour relier deux maillons, présentez l'axe du nouveau maillon au-dessus de la pince ouverte du précédent, puis appuyez : il s'enfonce et tient.
 
-![Un maillon à crochet puis quatre maillons plats ; la chaîne descendue sur le haut du lift (1), guidée vers le bas avec un outil (2)](manual:legacy/40)
+::assembly chain-links | Un maillon à crochet, quatre maillons plats, puis le crochet suivant : chaque axe s'enfonce dans la pince du maillon d'avant
 
 Une fois la chaîne fermée, le motif fait tout le tour : un maillon sur cinq porte un crochet, et les quatre derniers maillons plats rejoignent le premier maillon à crochet.
 
@@ -36,7 +36,7 @@ La chaîne se pose sur un circuit dont la voie est finie. Les étapes ci-dessous
 6. Arrêtez le moteur avant que la chaîne atteigne l'entrée en haut. Rabattez le dernier maillon sur le premier.
 7. Le maillon se ferme avec un clic. La chaîne forme alors une boucle fermée.
 
-![Le bouton du bloc du lift tourné (3), l'interrupteur basculé (4), la chaîne qui remonte (5) ; le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:legacy/41)
+::assembly chain-lift | La pose, lift vu en transparence : la chaîne descend jusqu'au pignon, le moteur la remonte, et le dernier maillon se rabat sur le premier
 
 L'ordre des étapes suit le trajet de la chaîne. Elle est poussée à la main seulement jusqu'au pignon. Une fois qu'elle y est engagée, c'est le moteur qui tire le reste et le ramène vers le haut. Le moteur s'arrête avant l'entrée du haut parce que les deux bouts doivent rester accessibles pour être reliés.
 
@@ -90,7 +90,7 @@ Voici toute l'opération, dans l'ordre :
 4. Arrêtez de tourner avant que la chaîne atteigne l'entrée en haut. Les deux bouts doivent rester accessibles.
 5. Rabattez le dernier maillon sur le premier. Il se ferme avec un clic, et la chaîne forme une boucle fermée.
 
-![Le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:lite/07)
+La descente et la fermeture se font comme dans [l'animation du lift motorisé](#poser-la-chaine) : seule la manivelle remplace le moteur.
 
 ## Rouvrir la chaîne, ou la garder montée
 

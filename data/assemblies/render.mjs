@@ -23,7 +23,7 @@ const FPS = 16, WIDTH = 840, OVER = 2, FADE = 0.5;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary' };
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
-  const file = url === '/assemblies.json' ? path.join(root, 'data', 'assemblies.json') : /^\/(vendor|models)\//.test(url) ? path.join(root, 'assets', url) : path.join(here, url);
+  const file = url === '/assemblies.json' ? path.join(root, 'data', 'assemblies.json') : /^\/scenes\//.test(url) ? path.join(root, 'data', url) : /^\/(vendor|models|js)\//.test(url) ? path.join(root, 'assets', url) : path.join(here, url);
   if (!file.startsWith(root) || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
@@ -78,10 +78,11 @@ try {
     for (const id of ids) {
       const info = await evaluate(`window.info(${JSON.stringify(id)})`);
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `assembly-${id}-`));
-      const n = Math.round(info.total * FPS);
-      for (let i = 0; i < n; i++) await save(path.join(tmp, `f${String(i).padStart(4, '0')}.png`), id, i / FPS, WIDTH * OVER);
+      const fps = info.fps || FPS;
+      const n = Math.round(info.total * fps);
+      for (let i = 0; i < n; i++) await save(path.join(tmp, `f${String(i).padStart(4, '0')}.png`), id, i / fps, WIDTH * OVER);
       await save(path.join(tmp, 'still.png'), id, -1, 1680 * OVER);
-      const r = spawnSync('python', ['-I', '-X', 'utf8', path.join(here, 'encode.py'), tmp, outDir, id, String(FPS), String(WIDTH), String(FADE)], { stdio: 'inherit' });
+      const r = spawnSync('python', ['-I', '-X', 'utf8', path.join(here, 'encode.py'), tmp, outDir, id, String(fps), String(WIDTH), String(FADE)], { stdio: 'inherit' });
       if (r.status) throw new Error(`encodage de ${id} : ${r.status}`);
       if (process.env.ASSEMBLY_KEEP) console.log(tmp); else fs.rmSync(tmp, { recursive: true, force: true });
     }
