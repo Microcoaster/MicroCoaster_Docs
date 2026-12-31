@@ -4417,14 +4417,14 @@
     },
     {
      "file": "kit-starter-kit-lite-photo-1",
-     "view": "guide",
-     "compare": true,
-     "w": 1254,
-     "h": 1254,
-     "note": {
-      "en": "Image of the shop list, enlarged by an AI tool from a 207 px capture. Its details are not reliable.",
-      "fr": "Image de la liste de la boutique, agrandie par un outil d'IA à partir d'une capture de 207 px. Ses détails ne sont pas fiables."
-     }
+   "view": "photo",
+   "compare": true,
+   "w": 1600,
+   "h": 1200,
+   "caption": {
+    "en": "The finished layout, photo from page 4 of the manual.",
+    "fr": "Le circuit terminé, photo de la page 4 du manuel."
+   }
     },
     {
      "file": "kit-starter-kit-lite-teaser-1",

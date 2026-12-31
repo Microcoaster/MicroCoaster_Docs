@@ -1,0 +1,14 @@
+/* Boucle animée d'un assemblage de base (directive ::assembly) : une image, plus petite qu'une planche du manuel.
+   Sans mouvement demandé (prefers-reduced-motion), <picture> sert l'image fixe de l'assemblage terminé. */
+
+.assembly {
+  max-width: 560px;
+}
+.assembly picture {
+  display: block;
+}
+.assembly img {
+  display: block;
+  height: auto;
+  aspect-ratio: 840 / 525;
+}

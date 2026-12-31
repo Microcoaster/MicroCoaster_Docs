@@ -1,0 +1,93 @@
+/* Fabrique les images de assets/img/assembly à partir de data/assemblies.json :
+     <id>-840.webp, <id>-1680.webp   l'assemblage terminé (image fixe)
+     <id>.webp                        la boucle animée, 840 px de large
+   node data/assemblies/render.mjs                 tout
+   node data/assemblies/render.mjs <id> [<id>…]    certains assemblages
+   node data/assemblies/render.mjs --shots <dossier> <id> <t,t,…> [az,el,recul]   images de contrôle (PNG)
+
+   Le rendu se fait dans Chrome sans fenêtre (render.html, render-scene.js), piloté par son port de débogage ; l'encodage,
+   par Pillow (data/assemblies/encode.py). Rien n'est installé : il faut Chrome et Python avec Pillow sur la machine. */
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import http from 'node:http';
+import { spawn, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..', '..');
+const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const FPS = 16, WIDTH = 840, OVER = 2, FADE = 0.5;
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary' };
+const server = http.createServer((req, res) => {
+  const url = decodeURIComponent(req.url.split('?')[0]);
+  const file = url === '/assemblies.json' ? path.join(root, 'data', 'assemblies.json') : /^\/(vendor|models)\//.test(url) ? path.join(root, 'assets', url) : path.join(here, url);
+  if (!file.startsWith(root) || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const port = server.address().port;
+
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'assemblies-'));
+const debug = 9400 + Math.floor(Math.random() * 400);
+const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${debug}`, `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', '--window-size=1700,1100', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', `http://127.0.0.1:${port}/render.html`], { stdio: 'ignore' });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let ws = null;
+for (let i = 0; i < 60 && !ws; i++) {
+  await sleep(250);
+  try {
+    const pages = await (await fetch(`http://127.0.0.1:${debug}/json/list`)).json();
+    const page = pages.find((p) => p.type === 'page' && p.url.includes('render.html'));
+    if (page) ws = new WebSocket(page.webSocketDebuggerUrl);
+  } catch { /* pas encore prêt */ }
+}
+if (!ws) throw new Error('Chrome ne répond pas');
+await new Promise((r) => ws.addEventListener('open', r));
+let seq = 0;
+const waiting = new Map();
+ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
+const evaluate = (expression) => new Promise((resolve, reject) => {
+  const id = ++seq;
+  waiting.set(id, (m) => (m.result && !m.result.exceptionDetails ? resolve(m.result.result.value) : reject(new Error(JSON.stringify(m.result ? m.result.exceptionDetails : m.error)))));
+  ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true } }));
+});
+const stop = () => { try { ws.close(); } catch { /* déjà fermé */ } chrome.kill(); server.close(); };
+try {
+  let ready = null;
+  for (let i = 0; i < 80 && !ready; i++) { await sleep(250); ready = await evaluate('window.ready || null'); }
+  if (!ready) throw new Error('la page de rendu ne se charge pas');
+  const save = async (file, id, t, width, view) => {
+    const url = await evaluate(`window.frame(${JSON.stringify(id)}, ${t}, ${width}, ${JSON.stringify(view || null)})`);
+    fs.writeFileSync(file, Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
+  };
+  const args = process.argv.slice(2);
+  if (args[0] === '--shots') {
+    const [, dir, id, times, view] = args;
+    fs.mkdirSync(dir, { recursive: true });
+    const info = await evaluate(`window.info(${JSON.stringify(id)})`);
+    for (const t of times.split(',')) {
+      const time = t === 'end' ? -1 : t.endsWith('%') ? (parseFloat(t) / 100) * info.done : Number(t);
+      await save(path.join(dir, `${id}-${t.replace('%', 'p')}${view ? `-v${view.replace(/,/g, '_')}` : ''}.png`), id, time, 1120, view ? view.split(',').map(Number) : null);
+    }
+  } else {
+    const ids = args.length ? args : ready;
+    const outDir = path.join(root, 'assets', 'img', 'assembly');
+    for (const id of ids) {
+      const info = await evaluate(`window.info(${JSON.stringify(id)})`);
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `assembly-${id}-`));
+      const n = Math.round(info.total * FPS);
+      for (let i = 0; i < n; i++) await save(path.join(tmp, `f${String(i).padStart(4, '0')}.png`), id, i / FPS, WIDTH * OVER);
+      await save(path.join(tmp, 'still.png'), id, -1, 1680 * OVER);
+      const r = spawnSync('python', ['-I', '-X', 'utf8', path.join(here, 'encode.py'), tmp, outDir, id, String(FPS), String(WIDTH), String(FADE)], { stdio: 'inherit' });
+      if (r.status) throw new Error(`encodage de ${id} : ${r.status}`);
+      if (process.env.ASSEMBLY_KEEP) console.log(tmp); else fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  }
+} finally {
+  stop();
+  await sleep(300);
+  fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+}

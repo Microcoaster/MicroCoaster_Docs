@@ -37,6 +37,7 @@ const PLATES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', '
    ::shots a b | alternative | légende   vues larges hors fiche, légende facultative
    ::diagram nom                    schéma légendé (src/diagrams.js)
    ::scene kit 3 | légende          planche tirée d'une scène 3D (data/scenes/kit.json), avec le bouton « Voir en 3D »
+   ::assembly joint-aa | légende    boucle animée d'un assemblage de base (assets/img/assembly, data/assemblies.json)
    ::train3d | légende              le train en 3D (assets/js/train3d.js) ; `::train3d parts | légende` : sa vue éclatée,
                                     dont les repères portent les numéros de `::kitindex train`
 */
@@ -581,6 +582,20 @@ function directive(name, args, labels) {
       `${toggle('explode', say.explode, say.assemble)}${toggle('harness', say.raise, say.lower)}` +
       `<span class="train3d-hint" data-live hidden>${esc(typo(labels.lang, say.hint))}</span></p>` +
       `<ol class="train3d-lines" hidden>${lines}</ol>` +
+      `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
+    );
+  }
+  if (name === 'assembly') {
+    // `::assembly joint-aa | légende` : la boucle animée d'un assemblage de base (assets/img/assembly/<id>.webp, faite par
+    // data/assemblies/render.mjs). Qui a demandé moins d'animations voit l'image fixe de l'assemblage terminé.
+    const [id = '', caption = ''] = args.split('|').map((x) => x.trim());
+    const dir = path.join(__dirname, '..', 'assets', 'img', 'assembly');
+    if (!/^[a-z0-9-]+$/.test(id) || !fs.existsSync(path.join(dir, `${id}.webp`)) || !fs.existsSync(path.join(dir, `${id}-840.webp`))) return '';
+    const base = `/img/assembly/${id}`;
+    return (
+      `<figure class="figure assembly"><picture>` +
+      `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 620px) 100vw, 560px">` +
+      `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>` +
       `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
     );
   }

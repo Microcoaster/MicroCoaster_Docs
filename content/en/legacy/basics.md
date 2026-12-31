@@ -3,7 +3,7 @@ title: System fundamentals
 nav: Fundamentals
 description: The basic assemblies of the Legacy Series, the lift unit, the five support lengths and the platform connection, from chapter 1 of the manuals.
 forum: legacy
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 The Legacy Kit manual (reference 140325) and the Starter Kit manual (reference 130325) open with the same chapter 1, "Fundamentals", on their plates 6 to 8. This chapter builds nothing. It shows how the parts hold together, and every later chapter relies on it.
@@ -20,6 +20,8 @@ Plate 6 is made of six insets. Each one is titled with the names of the parts it
 
 ### Joint-A to Joint-A
 
+::assembly joint-aa | Joint-A to Joint-A: the two eyes against each other, the nut in the lower joint, then the M3 bolt screwed in from the other side
+
 Two [Joint-A](part:legacy-joint-a) face each other. A bolt goes through the eye of each, and a nut closes it on the other side. The nut sits in a recess of the second joint. The plate does not give the size of the bolt. The official shop sells it as [Bolt & Nut Fastener M3](part:legacy-bolt-nut).
 
 Each Joint-A also has a plug, which goes into the end of a support. The inset on plate 11 of the Starter Kit manual shows it: the top of the first trestle is drawn taken apart, with a Joint-A, a short support, a [Joint-D](part:legacy-joint-d) and a second Joint-A. According to its sheet, the Joint-D is a collar with an open clip on top, placed where the structure carries the lift segments. A trestle is a pair of legs made of supports that carries the lift.
@@ -28,11 +30,15 @@ This assembly comes back in every structure chapter. On plate 13 of the Legacy K
 
 ### Joint-A to Joint-B
 
+::assembly joint-ab | Joint-A to Joint-B: the Joint-A against the eye of the collar, the nut, then the M3 bolt
+
 The [Joint-B](part:legacy-joint-b) is a collar with an eye on its side. The inset bolts it to a Joint-A, the same way as two Joint-A.
 
 On plate 13 of the Legacy Kit manual, the slanted supports start from collars of this kind, slid over the two Support-E. The Joint-B gives a support an attachment point away from its ends.
 
 ### Joint-C
+
+::assembly joint-c | Joint-C: pushed into the end of a support, then the next support comes down onto its top plug
 
 The [Joint-C](part:legacy-joint-c) has a plug on each side and a flange in the middle. The inset places it between two supports: one tube comes down onto the top plug, another comes up onto the bottom plug.
 
@@ -40,11 +46,15 @@ It joins two supports end to end. Plate 13 of the Legacy Kit manual pushes a Joi
 
 ### Track-B and Track-C
 
+::assembly head | Track-C: the mount pushed into the end of a support, then the spine clip lowered into its seat
+
 The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are two round mounts. The Track-B is the lower one, the Track-C the taller one. The inset draws them side by side. On each, a part with two arms comes down into the recess on top: it is the [spine clip](part:legacy-spine-clip). Each mount takes one.
 
 The track rests on the structure through these mounts. Plate 15 of the Legacy Kit manual pushes one into the end of a support, and plate 18 does the same on the Immelmann. In chapter 8, plate 30 sets the spine clips on these mounts, with the spine. The spine is the long part that runs through the middle of the track. Its sheet, [Rails&Spine Replacement](part:legacy-rails-spine), lists it as "Black Spine". In the Starter Kit manual, the mounts go on at plates 26 and 27, and the clips at plates 28 and 29.
 
 ### The track
+
+::assembly track | The track: crossties pressed one by one onto the spine, then a rail on each side into the arm tips
 
 The "Track" inset shows a row of crossties and two rails. An arrow presses each rail into the tips of the crosstie arms. The crosstie is the part [Track-A](part:legacy-track-a).
 
@@ -53,6 +63,8 @@ The inset does not give the order of work. It is read from the later chapters: t
 In the Legacy Kit manual, these are chapters 8, 10 and 12, on plates 30, 34 and 38. In the Starter Kit manual, these are chapters 4, 5 and 6 of the table of contents, on plates 28, 30 and 32. The number of crossties is in the grid of chapter 10 of the Legacy Kit manual. The detail of these chapters is in the [Legacy Kit manual](/legacy/manual#10-track-assembly) and in the [Starter Kit manual](/legacy/starter-manual).
 
 ### Feet-A to Platform-A
+
+::assembly feet | Feet-A to Platform-A: the square end goes down into the notch, then a Fundament is pressed onto the round end
 
 The [Feet-A](part:legacy-feet-a) is an arm with a square end and a round end. The inset lowers the square end into a notch in the side of a [Platform-A](part:legacy-platform-a). The round end carries a socket, away from the line of platforms.
 
@@ -76,6 +88,8 @@ The plate names the USB-C port without saying what it is for. From the team: it 
 
 The lift unit is the starting point of the build in both manuals. Plate 10 hooks the first platform to the ring of its housing. The lower lift segment is then screwed to it with M2x4 fasteners, on plate 11 of the Legacy Kit manual and plate 12 of the Starter Kit manual.
 
+::assembly lift | Two lift segments: the second engages the end of the first, then two M2x4 screws on each side
+
 The speed control is used again when the chain goes on. Plate 41 of the Legacy Kit manual and plate 35 of the Starter Kit manual ask to turn "the potentiometer" to zero before starting the motor. This potentiometer is the speed control, the "Speed-Controll" knob of plate 7. Turning it changes little to the eye: the lift stays slow, and that is normal. See [Assembling and fitting the chain](/legacy/chain).
 
 ## The five support lengths
@@ -83,6 +97,8 @@ The speed control is used again when the chain goes on. Plate 41 of the Legacy K
 A support is a round tube. Supports make the legs and the braces of the structure, and their ends receive the joints. Plate 8 lines them up by length and gives each a letter.
 
 ![Plate 8: the five supports lined up from Support-A to Support-E with their length; a platform lowered onto the ring of a row of three](manual:legacy/08)
+
+::assembly fundament | A Fundament set on the hole of a platform, then a support pushed into it
 
 | Support | Length |
 |---|---|
@@ -97,6 +113,8 @@ The letters are used all the way through. The manuals write them in the "Require
 The guide "Rollercoaster Physics and Kinematics" uses the same names in the parts list of its plate 13, covered on the page [Building a looping](/layout/looping). Its rule on the spacing between two supports is on the page [The Legacy train](/legacy/train). If a length is missing or does not fit, see [Supports and joints](/legacy/tips#supports-and-joints).
 
 ## The platform connection
+
+::assembly platforms | Platform connection: the disc of one goes down into the ring of the next
 
 Platforms are the plates laid on the table. Put end to end, they form the base of the circuit. Each has a ring at one end and a disc at the other. The right inset of plate 8, "Platform connection", shows the connection: the disc of one platform comes down into the ring of the next.
 

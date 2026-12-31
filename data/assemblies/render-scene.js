@@ -1,0 +1,225 @@
+/* Rendu des boucles d'assemblage (directive ::assembly). Ce fichier ne sert qu'à fabriquer les images de
+   assets/img/assembly : il n'est pas servi par le site. Il est ouvert par data/assemblies/render.mjs dans un navigateur
+   sans fenêtre, qui appelle window.frame(id, t) pour chaque image.
+
+   Mêmes fond, lumières et matières que les planches 3D du site (assets/js/scene.js) : pièce à poser en noir, pièces déjà
+   là en gris, assemblage terminé en noir, visserie grise, rails clairs. */
+
+import * as THREE from '/vendor/three/three.module.min.js';
+import { GLTFLoader } from '/vendor/three/addons/GLTFLoader.js';
+
+const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4 }; // assets/js/scene.js
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+function backdrop() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext('2d');
+  const fill = g.createLinearGradient(0, 0, 160, 256);
+  fill.addColorStop(0, '#f8f9fb');
+  fill.addColorStop(0.45, '#dde1e9');
+  fill.addColorStop(1, '#a9b1c4');
+  g.fillStyle = fill;
+  g.fillRect(0, 0, 256, 256);
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+const data = await (await fetch('/assemblies.json')).json();
+const parts = await new Promise((resolve, reject) => new GLTFLoader().load(data.model, resolve, undefined, reject)).then((gltf) => {
+  const byName = new Map();
+  for (const node of gltf.scene.children) byName.set(node.userData.name || node.name, node);
+  return byName;
+});
+
+/* ---------- Formes absentes du modèle ---------- */
+
+function hexShape(across) {
+  const r = across / Math.sqrt(3);
+  const s = new THREE.Shape();
+  for (let i = 0; i < 6; i++) s[i ? 'lineTo' : 'moveTo'](r * Math.cos((i * Math.PI) / 3), r * Math.sin((i * Math.PI) / 3));
+  s.closePath();
+  return s;
+}
+function hexPath(across) {
+  const r = across / Math.sqrt(3);
+  const s = new THREE.Path();
+  for (let i = 0; i < 6; i++) s[i ? 'lineTo' : 'moveTo'](r * Math.cos((-i * Math.PI) / 3), r * Math.sin((-i * Math.PI) / 3));
+  s.closePath();
+  return s;
+}
+function ringPath(radius) {
+  const p = new THREE.Path();
+  p.absarc(0, 0, radius, 0, Math.PI * 2, true);
+  return p;
+}
+/** Extrusion le long de +Y, de y0 à y1. */
+function prism(shape, y0, y1, bevel = 0) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: y1 - y0 - 2 * bevel, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 32 });
+  g.rotateX(-Math.PI / 2);
+  g.translate(0, y0 + bevel, 0);
+  return g;
+}
+/** Vis à tête cylindrique à six pans creux : la tête au-dessus de y = 0, la tige vers -Y. */
+function bolt(s) {
+  const group = new THREE.Group();
+  const disc = new THREE.Shape();
+  disc.absarc(0, 0, s.head / 2, 0, Math.PI * 2, false);
+  const top = new THREE.Shape();
+  top.absarc(0, 0, s.head / 2, 0, Math.PI * 2, false);
+  top.holes.push(hexPath(s.key));
+  const split = s.height * 0.45;
+  group.add(new THREE.Mesh(prism(disc, 0, split)));
+  group.add(new THREE.Mesh(prism(top, split, s.height)));
+  const shank = new THREE.Mesh(new THREE.CylinderGeometry(s.thread / 2, s.thread / 2, s.length, 24));
+  shank.position.y = -s.length / 2;
+  group.add(shank);
+  return group;
+}
+/** Écrou six pans : son épaisseur de y = 0 à y = -height. */
+function nut(s) {
+  const shape = hexShape(s.across);
+  shape.holes.push(ringPath(s.thread / 2));
+  return new THREE.Mesh(prism(shape, -s.height, 0));
+}
+/** Tube droit le long de +Y, de 0 à length (spine, rail). */
+function rod(s) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(s.radius, s.radius, s.length, 28));
+  m.position.y = s.length / 2;
+  const g = new THREE.Group();
+  g.add(m);
+  return g;
+}
+const SHAPES = { bolt, nut, rod };
+
+/* ---------- Une scène par assemblage ---------- */
+
+const smooth = (u) => { const x = Math.min(1, Math.max(0, u)); return x * x * x * (x * (x * 6 - 15) + 10); };
+
+function build(def) {
+  const scene = new THREE.Scene();
+  scene.background = backdrop();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xa3a8b4, 1.7));
+  const key = new THREE.DirectionalLight(0xffffff, 2.1);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.8);
+  const reach = def.radius * 1.6;
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.radius = 6;
+  key.shadow.bias = -0.0006;
+  key.shadow.normalBias = 0.15;
+  Object.assign(key.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 10, far: 1200 });
+  key.shadow.camera.updateProjectionMatrix();
+  scene.add(key, key.target, fill);
+  if (def.floor !== null && def.floor !== undefined) {
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.2 }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = def.floor;
+    floor.receiveShadow = true;
+    scene.add(floor);
+  }
+  const camera = new THREE.PerspectiveCamera(def.fov, def.size[0] / def.size[1], 5, 4000);
+  camera.position.set(...def.camera);
+  const target = new THREE.Vector3(...def.target);
+  camera.lookAt(target);
+  const eye = camera.position.clone().sub(target).setY(0).normalize();
+  const left = new THREE.Vector3(eye.z, 0, -eye.x);
+  key.target.position.copy(target);
+  key.position.copy(target).addScaledVector(eye, 168).addScaledVector(left, 152).add(new THREE.Vector3(0, 420, 0));
+  fill.position.copy(camera.position).addScaledVector(left, -200).add(new THREE.Vector3(0, 32, 0));
+
+  const items = def.parts.map((line) => {
+    let object;
+    if (line.shape) object = SHAPES[line.shape.kind](line.shape);
+    else {
+      object = parts.get(line.model).clone(true);
+      object.scale.set(1000, 1000 * (line.sy || 1), 1000);
+    }
+    const tone = line.tone || 'plastic';
+    const material = new THREE.MeshStandardMaterial(
+      tone === 'metal' ? { color: INK.metal, roughness: 0.4, metalness: 0.55 } : tone === 'rail' ? { color: INK.rail, roughness: 0.45, metalness: 0 } : { color: INK.fresh, roughness: 0.55, metalness: 0.05 }
+    );
+    material.shadowSide = THREE.DoubleSide;
+    object.traverse((node) => {
+      if (!node.isMesh) return;
+      if (line.hide && line.hide.includes(node.material.name)) { node.visible = false; return; }
+      node.material = material;
+      node.castShadow = true;
+      node.receiveShadow = false;
+    });
+    const home = new THREE.Vector3(line.at[0], line.at[1], line.at[2]);
+    const turn = new THREE.Quaternion(line.at[3], line.at[4], line.at[5], line.at[6]);
+    object.position.copy(home);
+    object.quaternion.copy(turn);
+    scene.add(object);
+    return { object, material, tone, home, turn, move: null };
+  });
+  // Le calendrier : une pièce à la fois.
+  let clock = def.timing.lead;
+  for (const move of def.moves) {
+    if (move.with) clock = move.t0 = def.moves[def.moves.indexOf(move) - 1].t0; // part en même temps que le geste d'avant
+    else move.t0 = clock;
+    clock = move.t0 + move.time;
+    move.t1 = clock;
+    for (const i of move.parts) items[i].move = move;
+  }
+  const done = clock;
+  const total = done + def.timing.hold;
+  const fresh = new THREE.Color(INK.fresh), built = new THREE.Color(INK.built);
+  const spinAxis = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion();
+
+  const pose = (t) => {
+    for (const item of items) {
+      const m = item.move;
+      let ink = t >= done ? smooth((t - done) / 0.3) : 0; // terminé : tout passe au noir
+      if (m) {
+        const u = (t - m.t0) / (m.t1 - m.t0);
+        const from = new THREE.Vector3(...m.from);
+        const D = from.length();
+        let d;
+        if (m.screw) {
+          const a = 0.5;
+          d = u < a ? D - (D - m.screw) * smooth(u / a) : m.screw * (1 - smooth((u - a) / (1 - a)));
+        } else d = D * (1 - smooth(u));
+        item.object.position.copy(item.home).addScaledVector(from, D ? d / D : 0);
+        item.object.quaternion.copy(item.turn);
+        if (m.screw && d < m.screw) item.object.quaternion.multiply(q.setFromAxisAngle(spinAxis, (-(m.screw - d) / m.pitch) * Math.PI * 2));
+        // La pièce en cours de pose est noire, comme sur les planches du manuel.
+        ink = Math.max(ink, Math.min(smooth((t - m.t0 + 0.25) / 0.25), 1 - smooth((t - m.t1 - 0.1) / 0.25)));
+      }
+      if (item.tone === 'plastic') item.material.color.copy(built).lerp(fresh, ink);
+    }
+  };
+  return { scene, camera, pose, total, done };
+}
+
+const made = new Map();
+const get = (id) => {
+  if (!made.has(id)) made.set(id, build(data.assemblies[id]));
+  return made.get(id);
+};
+window.info = (id) => ({ total: get(id).total, done: get(id).done, size: data.assemblies[id].size });
+/** Dessine l'image de l'instant `t` (secondes) ; `t` < 0 : l'assemblage terminé. `view` : [azimut, hauteur, recul], pour le contrôle. */
+window.frame = (id, t, width, view = null) => {
+  const def = data.assemblies[id];
+  const s = get(id);
+  renderer.setSize(width, Math.round((width * def.size[1]) / def.size[0]), true);
+  s.pose(t < 0 ? s.total : t);
+  let cam = s.camera;
+  if (view) {
+    const target = new THREE.Vector3(...def.target), dist = s.camera.position.distanceTo(target) * (view[2] || 1);
+    const az = (view[0] * Math.PI) / 180, el = (view[1] * Math.PI) / 180;
+    cam = s.camera.clone();
+    cam.position.set(target.x + dist * Math.cos(el) * Math.sin(az), target.y + dist * Math.sin(el), target.z + dist * Math.cos(el) * Math.cos(az));
+    cam.lookAt(target);
+  }
+  renderer.render(s.scene, cam);
+  return canvas.toDataURL('image/png');
+};
+window.ready = Object.keys(data.assemblies);

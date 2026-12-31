@@ -57,6 +57,10 @@
   <link rel="stylesheet" href="<%= asset('css/train3d.css') %>">
   <script type="module" src="<%= asset('js/train3d.js') %>"></script>
   <%_ } -%>
+  <%_ /* Les boucles d'assemblage : leur feuille seulement sur les pages qui en montrent. */ -%>
+  <%_ if (locals.page && page.html && page.html.includes('class="figure assembly"')) { -%>
+  <link rel="stylesheet" href="<%= asset('css/assembly.css') %>">
+  <%_ } -%>
 </head>
 <body<%- locals.rail ? ' class="has-rail"' : '' %> data-lang="<%= lang %>" data-t-copied="<%= t('md.copied') %>" data-t-copy="<%= t('md.copy') %>" data-t-close="<%= t('site.close') %>">
 <a class="skip" href="#main"><%= t('site.skip') %></a>
