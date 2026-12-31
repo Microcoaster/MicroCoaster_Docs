@@ -3151,6 +3151,39 @@
       "en": "The version with catwalk.",
       "fr": "La version avec passerelle."
      }
+    },
+    {
+     "file": "legacy-brake-run-expansion-studio-1",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The brake segment in a layout, without its catwalk, in 3D.",
+      "fr": "Le segment de frein dans un circuit, sans sa passerelle, en 3D."
+     },
+     "studio": true
+    },
+    {
+     "file": "legacy-brake-run-expansion-studio-2",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The brake segment in a layout, with its catwalk, in 3D.",
+      "fr": "Le segment de frein dans un circuit, avec sa passerelle, en 3D."
+     },
+     "studio": true
+    },
+    {
+     "file": "legacy-brake-run-expansion-studio-3",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The brake segment and its catwalk in profile, in 3D.",
+      "fr": "Le segment de frein et sa passerelle de profil, en 3D."
+     },
+     "studio": true
     }
    ],
    "basis": "shop",
@@ -4586,6 +4619,17 @@
       "fr": "Image d'annonce publiée par Tom sur Discord le 1er avril 2025. Elle montre une boîte, pas le kit."
      },
      "hidden": true
+    },
+    {
+     "file": "kit-starter-kit-lite-studio-4",
+     "view": "3d",
+     "w": 1600,
+     "h": 1600,
+     "caption": {
+      "en": "The train climbing the hand-cranked lift, in 3D.",
+      "fr": "Le train qui monte le lift à manivelle, en 3D."
+     },
+     "studio": true
     }
    ],
    "basis": "shop",

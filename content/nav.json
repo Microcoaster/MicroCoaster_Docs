@@ -10,7 +10,7 @@
   { "id": "layout", "icon": "route", "title": { "en": "Layouts", "fr": "Circuits" },
     "pages": ["layout/design", "layout/physics", "layout/looping"] },
   { "id": "drive", "icon": "zap", "title": { "en": "Lift, brakes and launch", "fr": "Lift, freins et launch" },
-    "pages": ["drive/lift-hill", "drive/brake-run", "drive/launch-track", "drive/smart-lift-hill", "drive/batteries"] },
+    "pages": ["drive/lift-hill", "drive/brake-run", "drive/launch-track", "drive/smart-lift-hill"] },
   { "id": "modules", "team": true, "icon": "circuit-board", "title": { "en": "Modules", "fr": "Modules" },
     "pages": ["modules/overview", "modules/switch-track", "modules/switch-track-board", "modules/smoke-machine", "modules/audio-module", "modules/led", "modules/troubleshooting"] },
   { "id": "app", "team": true, "icon": "app-window", "title": { "en": "Web App", "fr": "Web App" },

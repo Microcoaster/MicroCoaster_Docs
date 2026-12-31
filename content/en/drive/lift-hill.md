@@ -1,16 +1,25 @@
 ---
 title: Lift V1
-description: How the chain lift works and is powered, how many segments to use and at what angle, what to do when the chain jams or lets the train go.
+description: The chain lift of the Legacy Series, electric or hand-cranked. Its cell, its controls, how many segments to use, and what to do when the chain jams or lets the train go.
 forum: propulsion
 photo: lifthill
 updated: 2026-12-31
 ---
 
-The Lift V1 is the motorised lift of the Legacy Series, the one in the Starter Kit and the Legacy Kit. The Starter Kit Lite has [a hand-cranked lift](/legacy/chain#on-the-starter-kit-lite-a-hand-crank).
+The Lift V1 is the chain lift of the Legacy Series. It comes in two versions. The chain, the segments and the advice on this page apply to both. Only what drives the chain changes.
+
+## The two versions
+
+| | Electric | Hand-cranked |
+| --- | --- | --- |
+| Kits | Starter Kit and Legacy Kit | Starter Kit Lite |
+| What drives the chain | A motor, in the lift unit | Your hand, with a crank and its gears |
+| Power | One 18650 cell | None |
+| Controls | The "On/Off" switch and the "Speed-Controll" knob | The crank |
 
 ## How it works
 
-The lift unit drives a chain that runs in a groove above and below the lift segments. Some links carry a hook. The hook catches the chain dog under the train and carries it to the top, where the crest lets the train go.
+A chain runs in a groove above and below the lift segments. Some links carry a hook. The hook catches the chain dog under the train and carries it to the top, where the crest lets the train go.
 
 ::gallery kit-legacy-kit 16,17 | The train picked up at the foot of the lift, and at the top
 
@@ -18,12 +27,56 @@ The lift unit drives a chain that runs in a groove above and below the lift segm
 
 | | |
 | --- | --- |
-| Power | One 18650 lithium cell, 3.7 V. The USB-C socket of the lift unit does not replace it |
-| Cell | Not included, and charged apart in a charger. See [Batteries and power](/drive/batteries) |
-| Chain speed | Slow. The knob of the lift unit changes it very little |
 | Track used by the lift | 500 mm, out of the 4000 mm of a Legacy Kit |
 | Chain | Hook links and flat links. No tensioner |
 | Screws of the lift segments | M2x4 |
+
+## The electric version
+
+The lift unit holds the motor, the cell and the controls. Its parts are shown one by one in [The lift unit](/legacy/basics#the-lift-unit).
+
+### The speed control
+
+The knob that the lift unit labels "Speed-Controll" is the speed control. The chain plates of the manuals call it the potentiometer. Turning it changes little to the eye: the lift stays slow from one end of the knob to the other, and that is normal. A train that does not finish the lap is not a matter of this knob: see [The train does not come back to the lift](/drive/lift-hill#the-train-does-not-come-back-to-the-lift).
+
+::gallery kit-starter-kit 9 | The lift unit of the Starter Kit, with its knob and its switch
+
+### The cell
+
+::gallery kit-legacy-kit 10 | The 18650 cell in the lift unit, cover removed
+
+| | |
+| --- | --- |
+| Cell | One 18650 lithium cell, 3.7 V |
+| Capacity | 2000 mAh at least. The ideal is 3000 to 3500 mAh |
+| Included | No. The cell is bought separately |
+| Charging | Apart, in an 18650 charger. The lift unit does not charge the cell |
+| USB-C socket of the lift unit | It does not charge the cell. Do not rely on it to run the lift |
+| Cell put in the wrong way round | Does not damage the lift unit |
+
+Buy a good cell: it will also serve for future builds.
+
+### Precautions with lithium cells
+
+These precautions apply to any lithium cell.
+
+- Do not use a cell that is dented, swollen, or whose wrapper is torn.
+- Respect the polarity marked in the holder.
+- Do not leave a cell charging unattended, and do not charge it on something that burns.
+- Do not carry loose cells in a pocket or a bag with metal objects.
+- Take used cells to a collection point.
+
+## The hand-cranked version
+
+The lift unit of the Starter Kit Lite has no motor, no cell and no switch. A crank, on the large toothed wheel on its side, turns the gear that drives the chain. The chain therefore moves at the speed of your hand.
+
+::gallery kit-starter-kit-lite 5 | The train climbs while the crank turns
+
+1. Bring the train to the foot of the lift.
+2. Turn the crank in the direction that makes the chain climb on top of the lift.
+3. Keep going until the whole train has passed the crest.
+
+Fitting the chain on this lift has [its own steps](/legacy/chain#on-the-starter-kit-lite-a-hand-crank), and its assembly is in the [Starter Kit Lite manual](/legacy/lite-manual).
 
 ## Parts
 
@@ -33,7 +86,7 @@ The parts of the lift, each with its sheet in the catalogue:
 - the end piece that closes the top of the lift, inside which the chain turns back: [Lift-Segment-E](part:legacy-lift-top);
 - the optional catwalk: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/chain). The lift unit, its cell and its controls are shown in [The lift unit](/legacy/basics#the-lift-unit).
+Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/chain).
 
 ## Compatibility and variants
 
@@ -56,19 +109,15 @@ The [Height-Expansion](part:legacy-height-expansion) adds one segment with its c
 
 The Founders Edition has its own lift segments, listed in the [parts catalogue](/parts).
 
-## Using it
-
-### The speed control
-
-The knob that the lift unit labels "Speed-Controll" is the speed control. The chain plates of the manuals call it the potentiometer. Turning it changes little to the eye: the lift stays slow from one end of the knob to the other, and that is normal. A train that does not finish the lap is not a matter of this knob: see [The train does not come back to the lift](/drive/lift-hill#the-train-does-not-come-back-to-the-lift).
-
-::gallery kit-starter-kit 9 | The lift unit of the Starter Kit, with its knob and its switch
-
-### Adding a segment
+## Adding a segment
 
 The chain has no tensioner, so it must be the length of the lift. Each segment is sold with its links: a Lift-Segment-B adds 12 links with hook and 48 flat links. Keep the order of the chain, one link with hook then four flat links. The count for each kit is in [How many links](/legacy/chain#how-many-links).
 
 ## Common problems
+
+### The lift does not turn
+
+On the electric version, check the direction of the cell in its holder, then its charge: take it out and charge it in its charger. Check that the "On/Off" switch of the lift unit is up.
 
 ### The chain jams
 

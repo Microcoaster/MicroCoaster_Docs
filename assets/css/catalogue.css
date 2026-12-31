@@ -1349,7 +1349,8 @@ td > .partlink:first-child .pthumb {
   aspect-ratio: 16 / 9;
 }
 .pgallery-whole {
-  max-width: 24rem;
+  width: min(100%, 32rem);
+  margin-inline: auto;
 }
 .pgallery-whole a {
   aspect-ratio: 1;
@@ -1375,11 +1376,13 @@ td > .partlink:first-child .pthumb {
   grid-column: 1 / -1;
 }
 .prose > .pgallery + .pcredit {
+  max-width: none;
   margin-top: var(--sp-2);
+  text-align: center;
   font-size: var(--fs-small);
   line-height: var(--lh-ui);
   color: var(--faint);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .pcredit span {
   color: var(--muted);

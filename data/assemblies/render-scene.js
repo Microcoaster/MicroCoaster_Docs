@@ -249,7 +249,10 @@ function build(def) {
 }
 
 const made = new Map();
-const kit = { INK, parts, backdrop, rebend, crankUnit, lite: await (await fetch('/scenes/lite.json')).json(), starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
+const logo = new Image();
+logo.src = '/img/logo.svg';
+await logo.decode();
+const kit = { INK, parts, backdrop, rebend, crankUnit, logo, lite: await (await fetch('/scenes/lite.json')).json(), starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
 const OWN = { ...CHAIN, ...CUT };
 const get = (id) => {
   if (!made.has(id)) made.set(id, OWN[id] ? OWN[id](kit) : build(data.assemblies[id]));

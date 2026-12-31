@@ -86,7 +86,7 @@ La [Height-Expansion](part:legacy-height-expansion) ajoute un Lift-Segment-B à 
 
 ## Sur le Starter Kit Lite, une manivelle
 
-Le lift du Starter Kit Lite n'a ni moteur, ni bouton, ni interrupteur. Il se tourne à la main, avec une manivelle placée au pied du lift, avec ses engrenages. La page [Les kits Legacy Series](/legacy/kits) présente ce kit.
+Le lift du Starter Kit Lite se tourne à la main : voir [La version à manivelle](/drive/lift-hill#la-version-a-manivelle).
 
 Voici toute l'opération, dans l'ordre :
 

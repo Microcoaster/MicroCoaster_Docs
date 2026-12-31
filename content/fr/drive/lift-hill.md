@@ -1,16 +1,25 @@
 ---
 title: Lift V1
-description: Comment le lift à chaîne fonctionne et s'alimente, combien de segments utiliser et à quel angle, que faire quand la chaîne se bloque ou lâche le train.
+description: Le lift à chaîne de la Legacy Series, en version électrique ou à manivelle. Son accu, ses commandes, combien de segments utiliser, et que faire quand la chaîne se bloque ou lâche le train.
 forum: propulsion
 photo: lifthill
 updated: 2026-12-31
 ---
 
-Le Lift V1 est le lift motorisé de la Legacy Series, celui du Starter Kit et du Legacy Kit. Le Starter Kit Lite a [un lift à manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle).
+Le Lift V1 est le lift à chaîne de la Legacy Series. Il existe en deux versions. La chaîne, les segments et les conseils de cette page valent pour les deux. Seul change ce qui entraîne la chaîne.
+
+## Les deux versions
+
+| | Électrique | À manivelle |
+| --- | --- | --- |
+| Kits | Starter Kit et Legacy Kit | Starter Kit Lite |
+| Ce qui entraîne la chaîne | Un moteur, dans le bloc du lift | Votre main, avec une manivelle et ses engrenages |
+| Alimentation | Un accu 18650 | Aucune |
+| Commandes | L'interrupteur « On/Off » et le bouton « Speed-Controll » | La manivelle |
 
 ## Fonctionnement
 
-Le bloc du lift entraîne une chaîne qui circule dans une rainure au-dessus et au-dessous des segments du lift. Certains maillons portent un crochet. Le crochet attrape le taquet situé sous le train et l'emmène jusqu'en haut, où la crête lâche le train.
+Une chaîne circule dans une rainure au-dessus et au-dessous des segments du lift. Certains maillons portent un crochet. Le crochet attrape le taquet situé sous le train et l'emmène jusqu'en haut, où la crête lâche le train.
 
 ::gallery kit-legacy-kit 16,17 | Le train pris au pied du lift, puis en haut
 
@@ -18,12 +27,56 @@ Le bloc du lift entraîne une chaîne qui circule dans une rainure au-dessus et 
 
 | | |
 | --- | --- |
-| Alimentation | Un accu lithium 18650, 3,7 V. La prise USB-C du bloc du lift ne le remplace pas |
-| Accu | Non fourni, et chargé à part dans un chargeur. Voir [Batteries et alimentation](/drive/batteries) |
-| Vitesse de chaîne | Lente. Le bouton du bloc du lift la change très peu |
 | Voie utilisée par le lift | 500 mm, sur les 4000 mm d'un Legacy Kit |
 | Chaîne | Maillons à crochet et maillons plats. Pas de tendeur |
 | Vis des segments du lift | M2x4 |
+
+## La version électrique
+
+Le bloc du lift contient le moteur, l'accu et les commandes. Ses éléments sont montrés un par un dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
+
+### Le bouton de vitesse
+
+Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitesse. Les planches de la chaîne des manuels l'appellent le potentiomètre. Le tourner ne change pas grand-chose à l'œil : le lift reste lent d'un bout à l'autre de sa course, et c'est normal. Un train qui ne finit pas le tour n'est pas une affaire de bouton : voir [Le train ne revient pas jusqu'au lift](/drive/lift-hill#le-train-ne-revient-pas-jusqu-au-lift).
+
+::gallery kit-starter-kit 9 | Le bloc du lift du Starter Kit, avec son bouton et son interrupteur
+
+### L'accu
+
+::gallery kit-legacy-kit 10 | L'accu 18650 dans le bloc du lift, capot retiré
+
+| | |
+| --- | --- |
+| Accu | Un accu lithium 18650, 3,7 V |
+| Capacité | 2000 mAh au minimum. L'idéal est de 3000 à 3500 mAh |
+| Fourni | Non. L'accu s'achète séparément |
+| Charge | À part, dans un chargeur pour accus 18650. Le bloc du lift ne charge pas l'accu |
+| Prise USB-C du bloc du lift | Elle ne charge pas l'accu. Ne comptez pas dessus pour faire tourner le lift |
+| Accu placé à l'envers | N'abîme pas le bloc du lift |
+
+Achetez un bon accu : il servira aussi pour de futures constructions.
+
+### Précautions avec les accus lithium
+
+Ces précautions valent pour tout accu lithium.
+
+- N'utilisez pas un accu cabossé, gonflé, ou dont la gaine est déchirée.
+- Respectez la polarité indiquée dans le logement.
+- Ne laissez pas un accu en charge sans surveillance, et ne le chargez pas sur un support inflammable.
+- Ne transportez pas d'accus en vrac dans une poche ou un sac avec des objets métalliques.
+- Déposez les accus usagés dans un point de collecte.
+
+## La version à manivelle
+
+Le bloc du lift du Starter Kit Lite n'a ni moteur, ni accu, ni interrupteur. Une manivelle, sur la grande roue dentée de son flanc, fait tourner le pignon qui entraîne la chaîne. La chaîne avance donc à la vitesse de votre main.
+
+::gallery kit-starter-kit-lite 5 | Le train monte pendant que la manivelle tourne
+
+1. Amenez le train au pied du lift.
+2. Tournez la manivelle dans le sens qui fait monter la chaîne sur le dessus du lift.
+3. Continuez jusqu'à ce que tout le train ait passé la crête.
+
+La pose de la chaîne sur ce lift a [ses propres étapes](/legacy/chain#sur-le-starter-kit-lite-une-manivelle), et son montage est dans le [manuel du Starter Kit Lite](/legacy/lite-manual).
 
 ## Pièces
 
@@ -33,7 +86,7 @@ Les pièces du lift, chacune avec sa fiche dans le catalogue :
 - l'embout qui ferme le haut du lift, dans lequel la chaîne fait demi-tour : [Lift-Segment-E](part:legacy-lift-top) ;
 - la passerelle en option : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
-La pose de la chaîne a sa page : [Monter et poser la chaîne](/legacy/chain). Le bloc du lift, son accu et ses commandes sont montrés dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
+La pose de la chaîne a sa page : [Monter et poser la chaîne](/legacy/chain).
 
 ## Compatibilité et variantes
 
@@ -56,19 +109,15 @@ La [Height-Expansion](part:legacy-height-expansion) ajoute un segment avec sa ch
 
 La Founders Edition a ses propres segments de lift, listés dans le [catalogue des pièces](/parts).
 
-## Utilisation
-
-### Le bouton de vitesse
-
-Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitesse. Les planches de la chaîne des manuels l'appellent le potentiomètre. Le tourner ne change pas grand-chose à l'œil : le lift reste lent d'un bout à l'autre de sa course, et c'est normal. Un train qui ne finit pas le tour n'est pas une affaire de bouton : voir [Le train ne revient pas jusqu'au lift](/drive/lift-hill#le-train-ne-revient-pas-jusqu-au-lift).
-
-::gallery kit-starter-kit 9 | Le bloc du lift du Starter Kit, avec son bouton et son interrupteur
-
-### Ajouter un segment
+## Ajouter un segment
 
 La chaîne n'a pas de tendeur, elle doit donc avoir la longueur du lift. Chaque segment est vendu avec ses maillons : un Lift-Segment-B ajoute 12 maillons à crochet et 48 maillons plats. Gardez l'ordre de la chaîne, un maillon à crochet puis quatre maillons plats. Le compte de chaque kit est dans [Combien de maillons](/legacy/chain#combien-de-maillons).
 
 ## Problèmes courants
+
+### Le lift ne tourne pas
+
+Sur la version électrique, vérifiez le sens de l'accu dans son logement, puis sa charge : sortez-le et chargez-le dans son chargeur. Vérifiez que l'interrupteur « On/Off » du bloc du lift est relevé.
 
 ### La chaîne se bloque
 

@@ -57,7 +57,7 @@ Le lift est la montée du circuit. Le montage d'un kit part de son bloc.
 
 | Terme | Définition | Page de référence |
 |---|---|---|
-| **accu 18650** (18650 cell) | L'accu lithium du bloc du lift. Il n'est pas fourni. Prenez 2000 mAh ou plus. | [Batteries et alimentation](/drive/batteries) |
+| **accu 18650** (18650 cell) | L'accu lithium du bloc du lift. Il n'est pas fourni. Prenez 2000 mAh ou plus. | [L'accu du lift](/drive/lift-hill#l-accu) |
 | **bloc du lift** (lift unit) | Le boîtier motorisé qui entraîne la chaîne du lift. Il porte l'accu, le bouton de vitesse et l'interrupteur. Sa prise USB-C ne charge pas l'accu et n'est pas un moyen de faire tourner le lift. | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
 | **bouton de vitesse** (speed control) | Le bouton rotatif du bloc du lift. Il est marqué « Speed-Controll », et les planches de la chaîne l'appellent le potentiomètre. Le tourner ne change pas grand-chose à l'œil : le lift reste lent. | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
 | **chaîne** (chain) | La boucle de maillons qui circule dans le lift et monte le train. Elle n'a pas de tendeur. | [Monter et poser la chaîne](/legacy/chain) |
@@ -66,7 +66,7 @@ Le lift est la montée du circuit. Le montage d'un kit part de son bloc.
 | **Lift-Segment-E** | L'embout qui ferme le haut du lift. La chaîne y fait demi-tour. | [Lift-Segment-E](part:legacy-lift-top) |
 | **maillon à crochet** (link with hook) | Le maillon qui porte un crochet. Le crochet attrape le taquet sous le train. La chaîne en a un tous les cinq maillons. | [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons) |
 | **maillon plat** (flat link) | Le maillon sans crochet. La chaîne en a quatre après chaque maillon à crochet. | [De quoi la chaîne est faite](/legacy/chain#de-quoi-la-chaine-est-faite) |
-| **manivelle** (hand crank) | La poignée qui fait tourner à la main le lift du Starter Kit Lite. | [Sur le Starter Kit Lite, une manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle) |
+| **manivelle** (hand crank) | La poignée qui fait tourner à la main le lift du Starter Kit Lite. | [La version à manivelle](/drive/lift-hill#la-version-a-manivelle) |
 | **pignon** (gear) | La roue dentée du bloc du lift, au pied du lift. La chaîne est guidée jusqu'à lui. | [Poser la chaîne](/legacy/chain#poser-la-chaine) |
 | **segment du lift** (lift segment) | Un tronçon du lift. Le Lift-Segment-A est la courbe du pied, le Lift-Segment-B le tronçon droit et le Lift-Segment-C la courbe de la crête. La boutique vend chacun avec ses maillons. | [Pièces](/drive/lift-hill#pieces) |
 | **taquet** (chain dog) | La pièce sous le train que le crochet d'un maillon attrape. | [Fonctionnement](/drive/lift-hill#fonctionnement) |

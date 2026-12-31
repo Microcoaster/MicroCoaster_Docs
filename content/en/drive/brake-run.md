@@ -2,7 +2,7 @@
 title: Brake run
 description: How the friction brake works, how to set it with its two screws, which kits it fits, and what version 2 will add.
 forum: propulsion
-photo: cat:kit-legacy-kit-photo-7
+photo: brakerun
 updated: 2026-12-31
 ---
 
@@ -10,7 +10,7 @@ updated: 2026-12-31
 
 The brake run is a friction brake. A channel runs down the middle of the segment and touches the underside of the train as it passes. The higher the channel, the harder it brakes.
 
-::gallery legacy-brake-run-expansion 2,3 | The brake segment, without and with its catwalk
+::gallery legacy-brake-run-expansion 4,5 | The brake segment, without and with its catwalk
 
 It is purely mechanical. It has no motor and no sensor.
 

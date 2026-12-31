@@ -51,7 +51,7 @@ Triez-les avant de commencer. Les segments du lift prennent les M2x4. Avec des M
 
 ## L'alimentation
 
-Le bloc du lift fonctionne avec un accu lithium 18650, 3,7 V. L'accu n'est pas fourni, et il se charge à part, dans un chargeur. La prise USB-C du bloc du lift ne le charge pas et n'est pas un moyen de faire tourner le lift. Voir [Batteries et alimentation](/drive/batteries). L'accu et les commandes sont montrés dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
+Le bloc du lift fonctionne avec un accu lithium 18650, 3,7 V. L'accu n'est pas fourni, et il se charge à part, dans un chargeur. La prise USB-C du bloc du lift ne le charge pas et n'est pas un moyen de faire tourner le lift. Voir [L'accu du lift](/drive/lift-hill#l-accu). L'accu et les commandes sont montrés dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
 
 ## Pendant le montage
 

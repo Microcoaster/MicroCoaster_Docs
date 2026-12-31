@@ -80,7 +80,7 @@ The right drawing names three controls on the housing:
 - "On/Off", a lever: the on/off switch;
 - "USB-C", a port on the side of the housing.
 
-The USB-C port is meant to power the motor only. It does not charge the 18650 cell, and in practice it does not really work. Do not rely on it: use an 18650 cell charged apart, in a charger. The choice of the cell is covered on the page [Batteries and power](/drive/batteries).
+The USB-C port is meant to power the motor only. It does not charge the 18650 cell, and in practice it does not really work. Do not rely on it: use an 18650 cell charged apart, in a charger. The choice of the cell is covered in [The lift's cell](/drive/lift-hill#the-cell).
 
 The lift unit is the starting point of the build in both kits. The first platform hooks to the ring of its housing. The lower lift segment is then screwed to it with M2x4 fasteners.
 

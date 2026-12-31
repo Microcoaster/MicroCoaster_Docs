@@ -12,10 +12,10 @@ Cet index range les sujets et les pièces par ordre alphabétique. Chaque ligne 
 
 Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où le sujet est expliqué en entier.
 
-- **accu 18650** (glossaire) : [Batteries et alimentation](/drive/batteries)
+- **accu 18650** (glossaire) : [L'accu du lift](/drive/lift-hill#l-accu), dans Lift V1
 - **acheter en toute sécurité** : [Acheter en toute sécurité](/legacy/kits#acheter-en-toute-securite), dans Les kits Legacy Series
 - **airtime** (glossaire) : [Les forces g](/layout/physics#les-forces-g), dans La physique d'un coaster
-- **alimentation du lift** : [Batteries et alimentation](/drive/batteries)
+- **alimentation du lift** : [L'accu du lift](/drive/lift-hill#l-accu), dans Lift V1
 - **assemblages de base** : [Les six assemblages](/legacy/basics#les-six-assemblages), dans Les bases du système
 - **attelage** (glossaire) : [Étape 6 : l'attelage](/legacy/train#etape-6-l-attelage), dans Le train Legacy
 - **avant de monter : temps, place, outils** : [Avant de monter](/start/before-you-build)
@@ -105,7 +105,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **loopings, la physique** : [5.2 Loopings](/layout/physics#5-2-loopings), dans La physique d'un coaster
 - **maillon à crochet** (glossaire) : [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons), dans Monter et poser la chaîne
 - **maillon plat** (glossaire) : [De quoi la chaîne est faite](/legacy/chain#de-quoi-la-chaine-est-faite), dans Monter et poser la chaîne
-- **manivelle** (glossaire) : [Sur le Starter Kit Lite, une manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle), dans Monter et poser la chaîne
+- **manivelle** (glossaire) : [La version à manivelle](/drive/lift-hill#la-version-a-manivelle), dans Lift V1
 - **manuel** (glossaire) : [Les quatre documents](/start/manuals#les-quatre-documents), dans Les manuels et le guide
 - **manuel du Legacy Kit** : [Manuel du Legacy Kit](/legacy/manual)
 - **manuel du Starter Kit** : [Manuel du Starter Kit](/legacy/starter-manual)
@@ -226,5 +226,5 @@ Les pages de la documentation, dans l'ordre du sommaire.
 - **Founders Edition** : [Founders Edition](/founders/overview)
 - **Zephyr** : [Zephyr](/zephyr/overview), [Modèle tout-en-un à imprimer](/zephyr/printable-model)
 - **Circuits** : [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics), [Construire un looping](/layout/looping)
-- **Lift, freins et launch** : [Lift V1](/drive/lift-hill), [Zone de freinage](/drive/brake-run), [Batteries et alimentation](/drive/batteries)
+- **Lift, freins et launch** : [Lift V1](/drive/lift-hill), [Zone de freinage](/drive/brake-run)
 - **Aide** : [Dépannage](/help/troubleshooting), [Support et garantie](/help/support)

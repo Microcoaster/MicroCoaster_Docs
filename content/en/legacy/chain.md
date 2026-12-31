@@ -86,7 +86,7 @@ The [Height-Expansion](part:legacy-height-expansion) adds one Lift-Segment-B to 
 
 ## On the Starter Kit Lite, a hand crank
 
-The lift of the Starter Kit Lite has no motor, no knob and no switch. It is turned by hand, with a crank at the foot of the lift, with its gears. The [Legacy Series kits](/legacy/kits) page presents this kit.
+The lift of the Starter Kit Lite is turned by hand: see [The hand-cranked version](/drive/lift-hill#the-hand-cranked-version).
 
 Here is the whole operation, in order:
 

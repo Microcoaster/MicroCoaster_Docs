@@ -12,7 +12,7 @@ This index lists subjects and parts in alphabetical order. Each line leads to th
 
 The words followed by "glossary" are defined there. The link leads to the page where the subject is explained in full.
 
-- **18650 cell** (glossary): [Batteries and power](/drive/batteries)
+- **18650 cell** (glossary): [The lift's cell](/drive/lift-hill#the-cell), in Lift V1
 - **airtime** (glossary): [G-forces](/layout/physics#g-forces), in Coaster physics
 - **assembly tips**: [Assembly tips for the Legacy Series](/legacy/tips)
 - **ball bearing** (glossary): [Step 6: the coupling](/legacy/train#step-6-the-coupling), in The Legacy train
@@ -73,7 +73,7 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **glue for the fences**: [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
 - **gravity** (glossary): [Forces](/layout/physics#forces), in Coaster physics
 - **guide** (glossary): [Coaster physics](/layout/physics)
-- **hand crank** (glossary): [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank), in Assembling and fitting the chain
+- **hand crank** (glossary): [The hand-cranked version](/drive/lift-hill#the-hand-cranked-version), in Lift V1
 - **heartline** (glossary): [The heartline](/layout/physics#the-heartline), in Coaster physics
 - **helixes**: [5.4 Helixes](/layout/physics#5-4-helixes), in Coaster physics
 - **Immelmann** (glossary): [3. Immelmann construction](/legacy/manual#3-immelmann-construction), in Legacy Kit manual
@@ -121,7 +121,7 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **Platform-D and Platform-E** (glossary): [The base](/legacy/parts#the-base), in Legacy Series parts
 - **plug** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
 - **potential energy** (glossary): [Energy](/layout/physics#energy), in Coaster physics
-- **power for the lift**: [Batteries and power](/drive/batteries)
+- **power for the lift**: [The lift's cell](/drive/lift-hill#the-cell), in Lift V1
 - **product generations**: [Which generation do I have?](/start/generations)
 - **Python coach** (glossary): [What it is](/legacy/train#what-it-is), in The Legacy train
 - **rail** (glossary): [12. Rail installation](/legacy/manual#12-rail-installation), in Legacy Kit manual
@@ -226,5 +226,5 @@ The pages of the documentation, in the order of the table of contents.
 - **Founders Edition**: [Founders Edition](/founders/overview)
 - **Zephyr**: [Zephyr](/zephyr/overview), [Printable all-in-one model](/zephyr/printable-model)
 - **Layouts**: [Designing a layout](/layout/design), [Coaster physics](/layout/physics), [Building a looping](/layout/looping)
-- **Lift, brakes and launch**: [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run), [Batteries and power](/drive/batteries)
+- **Lift, brakes and launch**: [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run)
 - **Help**: [Troubleshooting](/help/troubleshooting), [Support and warranty](/help/support)

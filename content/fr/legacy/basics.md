@@ -80,7 +80,7 @@ Le dessin de droite nomme trois organes sur le boîtier :
 - « On/Off », un levier : l'interrupteur marche/arrêt ;
 - « USB-C », une prise sur le flanc du boîtier.
 
-La prise USB-C est prévue pour alimenter le moteur seulement. Elle ne charge pas l'accu 18650, et en pratique elle ne fonctionne pas vraiment. Ne comptez pas dessus : utilisez un accu 18650 chargé à part, dans un chargeur. Le choix de l'accu est traité sur la page [Batteries et alimentation](/drive/batteries).
+La prise USB-C est prévue pour alimenter le moteur seulement. Elle ne charge pas l'accu 18650, et en pratique elle ne fonctionne pas vraiment. Ne comptez pas dessus : utilisez un accu 18650 chargé à part, dans un chargeur. Le choix de l'accu est traité dans [L'accu du lift](/drive/lift-hill#l-accu).
 
 Le bloc du lift est le point de départ du montage dans les deux kits. La première plateforme s'accroche à l'anneau de son boîtier. Le segment bas du lift s'y visse ensuite avec des vis M2x4.
 

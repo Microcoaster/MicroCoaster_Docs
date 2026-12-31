@@ -43,7 +43,7 @@ Un frein à friction de force réglable, en nylon, pour le Starter Kit et le Leg
 
 Fiche : [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-::gallery legacy-brake-run-expansion 2,3,1 | Sans la passerelle, avec la passerelle, et la vue 3D sur ses supports
+::gallery legacy-brake-run-expansion 6 | Le segment de frein et sa passerelle, de profil
 
 ::prices legacy-brake-run-expansion
 

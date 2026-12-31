@@ -2,7 +2,7 @@
 title: Zone de freinage
 description: Comment fonctionne le frein à friction, comment le régler avec ses deux vis, avec quels kits il est compatible, et ce que la version 2 apportera.
 forum: propulsion
-photo: cat:kit-legacy-kit-photo-7
+photo: brakerun
 updated: 2026-12-31
 ---
 
@@ -10,7 +10,7 @@ updated: 2026-12-31
 
 La zone de freinage est un frein à friction. Un canal court au milieu du segment et touche le dessous du train à son passage. Plus le canal est haut, plus le freinage est fort.
 
-::gallery legacy-brake-run-expansion 2,3 | Le segment de frein, sans et avec sa passerelle
+::gallery legacy-brake-run-expansion 4,5 | Le segment de frein, sans et avec sa passerelle
 
 Elle est purement mécanique. Elle n'a ni moteur ni capteur.
 

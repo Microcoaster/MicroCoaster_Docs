@@ -28,7 +28,7 @@ Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème
 | Le train cale au pied du lift | Pas assez de vitesse pour sauter sur le segment droit. Connu sur tous les kits | Aidez-le avec un doigt. Voir [Lift V1](/drive/lift-hill#le-train-cale-au-pied-du-lift) |
 | Les wagons se détachent sur le lift | Mauvaises vis dans les segments du lift | Utilisez des M2x4 |
 | Le lift reste lent quel que soit le réglage du bouton | Le bouton de vitesse change très peu la vitesse de la chaîne | Rien à corriger : c'est normal |
-| Le lift ne tourne pas | Accu vide ou placé à l'envers | Vérifiez le sens de l'accu, puis chargez-le à part, dans un chargeur. La prise USB-C du bloc du lift ne le charge pas. Voir [Batteries et alimentation](/drive/batteries) |
+| Le lift ne tourne pas | Accu vide ou placé à l'envers | Vérifiez le sens de l'accu, puis chargez-le à part, dans un chargeur. La prise USB-C du bloc du lift ne le charge pas. Voir [L'accu du lift](/drive/lift-hill#l-accu) |
 
 ## Le train lui-même
 

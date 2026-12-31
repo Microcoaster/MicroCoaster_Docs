@@ -28,7 +28,7 @@ Find your symptom, try the fix. If it does not solve it, ask in the [Help forum]
 | The train stalls at the foot of the lift | Not enough speed to jump onto the straight segment. Known on every set | Help it with a finger. See [Lift V1](/drive/lift-hill#the-train-stalls-at-the-foot-of-the-lift) |
 | Coaches come apart on the lift | Wrong fasteners in the lift segments | Use M2x4 |
 | The lift stays slow whatever the knob | The speed control changes the speed of the chain very little | Nothing to fix: this is normal |
-| The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, then charge it apart, in a charger. The USB-C socket of the lift unit does not charge it. See [Batteries and power](/drive/batteries) |
+| The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, then charge it apart, in a charger. The USB-C socket of the lift unit does not charge it. See [The lift's cell](/drive/lift-hill#the-cell) |
 
 ## The train itself
 

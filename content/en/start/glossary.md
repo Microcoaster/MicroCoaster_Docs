@@ -57,13 +57,13 @@ The lift is the climb of the layout. The build of a kit starts from its unit.
 
 | Term | Definition | Reference page |
 |---|---|---|
-| **18650 cell** (accu 18650) | The lithium cell of the lift unit. It is not supplied. Take 2000 mAh or more. | [Batteries and power](/drive/batteries) |
+| **18650 cell** (accu 18650) | The lithium cell of the lift unit. It is not supplied. Take 2000 mAh or more. | [The lift's cell](/drive/lift-hill#the-cell) |
 | **chain** (chaîne) | The loop of links that runs in the lift and carries the train up. It has no tensioner. | [Assembling and fitting the chain](/legacy/chain) |
 | **chain dog** (taquet) | The part under the train that the hook of a link catches. | [How it works](/drive/lift-hill#how-it-works) |
 | **crest** (crête) | The top of the lift, where the train is released. It is made of Lift-Segment-C parts. | [How it works](/drive/lift-hill#how-it-works) |
 | **flat link** (maillon plat) | The link without a hook. The chain has four after each link with hook. | [What the chain is made of](/legacy/chain#what-the-chain-is-made-of) |
 | **gear** (pignon) | The toothed wheel of the lift unit, at the foot of the lift. The chain is guided down to it. | [Fitting the chain](/legacy/chain#fitting-the-chain) |
-| **hand crank** (manivelle) | The handle that turns the lift of the Starter Kit Lite by hand. | [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank) |
+| **hand crank** (manivelle) | The handle that turns the lift of the Starter Kit Lite by hand. | [The hand-cranked version](/drive/lift-hill#the-hand-cranked-version) |
 | **lift** | The climb of the layout. A chain catches the train there and carries it to the top. | [How it works](/drive/lift-hill#how-it-works) |
 | **lift segment** (segment du lift) | A section of the lift. Lift-Segment-A is the curve at the foot, Lift-Segment-B the straight section and Lift-Segment-C the curve at the crest. The shop sells each with its links. | [Parts](/drive/lift-hill#parts) |
 | **lift unit** (bloc du lift) | The motorised housing that drives the lift chain. It carries the cell, the speed control and the switch. Its USB-C socket does not charge the cell and is not a way to run the lift. | [The lift unit](/legacy/basics#the-lift-unit) |

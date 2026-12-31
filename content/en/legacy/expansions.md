@@ -43,7 +43,7 @@ A friction brake with adjustable strength, in nylon, for the Starter Kit and the
 
 Page: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-::gallery legacy-brake-run-expansion 2,3,1 | Without the catwalk, with the catwalk, and the 3D view on its supports
+::gallery legacy-brake-run-expansion 6 | The brake segment and its catwalk, in profile
 
 ::prices legacy-brake-run-expansion
 

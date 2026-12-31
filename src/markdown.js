@@ -439,7 +439,7 @@ function directive(name, args, labels) {
     // Une image seule marquée `whole` se montre entière et plus petite, au lieu d'être recadrée en largeur.
     const whole = images.length === 1 && images[0].whole;
     return `<div class="pgallery pgallery-${Math.min(images.length, 3)}${wide ? ' pgallery-wide' : ''}${whole ? ' pgallery-whole' : ''}">${images
-      .map((im) => `<a href="${catalogue.src(im)}" data-zoom aria-label="${zoomLabel(labels, alt(im))}"><img ${sharp(im, '(max-width: 700px) 50vw, 360px')} alt="${alt(im)}" width="480" height="480" loading="lazy" decoding="async"></a>`)
+      .map((im) => `<a href="${catalogue.src(im)}" data-zoom aria-label="${zoomLabel(labels, alt(im))}"><img ${sharp(im, images.length === 1 ? '(max-width: 900px) 100vw, 900px' : '(max-width: 700px) 50vw, 450px')} alt="${alt(im)}" width="480" height="480" loading="lazy" decoding="async"></a>`)
       .join('')}</div>${credit(labels, caption)}`;
   }
   if (name === 'kitstep') {
@@ -612,7 +612,7 @@ function directive(name, args, labels) {
     const base = `/img/assembly/${id}`;
     return (
       `<figure class="figure assembly"><picture>` +
-      `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 620px) 100vw, 560px">` +
+      `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 900px) 100vw, 820px">` +
       `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>` +
       `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
     );

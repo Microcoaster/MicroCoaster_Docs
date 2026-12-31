@@ -9,6 +9,7 @@
    le dessus vers +Y. Cotes en millimètres. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
+import { trim, unitDetail } from './unit-detail.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const RAD = Math.PI / 180;
@@ -174,6 +175,10 @@ function lift(kit, lite = false) {
   const metal = new THREE.MeshStandardMaterial({ color: kit.INK.metal, roughness: 0.4, metalness: 0.55 });
   const dark = plastic(kit.INK.fresh);
   const moving = {};
+  const casing = ghost.clone(), grip = plastic(0x1b1c1f), seam = plastic(0x0a0a0b);
+  grip.roughness = 0.42;
+  Object.assign(seam, { transparent: true, opacity: 0, depthWrite: false }); // le bloc motorisé : transparent, puis plein quand on se sert de ses commandes
+  const veiled = (n, material) => { const mask = new THREE.Mesh(n.geometry, veil); mask.renderOrder = 1; n.add(mask); n.material = material; n.renderOrder = 2; n.castShadow = true; };
   for (const line of data.steps.flatMap((s) => s.parts)) {
     if (!/^(lift|crank-unit)/.test(line.model)) continue;
     const proto = kit.parts.get(line.model);
@@ -193,12 +198,16 @@ function lift(kit, lite = false) {
     object.traverse((n) => { if (!n.isMesh) return; if (own(n)) { n.material = n.userData.tone === 'metal' ? metal : dark; n.castShadow = true; } else shells.push(n); });
     for (const n of shells) {
       if (/metal/i.test(n.material.name)) { n.material = metal; n.visible = !/unit/.test(line.model); continue; }
-      const mask = new THREE.Mesh(n.geometry, veil);
-      mask.renderOrder = 1;
-      n.add(mask);
-      n.material = ghost;
-      n.renderOrder = 2;
-      n.castShadow = true;
+      if (line.model === 'lift-unit') { trim(THREE, n); veiled(n, casing); } else veiled(n, ghost);
+    }
+    if (line.model === 'lift-unit') { // son boîtier, dans ses détails
+      const steel = new THREE.MeshStandardMaterial({ color: 0xd4d5d8, roughness: 0.3, metalness: 0.35 }), brass = new THREE.MeshStandardMaterial({ color: 0xc9b083, roughness: 0.35, metalness: 0.4 }), deep = plastic(0x0a0a0b);
+      const unit = unitDetail(THREE, { ink: casing, smooth: grip, steel, brass, dark: deep, seam, logo: kit.logo });
+      unit.group.traverse((n) => { if (n.isMesh && n.material === casing) veiled(n, casing); });
+      for (const name of ['knob', 'switch']) moving[name].visible = false;
+      Object.assign(moving, { knob: unit.knob, switch: null, lever: unit.lever });
+      object.updateWorldMatrix(true, false);
+      scene.add(unit.group);
     }
   }
   if (lite) { // la roue de la chaîne : celle du bloc motorisé, sur l'axe de la manivelle
@@ -311,13 +320,13 @@ function lift(kit, lite = false) {
     [2.4, (t) => headAt(t).add(V(4, -6, 0)), 165, 206, 0.0],
     [4.9, (t) => headAt(t).add(V(12, -4, 0)), 185, 205, 0.02],
     [5.9, GEAR.clone().add(V(52, 14, 0)), 300, 206, 0.1],
-    [7.3, GEAR.clone().add(V(30, 8, 0)), 330, 207, 0.2],
-    [8.2, GEAR.clone().add(V(4, 6, 0)), 330, 208, 0.3],
-    [9.7, GEAR.clone().add(V(4, 6, 0)), 330, 208, 0.3],
+    [7.3, GEAR.clone().add(V(24, 0, 0)), 350, 207, 0.2],
+    [8.2, GEAR.clone().add(V(-4, -7, 0)), 365, 208, 0.3],
+    [9.7, GEAR.clone().add(V(-4, -7, 0)), 365, 208, 0.3],
     [13.1, around(0).add(V(-16, 0, 0)), 190, 203, 0.34],
     [15.6, around(0).add(V(-16, 0, 0)), 165, 203, 0.34],
-    [17.8, V(262, 218, 0), 330, 224, 0.6],
-    [99, V(262, 218, 0), 330, 224, 0.6],
+    [17.6, V(165, 118, 0), 900, 205, 0.3],
+    [99, V(165, 118, 0), 900, 205, 0.3],
   ];
   const pose = (t) => {
     let pins;
@@ -370,11 +379,15 @@ function lift(kit, lite = false) {
       key.visible = t > T.wait && t < T.away;
     }
     // L'interrupteur bascule vers le haut, puis le bouton tourne lentement.
-    if (moving.switch) moving.switch.quaternion.setFromAxisAngle(V(1, 0, 0), 0.5 * (1 - 2 * smooth((t - T.flick) / 0.25))).multiply(moving.switch.userData.rest);
+    if (moving.lever) moving.lever.rotation.x = -Math.PI / 2 - 0.3 + 0.6 * smooth((t - T.flick) / 0.25);
     if (moving.knob) moving.knob.quaternion.setFromAxisAngle(V(0, 0, 1), -2.2 * smooth((t - T.knob) / 1.1)).multiply(moving.knob.userData.rest);
 
     // Chaîne refermée : le lift reprend sa teinte et la chaîne la sienne.
     const w = smooth((t - T.run - 0.2) / 1.2);
+    const solid = lite ? w : smooth((t - T.away + 0.2) / 0.5);
+    casing.opacity = 0.4 + 0.6 * solid;
+    seam.opacity = solid;
+    casing.color.copy(built).lerp(fresh, solid);
     ghost.opacity = 0.4 + 0.6 * w;
     ghost.color.copy(built).lerp(fresh, w);
     ink.color.copy(fresh).lerp(new THREE.Color(kit.INK.chain), w);
