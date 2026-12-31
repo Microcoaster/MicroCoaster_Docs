@@ -88,15 +88,21 @@ function nut(s) {
   shape.holes.push(ringPath(s.thread / 2));
   return new THREE.Mesh(prism(shape, -s.height, 0));
 }
-/** Tube droit le long de +Y, de 0 à length (spine, rail). */
-function rod(s) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(s.radius, s.radius, s.length, 28));
-  m.position.y = s.length / 2;
-  const g = new THREE.Group();
-  g.add(m);
-  return g;
+/** Profilé creux le long de +Y, de 0 à length. Sans `slot` : un tube (spine). Avec `slot`, demi-angle en degrés : un C ouvert vers +X (rail). */
+function profile(s) {
+  const c = new THREE.Shape();
+  if (s.slot) {
+    const a = (s.slot * Math.PI) / 180;
+    c.absarc(0, 0, s.radius, a, 2 * Math.PI - a, false);
+    c.absarc(0, 0, s.bore, 2 * Math.PI - a, a, true);
+    c.closePath();
+  } else {
+    c.absarc(0, 0, s.radius, 0, Math.PI * 2, false);
+    c.holes.push(ringPath(s.bore));
+  }
+  return new THREE.Mesh(prism(c, 0, s.length));
 }
-const SHAPES = { bolt, nut, rod };
+const SHAPES = { bolt, nut, profile };
 
 /** Creuse l'œil d'un joint : tout ce qui est devant le fond du logement, et le trou du boulon, n'est plus dessiné. */
 function carve(material, p) {

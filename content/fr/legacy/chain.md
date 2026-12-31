@@ -6,7 +6,7 @@ forum: legacy
 updated: 2026-12-31
 ---
 
-Cette page est la référence pour la chaîne du lift de la Legacy Series : de quoi elle est faite, dans quel ordre ses maillons s'assemblent, combien de maillons demande chaque kit et comment elle se pose. Les trois manuels montrent la même opération. Cette page l'explique une fois, puis dit ce qui change d'un manuel à l'autre. Le fonctionnement du lift, son alimentation et ses pannes sont sur la page [Lift](/drive/lift-hill).
+Cette page est la référence pour la chaîne du lift de la Legacy Series : de quoi elle est faite, dans quel ordre ses maillons s'assemblent, combien de maillons demande chaque kit et comment elle se pose. Elle vaut pour tous les kits, et chaque manuel y renvoie. Le fonctionnement du lift, son alimentation et ses pannes sont sur la page [Lift](/drive/lift-hill).
 
 ## De quoi la chaîne est faite
 
@@ -40,7 +40,7 @@ La chaîne se pose sur un circuit dont la voie est finie. Les étapes ci-dessous
 
 L'ordre des étapes suit le trajet de la chaîne. Elle est poussée à la main seulement jusqu'au pignon. Une fois qu'elle y est engagée, c'est le moteur qui tire le reste et le ramène vers le haut. Le moteur s'arrête avant l'entrée du haut parce que les deux bouts doivent rester accessibles pour être reliés.
 
-Les dessins de chaque kit sont sur la page de son manuel : [chapitre 13 du manuel du Legacy Kit](/legacy/manual#13-monter-et-installer-la-chaine), [manuel du Starter Kit](/legacy/starter-manual) et [manuel du Starter Kit Lite](/legacy/lite-manual).
+Cette étape est le [chapitre 13 du manuel du Legacy Kit](/legacy/manual#13-monter-et-installer-la-chaine) et le [chapitre 7 du manuel du Starter Kit](/legacy/starter-manual#7-monter-et-poser-la-chaine).
 
 :::note Le bouton change peu de chose
 Tourner le bouton « Speed-Controll » ne change pas grand-chose à l'œil. Le lift reste lent d'un bout à l'autre de la course du bouton, et c'est normal. Ne cherchez pas de panne si la chaîne avance presque à la même allure quel que soit le réglage.

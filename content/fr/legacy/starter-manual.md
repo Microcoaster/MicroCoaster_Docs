@@ -18,19 +18,9 @@ Comptez vos pièces avec l'[index des pièces](/legacy/starter-manual#9-index-de
 
 ## 1. Les bases
 
-Ce chapitre ne monte rien. Ses trois planches montrent les assemblages qui reviennent dans tous les chapitres suivants, le bloc du lift et les longueurs de support. Elles sont expliquées une fois pour tous les kits sur la page [Les bases du système](/legacy/basics).
+Les liaisons entre les pièces, le bloc du lift et les longueurs de support sont les mêmes dans le Legacy Kit et le Starter Kit. Lisez [Les bases du système](/legacy/basics) avant de commencer : tous les chapitres suivants s'en servent.
 
-![Deux Joint-A boulonnés ; un Joint-A et un Joint-B ; un Joint-C entre deux supports ; Track-B et Track-C ; rails et traverses ; un Feet-A dans une Platform-A](manual:starter/06)
-
-Le bloc du lift est le boîtier motorisé qui entraîne la chaîne du lift. Il fonctionne avec un accu 18650, qui n'est pas fourni. Prenez une capacité de 2000 mAh ou plus.
-
-![L'accu dans le bloc du lift avec sa polarité, puis le bouton de vitesse, l'interrupteur marche/arrêt et la prise USB-C](manual:starter/07)
-
-Le bouton que la planche nomme « Speed-Controll » est le bouton de vitesse. La prise USB-C est prévue pour alimenter le moteur seulement : elle ne charge pas l'accu 18650, et en pratique elle ne fonctionne pas vraiment. Ne comptez pas dessus. Utilisez un accu 18650 chargé à part, voir [Le bloc du lift](/legacy/basics#le-bloc-du-lift). Le titre « Joint-C » imprimé dans le cadre de cette planche ne la concerne pas.
-
-![Les cinq longueurs de support, du Support-A (23 mm) au Support-E (156 mm), et l'assemblage de deux plateformes](manual:starter/08)
-
-Les [supports](part:legacy-support-beams) portent une lettre sur toutes les planches. Ce kit utilise les quatre premières longueurs, du Support-A au Support-D.
+Prévoyez un accu 18650 pour [le bloc du lift](/legacy/basics#le-bloc-du-lift) : il n'est pas fourni. Ce kit utilise quatre longueurs de [support](/legacy/basics#les-cinq-longueurs-de-supports), du Support-A au Support-D.
 
 ## 2. Monter le lift
 
@@ -174,17 +164,7 @@ Les gestes qui aident à poser et à recouper les rails sont dans les [Conseils 
 
 </details>
 
-Le circuit est fermé. Ce chapitre assemble la chaîne et la fait entrer dans le lift monté au chapitre 2. La chaîne est faite de deux sortes de maillons : des maillons plats, et des maillons à crochet qui attrapent le train. Disposez toutes les pièces de la chaîne dans l'ordre : un maillon à crochet, puis quatre maillons plats.
-
-![L'ordre des maillons, et la chaîne guidée vers le bas du lift avec un outil](manual:starter/34)
-
-Servez-vous d'un outil pour guider la chaîne de haut en bas jusqu'à ce qu'elle atteigne le pignon.
-
-Mettez ensuite le bouton de vitesse du bloc du lift à zéro et démarrez lentement le moteur pour compléter la chaîne. Tourner le bouton ne change pas grand-chose à l'œil : le lift reste lent, c'est normal. Arrêtez le moteur avant que la chaîne atteigne l'entrée en haut, et reliez-la à la première pièce. Le dernier maillon se ferme avec un clic.
-
-![Le bouton de vitesse tourné (3), l'interrupteur basculé (4), la chaîne qui remonte (5), puis le dernier maillon rabattu sur le premier (6) et fermé avec un clic (7)](manual:starter/35)
-
-Le nombre de maillons de la grille de ce chapitre est exact, car la chaîne n'a pas de tendeur. Le calcul est expliqué dans [Combien de maillons](/legacy/chain#combien-de-maillons).
+L'ordre des maillons et la pose de la chaîne, étape par étape, sont sur la page [Monter et poser la chaîne](/legacy/chain). Le nombre de maillons de la grille est exact : la chaîne n'a pas de tendeur, et un maillon de trop ou de moins la bloque ou la fait patiner.
 
 ::scene starter 7 | Vue 3D 7 : la chaîne dans le lift, du pignon du bloc du lift jusqu'à la crête
 

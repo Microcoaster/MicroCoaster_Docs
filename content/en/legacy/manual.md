@@ -18,21 +18,9 @@ Count your parts against the [parts index](/legacy/manual#parts-index) of this p
 
 ## 1. Fundamentals
 
-The first chapter builds nothing. It shows how the parts fit together. Each assembly is explained in [System fundamentals](/legacy/basics).
+The connections between parts, the lift unit and the support lengths are the same in the Legacy Kit and the Starter Kit. Read [System fundamentals](/legacy/basics) before you start: every later chapter relies on it.
 
-![Two Joint-A, or a Joint-A and a Joint-B, held by a bolt and a nut; a Joint-C between two supports; a spine clip on a Track-B or a Track-C; the rails pressed into the crossties; a Feet-A plugged into the side of a Platform-A](manual:legacy/06)
-
-The parts on this drawing: [Joint-A](part:legacy-joint-a), [Joint-B](part:legacy-joint-b), [Joint-C](part:legacy-joint-c), [Track-B](part:legacy-track-b), [Track-C](part:legacy-track-c), [Feet-A](part:legacy-feet-a) and [Platform-A](part:legacy-platform-a).
-
-The lift unit is the motorised housing that drives the lift chain. It runs on one 18650 cell. The cell is not included. Choose a capacity of 2000 mAh or more.
-
-![The lift unit, with the place of the cell and its polarity, the speed control, the on/off switch and the USB-C socket](manual:legacy/07)
-
-On the drawing, "Speed-Controll" is the speed control. The USB-C socket is meant to power the motor only: it does not charge the 18650 cell, and in practice it does not really work. Do not rely on it. Use an 18650 cell charged apart, see [The lift unit](/legacy/basics#the-lift-unit).
-
-The [supports](part:legacy-support-beams) come in five lengths, from Support-A, the shortest, to Support-E, the longest. The build drawings write the letter on the supports. The lengths are in [The five support lengths](/legacy/basics#the-five-support-lengths).
-
-![The five support lengths, and the disc of one platform lowered into the ring of the next](manual:legacy/08)
+Have an 18650 cell ready for [the lift unit](/legacy/basics#the-lift-unit): it is not included. This kit uses all five [support lengths](/legacy/basics#the-five-support-lengths), from Support-A to Support-E.
 
 ## 2. Lift assembly
 
@@ -236,21 +224,7 @@ Pressing the rails in takes real force. The moves that help are in [Rails](/lega
 
 </details>
 
-The chain is made of two kinds of links: flat links, and links with a hook that catch the train. Arrange all chain pieces in the order drawn below: one link with a hook, then four flat links, and so on.
-
-![The order of the chain links, and the chain guided down the lift](manual:legacy/40)
-
-Use a tool to guide the chain from top to bottom until it reaches the gear.
-
-Then turn the potentiometer to zero and slowly start the engine to complete the chain. The potentiometer is the speed control of the lift unit, shown in chapter 1. Turning it changes little to the eye: the lift stays slow, and that is normal. Stop the engine before the chain reaches the entrance at the top, and connect it to the first piece. The last link closes with a click.
-
-![The motor pulls the chain round, then the chain is closed at the top](manual:legacy/41)
-
-:::warning The number of links is exact
-The chain runs in a groove above and below the lift segments, with no tensioner. One link too many or too few and it jams or slips. The first drawing of this chapter gives the order of the links. The grid of this chapter gives their number.
-:::
-
-How this number is worked out, and how to open a link, are in [Assembling and fitting the chain](/legacy/chain).
+The order of the links and the fitting of the chain, step by step, are on the page [Assembling and fitting the chain](/legacy/chain). The number of links in the grid is exact: the chain has no tensioner, and one link too many or too few makes it jam or slip.
 
 ## 15. Wheel assembly guide
 

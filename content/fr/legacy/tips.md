@@ -26,8 +26,6 @@ Ces conseils complètent les manuels, présentés dans [Les manuels et le guide]
 
 **Recouper.** Attendez-vous à recouper : dans un tonneau ou un looping, un rail est plus court que l'autre. Gardez les chutes.
 
-![Les deux rails coupés au même endroit avec une lame](manual:legacy/39)
-
 **Les traverses.** Chaque Track-A doit être posée bien équilibrée, et les clips bien alignés avec les rails. L'inclinaison décide de tout.
 
 ## Spine
@@ -51,8 +49,6 @@ Glissez une tige souple dans le creux des deux extrémités et collez-la. Un mor
 ## Passerelles
 
 Les garde-corps se collent avec de la colle cyanoacrylate (super glue), une goutte d'environ 1 mm par poteau.
-
-![Une goutte de colle cyanoacrylate (super glue) au pied de chaque poteau de garde-corps](manual:legacy/37)
 
 ## Pendant vos essais
 

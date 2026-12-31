@@ -6,7 +6,7 @@ forum: legacy
 updated: 2026-12-31
 ---
 
-This page is the reference for the lift chain of the Legacy Series: what it is made of, in what order its links go together, how many links each kit needs and how the chain is fitted. The three manuals show the same operation. This page explains it once, then says what changes from one manual to the next. How the lift works, how it is powered and what goes wrong with it are on the [Lift hill](/drive/lift-hill) page.
+This page is the reference for the lift chain of the Legacy Series: what it is made of, in what order its links go together, how many links each kit needs and how the chain is fitted. It applies to every kit, and each manual refers to it. How the lift works, how it is powered and what goes wrong with it are on the [Lift hill](/drive/lift-hill) page.
 
 ## What the chain is made of
 
@@ -40,7 +40,7 @@ The chain is fitted on a layout whose track is finished. The steps below are tho
 
 The order of the steps follows from the way the chain travels. It is pushed by hand only as far as the gear. Once it is engaged there, the motor pulls the rest and brings it back towards the top. The motor stops before the entrance at the top because both ends must stay within reach to be connected.
 
-The drawings for each kit are on the page of its manual: [chapter 13 of the Legacy Kit manual](/legacy/manual#13-chain-assembly-installation), [Starter Kit manual](/legacy/starter-manual) and [Starter Kit Lite manual](/legacy/lite-manual).
+This step is [chapter 13 of the Legacy Kit manual](/legacy/manual#13-chain-assembly-installation) and [chapter 7 of the Starter Kit manual](/legacy/starter-manual#7-chain-assembly-installation).
 
 :::note The knob changes little
 Turning the "Speed-Controll" knob does not change much to the eye. The lift stays slow from one end of the knob to the other, and this is normal. Do not look for a fault if the chain moves at almost the same pace whatever the setting.

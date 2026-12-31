@@ -163,15 +163,7 @@ Each rail is pressed into the ends of the ties. Start from the entry of the lift
 
 </details>
 
-The layout is closed. This chapter assembles the chain and feeds it into the lift. The chain is made of two kinds of links: flat links, and hook links that catch the train. Lay out all the chain pieces in the order drawn below: one hook link, then four flat links, and so on.
-
-![The order of the links, the chain lowered into the top of the lift (1), then guided downwards with a tool (2)](manual:lite/06)
-
-Use a tool to guide the chain from the top down until it reaches the gear. Then turn the crank slowly: the gear drives the chain, which goes round under the lift and comes back up. Stop turning before the chain reaches the entry at the top, and connect it to the first piece. The last link closes with a click.
-
-![The last link folded onto the first (6), closed with a click (7)](manual:lite/07)
-
-The grid of this chapter gives the number of links. The whole technique is explained on the page [Assembling and fitting the chain](/legacy/chain#on-the-starter-kit-lite-a-hand-crank).
+The order of the links is on the page [Assembling and fitting the chain](/legacy/chain#the-order-of-the-links), and the fitting with the crank, step by step, in [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank). The number of links in the grid is exact.
 
 ::scene lite 17 | 3D view 17: the chain in the lift, round the gear of the unit at the foot and round the crest at the top, with one hook link every five links
 

@@ -18,21 +18,9 @@ Comptez vos pièces avec l'[index des pièces](/legacy/manual#index-des-pieces) 
 
 ## 1. Les bases
 
-Le premier chapitre ne monte rien. Il montre comment les pièces s'assemblent. Chaque assemblage est expliqué dans [Les bases du système](/legacy/basics).
+Les liaisons entre les pièces, le bloc du lift et les longueurs de support sont les mêmes dans le Legacy Kit et le Starter Kit. Lisez [Les bases du système](/legacy/basics) avant de commencer : tous les chapitres suivants s'en servent.
 
-![Deux Joint-A, ou un Joint-A et un Joint-B, tenus par un boulon et un écrou ; un Joint-C entre deux supports ; un clip de spine sur un Track-B ou un Track-C ; les rails enfoncés dans les traverses ; un Feet-A engagé dans le côté d'une Platform-A](manual:legacy/06)
-
-Les pièces de ce dessin : [Joint-A](part:legacy-joint-a), [Joint-B](part:legacy-joint-b), [Joint-C](part:legacy-joint-c), [Track-B](part:legacy-track-b), [Track-C](part:legacy-track-c), [Feet-A](part:legacy-feet-a) et [Platform-A](part:legacy-platform-a).
-
-Le bloc du lift est le boîtier motorisé qui entraîne la chaîne du lift. Il fonctionne avec un accu 18650. L'accu n'est pas fourni. Choisissez une capacité de 2000 mAh ou plus.
-
-![Le bloc du lift, avec la place de l'accu et sa polarité, le bouton de vitesse, l'interrupteur marche/arrêt et la prise USB-C](manual:legacy/07)
-
-Sur le dessin, « Speed-Controll » désigne le bouton de vitesse. La prise USB-C est prévue pour alimenter le moteur seulement : elle ne charge pas l'accu 18650, et en pratique elle ne fonctionne pas vraiment. Ne comptez pas dessus. Utilisez un accu 18650 chargé à part, voir [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
-
-Les [supports](part:legacy-support-beams) existent en cinq longueurs, du Support-A, le plus court, au Support-E, le plus long. Les dessins de montage écrivent la lettre sur les supports. Les longueurs sont dans [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports).
-
-![Les cinq longueurs de support, et le disque d'une plateforme descendu dans l'anneau de la suivante](manual:legacy/08)
+Prévoyez un accu 18650 pour [le bloc du lift](/legacy/basics#le-bloc-du-lift) : il n'est pas fourni. Ce kit utilise les cinq longueurs de [support](/legacy/basics#les-cinq-longueurs-de-supports), du Support-A au Support-E.
 
 ## 2. Monter le lift
 
@@ -236,21 +224,7 @@ Enfoncer les rails demande de vraiment forcer. Les gestes qui aident sont dans [
 
 </details>
 
-La chaîne est faite de deux sortes de maillons : des maillons plats, et des maillons à crochet qui attrapent le train. Disposez toutes les pièces de la chaîne dans l'ordre dessiné ci-dessous : un maillon à crochet, puis quatre maillons plats, et ainsi de suite.
-
-![L'ordre des maillons, et la chaîne guidée vers le bas du lift](manual:legacy/40)
-
-Servez-vous d'un outil pour guider la chaîne de haut en bas jusqu'à ce qu'elle atteigne le pignon.
-
-Mettez ensuite le potentiomètre à zéro et démarrez lentement le moteur pour compléter la chaîne. Le potentiomètre est le bouton de vitesse du bloc du lift, montré au chapitre 1. Le tourner ne change pas grand-chose à l'œil : le lift reste lent, c'est normal. Arrêtez le moteur avant que la chaîne atteigne l'entrée en haut, et reliez-la à la première pièce. Le dernier maillon se ferme avec un clic.
-
-![Le moteur entraîne la chaîne, puis la chaîne est fermée en haut](manual:legacy/41)
-
-:::warning Le nombre de maillons est exact
-La chaîne circule dans une rainure au-dessus et en dessous des segments du lift, sans tendeur. Un maillon de trop ou de moins, et elle se bloque ou patine. Le premier dessin de ce chapitre donne l'ordre des maillons. La grille de ce chapitre donne leur nombre.
-:::
-
-Le calcul de ce nombre et la façon d'ouvrir un maillon sont dans [Monter et poser la chaîne](/legacy/chain).
+L'ordre des maillons et la pose de la chaîne, étape par étape, sont sur la page [Monter et poser la chaîne](/legacy/chain). Le nombre de maillons de la grille est exact : la chaîne n'a pas de tendeur, et un maillon de trop ou de moins la bloque ou la fait patiner.
 
 ## 15. Monter les roues du train
 

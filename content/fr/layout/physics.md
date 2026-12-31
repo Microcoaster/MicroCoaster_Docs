@@ -112,15 +112,11 @@ Un sommet atteint presque sans vitesse est l'endroit où un train s'arrête et r
 
 Un looping est un tour vertical complet, avec le train la tête en bas au sommet. Sa forme tient en trois points : une entrée et une sortie progressives, la forme d'une goutte ou d'un œuf retourné, et de la voie courbe avant et après pour amener le train et le ramener.
 
-![Le looping vu de côté, ses supports repérés par les lettres A à E, une Track-B sur le flanc et une Track-C sur un support bas](manual:guide/12)
-
 Au sommet, la gravité pointe vers le centre de la courbe. Elle peut faire tout le virage seule si le train passe à v = √(g·r), où r est le rayon au sommet. C'est la vitesse minimale. Plus vite, le train appuie sur les rails. Moins vite, il est suspendu aux roues qui passent sous les rails. C'est un stall, qui demande plus aux supports : voir [Les supports](/layout/design#les-supports).
 
 Cela explique la goutte. Un petit rayon au sommet demande peu de vitesse à cet endroit. Un grand rayon en bas garde la charge basse là où le train est le plus rapide. Un looping rond de même hauteur fait moins bien sur les deux points : les chiffres sont dans [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces).
 
 Le looping de la page [Construire un looping](/layout/looping) fait environ 31 cm de haut, du point le plus bas de la voie au sommet. Son rayon est d'environ 6 cm au sommet et d'environ 30 cm dans les creux de chaque côté.
-
-![La liste des pièces, la base vue de dessus avec sept bras, et le looping vu en bout sur sa base](manual:guide/13)
 
 Les deux branches passent côte à côte : le looping est légèrement vrillé pour que la sortie évite l'entrée. Les pièces, les supports et la base sont décrits dans [Construire un looping](/layout/looping).
 
@@ -228,8 +224,6 @@ La physique fixe l'ordre des éléments. Les plus hauts et les plus rapides vien
 ### 7.1 Conception du train et répartition du poids
 
 Le train compte trois wagons derrière un châssis avant. Il mesure 120 mm de long et roule sur 24 roues en acier inoxydable.
-
-![Le train de trois wagons à taille réelle, et les conseils sur les roues, la lubrification et le nettoyage](manual:guide/07)
 
 **La masse.** La masse du train disparaît de toutes les formules du point 6.1. Un train plus lourd ne va pas plus vite. Le frottement aux roues augmente avec le poids, et la flexion de la voie aussi. Ajouter un wagon n'est pas le moyen de passer un élément : voir [La vitesse](/layout/design#la-vitesse).
 

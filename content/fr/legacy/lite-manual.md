@@ -163,15 +163,7 @@ Chaque rail se presse dans les extrémités des traverses. Partez de l'entrée d
 
 </details>
 
-Le circuit est fermé. Ce chapitre assemble la chaîne et la fait entrer dans le lift. La chaîne est faite de deux sortes de maillons : des maillons plats, et des maillons à crochet qui attrapent le train. Disposez toutes les pièces de la chaîne dans l'ordre dessiné ci-dessous : un maillon à crochet, puis quatre maillons plats, et ainsi de suite.
-
-![L'ordre des maillons, la chaîne descendue dans le haut du lift (1), puis guidée vers le bas avec un outil (2)](manual:lite/06)
-
-Servez-vous d'un outil pour guider la chaîne de haut en bas jusqu'à ce qu'elle atteigne le pignon. Tournez ensuite la manivelle lentement : le pignon entraîne la chaîne, qui fait le tour par le dessous du lift et remonte. Arrêtez de tourner avant que la chaîne atteigne l'entrée en haut, et reliez-la à la première pièce. Le dernier maillon se ferme avec un clic.
-
-![Le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:lite/07)
-
-La grille de ce chapitre donne le nombre de maillons. Tout le geste est expliqué sur la page [Monter et poser la chaîne](/legacy/chain#sur-le-starter-kit-lite-une-manivelle).
+L'ordre des maillons est sur la page [Monter et poser la chaîne](/legacy/chain#l-ordre-des-maillons), et la pose à la manivelle, étape par étape, dans [Sur le Starter Kit Lite, une manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle). Le nombre de maillons de la grille est exact.
 
 ::scene lite 17 | Vue 3D 17 : la chaîne dans le lift, autour du pignon du bloc en bas et de la crête en haut, avec un maillon à crochet tous les cinq maillons
 

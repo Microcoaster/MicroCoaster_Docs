@@ -6,17 +6,13 @@ forum: legacy
 updated: 2026-12-31
 ---
 
-The Legacy Kit build and the Starter Kit build open with the same chapter 1, "Fundamentals". This chapter builds nothing. It shows how the parts hold together, and every later chapter relies on it.
-
-This page explains these assemblies once for both kits and says where each one comes back in the build.
+This page shows how the parts of the Legacy Series hold together. It applies to every kit, except for the lift unit: the one in the Starter Kit Lite is turned by hand.
 
 The three manuals are reached from [The manuals and the guide](/start/manuals). The words of the system are defined in the [Glossary](/start/glossary).
 
 ## The six assemblies
 
-The drawing below brings together six insets. Each one is titled with the names of the parts it joins. Everything is read from the drawings and their arrows.
-
-![Two Joint-A bolted together; a Joint-A and a Joint-B; a Joint-C between two supports; Track-B and Track-C; rails and crossties; a Feet-A in a Platform-A](manual:legacy/06)
+Each animation shows one connection, part by part.
 
 ### Joint-A to Joint-A
 
@@ -32,7 +28,7 @@ This assembly comes back in every structure chapter. Each leaning support starts
 
 ::assembly joint-ab | Joint-A to Joint-B: the Joint-A against the eye of the collar, the nut, then the M3 bolt
 
-The [Joint-B](part:legacy-joint-b) is a collar with an eye on its side. The inset bolts it to a Joint-A, the same way as two Joint-A.
+The [Joint-B](part:legacy-joint-b) is a collar with an eye on its side. It bolts to a Joint-A, the same way as two Joint-A.
 
 In the Legacy Kit, the slanted supports of the tall trestle start from collars of this kind, slid over the two Support-E. The Joint-B gives a support an attachment point away from its ends.
 
@@ -40,7 +36,7 @@ In the Legacy Kit, the slanted supports of the tall trestle start from collars o
 
 ::assembly joint-c | Joint-C: pushed into the end of a support, then the next support comes down onto its top plug
 
-The [Joint-C](part:legacy-joint-c) has a plug on each side and a flange in the middle. The inset places it between two supports: one tube comes down onto the top plug, another comes up onto the bottom plug.
+The [Joint-C](part:legacy-joint-c) has a plug on each side and a flange in the middle. It goes between two supports: one tube comes down onto the top plug, another comes up onto the bottom plug.
 
 It joins two supports end to end. The Legacy Kit pushes a Joint-C into the top of each Support-E, then sets a Support-D on each. The Starter Kit places the same flange between a Support-D and a Support-C, on both legs of the first trestle.
 
@@ -48,15 +44,15 @@ It joins two supports end to end. The Legacy Kit pushes a Joint-C into the top o
 
 ::assembly head | Track-C: the mount pushed into the end of a support, then the spine clip lowered into its seat
 
-The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are two round mounts. The Track-B is the lower one, the Track-C the taller one. The inset draws them side by side. On each, a part with two arms comes down into the recess on top: it is the [spine clip](part:legacy-spine-clip). Each mount takes one.
+The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are two round mounts. The Track-B is the lower one, the Track-C the taller one. On each, a part with two arms comes down into the recess on top: it is the [spine clip](part:legacy-spine-clip). Each mount takes one.
 
 The track rests on the structure through these mounts. They are pushed into the ends of the supports. The spine clips then go on these mounts, with the spine. The spine is the long part that runs through the middle of the track. It is black, and is sold with the rails: [Rails&Spine Replacement](part:legacy-rails-spine).
 
 ### The track
 
-::assembly track | The track: crossties pressed one by one onto the spine, then a rail on each side into the arm tips
+::assembly track | The track: crossties pressed one by one onto the spine, then a rail on each side, clipped over the arm tips
 
-The "Track" inset shows a row of crossties and two rails. An arrow presses each rail into the tips of the crosstie arms. The crosstie is the part [Track-A](part:legacy-track-a).
+The crosstie, the part [Track-A](part:legacy-track-a), joins the spine to the two rails. Its foot clips onto the spine. The rails are hollow and slotted along their whole length: the round tip of each arm clips into the slot.
 
 The order of work is: the spine first, then the crossties, then the rails.
 
@@ -66,7 +62,7 @@ These are chapters 8, 10 and 12 of the Legacy Kit, and chapters 4, 5 and 6 of th
 
 ::assembly feet | Feet-A to Platform-A: the square end goes down into the notch, then a Fundament is pressed onto the round end
 
-The [Feet-A](part:legacy-feet-a) is an arm with a square end and a round end. The inset lowers the square end into a notch in the side of a [Platform-A](part:legacy-platform-a). The round end carries a socket, away from the line of platforms.
+The [Feet-A](part:legacy-feet-a) is an arm with a square end and a round end. The square end goes down into a notch in the side of a [Platform-A](part:legacy-platform-a). The round end carries a socket, away from the line of platforms.
 
 In chapter 2 of the Legacy Kit, four feet are engaged in the sides of the platforms, and a [Fundament](part:legacy-fundament) is pressed onto the round end of each. The Fundament is the hexagonal pad on which a support meets the ground. The supports that brace the trestle on its sides then start from these feet.
 
@@ -116,6 +112,6 @@ The same letters name the supports of the looping, see [Building a looping](/lay
 
 ::assembly platforms | Platform connection: the disc of one goes down into the ring of the next
 
-Platforms are the plates laid on the table. Put end to end, they form the base of the circuit. Each has a ring at one end and a disc at the other. The right inset of the supports drawing, "Platform connection", shows the connection: the disc of one platform comes down into the ring of the next.
+Platforms are the plates laid on the table. Put end to end, they form the base of the circuit. Each has a ring at one end and a disc at the other. The disc of one platform comes down into the ring of the next.
 
 The housing of the lift unit carries the same ring. This is where the base begins: the disc of the first platform comes down into this ring. Longer platforms connect the same way.

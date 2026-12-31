@@ -112,15 +112,11 @@ A crest reached with almost no speed is where a train stops and rolls back. Keep
 
 A loop is a full vertical turn, with the train upside down at the top. Its shape comes down to three points: a gradual entrance and exit, the shape of a teardrop or of an egg turned upside down, and curved track before and after to lead the train in and out.
 
-![The loop seen from the side, its supports marked with the letters A to E, a Track-B on the side and a Track-C on a low support](manual:guide/12)
-
 At the top, gravity points to the centre of the curve. It can do all the turning alone if the train goes at v = √(g·r), where r is the radius at the top. This is the minimum speed. Faster, the train presses on the rails. Slower, it hangs from the wheels under the rails. This is a stall, which asks more of the supports: see [Supports](/layout/design#supports).
 
 This explains the teardrop. A small radius at the top asks for little speed there. A large radius at the bottom keeps the load low where the train is fastest. A round loop of the same height does worse on both counts: the figures are in [6.1 Calculating Forces](/layout/physics#6-1-calculating-forces).
 
 The loop of the page [Building a looping](/layout/looping) is about 31 cm high from the lowest point of the track to the top. Its radius is about 6 cm at the top and about 30 cm in the valleys on each side.
-
-![The list of parts, the base seen from above with seven arms, and the loop seen from the end on its base](manual:guide/13)
 
 The two branches pass side by side: the loop is slightly twisted so that the exit clears the entrance. The parts, the supports and the base are described in [Building a looping](/layout/looping).
 
@@ -228,8 +224,6 @@ The physics sets the order of the elements. The tall ones and the fast ones come
 ### 7.1 Train Design and Weight Distribution
 
 The train has three coaches behind a front chassis. It is 120 mm long and rides on 24 stainless steel wheels.
-
-![The three-coach train at full size, and the advice on wheels, lubrication and cleaning](manual:guide/07)
 
 **Mass.** The mass of the train cancels out of every formula of 6.1. A heavier train is not faster. The friction at the wheels grows with the weight, and so does the bending of the track. Adding a coach is not the way to get through an element: see [Speed](/layout/design#speed).
 

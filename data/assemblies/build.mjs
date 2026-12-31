@@ -63,6 +63,9 @@ const SEAT = 5.6, FUND = 8.3, JA = 7.5, JB = 14.7; // fond du logement du Fundam
 const LAP = { y: -11.3, z: 6, screws: [-1.5, 2.5] };
 const MODEL_BEND = { 'lift-low': [45, 69.3] }; // angle et rayon du segment bas du modèle
 const TRACK = { gauge: 18, railRadius: 1.7, spineOffset: -10.8, spineRadius: 2, pitch: 9.4 }; // la voie de data/scenes/lite.json
+/* Les profilés, d'après les images officielles « Rails & Spine » et « Track Bundles » : la spine est un tube, le rail un C où
+   se clipse le bout rond de chaque bras (rayon 1 mm sur le modèle). La fente laisse passer le bras, qui arrive par le bas. */
+const HOLLOW = { spine: 0.9, rail: 1.05, slot: 38, tilt: 15 };
 
 function basis(a, b) {
   const e1 = a.clone().normalize();
@@ -168,15 +171,16 @@ function boltAndNut(Q, h, nutFrom = 14) {
 
 /* La voie : les traverses pressées sur la spine (planche 34), puis un rail de chaque côté (planche 6). */
 {
-  assembly('track', [38, 26]);
-  const N = 6, L = N * TRACK.pitch + 6;
-  shape({ kind: 'rod', radius: TRACK.spineRadius, length: L }, along(V(-L / 2, TRACK.spineOffset, 0), X), 'plastic', new T.Box3(V(-2, 0, -2), V(2, L, 2)));
+  assembly('track', [58, 24, 1.02]);
+  const N = 6, L = (N - 1) * TRACK.pitch + 5;
+  shape({ kind: 'profile', radius: TRACK.spineRadius, bore: HOLLOW.spine, length: L }, along(V(-L / 2, TRACK.spineOffset, 0), X, Y), 'plastic', new T.Box3(V(-2, 0, -2), V(2, L, 2)));
   const ties = [];
   for (let i = 0; i < N; i++) ties.push(add('tie', M4().makeTranslation((i - (N - 1) / 2) * TRACK.pitch, 0, 0)));
   for (const tie of ties) move(tie, V(0, 18, 0), 0.5);
   for (const side of [-1, 1]) {
-    const rail = shape({ kind: 'rod', radius: TRACK.railRadius, length: L }, along(V(-L / 2, 0, (side * TRACK.gauge) / 2), X), 'rail', new T.Box3(V(-1.7, 0, -1.7), V(1.7, L, 1.7)));
-    move(rail, V(0, 0, side * 14), 1.1);
+    const open = V(0, -Math.sin(rad(HOLLOW.tilt)), -side * Math.cos(rad(HOLLOW.tilt))); // la fente regarde la traverse
+    const rail = shape({ kind: 'profile', radius: TRACK.railRadius, bore: HOLLOW.rail, slot: HOLLOW.slot, length: L }, along(V(-L / 2, 0, (side * TRACK.gauge) / 2), X, open), 'rail', new T.Box3(V(-1.7, 0, -1.7), V(1.7, L, 1.7)));
+    move(rail, open.clone().multiplyScalar(-13), 1.1);
   }
 }
 

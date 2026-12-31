@@ -6,17 +6,13 @@ forum: legacy
 updated: 2026-12-31
 ---
 
-Le montage du Legacy Kit et celui du Starter Kit commencent par le même chapitre 1, les bases. Ce chapitre ne monte rien. Il montre comment les pièces tiennent ensemble, et tous les chapitres suivants s'en servent.
-
-Cette page explique ces assemblages une fois pour les deux kits et dit où chacun revient dans le montage.
+Cette page montre comment les pièces de la Legacy Series tiennent ensemble. Elle vaut pour tous les kits, sauf le bloc du lift : celui du Starter Kit Lite se tourne à la main.
 
 Les trois manuels se lisent depuis [Les manuels et le guide](/start/manuals). Les mots du système sont définis dans le [Glossaire](/start/glossary).
 
 ## Les six assemblages
 
-Le dessin ci-dessous réunit six vignettes. Chacune porte en titre le nom des pièces qu'elle assemble. Tout se lit dans les dessins et leurs flèches.
-
-![Deux Joint-A boulonnés ; un Joint-A et un Joint-B ; un Joint-C entre deux supports ; Track-B et Track-C ; rails et traverses ; un Feet-A dans une Platform-A](manual:legacy/06)
+Chaque animation montre une liaison, pièce par pièce.
 
 ### Joint-A sur Joint-A
 
@@ -32,7 +28,7 @@ Cet assemblage revient dans tous les chapitres de structure. Chaque support penc
 
 ::assembly joint-ab | Joint-A sur Joint-B : le Joint-A contre l'œil du collier, l'écrou, puis le boulon M3
 
-Le [Joint-B](part:legacy-joint-b) est un collier qui porte un œil sur le côté. La vignette le boulonne à un Joint-A, de la même façon que deux Joint-A.
+Le [Joint-B](part:legacy-joint-b) est un collier qui porte un œil sur le côté. Il se boulonne à un Joint-A, de la même façon que deux Joint-A.
 
 Dans le Legacy Kit, les supports obliques du grand chevalet partent de colliers de ce type, enfilés sur les deux Support-E. Le Joint-B donne à un support un point d'attache ailleurs qu'à ses bouts.
 
@@ -40,7 +36,7 @@ Dans le Legacy Kit, les supports obliques du grand chevalet partent de colliers 
 
 ::assembly joint-c | Joint-C : enfoncé dans le bout d'un support, puis le support suivant descend sur son tenon du haut
 
-Le [Joint-C](part:legacy-joint-c) a un tenon de chaque côté et une collerette au milieu. La vignette le place entre deux supports : un tube descend sur le tenon du haut, un autre monte sur le tenon du bas.
+Le [Joint-C](part:legacy-joint-c) a un tenon de chaque côté et une collerette au milieu. Il se place entre deux supports : un tube descend sur le tenon du haut, un autre monte sur le tenon du bas.
 
 Il sert à mettre deux supports bout à bout. Le Legacy Kit enfonce un Joint-C au sommet de chaque Support-E, puis pose un Support-D sur chacun. Le Starter Kit place la même collerette entre un Support-D et un Support-C, sur les deux jambes du premier chevalet.
 
@@ -48,15 +44,15 @@ Il sert à mettre deux supports bout à bout. Le Legacy Kit enfonce un Joint-C a
 
 ::assembly head | Track-C : l'embase dans le bout d'un support, puis le clip de spine descendu dans son logement
 
-Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont deux embases rondes. Le Track-B est la plus basse, le Track-C la plus haute. La vignette les dessine côte à côte. Sur chacune, une pièce à deux bras descend dans le logement du sommet : c'est le [clip de spine](part:legacy-spine-clip). Il en faut un par embase.
+Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont deux embases rondes. Le Track-B est la plus basse, le Track-C la plus haute. Sur chacune, une pièce à deux bras descend dans le logement du sommet : c'est le [clip de spine](part:legacy-spine-clip). Il en faut un par embase.
 
 C'est par ces embases que la voie repose sur la structure. Elles s'enfoncent dans le bout des supports. Les clips de spine se posent ensuite sur ces embases, avec la spine. La spine est la longue pièce qui passe au milieu de la voie. Elle est noire, et se vend avec les rails : [Rails&Spine Replacement](part:legacy-rails-spine).
 
 ### La voie
 
-::assembly track | La voie : les traverses pressées une à une sur la spine, puis un rail de chaque côté dans le bout des bras
+::assembly track | La voie : les traverses pressées une à une sur la spine, puis un rail de chaque côté, clipsé sur le bout des bras
 
-La vignette « Track » montre une rangée de traverses et deux rails. Une flèche presse chaque rail dans le bout des bras des traverses. La traverse est la pièce [Track-A](part:legacy-track-a).
+La traverse, la pièce [Track-A](part:legacy-track-a), relie la spine aux deux rails. Son pied se clipse sur la spine. Les rails sont creux et fendus sur toute leur longueur : le bout rond de chaque bras se clipse dans la fente.
 
 L'ordre de pose est le suivant : la spine d'abord, puis les traverses, puis les rails.
 
@@ -66,7 +62,7 @@ Ce sont les chapitres 8, 10 et 12 du Legacy Kit, et les chapitres 4, 5 et 6 du S
 
 ::assembly feet | Feet-A sur Platform-A : le bout carré descend dans l'encoche, puis un Fundament se presse sur le bout rond
 
-Le [Feet-A](part:legacy-feet-a) est un bras avec un bout carré et un bout rond. La vignette descend le bout carré dans une encoche sur le côté d'une [Platform-A](part:legacy-platform-a). Le bout rond porte un emplacement, à l'écart de la ligne de plateformes.
+Le [Feet-A](part:legacy-feet-a) est un bras avec un bout carré et un bout rond. Le bout carré descend dans une encoche sur le côté d'une [Platform-A](part:legacy-platform-a). Le bout rond porte un emplacement, à l'écart de la ligne de plateformes.
 
 Au chapitre 2 du Legacy Kit, quatre pieds sont engagés dans les côtés des plateformes, et un [Fundament](part:legacy-fundament) est pressé sur le bout rond de chacun. Le Fundament est le socle hexagonal sur lequel un support touche le sol. Les supports qui étayent le chevalet sur les côtés partent ensuite de ces pieds.
 
@@ -116,6 +112,6 @@ Les mêmes lettres désignent les supports du looping, voir [Construire un loopi
 
 ::assembly platforms | Liaison de deux plateformes : le disque de l'une descend dans l'anneau de l'autre
 
-Les plateformes sont les plaques posées sur la table. Mises bout à bout, elles forment la base du circuit. Chacune a un anneau à un bout et un disque à l'autre. La vignette de droite du dessin des supports, « Platform connection », montre la liaison : le disque d'une plateforme descend dans l'anneau de la suivante.
+Les plateformes sont les plaques posées sur la table. Mises bout à bout, elles forment la base du circuit. Chacune a un anneau à un bout et un disque à l'autre. Le disque d'une plateforme descend dans l'anneau de la suivante.
 
 Le boîtier du bloc du lift porte le même anneau. C'est là que la base commence : le disque de la première plateforme descend dans cet anneau. Les plateformes plus longues se lient de la même façon.
