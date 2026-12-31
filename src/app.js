@@ -65,6 +65,8 @@ function asset(file) {
   stamps.set(file, url);
   return url;
 }
+/* La même empreinte sur les images et les PDF cités dans une page : une image refaite sous le même nom s'affiche tout de suite. */
+const stampPage = (html) => html.replace(/\/((?:img|manuals)\/[\w./-]+\.(?:webp|avif|png|jpe?g|svg|pdf))(?![\w?])/g, (all, file) => asset(file));
 
 /* Fichiers statiques réservés à l'équipe : schémas des pages internes (script et feuille de style), photos et vignettes
    des rubriques internes, et fichiers de travail que seul le serveur lit. */
@@ -137,12 +139,21 @@ function create() {
     if (req.team) res.set('Cache-Control', 'private, no-store');
     next();
   });
+  app.use((req, res, next) => {
+    const send = res.send;
+    res.send = function sendStamped(body) {
+      return send.call(this, typeof body === 'string' && /html/.test(this.get('Content-Type') || 'html') ? stampPage(body) : body);
+    };
+    next();
+  });
   const statics = express.static(assetsDir, {
     index: false,
     maxAge: production ? '365d' : 0,
     immutable: production,
     setHeaders: (res, file) => {
       if (file.endsWith('.avif')) res.setHeader('Content-Type', 'image/avif');
+      // Les modèles 3D sont demandés par les scripts, sans empreinte : le navigateur vérifie à chaque fois s'ils ont changé.
+      if (production && !res.getHeader('Cache-Control') && /\.(glb|bin)$/.test(file)) res.setHeader('Cache-Control', 'public, no-cache');
       // Un an de cache seulement pour une adresse qui porte une empreinte (?v=) : une image remplacée sous le même nom
       // doit arriver chez les visiteurs en un jour, pas en un an.
       if (production && !res.getHeader('Cache-Control') && !('v' in res.req.query)) res.setHeader('Cache-Control', 'public, max-age=86400');
@@ -153,7 +164,7 @@ function create() {
 
   // Les scènes 3D des pages de montage (data/scenes/<kit>.json), lues par assets/js/scene.js.
   app.get('/scenes/:kit([a-z0-9-]+).json', (req, res, next) => {
-    res.sendFile(path.join(root, 'data', 'scenes', `${req.params.kit}.json`), { maxAge: production ? '1d' : 0 }, (err) => err && next());
+    res.sendFile(path.join(root, 'data', 'scenes', `${req.params.kit}.json`), { cacheControl: false, headers: { 'Cache-Control': production ? 'public, no-cache' : 'no-store' } }, (err) => err && next());
   });
 
   const prefix = (lang) => (lang === DEFAULT_LANG ? '' : `/${lang}`);
