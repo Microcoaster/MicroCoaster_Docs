@@ -357,7 +357,7 @@ Un [lien](part:legacy-catwalk-link) réunit deux sections voisines, avec deux vi
 
 ::scene legacy 44 sans | Un lien de passerelle et ses deux vis M2x4
 
-::gallery legacy-lift-catwalk 1,3 | La passerelle montée au sommet du lift, et la passerelle entière du Legacy Kit, longue de deux segments de lift
+::gallery legacy-lift-catwalk 1 | La passerelle montée au sommet du lift
 
 ## 15. Monter les roues du train
 

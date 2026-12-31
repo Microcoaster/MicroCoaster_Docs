@@ -229,7 +229,7 @@ function build(labels) {
       const [pw, ph] = PLATES[src.slice(7)] || [1680, 1198];
       return (
         `<figure class="figure plate"><a href="${base}-1680.webp" data-zoom aria-label="${zoomLabel(labels, esc(alt))}">` +
-        `<img src="${base}-840.webp" srcset="${base}-840.webp ${pw / 2}w, ${base}-1680.webp ${pw}w" sizes="(max-width: 900px) 100vw, 820px" ` +
+        `<img src="${base}-840.webp" srcset="${base}-840.webp ${pw / 2}w, ${base}-1680.webp ${pw}w" sizes="(max-width: 700px) 100vw, 640px" ` +
         `alt="${esc(alt)}" width="${pw}" height="${ph}" loading="lazy" decoding="async"><span class="plate-zoom">${icon('maximize-2')}</span></a>` +
         `${alt ? `<figcaption>${esc(typo(labels.lang, alt))}</figcaption>` : ''}</figure>`
       );
@@ -564,7 +564,7 @@ function directive(name, args, labels) {
     return (
       `<figure class="figure plate scene" data-scene="${kit}" data-plate="${Number(n)}" data-src="/scenes/${kit}.json"${run ? ' data-run' : ''}><div class="scene-stage">` +
       `<a href="${base}-1680.webp" data-zoom aria-label="${zoomLabel(labels, alt)}">` +
-      `<img src="${base}-840.webp" srcset="${base}-840.webp ${pw / 2}w, ${base}-1680.webp ${pw}w" sizes="(max-width: 900px) 100vw, 820px" ` +
+      `<img src="${base}-840.webp" srcset="${base}-840.webp ${pw / 2}w, ${base}-1680.webp ${pw}w" sizes="(max-width: 700px) 100vw, 640px" ` +
       `alt="${alt}" width="${pw}" height="${ph}" ${run ? '' : 'loading="lazy" '}decoding="async"><span class="plate-zoom">${icon('maximize-2')}</span></a>` +
       `<div class="scene-tools" hidden>${run ? tool('pause', 'pause', fr ? 'Arrêter le train' : 'Stop the train') + tool('play', 'play', fr ? 'Faire rouler le train' : 'Run the train') : ''}${tool('in', 'plus', fr ? 'Zoom avant' : 'Zoom in')}${tool('out', 'minus', fr ? 'Zoom arrière' : 'Zoom out')}` +
       `${tool('reset', 'rotate-ccw', fr ? 'Revenir à la vue de départ' : 'Back to the starting view')}${tool('close', 'image', fr ? "Revenir à l'image" : 'Back to the image')}</div></div>` +
@@ -590,7 +590,7 @@ function directive(name, args, labels) {
     return (
       `<figure class="figure plate train3d" data-train3d="${kind}"><div class="train3d-frame"><div class="train3d-stage">` +
       `<a href="${base}-1680.webp" data-zoom aria-label="${zoomLabel(labels, alt)}">` +
-      `<img src="${base}-840.webp" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 900px) 100vw, 820px" ` +
+      `<img src="${base}-840.webp" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 700px) 100vw, 640px" ` +
       `alt="${alt}" width="1680" height="945" loading="lazy" decoding="async"><span class="plate-zoom">${icon('maximize-2')}</span></a>` +
       `<div class="train3d-tools" data-live hidden>${tool('in', 'plus', say.zoom_in)}${tool('out', 'minus', say.zoom_out)}` +
       `${tool('reset', 'rotate-ccw', say.reset)}${tool('close', 'image', say.close)}</div>` +
@@ -612,7 +612,7 @@ function directive(name, args, labels) {
     const base = `/img/assembly/${id}`;
     return (
       `<figure class="figure assembly"><picture>` +
-      `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 900px) 100vw, 820px">` +
+      `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 600px) 100vw, 512px">` +
       `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>` +
       `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
     );

@@ -3,7 +3,7 @@ title: Le train Legacy
 nav: Le train
 description: Le Python coach de la Legacy Series. Ses pièces, le montage des roues, des châssis et des wagons étape par étape, son entretien et ses problèmes connus.
 forum: legacy
-photo: cat:legacy-python-coach-photo-1
+photo: legacytrain
 updated: 2026-12-31
 ---
 

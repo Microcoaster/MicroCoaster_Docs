@@ -357,7 +357,7 @@ A [link](part:legacy-catwalk-link) joins two neighbouring sections, with two M2x
 
 ::scene legacy 44 sans | A catwalk link and its two M2x4 screws
 
-::gallery legacy-lift-catwalk 1,3 | The catwalk fitted at the top of the lift, and the whole catwalk of the Legacy Kit, two lift segments long
+::gallery legacy-lift-catwalk 1 | The catwalk fitted at the top of the lift
 
 ## 15. Wheel assembly guide
 

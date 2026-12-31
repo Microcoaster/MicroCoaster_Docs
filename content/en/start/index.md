@@ -10,160 +10,160 @@ This index lists subjects and parts in alphabetical order. Each line leads to th
 
 ## Subjects
 
-The words followed by "glossary" are defined there. The link leads to the page where the subject is explained in full.
+Each subject opens the section that explains it. The name of the page is written next to it.
 
-- **18650 cell** (glossary): [The lift's cell](/drive/lift-hill#the-cell), in Lift V1
-- **airtime** (glossary): [G-forces](/layout/physics#g-forces), in Coaster physics
-- **assembly tips**: [Assembly tips for the Legacy Series](/legacy/tips)
-- **ball bearing** (glossary): [Step 6: the coupling](/legacy/train#step-6-the-coupling), in The Legacy train
-- **banked turns**: [5.5 Banked Turns](/layout/physics#5-5-banked-turns), in Coaster physics
-- **base** (glossary): [The platform connection](/legacy/basics#the-platform-connection), in System fundamentals
-- **basic assemblies**: [The six assemblies](/legacy/basics#the-six-assemblies), in System fundamentals
-- **before you build: time, space, tools**: [Before you build](/start/before-you-build)
-- **bolt and nut** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
-- **bracket** (glossary): [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
-- **brake run** (glossary): [Brake run](/drive/brake-run)
-- **brake-run catwalk**: [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
-- **brake-run segment** (glossary): [Brake run](/drive/brake-run)
-- **buying safely**: [Buying safely](/legacy/kits#buying-safely), in Legacy Series kits
-- **calculating forces, worked figures**: [6.1 Calculating Forces](/layout/physics#6-1-calculating-forces), in Coaster physics
-- **care of the train**: [Care](/legacy/train#care), in The Legacy train
-- **catwalk** (glossary): [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
-- **catwalk link** (glossary): [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation), in Legacy Kit manual
-- **centripetal force** (glossary): [Forces](/layout/physics#forces), in Coaster physics
-- **chain** (glossary): [Assembling and fitting the chain](/legacy/chain)
-- **chain dog** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift V1
-- **chain that jams**: [The chain jams](/drive/lift-hill#the-chain-jams), in Lift V1
-- **chain, fitting in seven steps**: [Fitting the chain](/legacy/chain#fitting-the-chain), in Assembling and fitting the chain
-- **chain, number of links**: [How many links](/legacy/chain#how-many-links), in Assembling and fitting the chain
-- **chain, order of the links**: [The order of the links](/legacy/chain#the-order-of-the-links), in Assembling and fitting the chain
-- **chain, reopening a link**: [Reopening the chain, or keeping it fitted](/legacy/chain#reopening-the-chain-or-keeping-it-fitted), in Assembling and fitting the chain
-- **chapter** (glossary): [Reading a manual page](/start/manuals#reading-a-manual-page), in The manuals and the guide
-- **coach** (glossary): [What it is](/legacy/train#what-it-is), in The Legacy train
-- **coach body** (glossary): [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
-- **coach chassis** (glossary): [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis), in The Legacy train
-- **corkscrew** (glossary): [5.3 Corkscrews](/layout/physics#5-3-corkscrews), in Coaster physics
-- **corkscrew, building it**: [4. Corkscrew inversion construction](/legacy/manual#4-corkscrew-inversion-construction), in Legacy Kit manual
-- **coupling** (glossary): [Step 6: the coupling](/legacy/train#step-6-the-coupling), in The Legacy train
-- **crest** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift V1
-- **crosstie** (glossary): [The track](/legacy/basics#the-track), in System fundamentals
-- **crossties, fitting them**: [10. Track assembly](/legacy/manual#10-track-assembly), in Legacy Kit manual
-- **dependencies between subjects**: [What depends on what](/start/manuals#what-depends-on-what), in The manuals and the guide
-- **drawbar** (glossary): [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis), in The Legacy train
-- **drops and hills**: [5.1 Drops and Hills](/layout/physics#5-1-drops-and-hills), in Coaster physics
-- **element** (glossary): [The art of shaping](/layout/physics#the-art-of-shaping), in Coaster physics
-- **energy**: [Energy](/layout/physics#energy), in Coaster physics
-- **expansions**: [Legacy Series expansions](/legacy/expansions)
-- **eye** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
-- **fence** (glossary): [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
-- **first run**: [First run](/legacy/train#first-run), in The Legacy train
-- **flange** (glossary): [Joint-C](/legacy/basics#joint-c), in System fundamentals
-- **flat helix** (glossary): [5.4 Helixes](/layout/physics#5-4-helixes), in Coaster physics
-- **flat helix, building it**: [5. Flat helix construction](/legacy/manual#5-flat-helix-construction), in Legacy Kit manual
-- **flat link** (glossary): [What the chain is made of](/legacy/chain#what-the-chain-is-made-of), in Assembling and fitting the chain
-- **foot** (glossary): [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a), in System fundamentals
-- **forces**: [Forces](/layout/physics#forces), in Coaster physics
-- **friction** (glossary): [Friction](/layout/physics#friction), in Coaster physics
-- **friction, reducing it**: [3.2 Minimizing Friction](/layout/physics#3-2-minimizing-friction), in Coaster physics
-- **front chassis** (glossary): [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis), in The Legacy train
-- **front cover** (glossary): [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
-- **Fundament** (glossary): [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a), in System fundamentals
-- **g-forces** (glossary): [G-forces](/layout/physics#g-forces), in Coaster physics
-- **gear** (glossary): [Fitting the chain](/legacy/chain#fitting-the-chain), in Assembling and fitting the chain
-- **glue for the fences**: [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
-- **gravity** (glossary): [Forces](/layout/physics#forces), in Coaster physics
-- **guide** (glossary): [Coaster physics](/layout/physics)
-- **hand crank** (glossary): [The hand-cranked version](/drive/lift-hill#the-hand-cranked-version), in Lift V1
-- **heartline** (glossary): [The heartline](/layout/physics#the-heartline), in Coaster physics
-- **helixes**: [5.4 Helixes](/layout/physics#5-4-helixes), in Coaster physics
-- **Immelmann** (glossary): [3. Immelmann construction](/legacy/manual#3-immelmann-construction), in Legacy Kit manual
-- **inertia** (glossary): [Forces](/layout/physics#forces), in Coaster physics
-- **inset** (glossary): [Reading a manual page](/start/manuals#reading-a-manual-page), in The manuals and the guide
-- **inversion** (glossary): [The shape](/layout/looping#the-shape), in Building a looping
-- **"Items" list** (glossary): [The parts of the train](/legacy/train#the-parts-of-the-train), in The Legacy train
-- **joint too tight or too loose**: [Supports and joints](/legacy/tips#supports-and-joints), in Assembly tips for the Legacy Series
-- **Joint-A** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
-- **Joint-B** (glossary): [Joint-A to Joint-B](/legacy/basics#joint-a-to-joint-b), in System fundamentals
-- **Joint-C** (glossary): [Joint-C](/legacy/basics#joint-c), in System fundamentals
-- **Joint-D** (glossary): [Joint-D](part:legacy-joint-d)
-- **Joint-E** (glossary): [Joint-E](part:legacy-joint-e)
-- **kinetic energy** (glossary): [Energy](/layout/physics#energy), in Coaster physics
-- **kits of the Legacy Series**: [The kits](/legacy/kits#the-kits), in Legacy Series kits
-- **lap bar** (glossary): [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
-- **layout, how much room**: [How much room](/layout/design#how-much-room), in Designing a layout
-- **layout, how much track**: [How much track](/layout/design#how-much-track), in Designing a layout
-- **Legacy Kit manual**: [Legacy Kit manual](/legacy/manual)
-- **lift** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift V1
-- **lift catwalk**: [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation), in Legacy Kit manual
-- **lift segment** (glossary): [Parts](/drive/lift-hill#parts), in Lift V1
-- **lift unit** (glossary): [The lift unit](/legacy/basics#the-lift-unit), in System fundamentals
-- **lift, adding a segment**: [Adding a segment](/drive/lift-hill#adding-a-segment), in Lift V1
-- **lift, speed control**: [The speed control](/drive/lift-hill#the-speed-control), in Lift V1
-- **Lift-Segment-E** (glossary): [Lift-Segment-E](part:legacy-lift-top)
-- **link with hook** (glossary): [The order of the links](/legacy/chain#the-order-of-the-links), in Assembling and fitting the chain
-- **looping** (glossary): [The shape](/layout/looping#the-shape), in Building a looping
-- **looping, parts list**: [The parts](/layout/looping#the-parts), in Building a looping
-- **looping, supports**: [The supports](/layout/looping#the-supports), in Building a looping
-- **loops, the physics**: [5.2 Loops](/layout/physics#5-2-loops), in Coaster physics
-- **M2x4 and M2x5 fasteners** (glossary): [Fasteners](/start/before-you-build#fasteners), in Before you build
-- **manual** (glossary): [The four documents](/start/manuals#the-four-documents), in The manuals and the guide
-- **mount** (glossary): [Track-B and Track-C](/legacy/basics#track-b-and-track-c), in System fundamentals
-- **manuals and guide**: [The four documents](/start/manuals#the-four-documents), in The manuals and the guide
-- **ordering a part**: [Ordering](/legacy/parts#ordering), in Legacy Series parts
-- **part names across the ranges**: [One part, three names](/legacy/parts#one-part-three-names), in Legacy Series parts
-- **parts index, Legacy Kit**: [Parts index](/legacy/manual#16-parts-index), in Legacy Kit manual
-- **parts index, Starter Kit**: [9. Components index](/legacy/starter-manual#9-components-index), in Starter Kit manual
-- **parts, illustrated index**: [Legacy Series parts](/legacy/parts)
-- **pin** (glossary): [Step 1: the four wheel assemblies](/legacy/train#step-1-the-four-wheel-assemblies), in The Legacy train
-- **plate** (glossary): [Reading a manual page](/start/manuals#reading-a-manual-page), in The manuals and the guide
-- **platform** (glossary): [The platform connection](/legacy/basics#the-platform-connection), in System fundamentals
-- **platform connection**: [The platform connection](/legacy/basics#the-platform-connection), in System fundamentals
-- **Platform-D and Platform-E** (glossary): [The base](/legacy/parts#the-base), in Legacy Series parts
-- **plug** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
-- **potential energy** (glossary): [Energy](/layout/physics#energy), in Coaster physics
-- **power for the lift**: [The lift's cell](/drive/lift-hill#the-cell), in Lift V1
-- **product generations**: [Which generation do I have?](/start/generations)
-- **Python coach** (glossary): [What it is](/legacy/train#what-it-is), in The Legacy train
-- **rail** (glossary): [12. Rail installation](/legacy/manual#12-rail-installation), in Legacy Kit manual
-- **rails, fitting them**: [12. Rail installation](/legacy/manual#12-rail-installation), in Legacy Kit manual
-- **rails, tips**: [Rails](/legacy/tips#rails), in Assembly tips for the Legacy Series
-- **reading order by kit**: [Where to start with your kit](/start/manuals#where-to-start-with-your-kit), in The manuals and the guide
-- **seat** (glossary): [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
-- **seats and coach bodies**: [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
-- **shaping the track, the look**: [The art of shaping](/layout/physics#the-art-of-shaping), in Coaster physics
-- **shaping the track, the handling**: [Shaping the track](/layout/design#shaping-the-track), in Designing a layout
-- **sheet** (glossary): [Legacy Series parts](/legacy/parts)
-- **socket** (glossary): [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a), in System fundamentals
-- **speed control** (glossary): [The lift unit](/legacy/basics#the-lift-unit), in System fundamentals
-- **speed of the layout**: [Speed](/layout/design#speed), in Designing a layout
-- **spine** (glossary): [8. Track spine connection](/legacy/manual#8-track-spine-connection), in Legacy Kit manual
-- **spine clip** (glossary): [Track-B and Track-C](/legacy/basics#track-b-and-track-c), in System fundamentals
-- **spine, connecting it**: [8. Track spine connection](/legacy/manual#8-track-spine-connection), in Legacy Kit manual
-- **spine, cutting it**: [9. Track spine adjustment](/legacy/manual#9-track-spine-adjustment), in Legacy Kit manual
-- **spine, joining two lengths**: [Joining two lengths of spine](/legacy/tips#joining-two-lengths-of-spine), in Assembly tips for the Legacy Series
-- **stall** (glossary): [Supports](/layout/design#supports), in Designing a layout
-- **Starter Kit Lite manual**: [Starter Kit Lite manual](/legacy/lite-manual)
-- **Starter Kit manual**: [Starter Kit manual](/legacy/starter-manual)
-- **step** (glossary): [Reading a manual page](/start/manuals#reading-a-manual-page), in The manuals and the guide
-- **structure** (glossary): [What depends on what](/start/manuals#what-depends-on-what), in The manuals and the guide
-- **support** (glossary): [The five support lengths](/legacy/basics#the-five-support-lengths), in System fundamentals
-- **support and warranty**: [Support and warranty](/help/support)
-- **support lengths**: [The five support lengths](/legacy/basics#the-five-support-lengths), in System fundamentals
-- **tools**: [Tools](/start/before-you-build#tools), in Before you build
-- **track** (glossary): [The track](/legacy/basics#the-track), in System fundamentals
-- **Track-B and Track-C** (glossary): [Track-B and Track-C](/legacy/basics#track-b-and-track-c), in System fundamentals
-- **Track-Bridge** (glossary): [10. Track assembly](/legacy/manual#10-track-assembly), in Legacy Kit manual
-- **train that does not finish the lap**: [The train does not finish the lap](/help/troubleshooting#the-train-does-not-finish-the-lap), in Troubleshooting
-- **train that loses speed**: [The train loses speed over time](/legacy/train#the-train-loses-speed-over-time), in The Legacy train
-- **train, the assembly**: [Assembly](/legacy/train#assembly), in The Legacy train
-- **train, the parts**: [The parts of the train](/legacy/train#the-parts-of-the-train), in The Legacy train
-- **train, weight distribution**: [7.1 Train Design and Weight Distribution](/layout/physics#7-1-train-design-and-weight-distribution), in Coaster physics
-- **trestle** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
-- **troubleshooting**: [Troubleshooting](/help/troubleshooting)
-- **USB-C socket of the lift unit**: [The lift unit](/legacy/basics#the-lift-unit), in System fundamentals
-- **V-Track** (glossary): [The system](/legacy/kits#the-system), in Legacy Series kits
-- **wheel assembly** (glossary): [Step 1: the four wheel assemblies](/legacy/train#step-1-the-four-wheel-assemblies), in The Legacy train
-- **wheels**: [The wheels](/legacy/train#the-wheels), in The Legacy train
+- [18650 cell](/drive/lift-hill#the-cell) Lift V1
+- [Airtime](/layout/physics#g-forces) Coaster physics
+- [Assembly tips](/legacy/tips)
+- [Ball bearing](/legacy/train#step-6-the-coupling) The Legacy train
+- [Banked turns](/layout/physics#5-5-banked-turns) Coaster physics
+- [Base](/legacy/basics#the-platform-connection) System fundamentals
+- [Basic assemblies](/legacy/basics#the-six-assemblies) System fundamentals
+- [Before you build: time, space, tools](/start/before-you-build)
+- [Bolt and nut](/legacy/basics#joint-a-to-joint-a) System fundamentals
+- [Bracket](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
+- [Brake run](/drive/brake-run)
+- [Brake-run catwalk](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
+- [Brake-run segment](/drive/brake-run) Brake run
+- [Buying safely](/legacy/kits#buying-safely) Legacy Series kits
+- [Calculating forces, worked figures](/layout/physics#6-1-calculating-forces) Coaster physics
+- [Care of the train](/legacy/train#care) The Legacy train
+- [Catwalk](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
+- [Catwalk link](/legacy/manual#14-lift-hill-catwalk-installation) Legacy Kit manual
+- [Centripetal force](/layout/physics#forces) Coaster physics
+- [Chain](/legacy/chain) Assembling and fitting the chain
+- [Chain dog](/drive/lift-hill#how-it-works) Lift V1
+- [Chain that jams](/drive/lift-hill#the-chain-jams) Lift V1
+- [Chain, fitting in seven steps](/legacy/chain#fitting-the-chain) Assembling and fitting the chain
+- [Chain, number of links](/legacy/chain#how-many-links) Assembling and fitting the chain
+- [Chain, order of the links](/legacy/chain#the-order-of-the-links) Assembling and fitting the chain
+- [Chain, reopening a link](/legacy/chain#reopening-the-chain-or-keeping-it-fitted) Assembling and fitting the chain
+- [Chapter](/start/manuals#reading-a-manual-page) The manuals and the guide
+- [Coach](/legacy/train#what-it-is) The Legacy train
+- [Coach body](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
+- [Coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis) The Legacy train
+- [Corkscrew](/layout/physics#5-3-corkscrews) Coaster physics
+- [Corkscrew, building it](/legacy/manual#4-corkscrew-inversion-construction) Legacy Kit manual
+- [Coupling](/legacy/train#step-6-the-coupling) The Legacy train
+- [Crest](/drive/lift-hill#how-it-works) Lift V1
+- [Crosstie](/legacy/basics#the-track) System fundamentals
+- [Crossties, fitting them](/legacy/manual#10-track-assembly) Legacy Kit manual
+- [Dependencies between subjects](/start/manuals#what-depends-on-what) The manuals and the guide
+- [Drawbar](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis) The Legacy train
+- [Drops and hills](/layout/physics#5-1-drops-and-hills) Coaster physics
+- [Element](/layout/physics#the-art-of-shaping) Coaster physics
+- [Energy](/layout/physics#energy) Coaster physics
+- [Expansions](/legacy/expansions) Legacy Series expansions
+- [Eye](/legacy/basics#joint-a-to-joint-a) System fundamentals
+- [Fence](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
+- [First run](/legacy/train#first-run) The Legacy train
+- [Flange](/legacy/basics#joint-c) System fundamentals
+- [Flat helix](/layout/physics#5-4-helixes) Coaster physics
+- [Flat helix, building it](/legacy/manual#5-flat-helix-construction) Legacy Kit manual
+- [Flat link](/legacy/chain#what-the-chain-is-made-of) Assembling and fitting the chain
+- [Foot](/legacy/basics#feet-a-to-platform-a) System fundamentals
+- [Forces](/layout/physics#forces) Coaster physics
+- [Friction](/layout/physics#friction) Coaster physics
+- [Friction, reducing it](/layout/physics#3-2-minimizing-friction) Coaster physics
+- [Front chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis) The Legacy train
+- [Front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
+- [Fundament](/legacy/basics#feet-a-to-platform-a) System fundamentals
+- [G-forces](/layout/physics#g-forces) Coaster physics
+- [Gear](/legacy/chain#fitting-the-chain) Assembling and fitting the chain
+- [Glue for the fences](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
+- [Gravity](/layout/physics#forces) Coaster physics
+- [Guide](/layout/physics) Coaster physics
+- [Hand crank](/drive/lift-hill#the-hand-cranked-version) Lift V1
+- [Heartline](/layout/physics#the-heartline) Coaster physics
+- [Helixes](/layout/physics#5-4-helixes) Coaster physics
+- [Immelmann](/legacy/manual#3-immelmann-construction) Legacy Kit manual
+- [Inertia](/layout/physics#forces) Coaster physics
+- [Inset](/start/manuals#reading-a-manual-page) The manuals and the guide
+- [Inversion](/layout/looping#the-shape) Building a looping
+- ["Items" list](/legacy/train#the-parts-of-the-train) The Legacy train
+- [Joint too tight or too loose](/legacy/tips#supports-and-joints) Assembly tips for the Legacy Series
+- [Joint-A](/legacy/basics#joint-a-to-joint-a) System fundamentals
+- [Joint-B](/legacy/basics#joint-a-to-joint-b) System fundamentals
+- [Joint-C](/legacy/basics#joint-c) System fundamentals
+- [Joint-D](part:legacy-joint-d) Joint-D
+- [Joint-E](part:legacy-joint-e) Joint-E
+- [Kinetic energy](/layout/physics#energy) Coaster physics
+- [Kits of the Legacy Series](/legacy/kits#the-kits) Legacy Series kits
+- [Lap bar](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
+- [Layout, how much room](/layout/design#how-much-room) Designing a layout
+- [Layout, how much track](/layout/design#how-much-track) Designing a layout
+- [Legacy Kit manual](/legacy/manual)
+- [Lift](/drive/lift-hill#how-it-works)
+- [Lift catwalk](/legacy/manual#14-lift-hill-catwalk-installation) Legacy Kit manual
+- [Lift segment](/drive/lift-hill#parts) Lift V1
+- [Lift unit](/legacy/basics#the-lift-unit) System fundamentals
+- [Lift, adding a segment](/drive/lift-hill#adding-a-segment) Lift V1
+- [Lift, speed control](/drive/lift-hill#the-speed-control) Lift V1
+- [Lift-Segment-E](part:legacy-lift-top) Lift-Segment-E
+- [Link with hook](/legacy/chain#the-order-of-the-links) Assembling and fitting the chain
+- [Looping](/layout/looping#the-shape) Building a looping
+- [Looping, parts list](/layout/looping#the-parts) Building a looping
+- [Looping, supports](/layout/looping#the-supports) Building a looping
+- [Loops, the physics](/layout/physics#5-2-loops) Coaster physics
+- [M2x4 and M2x5 fasteners](/start/before-you-build#fasteners) Before you build
+- [Manual](/start/manuals#the-four-documents) The manuals and the guide
+- [Mount](/legacy/basics#track-b-and-track-c) System fundamentals
+- [Manuals and guide](/start/manuals#the-four-documents) The manuals and the guide
+- [Ordering a part](/legacy/parts#ordering) Legacy Series parts
+- [Part names across the ranges](/legacy/parts#one-part-three-names) Legacy Series parts
+- [Parts index, Legacy Kit](/legacy/manual#16-parts-index) Legacy Kit manual
+- [Parts index, Starter Kit](/legacy/starter-manual#9-components-index) Starter Kit manual
+- [Parts, illustrated index](/legacy/parts) Legacy Series parts
+- [Pin](/legacy/train#step-1-the-four-wheel-assemblies) The Legacy train
+- [Plate](/start/manuals#reading-a-manual-page) The manuals and the guide
+- [Platform](/legacy/basics#the-platform-connection) System fundamentals
+- [Platform connection](/legacy/basics#the-platform-connection) System fundamentals
+- [Platform-D and Platform-E](/legacy/parts#the-base) Legacy Series parts
+- [Plug](/legacy/basics#joint-a-to-joint-a) System fundamentals
+- [Potential energy](/layout/physics#energy) Coaster physics
+- [Power for the lift](/drive/lift-hill#the-cell) Lift V1
+- [Product generations](/start/generations) Which generation do I have?
+- [Python coach](/legacy/train#what-it-is) The Legacy train
+- [Rail](/legacy/manual#12-rail-installation) Legacy Kit manual
+- [Rails, fitting them](/legacy/manual#12-rail-installation) Legacy Kit manual
+- [Rails, tips](/legacy/tips#rails) Assembly tips for the Legacy Series
+- [Reading order by kit](/start/manuals#where-to-start-with-your-kit) The manuals and the guide
+- [Seat](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
+- [Seats and coach bodies](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover) The Legacy train
+- [Shaping the track, the look](/layout/physics#the-art-of-shaping) Coaster physics
+- [Shaping the track, the handling](/layout/design#shaping-the-track) Designing a layout
+- [Sheet](/legacy/parts) Legacy Series parts
+- [Socket](/legacy/basics#feet-a-to-platform-a) System fundamentals
+- [Speed control](/legacy/basics#the-lift-unit) System fundamentals
+- [Speed of the layout](/layout/design#speed) Designing a layout
+- [Spine](/legacy/manual#8-track-spine-connection) Legacy Kit manual
+- [Spine clip](/legacy/basics#track-b-and-track-c) System fundamentals
+- [Spine, connecting it](/legacy/manual#8-track-spine-connection) Legacy Kit manual
+- [Spine, cutting it](/legacy/manual#9-track-spine-adjustment) Legacy Kit manual
+- [Spine, joining two lengths](/legacy/tips#joining-two-lengths-of-spine) Assembly tips for the Legacy Series
+- [Stall](/layout/design#supports) Designing a layout
+- [Starter Kit Lite manual](/legacy/lite-manual)
+- [Starter Kit manual](/legacy/starter-manual)
+- [Step](/start/manuals#reading-a-manual-page) The manuals and the guide
+- [Structure](/start/manuals#what-depends-on-what) The manuals and the guide
+- [Support](/legacy/basics#the-five-support-lengths) System fundamentals
+- [Support and warranty](/help/support)
+- [Support lengths](/legacy/basics#the-five-support-lengths) System fundamentals
+- [Tools](/start/before-you-build#tools) Before you build
+- [Track](/legacy/basics#the-track) System fundamentals
+- [Track-B and Track-C](/legacy/basics#track-b-and-track-c) System fundamentals
+- [Track-Bridge](/legacy/manual#10-track-assembly) Legacy Kit manual
+- [Train that does not finish the lap](/help/troubleshooting#the-train-does-not-finish-the-lap) Troubleshooting
+- [Train that loses speed](/legacy/train#the-train-loses-speed-over-time) The Legacy train
+- [Train, the assembly](/legacy/train#assembly) The Legacy train
+- [Train, the parts](/legacy/train#the-parts-of-the-train) The Legacy train
+- [Train, weight distribution](/layout/physics#7-1-train-design-and-weight-distribution) Coaster physics
+- [Trestle](/legacy/basics#joint-a-to-joint-a) System fundamentals
+- [Troubleshooting](/help/troubleshooting)
+- [USB-C socket of the lift unit](/legacy/basics#the-lift-unit) System fundamentals
+- [V-Track](/legacy/kits#the-system) Legacy Series kits
+- [Wheel assembly](/legacy/train#step-1-the-four-wheel-assemblies) The Legacy train
+- [Wheels](/legacy/train#the-wheels) The Legacy train
 
 ## Parts
 
@@ -223,7 +223,7 @@ The pages of the documentation, in the order of the table of contents.
 
 - **Start here**: [The manuals and the guide](/start/manuals), [Which generation do I have?](/start/generations), [Before you build](/start/before-you-build), [Glossary](/start/glossary)
 - **Legacy Series**: [Legacy Series kits](/legacy/kits), [System fundamentals](/legacy/basics), [Legacy Kit manual](/legacy/manual), [Starter Kit manual](/legacy/starter-manual), [Starter Kit Lite manual](/legacy/lite-manual), [Assembling and fitting the chain](/legacy/chain), [The Legacy train](/legacy/train), [Legacy Series parts](/legacy/parts), [Legacy Series expansions](/legacy/expansions), [Assembly tips for the Legacy Series](/legacy/tips)
-- **Founders Edition**: [Founders Edition](/founders/overview)
+- [Founders Edition](/founders/overview)
 - **Zephyr**: [Zephyr](/zephyr/overview), [Printable all-in-one model](/zephyr/printable-model)
 - **Layouts**: [Designing a layout](/layout/design), [Coaster physics](/layout/physics), [Building a looping](/layout/looping)
 - **Lift, brakes and launch**: [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run)

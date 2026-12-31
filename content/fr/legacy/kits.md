@@ -3,7 +3,6 @@ title: Les kits Legacy Series
 nav: Kits et contenu
 description: Ce que contient chaque kit Legacy Series, la longueur de voie, l'échelle, et ce qui est encore en vente aujourd'hui.
 forum: legacy
-status: paused
 photo: kit
 updated: 2026-12-31
 ---

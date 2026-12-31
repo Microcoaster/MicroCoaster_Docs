@@ -117,7 +117,7 @@ function model(url, GLTFLoader) {
 }
 
 /** Les volumes du train (voir assets/js/train3d.js pour le format) : rend une fonction clé → géométrie. `fine` : les pièces à prendre dans la version détaillée. */
-function trainPieces({ model: url, detail, fine }, THREE) {
+export function trainPieces({ model: url, detail, fine }, THREE) {
   const id = `${url} ${detail}`;
   if (!files.has(id)) {
     files.set(
@@ -581,7 +581,7 @@ function crossSprite(THREE, sign) {
  * La boucle entière, lift puis voie, mesurée au fil du parcours. `height(s)` : l'altitude de la voie à s millimètres du
  * début du lift. `poses(s, train)` : les repères des véhicules attelés, l'avant du train à s ; x vers l'avant, z vers le haut.
  */
-function course(THREE, track) {
+export function course(THREE, track) {
   const loop = track.lift.slice(0, -1).concat(track.path.slice(0, -1));
   const start = [0];
   loop.forEach((q, i) => {

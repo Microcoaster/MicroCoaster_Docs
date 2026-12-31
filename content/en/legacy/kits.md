@@ -3,7 +3,6 @@ title: Legacy Series kits
 nav: Kits and contents
 description: What each Legacy Series kit contains, how much track you get, the scale, and what is still on sale today.
 forum: legacy
-status: paused
 photo: kit
 updated: 2026-12-31
 ---

@@ -8,7 +8,11 @@ updated: 2026-12-31
 
 ## How it works
 
-The brake run is a friction brake. A channel runs down the middle of the segment and touches the underside of the train as it passes. The higher the channel, the harder it brakes.
+The brake run is a friction brake. A bar runs down the middle of the segment and rubs against the underside of the train as it passes. The higher the bar, the harder it brakes.
+
+Two hex socket screws, on the side of the segment, set its height. Tighten them with the Allen key: the bar rises. Loosen them: it goes back down.
+
+::assembly brake-set | Bar down, the train runs through. The Allen key tightens the two screws, the bar rises, and the next train stops
 
 ::gallery legacy-brake-run-expansion 4,5 | The brake segment, without and with its catwalk
 

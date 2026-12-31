@@ -8,7 +8,11 @@ updated: 2026-12-31
 
 ## Fonctionnement
 
-La zone de freinage est un frein à friction. Un canal court au milieu du segment et touche le dessous du train à son passage. Plus le canal est haut, plus le freinage est fort.
+La zone de freinage est un frein à friction. Une barre court au milieu du segment et frotte sous le train à son passage. Plus la barre est haute, plus le freinage est fort.
+
+Deux vis à six pans creux, sur le côté du segment, règlent sa hauteur. Serrez-les avec la clé Allen : la barre monte. Desserrez-les : elle redescend.
+
+::assembly brake-set | Barre basse, le train passe. La clé Allen serre les deux vis, la barre monte, et le train suivant s'arrête
 
 ::gallery legacy-brake-run-expansion 4,5 | Le segment de frein, sans et avec sa passerelle
 

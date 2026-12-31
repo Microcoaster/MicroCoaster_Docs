@@ -149,7 +149,7 @@ function links(kit) {
 /* ---------- Seconde boucle : la pose dans le lift ---------- */
 
 /** Une clé Allen, en mm : le petit bras part de l'origine vers -Y, le grand repart du coude vers +X. */
-function allenKey(material) {
+export function allenKey(material) {
   const r = 1.45, bend = 5, short = 19, long = 62, curve = new THREE.CurvePath();
   curve.add(new THREE.LineCurve3(V(0, 0, 0), V(0, -short + bend, 0)));
   curve.add(new THREE.QuadraticBezierCurve3(V(0, -short + bend, 0), V(0, -short, 0), V(bend, -short, 0)));

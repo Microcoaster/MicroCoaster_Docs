@@ -20,7 +20,7 @@
       %>
       <% if (headFile) { %><div class="doc-photo<%= photoFrame(page.photo) %>"><img src="/img/catalogue/<%= headFile %>.webp" alt="" width="<%= headPic ? headPic.size[0] : 1600 %>" height="<%= headPic ? headPic.size[1] : 1600 %>" fetchpriority="high" decoding="async"></div><% } else if (page.photo) { %><div class="doc-photo<%= photoFrame(page.photo) %>"><%- photo(page.photo, { sizes: '(max-width: 900px) 117vw, 880px', lazy: false }) %></div><% } %>
 
-      <div class="prose<%= page.even ? ' prose-even' : '' %>">
+      <div class="prose<%= page.even ? ' prose-even' : '' %><%= page.slug === 'start/index' ? ' prose-index' : '' %>">
         <%- page.html %>
       </div>
     </article>

@@ -39,7 +39,7 @@ function razorBlade(THREE) {
 
 /* ---------- Le décor : les pièces du kit autour de la coupe ---------- */
 
-function stage(kit, plate, centre, reach, keep) {
+export function stage(kit, plate, centre, reach, keep) {
   const { legacy: data, parts, INK } = kit, scene = new THREE.Scene(), shade = keep.shade || 420;
   scene.background = kit.backdrop();
   scene.add(new THREE.HemisphereLight(0xffffff, 0xa3a8b4, 1.7));
@@ -91,7 +91,7 @@ function stage(kit, plate, centre, reach, keep) {
 const range = (a, b, step = 4) => { const n = Math.max(2, Math.ceil((b - a) / step)); return Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n); };
 
 /** Un tube qui suit une suite de points, redessiné à chaque image. `caps` : les deux bouts sont des coupes franches. */
-function hose(radius, material) {
+export function hose(radius, material) {
   const group = new THREE.Group(), body = new THREE.Mesh(new THREE.BufferGeometry(), material), ends = [0, 1].map(() => new THREE.Mesh(new THREE.CircleGeometry(radius, 40), material));
   for (const m of [body, ...ends]) { m.castShadow = true; m.frustumCulled = false; group.add(m); }
   group.trace = (points) => {
@@ -161,7 +161,7 @@ function cutting(spec) {
 }
 
 const nearest = (track, P) => track.path.reduce((b, q, i) => { const d = V(q[0], q[1], q[2]).distanceTo(P); return d < b[0] ? [d, i] : b; }, [1e9, 0])[1];
-const find = (data, model) => { for (const s of data.steps) for (const l of s.parts) if (l.model === model) return l.at; return null; };
+export const find = (data, model) => { for (const s of data.steps) for (const l of s.parts) if (l.model === model) return l.at; return null; };
 
 /** De vrais trous ronds dans les tranches du segment, [point, direction du fond] : la matière est retirée, les parois se voient et s'assombrissent vers le fond. */
 function bore(scene, holes, radius, depth) {

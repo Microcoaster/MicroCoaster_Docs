@@ -1,6 +1,11 @@
-/* Boucle animée d'un assemblage de base (directive ::assembly) : une image, à la largeur du texte comme les autres vues.
+/* Boucle animée d'un assemblage de base (directive ::assembly) : une image centrée, à la largeur des images seules
+   (.pgallery-1 dans catalogue.css), plus petite que son fichier pour rester nette.
    Sans mouvement demandé (prefers-reduced-motion), <picture> sert l'image fixe de l'assemblage terminé. */
 
+.prose > .assembly {
+  width: min(100%, 32rem);
+  margin-inline: auto;
+}
 .assembly picture {
   display: block;
 }

@@ -3,7 +3,7 @@ title: The Legacy train
 nav: The train
 description: The Python coach of the Legacy Series. Its parts, the assembly of the wheels, chassis and coaches step by step, its care and its known problems.
 forum: legacy
-photo: cat:legacy-python-coach-photo-1
+photo: legacytrain
 updated: 2026-12-31
 ---
 

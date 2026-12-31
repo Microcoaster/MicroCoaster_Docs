@@ -10,160 +10,160 @@ Cet index range les sujets et les pièces par ordre alphabétique. Chaque ligne 
 
 ## Sujets
 
-Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où le sujet est expliqué en entier.
+Chaque sujet ouvre la section qui l'explique. Le nom de la page est écrit à côté.
 
-- **accu 18650** (glossaire) : [L'accu du lift](/drive/lift-hill#l-accu), dans Lift V1
-- **acheter en toute sécurité** : [Acheter en toute sécurité](/legacy/kits#acheter-en-toute-securite), dans Les kits Legacy Series
-- **airtime** (glossaire) : [Les forces g](/layout/physics#les-forces-g), dans La physique d'un coaster
-- **alimentation du lift** : [L'accu du lift](/drive/lift-hill#l-accu), dans Lift V1
-- **assemblages de base** : [Les six assemblages](/legacy/basics#les-six-assemblages), dans Les bases du système
-- **attelage** (glossaire) : [Étape 6 : l'attelage](/legacy/train#etape-6-l-attelage), dans Le train Legacy
-- **avant de monter : temps, place, outils** : [Avant de monter](/start/before-you-build)
-- **barre d'attelage** (glossaire) : [Étapes 2 à 5 : le châssis avant et les trois châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon), dans Le train Legacy
-- **barre de maintien** (glossaire) : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
-- **base** (glossaire) : [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes), dans Les bases du système
-- **bloc du lift** (glossaire) : [Le bloc du lift](/legacy/basics#le-bloc-du-lift), dans Les bases du système
-- **boulon et écrou** (glossaire) : [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a), dans Les bases du système
-- **bouton de vitesse** (glossaire) : [Le bloc du lift](/legacy/basics#le-bloc-du-lift), dans Les bases du système
-- **caisse de wagon** (glossaire) : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
-- **calcul des forces, exemples chiffrés** : [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces), dans La physique d'un coaster
-- **capot avant** (glossaire) : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
-- **chaîne** (glossaire) : [Monter et poser la chaîne](/legacy/chain)
-- **chaîne qui se bloque** : [La chaîne se bloque](/drive/lift-hill#la-chaine-se-bloque), dans Lift V1
-- **chaîne, nombre de maillons** : [Combien de maillons](/legacy/chain#combien-de-maillons), dans Monter et poser la chaîne
-- **chaîne, ordre des maillons** : [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons), dans Monter et poser la chaîne
-- **chaîne, pose en sept étapes** : [Poser la chaîne](/legacy/chain#poser-la-chaine), dans Monter et poser la chaîne
-- **chaîne, rouvrir un maillon** : [Rouvrir la chaîne, ou la garder montée](/legacy/chain#rouvrir-la-chaine-ou-la-garder-montee), dans Monter et poser la chaîne
-- **chapitre** (glossaire) : [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel), dans Les manuels et le guide
-- **châssis avant** (glossaire) : [Étapes 2 à 5 : le châssis avant et les trois châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon), dans Le train Legacy
-- **châssis de wagon** (glossaire) : [Étapes 2 à 5 : le châssis avant et les trois châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon), dans Le train Legacy
-- **chevalet** (glossaire) : [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a), dans Les bases du système
-- **circuit, combien de voie** : [Combien de voie](/layout/design#combien-de-voie), dans Concevoir un circuit
-- **circuit, quelle place** : [Quelle place](/layout/design#quelle-place), dans Concevoir un circuit
-- **clip de spine** (glossaire) : [Track-B et Track-C](/legacy/basics#track-b-et-track-c), dans Les bases du système
-- **colle des garde-corps** : [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage), dans Manuel du Legacy Kit
-- **collerette** (glossaire) : [Joint-C](/legacy/basics#joint-c), dans Les bases du système
-- **commander une pièce** : [Commander](/legacy/parts#commander), dans Les pièces de la Legacy Series
-- **conseils de montage** : [Conseils de montage pour la Legacy Series](/legacy/tips)
-- **console** (glossaire) : [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage), dans Manuel du Legacy Kit
-- **corkscrew** (glossaire) : [5.3 Corkscrews](/layout/physics#5-3-corkscrews), dans La physique d'un coaster
-- **corkscrew, le monter** : [4. Construire le corkscrew](/legacy/manual#4-construire-le-corkscrew), dans Manuel du Legacy Kit
-- **crête** (glossaire) : [Fonctionnement](/drive/lift-hill#fonctionnement), dans Lift V1
-- **dépannage** : [Dépannage](/help/troubleshooting)
-- **dépendances entre les sujets** : [Ce qui dépend de quoi](/start/manuals#ce-qui-depend-de-quoi), dans Les manuels et le guide
-- **descentes et bosses** : [5.1 Descentes et bosses](/layout/physics#5-1-descentes-et-bosses), dans La physique d'un coaster
-- **manuels et guide** : [Les quatre documents](/start/manuals#les-quatre-documents), dans Les manuels et le guide
-- **élément** (glossaire) : [L'art de la mise en forme](/layout/physics#l-art-de-la-mise-en-forme), dans La physique d'un coaster
-- **embase** (glossaire) : [Track-B et Track-C](/legacy/basics#track-b-et-track-c), dans Les bases du système
-- **emplacement** (glossaire) : [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a), dans Les bases du système
-- **énergie** : [L'énergie](/layout/physics#l-energie), dans La physique d'un coaster
-- **énergie cinétique** (glossaire) : [L'énergie](/layout/physics#l-energie), dans La physique d'un coaster
-- **énergie potentielle** (glossaire) : [L'énergie](/layout/physics#l-energie), dans La physique d'un coaster
-- **ensemble de roues** (glossaire) : [Étape 1 : les quatre ensembles de roues](/legacy/train#etape-1-les-quatre-ensembles-de-roues), dans Le train Legacy
-- **entretien du train** : [Entretien](/legacy/train#entretien), dans Le train Legacy
-- **étape** (glossaire) : [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel), dans Les manuels et le guide
-- **extensions** : [Les extensions Legacy Series](/legacy/expansions)
-- **fiche** (glossaire) : [Les pièces de la Legacy Series](/legacy/parts)
-- **force centripète** (glossaire) : [Les forces](/layout/physics#les-forces), dans La physique d'un coaster
-- **forces** : [Les forces](/layout/physics#les-forces), dans La physique d'un coaster
-- **forces g** (glossaire) : [Les forces g](/layout/physics#les-forces-g), dans La physique d'un coaster
-- **frottement** (glossaire) : [Le frottement](/layout/physics#le-frottement), dans La physique d'un coaster
-- **frottement, le réduire** : [3.2 Réduire les frottements](/layout/physics#3-2-reduire-les-frottements), dans La physique d'un coaster
-- **Fundament** (glossaire) : [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a), dans Les bases du système
-- **garde-corps** (glossaire) : [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage), dans Manuel du Legacy Kit
-- **générations de produits** : [Quelle génération ai-je ?](/start/generations)
-- **goupille** (glossaire) : [Étape 1 : les quatre ensembles de roues](/legacy/train#etape-1-les-quatre-ensembles-de-roues), dans Le train Legacy
-- **gravité** (glossaire) : [Les forces](/layout/physics#les-forces), dans La physique d'un coaster
-- **guide** (glossaire) : [La physique d'un coaster](/layout/physics)
-- **heartline** (glossaire) : [La heartline](/layout/physics#la-heartline), dans La physique d'un coaster
-- **hélice à plat** (glossaire) : [5.4 Hélices](/layout/physics#5-4-helices), dans La physique d'un coaster
-- **hélice à plat, la monter** : [5. Construire l'hélice à plat](/legacy/manual#5-construire-l-helice-a-plat), dans Manuel du Legacy Kit
-- **hélices** : [5.4 Hélices](/layout/physics#5-4-helices), dans La physique d'un coaster
-- **Immelmann** (glossaire) : [3. Construire l'Immelmann](/legacy/manual#3-construire-l-immelmann), dans Manuel du Legacy Kit
-- **index des pièces, Legacy Kit** : [Index des pièces](/legacy/manual#16-index-des-pieces), dans Manuel du Legacy Kit
-- **index des pièces, Starter Kit** : [9. Index des pièces](/legacy/starter-manual#9-index-des-pieces), dans Manuel du Starter Kit
-- **inertie** (glossaire) : [Les forces](/layout/physics#les-forces), dans La physique d'un coaster
-- **inversion** (glossaire) : [La forme](/layout/looping#la-forme), dans Construire un looping
-- **joint trop serré ou trop lâche** : [Supports et joints](/legacy/tips#supports-et-joints), dans Conseils de montage pour la Legacy Series
-- **Joint-A** (glossaire) : [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a), dans Les bases du système
-- **Joint-B** (glossaire) : [Joint-A sur Joint-B](/legacy/basics#joint-a-sur-joint-b), dans Les bases du système
-- **Joint-C** (glossaire) : [Joint-C](/legacy/basics#joint-c), dans Les bases du système
-- **Joint-D** (glossaire) : [Joint-D](part:legacy-joint-d)
-- **Joint-E** (glossaire) : [Joint-E](part:legacy-joint-e)
-- **kits de la Legacy Series** : [Les kits](/legacy/kits#les-kits), dans Les kits Legacy Series
-- **liaison des plateformes** : [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes), dans Les bases du système
-- **lien de passerelle** (glossaire) : [14. Installer la passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift), dans Manuel du Legacy Kit
-- **lift** (glossaire) : [Fonctionnement](/drive/lift-hill#fonctionnement), dans Lift V1
-- **lift, ajouter un segment** : [Ajouter un segment](/drive/lift-hill#ajouter-un-segment), dans Lift V1
-- **lift, bouton de vitesse** : [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse), dans Lift V1
-- **Lift-Segment-E** (glossaire) : [Lift-Segment-E](part:legacy-lift-top)
-- **liste « Items »** (glossaire) : [Les pièces du train](/legacy/train#les-pieces-du-train), dans Le train Legacy
-- **longueurs des supports** : [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports), dans Les bases du système
-- **looping** (glossaire) : [La forme](/layout/looping#la-forme), dans Construire un looping
-- **looping, liste des pièces** : [Les pièces](/layout/looping#les-pieces), dans Construire un looping
-- **looping, supports** : [Les supports](/layout/looping#les-supports), dans Construire un looping
-- **loopings, la physique** : [5.2 Loopings](/layout/physics#5-2-loopings), dans La physique d'un coaster
-- **maillon à crochet** (glossaire) : [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons), dans Monter et poser la chaîne
-- **maillon plat** (glossaire) : [De quoi la chaîne est faite](/legacy/chain#de-quoi-la-chaine-est-faite), dans Monter et poser la chaîne
-- **manivelle** (glossaire) : [La version à manivelle](/drive/lift-hill#la-version-a-manivelle), dans Lift V1
-- **manuel** (glossaire) : [Les quatre documents](/start/manuals#les-quatre-documents), dans Les manuels et le guide
-- **manuel du Legacy Kit** : [Manuel du Legacy Kit](/legacy/manual)
-- **manuel du Starter Kit** : [Manuel du Starter Kit](/legacy/starter-manual)
-- **manuel du Starter Kit Lite** : [Manuel du Starter Kit Lite](/legacy/lite-manual)
-- **mise en forme de la voie, les gestes** : [Mettre la voie en forme](/layout/design#mettre-la-voie-en-forme), dans Concevoir un circuit
-- **mise en forme de la voie, l'aspect** : [L'art de la mise en forme](/layout/physics#l-art-de-la-mise-en-forme), dans La physique d'un coaster
-- **noms des pièces d'une gamme à l'autre** : [Une pièce, trois noms](/legacy/parts#une-piece-trois-noms), dans Les pièces de la Legacy Series
-- **œil** (glossaire) : [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a), dans Les bases du système
-- **ordre de lecture selon le kit** : [Par où commencer selon votre kit](/start/manuals#par-ou-commencer-selon-votre-kit), dans Les manuels et le guide
-- **outils** : [Les outils](/start/before-you-build#les-outils), dans Avant de monter
-- **passerelle** (glossaire) : [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage), dans Manuel du Legacy Kit
-- **passerelle de freinage** : [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage), dans Manuel du Legacy Kit
-- **passerelle du lift** : [14. Installer la passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift), dans Manuel du Legacy Kit
-- **pièces, index illustré** : [Les pièces de la Legacy Series](/legacy/parts)
-- **pied** (glossaire) : [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a), dans Les bases du système
-- **pignon** (glossaire) : [Poser la chaîne](/legacy/chain#poser-la-chaine), dans Monter et poser la chaîne
-- **planche** (glossaire) : [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel), dans Les manuels et le guide
-- **plateforme** (glossaire) : [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes), dans Les bases du système
-- **Platform-D et Platform-E** (glossaire) : [La base](/legacy/parts#la-base), dans Les pièces de la Legacy Series
-- **premier tour** : [Premier tour](/legacy/train#premier-tour), dans Le train Legacy
-- **prise USB-C du bloc du lift** : [Le bloc du lift](/legacy/basics#le-bloc-du-lift), dans Les bases du système
-- **Python coach** (glossaire) : [Ce que c'est](/legacy/train#ce-que-c-est), dans Le train Legacy
-- **rail** (glossaire) : [12. Installer les rails](/legacy/manual#12-installer-les-rails), dans Manuel du Legacy Kit
-- **rails, conseils** : [Rails](/legacy/tips#rails), dans Conseils de montage pour la Legacy Series
-- **rails, les poser** : [12. Installer les rails](/legacy/manual#12-installer-les-rails), dans Manuel du Legacy Kit
-- **roues** : [Les roues](/legacy/train#les-roues), dans Le train Legacy
-- **roulement à billes** (glossaire) : [Étape 6 : l'attelage](/legacy/train#etape-6-l-attelage), dans Le train Legacy
-- **segment de freinage** (glossaire) : [Zone de freinage](/drive/brake-run)
-- **segment du lift** (glossaire) : [Pièces](/drive/lift-hill#pieces), dans Lift V1
-- **siège** (glossaire) : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
-- **sièges et caisses de wagon** : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
-- **spine** (glossaire) : [8. Raccorder la spine de la voie](/legacy/manual#8-raccorder-la-spine-de-la-voie), dans Manuel du Legacy Kit
-- **spine, la couper** : [9. Ajuster la spine](/legacy/manual#9-ajuster-la-spine), dans Manuel du Legacy Kit
-- **spine, la raccorder** : [8. Raccorder la spine de la voie](/legacy/manual#8-raccorder-la-spine-de-la-voie), dans Manuel du Legacy Kit
-- **spine, raccorder deux longueurs** : [Raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine), dans Conseils de montage pour la Legacy Series
-- **stall** (glossaire) : [Les supports](/layout/design#les-supports), dans Concevoir un circuit
-- **structure** (glossaire) : [Ce qui dépend de quoi](/start/manuals#ce-qui-depend-de-quoi), dans Les manuels et le guide
-- **support** (glossaire) : [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports), dans Les bases du système
-- **support et garantie** : [Support et garantie](/help/support)
-- **taquet** (glossaire) : [Fonctionnement](/drive/lift-hill#fonctionnement), dans Lift V1
-- **tenon** (glossaire) : [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a), dans Les bases du système
-- **Track-B et Track-C** (glossaire) : [Track-B et Track-C](/legacy/basics#track-b-et-track-c), dans Les bases du système
-- **Track-Bridge** (glossaire) : [10. Monter la voie](/legacy/manual#10-monter-la-voie), dans Manuel du Legacy Kit
-- **train qui ne finit pas le tour** : [Le train ne finit pas le tour](/help/troubleshooting#le-train-ne-finit-pas-le-tour), dans Dépannage
-- **train qui perd de la vitesse** : [Le train perd de la vitesse avec le temps](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps), dans Le train Legacy
-- **train, le montage** : [Montage](/legacy/train#montage), dans Le train Legacy
-- **train, les pièces** : [Les pièces du train](/legacy/train#les-pieces-du-train), dans Le train Legacy
-- **train, répartition du poids** : [7.1 Conception du train et répartition du poids](/layout/physics#7-1-conception-du-train-et-repartition-du-poids), dans La physique d'un coaster
-- **traverse** (glossaire) : [La voie](/legacy/basics#la-voie), dans Les bases du système
-- **traverses, les poser** : [10. Monter la voie](/legacy/manual#10-monter-la-voie), dans Manuel du Legacy Kit
-- **V-Track** (glossaire) : [Le système](/legacy/kits#le-systeme), dans Les kits Legacy Series
-- **vignette** (glossaire) : [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel), dans Les manuels et le guide
-- **virages inclinés** : [5.5 Virages inclinés](/layout/physics#5-5-virages-inclines), dans La physique d'un coaster
-- **vis M2x4 et vis M2x5** (glossaire) : [Les vis](/start/before-you-build#les-vis), dans Avant de monter
-- **vitesse du circuit** : [La vitesse](/layout/design#la-vitesse), dans Concevoir un circuit
-- **voie** (glossaire) : [La voie](/legacy/basics#la-voie), dans Les bases du système
-- **wagon** (glossaire) : [Ce que c'est](/legacy/train#ce-que-c-est), dans Le train Legacy
-- **zone de freinage** (glossaire) : [Zone de freinage](/drive/brake-run)
+- [Accu 18650](/drive/lift-hill#l-accu) Lift V1
+- [Acheter en toute sécurité](/legacy/kits#acheter-en-toute-securite) Les kits Legacy Series
+- [Airtime](/layout/physics#les-forces-g) La physique d'un coaster
+- [Alimentation du lift](/drive/lift-hill#l-accu) Lift V1
+- [Assemblages de base](/legacy/basics#les-six-assemblages) Les bases du système
+- [Attelage](/legacy/train#etape-6-l-attelage) Le train Legacy
+- [Avant de monter : temps, place, outils](/start/before-you-build)
+- [Barre d'attelage](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon) Le train Legacy
+- [Barre de maintien](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
+- [Base](/legacy/basics#la-liaison-des-plateformes) Les bases du système
+- [Bloc du lift](/legacy/basics#le-bloc-du-lift) Les bases du système
+- [Boulon et écrou](/legacy/basics#joint-a-sur-joint-a) Les bases du système
+- [Bouton de vitesse](/legacy/basics#le-bloc-du-lift) Les bases du système
+- [Caisse de wagon](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
+- [Calcul des forces, exemples chiffrés](/layout/physics#6-1-calculer-les-forces) La physique d'un coaster
+- [Capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
+- [Chaîne](/legacy/chain) Monter et poser la chaîne
+- [Chaîne qui se bloque](/drive/lift-hill#la-chaine-se-bloque) Lift V1
+- [Chaîne, nombre de maillons](/legacy/chain#combien-de-maillons) Monter et poser la chaîne
+- [Chaîne, ordre des maillons](/legacy/chain#l-ordre-des-maillons) Monter et poser la chaîne
+- [Chaîne, pose en sept étapes](/legacy/chain#poser-la-chaine) Monter et poser la chaîne
+- [Chaîne, rouvrir un maillon](/legacy/chain#rouvrir-la-chaine-ou-la-garder-montee) Monter et poser la chaîne
+- [Chapitre](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
+- [Châssis avant](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon) Le train Legacy
+- [Châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon) Le train Legacy
+- [Chevalet](/legacy/basics#joint-a-sur-joint-a) Les bases du système
+- [Circuit, combien de voie](/layout/design#combien-de-voie) Concevoir un circuit
+- [Circuit, quelle place](/layout/design#quelle-place) Concevoir un circuit
+- [Clip de spine](/legacy/basics#track-b-et-track-c) Les bases du système
+- [Colle des garde-corps](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
+- [Collerette](/legacy/basics#joint-c) Les bases du système
+- [Commander une pièce](/legacy/parts#commander) Les pièces de la Legacy Series
+- [Conseils de montage](/legacy/tips)
+- [Console](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
+- [Corkscrew](/layout/physics#5-3-corkscrews) La physique d'un coaster
+- [Corkscrew, le monter](/legacy/manual#4-construire-le-corkscrew) Manuel du Legacy Kit
+- [Crête](/drive/lift-hill#fonctionnement) Lift V1
+- [Dépannage](/help/troubleshooting)
+- [Dépendances entre les sujets](/start/manuals#ce-qui-depend-de-quoi) Les manuels et le guide
+- [Descentes et bosses](/layout/physics#5-1-descentes-et-bosses) La physique d'un coaster
+- [Manuels et guide](/start/manuals#les-quatre-documents) Les manuels et le guide
+- [Élément](/layout/physics#l-art-de-la-mise-en-forme) La physique d'un coaster
+- [Embase](/legacy/basics#track-b-et-track-c) Les bases du système
+- [Emplacement](/legacy/basics#feet-a-sur-platform-a) Les bases du système
+- [Énergie](/layout/physics#l-energie) La physique d'un coaster
+- [Énergie cinétique](/layout/physics#l-energie) La physique d'un coaster
+- [Énergie potentielle](/layout/physics#l-energie) La physique d'un coaster
+- [Ensemble de roues](/legacy/train#etape-1-les-quatre-ensembles-de-roues) Le train Legacy
+- [Entretien du train](/legacy/train#entretien) Le train Legacy
+- [Étape](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
+- [Extensions](/legacy/expansions) Les extensions Legacy Series
+- [Fiche](/legacy/parts) Les pièces de la Legacy Series
+- [Force centripète](/layout/physics#les-forces) La physique d'un coaster
+- [Forces](/layout/physics#les-forces) La physique d'un coaster
+- [Forces g](/layout/physics#les-forces-g) La physique d'un coaster
+- [Frottement](/layout/physics#le-frottement) La physique d'un coaster
+- [Frottement, le réduire](/layout/physics#3-2-reduire-les-frottements) La physique d'un coaster
+- [Fundament](/legacy/basics#feet-a-sur-platform-a) Les bases du système
+- [Garde-corps](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
+- [Générations de produits](/start/generations) Quelle génération ai-je ?
+- [Goupille](/legacy/train#etape-1-les-quatre-ensembles-de-roues) Le train Legacy
+- [Gravité](/layout/physics#les-forces) La physique d'un coaster
+- [Guide](/layout/physics) La physique d'un coaster
+- [Heartline](/layout/physics#la-heartline) La physique d'un coaster
+- [Hélice à plat](/layout/physics#5-4-helices) La physique d'un coaster
+- [Hélice à plat, la monter](/legacy/manual#5-construire-l-helice-a-plat) Manuel du Legacy Kit
+- [Hélices](/layout/physics#5-4-helices) La physique d'un coaster
+- [Immelmann](/legacy/manual#3-construire-l-immelmann) Manuel du Legacy Kit
+- [Index des pièces, Legacy Kit](/legacy/manual#16-index-des-pieces) Manuel du Legacy Kit
+- [Index des pièces, Starter Kit](/legacy/starter-manual#9-index-des-pieces) Manuel du Starter Kit
+- [Inertie](/layout/physics#les-forces) La physique d'un coaster
+- [Inversion](/layout/looping#la-forme) Construire un looping
+- [Joint trop serré ou trop lâche](/legacy/tips#supports-et-joints) Conseils de montage pour la Legacy Series
+- [Joint-A](/legacy/basics#joint-a-sur-joint-a) Les bases du système
+- [Joint-B](/legacy/basics#joint-a-sur-joint-b) Les bases du système
+- [Joint-C](/legacy/basics#joint-c) Les bases du système
+- [Joint-D](part:legacy-joint-d) Joint-D
+- [Joint-E](part:legacy-joint-e) Joint-E
+- [Kits de la Legacy Series](/legacy/kits#les-kits) Les kits Legacy Series
+- [Liaison des plateformes](/legacy/basics#la-liaison-des-plateformes) Les bases du système
+- [Lien de passerelle](/legacy/manual#14-installer-la-passerelle-du-lift) Manuel du Legacy Kit
+- [Lift](/drive/lift-hill#fonctionnement)
+- [Lift, ajouter un segment](/drive/lift-hill#ajouter-un-segment) Lift V1
+- [Lift, bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) Lift V1
+- [Lift-Segment-E](part:legacy-lift-top) Lift-Segment-E
+- [Liste « Items »](/legacy/train#les-pieces-du-train) Le train Legacy
+- [Longueurs des supports](/legacy/basics#les-cinq-longueurs-de-supports) Les bases du système
+- [Looping](/layout/looping#la-forme) Construire un looping
+- [Looping, liste des pièces](/layout/looping#les-pieces) Construire un looping
+- [Looping, supports](/layout/looping#les-supports) Construire un looping
+- [Loopings, la physique](/layout/physics#5-2-loopings) La physique d'un coaster
+- [Maillon à crochet](/legacy/chain#l-ordre-des-maillons) Monter et poser la chaîne
+- [Maillon plat](/legacy/chain#de-quoi-la-chaine-est-faite) Monter et poser la chaîne
+- [Manivelle](/drive/lift-hill#la-version-a-manivelle) Lift V1
+- [Manuel](/start/manuals#les-quatre-documents) Les manuels et le guide
+- [Manuel du Legacy Kit](/legacy/manual)
+- [Manuel du Starter Kit](/legacy/starter-manual)
+- [Manuel du Starter Kit Lite](/legacy/lite-manual)
+- [Mise en forme de la voie, les gestes](/layout/design#mettre-la-voie-en-forme) Concevoir un circuit
+- [Mise en forme de la voie, l'aspect](/layout/physics#l-art-de-la-mise-en-forme) La physique d'un coaster
+- [Noms des pièces d'une gamme à l'autre](/legacy/parts#une-piece-trois-noms) Les pièces de la Legacy Series
+- [Œil](/legacy/basics#joint-a-sur-joint-a) Les bases du système
+- [Ordre de lecture selon le kit](/start/manuals#par-ou-commencer-selon-votre-kit) Les manuels et le guide
+- [Outils](/start/before-you-build#les-outils) Avant de monter
+- [Passerelle](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
+- [Passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
+- [Passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift) Manuel du Legacy Kit
+- [Pièces, index illustré](/legacy/parts) Les pièces de la Legacy Series
+- [Pied](/legacy/basics#feet-a-sur-platform-a) Les bases du système
+- [Pignon](/legacy/chain#poser-la-chaine) Monter et poser la chaîne
+- [Planche](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
+- [Plateforme](/legacy/basics#la-liaison-des-plateformes) Les bases du système
+- [Platform-D et Platform-E](/legacy/parts#la-base) Les pièces de la Legacy Series
+- [Premier tour](/legacy/train#premier-tour) Le train Legacy
+- [Prise USB-C du bloc du lift](/legacy/basics#le-bloc-du-lift) Les bases du système
+- [Python coach](/legacy/train#ce-que-c-est) Le train Legacy
+- [Rail](/legacy/manual#12-installer-les-rails) Manuel du Legacy Kit
+- [Rails, conseils](/legacy/tips#rails) Conseils de montage pour la Legacy Series
+- [Rails, les poser](/legacy/manual#12-installer-les-rails) Manuel du Legacy Kit
+- [Roues](/legacy/train#les-roues) Le train Legacy
+- [Roulement à billes](/legacy/train#etape-6-l-attelage) Le train Legacy
+- [Segment de freinage](/drive/brake-run) Zone de freinage
+- [Segment du lift](/drive/lift-hill#pieces) Lift V1
+- [Siège](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
+- [Sièges et caisses de wagon](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant) Le train Legacy
+- [Spine](/legacy/manual#8-raccorder-la-spine-de-la-voie) Manuel du Legacy Kit
+- [Spine, la couper](/legacy/manual#9-ajuster-la-spine) Manuel du Legacy Kit
+- [Spine, la raccorder](/legacy/manual#8-raccorder-la-spine-de-la-voie) Manuel du Legacy Kit
+- [Spine, raccorder deux longueurs](/legacy/tips#raccorder-deux-longueurs-de-spine) Conseils de montage pour la Legacy Series
+- [Stall](/layout/design#les-supports) Concevoir un circuit
+- [Structure](/start/manuals#ce-qui-depend-de-quoi) Les manuels et le guide
+- [Support](/legacy/basics#les-cinq-longueurs-de-supports) Les bases du système
+- [Support et garantie](/help/support)
+- [Taquet](/drive/lift-hill#fonctionnement) Lift V1
+- [Tenon](/legacy/basics#joint-a-sur-joint-a) Les bases du système
+- [Track-B et Track-C](/legacy/basics#track-b-et-track-c) Les bases du système
+- [Track-Bridge](/legacy/manual#10-monter-la-voie) Manuel du Legacy Kit
+- [Train qui ne finit pas le tour](/help/troubleshooting#le-train-ne-finit-pas-le-tour) Dépannage
+- [Train qui perd de la vitesse](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps) Le train Legacy
+- [Train, le montage](/legacy/train#montage) Le train Legacy
+- [Train, les pièces](/legacy/train#les-pieces-du-train) Le train Legacy
+- [Train, répartition du poids](/layout/physics#7-1-conception-du-train-et-repartition-du-poids) La physique d'un coaster
+- [Traverse](/legacy/basics#la-voie) Les bases du système
+- [Traverses, les poser](/legacy/manual#10-monter-la-voie) Manuel du Legacy Kit
+- [V-Track](/legacy/kits#le-systeme) Les kits Legacy Series
+- [Vignette](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
+- [Virages inclinés](/layout/physics#5-5-virages-inclines) La physique d'un coaster
+- [Vis M2x4 et vis M2x5](/start/before-you-build#les-vis) Avant de monter
+- [Vitesse du circuit](/layout/design#la-vitesse) Concevoir un circuit
+- [Voie](/legacy/basics#la-voie) Les bases du système
+- [Wagon](/legacy/train#ce-que-c-est) Le train Legacy
+- [Zone de freinage](/drive/brake-run)
 
 ## Pièces
 
@@ -223,7 +223,7 @@ Les pages de la documentation, dans l'ordre du sommaire.
 
 - **Pour commencer** : [Les manuels et le guide](/start/manuals), [Quelle génération ai-je ?](/start/generations), [Avant de monter](/start/before-you-build), [Glossaire](/start/glossary)
 - **Legacy Series** : [Les kits Legacy Series](/legacy/kits), [Les bases du système](/legacy/basics), [Manuel du Legacy Kit](/legacy/manual), [Manuel du Starter Kit](/legacy/starter-manual), [Manuel du Starter Kit Lite](/legacy/lite-manual), [Monter et poser la chaîne](/legacy/chain), [Le train Legacy](/legacy/train), [Les pièces de la Legacy Series](/legacy/parts), [Les extensions Legacy Series](/legacy/expansions), [Conseils de montage pour la Legacy Series](/legacy/tips)
-- **Founders Edition** : [Founders Edition](/founders/overview)
+- [Founders Edition](/founders/overview)
 - **Zephyr** : [Zephyr](/zephyr/overview), [Modèle tout-en-un à imprimer](/zephyr/printable-model)
 - **Circuits** : [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics), [Construire un looping](/layout/looping)
 - **Lift, freins et launch** : [Lift V1](/drive/lift-hill), [Zone de freinage](/drive/brake-run)

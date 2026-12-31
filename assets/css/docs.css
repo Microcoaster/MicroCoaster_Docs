@@ -884,7 +884,8 @@ input[type='search']::-webkit-search-cancel-button {
 }
 .doc-photo {
   position: relative;
-  margin: 0 0 var(--sp-6);
+  width: min(100%, 40rem);
+  margin: 0 auto var(--sp-6);
   border-radius: var(--radius);
   overflow: hidden;
   aspect-ratio: 2 / 1;
@@ -1234,6 +1235,20 @@ input[type='search']::-webkit-search-cancel-button {
   color: inherit;
 }
 
+/* Les vues 3D et les planches sont centrées, à la largeur de la photo de tête */
+.prose > .figure {
+  width: min(100%, 40rem);
+  margin-inline: auto;
+}
+/* L'index général : deux colonnes, le nom de la page en retrait */
+.prose-index > ul {
+  columns: 2 18rem;
+  column-gap: var(--sp-6);
+}
+.prose-index > ul > li {
+  break-inside: avoid;
+  color: var(--faint);
+}
 .figure img {
   width: 100%;
   border-radius: var(--radius);
