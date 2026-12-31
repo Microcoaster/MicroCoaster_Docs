@@ -228,19 +228,7 @@ L'ordre des maillons et la pose de la chaîne, étape par étape, sont sur la pa
 
 ## 15. Monter les roues du train
 
-Le train est le même pour tous les kits de la Legacy Series. Son montage, ses pièces et son entretien sont sur une seule page : [Le train Legacy](/legacy/train#montage).
-
-## Premier tour
-
-Avant le premier tour complet :
-
-1. Faites rouler le train à la main sur tout le circuit. Il ne doit accrocher nulle part.
-2. Placez le train au pied du lift et mettez le bloc du lift en marche. La chaîne monte le train lentement, quelle que soit la position du bouton de vitesse.
-3. Regardez le premier tour depuis le côté de la zone de freinage, et réglez ses deux vis : elles règlent la force du ralentissement, jusqu'à l'arrêt complet. Voir [Zone de freinage](/drive/brake-run).
-
-::gallery kit-legacy-kit 6 | Le train au pied du lift, pris par la chaîne
-
-Si le train ne termine pas le tour, allez à [Dépannage](/help/troubleshooting).
+Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/train#premier-tour).
 
 Une fois que ce circuit fonctionne, chaque pièce peut être réutilisée pour un circuit de votre création. Voir [Concevoir un circuit](/layout/design) et les [extensions](/legacy/expansions).
 

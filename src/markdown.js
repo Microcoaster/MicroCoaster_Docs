@@ -97,7 +97,7 @@ function build(labels) {
   md.renderer.rules.link_open = (tokens, i, opts, env, self) => {
     const href = tokens[i].attrGet('href') || '';
     // Liens internes écrits sans préfixe de langue : `/legacy/parts` devient `/fr/legacy/parts`.
-    if (labels.prefix && href.startsWith('/') && !href.startsWith(`${labels.prefix}/`) && !/^\/(img|css|js|fonts)\//.test(href)) {
+    if (labels.prefix && href.startsWith('/') && !href.startsWith(`${labels.prefix}/`) && !/^\/(img|css|js|fonts|manuals)\//.test(href)) {
       tokens[i].attrSet('href', labels.prefix + href);
     }
     // `forum:tickets/new` pointe vers le forum, dont l'adresse dépend de l'environnement.
@@ -266,6 +266,16 @@ function partLine(labels, line) {
 }
 const partList = (labels, lines) => `<ul class="plist">${lines.map((l) => partLine(labels, l)).join('')}</ul>`;
 
+/** Les pièces d'une étape posées par une vue de la scène 3D, dans l'ordre de la liste de l'étape. */
+const kitScenes = new Map();
+function viewParts(kit, step, view) {
+  if (!kitScenes.has(kit)) kitScenes.set(kit, JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'scenes', `${kit}.json`), 'utf8')));
+  const drawn = (kitScenes.get(kit).steps.find((s) => s.n === step.n) || { parts: [] }).parts.filter((p) => p.plate === view);
+  return step.parts
+    .map((line) => ({ ...line, qty: drawn.filter((p) => p.part === line.part && (p.label || '') === (line.label || '')).reduce((n, p) => n + (p.qty || 1), 0) }))
+    .filter((line) => line.qty);
+}
+
 /** `solo` : la grille ne montre qu'une édition, déjà nommée par la page ; le surtitre ne garde que la famille. */
 function partCard(labels, item, solo) {
   const c = catalogue.cover(item);
@@ -432,8 +442,10 @@ function directive(name, args, labels) {
   }
   if (name === 'kitstep') {
     // `::kitstep 3` : Legacy Kit. `::kitstep starter 3` : un autre kit, lu dans data/kits/<kit>.json.
-    const [kit, n] = args.trim().split(/\s+/).length > 1 ? args.trim().split(/\s+/) : ['legacy', args.trim()];
+    // `::kitstep starter 3 12` : les seules pièces que pose la vue 3D 12 de cette étape, comptées dans la scène du kit.
+    const [kit, n, only] = args.trim().split(/\s+/).length > 1 ? args.trim().split(/\s+/) : ['legacy', args.trim()];
     const step = ((cat.kits[kit] || {}).steps || []).find((st) => String(st.n) === n);
+    if (step && only) return partList(labels, viewParts(kit, step, Number(only))).replace('class="plist"', 'class="plist plist-step"');
     return step ? partList(labels, step.parts) : '';
   }
   if (name === 'kitindex') {
@@ -535,7 +547,8 @@ function directive(name, args, labels) {
     // `::scene lite 3 | légende` : une planche de montage faite en 3D. L'image fixe (assets/img/manual/lite3d/03) s'agrandit
     // au clic comme une planche du manuel ; le bouton, que assets/js/scene.js fait apparaître, la remplace par la scène.
     const [target = '', caption = ''] = args.split('|').map((x) => x.trim());
-    const [kit = '', n = ''] = target.split(/\s+/);
+    // `::scene lite 3 sans | texte` : le texte ne sert que de description, quand la phrase de l'étape dit déjà tout.
+    const [kit = '', n = '', quiet = ''] = target.split(/\s+/);
     const key = `${kit}3d/${n.padStart(2, '0')}`;
     if (!/^[a-z0-9-]+$/.test(kit) || !/^\d+$/.test(n) || !PLATES[key]) return '';
     const fr = labels.lang === 'fr';
@@ -552,7 +565,7 @@ function directive(name, args, labels) {
       `${tool('reset', 'rotate-ccw', fr ? 'Revenir à la vue de départ' : 'Back to the starting view')}${tool('close', 'image', fr ? "Revenir à l'image" : 'Back to the image')}</div></div>` +
       `<p class="scene-bar" hidden><button type="button" class="scene-open" data-scene-open>${icon('rotate-3d')}<span>${fr ? 'Voir en 3D' : 'View in 3D'}</span></button>` +
       `<span class="scene-hint" hidden>${esc(typo(labels.lang, fr ? 'Glissez pour tourner. Pincez, ou Ctrl + molette, pour zoomer.' : 'Drag to turn. Pinch, or Ctrl + wheel, to zoom.'))}</span></p>` +
-      `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
+      `${caption && !quiet ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
     );
   }
   if (name === 'train3d') {

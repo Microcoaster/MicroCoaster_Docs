@@ -145,7 +145,7 @@ The plates and the shop do not always use the word kept on this site. This table
 | "engine", on the chain plates | the motor of the lift unit | [Fitting the chain](/legacy/chain#fitting-the-chain) |
 | "LiPo-18650" | 18650 cell | [The lift unit](/legacy/basics#the-lift-unit) |
 | "Lift-Unit-2" | lift unit | [The lift unit](/legacy/basics#the-lift-unit) |
-| T-B and T-C, on the Starter Kit plates | Track-B and Track-C | [3. Corkscrew construction](/legacy/starter-manual#3-corkscrew-construction) |
+| T-B and T-C, in the Starter Kit PDF | Track-B and Track-C | [3. Corkscrew construction](/legacy/starter-manual#3-corkscrew-construction) |
 | "Chain-Link Flat" and "Chain-Link with Hook", on the shop | flat link and link with hook | [What the chain is made of](/legacy/chain#what-the-chain-is-made-of) |
 | Zero-Coach | front chassis | [What it is](/legacy/train#what-it-is) |
 | "Wheel assembly guide", "Chassis assemply guide" and "Coach assemply guide" | the chapter that builds the underside of the train | [Assembly](/legacy/train#assembly) |

@@ -19,7 +19,12 @@
                                            le train de la page du train, posé sur le lift ; visible sur les vues "final"
      "plates": [ { "n": 3, "step": 2, "camera": [x, y, z], "target": [x, y, z], "fov": 30,
                    "also": [2]?,           gros plan : les pièces de ces planches restent noires, comme celles de l'étape
-                   "letter": 0.036?,       taille des lettres des supports
+                   "letter": 0.026?,       taille des lettres des supports
+                   "tags": [ { "text", "at": [x, y, z], "shift": [dx, dy] } ]?,   noms des pièces de l'étape, écrits à côté
+                                           d'elles ; décalage à l'écran, en hauteurs d'étiquette
+                   "only": true?,          la vue ne montre que ses pièces
+                   "arrows": false?,       pas de flèche sur les pièces écartées
+                   "colour": true?,        structure noire, rails et chaîne clairs, sans le train
                    "final": true? } ],     le circuit fini : structure noire, rails clairs, train
      "track": {
        "gauge": 18, "railRadius": 1.7, "spineOffset": -10.8, "spineRadius": 2,
@@ -40,6 +45,10 @@
      "bend"       segment cintré du lift : { "from": [angle, rayon] du modèle, "to": [angle, rayon] voulus, "ends": longueur gardée à chaque bout } (voir rebend)
      "sy"         étirement le long de l'axe de la pièce : les tubes du modèle prennent leur longueur réelle
      "length"     longueur d'un support, en millimètres : sa lettre est écrite à mi-longueur
+     "on"         [n, …] : autres vues où la pièce est noire
+     "apart"      { "n": [x, y, z] } : sur la vue n, la pièce est écartée de sa place, une flèche montre où elle va
+                  (trois nombres de plus : le point d'accroche que vise la flèche, si ce n'est pas l'origine de la pièce)
+     "pull"       { "n", "list": [ [x, y, z] ou null, … ] } : la même chose pour les vis, une par une
      "part"       identifiant de la fiche du catalogue (data/catalogue.json) ; absent si la pièce n'est pas comptée
      "label"      repère de la pièce quand la fiche en couvre plusieurs : "Support-A" … "Support-E", "M2x4", "Rail"
      "qty"        nombre de pièces que la ligne représente, 1 par défaut
@@ -366,6 +375,53 @@ function letterSprite(THREE, letter, cache) {
   return sprite;
 }
 
+/** Une flèche blanche cernée de noir, de `from` vers `to`, toujours visible. */
+function arrow(THREE, from, to, thick) {
+  const group = new THREE.Group(), length = from.distanceTo(to), head = Math.min(length * 0.45, thick * 6);
+  const part = (color, grow, order) => {
+    const material = new THREE.MeshBasicMaterial({ color, depthTest: false, transparent: true });
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(thick + grow, thick + grow, length - head + grow, 16), material);
+    shaft.position.y = (length - head - grow) / 2;
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(thick * 2.6 + grow * 1.6, head + grow * 3, 20), material);
+    tip.position.y = length - head / 2 + grow * 0.5;
+    for (const mesh of [shaft, tip]) { mesh.renderOrder = order; group.add(mesh); }
+  };
+  part(0x17181b, thick * 0.45, 8);
+  part(0xffffff, 0, 9);
+  group.position.copy(from);
+  group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
+  return group;
+}
+
+/** Le nom d'une pièce, écrit à côté d'elle. Même encre que les lettres des supports, en plus petit. */
+function tagSprite(THREE, tag) {
+  const font = '700 62px "Instrument Sans", "Segoe UI", Arial, sans-serif';
+  const c = document.createElement('canvas');
+  const g = c.getContext('2d');
+  g.font = font;
+  c.width = Math.ceil(g.measureText(tag.text).width) + 28;
+  c.height = 128;
+  g.font = font;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  g.lineWidth = 14;
+  g.strokeStyle = '#17181b';
+  g.strokeText(tag.text, c.width / 2, 68);
+  g.fillStyle = '#ffffff';
+  g.fillText(tag.text, c.width / 2, 68);
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, depthTest: false, sizeAttenuation: false }));
+  const wide = c.width / c.height;
+  const [dx, dy] = tag.shift || [0, 0];
+  sprite.center.set(0.5 - dx / wide, 0.5 - dy);
+  sprite.position.set(...tag.at);
+  sprite.userData.wide = wide;
+  sprite.renderOrder = 11;
+  return sprite;
+}
+
 /* ---------- La scène ---------- */
 
 // Couleurs de la superposition de contrôle (option `overlay`, utilisée seulement pour caler la scène sur une photo).
@@ -423,6 +479,10 @@ export async function view(canvas, options) {
   };
   const letters = [];
   const made = {};
+  // La demi-hauteur de la vue, en millimètres : les flèches gardent la même épaisseur d'une vue à l'autre.
+  const lens = Math.tan(((plate.fov || 30) * Math.PI) / 360);
+  const half = new THREE.Vector3(...plate.camera).distanceTo(new THREE.Vector3(...plate.target)) * lens;
+  const pulled = new Set(); // les vis dont les flèches sont déjà dessinées
   const world = new THREE.Group();
   scene.add(world);
 
@@ -430,9 +490,12 @@ export async function view(canvas, options) {
   for (const line of lines) {
     if (!plate.final && line.plate > plate.n) continue;
     if (check && check.only && !new RegExp(check.only).test(line.model)) continue;
-    const fresh = line.plate === plate.n || (plate.also || []).includes(line.plate);
+    const mine = line.plate === plate.n || (line.on || []).includes(plate.n);
+    if (plate.only && !mine) continue;
+    const fresh = mine || (plate.also || []).includes(line.plate);
+    const colour = plate.final || plate.colour;
     // Sur la vue du circuit fini, tout est monté : structure noire, rails et chaîne clairs, visserie grise.
-    const tone = check ? checkTone(line.model) : plate.final ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : paint.fresh) : fresh ? paint.fresh : paint.built;
+    const tone = check ? checkTone(line.model) : colour ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : paint.fresh) : fresh ? (/^screw/.test(line.model) ? paint.metal : paint.fresh) : paint.built;
     let object = null;
     if (line.model === 'crank-unit') object = crankUnit(THREE, data.unit);
     else if (line.model === 'spine') object = new THREE.Mesh(tube(THREE, offset(THREE, thin(data.track.path), 0, data.track.spineOffset, false), data.track.spineRadius, false));
@@ -453,11 +516,19 @@ export async function view(canvas, options) {
           const mesh = new THREE.InstancedMesh(node.geometry, tone || node.material, line.instances.length);
           const local = new THREE.Matrix4().makeScale(1000, 1000, 1000).multiply(rootInverse.clone().multiply(node.matrixWorld));
           line.instances.forEach((a, i) => {
-            const m = new THREE.Matrix4().compose(new THREE.Vector3(a[0], a[1], a[2]), new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, 1, 1));
+            const at = new THREE.Vector3(a[0], a[1], a[2]);
+            const pull = line.pull && line.pull.n === plate.n && line.pull.list[i];
+            if (pull) {
+              const seat = at.clone();
+              at.add(new THREE.Vector3(...pull));
+              if (!pulled.has(line.pull)) world.add(arrow(THREE, at.clone().lerp(seat, 0.15), seat.clone().lerp(at, 0.2), half * 0.011));
+            }
+            const m = new THREE.Matrix4().compose(at, new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, 1, 1));
             mesh.setMatrixAt(i, m.multiply(local));
           });
           mesh.userData.painted = true;
           object.add(mesh);
+          if (line.pull) pulled.add(line.pull);
         });
       } else if (line.bend) {
         object = new THREE.Group();
@@ -474,12 +545,19 @@ export async function view(canvas, options) {
     if (line.at) {
       object.position.set(line.at[0], line.at[1], line.at[2]);
       object.quaternion.set(line.at[3], line.at[4], line.at[5], line.at[6]);
+      const shift = line.apart && line.apart[plate.n];
+      if (shift) {
+        const away = new THREE.Vector3(...shift.slice(0, 3));
+        const seat = shift.length > 3 ? new THREE.Vector3(...shift.slice(3)) : object.position.clone();
+        object.position.add(away);
+        if (plate.arrows !== false) world.add(arrow(THREE, seat.clone().addScaledVector(away, 0.8), seat.clone().addScaledVector(away, 0.12), half * 0.0055));
+      }
     }
     object.traverse((node) => {
       if (!node.isMesh) return;
       if (!node.userData.painted) {
         if (check) node.material = tone;
-        else if (node.userData.tone === 'metal' && (fresh || plate.final)) node.material = paint.metal;
+        else if (node.userData.tone === 'metal' && (fresh || colour)) node.material = paint.metal;
         else if (tone) node.material = tone;
       }
       node.castShadow = true;
@@ -488,9 +566,17 @@ export async function view(canvas, options) {
     object.name = line.model;
     world.add(object);
     // Le repère d'un support, comme sur les planches du manuel : sa lettre, à mi-longueur, sur les pièces de l'étape.
-    if (!check && !plate.final && fresh && line.length && /^Support-/.test(line.label || '')) {
+    if (!check && !colour && fresh && line.length && /^Support-/.test(line.label || '')) {
       const sprite = letterSprite(THREE, line.label.slice(-1), made);
       sprite.position.copy(new THREE.Vector3(0, line.length / 2, 0).applyQuaternion(object.quaternion).add(object.position));
+      letters.push(sprite);
+      world.add(sprite);
+    }
+  }
+
+  if (!check) {
+    for (const tag of plate.tags || []) {
+      const sprite = tagSprite(THREE, tag);
       letters.push(sprite);
       world.add(sprite);
     }
@@ -540,8 +626,8 @@ export async function view(canvas, options) {
     key.position.copy(controls.target).addScaledVector(eye, 420).addScaledVector(left, 380).add(new THREE.Vector3(0, 1050, 0));
     fill.position.copy(camera.position).addScaledVector(left, -500).add(new THREE.Vector3(0, 80, 0));
     // Les lettres gardent la même taille à l'écran, quelle que soit la largeur de la vue.
-    const size = (plate.letter || 0.036) * Math.min(1, 900 / Math.max(320, renderer.domElement.width / renderer.getPixelRatio())) ** 0.35;
-    for (const sprite of letters) sprite.scale.setScalar(size);
+    const size = ((plate.letter || 0.026) * lens) / 0.268 * (renderer.domElement.width / renderer.getPixelRatio() < 500 ? 1 : 0.8); // plus grandes sur un téléphone, sinon comme sur les images
+    for (const sprite of letters) sprite.scale.set(size * (sprite.userData.wide || 1), size, 1);
     renderer.render(scene, camera);
   };
   const ask = () => {

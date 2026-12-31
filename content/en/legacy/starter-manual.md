@@ -1,196 +1,262 @@
 ---
 title: Starter Kit manual
 nav: Starter Kit manual
-description: The official Starter Kit manual, from the fundamentals to the train chassis, plate by plate, with the parts of each chapter and the full index.
+description: The full Starter Kit build in 3D, step by step, with the parts of each step, the full index and the manual as a PDF.
 forum: legacy
-updated: 2026-12-30
+updated: 2026-12-31
+toc: 2
 ---
 
-This is the official manual of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), plate by plate. Click a plate to enlarge it. On the plates of chapters 2 to 5, the grey parts are already built and the black parts are the ones you add.
+The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
 
-![The finished Starter Kit layout](manual:starter/overview)
+::scene starter 1 | The finished layout
 
-The Feet are drawn without a letter on the plates: their length tells them apart, from Feet-A, the shortest, to Feet-C.
+[Download the original manual (PDF, 15 MB)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 
 :::note Before you start
-Count your parts against the [components index](/legacy/starter-manual#9-components-index) of this page and read [Before you build](/start/before-you-build). The words of the system are defined in the [Glossary](/start/glossary).
+Count your parts against the [index](/legacy/starter-manual#9-components-index) and read [Before you build](/start/before-you-build).
 :::
 
 ## 1. Fundamentals
 
-The connections between parts, the lift unit and the support lengths are the same in the Legacy Kit and the Starter Kit. Read [System fundamentals](/legacy/basics) before you start: every later chapter relies on it.
+Bolting two joints, fitting a support, hooking two platforms: these moves are the same in every kit. They are shown once and for all in [System fundamentals](/legacy/basics).
 
-Have an 18650 cell ready for [the lift unit](/legacy/basics#the-lift-unit): it is not included. This kit uses four [support lengths](/legacy/basics#the-five-support-lengths), from Support-A to Support-D.
+Have an 18650 cell ready for [the lift unit](/legacy/basics#the-lift-unit): it is not included. The letters in the views, from A to D, are the [support lengths](/legacy/basics#the-five-support-lengths).
 
 ## 2. Lift assembly
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 2.1 First platform
 
-::kitstep starter 2
+Put the lift unit in front of you and hook a Platform-B into its ring: the disc goes into the ring.
 
-</details>
+::kitstep starter 2 2
 
-The chapter starts from the lift unit, set on the ground. It builds the line of platforms, two trestles and the lift, then the base of a first curve. A [trestle](/legacy/basics#joint-a-to-joint-a) is a pair of legs made of supports that carries the lift.
+::scene starter 2 sans | A Platform-B above the ring of the lift unit, with an arrow
 
-![A Platform-B hooked onto the ring of the lift unit](manual:starter/10)
+### 2.2 First trestle
 
-The first trestle is built on a [Platform-C](part:legacy-platform-c), hooked on next. Two [Feet-B](part:legacy-feet-b) leave from its sides and each carry a [Fundament](part:legacy-fundament). Each leg is made of a Support-D, a Joint-C and a Support-C. At the top, two elbows made of Joint-A hold a Support-A, onto which slides the [Joint-D](part:legacy-joint-d) that will receive the lift.
+Hook on the Platform-C, slide a Feet-B into each of its sides and add their Fundament. Each leg is a Support-D, a Joint-C and a Support-C. This trestle will carry the lift.
 
-![The first trestle on a Platform-C, with two Feet-B, two Fundament, two legs each made of a Support-D and a Support-C, a Support-A and a Joint-D at the top](manual:starter/11)
+::kitstep starter 2 3
 
-The lift is then built from the lift unit upwards: the [Lift-Segment-A](part:legacy-lift-segment-a), the curve at the foot, the [Lift-Segment-B](part:legacy-lift-segment-b), straight, two [Lift-Segment-C](part:legacy-lift-segment-c), which make the crest, and the [Lift-Segment-E](part:legacy-lift-top), the small block that closes the top of the lift and inside which the chain turns back. Each of the five junctions takes four M2x4 screws, which makes twenty screws. The lift rests on the Joint-D of the first trestle.
+::scene starter 3 sans | The first trestle on the Platform-C, its legs marked D and C
 
-![The lift segments screwed together with the M2x4 screws, and in the inset the Lift-Segment-A screwed to the lift unit](manual:starter/12)
+The top goes together in this order: an elbow of two Joint-A, the Support-A, the [Joint-D](part:legacy-joint-d) slid onto it, then the second elbow. The channel of the Joint-D faces up, in line with the lift: its two walls will hold the lift on each side.
 
-The second trestle stands under the crest of the lift, on a Platform-B and a Platform-A added at the end of the line. Two Feet-B carry its two Fundament. Its leg is made of a Support-D, a Joint-C and a Support-C. A Joint-B clamped on this leg holds the brace, made of a Support-B, a Joint-C and a Support-D, which runs down to the other Fundament.
+::scene starter 4 sans | The top of the trestle, taken apart: elbow, Support-A, Joint-D, elbow
 
-![The second trestle, under the crest of the lift, on a Platform-B and a Platform-A, with two Feet-B, two Fundament, a leg marked D and C and a brace marked B and D](manual:starter/13)
+### 2.3 The lift
 
-The upper part of the brace is a Support-B, 37 mm long, not a Support-C.
+Start from the unit: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b), two [Lift-Segment-C](part:legacy-lift-segment-c), then the [Lift-Segment-E](part:legacy-lift-top), which closes the top. The lift rests in the Joint-D of the trestle.
 
-The next three plates build a curve of platforms and its supports. The tops of these supports stay free until chapter 3, where they receive a Track-B or a Track-C.
+::kitstep starter 2 5
 
-![A curve of seven Platform-A at the end of the line, with three Feet-A and three Fundament](manual:starter/14)
+::scene starter 5 sans | The whole lift, from the unit to the crest, resting on the first trestle
 
-![View from the other side, two Support-D and a Support-A on that curve](manual:starter/15)
+Each joint is screwed with four M2x4 screws, two on each side.
 
-![A Support-C and a Support-B at the end of the curve](manual:starter/16)
+::scene starter 6 sans | Two M2x4 screws in front of their holes, between the Lift-Segment-A and the lift unit
 
-A [Platform-D](part:legacy-platform-d), a small part with a disc that fits into the side of a platform, starts a branch from the main line. A Platform-C and a Platform-B extend it to the end of the curve, and the base is closed.
+### 2.4 Second trestle
 
-![A Platform-D, a Platform-C and a Platform-B join the main line, near the lift unit, to the end of the curve](manual:starter/17)
+Add a Platform-B and a Platform-A, two Feet-B and their Fundament. The leg is a Support-D, a Joint-C and a Support-C. A Joint-B clamped on it holds the brace: a Support-B, a Joint-C and a Support-D.
 
-::scene starter 1 | 3D view 1: the base of chapter 2, a loop of fourteen platforms closed on the lift unit, with seven feet and their Fundament
+::kitstep starter 2 7
 
-::scene starter 2 | 3D view 2: the lift on its two trestles, then the two supports of the curve, each tube marked with its letter
+::scene starter 7 sans | The second trestle, its leg marked D and C, its brace marked B and D
+
+### 2.5 The curve
+
+Seven Platform-A carry the line on in a curve. Three Feet-A take their place on it, each with a Fundament.
+
+::kitstep starter 2 8
+
+::scene starter 8 sans | Seven Platform-A in a curve, with three Feet-A and three Fundament
+
+### 2.6 Support of the curve
+
+Build the two Support-D, joined at the top by a Joint-B, and stand the Support-A in the platform.
+
+::kitstep starter 2 9
+
+::scene starter 9 sans | Two Support-D joined at the top, and a Support-A standing in the platform
+
+### 2.7 Support at the end of the curve
+
+The Support-C starts from the Fundament, the Support-B from the Support-A placed in the step before. A Joint-B joins them.
+
+::kitstep starter 2 10
+
+::scene starter 10 sans | A Support-C and a Support-B joined above the curve
+
+### 2.8 Closing the base
+
+Fit the [Platform-D](part:legacy-platform-d) into the side of the first Platform-B, then a Platform-C and a Platform-B up to the end of the curve.
+
+::kitstep starter 2 11
+
+::scene starter 11 sans | A Platform-D, a Platform-C and a Platform-B close the loop
 
 ## 3. Corkscrew construction
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 3.1 Feet of the branch
 
-::kitstep starter 3
+Slide the Feet-C, the longest, and a Feet-A into the base, each with its Fundament. Stand a Support-A in the platform.
 
-</details>
+::kitstep starter 3 12
 
-This chapter finishes the structure. It sets supports on the base closed at the end of chapter 2, builds a second loop of base on the other side of the lift unit, then tops each support with a Track-B or a Track-C.
+::scene starter 12 sans | A Feet-C, a Feet-A and a Support-A on the branch
 
-![A Feet-C and a Feet-A with their Fundament, and a Support-A, on the base closed at the end of chapter 2](manual:starter/18)
+### 3.2 Supports of the branch
 
-![A Fundament at the foot of the Support-A, then a Support-C, a Support-D and a Support-B on this part of the base](manual:starter/19)
+Put a Fundament around the Support-A. The Support-C starts there and meets the Support-D through a Joint-B. The Support-B stands alone on the Feet-A.
 
-On the other side of the lift unit, a [Platform-E](part:legacy-platform-e), a small part with a ring, starts a second branch.
+::kitstep starter 3 13
 
-![View from the other side of the lift unit, a branch made of a Platform-E, a Platform-C, a Platform-B and a Platform-A](manual:starter/20)
+::scene starter 13 sans | A Support-C, a Support-D and a Support-B on the branch
 
-![A Feet-C, a Feet-A and a Support-A on that branch](manual:starter/21)
+### 3.3 Second branch
 
-The three supports drawn without letters in the box of the next plate are, from the shortest to the longest, the Support-B, the Support-C and the Support-D.
+Go to the other side of the unit. The [Platform-E](part:legacy-platform-e) fits into the side of the line; a Platform-C, a Platform-B and a Platform-A carry it on.
 
-![Three Fundament, then a Support-C, a Support-D and a Support-B on that branch](manual:starter/22)
+::kitstep starter 3 14
 
-![Eight Platform-A join the end of the lift unit to the end of that branch](manual:starter/23)
+::scene starter 14 sans | A Platform-E, a Platform-C, a Platform-B and a Platform-A on the other side of the unit
 
-![A Feet-A, two Feet-B, five Fundament and two Support-A on that loop](manual:starter/24)
+### 3.4 Feet of the second branch
 
-![View from the other side, three Support-B and two Support-C on the loop](manual:starter/25)
+A Feet-C, a Feet-A and a Support-A, as on the first branch.
 
-The [Track-B](part:legacy-track-b) and [Track-C](part:legacy-track-c) go on top of the supports. The plates name them T-B and T-C.
+::kitstep starter 3 15
 
-![Four Track-B and one Track-C on the supports around the corkscrew](manual:starter/26)
+::scene starter 15 sans | A Feet-C, a Feet-A and a Support-A on the second branch
 
-![Three Track-B and two Track-C on the supports of the last loop](manual:starter/27)
+### 3.5 Supports of the second branch
 
-::scene starter 3 | 3D view 3: the twelve platforms of the second loop, the seven supports of chapter 3 and the ten heads, seven Track-B and three Track-C
+Three Fundament, then the Support-C and the Support-D joined by a Joint-B. The Support-B goes onto an elbow of two Joint-A.
 
-The structure now stands. The next chapters lay the track on it: first the spine (chapter 4), then the crossties that clip onto the spine (chapter 5), then the two rails (chapter 6).
+::kitstep starter 3 16
+
+::scene starter 16 sans | A Support-C and a Support-D joined, and a Support-B above its elbow
+
+### 3.6 Second loop
+
+Eight Platform-A join the end of the lift unit to the end of the branch.
+
+::kitstep starter 3 17
+
+::scene starter 17 sans | Eight Platform-A close the second loop
+
+### 3.7 Feet of the second loop
+
+A Feet-A and two Feet-B, each with a Fundament. Two more Fundament go on the platforms, with a Support-A in each.
+
+::kitstep starter 3 18
+
+::scene starter 18 sans | Three feet, five Fundament and two Support-A on the second loop
+
+### 3.8 Supports of the second loop
+
+Two identical supports, a Support-B and a Support-C joined by a Joint-B, then a Support-B on its own.
+
+::kitstep starter 3 19
+
+::scene starter 19 sans | Two pairs of supports marked B and C, and a Support-B on its own
+
+### 3.9 Heads of the corkscrew
+
+Top each support with a head: the [Track-B](part:legacy-track-b) goes on a joint, the [Track-C](part:legacy-track-c) on the end of a support.
+
+::kitstep starter 3 20
+
+::scene starter 20 sans | Four Track-B and one Track-C on the supports of the corkscrew
+
+### 3.10 Heads of the second loop
+
+Same move for the last five heads. The structure is then complete.
+
+::kitstep starter 3 21
+
+::scene starter 21 sans | Three Track-B and two Track-C on the supports of the second loop
 
 ## 4. Track spine installation
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 4.1 From the lift to the corkscrew
 
-::kitstep starter 4
+The spine is the black tube in the middle of the track, in one piece. Lay it from head to head and lock it on each one with a [spine clip](part:legacy-spine-clip).
 
-</details>
+::kitstep starter 4 22
 
-The spine is the black tube that runs through the middle of the track. It starts at the top of the lift and comes back to the lift unit, in one length. A [spine clip](part:legacy-spine-clip) holds it on each Track-B and each Track-C: ten clips, as many as the Track-B and Track-C set in chapter 3.
+::scene starter 22 sans | The spine laid over the heads, with a clip above each one
 
-![The spine pushed into the top of the lift, in the inset, then held by five clips through the corkscrew](manual:starter/28)
+It starts in the hole of the Lift-Segment-E, at the top of the lift.
 
-![The spine on the last loop, with five clips, and in the inset its other end pushed into the lift unit](manual:starter/29)
+::scene starter 23 sans | The spine pushed into the top of the lift
 
-::scene starter 4 | 3D view 4: the spine laid from the top of the lift to the entry of the lift unit, held by a clip on each of the ten heads
+### 4.2 The second loop
 
-The advice of the team and of owners for the spine is in [Assembly tips](/legacy/tips#spine).
+Carry on to the lift unit, with the last five clips.
+
+::kitstep starter 4 24
+
+::scene starter 24 sans | The spine on the second loop, with five clips
+
+It ends in the collar of the lift unit. More useful moves are in the [Assembly tips](/legacy/tips#spine).
+
+::scene starter 25 sans | The spine pushed into the collar of the lift unit
 
 ## 5. Track assembly
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 5.1 Cross ties of the corkscrew
 
-::kitstep starter 5
+Clip the [Track-A](part:legacy-track-a) onto the spine, one after the other, starting from the top of the lift.
 
-</details>
+::kitstep starter 5 26
 
-The crossties, the [Track-A](part:legacy-track-a), clip onto the spine, one after the other, all along the layout. There are about 168 of them. The [Track-Bridge](part:legacy-track-bridge) goes on the spine just before the lift unit.
+::scene starter 26 sans | The crossties clipped on from the top of the lift to the end of the corkscrew
 
-![Crossties from the top of the lift through the corkscrew](manual:starter/30)
+### 5.2 Cross ties of the second loop
 
-![Crossties on the last loop, and the Track-Bridge just before the lift unit](manual:starter/31)
+Carry on to the lift unit. The [Track-Bridge](part:legacy-track-bridge) goes next to the last support: the rails will start and end there. There are about 168 crossties in all.
 
-::scene starter 5 | 3D view 5: the crossties clipped onto the spine, from the top of the lift to the lift unit, seen from the corkscrew side
+::kitstep starter 5 27
+
+::scene starter 27 sans | The crossties of the second loop, and the Track-Bridge above its place
 
 ## 6. Rail connection
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 6.1 The two rails
 
-::kitstep starter 6
+Press each rail into the ends of the crossties, all the way round. Fit one rail completely before the other.
 
-</details>
+::kitstep starter 6 28
 
-Each rail is pressed into the ends of the crossties. The rail starts at the Track-Bridge, goes round the layout and ends at the same place, where it is cut to length.
+::scene starter 28 sans | The two rails fitted on the whole layout
 
-![The rails start at the Track-Bridge, shown in the inset](manual:starter/32)
+Start at the Track-Bridge, come back to it, and cut the rail to length there with a blade. More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
-![Both rails laid, and cut to length with a blade at the Track-Bridge](manual:starter/33)
-
-::scene starter 6 | 3D view 6: both rails laid on the crossties, all around the layout
-
-The moves that help to press in and trim the rails are in [Assembly tips](/legacy/tips#rails).
+::scene starter 29 sans | The rails on the Track-Bridge, close up
 
 ## 7. Chain assembly & installation
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+The order of the links and the fitting, step by step, are on the page [Assembling and fitting the chain](/legacy/chain). The number of links is exact: the chain has no tensioner, and one link too many or too few makes it jam or slip.
 
 ::kitstep starter 7
 
-</details>
-
-The order of the links and the fitting of the chain, step by step, are on the page [Assembling and fitting the chain](/legacy/chain). The number of links in the grid is exact: the chain has no tensioner, and one link too many or too few makes it jam or slip.
-
-::scene starter 7 | 3D view 7: the chain in the lift, from the sprocket of the lift unit up to the crest
+::scene starter 30 sans | The chain in the lift, between the two rails
 
 ## 8. Chassis assembly guide
 
-The train is the same for every kit of the Legacy Series. Its assembly, its parts and its care are on one page: [The Legacy train](/legacy/train#assembly).
+The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/train#first-run).
 
-::scene starter 8 | 3D view 8: the finished layout, with the train on the lift
+::scene starter 31 sans | The train on the slope of the lift
 
-## First run
-
-Before the first full lap:
-
-1. Roll the train by hand through the whole layout. It must not catch anywhere.
-2. Put the train at the foot of the lift and switch the lift unit on. The chain takes the train up slowly, wherever the speed control is set.
-
-If the train does not finish the lap, go to [Troubleshooting](/help/troubleshooting). Once the manual layout runs, every part can be reused for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
-
-The two other manuals: [Legacy Kit manual](/legacy/manual) and [Starter Kit Lite manual](/legacy/lite-manual).
+Once this layout runs, every part can be used for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
 
 ## 9. Components index
 
-Every part of the build, with its quantity and the chapters that use it.
+Every part of the build, with its quantity and the chapters that use it. Extensions are counted apart.
 
 ::kitindex starter
-
-This count adds every part of the build chapters: structure, track, spine, rails, chain links, fasteners and the parts of the train. Extensions are counted apart.
 
 The lift unit and the bolts and nuts of the joints are in the box without being counted in this index. The 18650 cell is not in the box.

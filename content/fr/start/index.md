@@ -38,7 +38,6 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **châssis avant** (glossaire) : [Étapes 2 à 5 : le châssis avant et les trois châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon), dans Le train Legacy
 - **châssis de wagon** (glossaire) : [Étapes 2 à 5 : le châssis avant et les trois châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon), dans Le train Legacy
 - **chevalet** (glossaire) : [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a), dans Les bases du système
-- **circuit terminé du Starter Kit Lite** : [Le circuit terminé](/legacy/lite-manual#le-circuit-termine), dans Manuel du Starter Kit Lite
 - **circuit, combien de voie** : [Combien de voie](/layout/design#combien-de-voie), dans Concevoir un circuit
 - **circuit, quelle place** : [Quelle place](/layout/design#quelle-place), dans Concevoir un circuit
 - **clip de spine** (glossaire) : [Track-B et Track-C](/legacy/basics#track-b-et-track-c), dans Les bases du système
@@ -126,9 +125,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **planche** (glossaire) : [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel), dans Les manuels et le guide
 - **plateforme** (glossaire) : [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes), dans Les bases du système
 - **Platform-D et Platform-E** (glossaire) : [La base](/legacy/parts#la-base), dans Les pièces de la Legacy Series
-- **premier tour, Legacy Kit** : [Premier tour](/legacy/manual#premier-tour), dans Manuel du Legacy Kit
-- **premier tour, Starter Kit** : [Premier tour](/legacy/starter-manual#premier-tour), dans Manuel du Starter Kit
-- **premier tour, Starter Kit Lite** : [Après le montage](/legacy/lite-manual#apres-le-montage), dans Manuel du Starter Kit Lite
+- **premier tour** : [Premier tour](/legacy/train#premier-tour), dans Le train Legacy
 - **prise USB-C du bloc du lift** : [Le bloc du lift](/legacy/basics#le-bloc-du-lift), dans Les bases du système
 - **Python coach** (glossaire) : [Ce que c'est](/legacy/train#ce-que-c-est), dans Le train Legacy
 - **rail** (glossaire) : [12. Installer les rails](/legacy/manual#12-installer-les-rails), dans Manuel du Legacy Kit

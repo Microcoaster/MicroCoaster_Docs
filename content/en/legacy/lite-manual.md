@@ -1,199 +1,190 @@
 ---
 title: Starter Kit Lite manual
 nav: Starter Kit Lite manual
-description: The complete Starter Kit Lite build, from the first platform to the train, with the parts of each chapter and 3D views.
+description: The full Starter Kit Lite build in 3D, step by step, with the parts of each step and the full index.
 forum: legacy
 updated: 2026-12-31
+toc: 2
 ---
 
-This is the complete build of the [Starter Kit Lite](part:kit-starter-kit-lite), ages 8 and up, from the first platform to the train. Chapters 1 to 6 are shown with 3D views. On these views, grey parts are already built and black parts are the ones you add. The "View in 3D" button opens the same view, which you can turn.
+The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
 
-Click an image to enlarge it.
+::scene lite 1 | The finished layout
 
 :::note Before you start
-Count your parts with the [parts index](/legacy/lite-manual#parts-index) on this page and read [Before you build](/start/before-you-build). The assemblies that come back everywhere, two bolted Joint-A, a support in a joint, two hooked platforms, are explained on the page [The basics of the system](/legacy/basics). The words of the system are defined in the [Glossary](/start/glossary).
+Count your parts against the [index](/legacy/lite-manual#9-parts-index) and read [Before you build](/start/before-you-build). The moves common to every kit, bolting two joints, fitting a support, hooking two platforms, are shown in [System fundamentals](/legacy/basics). The letters in the views, from A to D, are the [support lengths](/legacy/basics#the-five-support-lengths).
 :::
-
-## The finished layout
-
-The lift climbs in a straight line from the lift unit and tips over at the crest. The track comes down at once while turning left, turns back above the first lobe of the base, crosses towards the unit in an S, goes round its end in a low curve above the second lobe and enters the unit.
-
-![The finished layout seen at an angle, with the base of platforms, the lift on its trestle, the track and the three-coach train on the lift](manual:lite/04)
-
-The lift unit of this kit has no motor and no battery: a hand crank drives the chain. It is fixed on the large toothed wheel on the side of the unit.
-
-![The lift unit seen close up, with the hand crank on its large toothed wheel, the small gear above it, and the train engaged on the bottom of the lift](manual:lite/05)
-
-The same view in 3D:
-
-::scene lite 1 | 3D view 1: the finished layout, with the train on the lift
 
 ## 1. Base construction
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+The lift unit of this kit has no motor and no cell: a crank, on the large gear on its side, drives the chain.
 
-::kitstep lite 1
+![The lift unit seen close up, with the crank on its large gear](manual:lite/05)
 
-</details>
+### 1.1 Under the lift
 
-The base is a line of 22 platforms closed on itself. The lift unit is part of it: the line leaves one of its ends and comes back to the other. Put the unit in front of you, the crank on the side away from you. The lift will climb to the left, as on the views.
+Put the unit in front of you, with the crank on the far side. From its left end go a [Platform-A](part:legacy-platform-a), the [Platform-C](part:legacy-platform-c), then four Platform-A.
 
-Hook the platforms in this order, starting from the left end of the unit, the one the lift leaves from. The connection is shown in [The platform connection](/legacy/basics#the-platform-connection).
+::kitstep lite 1 2
 
-1. Under the future lift, almost in a straight line: one [Platform-A](part:legacy-platform-a), the [Platform-C](part:legacy-platform-c), then four Platform-A.
-2. The end of the first lobe, a half-turn that comes back towards you: four Platform-A.
-3. The return towards the unit, which narrows to form the waist of the base: one [Platform-B](part:legacy-platform-b), three Platform-A, then the second Platform-B.
-4. The second lobe: seven Platform-A that go round the right end of the unit and hook onto it.
+::scene lite 2 sans | The first six platforms, to the left of the lift unit
 
-::scene lite 2 | 3D view 2: the closed line of 22 platforms, with the hand-crank lift unit
+### 1.2 The first turn
 
-The feet and the Fundament come next. A [Fundament](part:legacy-fundament) is the socket a support stands in. Count the platforms from the left end of the unit, in the order you placed them.
+Four Platform-A turn and come back towards you.
 
-- Two [Feet-A](part:legacy-feet-a), the short ones, leave the two sides of platform 3, the one after the Platform-C. Each carries a Fundament: they are the footings of the lift trestle.
-- One [Feet-B](part:legacy-feet-b), the long one, leaves platform 12 and another leaves platform 14, both towards the inside of the loop. Each carries a Fundament: they are the footings of the two braces.
-- Seven Fundament sit directly on platforms 6, 9, 12, 14, 16, 18 and 21.
+::kitstep lite 1 3
 
-::scene lite 3 | 3D view 3: the four feet and the eleven Fundament in place
+::scene lite 3 sans | Four Platform-A in a half turn
 
-::scene lite 4 | 3D view 4: close up, platforms 12 and 14, each with its Fundament and its foot turned towards the inside of the loop
+### 1.3 The way back
+
+A [Platform-B](part:legacy-platform-b), three Platform-A, then the second Platform-B. The base narrows in the middle.
+
+::kitstep lite 1 4
+
+::scene lite 4 sans | Five platforms come back to the right, between two Platform-B
+
+### 1.4 Closing the base
+
+Seven Platform-A go round the right end of the unit and hook onto it.
+
+::kitstep lite 1 5
+
+::scene lite 5 sans | Seven Platform-A reach the right end of the unit
+
+### 1.5 The feet and the Fundament
+
+The two [Feet-A](part:legacy-feet-a), the short ones, leave from both sides of the same platform, the one after the Platform-C: they will carry the lift. Put a [Fundament](part:legacy-fundament) on each foot and seven more straight onto the platforms, as in the view.
+
+::kitstep lite 1 6
+
+::scene lite 6 sans | The four feet and the eleven Fundament on the base
+
+The two [Feet-B](part:legacy-feet-b), the long ones, point to the inside of the loop, in the middle.
+
+::scene lite 7 sans | The two Feet-B, close up, pointing inwards
 
 ## 2. Lift assembly
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 2.1 The trestle
 
-::kitstep lite 2
+On each Feet-A, an elbow of two [Joint-A](part:legacy-joint-a) carries a Support-D. The two legs lean towards each other.
 
-</details>
+::kitstep lite 2 8
 
-The lift is carried by a trestle, a pair of legs made of supports. It is built on the two Fundament of the Feet-A of platform 3.
+::scene lite 8 sans | The trestle, two legs marked D joined by a Support-A
 
-On each Fundament, bolt two [Joint-A](part:legacy-joint-a) to make a hinge, then stand a Support-D in it, 96 mm long: it is the longest of the [supports](part:legacy-support-beams) in this kit. At the top of each leg, build a second Joint-A hinge. The two legs lean towards each other. Between their tops, slide in a Support-A, the shortest, on which you have threaded the [Joint-D](part:legacy-joint-d), the cradle that will hold the lift. Each pair of Joint-A is tightened with a bolt and a nut, see [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a).
+The top goes together in this order: an elbow, the Support-A, the [Joint-D](part:legacy-joint-d) slid onto it, then the second elbow. The channel of the Joint-D faces up, in line with the lift: its two walls will hold the lift on each side.
 
-::scene lite 5 | 3D view 5: the trestle, two Support-D legs joined at the top by a Support-A that carries the Joint-D
+::scene lite 9 sans | The top of the trestle, taken apart: elbow, Support-A, Joint-D, elbow
 
-The lift is built starting from the unit: the [Lift-Segment-A](part:legacy-lift-segment-a), the curve at the foot, the [Lift-Segment-B](part:legacy-lift-segment-b), straight, two [Lift-Segment-C](part:legacy-lift-segment-c), which make the crest and tip the track into the descent, and the [Lift-Segment-E](part:legacy-lift-top), the small block that closes the top of the lift and in which the chain turns back. The lift of this kit climbs at 30°. Each of the five junctions, the one with the unit included, is screwed with four M2x4 screws.
+### 2.2 The lift
 
-::scene lite 6 | 3D view 6: the five parts of the lift screwed from the unit
+Start from the unit: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b), two [Lift-Segment-C](part:legacy-lift-segment-c), then the [Lift-Segment-E](part:legacy-lift-top), which closes the top.
 
-Then rest the crest in the Joint-D of the trestle: the cradle sits under the junction of the two Lift-Segment-C.
+::kitstep lite 2 10
 
-::scene lite 7 | 3D view 7: close up, the crest of the lift resting on the trestle
+::scene lite 10 sans | The five pieces of the lift, from the unit to the crest
+
+Each joint is screwed with four M2x4 screws, two on each side.
+
+::scene lite 11 sans | Two M2x4 screws in front of their holes, between the Lift-Segment-A and the lift unit
+
+The crest rests in the Joint-D.
+
+::scene lite 12 sans | The crest of the lift held by the two walls of the Joint-D
 
 ## 3. Support construction
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 3.1 Supports of the first turn
 
-::kitstep lite 3
+On the left, a Support-C, an elbow of two Joint-A and a [Track-B](part:legacy-track-b). In front, the same with a Support-A.
 
-</details>
+::kitstep lite 3 13
 
-Each track support starts from a Fundament and ends with a head that will carry the spine: a [Track-B](part:legacy-track-b) or a [Track-C](part:legacy-track-c). A hinge of two Joint-A lets you lean the head towards the track. The Track-C plugs into the end of a support. The Track-B mounts directly on the hinge, see [Track-B and Track-C](/legacy/basics#track-b-and-track-c). On the views, each support carries its letter: A is 23 mm long, B 37 mm, C 59 mm.
+::scene lite 13 sans | Two supports with a Track-B head, marked C and A
 
-Start with the two supports of the first lobe.
+### 3.2 Supports in the middle
 
-- **Platform 6**, the tallest: a Support-C standing straight in the Fundament, a hinge, a Track-B.
-- **Platform 9**: a Support-A, a hinge, a Track-B.
+Each post: a Support-A, an elbow, a second Support-A, a [Track-C](part:legacy-track-c). A brace starts from the Feet-B next to it and clamps onto the post with a [Joint-B](part:legacy-joint-b): a Support-C for one, a Support-B for the other.
 
-::scene lite 8 | 3D view 8: the supports of platforms 6 and 9
+::kitstep lite 3 14
 
-The two supports in the middle are the only ones with a brace. They are built the same way.
+::scene lite 14 sans | Two posts with a Track-C head, each with its brace
 
-- **Platform 12**: a Support-A, a hinge, a second Support-A, a Track-C. The brace starts from the Fundament of the nearby Feet-B: a hinge, a Support-C, then a Joint-A bolted onto a [Joint-B](part:legacy-joint-b) clamped at the top of the upper Support-A, see [Joint-A to Joint-B](/legacy/basics#joint-a-to-joint-b).
-- **Platform 14**: the same post, leaning more. Its brace starts from the Fundament of its own Feet-B and is shorter: a Support-B, with the Joint-B clamped at the bottom of the upper Support-A.
+### 3.3 Supports of the second turn
 
-::scene lite 9 | 3D view 9: the supports of platforms 12 and 14, each with its brace
+An elbow of two Joint-A and a Track-B, with no support. Do not tighten the bolts fully yet: the heads are turned once the spine is on.
 
-Finish with the three supports of the second lobe, the lowest.
+::kitstep lite 3 15
 
-- **Platforms 16, 18 and 21**: a hinge and a Track-B, with no support.
-
-Do not tighten the bolts fully yet: the heads are aligned once the spine is in place.
-
-::scene lite 10 | 3D view 10: the three low heads of the second lobe, on platforms 16, 18 and 21
+::scene lite 15 sans | Three Track-B fitted straight onto their elbow
 
 ## 4. Track-spine installation
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 4.1 From the lift to the unit
 
-::kitstep lite 4
+The spine is the black tube in the middle of the track. It starts at the top of the lift, runs over the seven heads and ends in the unit, where it is cut to length. A [spine clip](part:legacy-spine-clip) locks it on each head.
 
-</details>
+::kitstep lite 4 16
 
-The spine is the central tube of the track. It leaves the exit of the lift, after the crest, passes over the seven heads in the order of the platforms, 6, 9, 12, 14, 16, 18 and 21, and enters the lift unit at its right end. On each head, a [spine clip](part:legacy-spine-clip) holds it.
+::scene lite 16 sans | The spine over the seven heads, with a clip above each one
 
-Lay the spine without forcing it and let it take even curves. Turn each head so that it lines up with the spine, then tighten the bolts of the hinges. Cut the spine to length at the entry of the unit. The useful techniques are in the [Assembly tips](/legacy/tips#spine).
+Turn each head in line with the spine, then tighten the bolts. More useful moves are in the [Assembly tips](/legacy/tips#spine).
 
-::scene lite 11 | 3D view 11: the spine laid from the exit of the lift to the entry of the unit, held by a spine clip on each head
-
-::scene lite 12 | 3D view 12: close up, the spine clip on the head of the support of platform 12
+::scene lite 17 sans | A spine clip in place on its head
 
 ## 5. Track assembly
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 5.1 The crossties
 
-::kitstep lite 5
+Clip the [Track-A](part:legacy-track-a) onto the spine, one after the other, starting from the top of the lift. Keep the gap even, about the width of one crosstie.
 
-</details>
+::kitstep lite 5 18
 
-The ties, the [Track-A](part:legacy-track-a), clip onto the spine one after the other, from the exit of the lift to the entry of the unit. Keep an even gap, about one tie width, and skip the support heads, which already hold the spine. In the curves, each tie stays square to the spine and leans towards the inside of the curve: this is the banking. It is almost flat at the exit of the lift, grows in the descent and becomes very steep in the half-turn of the first lobe, then again in the curve that brings the track back to the unit. The assembly is shown in [The track](/legacy/basics#the-track).
+::scene lite 18 sans | The crossties of the drop and the first turn
 
-::scene lite 13 | 3D view 13: the ties of the descent and of the half-turn of the first lobe, leaning more and more towards the inside
+In the curves, the crossties lean to the inside of the turn: this is the banking.
 
-::scene lite 14 | 3D view 14: the ties of the second lobe, up to the entry of the unit
+::scene lite 19 sans | The crossties of the second turn, up to the unit
 
 ## 6. Rail installation
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 6.1 The two rails
 
-::kitstep lite 6
+Press each rail into the ends of the crossties, all the way round, lift included. Fit one rail completely before the other.
 
-</details>
+::kitstep lite 6 20
 
-Each rail is pressed into the ends of the ties. Start from the entry of the lift unit, go up the lift, go round the layout and come back to the starting point, where the rail is cut to length. Lay one rail completely before starting the second. The techniques that help to lay and trim the rails are in the [Assembly tips](/legacy/tips#rails).
+::scene lite 20 sans | The two rails fitted on the whole layout
 
-::scene lite 15 | 3D view 15: the two rails on the lift, the descent and the crossing in the middle
+Start at the entry of the unit, come back to it, and cut the rail to length there. More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
-::scene lite 16 | 3D view 16: the two rails in the curve of the second lobe and at the entry of the unit
+::scene lite 21 sans | The rails at the entry of the lift unit, close up
 
 ## 7. Chain assembly & installation
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+The order of the links is on the page [Assembling and fitting the chain](/legacy/chain#the-order-of-the-links), and the fitting with the crank in [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank). The number of links is exact.
 
 ::kitstep lite 7
 
-</details>
-
-The order of the links is on the page [Assembling and fitting the chain](/legacy/chain#the-order-of-the-links), and the fitting with the crank, step by step, in [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank). The number of links in the grid is exact.
-
-::scene lite 17 | 3D view 17: the chain in the lift, round the gear of the unit at the foot and round the crest at the top, with one hook link every five links
+::scene lite 22 sans | The chain in the lift, between the two rails
 
 ## 8. Train assembly
 
-The train is the same for every kit of the Legacy Series. Its assembly, its parts and its care are on one page: [The Legacy train](/legacy/train#assembly).
+The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/train#first-run).
 
-## After the build
+::scene lite 23 sans | The train on the slope of the lift
 
-Your layout should now look like this view, and like the photo of the finished layout at the top of the page.
+![The finished layout, seen from an angle, with the train on the lift](manual:lite/04)
 
-::scene lite 18 | 3D view 18: the finished layout, with the train on the lift
+Once this layout runs, every part can be used for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
 
-::scene lite 19 | 3D view 19: close up, the train on the slope of the lift, just under the crest
+## 9. Parts index
 
-Before the first full run:
-
-1. Roll the train by hand round the whole layout. It must not catch anywhere.
-2. Put the train at the foot of the lift and turn the crank. A hook of the chain catches the train and carries it up to the crest.
-
-If the train does not finish the run, go to [Troubleshooting](/help/troubleshooting). Once this layout works, every part can be reused for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
-
-The two other manuals: [Legacy Kit manual](/legacy/manual) and [Starter Kit manual](/legacy/starter-manual). The photos and the video of the kit running are on the page [The Legacy Series kits](/legacy/kits#starter-kit-lite).
-
-## Parts index
-
-Every part of the build, with its quantity and the chapters that use it. The index is added up from the grids of the chapters above.
+Every part of the build, with its quantity and the chapters that use it. Extensions are counted apart.
 
 ::kitindex lite
-
-This count adds every part of the build chapters: structure, track, spine, rails, chain links, fasteners and the parts of the train. Extensions are counted apart.
 
 The lift unit with its crank and the bolts and nuts of the joints are in the box without being counted.

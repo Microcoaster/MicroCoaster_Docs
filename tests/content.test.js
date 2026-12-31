@@ -34,7 +34,7 @@ test('les liens internes et leurs ancres existent', () => {
       for (const match of page.html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
         const href = match[1];
         if (/^(https?:|mailto:)/.test(href)) continue;
-        if (href.startsWith('/img/')) continue;
+        if (href.startsWith('/img/') || href.startsWith('/manuals/')) continue; // check-links.js vérifie que ces fichiers existent
         const [target, anchor] = href.split('#');
         let dest = page;
         if (target) {

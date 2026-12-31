@@ -1046,9 +1046,24 @@ img[data-tone='cutout'] {
 .prose .plist li {
   padding-right: var(--sp-4);
 }
+/* La case des pièces d'une étape de montage : la même grille, plus serrée */
+.prose .plist-step {
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+}
+.prose .plist-step a {
+  min-height: 44px;
+  gap: var(--sp-2);
+}
+.prose .plist-step li {
+  padding-right: var(--sp-2);
+}
+.plist-step .pthumb {
+  width: 40px;
+  height: 40px;
+}
 /* Quatre pièces : deux par deux, pas une seule sur sa rangée */
 @media (min-width: 621px) {
-  .prose .plist:has(> li:nth-child(4):last-child) {
+  .prose .plist:not(.plist-step):has(> li:nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

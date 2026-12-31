@@ -56,10 +56,7 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **expansions**: [Legacy Series expansions](/legacy/expansions)
 - **eye** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
 - **fence** (glossary): [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
-- **finished layout of the Starter Kit Lite**: [The finished layout](/legacy/lite-manual#the-finished-layout), in Starter Kit Lite manual
-- **first run, Legacy Kit**: [First run](/legacy/manual#first-run), in Legacy Kit manual
-- **first run, Starter Kit**: [First run](/legacy/starter-manual#first-run), in Starter Kit manual
-- **first run, Starter Kit Lite**: [After the build](/legacy/lite-manual#after-the-build), in Starter Kit Lite manual
+- **first run**: [First run](/legacy/train#first-run), in The Legacy train
 - **flange** (glossary): [Joint-C](/legacy/basics#joint-c), in System fundamentals
 - **flat helix** (glossary): [5.4 Helixes](/layout/physics#5-4-helixes), in Coaster physics
 - **flat helix, building it**: [5. Flat helix construction](/legacy/manual#5-flat-helix-construction), in Legacy Kit manual

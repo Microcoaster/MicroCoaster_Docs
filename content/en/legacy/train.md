@@ -137,6 +137,16 @@ To finish, put the front cover onto the front chassis and one body onto each coa
 - Hobby tweezers help with the small parts.
 - Put all the wheels in, snap the assembly shut, then press on the middle beam while you tighten the screws.
 
+## First run
+
+1. Roll the train by hand through the whole layout. It must not catch anywhere.
+2. Put the train at the foot of the lift and switch the lift unit on, or turn the crank of the Starter Kit Lite. The chain catches the train and carries it up to the crest. With the motor it climbs slowly, wherever the speed control is set.
+3. On the Legacy Kit, watch this first run from the side of the brake run and set its two screws: they set how hard it slows the train, up to a full stop. See [Brake run](/drive/brake-run).
+
+::gallery kit-legacy-kit 6 | The train at the foot of the lift, picked up by the chain
+
+If the train does not finish the run, go to [Troubleshooting](/help/troubleshooting).
+
 ## Care
 
 Two rules are enough.

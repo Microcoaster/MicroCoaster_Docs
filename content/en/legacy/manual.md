@@ -228,19 +228,7 @@ The order of the links and the fitting of the chain, step by step, are on the pa
 
 ## 15. Wheel assembly guide
 
-The train is the same for every kit of the Legacy Series. Its assembly, its parts and its care are on one page: [The Legacy train](/legacy/train#assembly).
-
-## First run
-
-Before the first full lap:
-
-1. Roll the train by hand through the whole layout. It must not catch anywhere.
-2. Put the train at the foot of the lift and switch the lift unit on. The chain takes the train up slowly, wherever the speed control is set.
-3. Watch the first lap from the side of the brake run, and set its two screws: they set how hard it slows the train, up to a full stop. See [Brake run](/drive/brake-run).
-
-::gallery kit-legacy-kit 6 | The train at the foot of the lift, picked up by the chain
-
-If the train does not finish the lap, go to [Troubleshooting](/help/troubleshooting).
+The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/train#first-run).
 
 Once this layout runs, every part can be reused for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
 

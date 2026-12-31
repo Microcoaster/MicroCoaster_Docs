@@ -15,6 +15,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as T from '../../assets/vendor/three/three.module.min.js';
+import { ISO, FACE, OTHER, WIDE, pos, clipOff, number, compose, marks, plates } from './views.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -848,34 +849,48 @@ const CHAPTER = (t) => (/^(base|unit|feet|fund)$/.test(t) ? 1 : /^(lift|trestle|
 
 /* Les planches. `tags` : les étiquettes des pièces que la planche pose. `also` : un gros plan sur les pièces d'une planche
    précédente, qui restent en noir. Seules la première et la dernière montrent le circuit entier. */
+const group = (from, to) => (p) => p.tag === 'base' && platforms.indexOf(p) >= from && platforms.indexOf(p) <= to;
+const tags = (...list) => (p) => list.includes(p.tag);
+const top = (side) => V(TRESTLE.x, TRESTLE.y, side * TRESTLE.half), by = (side) => (p) => pos(p).distanceTo(top(side)) < 14;
+const crown = (p) => p.tag === 'trestle' && (p.model === 'joint-d' || p.model === 'support-a' || (p.model === 'joint-a' && (by(-1)(p) || by(1)(p))));
+const liftFoot = V().setFromMatrixPosition(LIFT[0].m), waist = pieces.find((p) => p.tag === 'mounts' && pos(p).distanceTo(V(105, 95, -141)) < 8);
 const PLATES = [
-  { n: 1, final: true, camera: [-420, 330, -610], target: [45, 48, -80], fov: 30 },
-  { n: 2, step: 1, tags: ['base', 'unit'], camera: [-250, 560, -560], target: [45, 0, -92], fov: 30 },
-  { n: 3, step: 1, tags: ['feet', 'fund'], camera: [-120, 620, -470], target: [40, 0, -95], fov: 30 },
-  { n: 4, step: 1, also: [3], camera: [-40, 150, -330], target: [70, 8, -95], fov: 26 },
-  { n: 5, step: 2, tags: ['trestle'], camera: [10, 170, -235], target: [203, 62, -2], fov: 28 },
-  { n: 6, step: 2, tags: ['lift', 'screws'], camera: [-95, 190, -400], target: [95, 78, 0], fov: 28 },
-  { n: 7, step: 2, also: [6], camera: [60, 215, -150], target: [200, 122, 0], fov: 26 },
-  { n: 8, step: 3, tags: ['sup:backLeft', 'sup:frontLeft'], camera: [60, 190, -400], target: [252, 48, -120], fov: 26 },
-  { n: 9, step: 3, tags: ['sup:centre', 'sup:waist'], camera: [-160, 170, -370], target: [30, 48, -112], fov: 26 },
-  { n: 10, step: 3, tags: ['sup:right1', 'sup:right2', 'sup:right3'], camera: [-380, 190, -330], target: [-160, 30, -125], fov: 26 },
-  { n: 11, step: 4, tags: ['mounts', 'spine'], camera: [-330, 400, -560], target: [45, 50, -90], fov: 28 },
-  { n: 12, step: 4, also: [11], camera: [-60, 185, -290], target: [50, 92, -130], fov: 24 },
-  { n: 13, step: 5, tags: ['ties'], camera: [80, 210, -420], target: [240, 72, -120], fov: 26 },
-  { n: 14, step: 5, also: [13], camera: [-390, 210, -330], target: [-150, 55, -120], fov: 26 },
-  { n: 15, step: 6, tags: ['rails'], camera: [-150, 260, -400], target: [140, 95, -40], fov: 28 },
-  { n: 16, step: 6, also: [15], camera: [-330, 150, -250], target: [-95, 40, -40], fov: 26 },
-  { n: 17, step: 7, tags: ['chain'], camera: [-175, 215, -250], target: [10, 62, 0], fov: 26 },
-  { n: 18, final: true, camera: [-330, 250, -520], target: [60, 62, -70], fov: 30 },
-  { n: 19, final: true, camera: [-20, 215, -215], target: [128, 108, 0], fov: 26 },
+  { final: true, from: WIDE },
+  // 1. La base, dans l'ordre où elle se monte
+  { step: 1, pick: group(0, 5), from: FACE, near: 1.12, unit: true },
+  { step: 1, pick: group(6, 9), from: FACE, near: 1.9 },
+  { step: 1, pick: group(10, 14), from: FACE, near: 1.5 },
+  { step: 1, pick: group(15, 21), from: FACE, near: 1.35 },
+  { step: 1, pick: tags('feet', 'fund'), from: FACE, near: 1.02 },
+  { step: 1, black: tags('feet', 'fund'), from: [-0.6, 0.75, -0.75], at: V(45, 6, -100), half: 66 },
+  // 2. Le lift
+  { step: 2, pick: tags('trestle'), from: ISO, near: 1.2 },
+  { step: 2, only: crown, from: ISO, near: 1, arrows: false,
+    apart: (p) => V(0, 0, p.model === 'support-a' ? 0 : p.model === 'joint-d' ? -34 : by(-1)(p) ? -62 : 22) },
+  { step: 2, pick: tags('lift', 'screws'), from: ISO, near: 1.12 },
+  { step: 2, black: (p) => p.model === 'lift-low' || p.tag === 'screws', from: [0.55, 0.45, -1], at: liftFoot.clone().add(V(-2, -9, 0)), half: 25, screws: { at: liftFoot, reach: 24, shift: 14 } },
+  { step: 2, black: tags('lift', 'screws'), from: [0.5, 0.35, -1], at: V(TRESTLE.x, TRESTLE.y + 14, 0), half: 38 },
+  // 3. Les supports
+  { step: 3, pick: tags('sup:backLeft', 'sup:frontLeft'), from: FACE, near: 1.5 },
+  { step: 3, pick: tags('sup:centre', 'sup:waist'), from: WIDE, near: 1.3 },
+  { step: 3, pick: tags('sup:right1', 'sup:right2', 'sup:right3'), from: WIDE, near: 1.3 },
+  // 4. La spine
+  { step: 4, pick: tags('mounts', 'spine'), from: WIDE, near: 1.02, apart: clipOff(pieces) },
+  { step: 4, black: tags('mounts', 'spine'), from: [-0.8, 0.6, -0.8], at: pos(waist), half: 24 },
+  // 5. Les traverses
+  { step: 5, pick: tags('ties'), from: FACE, at: V(225, 85, -100), half: 105 },
+  { step: 5, black: tags('ties'), from: WIDE, at: V(-120, 50, -115), half: 95 },
+  // 6. Les rails : la structure en noir, les rails clairs
+  { step: 6, pick: tags('rails'), colour: true, from: FACE },
+  { step: 6, colour: true, from: [-0.7, 0.8, -0.8], at: V(-80, 46, -8), half: 58 },
+  // 7. La chaîne, 8. le train
+  { step: 7, pick: tags('chain'), colour: true, from: [-1, 0.75, -0.6], at: V(0, 62, 0), half: 62 },
+  { final: true, from: [-0.62, 0.62, -0.8], at: V(138, 118, 0), half: 50 },
 ];
 /*__/PLATES__*/
-for (const piece of pieces) {
-  piece.chapter = CHAPTER(piece.tag);
-  const def = PLATES.find((pl) => pl.tags && pl.tags.some((t) => new RegExp(`^(${t})$`).test(piece.tag)));
-  if (!def) throw new Error(`aucune planche ne pose « ${piece.tag} »`);
-  piece.plate = def.n;
-}
+for (const piece of pieces) piece.chapter = CHAPTER(piece.tag);
+number(PLATES, pieces, (p) => p.tag === 'unit'); // le bloc du lift est là dès le départ
+compose({ PLATES, pieces, path: PATH, lift: LIFTPATH, unitBox: [V(-138, 0, -30), V(-138, 45, 30), V(0, 62, -30), V(0, 0, 30)] });
 
 const line = (piece) => {
   const out = { model: piece.model, plate: piece.plate };
@@ -885,6 +900,7 @@ const line = (piece) => {
   if (piece.sy) out.sy = r5(piece.sy);
   if (piece.length) out.length = piece.length;
   if (piece.bend) out.bend = piece.bend;
+  Object.assign(out, marks(piece));
   if (piece.instances) out.instances = piece.instances.map(pq);
   else if (!['spine', 'rail'].includes(piece.model)) out.at = pq(piece.m);
   return out;
@@ -949,7 +965,7 @@ const scene = {
   model: '/models/legacy-kit.glb',
   unit: UNITDRAW,
   train: await trainOnLift(104),
-  plates: PLATES.map(({ tags, ...rest }) => rest),
+  plates: plates(PLATES),
   track: {
     gauge: 18, railRadius: 1.7, spineOffset: -10.8, spineRadius: 2,
     path: PATH.map(sample), lift: LIFTPATH.map(sample), length: Math.round(TRACK_LENGTH), liftLength: Math.round((LIFTPATH.length - 1) * STEP),

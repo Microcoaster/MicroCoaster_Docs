@@ -95,7 +95,7 @@ function load(strings) {
           updated: meta.updated || '',
           html,
           even,
-          toc,
+          toc: meta.toc ? toc.filter((h) => h.level <= Number(meta.toc)) : toc, // `toc: 2` : les titres de niveau 3 restent hors du sommaire
           todos,
         });
         order.push(slug);

@@ -15,6 +15,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as T from '../../assets/vendor/three/three.module.min.js';
+import { ISO, FACE, OTHER, WIDE, pos, dirY, clipOff, number, compose, marks, plates } from './views.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -884,53 +885,60 @@ if (MAIN) {
   };
   /* Les vues. `pick` : les pièces que la vue pose, d'après la planche du manuel où elles apparaissent. */
   /*__PLATES__*/
+  const on = (...pages) => (p) => pages.includes(p.page);
+  const near = (P, d) => (p) => p.m && pos(p).distanceTo(P) < d;
+  const topEnd = B.PATH[0].P.clone(), lowEnd = B.PATH[B.PATH.length - 1].P.clone(), crest = B.LIFTPATH[Math.round(B.LIFTPATH.length - 1 - 150 / STEP)].P.clone();
+  const bridge = pieces.find((p) => p.model === 'bridge-straight');
+  const clip = clipOff(pieces);
+  const T1 = B.T1, crown = (p) => p.tag === 'sup:T1' && (p.model === 'joint-d' || p.model === 'support-a' || (p.model === 'joint-a' && (near(T1.T1a.P, 14)(p) || near(T1.T1b.P, 14)(p))));
+  const foot12 = V(0, 0, 0).applyMatrix4(B.LIFT[0].m), firstScrews = (p) => /^screw/.test(p.model);
+  const post24 = pieces.filter((p) => p.page === 24 && p.model === 'support-a')[1], tc27 = pieces.filter((p) => p.page === 27 && p.model === 'hub-c')[1];
   const PLATES = [
-    { n: 1, step: 2, pick: (p) => p.page <= 17 && /^(unit|base|feet|fund|post)$/.test(p.tag), from: [-0.45, 0.8, -0.75], fov: 30 },
-    { n: 2, step: 2, pick: (p) => p.page <= 17, from: [-0.5, 0.42, -0.85], fov: 30 },
-    { n: 3, step: 3, pick: (p) => p.page <= 27, from: [-0.55, 0.6, -0.8], fov: 30 },
-    { n: 4, step: 4, pick: (p) => /^(mounts|spine)$/.test(p.tag), from: [-0.5, 0.5, 0.85], fov: 30 },
-    { n: 5, step: 5, pick: (p) => /^ties$/.test(p.tag) || p.model === 'bridge-straight', from: [0.75, 0.5, -0.65], fov: 30 },
-    { n: 6, step: 6, pick: (p) => p.tag === 'rails', from: [0.35, 0.55, 0.85], fov: 30 },
-    { n: 7, step: 7, pick: (p) => p.tag === 'chain', from: [-0.3, 0.42, -0.86], fov: 28, frame: 'lift' },
-    { n: 8, final: true, from: [-0.52, 0.42, -0.78], fov: 30 },
+    { final: true, from: WIDE },
+    // 2. Le lift
+    { step: 2, pick: on(10), from: ISO, near: 1.12, unit: true, apart: (p) => p.model === 'platform-b' && V(0, 46, 0), seat: B.UNIT.ring },
+    { step: 2, pick: on(11), from: ISO, near: 1.12 },
+    { step: 2, only: crown, from: ISO, near: 1, arrows: false,
+      apart: (p) => V(0, 0, p.model === 'support-a' ? 0 : p.model === 'joint-d' ? -34 : near(T1.T1a.P, 14)(p) ? -62 : 22) },
+    { step: 2, pick: on(12), from: ISO, near: 1.12 },
+    { step: 2, black: (p) => p.model === 'lift-low' || firstScrews(p), from: [0.55, 0.45, -1], at: foot12.clone().add(V(-2, -9, 0)), half: 25, screws: { at: foot12, reach: 24, shift: 14 } },
+    { step: 2, pick: on(13), from: ISO, near: 1.15 },
+    { step: 2, pick: on(14), from: ISO, near: 1.2 },
+    { step: 2, pick: on(15), from: FACE, near: 1.5 },
+    { step: 2, pick: on(16), from: FACE, near: 2 },
+    { step: 2, pick: on(17), from: FACE, near: 1.9 },
+    // 3. Le corkscrew
+    { step: 3, pick: on(18), from: FACE, near: 1.6 },
+    { step: 3, pick: on(19), from: FACE, near: 1.2 },
+    { step: 3, pick: on(20), from: OTHER, near: 1.4 },
+    { step: 3, pick: on(21), from: OTHER, near: 1.45 },
+    { step: 3, pick: on(22), from: OTHER, near: 0.95, apart: (p) => p.tag === 'sup:S8' && /^support-b/.test(p.model) && dirY(p).multiplyScalar(24) },
+    { step: 3, pick: on(23), from: OTHER, near: 1.2 },
+    { step: 3, pick: on(24), from: OTHER, near: 1.3, apart: (p) => p === post24 && V(0, 28, 0) },
+    { step: 3, pick: on(25), from: FACE, near: 1.2 },
+    { step: 3, pick: on(26), from: WIDE, near: 1.12 },
+    { step: 3, pick: on(27), from: WIDE, near: 1.2, apart: (p) => p === tc27 && dirY(p).multiplyScalar(22) },
+    // 4. La spine
+    { step: 4, pick: on(28), from: WIDE, near: 1.12, apart: clip },
+    { step: 4, black: (p) => p.tag === 'spine', from: [-0.75, -0.1, -0.7], at: topEnd.clone().setY(topEnd.y - 8), half: 26 },
+    { step: 4, pick: on(29), black: (p) => p.tag === 'spine', from: WIDE, near: 1.3, apart: clip },
+    { step: 4, black: (p) => p.tag === 'spine', from: [0.1, 0.75, -0.75], at: lowEnd.clone().setY(lowEnd.y - 6), half: 30 },
+    // 5. Les traverses
+    { step: 5, pick: on(30), from: WIDE, near: 1.1 },
+    { step: 5, pick: on(31), from: WIDE, near: 1.12, apart: (p) => p === bridge && V(0, 34, 0) },
+    // 6. Les rails : la structure en noir, les rails clairs
+    { step: 6, pick: on(32), colour: true, from: WIDE },
+    { step: 6, colour: true, from: [-0.7, 0.75, -0.75], at: pos(bridge), half: 27 },
+    // 7. La chaîne, 8. le train
+    { step: 7, pick: on(34), colour: true, from: [-1, 0.75, 0.42], at: B.LIFTPATH[Math.round(B.LIFTPATH.length - 1 - 70 / STEP)].P.clone(), half: 62 },
+    { final: true, from: [-0.62, 0.62, -0.8], at: crest, half: 56 },
   ];
   /*__/PLATES__*/
   /* Le chapitre du manuel (l'étape de data/kits/starter.json) qui pose chaque pièce. */
   const CHAPTER = (p) => (/^(mounts|spine)$/.test(p.tag) ? 4 : p.tag === 'ties' ? 5 : p.tag === 'rails' ? 6 : p.tag === 'chain' ? 7 : p.page <= 17 ? 2 : 3);
-  for (const piece of pieces) {
-    piece.chapter = CHAPTER(piece);
-    const def = PLATES.find((pl) => pl.pick && pl.pick(piece));
-    if (!def) throw new Error(`aucune vue ne pose « ${piece.tag} » (planche ${piece.page})`);
-    piece.plate = def.n;
-  }
-  /* Le cadrage : la caméra regarde depuis la direction `from` et recule jusqu'à tenir tout ce que la vue montre. */
-  {
-    const ASPECT = 1680 / 1184, MARGIN = 0.86;
-    const unitBox = [V(-120, 0, -30), V(-120, 48, 30), V(75, 62, -30), V(75, 0, 30)];
-    for (const def of PLATES) {
-      const pts = def.frame === 'lift' ? [V(-10, 20, -30), V(75, 62, 30)] : [...unitBox];
-      for (const piece of pieces) {
-        if (piece.plate > def.n) continue;
-        if (def.frame === 'lift' && !/^(lift|chain)$/.test(piece.tag)) continue;
-        for (const m of piece.instances || [piece.m]) { const P = V().setFromMatrixPosition(m); pts.push(P, P.clone().setY(P.y + 14), P.clone().setY(Math.max(0, P.y - 14))); }
-      }
-      if (def.n >= 2) for (const q of B.LIFTPATH) pts.push(q.P.clone().addScaledVector(q.n, 8), q.P.clone().addScaledVector(q.n, -22));
-      if (def.n >= 4 && def.frame !== 'lift') for (const q of B.PATH) pts.push(q.P);
-      const back = V(...def.from).normalize(), f = back.clone().negate(), r = f.clone().cross(Y).normalize(), u = r.clone().cross(f).normalize();
-      const tv = Math.tan(rad(def.fov) / 2) * MARGIN, th = tv * ASPECT;
-      const box = new T.Box3().setFromPoints(pts), target = box.getCenter(V());
-      let d = 0;
-      for (let pass = 0; pass < 6; pass++) {
-        d = 0;
-        for (const P of pts) { const q = P.clone().sub(target), z = q.dot(f); d = Math.max(d, Math.abs(q.dot(r)) / th - z, Math.abs(q.dot(u)) / tv - z); }
-        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-        for (const P of pts) { const q = P.clone().sub(target), z = q.dot(f) + d; x0 = Math.min(x0, q.dot(r) / z); x1 = Math.max(x1, q.dot(r) / z); y0 = Math.min(y0, q.dot(u) / z); y1 = Math.max(y1, q.dot(u) / z); }
-        target.addScaledVector(r, (x0 + x1) / 2 * d).addScaledVector(u, (y0 + y1) / 2 * d);
-      }
-      def.target = target.toArray().map((v) => Math.round(v));
-      def.camera = target.clone().addScaledVector(back, d).toArray().map((v) => Math.round(v));
-    }
-  }
+  for (const piece of pieces) piece.chapter = CHAPTER(piece);
+  number(PLATES, pieces, (p) => p.tag === 'unit'); // le bloc du lift est là dès le départ : gris sur la première étape
+  compose({ PLATES, pieces, path: B.PATH, lift: B.LIFTPATH, unitBox: [V(-120, 0, -30), V(-120, 48, 30), V(75, 62, -30), V(75, 0, 30)] });
   const line = (piece) => {
     const out = { model: piece.model, plate: piece.plate };
     if (piece.part && !piece.free) out.part = piece.part;
@@ -939,6 +947,7 @@ if (MAIN) {
     if (piece.sy) out.sy = r5(piece.sy);
     if (piece.length) out.length = piece.length;
     if (piece.bend) out.bend = piece.bend;
+    Object.assign(out, marks(piece));
     if (piece.instances) out.instances = piece.instances.map(pq);
     else if (!['spine', 'rail'].includes(piece.model)) out.at = pq(piece.m);
     return out;
@@ -985,8 +994,8 @@ export function __assemble(three) {
     units: 'mm',
     model: '/models/legacy-kit.glb',
     extent: 620,
-    train: await trainOnLift(190),
-    plates: PLATES.map(({ pick, from, frame, ...rest }) => rest),
+    train: await trainOnLift(100),
+    plates: plates(PLATES),
     track: {
       gauge: 18, railRadius: 1.7, spineOffset: -10.8, spineRadius: 2,
       path: PATH.map(sample), lift: LIFTPATH.map(sample), length: Math.round(TRACK_LENGTH), liftLength: Math.round((LIFTPATH.length - 1) * STEP),

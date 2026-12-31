@@ -68,6 +68,19 @@ for (const kit of Object.values(cat.kits)) {
     const text = fs.readFileSync(file, 'utf8');
     const where = `content/${lang}/${kit.page}.md`;
     const shown = [...text.matchAll(/^::kitstep\s+(?:([a-z]+)\s+)?(\S+)\s*$/gm)].filter((m) => (m[1] || 'legacy') === kit.id).map((m) => m[2]);
+    // `::kitstep lite 1 4` : les pièces de la vue 4 seulement. Les vues d'une étape doivent alors poser toutes ses pièces.
+    const byView = [...text.matchAll(/^::kitstep\s+([a-z]+)\s+(\S+)\s+(\d+)\s*$/gm)].filter((m) => m[1] === kit.id);
+    const sceneOf = path.join(root, 'data', 'scenes', `${kit.id}.json`);
+    if (byView.length && fs.existsSync(sceneOf)) {
+      const scene = JSON.parse(fs.readFileSync(sceneOf, 'utf8'));
+      for (const n of new Set(byView.map((m) => m[2]))) {
+        const listed = byView.filter((m) => m[2] === n).map((m) => Number(m[3])).sort((a, b) => a - b);
+        const drawn = [...new Set((scene.steps.find((st) => String(st.n) === n) || { parts: [] }).parts.filter((p) => p.part).map((p) => p.plate))].sort((a, b) => a - b);
+        if (String(listed) !== String(drawn)) fail(where, `étape ${n} : grilles des vues ${listed}, la scène pose des pièces aux vues ${drawn}`);
+        else shown.push(n);
+      }
+      for (const plate of scene.plates) if (!new RegExp(`^::scene\\s+${kit.id}\\s+${plate.n}\\s`, 'm').test(text)) fail(where, `vue 3D ${plate.n} absente de la page`);
+    }
     for (const step of kit.steps) {
       const has = shown.includes(String(step.n));
       if (step.include === 'train') {

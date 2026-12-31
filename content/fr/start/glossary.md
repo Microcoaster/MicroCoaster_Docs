@@ -145,7 +145,7 @@ Les planches et la boutique n'emploient pas toujours le mot retenu sur ce site. 
 | « engine », sur les planches de la chaîne | le moteur du bloc du lift | [Poser la chaîne](/legacy/chain#poser-la-chaine) |
 | « LiPo-18650 » | accu 18650 | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
 | « Lift-Unit-2 » | bloc du lift | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
-| T-B et T-C, sur les planches du Starter Kit | Track-B et Track-C | [3. Construire le corkscrew](/legacy/starter-manual#3-construire-le-corkscrew) |
+| T-B et T-C, dans le PDF du Starter Kit | Track-B et Track-C | [3. Construire le corkscrew](/legacy/starter-manual#3-construire-le-corkscrew) |
 | « Chain-Link Flat » et « Chain-Link with Hook », sur la boutique | maillon plat et maillon à crochet | [De quoi la chaîne est faite](/legacy/chain#de-quoi-la-chaine-est-faite) |
 | Zero-Coach | châssis avant | [Ce que c'est](/legacy/train#ce-que-c-est) |
 | « Wheel assembly guide », « Chassis assemply guide » et « Coach assemply guide » | le chapitre qui monte le dessous du train | [Montage](/legacy/train#montage) |

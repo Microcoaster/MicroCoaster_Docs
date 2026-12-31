@@ -1,196 +1,262 @@
 ---
 title: Manuel du Starter Kit
 nav: Manuel Starter Kit
-description: Le manuel officiel du Starter Kit, des bases aux châssis du train, planche par planche, avec les pièces de chaque chapitre et l'index complet.
+description: Le montage complet du Starter Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et le manuel en PDF.
 forum: legacy
-updated: 2026-12-30
+updated: 2026-12-31
+toc: 2
 ---
 
-Voici le manuel officiel du [Starter Kit](part:kit-starter-kit) (référence 130325, dès 8 ans), planche par planche. Cliquez sur une planche pour l'agrandir. Sur les planches des chapitres 2 à 5, les pièces grises sont déjà montées et les pièces noires sont celles que vous ajoutez.
+Le montage du [Starter Kit](part:kit-starter-kit) (référence 130325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
 
-![Le circuit du Starter Kit terminé](manual:starter/overview)
+::scene starter 1 | Le circuit terminé
 
-Les Feet sont dessinés sans lettre sur les planches : leur longueur les distingue, du Feet-A, le plus court, au Feet-C.
+[Télécharger le manuel d'origine (PDF, 15 Mo)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 
 :::note Avant de commencer
-Comptez vos pièces avec l'[index des pièces](/legacy/starter-manual#9-index-des-pieces) de cette page et lisez [Avant de monter](/start/before-you-build). Les mots du système sont définis dans le [Glossaire](/start/glossary).
+Comptez vos pièces avec l'[index](/legacy/starter-manual#9-index-des-pieces) et lisez [Avant de monter](/start/before-you-build).
 :::
 
 ## 1. Les bases
 
-Les liaisons entre les pièces, le bloc du lift et les longueurs de support sont les mêmes dans le Legacy Kit et le Starter Kit. Lisez [Les bases du système](/legacy/basics) avant de commencer : tous les chapitres suivants s'en servent.
+Boulonner deux joints, planter un support, accrocher deux plateformes : ces gestes sont les mêmes dans tous les kits. Ils sont montrés une fois pour toutes dans [Les bases du système](/legacy/basics).
 
-Prévoyez un accu 18650 pour [le bloc du lift](/legacy/basics#le-bloc-du-lift) : il n'est pas fourni. Ce kit utilise quatre longueurs de [support](/legacy/basics#les-cinq-longueurs-de-supports), du Support-A au Support-D.
+Prévoyez un accu 18650 pour [le bloc du lift](/legacy/basics#le-bloc-du-lift) : il n'est pas fourni. Les lettres des vues, de A à D, sont les [longueurs de support](/legacy/basics#les-cinq-longueurs-de-supports).
 
 ## 2. Monter le lift
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 2.1 Première plateforme
 
-::kitstep starter 2
+Posez le bloc du lift devant vous et accrochez une Platform-B dans son anneau : le disque entre dans l'anneau.
 
-</details>
+::kitstep starter 2 2
 
-Le chapitre part du bloc du lift, posé au sol. Il monte la ligne de plateformes, deux chevalets et le lift, puis la base d'une première courbe. Un [chevalet](/legacy/basics#joint-a-sur-joint-a) est une paire de jambes en supports qui porte le lift.
+::scene starter 2 sans | Une Platform-B au-dessus de l'anneau du bloc du lift, avec une flèche
 
-![Une Platform-B accrochée à l'anneau du bloc du lift](manual:starter/10)
+### 2.2 Premier chevalet
 
-Le premier chevalet se monte sur une [Platform-C](part:legacy-platform-c), accrochée à la suite. Deux [Feet-B](part:legacy-feet-b) partent de ses côtés et portent chacun un [Fundament](part:legacy-fundament). Chaque jambe est faite d'un Support-D, d'un Joint-C et d'un Support-C. Au sommet, deux coudes en Joint-A tiennent un Support-A, sur lequel se glisse le [Joint-D](part:legacy-joint-d) qui recevra le lift.
+Accrochez la Platform-C, glissez un Feet-B dans chacun de ses côtés et posez leurs Fundament. Chaque jambe est faite d'un Support-D, d'un Joint-C et d'un Support-C. Le chevalet portera le lift.
 
-![Le premier chevalet sur une Platform-C, avec deux Feet-B, deux Fundament, deux jambes faites d'un Support-D et d'un Support-C, un Support-A et un Joint-D au sommet](manual:starter/11)
+::kitstep starter 2 3
 
-Le lift se monte ensuite en partant du bloc du lift : le [Lift-Segment-A](part:legacy-lift-segment-a), courbe du pied, le [Lift-Segment-B](part:legacy-lift-segment-b), droit, deux [Lift-Segment-C](part:legacy-lift-segment-c), qui font la crête, et le [Lift-Segment-E](part:legacy-lift-top), le petit bloc qui ferme le haut du lift et dans lequel la chaîne fait demi-tour. Chacune des cinq jonctions se visse avec quatre vis M2x4, soit vingt vis. Le lift repose sur le Joint-D du premier chevalet.
+::scene starter 3 sans | Le premier chevalet sur la Platform-C, ses jambes marquées D et C
 
-![Les segments du lift vissés entre eux avec les vis M2x4, et en vignette le Lift-Segment-A vissé au bloc du lift](manual:starter/12)
+Le sommet se monte dans cet ordre : un coude de deux Joint-A, le Support-A, le [Joint-D](part:legacy-joint-d) enfilé dessus, puis le second coude. La gouttière du Joint-D regarde vers le haut, dans le sens du lift : ses deux pattes prendront le lift de chaque côté.
 
-Le second chevalet se place sous la crête du lift, sur une Platform-B et une Platform-A ajoutées au bout de la ligne. Deux Feet-B portent ses deux Fundament. Sa jambe est faite d'un Support-D, d'un Joint-C et d'un Support-C. Un Joint-B serré sur cette jambe retient l'entretoise, faite d'un Support-B, d'un Joint-C et d'un Support-D, qui descend jusqu'à l'autre Fundament.
+::scene starter 4 sans | Le sommet du chevalet, pièces écartées : coude, Support-A, Joint-D, coude
 
-![Le second chevalet, sous la crête du lift, sur une Platform-B et une Platform-A, avec deux Feet-B, deux Fundament, une jambe marquée D et C et une entretoise marquée B et D](manual:starter/13)
+### 2.3 Le lift
 
-La pièce haute de l'entretoise est un Support-B, long de 37 mm, et non un Support-C.
+Partez du bloc : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b), deux [Lift-Segment-C](part:legacy-lift-segment-c), puis le [Lift-Segment-E](part:legacy-lift-top), qui ferme le haut. Le lift se pose dans le Joint-D du chevalet.
 
-Les trois planches suivantes montent une courbe de plateformes et ses supports. Les sommets de ces supports restent libres jusqu'au chapitre 3, où ils reçoivent un Track-B ou un Track-C.
+::kitstep starter 2 5
 
-![Une courbe de sept Platform-A au bout de la ligne, avec trois Feet-A et trois Fundament](manual:starter/14)
+::scene starter 5 sans | Le lift entier, du bloc à la crête, posé sur le premier chevalet
 
-![Vue de l'autre côté, deux Support-D et un Support-A sur cette courbe](manual:starter/15)
+Chaque jonction se visse avec quatre vis M2x4, deux de chaque côté.
 
-![Un Support-C et un Support-B au bout de la courbe](manual:starter/16)
+::scene starter 6 sans | Deux vis M2x4 devant leurs trous, entre le Lift-Segment-A et le bloc du lift
 
-Une [Platform-D](part:legacy-platform-d), petite pièce à disque qui s'emboîte dans le côté d'une plateforme, fait partir une branche depuis la ligne principale. Une Platform-C et une Platform-B la prolongent jusqu'au bout de la courbe, et la base est fermée.
+### 2.4 Second chevalet
 
-![Une Platform-D, une Platform-C et une Platform-B relient la ligne principale, près du bloc du lift, au bout de la courbe](manual:starter/17)
+Ajoutez une Platform-B et une Platform-A, deux Feet-B et leurs Fundament. La jambe est faite d'un Support-D, d'un Joint-C et d'un Support-C. Un Joint-B serré dessus retient l'entretoise : un Support-B, un Joint-C et un Support-D.
 
-::scene starter 1 | Vue 3D 1 : la base du chapitre 2, une boucle de quatorze plateformes fermée sur le bloc du lift, avec sept pieds et leur Fundament
+::kitstep starter 2 7
 
-::scene starter 2 | Vue 3D 2 : le lift sur ses deux chevalets, puis les deux supports de la courbe, chaque tube marqué de sa lettre
+::scene starter 7 sans | Le second chevalet, sa jambe marquée D et C, son entretoise marquée B et D
+
+### 2.5 La courbe
+
+Sept Platform-A continuent la ligne en courbe. Trois Feet-A y prennent place, chacun avec un Fundament.
+
+::kitstep starter 2 8
+
+::scene starter 8 sans | Sept Platform-A en courbe, avec trois Feet-A et trois Fundament
+
+### 2.6 Support de la courbe
+
+Montez les deux Support-D, réunis en haut par un Joint-B, et plantez le Support-A dans la plateforme.
+
+::kitstep starter 2 9
+
+::scene starter 9 sans | Deux Support-D réunis en haut, et un Support-A planté dans la plateforme
+
+### 2.7 Support du bout de la courbe
+
+Le Support-C part du Fundament, le Support-B part du Support-A posé à l'étape précédente. Un Joint-B les réunit.
+
+::kitstep starter 2 10
+
+::scene starter 10 sans | Un Support-C et un Support-B réunis au-dessus de la courbe
+
+### 2.8 Fermer la base
+
+Emboîtez la [Platform-D](part:legacy-platform-d) dans le côté de la Platform-B du départ, puis une Platform-C et une Platform-B jusqu'au bout de la courbe.
+
+::kitstep starter 2 11
+
+::scene starter 11 sans | Une Platform-D, une Platform-C et une Platform-B ferment la boucle
 
 ## 3. Construire le corkscrew
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 3.1 Pieds de la branche
 
-::kitstep starter 3
+Glissez le Feet-C, le plus long, et un Feet-A dans la base, chacun avec son Fundament. Plantez un Support-A dans la plateforme.
 
-</details>
+::kitstep starter 3 12
 
-Ce chapitre termine la structure. Il pose des supports sur la base fermée à la fin du chapitre 2, monte une seconde boucle de base de l'autre côté du bloc du lift, puis coiffe chaque support d'un Track-B ou d'un Track-C.
+::scene starter 12 sans | Un Feet-C, un Feet-A et un Support-A sur la branche
 
-![Un Feet-C et un Feet-A avec leur Fundament, et un Support-A, sur la base fermée à la fin du chapitre 2](manual:starter/18)
+### 3.2 Supports de la branche
 
-![Un Fundament au pied du Support-A, puis un Support-C, un Support-D et un Support-B sur cette partie de la base](manual:starter/19)
+Posez un Fundament autour du Support-A. Le Support-C part de là et rejoint le Support-D par un Joint-B. Le Support-B se dresse seul sur le Feet-A.
 
-De l'autre côté du bloc du lift, une [Platform-E](part:legacy-platform-e), petite pièce à anneau, fait partir une seconde branche.
+::kitstep starter 3 13
 
-![Vue de l'autre côté du bloc du lift, une branche faite d'une Platform-E, d'une Platform-C, d'une Platform-B et d'une Platform-A](manual:starter/20)
+::scene starter 13 sans | Un Support-C, un Support-D et un Support-B sur la branche
 
-![Un Feet-C, un Feet-A et un Support-A sur cette branche](manual:starter/21)
+### 3.3 Seconde branche
 
-Les trois supports dessinés sans lettre dans la case de la planche suivante sont, du plus court au plus long, le Support-B, le Support-C et le Support-D.
+Passez de l'autre côté du bloc. La [Platform-E](part:legacy-platform-e) s'emboîte dans le côté de la ligne ; une Platform-C, une Platform-B et une Platform-A la prolongent.
 
-![Trois Fundament, puis un Support-C, un Support-D et un Support-B sur cette branche](manual:starter/22)
+::kitstep starter 3 14
 
-![Huit Platform-A relient le bout du bloc du lift au bout de cette branche](manual:starter/23)
+::scene starter 14 sans | Une Platform-E, une Platform-C, une Platform-B et une Platform-A de l'autre côté du bloc
 
-![Un Feet-A, deux Feet-B, cinq Fundament et deux Support-A sur cette boucle](manual:starter/24)
+### 3.4 Pieds de la seconde branche
 
-![Vue de l'autre côté, trois Support-B et deux Support-C sur la boucle](manual:starter/25)
+Un Feet-C, un Feet-A et un Support-A, comme sur la première branche.
 
-Les [Track-B](part:legacy-track-b) et [Track-C](part:legacy-track-c) se posent au sommet des supports. Les planches les nomment T-B et T-C.
+::kitstep starter 3 15
 
-![Quatre Track-B et un Track-C sur les supports autour du corkscrew](manual:starter/26)
+::scene starter 15 sans | Un Feet-C, un Feet-A et un Support-A sur la seconde branche
 
-![Trois Track-B et deux Track-C sur les supports de la dernière boucle](manual:starter/27)
+### 3.5 Supports de la seconde branche
 
-::scene starter 3 | Vue 3D 3 : les douze plateformes de la seconde boucle, les sept supports du chapitre 3 et les dix têtes, sept Track-B et trois Track-C
+Trois Fundament, puis le Support-C et le Support-D réunis par un Joint-B. Le Support-B se plante sur un coude de deux Joint-A.
 
-La structure est maintenant debout. Les chapitres suivants posent la voie dessus : d'abord la spine (chapitre 4), puis les traverses qui se clipsent sur la spine (chapitre 5), puis les deux rails (chapitre 6).
+::kitstep starter 3 16
+
+::scene starter 16 sans | Un Support-C et un Support-D réunis, et un Support-B au-dessus de son coude
+
+### 3.6 Seconde boucle
+
+Huit Platform-A relient le bout du bloc du lift au bout de la branche.
+
+::kitstep starter 3 17
+
+::scene starter 17 sans | Huit Platform-A ferment la seconde boucle
+
+### 3.7 Pieds de la seconde boucle
+
+Un Feet-A et deux Feet-B, chacun avec un Fundament. Deux autres Fundament se posent sur les plateformes, avec un Support-A dans chacun.
+
+::kitstep starter 3 18
+
+::scene starter 18 sans | Trois pieds, cinq Fundament et deux Support-A sur la seconde boucle
+
+### 3.8 Supports de la seconde boucle
+
+Deux supports identiques, un Support-B et un Support-C réunis par un Joint-B, puis un Support-B seul.
+
+::kitstep starter 3 19
+
+::scene starter 19 sans | Deux paires de supports marquées B et C, et un Support-B seul
+
+### 3.9 Têtes du corkscrew
+
+Coiffez chaque support d'une tête : le [Track-B](part:legacy-track-b) se monte sur un joint, le [Track-C](part:legacy-track-c) au bout d'un support.
+
+::kitstep starter 3 20
+
+::scene starter 20 sans | Quatre Track-B et un Track-C sur les supports du corkscrew
+
+### 3.10 Têtes de la seconde boucle
+
+Même geste pour les cinq dernières têtes. La structure est alors complète.
+
+::kitstep starter 3 21
+
+::scene starter 21 sans | Trois Track-B et deux Track-C sur les supports de la seconde boucle
 
 ## 4. Poser la spine
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 4.1 Du lift au corkscrew
 
-::kitstep starter 4
+La spine est le tube noir du milieu de la voie, d'un seul tenant. Posez-la de tête en tête et bloquez-la sur chacune avec un [clip de spine](part:legacy-spine-clip).
 
-</details>
+::kitstep starter 4 22
 
-La spine est le tube noir qui passe au milieu de la voie. Elle part du haut du lift et revient au bloc du lift, d'un seul tenant. Un [clip de spine](part:legacy-spine-clip) la tient sur chaque Track-B et chaque Track-C : dix clips, autant que de Track-B et de Track-C posés au chapitre 3.
+::scene starter 22 sans | La spine posée sur les têtes, un clip au-dessus de chacune
 
-![La spine engagée dans le haut du lift, en vignette, puis tenue par cinq clips jusqu'à la fin du corkscrew](manual:starter/28)
+Elle commence dans le trou du Lift-Segment-E, en haut du lift.
 
-![La spine sur la dernière boucle, avec cinq clips, et en vignette son autre extrémité engagée dans le bloc du lift](manual:starter/29)
+::scene starter 23 sans | La spine engagée dans le haut du lift
 
-::scene starter 4 | Vue 3D 4 : la spine posée du haut du lift à l'entrée du bloc du lift, tenue par un clip sur chacune des dix têtes
+### 4.2 La seconde boucle
 
-Les conseils de l'équipe et des propriétaires pour la spine sont dans les [Conseils de montage](/legacy/tips#spine).
+Continuez jusqu'au bloc du lift, avec les cinq derniers clips.
+
+::kitstep starter 4 24
+
+::scene starter 24 sans | La spine sur la seconde boucle, avec cinq clips
+
+Elle finit dans la bague du bloc du lift. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#spine).
+
+::scene starter 25 sans | La spine engagée dans la bague du bloc du lift
 
 ## 5. Monter la voie
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 5.1 Traverses du corkscrew
 
-::kitstep starter 5
+Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'un après l'autre, en partant du haut du lift.
 
-</details>
+::kitstep starter 5 26
 
-Les traverses, les [Track-A](part:legacy-track-a), se clipsent sur la spine, l'une après l'autre, tout le long du circuit. Il y en a environ 168. Le [Track-Bridge](part:legacy-track-bridge) se pose sur la spine juste avant le bloc du lift.
+::scene starter 26 sans | Les traverses clipsées du haut du lift jusqu'à la fin du corkscrew
 
-![Les traverses, du haut du lift jusqu'à la fin du corkscrew](manual:starter/30)
+### 5.2 Traverses de la seconde boucle
 
-![Les traverses sur la dernière boucle, et le Track-Bridge juste avant le bloc du lift](manual:starter/31)
+Continuez jusqu'au bloc du lift. Le [Track-Bridge](part:legacy-track-bridge) prend place à côté du dernier support : les rails commenceront et finiront là. Il y a environ 168 traverses en tout.
 
-::scene starter 5 | Vue 3D 5 : les traverses clipsées sur la spine, du haut du lift au bloc du lift, vues du côté du corkscrew
+::kitstep starter 5 27
+
+::scene starter 27 sans | Les traverses de la seconde boucle, et le Track-Bridge au-dessus de sa place
 
 ## 6. Poser les rails
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 6.1 Les deux rails
 
-::kitstep starter 6
+Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rail en entier avant l'autre.
 
-</details>
+::kitstep starter 6 28
 
-Chaque rail se presse dans les extrémités des traverses. La pose part du Track-Bridge, fait le tour du circuit et se termine au même endroit, où le rail se coupe à la longueur.
+::scene starter 28 sans | Les deux rails posés sur tout le circuit
 
-![Les rails partent du Track-Bridge, montré en vignette](manual:starter/32)
+Partez du Track-Bridge, revenez-y, et coupez là le rail à la longueur avec une lame. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
-![Les deux rails posés, et coupés à la longueur avec une lame au niveau du Track-Bridge](manual:starter/33)
-
-::scene starter 6 | Vue 3D 6 : les deux rails posés sur les traverses, sur tout le circuit
-
-Les gestes qui aident à poser et à recouper les rails sont dans les [Conseils de montage](/legacy/tips#rails).
+::scene starter 29 sans | Les rails sur le Track-Bridge, de près
 
 ## 7. Monter et poser la chaîne
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+L'ordre des maillons et la pose, étape par étape, sont sur la page [Monter et poser la chaîne](/legacy/chain). Le nombre de maillons est exact : la chaîne n'a pas de tendeur, et un maillon de trop ou de moins la bloque ou la fait patiner.
 
 ::kitstep starter 7
 
-</details>
-
-L'ordre des maillons et la pose de la chaîne, étape par étape, sont sur la page [Monter et poser la chaîne](/legacy/chain). Le nombre de maillons de la grille est exact : la chaîne n'a pas de tendeur, et un maillon de trop ou de moins la bloque ou la fait patiner.
-
-::scene starter 7 | Vue 3D 7 : la chaîne dans le lift, du pignon du bloc du lift jusqu'à la crête
+::scene starter 30 sans | La chaîne dans le lift, entre les deux rails
 
 ## 8. Monter les châssis
 
-Le train est le même pour tous les kits de la Legacy Series. Son montage, ses pièces et son entretien sont sur une seule page : [Le train Legacy](/legacy/train#montage).
+Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/train#premier-tour).
 
-::scene starter 8 | Vue 3D 8 : le circuit terminé, avec le train sur le lift
+::scene starter 31 sans | Le train sur la pente du lift
 
-## Premier tour
-
-Avant le premier tour complet :
-
-1. Faites rouler le train à la main sur tout le circuit. Il ne doit accrocher nulle part.
-2. Placez le train au pied du lift et mettez le bloc du lift en marche. La chaîne monte le train lentement, quelle que soit la position du bouton de vitesse.
-
-Si le train ne finit pas le tour, allez au [Dépannage](/help/troubleshooting). Une fois que le circuit du manuel fonctionne, chaque pièce peut être réutilisée pour un circuit de votre création. Voir [Concevoir un circuit](/layout/design) et les [extensions](/legacy/expansions).
-
-Les deux autres manuels : [Manuel du Legacy Kit](/legacy/manual) et [Manuel du Starter Kit Lite](/legacy/lite-manual).
+Une fois que ce circuit fonctionne, chaque pièce peut servir à un circuit de votre création. Voir [Concevoir un circuit](/layout/design) et les [extensions](/legacy/expansions).
 
 ## 9. Index des pièces
 
-Chaque pièce du montage, avec sa quantité et les chapitres qui s'en servent.
+Chaque pièce du montage, avec sa quantité et les chapitres qui s'en servent. Les extensions sont comptées à part.
 
 ::kitindex starter
-
-Ce total additionne toutes les pièces des chapitres de montage : structure, voie, spine, rails, maillons de chaîne, visserie et pièces du train. Les extensions sont comptées à part.
 
 Le bloc du lift et les boulons et écrous des joints sont dans la boîte sans être comptés dans cet index. L'accu 18650 n'est pas dans la boîte.
