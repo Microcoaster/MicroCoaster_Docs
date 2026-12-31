@@ -7,9 +7,11 @@ updated: 2026-12-31
 toc: 2
 ---
 
-The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
+::scene starter 1 roule | The finished layout
 
-::scene starter 1 | The finished layout
+The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an extension sold separately.
+
+The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
 
 [Download the original manual (PDF, 15 MB)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 

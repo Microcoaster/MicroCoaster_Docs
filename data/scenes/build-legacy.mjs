@@ -12,10 +12,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { ISO, TRAIN_WHITE, pos, dirY, clipOff, number, compose, marks, plates } from './views.mjs';
+import { ISO, pos, dirY, clipOff, number, compose, marks, plates } from './views.mjs';
+import { trainOnLift } from './tour.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -1275,7 +1275,7 @@ if (MAIN) {
   const CHAPTER = (p) => (/^(mounts|spine)$/.test(p.tag) ? 8 : p.tag === 'chain' ? 13 : p.page >= 42 ? 14 : p.page === 38 ? 12 : p.page === 37 ? 11 : p.page >= 34 ? 10 : p.page >= 28 ? 7 : p.page >= 24 ? 6 : p.page >= 22 ? 5 : p.page >= 20 ? 4 : p.page >= 16 ? 3 : 2);
   for (const piece of pieces) piece.chapter = CHAPTER(piece);
   number(PLATES, pieces, (p) => p.tag === 'unit'); // le bloc du lift est là dès le départ : gris sur la première étape
-  for (const piece of pieces) if (piece.walk && piece.page === 42) piece.off = [1, 40]; // l'extension n'est que sur ses propres vues
+  for (const piece of pieces) if (piece.walk && piece.page === 42) piece.off = [40]; // l'extension : sur ses propres vues et sur le circuit fini
   for (const def of PLATES) if (def.hide) for (const piece of pieces) if (piece.plate <= def.n && def.hide(piece)) (piece.off ||= []).push(def.n);
   compose({ PLATES, pieces, path: PATH, lift: LIFTPATH, unitBox: [V(-85, 0, -60), V(-85, 48, 18), V(82, 56, -60), V(82, 0, 18)] });
   const line = (piece) => {
@@ -1293,43 +1293,6 @@ if (MAIN) {
     return out;
   };
   const sample = (q) => [r2(q.P.x), r2(q.P.y), r2(q.P.z), r5(q.n.x), r5(q.n.y), r5(q.n.z)];
-
-  /* ---------- Le train ----------
-     Le montage du train n'est écrit qu'une fois, dans assets/js/train3d.js (la page du train) : ce script le lit là, pose
-     chaque véhicule sur la pente du lift, et note où va chaque pièce. assets/js/scene.js dessine ensuite les mêmes volumes
-     (assets/models/train-pieces.bin). Repère du train : x vers l'avant, y vers sa gauche, z vers le haut, les rails en z = 0. */
-  async function trainOnLift(headFromCrest) {
-    const source = fs.readFileSync(path.join(here, '../../assets/js/train3d.js'), 'utf8');
-    const copy = path.join(os.tmpdir(), `train3d-${process.pid}.mjs`);
-    fs.writeFileSync(copy, `${source}
-export function __assemble(three) {
-  T = three;
-  const t = train((key) => key);
-  t.groupe.updateMatrixWorld(true);
-  return { cotes: COTES, tones: Object.fromEntries(Object.entries(FICHES).map(([k, f]) => [k, { color: COULEURS[f.c], roughness: f.r, metal: f.m }])),
-    vehicles: t.vehicules.map((v) => ({ x: v.position.x, parts: v.userData.noeuds.map((n) => ({ key: n.userData.geo, tone: MATIERE[n.userData.piece], m: new T.Matrix4().copy(v.matrixWorld).invert().multiply(n.matrixWorld) })) })) };
-}
-`);
-    let made;
-    try { made = (await import(pathToFileURL(copy).href)).__assemble(T); } finally { fs.unlinkSync(copy); }
-    const loop = LIFTPATH; // de l'entrée du bloc à la crête
-    const head = loop.length - 1 - Math.round(headFromCrest / STEP);
-    const byKey = new Map();
-    for (const v of made.vehicles) {
-      const i = Math.max(1, Math.min(loop.length - 2, head + Math.round(v.x / STEP)));
-      const t = loop[i + 1].P.clone().sub(loop[i - 1].P).normalize();
-      const n = loop[i].n.clone().addScaledVector(t, -loop[i].n.dot(t)).normalize();
-      const frame = M4().makeBasis(t, n.clone().cross(t), n).setPosition(loop[i].P);
-      for (const part of v.parts) {
-        const k = `${part.key}|${part.tone}`;
-        if (!byKey.has(k)) byKey.set(k, { key: part.key, tone: part.tone, instances: [] });
-        byKey.get(k).instances.push(pq(frame.clone().multiply(part.m)));
-      }
-    }
-    made.tones.blanc.color = TRAIN_WHITE;
-    return { model: '/models/train-pieces.bin', detail: 'leger', tones: made.tones, parts: [...byKey.values()] };
-  }
-
 
   const scene = {
     kit: 'legacy',

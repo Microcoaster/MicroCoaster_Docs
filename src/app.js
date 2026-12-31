@@ -54,15 +54,21 @@ const lookup = (lang, key) => key.split('.').reduce((o, k) => (o && o[k] !== und
 const assetsDir = path.join(root, 'assets');
 const stamps = new Map();
 function asset(file) {
-  if (production && stamps.has(file)) return stamps.get(file);
+  const known = stamps.get(file);
+  if (production && known) return known.url;
   let url = `/${file}`;
+  let mark = '';
   try {
+    // Hors production, un fichier n'est relu que s'il a changé.
+    const stat = fs.statSync(path.join(assetsDir, file));
+    mark = `${stat.mtimeMs}/${stat.size}`;
+    if (known && known.mark === mark) return known.url;
     const hash = crypto.createHash('md5').update(fs.readFileSync(path.join(assetsDir, file))).digest('hex').slice(0, 10);
     url += `?v=${hash}`;
   } catch (e) {
     /* fichier absent : adresse nue */
   }
-  stamps.set(file, url);
+  stamps.set(file, { url, mark });
   return url;
 }
 /* La même empreinte sur les images et les PDF cités dans une page : une image refaite sous le même nom s'affiche tout de suite. */
@@ -113,11 +119,20 @@ function create() {
   if (production && !process.env.PUBLIC_URL) console.warn("PUBLIC_URL manque : l'adresse du site est déduite de l'en-tête Host de chaque requête.");
   if (production && team.enabled() && !process.env.TEAM_SECRET) console.warn('TEAM_SECRET manque : la clé du cookie d\'équipe est dérivée du mot de passe.');
 
-  let site = content.load(strings);
-  // Hors production, le contenu est relu à chaque requête : on écrit, on recharge.
-  const current = () => (production ? site : (site = content.load(strings)));
-  let parts = catalogue.load();
-  const cat = () => (production ? parts : (parts = catalogue.load()));
+  // Hors production, le contenu est relu au plus toutes les deux secondes : on écrit, on recharge.
+  const reread = (load) => {
+    let value = load();
+    let read = Date.now();
+    return () => {
+      if (!production && Date.now() - read > 2000) {
+        value = load();
+        read = Date.now();
+      }
+      return value;
+    };
+  };
+  const current = reread(() => content.load(strings));
+  const cat = reread(catalogue.load);
 
   app.use((req, res, next) => {
     res.set({

@@ -2,7 +2,8 @@
 
    Sans ce script, la page montre l'image fixe de chaque planche. Avec lui, un bouton « Voir en 3D » remplace l'image par
    la même vue, que l'on fait tourner. three.js n'est téléchargé qu'au premier clic, depuis /vendor/three : aucun
-   appel hors du site.
+   appel hors du site. La planche en tête de page (`::scene kit n roule`) démarre seule, une fois la page chargée : le train
+   y fait le tour du circuit. Elle reste une image si le visiteur demande moins d'animations ou économise ses données.
 
    ---------------------------------------------------------------------------------------------------------------
    Format de data/scenes/<kit>.json (servi sous /scenes/<kit>.json, écrit par data/scenes/build-<kit>.mjs)
@@ -15,8 +16,11 @@
      "extent": 620,                        facultatif : demi-largeur de la zone ombrée (480 par défaut)
      "chain": { "pitch", "loop", "links" },   la boucle de chaîne telle qu'elle est dessinée
      "train": { "model": "/models/train-pieces.bin", "detail": "leger", "tones": { nom: { color, roughness, metal } },
-                "parts": [ { "key", "tone", "instances": [ [x, y, z, qx, qy, qz, qw], … ] } ] },
-                                           le train de la page du train, posé sur le lift ; visible sur les vues "final"
+                "head": 100, "vehicles": [0, -33.6, …],
+                "parts": [ { "key", "tone", "of": [0, 1, …], "instances": [ [x, y, z, qx, qy, qz, qw], … ] } ] },
+                                           le train de la page du train, visible sur les vues "final". `head` : de combien
+                                           de millimètres son avant est sous la crête ; `vehicles` : le recul de
+                                           chaque véhicule ; une pièce est placée dans le repère de son véhicule (`of`)
      "plates": [ { "n": 3, "step": 2, "camera": [x, y, z], "target": [x, y, z], "fov": 30,
                    "also": [2]?,           gros plan : les pièces de ces planches restent noires, comme celles de l'étape
                    "pointers": [ [ [x, y, z], [x, y, z] ], … ]?,   des flèches, d'un point à un autre
@@ -148,7 +152,7 @@ function trainPieces(url, detail, THREE) {
 
 /* ---------- Couleurs : celles des planches du manuel ---------- */
 
-const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4, chain: 0xd3d5da };
+const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4, chain: 0xd3d5da, walk: 0x9b9ca1 };
 
 function backdrop(THREE) {
   const c = document.createElement('canvas');
@@ -488,6 +492,106 @@ function tagSprite(THREE, tag) {
   return sprite;
 }
 
+/* ---------- Le train sur la voie ---------- */
+
+/**
+ * La boucle entière, lift puis voie, mesurée au fil du parcours. `frame(s)` : le repère d'un véhicule à s millimètres du
+ * début du lift, x vers l'avant et z vers le haut ; `height(s)` : l'altitude de la voie.
+ */
+function course(THREE, track) {
+  const loop = track.lift.slice(0, -1).concat(track.path.slice(0, -1));
+  const start = [0];
+  loop.forEach((q, i) => {
+    const next = loop[(i + 1) % loop.length];
+    start.push(start[i] + Math.hypot(next[0] - q[0], next[1] - q[1], next[2] - q[2]));
+  });
+  const length = start[loop.length];
+  const at = (s) => {
+    const d = ((s % length) + length) % length;
+    let low = 0;
+    let high = loop.length;
+    while (high - low > 1) {
+      const middle = (low + high) >> 1;
+      if (start[middle] <= d) low = middle;
+      else high = middle;
+    }
+    const a = loop[low];
+    const b = loop[(low + 1) % loop.length];
+    const k = (d - start[low]) / (start[low + 1] - start[low] || 1);
+    return a.map((v, i) => v + (b[i] - v) * k);
+  };
+  const frame = (s) => {
+    const [x, y, z, nx, ny, nz] = at(s);
+    const a = at(s - 3);
+    const b = at(s + 3);
+    const t = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+    const n = new THREE.Vector3(nx, ny, nz);
+    n.addScaledVector(t, -n.dot(t)).normalize();
+    return new THREE.Matrix4().makeBasis(t, n.clone().cross(t), n).setPosition(x, y, z);
+  };
+  // Le freinage : le tronçon que la spine ne traverse pas (Legacy Kit), en millimètres depuis le début du lift.
+  const gap = track.spine && track.spine.length > 1 ? [track.spine[0][1], track.spine[1][0]].map((i) => start[track.lift.length - 1 + i]) : null;
+  return { length, crest: start[track.lift.length - 1], frame, height: (s) => at(s)[1], gap };
+}
+
+/**
+ * La vitesse du train tout au long du tour, en millimètres par seconde, un nombre par millimètre. La chaîne le monte sans
+ * hâte ; passé la crête, il prend sa vitesse de la hauteur perdue, moins les frottements, puis ralentit au freinage et avant
+ * le bloc. La pesanteur est réduite : à la vraie vitesse, le tour durerait trois secondes.
+ */
+function pace(line, vehicles) {
+  const CHAIN = 85;
+  const PULL = 1150;
+  const LOSS = 0.022;
+  const middle = vehicles.reduce((sum, x) => sum + x, 0) / vehicles.length;
+  const height = (s) => vehicles.reduce((sum, x) => sum + line.height(s + x), 0) / vehicles.length;
+  const free = line.crest - middle; // le milieu du train passe la crête : la chaîne le lâche
+  const stops = [[line.length - 25, CHAIN, 900]].concat(line.gap ? [[line.gap[1], 260, 1400]] : []); // [où, vitesse à atteindre, freinage]
+  const top = height(free);
+  const speed = [];
+  let lost = 0; // ce que les freins ont pris
+  for (let i = 0; i < Math.ceil(line.length); i++) {
+    if (i < free) {
+      speed.push(CHAIN);
+      continue;
+    }
+    const energy = CHAIN * CHAIN + 2 * PULL * (top - height(i) - LOSS * (i - free)) - lost;
+    let square = Math.max(energy, CHAIN * CHAIN);
+    for (const [where, slow, brake] of stops) {
+      if (i > where) continue;
+      const allowed = slow * slow + 2 * brake * (where - i);
+      if (square > allowed) {
+        lost += square - allowed;
+        square = allowed;
+      }
+    }
+    speed.push(Math.sqrt(square));
+  }
+  return (s) => speed[Math.floor(((s % line.length) + line.length) % line.length)] || CHAIN;
+}
+
+/** Les pièces d'un circuit qui ne bouge plus, regroupées par forme et par teinte : bien moins d'ordres à donner à la carte graphique. */
+function pack(THREE, world) {
+  const groups = new Map();
+  world.updateMatrixWorld(true);
+  world.traverse((node) => {
+    if (!node.isMesh || node.isInstancedMesh) return;
+    const id = `${node.geometry.uuid} ${node.material.uuid}`;
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(node);
+  });
+  for (const nodes of groups.values()) {
+    if (nodes.length < 2) continue;
+    const mesh = new THREE.InstancedMesh(nodes[0].geometry, nodes[0].material, nodes.length);
+    nodes.forEach((node, i) => {
+      mesh.setMatrixAt(i, node.matrixWorld);
+      node.removeFromParent();
+    });
+    mesh.castShadow = true;
+    world.add(mesh);
+  }
+}
+
 /* ---------- La scène ---------- */
 
 // Couleurs de la superposition de contrôle (option `overlay`, utilisée seulement pour caler la scène sur une photo).
@@ -497,8 +601,8 @@ const CHECK = [
 ];
 
 /**
- * Construit la vue d'une planche dans `canvas`. `options` : { url, plate, interactive, width, height, pixelRatio }.
- * Rend un objet { camera, controls, render(), resize(), reset(), zoom(k), dispose() }.
+ * Construit la vue d'une planche dans `canvas`. `options` : { url, plate, interactive, run, width, height, pixelRatio }.
+ * Rend un objet { camera, controls, render(), resize(), reset(), zoom(k), run(on), dispose() } ; `run` fait rouler le train.
  */
 export async function view(canvas, options) {
   const { THREE, GLTFLoader, OrbitControls } = await load();
@@ -535,6 +639,7 @@ export async function view(canvas, options) {
     rail: new THREE.MeshStandardMaterial({ color: INK.rail, roughness: 0.45, metalness: 0 }),
     metal: new THREE.MeshStandardMaterial({ color: INK.metal, roughness: 0.4, metalness: 0.55 }),
     chain: new THREE.MeshStandardMaterial({ color: INK.chain, roughness: 0.6, metalness: 0 }),
+    walk: new THREE.MeshStandardMaterial({ color: INK.walk, roughness: 0.6, metalness: 0 }),
   };
   const checkPaint = new Map();
   const checkTone = (name) => {
@@ -562,8 +667,8 @@ export async function view(canvas, options) {
     if (plate.only && !mine) continue;
     const fresh = mine || (plate.also || []).includes(line.plate);
     const colour = plate.final || plate.colour;
-    // Sur la vue du circuit fini, tout est monté : structure noire, rails et chaîne clairs, visserie grise.
-    const tone = check ? checkTone(line.model) : colour ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : paint.fresh) : fresh ? (/^screw/.test(line.model) ? paint.metal : paint.fresh) : paint.built;
+    // Sur la vue du circuit fini, tout est monté : structure noire, rails et chaîne clairs, passerelles et visserie grises.
+    const tone = check ? checkTone(line.model) : colour ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : /^(catwalk-(?!bracket|link)|railing)/.test(line.model) ? paint.walk : paint.fresh) : fresh ? (/^screw/.test(line.model) ? paint.metal : paint.fresh) : paint.built;
     let object = null;
     if (line.model === 'crank-unit') object = crankUnit(THREE, data.unit);
     else if (line.model === 'spine' && data.track.spine) {
@@ -669,18 +774,35 @@ export async function view(canvas, options) {
   }
 
   // Le train, sur les vues du circuit fini : les volumes de la page du train, aux teintes de leurs matières.
+  let train = null;
   if (plate.final && data.train && !check) {
     const geometry = await trainPieces(data.train.model, data.train.detail, THREE);
     const tones = {};
     for (const [name, t] of Object.entries(data.train.tones)) tones[name] = new THREE.MeshStandardMaterial({ color: t.color, roughness: t.metal ? 0.38 : t.roughness + 0.1, metalness: t.metal ? 0.5 : 0 });
-    const m = new THREE.Matrix4();
-    for (const part of data.train.parts) {
+    const line = course(THREE, data.track);
+    const cars = data.train.parts.map((part) => {
       const mesh = new THREE.InstancedMesh(geometry(part.key), tones[part.tone], part.instances.length);
-      part.instances.forEach((a, i) => mesh.setMatrixAt(i, m.compose(new THREE.Vector3(a[0], a[1], a[2]), new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, 1, 1))));
       mesh.castShadow = true;
+      mesh.frustumCulled = false; // le train se déplace : son encombrement de départ ne vaut plus
       mesh.userData.shared = true; // la géométrie sert à toutes les vues : dispose() la laisse
-      world.add(mesh);
-    }
+      const seats = part.instances.map((a) => new THREE.Matrix4().compose(new THREE.Vector3(a[0], a[1], a[2]), new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, 1, 1)));
+      return { mesh, of: part.of, seats };
+    });
+    const m = new THREE.Matrix4();
+    train = {
+      at: line.crest - data.train.head,
+      speed: options.run ? pace(line, data.train.vehicles) : null,
+      place() {
+        const frames = data.train.vehicles.map((x) => line.frame(train.at + x));
+        for (const { mesh, of, seats } of cars) {
+          seats.forEach((seat, i) => mesh.setMatrixAt(i, m.multiplyMatrices(frames[of[i]], seat)));
+          mesh.instanceMatrix.needsUpdate = true;
+        }
+      },
+    };
+    train.place();
+    if (options.run) pack(THREE, world);
+    for (const { mesh } of cars) world.add(mesh);
   }
 
   const camera = new THREE.PerspectiveCamera(plate.fov || 30, RATIO, 20, 8000);
@@ -725,6 +847,22 @@ export async function view(canvas, options) {
       requestAnimationFrame(render);
     }
   };
+  // Le train roule : une image après l'autre, tant qu'on ne l'arrête pas.
+  let last = 0; // l'heure de l'image précédente ; 0 : à l'arrêt
+  const roll = (now) => {
+    if (gone || !last) return;
+    let left = Math.min(0.1, Math.max(0, now - last) / 1000);
+    last = now;
+    for (; left > 0; left -= 0.008) train.at += train.speed(train.at) * Math.min(left, 0.008);
+    train.place();
+    render();
+    requestAnimationFrame(roll);
+  };
+  const run = (on) => {
+    if (!train || !train.speed || on === !!last) return;
+    last = on ? performance.now() : 0;
+    if (on) requestAnimationFrame(roll);
+  };
   const resize = (w, h) => {
     const width = w || canvas.clientWidth || 840;
     const height = h || Math.round(width / RATIO);
@@ -752,6 +890,7 @@ export async function view(canvas, options) {
     render,
     resize,
     zoom,
+    run,
     reset() {
       home();
       ask();
@@ -774,9 +913,10 @@ let open = null; // une seule scène à la fois : un navigateur ne garde que que
 
 function close() {
   if (!open) return;
-  const { figure, canvas, current, watcher, onWheel } = open;
+  const { figure, canvas, current, watcher, sight, onWheel } = open;
   open = null;
   if (watcher) watcher.disconnect();
+  if (sight) sight.disconnect();
   canvas.removeEventListener('wheel', onWheel);
   if (current) current.dispose();
   canvas.remove();
@@ -799,7 +939,7 @@ async function show(figure) {
   figure.classList.add('scene-wait');
   stage.appendChild(canvas);
   try {
-    const current = await view(canvas, { url: figure.dataset.src, plate: Number(figure.dataset.plate), interactive: true });
+    const current = await view(canvas, { url: figure.dataset.src, plate: Number(figure.dataset.plate), interactive: true, run: 'run' in figure.dataset });
     if (open !== state) return current.dispose();
     state.current = current;
     // OrbitControls bloque tous les gestes du doigt : on rend à la page son défilement vertical.
@@ -818,6 +958,21 @@ async function show(figure) {
     figure.querySelector('[data-scene-open]').hidden = true;
     figure.querySelector('.scene-hint').hidden = false;
     figure.sceneView = current;
+    if ('run' in figure.dataset) {
+      // Le train ne roule que si on le voit, et si on ne l'a pas arrêté.
+      state.playing = true;
+      state.seen = true;
+      state.roll = () => {
+        current.run(state.playing && state.seen);
+        for (const action of ['pause', 'play']) figure.querySelector(`[data-scene-do="${action}"]`).hidden = (action === 'pause') !== state.playing;
+      };
+      state.sight = new IntersectionObserver(([entry]) => {
+        state.seen = entry.isIntersecting;
+        state.roll();
+      });
+      state.sight.observe(stage);
+      state.roll();
+    }
   } catch (error) {
     // Pas de WebGL, ou fichier introuvable : l'image fixe reste, le bouton disparaît.
     console.warn(error);
@@ -843,9 +998,28 @@ function start() {
         if (action === 'in') open.current.zoom(0.8);
         if (action === 'out') open.current.zoom(1.25);
         if (action === 'reset') open.current.reset();
+        if (action === 'pause' || action === 'play') {
+          open.playing = action === 'play';
+          open.roll();
+          figure.querySelector(`[data-scene-do="${open.playing ? 'pause' : 'play'}"]`).focus();
+        }
       }
     });
   }
+  // La planche en tête de page démarre seule, quand la page a fini de charger.
+  const first = document.querySelector('figure[data-scene][data-run]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  if (!first || calm) return;
+  const begin = () => {
+    const sight = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      sight.disconnect();
+      if (!open) show(first);
+    });
+    sight.observe(first);
+  };
+  if (document.readyState === 'complete') begin();
+  else addEventListener('load', begin, { once: true });
 }
 
 if (typeof document !== 'undefined' && document.querySelector('figure[data-scene]')) start();

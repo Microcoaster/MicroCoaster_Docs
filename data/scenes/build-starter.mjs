@@ -12,10 +12,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { TRAIN_WHITE, ISO, FACE, OTHER, WIDE, pos, dirY, clipOff, number, compose, marks, plates } from './views.mjs';
+import { ISO, FACE, OTHER, WIDE, pos, dirY, clipOff, number, compose, marks, plates } from './views.mjs';
+import { trainOnLift, liftWalk } from './tour.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -908,7 +908,7 @@ export function controlTrack(B) {
 /*__SUITE__*/
 if (MAIN) {
   const B = build();
-  const { pieces, PATH, LIFTPATH, TRACK_LENGTH, chain } = B;
+  const { pieces, PATH, LIFT, LIFTPATH, TRACK_LENGTH, chain } = B;
   say(`fermeture des boucles de plateformes : ${B.closure.K.toFixed(2)} mm et ${B.closure.S.toFixed(2)} mm ; dernières plateformes tournées de ${B.closing.flat().map((x) => x.toFixed(2)).join('°, ')}°`);
   for (const [name, b] of Object.entries(B.BRACE)) say(`jambe de force ${name} : collier à ${b.along.toFixed(1)} mm du bas d'une jambe de ${b.of.toFixed(1)} mm, écart ${Math.abs(b.miss).toFixed(3)} mm${b.drawn ? `, tube dessiné à ${b.drawn.toFixed(1)} mm` : ''}`);
   const failed = control(B) + controlLift(B) + controlTrack(B) + Object.values(B.BRACE).filter((b) => Math.abs(b.miss) > 0.3).length + (B.T1.miss ? 1 : 0);
@@ -995,42 +995,6 @@ if (MAIN) {
   };
   const sample = (q) => [r2(q.P.x), r2(q.P.y), r2(q.P.z), r5(q.n.x), r5(q.n.y), r5(q.n.z)];
 
-  /* ---------- Le train ----------
-     Le montage du train n'est écrit qu'une fois, dans assets/js/train3d.js (la page du train) : ce script le lit là, pose
-     chaque véhicule sur la pente du lift, et note où va chaque pièce. assets/js/scene.js dessine ensuite les mêmes volumes
-     (assets/models/train-pieces.bin). Repère du train : x vers l'avant, y vers sa gauche, z vers le haut, les rails en z = 0. */
-  async function trainOnLift(headFromCrest) {
-    const source = fs.readFileSync(path.join(here, '../../assets/js/train3d.js'), 'utf8');
-    const copy = path.join(os.tmpdir(), `train3d-${process.pid}.mjs`);
-    fs.writeFileSync(copy, `${source}
-export function __assemble(three) {
-  T = three;
-  const t = train((key) => key);
-  t.groupe.updateMatrixWorld(true);
-  return { cotes: COTES, tones: Object.fromEntries(Object.entries(FICHES).map(([k, f]) => [k, { color: COULEURS[f.c], roughness: f.r, metal: f.m }])),
-    vehicles: t.vehicules.map((v) => ({ x: v.position.x, parts: v.userData.noeuds.map((n) => ({ key: n.userData.geo, tone: MATIERE[n.userData.piece], m: new T.Matrix4().copy(v.matrixWorld).invert().multiply(n.matrixWorld) })) })) };
-}
-`);
-    let made;
-    try { made = (await import(pathToFileURL(copy).href)).__assemble(T); } finally { fs.unlinkSync(copy); }
-    const loop = LIFTPATH; // de l'entrée du bloc à la crête
-    const head = loop.length - 1 - Math.round(headFromCrest / STEP);
-    const byKey = new Map();
-    for (const v of made.vehicles) {
-      const i = Math.max(1, Math.min(loop.length - 2, head + Math.round(v.x / STEP)));
-      const t = loop[i + 1].P.clone().sub(loop[i - 1].P).normalize();
-      const n = loop[i].n.clone().addScaledVector(t, -loop[i].n.dot(t)).normalize();
-      const frame = M4().makeBasis(t, n.clone().cross(t), n).setPosition(loop[i].P);
-      for (const part of v.parts) {
-        const k = `${part.key}|${part.tone}`;
-        if (!byKey.has(k)) byKey.set(k, { key: part.key, tone: part.tone, instances: [] });
-        byKey.get(k).instances.push(pq(frame.clone().multiply(part.m)));
-      }
-    }
-    made.tones.blanc.color = TRAIN_WHITE;
-    return { model: '/models/train-pieces.bin', detail: 'leger', tones: made.tones, parts: [...byKey.values()] };
-  }
-
   const scene = {
     kit: 'starter',
     units: 'mm',
@@ -1044,7 +1008,7 @@ export function __assemble(three) {
     },
     chain: { pitch: chain.pitch, loop: Math.round(chain.loop * 10) / 10, links: chain.links },
     steps: [2, 3, 4, 5, 6, 7].map((n) => ({ n, parts: pieces.filter((p) => p.chapter === n).map(line) })),
-    overview: [],
+    overview: liftWalk({ LIFT, MODELS, off: PLATES.filter((def) => def.final && def.n > 1).map((def) => def.n) }),
   };
   const OUT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : path.join(here, 'starter.json');
   fs.writeFileSync(OUT, `${JSON.stringify(scene)}\n`);

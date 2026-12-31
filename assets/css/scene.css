@@ -65,6 +65,9 @@
   color: var(--muted);
   cursor: pointer;
 }
+.scene-tools button[hidden] {
+  display: none;
+}
 .scene-tools button:hover {
   color: var(--text);
   border-color: var(--line-control);

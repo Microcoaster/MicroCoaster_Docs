@@ -548,7 +548,10 @@ function directive(name, args, labels) {
     // au clic comme une planche du manuel ; le bouton, que assets/js/scene.js fait apparaître, la remplace par la scène.
     const [target = '', caption = ''] = args.split('|').map((x) => x.trim());
     // `::scene lite 3 sans | texte` : le texte ne sert que de description, quand la phrase de l'étape dit déjà tout.
-    const [kit = '', n = '', quiet = ''] = target.split(/\s+/);
+    // `::scene lite 1 roule | texte` : la scène démarre seule et le train fait le tour du circuit.
+    const [kit = '', n = '', mode = ''] = target.split(/\s+/);
+    const quiet = mode === 'sans';
+    const run = mode === 'roule';
     const key = `${kit}3d/${n.padStart(2, '0')}`;
     if (!/^[a-z0-9-]+$/.test(kit) || !/^\d+$/.test(n) || !PLATES[key]) return '';
     const fr = labels.lang === 'fr';
@@ -557,11 +560,11 @@ function directive(name, args, labels) {
     const alt = esc(caption);
     const tool = (action, name, label) => `<button type="button" data-scene-do="${action}" aria-label="${label}" title="${label}">${icon(name)}</button>`;
     return (
-      `<figure class="figure plate scene" data-scene="${kit}" data-plate="${Number(n)}" data-src="/scenes/${kit}.json"><div class="scene-stage">` +
+      `<figure class="figure plate scene" data-scene="${kit}" data-plate="${Number(n)}" data-src="/scenes/${kit}.json"${run ? ' data-run' : ''}><div class="scene-stage">` +
       `<a href="${base}-1680.webp" data-zoom aria-label="${zoomLabel(labels, alt)}">` +
       `<img src="${base}-840.webp" srcset="${base}-840.webp ${pw / 2}w, ${base}-1680.webp ${pw}w" sizes="(max-width: 900px) 100vw, 820px" ` +
-      `alt="${alt}" width="${pw}" height="${ph}" loading="lazy" decoding="async"><span class="plate-zoom">${icon('maximize-2')}</span></a>` +
-      `<div class="scene-tools" hidden>${tool('in', 'plus', fr ? 'Zoom avant' : 'Zoom in')}${tool('out', 'minus', fr ? 'Zoom arrière' : 'Zoom out')}` +
+      `alt="${alt}" width="${pw}" height="${ph}" ${run ? '' : 'loading="lazy" '}decoding="async"><span class="plate-zoom">${icon('maximize-2')}</span></a>` +
+      `<div class="scene-tools" hidden>${run ? tool('pause', 'pause', fr ? 'Arrêter le train' : 'Stop the train') + tool('play', 'play', fr ? 'Faire rouler le train' : 'Run the train') : ''}${tool('in', 'plus', fr ? 'Zoom avant' : 'Zoom in')}${tool('out', 'minus', fr ? 'Zoom arrière' : 'Zoom out')}` +
       `${tool('reset', 'rotate-ccw', fr ? 'Revenir à la vue de départ' : 'Back to the starting view')}${tool('close', 'image', fr ? "Revenir à l'image" : 'Back to the image')}</div></div>` +
       `<p class="scene-bar" hidden><button type="button" class="scene-open" data-scene-open>${icon('rotate-3d')}<span>${fr ? 'Voir en 3D' : 'View in 3D'}</span></button>` +
       `<span class="scene-hint" hidden>${esc(typo(labels.lang, fr ? 'Glissez pour tourner. Pincez, ou Ctrl + molette, pour zoomer.' : 'Drag to turn. Pinch, or Ctrl + wheel, to zoom.'))}</span></p>` +

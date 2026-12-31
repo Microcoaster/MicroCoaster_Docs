@@ -12,10 +12,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { TRAIN_WHITE, ISO, FACE, OTHER, WIDE, pos, clipOff, number, compose, marks, plates } from './views.mjs';
+import { ISO, FACE, OTHER, WIDE, pos, clipOff, number, compose, marks, plates } from './views.mjs';
+import { trainOnLift, liftWalk } from './tour.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -923,42 +923,6 @@ platforms.forEach((p, i) => {
 });
 LIFT.forEach((p, i) => { DEBUG.points[`lift${i}.out`] = V().setFromMatrixPosition(p.out).toArray(); });
 
-/* ---------- Le train ----------
-   Le montage du train n'est écrit qu'une fois, dans assets/js/train3d.js (la page du train) : ce script le lit là, pose
-   chaque véhicule sur la pente du lift, et note où va chaque pièce. assets/js/scene.js dessine ensuite les mêmes volumes
-   (assets/models/train-pieces.bin). Repère du train : x vers l'avant, y vers sa gauche, z vers le haut, les rails en z = 0. */
-async function trainOnLift(headFromCrest) {
-  const source = fs.readFileSync(path.join(here, '../../assets/js/train3d.js'), 'utf8');
-  const copy = path.join(os.tmpdir(), `train3d-${process.pid}.mjs`);
-  fs.writeFileSync(copy, `${source}
-export function __assemble(three) {
-  T = three;
-  const t = train((key) => key);
-  t.groupe.updateMatrixWorld(true);
-  return { cotes: COTES, tones: Object.fromEntries(Object.entries(FICHES).map(([k, f]) => [k, { color: COULEURS[f.c], roughness: f.r, metal: f.m }])),
-    vehicles: t.vehicules.map((v) => ({ x: v.position.x, parts: v.userData.noeuds.map((n) => ({ key: n.userData.geo, tone: MATIERE[n.userData.piece], m: new T.Matrix4().copy(v.matrixWorld).invert().multiply(n.matrixWorld) })) })) };
-}
-`);
-  let made;
-  try { made = (await import(pathToFileURL(copy).href)).__assemble(T); } finally { fs.unlinkSync(copy); }
-  const loop = LIFTPATH; // de l'entrée du bloc à la crête
-  const head = loop.length - 1 - Math.round(headFromCrest / STEP);
-  const byKey = new Map();
-  for (const v of made.vehicles) {
-    const i = Math.max(1, Math.min(loop.length - 2, head + Math.round(v.x / STEP)));
-    const t = loop[i + 1].P.clone().sub(loop[i - 1].P).normalize();
-    const n = loop[i].n.clone().addScaledVector(t, -loop[i].n.dot(t)).normalize();
-    const frame = M4().makeBasis(t, n.clone().cross(t), n).setPosition(loop[i].P);
-    for (const part of v.parts) {
-      const k = `${part.key}|${part.tone}`;
-      if (!byKey.has(k)) byKey.set(k, { key: part.key, tone: part.tone, instances: [] });
-      byKey.get(k).instances.push(pq(frame.clone().multiply(part.m)));
-    }
-  }
-  made.tones.blanc.color = TRAIN_WHITE;
-  return { model: '/models/train-pieces.bin', detail: 'leger', tones: made.tones, parts: [...byKey.values()] };
-}
-
 const scene = {
   kit: 'lite',
   units: 'mm',
@@ -972,7 +936,7 @@ const scene = {
   },
   chain: { pitch: CHAIN.pitch, loop: Math.round(CHAIN.loop * 10) / 10, links: CHAIN.links },
   steps: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ n, parts: pieces.filter((p) => p.chapter === n).map(line) })),
-  overview: [],
+  overview: liftWalk({ LIFT, MODELS, off: PLATES.filter((def) => def.final && def.n > 1).map((def) => def.n) }),
 };
 fs.writeFileSync(path.join(here, 'lite.json'), `${JSON.stringify(scene)}\n`);
 if (process.argv.includes('--debug')) fs.writeFileSync(process.argv[process.argv.indexOf('--debug') + 1], JSON.stringify(DEBUG));

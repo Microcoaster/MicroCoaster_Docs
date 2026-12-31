@@ -7,9 +7,11 @@ updated: 2026-12-31
 toc: 2
 ---
 
-Le montage du [Starter Kit Lite](part:kit-starter-kit-lite) (dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
+::scene lite 1 roule | Le circuit terminé
 
-::scene lite 1 | Le circuit terminé
+La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
+
+Le montage du [Starter Kit Lite](part:kit-starter-kit-lite) (dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
 
 :::note Avant de commencer
 Comptez vos pièces avec l'[index](/legacy/lite-manual#9-index-des-pieces) et lisez [Avant de monter](/start/before-you-build). Les gestes communs à tous les kits, boulonner deux joints, planter un support, accrocher deux plateformes, sont montrés dans [Les bases du système](/legacy/basics). Les lettres des vues, de A à D, sont les [longueurs de support](/legacy/basics#les-cinq-longueurs-de-supports).
