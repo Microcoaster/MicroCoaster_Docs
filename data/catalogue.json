@@ -5409,6 +5409,7 @@
   },
   {
    "date": "2025-03-13",
+   "edition": "legacy",
    "what": {
     "en": "Legacy Series: pre-orders open for the Starter Kit (€399) and the Legacy Kit (€799)",
     "fr": "Legacy Series : ouverture des précommandes du Starter Kit (399 €) et du Legacy Kit (799 €)"
@@ -5417,6 +5418,7 @@
   },
   {
    "date": "2025-03-22",
+   "edition": "legacy",
    "what": {
     "en": "The Python coach is listed on its own",
     "fr": "Le Python coach est proposé seul"
@@ -5425,6 +5427,7 @@
   },
   {
    "date": "2025-04-12",
+   "edition": "legacy",
    "what": {
     "en": "Starter Kit Lite and Legacy+ Kit are revealed",
     "fr": "Présentation du Starter Kit Lite et du Legacy+ Kit"
@@ -5433,6 +5436,7 @@
   },
   {
    "date": "2025-04-17",
+   "edition": "legacy",
    "what": {
     "en": "Early Legacy Kit pre-orders in Europe are upgraded to Legacy+",
     "fr": "Les premières précommandes européennes du Legacy Kit passent en Legacy+"
@@ -5441,6 +5445,7 @@
   },
   {
    "date": "2025-10",
+   "edition": "legacy",
    "what": {
     "en": "The first kits ship to pre-order customers. The Starter Kit Lite is withdrawn on 23 October",
     "fr": "Les premiers kits partent chez les clients en précommande. Le Starter Kit Lite est retiré le 23 octobre"
@@ -5448,6 +5453,7 @@
   },
   {
    "date": "2025-11-01",
+   "edition": "legacy",
    "what": {
     "en": "Pre-orders reopen, 100 kits",
     "fr": "Réouverture des précommandes, 100 kits"
@@ -5455,6 +5461,7 @@
   },
   {
    "date": "2026-02-19",
+   "edition": "legacy",
    "what": {
     "en": "\"Final 10 Legacy-Kits\": new customer orders close",
     "fr": "« Final 10 Legacy-Kits » : fermeture des commandes des nouveaux clients"

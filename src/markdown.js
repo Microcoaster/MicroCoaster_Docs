@@ -347,8 +347,9 @@ function kitsTable(labels) {
   return `<p class="kits-hint">${icon('move-horizontal')}${esc(h.kits_hint)}</p><div class="kits-box" data-more-right><div class="table-wrap"><table class="kits-table"><thead><tr><td></td>${head}</tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`;
 }
 
-function timeline(labels) {
-  const rows = (labels.cat.timeline || []).map((e) => {
+function timeline(labels, edition = '') {
+  // `::timeline legacy` : seulement les dates de cette génération.
+  const rows = (labels.cat.timeline || []).filter((e) => !edition || e.edition === edition).map((e) => {
     const part = e.part ? labels.cat.byId.get(e.part) : null;
     const what = esc(pair(labels, e.what));
     const link = part ? ` <a class="partlink" href="${labels.prefix}/parts/${part.id}">${thumb(part, 22)}${esc(part.name)}</a>` : e.url ? ` <a class="ext" href="${esc(e.url)}" rel="noopener">${esc(labels.parts.source)}</a>` : '';
@@ -485,7 +486,7 @@ function directive(name, args, labels) {
   }
   if (name === 'sheet') return cat.byId.has(args.trim()) ? `<p class="pgo-line">${sheetLink(labels, args.trim())}</p>` : '';
   if (name === 'kits') return kitsTable(labels);
-  if (name === 'timeline') return timeline(labels);
+  if (name === 'timeline') return timeline(labels, args.trim());
   if (name === 'shots') {
     // `::shots fichier fichier | texte alternatif | légende` : images officielles hors fiche, rangées dans img/catalogue.
     // Ce sont des vues larges : la première occupe toute la largeur quand leur nombre est impair.

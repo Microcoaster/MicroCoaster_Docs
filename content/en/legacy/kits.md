@@ -89,7 +89,7 @@ The Starter Kit, the Legacy Kit and the Legacy Plus Kit came with a three-coach 
 
 ## Timeline
 
-::timeline
+::timeline legacy
 
 The products sold before the Legacy Series have their own sheets.
 

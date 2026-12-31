@@ -89,7 +89,7 @@ Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de tr
 
 ## Chronologie
 
-::timeline
+::timeline legacy
 
 Les produits vendus avant la Legacy Series ont leurs propres fiches.
 
