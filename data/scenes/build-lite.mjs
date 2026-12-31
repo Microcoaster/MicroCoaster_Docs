@@ -258,14 +258,11 @@ const toPhoto = (P) => {
    ===================================================================================================================== */
 
 const SEAT = 5.6, FUND = 8.3, JA = 7.5, HUB = 9.4, CLIP = 15.2, JB = 14.7;
-/* Trois cotes d'emboîtement. Le premier relevé, celui qui a donné le tracé de la voie, les avait lues sur la photo
-   (SURVEY) ; les pièces sont montées avec celles du modèle 3D (FITTED), pour que chaque téton entre dans son logement
-   sans traverser sa voisine : le téton d'un Joint-A descend au fond du logement du Fundament, un tube bute contre le
-   corps du Joint-A, la tête Track-B bute contre le corps du Joint-A. */
-const SURVEY = { SLEEVE: 7.4, TUBE_IN: 3.5, GAP: 3.5 }, FITTED = { SLEEVE: 4.7, TUBE_IN: 0, GAP: 0 };
-let { SLEEVE, TUBE_IN, GAP } = FITTED;
-let HEAD_B = JA + GAP + HUB + CLIP; // du boulon de l'articulation à l'axe de la voie
-const stack = (c) => { ({ SLEEVE, TUBE_IN, GAP } = c); HEAD_B = JA + GAP + HUB + CLIP; };
+/* Trois cotes d'emboîtement, celles du modèle 3D, pour que chaque téton entre dans son logement sans traverser sa voisine :
+   le téton d'un Joint-A descend au fond du logement du Fundament, un tube bute contre le corps du Joint-A, la tête
+   Track-B bute contre le corps du Joint-A. */
+const SLEEVE = 4.7, TUBE_IN = 0, GAP = 0;
+const HEAD_B = JA + GAP + HUB + CLIP; // du boulon de l'articulation à l'axe de la voie
 const HEAD_C = HUB + CLIP; // du bout du tube à l'axe de la voie
 const KNOTS = {}; // points de passage de la voie donnés par les têtes des supports
 /* Le jeu de chaque support, pour que sa tête arrive sous la voie sans la déplacer : de combien une tête Track-B est tirée
@@ -433,19 +430,12 @@ const S = {
   backLeft: { platform: 5 }, frontLeft: { platform: 8 }, centre: { platform: 11 }, waist: { platform: 13 },
   right1: { platform: 15 }, right2: { platform: 17 }, right3: { platform: 20 },
 };
-let SURVEYING = true;
 function supports() {
   for (const k of Object.keys(KNOTS)) delete KNOTS[k];
   post('backLeft', 5, 'c', [434, 453]);
   post('frontLeft', 8, 'a', [322, 705]);
-  if (SURVEYING) {
-    // Première passe : la composition du premier relevé, qui a donné le tracé de la voie.
-    braced('centre', 11, 'a', 'b', [852, 656], false, ['b', 11, 0, 1], 'c');
-    braced('waist', 13, 'a', 'b', [1246, 845], false, ['b', 13, 0, 1], 'c');
-  } else {
-    braced('centre', 11, 'a', 'a', [852, 656], false, ['b', 11, 0, 1], 'c', ON_FOOT);
-    braced('waist', 13, 'a', 'a', [1246, 845], false, ['b', 13, 0, 1], 'b', ON_FOOT);
-  }
+  braced('centre', 11, 'a', 'a', [852, 656], false, ['b', 11, 0, 1], 'c', ON_FOOT);
+  braced('waist', 13, 'a', 'a', [1246, 845], false, ['b', 13, 0, 1], 'b');
   direct('right1', 15, [1392, 1140]);
   direct('right2', 17, [1832, 1198]);
   direct('right3', 20, [2122, 1066]);
@@ -521,98 +511,63 @@ const TRESTLE = { x: 201, half: LENGTH.a / 2 + JA - TUBE_IN, leg: 'd', in: 0, fo
 
 /* =====================================================================================================================
    LA VOIE
-   L'axe de la voie (à mi-distance des deux rails) passe par le bout du lift, par la tête de chaque support et par des
-   points relevés sur la photo entre les supports ; il arrive à plat dans le bloc. Le dévers est celui des têtes : la
-   normale de la voie suit l'axe de chaque tête, et tourne en douceur de l'une à l'autre. Il est nul au bout du lift
-   et à l'entrée du bloc.
+   L'axe de la voie (à mi-distance des deux rails) et son dévers sont une seule courbe lisse, une B-spline cubique. Elle a
+   été calculée d'après la photo de la page 4 : les deux rails y ont été relevés sur toute leur longueur, et la courbe est
+   la plus douce (la courbure varie le moins possible) dont les deux rails, projetés par la caméra calée plus haut, tombent
+   sur ceux de la photo et que les sept supports peuvent atteindre. Les rails de la photo passent 8 mm plus haut que ceux
+   du modèle, du bloc jusqu'au lift : ce décalage constant est retiré. Elle part dans l'axe du lift et arrive à plat dans
+   l'axe du bloc.
    ===================================================================================================================== */
 
-/* Première passe : les supports visés d'après la photo donnent les points de passage de la voie. Leurs pièces sont
-   retirées ensuite : une fois la voie tracée, chaque support est remonté en visant la voie (voir plus bas). */
+/* Un montage à blanc des supports, pour connaître leurs boulons avant de les poser. */
 const BEFORE_SUPPORTS = [pieces.length, JOINTS.length];
 const dry = () => { supports(); pieces.length = BEFORE_SUPPORTS[0]; JOINTS.length = BEFORE_SUPPORTS[1]; };
-stack(SURVEY);
-dry();
-const SURVEYED = { ...KNOTS };
 
 const unitIn = { P: V(UNIT.entryX, UNIT.railY, 0), t: V(1, 0, 0), n: Y.clone() };
-/* Un point relevé sur la photo, entre deux supports : sa hauteur est interpolée entre celles de ses voisins (plus `dy`). */
-const free = (u, v, dy = 0, bank = null) => ({ u, v, dy, bank }); // `bank` : dévers lu sur la photo, en degrés, positif vers la gauche du sens de marche
-const COURSE = [
-  { P: liftEnd.P, n: liftEnd.n }, { P: liftEnd.P.clone().addScaledVector(liftEnd.t, 14 - 5.2), n: liftEnd.n }, // 5,2 mm : le bout du lift du modèle est plus long que celui du premier relevé, la voie part du même point
-  free(700, 296, 0, 3), free(611, 346, 0, 10), free(513, 397, 0, 20),
-  { ...KNOTS.backLeft, bank: 28 }, // le dévers se lit à l'écart des deux rails : la tête, elle, penche davantage
-  free(378, 500, 0, 42), free(325, 552, 0, 58), free(305, 602, 0, 66), free(308, 645, 0, 66), free(325, 675, 0, 58),
-  KNOTS.frontLeft,
-  free(440, 727), free(540, 722), free(620, 708), free(700, 683), free(806, 661),
-  KNOTS.centre,
-  free(925, 652), free(1019, 663), free(1092, 695), free(1157, 740), free(1207, 789),
-  KNOTS.waist,
-  free(1279, 895), free(1313, 957), free(1355, 1010),
-  KNOTS.right1,
-  free(1540, 1172), free(1698, 1205),
-  KNOTS.right2,
-  free(1960, 1170), free(2075, 1100),
-  KNOTS.right3,
-  free(2114, 1012), free(2082, 960), free(2010, 920),
-  { P: unitIn.P.clone().addScaledVector(unitIn.t, -14), n: unitIn.n }, { P: unitIn.P, n: unitIn.n },
+/* Les points de contrôle : x, y, z en millimètres, et le dévers en degrés (positif vers la gauche du sens de marche). */
+const AXIS = [
+  [224.77, 142.28, -1.35, 7.3], [237.05, 135.75, 0.47, -0.0], [248.29, 130.63, -0.52, -4.4], [258.44, 126.84, -4.49, -5.6],
+  [267.33, 123.94, -11.49, -3.8], [274.72, 121.37, -21.39, 1.0], [280.33, 118.57, -33.98, 8.6], [283.91, 115.08, -48.93, 18.6],
+  [285.25, 110.55, -65.92, 29.7], [284.20, 104.82, -84.61, 39.4], [280.61, 97.86, -104.70, 45.8], [273.52, 90.21, -123.88, 47.8],
+  [262.20, 82.86, -140.31, 45.1], [246.39, 76.92, -152.80, 38.9], [226.42, 73.39, -160.96, 31.4], [203.17, 72.95, -165.00, 24.3],
+  [177.72, 75.76, -165.29, 16.7], [151.24, 81.53, -162.33, 7.5], [124.67, 89.38, -156.73, -3.7], [98.70, 97.64, -149.34, -15.3],
+  [73.72, 104.34, -141.28, -24.2], [50.13, 108.16, -133.86, -26.8], [28.36, 108.69, -128.36, -21.7], [8.73, 106.09, -125.84, -10.2],
+  [-8.78, 100.76, -126.95, 2.7], [-24.64, 93.40, -131.66, 10.2], [-39.69, 85.03, -139.44, 10.5], [-55.18, 76.67, -148.59, 9.5],
+  [-72.31, 69.15, -156.88, 12.4], [-91.38, 62.80, -162.68, 20.0], [-111.77, 57.67, -165.07, 29.6], [-132.32, 54.04, -163.22, 38.1],
+  [-151.59, 52.33, -156.30, 44.0], [-168.09, 52.27, -144.07, 47.4], [-180.49, 52.97, -127.12, 48.9], [-187.65, 53.66, -106.57, 49.9],
+  [-188.83, 53.82, -83.98, 50.7], [-183.77, 53.07, -61.12, 50.8], [-172.66, 51.30, -39.81, 48.4], [-155.88, 48.93, -21.77, 42.5],
+  [-133.91, 46.95, -8.37, 32.9], [-107.13, 46.01, -0.64, 19.4], [-75.76, 45.91, 0.93, 1.3], [-39.82, 46.34, -3.09, -21.3],
 ];
-COURSE.forEach((k, i) => {
-  if (k.P) return;
-  let a = i, b = i;
-  while (!COURSE[a].P) a--;
-  while (!COURSE[b].P && !('P' in COURSE[b] && COURSE[b].P)) b++;
-  let end = i;
-  while (COURSE[end].u !== undefined) end++;
-  const y = COURSE[a].P.y + ((COURSE[end].P.y - COURSE[a].P.y) * (i - a)) / (end - a) + k.dy;
-  k.Q = atHeight(k.u, k.v, y);
-});
-COURSE.forEach((k) => { if (k.Q) { k.P = k.Q; } });
-COURSE.forEach((k, i) => {
-  if (k.bank === null || k.bank === undefined) return;
-  const t = COURSE[i + 1].P.clone().sub(COURSE[i - 1].P).normalize();
-  const left = Y.clone().cross(t).normalize(), up = t.clone().cross(left).normalize();
-  k.n = up.multiplyScalar(Math.cos(rad(k.bank))).addScaledVector(left, Math.sin(rad(k.bank))).normalize();
-});
 const PATH = []; // { P, t, n } tous les STEP mm
 {
-  // Les normales manquantes : interpolées entre les voisines connues, le long de la voie.
-  const acc = [0];
-  for (let i = 1; i < COURSE.length; i++) acc.push(acc[i - 1] + COURSE[i].P.distanceTo(COURSE[i - 1].P));
-  COURSE.forEach((k, i) => {
-    if (k.n) return;
-    let a = i, b = i;
-    while (!COURSE[a].n) a--;
-    while (!COURSE[b].n || b === i) b++;
-    const w = (acc[i] - acc[a]) / (acc[b] - acc[a]);
-    k.ni = COURSE[a].n.clone().lerp(COURSE[b].n, w * w * (3 - 2 * w)).normalize();
-  });
-  const curve = new T.CatmullRomCurve3(COURSE.map((k) => k.P), false, 'centripetal');
-  const normals = new T.CatmullRomCurve3(COURSE.map((k) => k.n || k.ni), false, 'catmullrom', 0.5);
-  const fine = [];
-  const M = COURSE.length * 60;
-  for (let i = 0; i <= M; i++) fine.push({ P: curve.getPoint(i / M), n: normals.getPoint(i / M) });
-  let s = 0, next = 0;
-  for (let i = 0; i < fine.length; i++) {
-    if (i) s += fine[i].P.distanceTo(fine[i - 1].P);
-    if (s >= next || i === fine.length - 1) { PATH.push(fine[i]); next += STEP; }
-  }
-  // Les points sont relevés à la main : un lissage léger de l'axe, plus large du dévers, efface leurs à-coups. Les
-  // deux bouts ne bougent pas : la voie y prolonge le lift et le bloc.
-  const smooth = (key, half, passes) => {
-    for (let pass = 0; pass < passes; pass++) {
-      const before = PATH.map((q) => q[key].clone());
-      PATH.forEach((q, i) => {
-        const reach = Math.min(half, i, PATH.length - 1 - i);
-        if (!reach) return;
-        const sum = V();
-        for (let j = -reach; j <= reach; j++) sum.add(before[i + j]);
-        q[key] = sum.multiplyScalar(1 / (2 * reach + 1));
-      });
-    }
+  const at = (u) => {
+    const i = Math.min(AXIS.length - 4, Math.floor(u)), f = u - i;
+    const w = [(1 - f) ** 3, 3 * f ** 3 - 6 * f ** 2 + 4, -3 * f ** 3 + 3 * f ** 2 + 3 * f + 1, f ** 3];
+    const [x, y, z, bank] = [0, 1, 2, 3].map((k) => w.reduce((sum, b, m) => sum + (b * AXIS[i + m][k]) / 6, 0));
+    return { P: V(x, y, z), bank: rad(bank) };
   };
-  smooth('P', 8, 3);
-  smooth('n', 16, 3);
+  const fine = [], M = (AXIS.length - 3) * 100, acc = [0];
+  for (let i = 0; i <= M; i++) {
+    fine.push(at((i * (AXIS.length - 3)) / M));
+    if (i) acc.push(acc[i - 1] + fine[i].P.distanceTo(fine[i - 1].P));
+  }
+  // Les deux bouts exactement sur le lift et sur le bloc : le reste d'arrondi est réparti sur toute la longueur.
+  const total = acc[M], d0 = liftEnd.P.clone().sub(fine[0].P), d1 = unitIn.P.clone().sub(fine[M].P);
+  const count = Math.round(total / STEP);
+  for (let k = 0, i = 0; k <= count; k++) {
+    const s = (total * k) / count;
+    while (i < M - 1 && acc[i + 1] < s) i++;
+    const u = (s - acc[i]) / (acc[i + 1] - acc[i]);
+    const P = fine[i].P.clone().lerp(fine[i + 1].P, u).add(d0.clone().lerp(d1, s / total));
+    PATH.push({ P, bank: fine[i].bank + (fine[i + 1].bank - fine[i].bank) * u });
+  }
+  PATH.forEach((q, i) => {
+    const t = PATH[Math.min(PATH.length - 1, i + 1)].P.clone().sub(PATH[Math.max(0, i - 1)].P).normalize();
+    const left = Y.clone().cross(t).normalize(), up = t.clone().cross(left).normalize();
+    q.n = up.multiplyScalar(Math.cos(q.bank)).addScaledVector(left, Math.sin(q.bank)).normalize();
+  });
+  PATH[0].n = liftEnd.n.clone();
+  PATH[PATH.length - 1].n = unitIn.n.clone();
   const frame = () => PATH.forEach((q, i) => {
     const a = PATH[Math.max(0, i - 1)].P, b = PATH[Math.min(PATH.length - 1, i + 1)].P;
     q.t = b.clone().sub(a).normalize();
@@ -621,33 +576,21 @@ const PATH = []; // { P, t, n } tous les STEP mm
   frame();
   /* La voie passe exactement sur chaque tête. Une tête pivote autour du boulon de son articulation : son clip décrit une
      sphère autour de ce boulon, et l'axe de la tête est perpendiculaire à la voie. Pour chaque tête, on prend le point
-     de la voie qui demande le plus petit déplacement, surtout tel qu'on le voit sur la photo (la photo ne dit rien de
-     la profondeur : un déplacement le long de sa visée compte moitié moins). Le déplacement de chaque tête est ensuite
-     réparti en douceur jusqu'aux têtes voisines, au bout du lift et à l'entrée du bloc, qui ne bougent pas : la voie
-     garde son allure, sans bosse, et sa direction sur chaque tête ne change pas. Le dévers suit l'axe des têtes. */
-  const DEEP = 0.5; // ce que pèse un millimètre le long de la visée, contre un millimètre en travers
+     de la voie qui demande le plus petit déplacement, et on le répartit en douceur jusqu'aux têtes voisines, au bout du
+     lift et à l'entrée du bloc, qui ne bougent pas : la voie garde son allure, sans bosse. Le dévers suit l'axe des têtes. */
   const report = {};
-  // Les boulons et les portées sont ceux des supports tels qu'ils sont montés (cotes du modèle), non ceux du premier relevé.
-  stack(FITTED);
-  SURVEYING = false;
+  const nearest = (P) => PATH.reduce((best, q, i) => (q.P.distanceTo(P) < PATH[best].P.distanceTo(P) ? i : best), 0);
   dry();
   for (const [name, k] of Object.entries(KNOTS)) {
-    const was = SURVEYED[name].P;
-    let near = 0, m = Infinity;
-    PATH.forEach((q, i) => { if (q.P.distanceTo(was) < PATH[near].P.distanceTo(was)) near = i; });
-    for (let i = Math.max(0, near - 40); i <= Math.min(PATH.length - 1, near + 40); i++) m = Math.min(m, PATH[i].P.distanceTo(k.pivot));
+    const near = nearest(k.pivot), m = PATH[near].P.distanceTo(k.pivot);
     const [lo, hi] = SLACK_RANGE[k.slack];
-    SLACK[name] = Math.max(lo, Math.min(hi, k.slack === 'tube' ? (m - k.R) / Math.max(0.5, k.n.y) : m - k.R));
-    console.log(`jeu du support ${name.padEnd(10)} ${SLACK[name].toFixed(2)} mm (il faudrait ${(m - k.R).toFixed(2)})`);
+    const wanted = k.slack === 'tube' ? (m - k.R) / Math.max(0.5, PATH[near].n.y) : m - k.R;
+    SLACK[name] = Math.max(lo, Math.min(hi, wanted));
+    console.log(`jeu du support ${name.padEnd(10)} ${SLACK[name].toFixed(2)} mm (il faudrait ${wanted.toFixed(2)})`);
   }
   dry();
   const names = Object.keys(KNOTS);
-  for (const name of names) {
-    const k = KNOTS[name], was = SURVEYED[name].P;
-    let near = 0;
-    PATH.forEach((q, i) => { if (q.P.distanceTo(was) < PATH[near].P.distanceTo(was)) near = i; });
-    k.near = near;
-  }
+  for (const name of names) KNOTS[name].near = nearest(KNOTS[name].pivot);
   /** Où la tête `k` porte la voie si elle la prend au point `q` : l'axe de la tête, perpendiculaire à la voie, et le déplacement. */
   const seat = (k, q) => {
     const d = q.P.clone().sub(k.pivot);
@@ -659,13 +602,11 @@ const PATH = []; // { P, t, n } tous les STEP mm
     const before = order ? KNOTS[names[order - 1]].near : 0, after = order < names.length - 1 ? KNOTS[names[order + 1]].near : PATH.length - 1;
     let best = null;
     for (let i = Math.max(before + 26, k.near - 30); i <= Math.min(after - 26, k.near + 30); i++) {
-      const q = PATH[i], view = q.P.clone().sub(EYE).normalize();
-      const { a, move } = seat(k, q), deep = move.dot(view);
-      const cost = move.lengthSq() - (1 - DEEP) * deep * deep;
-      if (!best || cost < best.cost) best = { cost, i, move, deep, bank: deg(a.angleTo(q.n)) };
+      const q = PATH[i], { a, move } = seat(k, q), cost = move.lengthSq();
+      if (!best || cost < best.cost) best = { cost, i, move, bank: deg(a.angleTo(q.n)) };
     }
     k.index = best.i;
-    report[name] = `déplacée de ${Math.sqrt(best.move.lengthSq() - best.deep ** 2).toFixed(1)} mm en travers de la visée de la photo et de ${Math.abs(best.deep).toFixed(1)} mm le long, dévers retouché de ${best.bank.toFixed(1)}°`;
+    report[name] = `déplacée de ${best.move.length().toFixed(2)} mm, dévers retouché de ${best.bank.toFixed(1)}°`;
   });
   const ease = (u) => u * u * u * (u * (u * 6 - 15) + 10);
   for (let pass = 0; pass < 6; pass++) {
@@ -709,7 +650,7 @@ for (const [name, k] of Object.entries(KNOTS)) {
 tag = 'spine';
 add('spine', M4(), { part: 'legacy-rails-spine', label: 'Spine' });
 tag = 'ties';
-const TIE_PITCH = TRACK_LENGTH / Math.round(TRACK_LENGTH / 9.4);
+const TIE_PITCH = TRACK_LENGTH / (92 + 7); // le kit compte 92 traverses, et sept clips prennent la place d'une traverse
 const ties = [];
 for (let s = TIE_PITCH / 2; s < TRACK_LENGTH; s += TIE_PITCH) {
   const i = Math.round(s / STEP);
@@ -854,7 +795,7 @@ const group = (from, to) => (p) => p.tag === 'base' && platforms.indexOf(p) >= f
 const tags = (...list) => (p) => list.includes(p.tag);
 const top = (side) => V(TRESTLE.x, TRESTLE.y, side * TRESTLE.half), by = (side) => (p) => pos(p).distanceTo(top(side)) < 14;
 const crown = (p) => p.tag === 'trestle' && (p.model === 'joint-d' || p.model === 'support-a' || (p.model === 'joint-a' && (by(-1)(p) || by(1)(p))));
-const liftFoot = V().setFromMatrixPosition(LIFT[0].m), waist = pieces.find((p) => p.tag === 'mounts' && pos(p).distanceTo(V(105, 95, -141)) < 8);
+const liftFoot = V().setFromMatrixPosition(LIFT[0].m), centreClip = KNOTS.centre.clip;
 const PLATES = [
   { final: true, from: WIDE },
   // 1. La base, dans l'ordre où elle se monte
@@ -877,7 +818,7 @@ const PLATES = [
   { step: 3, pick: tags('sup:right1', 'sup:right2', 'sup:right3'), from: WIDE, near: 1.3 },
   // 4. La spine
   { step: 4, pick: tags('mounts', 'spine'), from: WIDE, near: 1.14, apart: clipOff(pieces) },
-  { step: 4, black: tags('mounts', 'spine'), from: [-0.8, 0.6, -0.8], at: pos(waist), half: 24 },
+  { step: 4, black: tags('mounts', 'spine'), from: [-0.8, 0.6, -0.8], at: pos(centreClip), half: 24 },
   // 5. Les traverses
   { step: 5, pick: tags('ties'), from: FACE, at: V(225, 85, -100), half: 105 },
   { step: 5, black: tags('ties'), from: WIDE, at: V(-120, 50, -115), half: 95 },
@@ -940,6 +881,8 @@ const scene = {
   overview: liftWalk({ LIFT, MODELS, off: PLATES.filter((def) => def.final && def.n > 1).map((def) => def.n) }),
 };
 fs.writeFileSync(path.join(here, 'lite.json'), `${JSON.stringify(scene)}\n`);
+DEBUG.knots = Object.fromEntries(Object.entries(KNOTS).map(([name, k]) => [name, { pivot: k.pivot.toArray(), R: k.R, slack: SLACK[name], kind: k.slack }]));
+DEBUG.ends = [liftEnd, unitIn].map((e) => ({ P: e.P.toArray(), t: e.t.toArray(), n: e.n.toArray() }));
 if (process.argv.includes('--debug')) fs.writeFileSync(process.argv[process.argv.indexOf('--debug') + 1], JSON.stringify(DEBUG));
 
 /* Le bilan : ce que chaque étape pose, à reporter dans data/kits/lite.json (scripts/check-kits.js compare les deux). */
@@ -952,7 +895,6 @@ if (process.argv.includes('--bill')) {
     console.log(st.n, JSON.stringify([...count].map(([k, qty]) => { const [part, label] = k.split('|'); return label ? { qty, part, label } : { qty, part }; })));
   }
 }
-if (process.argv.includes('--course')) COURSE.forEach((k, i) => console.log(i, k.u !== undefined ? `free ${k.u},${k.v}` : 'knot', k.P.toArray().map((x) => x.toFixed(1)).join(' '), (k.n || k.ni).toArray().map((x) => x.toFixed(2)).join(' ')));
 if (process.argv.includes('--tags')) {
   const by = new Map();
   for (const p of pieces) { const k = `${p.tag} | ${p.label || p.part || p.model}`; by.set(k, (by.get(k) || 0) + (p.qty || 1)); }
