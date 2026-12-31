@@ -7,7 +7,7 @@ updated: 2026-12-31
 
 Here are elements to place in your layouts. Each one is drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion.
 
-Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the kits can do, except the spike, which needs a launch. The Immelmann, the corkscrew and the helix already run in a kit. The shapes of the ten others are proposals, drawn in 3D and not tested yet.
+Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the kits can do, except the spike and the 101-degree top hat, which need a launch. The Immelmann, the corkscrew and the helix already run in a kit. The shapes of the ten others are proposals, drawn in 3D and not tested yet.
 
 ## Hills and drops
 
@@ -38,6 +38,18 @@ A very steep climb, a tight top, then the same slope on the other side. It goes 
 With the [Height Expansion](/legacy/expansions#height-expansion), the drop gains 12 cm. The top hat can then reach 28 cm.
 
 ::assembly fig-top-hat-tall | The tall top hat, 10 cm higher
+
+The biggest launched top hats climb straight up, and their drop goes past vertical. A 51 m tower is 65 cm tall at the scale of the Legacy Series. A lift is no longer enough: it takes a launch.
+
+::assembly fig-top-hat-launch | A 90-degree climb, a 101-degree drop
+
+The track rests on a tower, built in this order:
+
+1. A large A-frame behind the climb, another behind the drop.
+2. Bars across each frame. The track clips onto three of them.
+3. Bars and diagonals from one frame to the other, on both sides.
+4. A trestle for the top, set on the two upper bars.
+5. Four raking legs, two towards the front and two towards the back.
 
 ## Turns
 
@@ -118,6 +130,7 @@ The height goes from the lowest to the highest point of the track. The length in
 | Double down | It is the drop | 25 cm | 0.90 m | 0 | Same way | No |
 | Top hat | 24 cm | 17 cm | 0.78 m | 0 | Same way | No |
 | Tall top hat | 37 cm | 28 cm | 1.07 m | 0 | Same way | No |
+| 101-degree top hat | Launch | 65 cm | 1.98 m | 0 | Same way | No |
 | Helix | No climb | 10 cm | 1.11 m | 0 | Same way | Legacy Kit |
 | S-curve | No climb | 1 cm | 1.08 m | 0 | Same way | No |
 | Overbanked turn | 19 cm | 13 cm | 0.88 m | 0 | Half-turn | No |

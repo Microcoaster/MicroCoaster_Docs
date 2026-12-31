@@ -7,7 +7,7 @@ updated: 2026-12-31
 
 Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti.
 
-Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire, sauf la flèche, qui demande un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les tracés des dix autres sont des propositions, dessinées en 3D et pas encore testées.
+Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire, sauf la flèche et le top hat à 101 degrés, qui demandent un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les tracés des dix autres sont des propositions, dessinées en 3D et pas encore testées.
 
 ## Bosses et descentes
 
@@ -38,6 +38,18 @@ Une montée très raide, un sommet serré, puis la même pente de l'autre côté
 Avec la [Height Expansion](/legacy/expansions#height-expansion), la descente gagne 12 cm. Le top hat peut alors monter à 28 cm.
 
 ::assembly fig-top-hat-tall | Le grand top hat, 10 cm plus haut
+
+Les plus grands top hats lancés montent à la verticale, et leur descente passe au-delà. Une tour de 51 m donne 65 cm à l'échelle de la Legacy Series. Un lift n'y suffit plus : il faut un launch.
+
+::assembly fig-top-hat-launch | Une montée à 90 degrés, une descente à 101 degrés
+
+La voie repose sur une tour, montée dans cet ordre :
+
+1. Un grand cadre en A derrière la montée, un autre derrière la descente.
+2. Des barres en travers de chaque cadre. La voie se clipse sur trois d'entre elles.
+3. Des barres et des diagonales d'un cadre à l'autre, des deux côtés.
+4. Un chevalet pour le sommet, posé sur les deux barres du haut.
+5. Quatre jambes de force, deux vers l'avant et deux vers l'arrière.
 
 ## Virages
 
@@ -118,6 +130,7 @@ La hauteur est mesurée du point le plus bas au point le plus haut de la voie. L
 | Double down | Elle est la descente | 25 cm | 0,90 m | 0 | Même sens | Non |
 | Top hat | 24 cm | 17 cm | 0,78 m | 0 | Même sens | Non |
 | Grand top hat | 37 cm | 28 cm | 1,07 m | 0 | Même sens | Non |
+| Top hat à 101 degrés | Launch | 65 cm | 1,98 m | 0 | Même sens | Non |
 | Hélice | Pas de montée | 10 cm | 1,11 m | 0 | Même sens | Legacy Kit |
 | Virages en S | Pas de montée | 1 cm | 1,08 m | 0 | Même sens | Non |
 | Overbanked turn | 19 cm | 13 cm | 0,88 m | 0 | Demi-tour | Non |

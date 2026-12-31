@@ -11,9 +11,9 @@ const apart = (a, b) => { let m = 1e9; for (let i = 0; i <= 14; i++) m = Math.mi
 const low = (p) => V(p.x, 0, p.z);
 
 /** `read(s)` : la voie ; `thin` : ses points ; `spots` : [[abscisse, glissement permis], …] ; `base` : { pieces, holes } de ground.js ;
-    `legs`, `grounds` : les tubes et les pieds déjà là, à contourner. */
-export function stand(tools, { read, thin, spots, base, legs = [], grounds = [] }) {
-  const skipped = [], held = [], placed = [], braces = [], bare = [], why = [], arms = [], seats = grounds.map(low);
+    `legs`, `grounds`, `arms` : les tubes, les Fundament et les pieds déjà là, à contourner. */
+export function stand(tools, { read, thin, spots, base, legs = [], grounds = [], arms = [] }) {
+  const skipped = [], held = [], placed = [], braces = [], bare = [], why = [], seats = grounds.map(low);
   const soft = thin.map((q) => ({ s: q.s, P: q.P.clone().addScaledVector(q.n, 4) }));
   // Toutes les places : les trous, et le bout des quatre pieds de part et d'autre.
   const places = base.holes.flatMap((hole) => [{ hole, at: hole.at, y: FLOOR, cost: 0 }, ...[1, -1].flatMap((s) => Object.keys(REACH).map((foot, k) => ({ hole, s, foot, at: hole.at.clone().addScaledVector(hole.side, s * (SLOT + REACH[foot])), root: hole.at.clone().addScaledVector(hole.side, s * SLOT), y: 4, cost: 14 + 5 * k })))]);

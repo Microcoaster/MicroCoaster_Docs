@@ -7,8 +7,10 @@ import { stage } from './cut-scene.js';
 import { V, clamp, rig, reader, open } from './rig.js';
 import { guide, chain, lay as ground, branch } from './ground.js';
 import { stand } from './stand.js';
+import { tower } from './tower.js';
 import { FIGURES, lay } from './figure-paths.mjs';
 
+const SHIFT = 6.0; // pour qu'un trou tombe sous la tour
 const G = 9810, SLOW = 0.17;
 
 /** `view` : la direction de l'œil ; `ground` : par où passe la base, si elle ne suit pas simplement la voie. */
@@ -16,6 +18,7 @@ const LOOK = {
   camelback: { view: [-0.45, 0.32, 1] },
   'top-hat': { view: [-0.45, 0.32, 1] },
   'top-hat-tall': { view: [-0.45, 0.32, 1] },
+  'top-hat-launch': { view: [-0.62, 0.24, 1], tower: true, ground: (at, L, read) => ({ main: [V(read(0).P.x - 15 + SHIFT, 0, 0), V(read(L).P.x + 15, 0, 0)] }) },
   bunny: { view: [-0.45, 0.32, 1] },
   'double-down': { view: [-0.4, 0.3, 1] },
   helix: { view: [0.5, 0.62, 1], ground: (at, L) => ({ main: [at(-15, 0), at(522, 0)], ring: { from: 366, to: 150, points: [[395, 745]] } }) },
@@ -38,7 +41,7 @@ function figure(kit, name) {
 
   // La base, sous le tracé, puis les supports, tous les 13 cm environ, là où une tête peut s'appuyer vers le bas ou sur le côté.
   const eye = V(...want.view).normalize(), n = Math.max(2, Math.round((L - 60) / 125)), at = (x, z) => V(x - mid.x, 0, z - mid.z);
-  const lines = want.ground ? want.ground(at, L) : { main: [[-15, L + 15]] }, main = chain(guide(read, lines.main)), base = ground(tools, main), offs = [Math.max(...main.off)];
+  const lines = want.ground ? want.ground(at, L, read) : { main: [[-15, L + 15]] }, main = chain(guide(read, lines.main)), base = ground(tools, main), offs = [Math.max(...main.off)];
   if (lines.ring) { // une boucle accrochée à la ligne par une Platform-E et une Platform-D
     const slot = (x) => base.holes.reduce((p, q) => (Math.abs(q.at.x - x) < Math.abs(p.at.x - x) ? q : p)), way = (h) => Math.sign(h.side.z), from = slot(at(lines.ring.from, 0).x), to = slot(at(lines.ring.to, 0).x);
     const start = branch(tools, from, way(from), 'e'), end = branch(tools, to, way(to), 'd'), ring = chain(guide(read, [start, ...lines.ring.points, end]), end), more = ground(tools, ring);
@@ -46,7 +49,8 @@ function figure(kit, name) {
     base.holes.push(...more.holes);
     offs.push(ring.slack);
   }
-  const spots = Array.from({ length: n + 1 }, (_, i) => [30 + (i * (L - 60)) / n, 60]), { held, skipped, bare, seats } = stand(tools, { read, thin, spots, base });
+  const mast = want.tower ? tower(tools, { read, L, base }) : null;
+  const spots = Array.from({ length: n + 1 }, (_, i) => [30 + (i * (L - 60)) / n, 60]).filter(([s]) => !mast || s < mast.from - 90 || s > mast.to + 90), { held, skipped, bare, seats } = stand(tools, { read, thin, spots, base, ...(mast && { legs: mast.legs, grounds: mast.grounds, arms: mast.arms }) });
 
   // Le train : v² = 2·g·(départ − hauteur).
   const high = box.max.y, start = high + Math.max(26, 0.16 * (high - box.min.y)), DT = 0.004, table = [], train = tools.train(), line = open(kit, raw);
@@ -71,7 +75,7 @@ function figure(kit, name) {
     if (!out) train.place(line.poses(x, kit.legacy.train));
     look(c.clone().addScaledVector(eye, far), c);
   };
-  return { scene, camera, pose, total, done: total, blur: 6, fps: 18, info: { L: Math.round(L), held, skipped, bare, offs, size: size.toArray().map(Math.round) } };
+  return { scene, camera, pose, total, done: total, blur: 6, fps: 18, info: { L: Math.round(L), held, skipped, bare, mast: mast && mast.info, offs, size: size.toArray().map(Math.round) } };
 }
 
 export const FIGURE = Object.fromEntries(Object.keys(FIGURES).map((name) => [`fig-${name}`, (kit) => figure(kit, name)]));

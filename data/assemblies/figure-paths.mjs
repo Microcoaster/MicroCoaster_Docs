@@ -1,5 +1,5 @@
 /* Les tracés des figures (figure-scene.js, page layout/elements). Chacune reste dans ce que les kits font déjà rouler :
-   moins haute que la descente du Legacy Kit une fois 20 % d'énergie perdus, rayon d'au moins 64 mm (Starter Kit), vrille d'au plus
+   (sauf la flèche et top-hat-launch, qui demandent un launch) moins haute que la descente du Legacy Kit une fois 20 % d'énergie perdus, rayon d'au moins 64 mm (Starter Kit), vrille d'au plus
    0,97 degré par millimètre (Legacy Kit), pas plus de 30 cm entre deux têtes. Sans dépendance : se vérifie avec Node.
    Une figure est une suite de rotations réparties le long de la voie, en degrés, sur [début, fin] en millimètres :
      pitch   le train cabre (vers son propre haut)          roll   il se penche vers sa droite, autour de la heartline
@@ -83,6 +83,8 @@ export const FIGURES = {
   'double-down': { make: () => ({ hill: [[110, 270, -42], [285, 405, 34], [430, 560, -36], [580, 760, 44]], length: 900 }) },
   'top-hat': { make: () => ({ hill: [[110, 230, 72], [230, 550, -144], [550, 670, 72]], length: 780 }) },
   'top-hat-tall': { make: () => ({ hill: [[110, 330, 80], [345, 725, -160], [740, 960, 80]], length: 1070 }) }, // sous la descente du Legacy Plus
+  // 51 m au 1/78 : seul un launch y monte. `pitch` et non `hill` : la voie passe la verticale, et 11 degrés au-delà en descendant.
+  'top-hat-launch': { make: () => ({ pitch: [[120, 460, 90], [714.1, 1284.19, -191, 0.2], [1496.1, 1856.1, 101]], length: 1976 }) },
   helix: { make: () => ({ turn: [[130, 890, 360]], roll: [[60, 250, 50], [770, 960, -50]], hill: [[100, 230, -8], [790, 920, 8]], length: 1040 }) },
   's-curve': { make: () => ({ turn: [[110, 330, 62], [330, 690, -124], [690, 910, 62]], roll: [[70, 210, 55], [250, 430, -110], [590, 770, 110], [810, 950, -55]], length: 1020 }) },
   overbank: { twin: 'mirror', free: [105, 80], make: (r, p) => ({ hill: [[60, 190, 25]], roll: [[110, 330, r]], pitch: [[190, 620, p]], length: 410 }), want: (e) => [e.t[0], e.t[1]] },
