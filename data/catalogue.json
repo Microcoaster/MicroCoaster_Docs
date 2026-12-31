@@ -4372,6 +4372,27 @@
    ],
    "images": [
     {
+     "file": "kit-starter-kit-lite-3d-1",
+     "view": "3d",
+     "w": 1680,
+     "h": 1184,
+     "caption": {
+      "en": "The finished layout in 3D, drawn for this documentation from the photo of the manual.",
+      "fr": "Le circuit terminé en 3D, dessiné pour cette documentation d'après la photo du manuel."
+     }
+    },
+    {
+     "file": "kit-starter-kit-lite-photo-1",
+     "view": "photo",
+     "compare": true,
+     "w": 1600,
+     "h": 1200,
+     "caption": {
+      "en": "The finished layout, photo from page 4 of the manual.",
+      "fr": "Le circuit terminé, photo de la page 4 du manuel."
+     }
+    },
+    {
      "file": "kit-starter-kit-lite-photo-2",
      "view": "photo",
      "w": 900,
@@ -4414,17 +4435,6 @@
       "en": "The train coming down from the lift.",
       "fr": "Le train à la descente du lift."
      }
-    },
-    {
-     "file": "kit-starter-kit-lite-photo-1",
-   "view": "photo",
-   "compare": true,
-   "w": 1600,
-   "h": 1200,
-   "caption": {
-    "en": "The finished layout, photo from page 4 of the manual.",
-    "fr": "Le circuit terminé, photo de la page 4 du manuel."
-   }
     },
     {
      "file": "kit-starter-kit-lite-teaser-1",
