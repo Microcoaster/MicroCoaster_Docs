@@ -436,7 +436,9 @@ function directive(name, args, labels) {
     };
     // Des images toutes larges gardent leur format au lieu d'être recadrées en carré.
     const wide = images.every((im) => im.w && im.w / im.h > 1.5);
-    return `<div class="pgallery pgallery-${Math.min(images.length, 3)}${wide ? ' pgallery-wide' : ''}">${images
+    // Une image seule marquée `whole` se montre entière et plus petite, au lieu d'être recadrée en largeur.
+    const whole = images.length === 1 && images[0].whole;
+    return `<div class="pgallery pgallery-${Math.min(images.length, 3)}${wide ? ' pgallery-wide' : ''}${whole ? ' pgallery-whole' : ''}">${images
       .map((im) => `<a href="${catalogue.src(im)}" data-zoom aria-label="${zoomLabel(labels, alt(im))}"><img ${sharp(im, '(max-width: 700px) 50vw, 360px')} alt="${alt(im)}" width="480" height="480" loading="lazy" decoding="async"></a>`)
       .join('')}</div>${credit(labels, caption)}`;
   }

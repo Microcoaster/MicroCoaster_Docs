@@ -3228,6 +3228,7 @@
    "images": [
     {
      "file": "legacy-height-expansion-studio-1",
+     "whole": true,
      "view": "3d",
      "w": 1600,
      "h": 1600,
@@ -3239,12 +3240,13 @@
     },
     {
      "file": "legacy-height-expansion-studio-2",
+     "whole": true,
      "view": "3d",
      "w": 1600,
      "h": 1600,
      "caption": {
-      "en": "The added segment, close up, in 3D.",
-      "fr": "Le segment ajouté, de près, en 3D."
+      "en": "The added segment on its supports, seen from the other side, in 3D.",
+      "fr": "Le segment ajouté sur ses supports, vu de l'autre côté, en 3D."
      },
      "studio": true
     },

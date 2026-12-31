@@ -52,7 +52,7 @@ On the Founders Edition, a lift set at more than 80 degrees means pushing the tr
 
 The [Height-Expansion](part:legacy-height-expansion) adds one segment with its chain and the supports to raise the lift.
 
-::gallery legacy-height-expansion 2 | The added segment, on top of its supports
+::gallery legacy-height-expansion 2 | The added segment and its supports
 
 The Founders Edition has its own lift segments, listed in the [parts catalogue](/parts).
 

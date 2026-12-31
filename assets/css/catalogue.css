@@ -1348,6 +1348,12 @@ td > .partlink:first-child .pthumb {
 .pgallery-wide a {
   aspect-ratio: 16 / 9;
 }
+.pgallery-whole {
+  max-width: 24rem;
+}
+.pgallery-whole a {
+  aspect-ratio: 1;
+}
 .pgallery img {
   width: 100%;
   height: 100%;

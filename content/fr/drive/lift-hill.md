@@ -52,7 +52,7 @@ Sur la Founders Edition, un lift réglé à plus de 80 degrés oblige à pousser
 
 La [Height-Expansion](part:legacy-height-expansion) ajoute un segment avec sa chaîne et les supports pour rehausser le lift.
 
-::gallery legacy-height-expansion 2 | Le segment ajouté, en haut de ses supports
+::gallery legacy-height-expansion 2 | Le segment ajouté et ses supports
 
 La Founders Edition a ses propres segments de lift, listés dans le [catalogue des pièces](/parts).
 
