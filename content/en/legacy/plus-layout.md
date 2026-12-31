@@ -17,7 +17,13 @@ A layout that uses everything in the [Legacy Plus Kit](part:kit-legacy-plus-kit)
 
 ::diagram legacy-plus
 
-The letters are those of the platforms and feet. The numbers follow the train, from the lift to the way back from the Immelmann:
+| | Legacy Kit | Legacy Plus |
+|---|---|---|
+| Length | 1,189 mm | 1,690 mm |
+| Depth | 639 mm | 598 mm |
+| Height | 342 mm | 463 mm |
+
+The numbers follow the train, from the lift to the way back from the Immelmann:
 
 | Support | Feet | Tubes | It carries |
 |---|---|---|---|

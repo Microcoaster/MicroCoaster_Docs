@@ -56,6 +56,12 @@ const snapOf = (model, id) => {
    de calage (hors dépôt) rappellent `assemble` avec d'autres valeurs pour comparer les silhouettes à celles des planches. */
 
 export const DEFAULTS = JSON.parse(fs.readFileSync(path.join(here, 'legacy', 'mesures.json'), 'utf8'));
+/* La descente est droite : du haut du lift au pied de l'Immelmann, la voie reste dans le plan du lift (z = 0). Le relevé y
+   glissait de 3 mm, et la voie revenait d'un coup sur le support du bas. L'écart se résorbe ensuite dans l'entrée de la boucle. */
+DEFAULTS.voie.forEach((q, i) => {
+  const u = Math.min(1, Math.max(0, (i - 38) / 26)), keep = u * u * u * (10 - 15 * u + 6 * u * u);
+  if (keep < 1) { q[2] *= keep; q[5] *= keep; }
+});
 const setPath = (o, key, value) => { const k = key.split('.'); let t = o; for (const part of k.slice(0, -1)) t = t[part]; t[k[k.length - 1]] = value; };
 
 const PART = {
@@ -782,6 +788,7 @@ function bank(PATH, HEADS, still) {
     const d = seat.sub(q0.P.clone().addScaledVector(q0.n, -SPINE));
     d.addScaledVector(q0.t, -d.dot(q0.t));
     if (d.length() < 0.02) continue;
+    if (process.env.PULLS) console.log('tête', Object.keys(HEADS).find((k) => HEADS[k] === h), h.q.s.toFixed(0), d.toArray().map((x) => x.toFixed(2)).join(' '));
     for (const q of PATH) { const u = Math.min(1, Math.abs(q.s - h.q.s) / 70); if (u < 1) q.P.addScaledVector(d, (1 - u * u) ** 3); }
   }
   return Math.max(...at.map((x) => Math.abs(deg(x.a))));

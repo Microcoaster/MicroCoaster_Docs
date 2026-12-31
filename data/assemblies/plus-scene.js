@@ -1,4 +1,4 @@
-/* La boucle du Legacy Plus (directive ::assembly) :
+/* La boucle du Legacy Plus (directive ::assembly), et l'image de son plan (plus-plan, ::diagram legacy-plus) :
      plus-grow   le Legacy Kit terminé s'ouvre : la voie se retire, le haut du lift se démonte et l'Immelmann s'écarte. La Height puis la
                  Length Expansion se posent dans l'espace libéré, la voie revient, la passerelle du lift aussi, et le train part.
    Places : data/scenes/legacy.json, legacy-plus.json et legacy-plus-moves.json (écrits par build-plus.mjs). Cotes en millimètres. */
@@ -6,6 +6,7 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { offset, pace } from '/js/scene.js';
+import { VIEW } from './plus-view.mjs';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Y = V(0, 1, 0);
 const clamp = (u) => Math.min(1, Math.max(0, u));
@@ -14,8 +15,8 @@ const FALL = 0.6, HIGH = 95, HURRY = 1.7;
 
 const RETRACT = 0.9, SLIDE = 2.5, SLID = 4.1; // la voie se retire, la structure s'ouvre, elle est en place
 
-function grow(kit) {
-  const old = kit.legacy, data = kit.plus, moves = kit.moves, plate = data.plates.find((p) => p.final), set = stage(kit, { fov: plate.fov }, V(), 0, { models: /^$/, shade: 900 });
+function grow(kit, view) {
+  const old = kit.legacy, data = kit.plus, moves = kit.moves, plate = data.plates.find((p) => p.final), set = stage(kit, { fov: view ? view.fov : plate.fov }, V(), 0, { models: /^$/, shade: 900 });
   const tone = { black: new THREE.Color(kit.INK.fresh), grey: new THREE.Color(kit.INK.built), steel: new THREE.Color(kit.INK.metal), chain: new THREE.Color(kit.INK.chain), walk: new THREE.Color(0x9b9ca1) };
   const plastic = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.05, shadowSide: THREE.DoubleSide });
   const items = [], sets = new Map(); // une pièce : { model, bend, at, turn, sy, … } ; les pièces de même forme se dessinent ensemble
@@ -138,9 +139,11 @@ function grow(kit) {
       cars[i].matrix.copy(frame).premultiply(lift.makeTranslation(0, HIGH * (1 - smooth((t - DONE + 0.1) / 0.6)), 0));
       cars[i].matrixWorldNeedsUpdate = true;
     });
-    set.look(V(...plate.camera), V(...plate.target));
+    if (view) set.look(V(...view.from), V(...view.target));
+    else set.look(V(...plate.camera), V(...plate.target));
   };
+  if (view) return { scene: set.scene, camera: set.camera, pose: () => pose(WALK - 0.05), total: 1, done: 0 }; // le plan : la voie posée, avant la passerelle
   return { scene: set.scene, camera: set.camera, pose, total: END, done: END, blur: 6, fps: 20, info: { slid: SLID, spine: SPINE, walk: WALK, go: GO, run, length: line.length } };
 }
 
-export const PLUS = { 'plus-grow': grow };
+export const PLUS = { 'plus-grow': (kit) => grow(kit), 'plus-plan': (kit) => grow(kit, VIEW) };

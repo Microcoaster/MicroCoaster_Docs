@@ -20,7 +20,7 @@ const root = path.join(here, '..', '..');
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const FPS = 16, WIDTH = 840, OVER = 2, FADE = 0.5;
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
   const file = url === '/assemblies.json' ? path.join(root, 'data', 'assemblies.json') : /^\/scenes\//.test(url) ? path.join(root, 'data', url) : /^\/(vendor|models|js|img)\//.test(url) ? path.join(root, 'assets', url) : path.join(here, url);
@@ -70,7 +70,7 @@ try {
     const info = await evaluate(`window.info(${JSON.stringify(id)})`);
     for (const t of times.split(',')) {
       const time = t === 'end' ? -1 : t.endsWith('%') ? (parseFloat(t) / 100) * info.done : Number(t);
-      await save(path.join(dir, `${id}-${t.replace('%', 'p')}${view ? `-v${view.replace(/,/g, '_')}` : ''}.png`), id, time, 1120, view ? view.split(',').map(Number) : null);
+      await save(path.join(dir, `${id}-${t.replace('%', 'p')}${view ? `-v${view.replace(/,/g, '_')}` : ''}.png`), id, time, Number(process.env.SHOT_WIDTH) || 1120, view ? view.split(',').map(Number) : null);
     }
   } else {
     const ids = args.length ? args : ready;

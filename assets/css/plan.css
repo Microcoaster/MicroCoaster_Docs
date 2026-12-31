@@ -1,46 +1,27 @@
-/* Plan coté du Legacy Plus (src/diagrams.js, page legacy/plus-layout) : le dessin est en millimètres, les traits et les
-   textes aussi. Feuille à part, car diagrams.css est réservée à l'équipe. */
+/* Plan du Legacy Plus (src/diagrams.js, page legacy/plus-layout) : une vue 3D, ses cotes et ses numéros. L'image est claire dans
+   les deux thèmes, les couleurs du dessin aussi. Feuille à part, car diagrams.css est réservée à l'équipe. */
 .pl {
-  display: grid;
-  gap: var(--sp-5);
-  margin: var(--sp-5) 0;
-  padding: var(--sp-5);
-  border: 1px solid var(--line);
+  max-width: 52rem;
+  margin: var(--sp-5) auto;
+}
+.pl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: var(--radius);
-  background: var(--surface);
-  --pl-kit: color-mix(in srgb, var(--text) 16%, var(--surface));
-  --pl-line: color-mix(in srgb, var(--text) 42%, var(--surface));
 }
-.prose .pl-keys {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.pl figcaption {
+  margin-top: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-small, 0.875rem);
+  text-align: center;
 }
-.prose .pl-keys li { display: flex; align-items: center; gap: var(--sp-2); margin: 0; }
-.pl-key { width: 1.4rem; height: 0.8rem; border-radius: 3px; border: 1px solid var(--pl-line); background: var(--pl-kit); }
-.pl-key-height { background: var(--text); border-color: var(--text); }
-.pl-key-length { background: var(--accent); border-color: var(--accent); }
-.pl-name { margin: 0 0 calc(-1 * var(--sp-4)); font-weight: 600; }
-.pl > * { min-width: 0; }
-.pl-scroll { overflow-x: auto; }
-.pl-svg { display: block; width: 100%; min-width: 46rem; height: auto; }
-.pl-kit { fill: var(--pl-kit); stroke: var(--pl-line); stroke-width: 1.5; }
-.pl-height { fill: var(--text); stroke: var(--surface); stroke-width: 1.5; }
-.pl-length { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
-.pl-over { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; }
-.pl-rail { fill: none; stroke: var(--text); stroke-width: 2.6; stroke-linejoin: round; }
-.pl-spine { fill: none; stroke: var(--pl-line); stroke-width: 3; }
-.pl-ground, .pl-dim { fill: none; stroke: var(--muted); stroke-width: 1.8; }
-.pl-svg text { font-family: var(--font); font-weight: 600; }
-.pl-size { font-size: 30px; fill: var(--text); stroke: var(--surface); stroke-width: 22px; paint-order: stroke; }
-.pl-letter { font-size: 27px; fill: var(--text); stroke: var(--pl-kit); stroke-width: 6px; paint-order: stroke; }
-.pl-letter.pl-small { font-size: 24px; }
-.pl-on-height { fill: var(--surface); stroke: var(--text); }
-.pl-on-length { fill: var(--accent-ink); stroke: var(--accent); }
-.pl-mark { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
-.pl-num { font-size: 28px; fill: var(--text); }
-.pl-table { width: 100%; margin: 0; }
-.prose .pl-keys li::before { content: none; }
+.pl-svg text { font-family: var(--font); font-weight: 600; fill: #17181b; }
+.pl-dim, .pl-lead { fill: none; stroke: #17181b; stroke-width: 2; }
+.pl-size { font-size: 30px; }
+.pl-mark { fill: #ffffff; stroke: #17181b; stroke-width: 2; }
+.pl-num { font-size: 30px; }
+@media (max-width: 640px) {
+  .pl-size, .pl-num { font-size: 54px; }
+  .pl-mark { r: 42px; }
+}

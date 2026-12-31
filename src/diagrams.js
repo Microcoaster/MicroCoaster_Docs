@@ -535,45 +535,20 @@ ${msgs.map(([s, y, dir, label], i) => `<g class="dg-msgline" data-on="${s}"><pat
   });
 };
 
-/* Plan coté du Legacy Plus : vue de dessus et élévation, en millimètres. Les contours viennent de la scène 3D
-   (data/scenes/plan-plus.py) ; ici on ne pose que les cotes, les lettres et les numéros des supports. */
+/* Plan du Legacy Plus : la vue 3D prise d'en haut (data/assemblies/plus-scene.js, plus-plan), avec ses cotes et les numéros
+   des supports, placés par data/scenes/plan-plus.mjs. */
 DIAGRAMS['legacy-plus'] = (lang) => {
-  const plan = require('../data/plans/legacy-plus.json');
-  const t = (en, fr) => pick(lang, en, fr);
-  const { low, high, before } = plan.size;
-  const mm = (v) => `${String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, lang === 'fr' ? '\u202f' : ',')} mm`;
-  const west = -high[0], east = -low[0], north = -high[2], south = -low[2];
-  const text = (x, y, cls, value, a = 'middle') => `<text class="${cls}" x="${x}" y="${y}" dy=".35em" text-anchor="${a}">${value}</text>`;
-  /* Une cote : deux attaches, la ligne, la valeur sur un fond qui la coupe. */
-  const across = (x1, x2, y, value) => `<path class="pl-dim" d="M${x1} ${y - 12}v24M${x2} ${y - 12}v24M${x1} ${y}H${x2}"/>${text((x1 + x2) / 2, y, 'pl-size', value)}`;
-  const upright = (x, y1, y2, value) => `<path class="pl-dim" d="M${x - 12} ${y1}h24M${x - 12} ${y2}h24M${x} ${y1}V${y2}"/><g transform="translate(${x} ${(y1 + y2) / 2}) rotate(-90)">${text(0, 0, 'pl-size', value)}</g>`;
-  const mark = (n, x, y) => `<circle class="pl-mark" cx="${x}" cy="${y}" r="21"/>${text(x, y, 'pl-num', n)}`;
-  const view = (x, y, w, h, label, inner) => `<div class="pl-scroll" tabindex="0" role="region" aria-label="${label}"><svg class="pl-svg" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${inner}</svg></div>`;
-  const LEFT = west - 90, WIDE = east - west + 120;
-
-  const defs = `<defs>${Object.entries(plan.shapes).map(([id, d]) => `<path id="pl-${id}" d="${d}"/>`).join('')}</defs>`;
-  const pieces = plan.top.pieces.map(([m, x, y, a, box]) => `<use class="pl-${box}" href="#pl-${m}" transform="translate(${x} ${y}) rotate(${a})"/>`).join('');
-  const letters = plan.top.letters.map(([l, x, y, box, kind]) => text(x, y, `pl-letter pl-on-${box}${kind === 'foot' ? ' pl-small' : ''}`, l)).join('');
-  const top = view(LEFT, north - 125, WIDE, south - north + 155, t('Top view of the Legacy Plus layout, with the letter of each platform', 'Vue de dessus du circuit Legacy Plus, avec la lettre de chaque plateforme'),
-    `${defs}${pieces}<path class="pl-over" d="${plan.top.over.kit}"/><path class="pl-over" d="${plan.top.over.height}"/><path class="pl-rail" d="${plan.top.rails}"/>${letters}
-${[[1, -270.6, 112], [2, -333.6, -138], [3, -610, -138], [4, -791, 44], [5, -952, 122], [6, -946, -100], [7, -784, -138]].map((m) => mark(...m)).join('')}
-${across(west, east, north - 92, mm(high[0] - low[0]))}${upright(west - 50, north, south, mm(high[2] - low[2]))}`);
-
-  const roof = -high[1];
-  const side = view(LEFT, roof - 45, WIDE, -roof + 130, t('Side view of the Legacy Plus layout', 'Vue de côté du circuit Legacy Plus'),
-    `<path class="pl-ground" d="M${west - 20} 0H${east + 20}"/><path class="pl-kit" d="${plan.side.bodies.kit}"/><path class="pl-height" d="${plan.side.bodies.height}"/><path class="pl-length" d="${plan.side.bodies.length}"/><path class="pl-spine" d="${plan.side.spine}"/><path class="pl-rail" d="${plan.side.rails}"/>
-${[[1, -310, -160], [2, -436, -200], [3, -506, -255], [4, -791, -75], [5, -1000, -150], [6, -900, -60], [7, -735, -135]].map((m) => mark(...m)).join('')}
-${across(west, east, 55, mm(high[0] - low[0]))}${upright(west - 50, roof, 0, mm(high[1]))}`);
-
-  const key = (cls, name) => `<li><span class="pl-key pl-key-${cls}"></span>${name}</li>`;
-  const row = (name, a, b) => `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td></tr>`;
-  return `<figure class="pl" data-plan aria-label="${t('Layout plan', 'Plan du circuit')}"><ul class="pl-keys">${key('kit', 'Legacy Kit')}${key('height', 'Height Expansion')}${key('length', 'Length Expansion')}</ul>
-<p class="pl-name">${t('Top view', 'Vue de dessus')}</p>${top}<p class="pl-name">${t('Side view', 'Vue de côté')}</p>${side}
-<table class="pl-table"><thead><tr><th></th><th scope="col">Legacy Kit</th><th scope="col">Legacy Plus</th></tr></thead><tbody>
-${row(t('Length', 'Longueur'), mm(before.high[0] - before.low[0]), mm(high[0] - low[0]))}
-${row(t('Depth', 'Profondeur'), mm(before.high[2] - before.low[2]), mm(high[2] - low[2]))}
-${row(t('Height', 'Hauteur'), mm(before.high[1]), mm(high[1]))}
-</tbody></table></figure>`;
+  const { size, marks, length, depth } = require('../data/plans/legacy-plus.json');
+  const mm = (v) => `${String(v).replace(/\B(?=(\d{3})+$)/g, lang === 'fr' ? '\u202f' : ',')} mm`;
+  const label = pick(lang, 'The Legacy Plus layout seen from above, with its size and its numbered supports', 'Le circuit Legacy Plus vu d’en haut, avec ses cotes et ses supports numérotés');
+  /* Une cote : la ligne, ses deux attaches, la valeur à côté. */
+  const measure = ([a, b], [tx, ty], value, x, y, anchor) => `<path class="pl-dim" d="M${a}L${b}M${a[0] - tx} ${a[1] - ty}L${a[0] + tx} ${a[1] + ty}M${b[0] - tx} ${b[1] - ty}L${b[0] + tx} ${b[1] + ty}"/><text class="pl-size" x="${x}" y="${y}" dy=".35em" text-anchor="${anchor}">${value}</text>`;
+  const mark = ({ n, from, to }) => `<path class="pl-lead" d="M${from}L${to}"/><circle class="pl-mark" cx="${to[0]}" cy="${to[1]}" r="25"/><text class="pl-num" x="${to[0]}" y="${to[1]}" dy=".35em" text-anchor="middle">${n}</text>`;
+  return `<figure class="pl" data-plan><svg class="pl-svg" viewBox="0 100 1680 790" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><image href="/img/assembly/plus-plan-1680.webp" width="1680" height="1050"/>
+${measure(length, [0, 14], mm(size.length), (length[0][0] + length[1][0]) / 2, length[0][1] + 40, 'middle')}
+${measure(depth, [14, 0], mm(size.depth), Math.max(depth[0][0], depth[1][0]) + 30, (depth[0][1] + depth[1][1]) / 2 + 90, 'start')}
+${marks.map(mark).join('')}</svg>
+<figcaption>${pick(lang, 'In black, what the Height and the Length Expansion add. In grey, the Legacy Kit.', 'En noir, ce qu’ajoutent la Height et la Length Expansion. En gris, le Legacy Kit.')}</figcaption></figure>`;
 };
 
 function render(name, lang) {
