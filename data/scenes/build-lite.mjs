@@ -167,9 +167,9 @@ const LIFT_START = -22; // où le segment A commence, à plat sur le bloc
 const LIFT_RADIUS = 67;
 const MODEL_BEND = { 'lift-low': [45, 69.3], 'lift-top': [-45, 89.2] }; // angle et rayon des segments cintrés du modèle
 const LIFT_PARTS = [
-  ['lift-low', { bend: 30, radius: LIFT_RADIUS }],
+  ['lift-low', { bend: 30.5, radius: LIFT_RADIUS }], // 30,5° : un demi-degré de plus que la pente relevée, pour que le chevalet (deux Feet-A, deux Support-D) arrive juste sous la crête
   ['lift-straight', { length: 165.4 }],
-  ['lift-top', { bend: -26, radius: 77.1 }], // la crête : sur la photo, le premier coude s'arrête un peu avant l'horizontale
+  ['lift-top', { bend: -26.5, radius: 77.1 }], // la crête : sur la photo, le premier coude s'arrête un peu avant l'horizontale
   ['lift-top', { bend: -30, radius: LIFT_RADIUS }],
   ['lift-end', { length: 16.2 }],
 ];
@@ -267,6 +267,13 @@ let HEAD_B = JA + GAP + HUB + CLIP; // du boulon de l'articulation à l'axe de l
 const stack = (c) => { ({ SLEEVE, TUBE_IN, GAP } = c); HEAD_B = JA + GAP + HUB + CLIP; };
 const HEAD_C = HUB + CLIP; // du bout du tube à l'axe de la voie
 const KNOTS = {}; // points de passage de la voie donnés par les têtes des supports
+/* Le jeu de chaque support, pour que sa tête arrive sous la voie sans la déplacer : de combien une tête Track-B est tirée
+   sur le téton de son Joint-A (4 mm au plus, sur 7,4), ou de combien le tube du bas d'un poteau épaulé descend dans
+   l'alésage du Fundament (jusqu'à la plateforme, 5,6 mm : l'alésage, 6,1 mm de rayon, laisse passer le tube, 5,9). */
+/* Sur un pied, le Joint-A est posé accroche sur accroche, son épaulement au fond du logement du Fundament : c'est la
+   hauteur du boulon que montre la photo. Sur une plateforme, son téton reste posé au fond du logement (SLEEVE). */
+const ON_FOOT = SEAT - FUND;
+const SLACK = {}, SLACK_RANGE = { head: [0, 4], tube: [-SEAT, 0] };
 const AIM = {}; // une fois la voie tracée : l'axe de chaque tête ({ a }) et le sens de la voie au-dessus d'elle ({ t })
 const JOINTS = []; // les emboîtements, pour le contrôle final
 const TRACE_LOG = [];
@@ -301,14 +308,15 @@ function elbow(Q, inAxis, outAxis) {
 const inTube = (j, t, end) => joint('Joint-A sur tube', j, 'plug', t, end, -TUBE_IN);
 /** Tête Track-B au bout d'une articulation : rend le point de la voie. */
 function headB(name, Q, n, e) {
-  const head = add('hub-b', along(Q.clone().addScaledVector(n, JA + GAP), n, AIM[name] ? AIM[name].t : undefined));
-  joint('tête Track-B sur Joint-A', head, 'socket', e.upper, 'plug', GAP);
-  KNOTS[name] = { P: Q.clone().addScaledVector(n, HEAD_B), n: n.clone(), pivot: Q.clone(), R: HEAD_B, head };
+  const gap = GAP + (SLACK[name] || 0), R = HEAD_B + (SLACK[name] || 0);
+  const head = add('hub-b', along(Q.clone().addScaledVector(n, JA + gap), n, AIM[name] ? AIM[name].t : undefined));
+  joint('tête Track-B sur Joint-A', head, 'socket', e.upper, 'plug', gap);
+  KNOTS[name] = { P: Q.clone().addScaledVector(n, R), n: n.clone(), pivot: Q.clone(), R, head, slack: 'head' };
 }
 function headC(name, end, n, Q, R) {
   const head = add('hub-c', along(end, n, AIM[name] ? AIM[name].t : undefined));
   joint('tête Track-C sur tube', head, 'plug', end.piece, 'end_b');
-  KNOTS[name] = { P: end.clone().addScaledVector(n, HEAD_C), n: n.clone(), pivot: Q.clone(), R, head };
+  KNOTS[name] = { P: end.clone().addScaledVector(n, HEAD_C), n: n.clone(), pivot: Q.clone(), R, head, slack: 'tube' };
 }
 /** Un pied accroché à la fente d'une plateforme, du côté `side` (-1 : côté caméra de la photo, +1 : l'autre). Rend la pièce. */
 function foot(type, platform, slotIndex, side) {
@@ -363,12 +371,13 @@ function post(name, platform, letter, px, far = false) {
 /* Poteau en deux tubes, épaulé par une jambe de force : Fundament, tube vertical, articulation, second tube incliné,
    tête Track-C ; la jambe part d'un pied (Fundament, articulation, tube) et se boulonne sur un Joint-B serré sur le
    second tube. */
-function braced(name, platform, lower, upper, px, far, footSpec, braceLetter) {
+function braced(name, platform, lower, upper, px, far, footSpec, braceLetter, footSleeve = SLEEVE) {
   tag = 'fund';
   const f = fundament(platforms[platform], holeIds(platforms[platform])[0], platforms[platform].heading);
   tag = `sup:${name}`;
-  const top = tube(lower, f.socket, Y);
-  joint('tube dans Fundament', top.piece, 'end_a', f.piece, 'top');
+  const slack = SLACK[name] || 0; // de combien le tube du bas descend dans l'alésage du Fundament
+  const top = tube(lower, f.socket.clone().add(V(0, slack, 0)), Y);
+  joint('tube dans Fundament', top.piece, 'end_a', f.piece, 'top', slack);
   const Q = top.clone().add(V(0, JA - TUBE_IN, 0));
   const reach = JA - TUBE_IN + LENGTH[upper] + HEAD_C;
   const a = AIM[name] ? AIM[name].a.clone() : atDistance(Q, reach, px[0], px[1], far).sub(Q).normalize();
@@ -384,11 +393,11 @@ function braced(name, platform, lower, upper, px, far, footSpec, braceLetter) {
   tag = 'fund';
   const ff = fundament(shoe, 'seat', 0);
   tag = `sup:${name}`;
-  const Qb = ff.top.clone().add(V(0, SLEEVE + JA, 0));
+  const Qb = ff.top.clone().add(V(0, footSleeve + JA, 0));
   /* Le collier glisse le long du second tube (`k`, sa distance au bas du tube), et la jambe s'emmanche plus ou moins sur
      les tétons de ses deux Joint-A (`push`, de combien le tube dépasse la base du téton : 0, le tube bute contre le
      corps du joint). On prend le collier le plus haut possible avec des tubes emmanchés à fond ou presque. */
-  const COLLAR = [7, LENGTH[upper] - 7], PUSH = [-1.5, 0.3];
+  const COLLAR = [6, LENGTH[upper] - 6], PUSH = [-4, 0.3];
   const reachOf = (k) => {
     const K = Q.clone().addScaledVector(a, JA - TUBE_IN + k);
     const e2 = Qb.clone().sub(K); e2.addScaledVector(a, -e2.dot(a)).normalize();
@@ -404,7 +413,7 @@ function braced(name, platform, lower, upper, px, far, footSpec, braceLetter) {
   if (AIM[name] && (best.push < PUSH[0] || best.push > PUSH[1])) throw new Error(`la jambe de force de ${name} ne se ferme pas : il faudrait emmancher le tube de ${best.push.toFixed(1)} mm`);
   const b = best.pivot.clone().sub(Qb).normalize();
   const eb = elbow(Qb, Y, b);
-  joint('Joint-A sur Fundament', eb.lower, 'plug', ff.piece, 'top', FUND - SEAT + SLEEVE);
+  joint('Joint-A sur Fundament', eb.lower, 'plug', ff.piece, 'top', FUND - SEAT + footSleeve);
   const braceEnd = tube(braceLetter, Qb.clone().addScaledVector(b, JA - best.push), b);
   joint('Joint-A sur tube', eb.upper, 'plug', braceEnd.piece, 'end_a', -best.push);
   const hb = best.e.clone().cross(a).normalize();
@@ -430,11 +439,11 @@ function supports() {
   post('frontLeft', 8, 'a', [322, 705]);
   if (SURVEYING) {
     // Première passe : la composition du premier relevé, qui a donné le tracé de la voie.
-    braced('centre', 11, 'a', 'b', [852, 656], false, ['a', 11, 0, 1], 'c');
+    braced('centre', 11, 'a', 'b', [852, 656], false, ['b', 11, 0, 1], 'c');
     braced('waist', 13, 'a', 'b', [1246, 845], false, ['b', 13, 0, 1], 'c');
   } else {
-    braced('centre', 11, 'a', 'a', [852, 656], false, ['a', 11, 0, 1], 'b');
-    braced('waist', 13, 'a', 'a', [1246, 845], false, ['a', 13, 0, 1], 'b');
+    braced('centre', 11, 'a', 'a', [852, 656], false, ['b', 11, 0, 1], 'c', ON_FOOT);
+    braced('waist', 13, 'a', 'a', [1246, 845], false, ['b', 13, 0, 1], 'b', ON_FOOT);
   }
   direct('right1', 15, [1392, 1140]);
   direct('right2', 17, [1832, 1198]);
@@ -445,7 +454,7 @@ function supports() {
    articulation, un Support-D, une articulation ; un Support-A horizontal réunit les deux têtes et porte le Joint-D,
    dont le berceau reçoit le lift. */
 const BELLY = 18.8, CRADLE = 8; // du dessous de la poutre du lift à l'axe des rails ; du tube au berceau du Joint-D
-const TRESTLE = { x: 201, half: LENGTH.a / 2 + JA - TUBE_IN, leg: 'd', in: 0, foot: ['b', 2, 0], sleeve: 0 }; // `sleeve` : ici le téton des Joint-A descend à fond dans le Fundament, l'épaulement sur le bord // `in` : sur la photo, les tubes des jambes entrent presque jusqu'au boulon des Joint-A
+const TRESTLE = { x: 201, half: LENGTH.a / 2 + JA - TUBE_IN, leg: 'd', in: 0, foot: ['a', 2, 0], sleeve: ON_FOOT }; // `foot` : type de pied, plateforme, fente ; `in` : emmanchement des tubes des jambes
 {
   const span = LENGTH[TRESTLE.leg] + 2 * (JA - TRESTLE.in);
   /* Où le chevalet touche le lift : la barre du haut est à hauteur fixe au-dessus des pieds (les jambes ont une longueur),
@@ -620,6 +629,16 @@ const PATH = []; // { P, t, n } tous les STEP mm
   // Les boulons et les portées sont ceux des supports tels qu'ils sont montés (cotes du modèle), non ceux du premier relevé.
   stack(FITTED);
   SURVEYING = false;
+  dry();
+  for (const [name, k] of Object.entries(KNOTS)) {
+    const was = SURVEYED[name].P;
+    let near = 0, m = Infinity;
+    PATH.forEach((q, i) => { if (q.P.distanceTo(was) < PATH[near].P.distanceTo(was)) near = i; });
+    for (let i = Math.max(0, near - 40); i <= Math.min(PATH.length - 1, near + 40); i++) m = Math.min(m, PATH[i].P.distanceTo(k.pivot));
+    const [lo, hi] = SLACK_RANGE[k.slack];
+    SLACK[name] = Math.max(lo, Math.min(hi, k.slack === 'tube' ? (m - k.R) / Math.max(0.5, k.n.y) : m - k.R));
+    console.log(`jeu du support ${name.padEnd(10)} ${SLACK[name].toFixed(2)} mm (il faudrait ${(m - k.R).toFixed(2)})`);
+  }
   dry();
   const names = Object.keys(KNOTS);
   for (const name of names) {

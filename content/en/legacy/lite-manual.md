@@ -49,8 +49,8 @@ Hook the platforms in this order, starting from the left end of the unit, the on
 
 The feet and the Fundament come next. A [Fundament](part:legacy-fundament) is the socket a support stands in. Count the platforms from the left end of the unit, in the order you placed them.
 
-- Two [Feet-B](part:legacy-feet-b) leave the two sides of platform 3, the one after the Platform-C. Each carries a Fundament: they are the footings of the lift trestle.
-- One [Feet-A](part:legacy-feet-a) leaves platform 12 and another leaves platform 14, both towards the inside of the loop. Each carries a Fundament.
+- Two [Feet-A](part:legacy-feet-a), the short ones, leave the two sides of platform 3, the one after the Platform-C. Each carries a Fundament: they are the footings of the lift trestle.
+- One [Feet-B](part:legacy-feet-b), the long one, leaves platform 12 and another leaves platform 14, both towards the inside of the loop. Each carries a Fundament: they are the footings of the two braces.
 - Seven Fundament sit directly on platforms 6, 9, 12, 14, 16, 18 and 21.
 
 ::scene lite 3 | 3D view 3: the four feet and the eleven Fundament in place
@@ -65,7 +65,7 @@ The feet and the Fundament come next. A [Fundament](part:legacy-fundament) is th
 
 </details>
 
-The lift is carried by a trestle, a pair of legs made of supports. It is built on the two Fundament of the Feet-B of platform 3.
+The lift is carried by a trestle, a pair of legs made of supports. It is built on the two Fundament of the Feet-A of platform 3.
 
 On each Fundament, bolt two [Joint-A](part:legacy-joint-a) to make a hinge, then stand a Support-D in it, 96 mm long: it is the longest of the [supports](part:legacy-support-beams) in this kit. At the top of each leg, build a second Joint-A hinge. The two legs lean towards each other. Between their tops, slide in a Support-A, the shortest, on which you have threaded the [Joint-D](part:legacy-joint-d), the cradle that will hold the lift. Each pair of Joint-A is tightened with a bolt and a nut, see [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a).
 
@@ -98,8 +98,8 @@ Start with the two supports of the first lobe.
 
 The two supports in the middle are the only ones with a brace. They are built the same way.
 
-- **Platform 12**: a Support-A, a hinge, a second Support-A, a Track-C. The brace starts from the Fundament of the nearby Feet-A: a hinge, a Support-B, then a Joint-A bolted onto a [Joint-B](part:legacy-joint-b) clamped on the upper Support-A, see [Joint-A to Joint-B](/legacy/basics#joint-a-to-joint-b).
-- **Platform 14**: the same assembly, leaning more, with its brace on the Fundament of its own Feet-A.
+- **Platform 12**: a Support-A, a hinge, a second Support-A, a Track-C. The brace starts from the Fundament of the nearby Feet-B: a hinge, a Support-C, then a Joint-A bolted onto a [Joint-B](part:legacy-joint-b) clamped at the top of the upper Support-A, see [Joint-A to Joint-B](/legacy/basics#joint-a-to-joint-b).
+- **Platform 14**: the same post, leaning more. Its brace starts from the Fundament of its own Feet-B and is shorter: a Support-B, with the Joint-B clamped at the bottom of the upper Support-A.
 
 ::scene lite 9 | 3D view 9: the supports of platforms 12 and 14, each with its brace
 
