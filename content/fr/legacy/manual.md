@@ -285,7 +285,7 @@ Le [Track-Bridge](part:legacy-track-bridge) prend place au-dessus de la tête la
 
 Collez le garde-corps sur le tablier à la colle cyanoacrylate (super glue), qui n'est pas fournie. La dose par poteau est dans [Passerelles](/legacy/tips#passerelles).
 
-::scene legacy 34 sans | Une goutte de colle dans chaque logement, puis le garde-corps descend dans le tablier
+::assembly glue-brake | Une goutte dans chaque logement, puis le garde-corps descend d'un seul geste
 
 ### 11.2 Les consoles
 
@@ -299,7 +299,7 @@ Vissez les deux [consoles](part:legacy-catwalk-bracket) sur le côté du segment
 
 Posez la passerelle sur ses consoles et vissez-la par-dessous, avec deux vis M2x5 par console.
 
-::scene legacy 36 sans | La passerelle au-dessus de ses deux consoles
+::assembly walk-set | Les deux consoles vissées sur le côté du segment, puis la passerelle posée et vissée par-dessous
 
 ::gallery kit-legacy-kit 7,8 | La zone de freinage avec sa passerelle, le train arrêté dessus
 
@@ -334,6 +334,8 @@ Cette passerelle est une extension vendue à part, la [Catwalk for Lift-Hill](pa
 La passerelle a cinq sections, chacune avec son garde-corps, collé comme au chapitre 11. Au bas des trois sections du pied et de la pente, un logement reste vide. Sur les deux sections droites, le garde-corps dépasse en haut.
 
 ::scene legacy 41 sans | Les cinq sections de la passerelle le long du lift, garde-corps écartés. Croix : logement à laisser vide
+
+::assembly glue-lift | Une section droite : le premier logement, en bas, reste vide et sans colle
 
 ### 14.2 Les consoles
 

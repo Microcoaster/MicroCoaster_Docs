@@ -81,7 +81,7 @@ Les six premières lignes de l'index sont les pièces en métal. Les vis ont une
 
 Un ensemble de roues est le bloc qui porte les roues d'un véhicule. Il se monte quatre fois : un pour le châssis avant, un pour chaque wagon.
 
-![La liste « Items » et l'étape 1 : les deux moitiés d'un ensemble de roues avec ses roues et quatre goupilles, quatre fois](manual:legacy/44)
+::assembly train-wheels | La moitié basse, les six roues, la moitié haute, puis les quatre goupilles
 
 1. Posez la moitié basse à plat. Placez-y les six roues, trois de chaque côté : une grande et deux petites.
 2. Refermez avec la moitié haute.
@@ -106,7 +106,7 @@ Vissez les deux vis M2x5 de l'étape 2 à moitié seulement. Les vis M2x4 des é
 
 ### Étape 6 : l'attelage
 
-Le dessin de l'étape 6, ci-dessus, montre les quatre châssis vus du dessus, en ligne, le châssis avant à gauche.
+::assembly train-coupling | La tige du premier wagon, puis les deux rotules dans leurs clips. Le capot avant et les caisses se posent en dernier
 
 1. Entrez la tige du premier wagon, avec son roulement, dans le châssis avant. Les deux roulements à billes se retrouvent ainsi dans le châssis avant, qui pivote librement devant le train.
 2. Entrez la boule du deuxième wagon dans le clip du premier.
@@ -127,8 +127,6 @@ Le dessus du train se monte sans vis et sans colle. Les pièces s'emboîtent.
 5. Entrez la petite patte dans le capot avant, par le dessous.
 
 Pour plus de tenue, vous pouvez mettre de très petites gouttes de super glue sur certaines liaisons, avec parcimonie. Ne collez jamais une barre de maintien sur sa tour : elle doit continuer à s'ouvrir.
-
-![Étape 2 : le capot avant et les trois caisses de wagon se posent sur les quatre châssis](manual:lite/11)
 
 Pour finir, posez le capot avant sur le châssis avant et une caisse sur chaque châssis de wagon. Le train est terminé.
 

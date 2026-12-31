@@ -81,7 +81,7 @@ The first six lines of the index are the metal parts. The screws have a cylindri
 
 A wheel assembly is the block that carries the wheels of one vehicle. It is built four times: one for the front chassis, one for each coach.
 
-![The items list and step 1: the two halves of a wheel assembly with its wheels and four pins, four times](manual:legacy/44)
+::assembly train-wheels | The lower half, the six wheels, the upper half, then the four pins
 
 1. Lay the lower half flat. Put the six wheels in it, three on each side: one large and two small.
 2. Close it with the upper half.
@@ -106,7 +106,7 @@ Drive the two M2x5 screws of step 2 in half way only. The M2x4 screws of steps 3
 
 ### Step 6: the coupling
 
-The drawing of step 6, above, shows the four chassis seen from above, in a line, the front chassis on the left.
+::assembly train-coupling | The rod of the first coach, then the two balls in their clips. The front cover and the coach bodies go on last
 
 1. Push the rod of the first coach, with its bearing, into the front chassis. Both ball bearings now sit in the front chassis, which pivots freely ahead of the train.
 2. Push the ball of the second coach into the clip of the first.
@@ -127,8 +127,6 @@ The top of the train is built without screws and without glue. The parts snap to
 5. Push the small bracket into the front cover, from below.
 
 For more stability, you can put very small drops of super glue on certain connections, used sparingly. Never glue a lap bar to its tower: it must still open.
-
-![Step 2: the front cover and the three coach bodies go onto the four chassis](manual:lite/11)
 
 To finish, put the front cover onto the front chassis and one body onto each coach chassis. The train is complete.
 

@@ -508,7 +508,7 @@ function tagSprite(THREE, tag) {
 /* ---------- Les repères du montage : la colle et la croix ---------- */
 
 /** Le flacon de colle, la pointe en bas à l'origine, l'étiquette vers +z. Cotes en millimètres, 50 de haut. */
-function glueBottle(THREE) {
+export function glueBottle(THREE) {
   const plastic = new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.42 }), cap = new THREE.MeshStandardMaterial({ color: 0x2b2c30, roughness: 0.5 });
   const group = new THREE.Group(), add = (geometry, material) => { const mesh = new THREE.Mesh(geometry, material); mesh.castShadow = true; group.add(mesh); return mesh; };
   const turn = (points) => new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), 72);

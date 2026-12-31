@@ -285,7 +285,7 @@ The [Track-Bridge](part:legacy-track-bridge) goes above the head nearest to the 
 
 Glue the fence to the deck with super glue, which is not included. How much to put on each post is in [Catwalks](/legacy/tips#catwalks).
 
-::scene legacy 34 sans | A drop of glue in each slot, then the fence goes down into the deck
+::assembly glue-brake | A drop in each slot, then the fence goes down in one go
 
 ### 11.2 The brackets
 
@@ -299,7 +299,7 @@ Screw the two [brackets](part:legacy-catwalk-bracket) to the side of the brake-r
 
 Set the catwalk on its brackets and screw it from below, with two M2x5 screws for each bracket.
 
-::scene legacy 36 sans | The catwalk above its two brackets
+::assembly walk-set | The two brackets screwed to the side of the segment, then the catwalk set down and screwed from below
 
 ::gallery kit-legacy-kit 7,8 | The brake run with its catwalk, the train stopped on it
 
@@ -334,6 +334,8 @@ This catwalk is an expansion sold separately, the [Catwalk for Lift-Hill](part:l
 The catwalk has five sections, each with its fence, glued as in chapter 11. At the lower end of the three sections of the foot and the slope, one slot stays empty. On the two straight sections, the fence overhangs at the top.
 
 ::scene legacy 41 sans | The five sections of the catwalk along the lift, fences set apart. Cross: slot to leave empty
+
+::assembly glue-lift | A straight section: the first slot, at the lower end, stays empty and without glue
 
 ### 14.2 The brackets
 

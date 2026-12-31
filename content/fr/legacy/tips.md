@@ -36,6 +36,8 @@ Ces conseils complètent les manuels, présentés dans [Les manuels et le guide]
 
 Glissez une tige souple dans le creux des deux extrémités et collez-la. Un morceau de filament d'imprimante de 1,75 mm fonctionne. Une tige de cuivre de 2 mm est très stable.
 
+::assembly spine-join | Une goutte sur la tige, de chaque côté, et les deux bouts de spine se rejoignent. La spine est montrée transparente
+
 ## Chaîne
 
 **Ouvrir les maillons.** Utilisez un très petit tournevis plat. La pose de la chaîne, étape par étape, est dans [Monter et poser la chaîne](/legacy/chain).

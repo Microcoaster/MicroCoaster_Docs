@@ -36,6 +36,8 @@ These tips add to the manuals, presented in [The manuals and the guide](/start/m
 
 Slide a flexible rod into the hollow of both ends and glue it. A length of 1.75 mm printer filament works. A 2 mm copper rod is very stable.
 
+::assembly spine-join | A drop on the rod, on each side, and the two ends of spine meet. The spine is shown see-through
+
 ## Chain
 
 **Opening links.** Use a very small flat screwdriver. Fitting the chain, step by step, is in [Assembling and fitting the chain](/legacy/chain).
