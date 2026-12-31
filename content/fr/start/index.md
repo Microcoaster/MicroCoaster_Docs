@@ -80,7 +80,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **hélice à plat, la monter** : [5. Construire l'hélice à plat](/legacy/manual#5-construire-l-helice-a-plat), dans Manuel du Legacy Kit
 - **hélices** : [5.4 Hélices](/layout/physics#5-4-helices), dans La physique d'un coaster
 - **Immelmann** (glossaire) : [3. Construire l'Immelmann](/legacy/manual#3-construire-l-immelmann), dans Manuel du Legacy Kit
-- **index des pièces, Legacy Kit** : [Index des pièces](/legacy/manual#index-des-pieces), dans Manuel du Legacy Kit
+- **index des pièces, Legacy Kit** : [Index des pièces](/legacy/manual#16-index-des-pieces), dans Manuel du Legacy Kit
 - **index des pièces, Starter Kit** : [9. Index des pièces](/legacy/starter-manual#9-index-des-pieces), dans Manuel du Starter Kit
 - **inertie** (glossaire) : [Les forces](/layout/physics#les-forces), dans La physique d'un coaster
 - **inversion** (glossaire) : [La forme](/layout/looping#la-forme), dans Construire un looping
@@ -118,7 +118,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **outils** : [Les outils](/start/before-you-build#les-outils), dans Avant de monter
 - **passerelle** (glossaire) : [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage), dans Manuel du Legacy Kit
 - **passerelle de freinage** : [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage), dans Manuel du Legacy Kit
-- **passerelle du lift** : [Extension : la passerelle du lift](/legacy/manual#extension-la-passerelle-du-lift), dans Manuel du Legacy Kit
+- **passerelle du lift** : [14. Installer la passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift), dans Manuel du Legacy Kit
 - **pièces, index illustré** : [Les pièces de la Legacy Series](/legacy/parts)
 - **pied** (glossaire) : [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a), dans Les bases du système
 - **pignon** (glossaire) : [Poser la chaîne](/legacy/chain#poser-la-chaine), dans Monter et poser la chaîne

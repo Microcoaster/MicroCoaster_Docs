@@ -11,7 +11,7 @@ Chaque pièce ci-dessous ouvre une fiche avec ses images officielles, son rôle,
 
 Les prix sont en euros. Le stock change souvent.
 
-Pour compter vos pièces, servez-vous de l'[index des pièces](/legacy/manual#index-des-pieces) du manuel du Legacy Kit. Les mêmes pièces, chapitre par chapitre, sont sur la [fiche du Legacy Kit](/parts/kit-legacy-kit#steps).
+Pour compter vos pièces, servez-vous de l'[index des pièces](/legacy/manual#16-index-des-pieces) du manuel du Legacy Kit. Les mêmes pièces, chapitre par chapitre, sont sur la [fiche du Legacy Kit](/parts/kit-legacy-kit#steps).
 
 ## La structure
 

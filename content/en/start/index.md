@@ -94,7 +94,7 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **layout, how much track**: [How much track](/layout/design#how-much-track), in Designing a layout
 - **Legacy Kit manual**: [Legacy Kit manual](/legacy/manual)
 - **lift** (glossary): [How it works](/drive/lift-hill#how-it-works), in Lift hill
-- **lift catwalk**: [Extension: the lift catwalk](/legacy/manual#extension-the-lift-catwalk), in Legacy Kit manual
+- **lift catwalk**: [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation), in Legacy Kit manual
 - **lift segment** (glossary): [Parts](/drive/lift-hill#parts), in Lift hill
 - **lift unit** (glossary): [The lift unit](/legacy/basics#the-lift-unit), in System fundamentals
 - **lift, adding a segment**: [Adding a segment](/drive/lift-hill#adding-a-segment), in Lift hill
@@ -111,7 +111,7 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **manuals and guide**: [The four documents](/start/manuals#the-four-documents), in The manuals and the guide
 - **ordering a part**: [Ordering](/legacy/parts#ordering), in Legacy Series parts
 - **part names across the ranges**: [One part, three names](/legacy/parts#one-part-three-names), in Legacy Series parts
-- **parts index, Legacy Kit**: [Parts index](/legacy/manual#parts-index), in Legacy Kit manual
+- **parts index, Legacy Kit**: [Parts index](/legacy/manual#16-parts-index), in Legacy Kit manual
 - **parts index, Starter Kit**: [9. Components index](/legacy/starter-manual#9-components-index), in Starter Kit manual
 - **parts, illustrated index**: [Legacy Series parts](/legacy/parts)
 - **pin** (glossary): [Step 1: the four wheel assemblies](/legacy/train#step-1-the-four-wheel-assemblies), in The Legacy train

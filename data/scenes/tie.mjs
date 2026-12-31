@@ -3,7 +3,7 @@
    chaque bras. La voie court le long de x ; origine au milieu des deux rails. Cotes en millimètres.
    Usage : node data/scenes/tie.mjs   (réécrire deux fois donne le même fichier) */
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { replaceMesh } from './glb.mjs';
+import { replaceSolids } from './glb.mjs';
 
 const HALF = 1.35;                                   // demi-épaisseur, le long de la voie
 const SPINE = { y: -10.8, r: 2.0 };                  // la spine, dans la pince
@@ -45,26 +45,5 @@ const body = new T.ExtrudeGeometry(shape, { depth: 2 * HALF, bevelEnabled: false
 const strut = new T.CylinderGeometry(0.72, 0.72, 4, 10, 1, true).translate(0, -5.9, 0);
 const pins = [-1, 1].map((s) => new T.CylinderGeometry(PIN.r, PIN.r, 2 * PIN.half, 12).rotateZ(Math.PI / 2).translate(0, 0, s * RAIL));
 
-const P = [], N = [], I = [];
-const CREASE = 0.8; // cosinus : en dessous, l'arête reste vive
-for (const raw of [body, strut, ...pins]) {
-  const p = (raw.index ? raw.toNonIndexed() : raw).attributes.position, tris = [], around = new Map(), seen = new Map();
-  for (let i = 0; i < p.count; i += 3) {
-    const v = [0, 1, 2].map((k) => new T.Vector3().fromBufferAttribute(p, i + k));
-    const n = v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])); // sa longueur pèse la surface
-    if (n.length() < 1e-9) continue;
-    const face = { v, n, u: n.clone().normalize(), keys: v.map((q) => q.toArray().map((c) => (c + 0).toFixed(3)).join()) };
-    tris.push(face);
-    for (const key of face.keys) around.set(key, [...(around.get(key) || []), face]);
-  }
-  for (const face of tris) face.v.forEach((q, k) => {
-    const n = new T.Vector3();
-    for (const other of around.get(face.keys[k])) if (other.u.dot(face.u) > CREASE) n.add(other.n);
-    n.normalize();
-    const key = `${face.keys[k]} ${n.toArray().map((c) => c.toFixed(2)).join()}`;
-    if (!seen.has(key)) { seen.set(key, P.length); P.push(q.toArray()); N.push(n.toArray()); }
-    I.push(seen.get(key));
-  });
-}
-replaceMesh('tie', P, N, I);
-console.log(`tie : ${P.length} sommets, ${I.length / 3} triangles`);
+const { vertices, triangles } = replaceSolids('tie', [body, strut, ...pins]);
+console.log(`tie : ${vertices} sommets, ${triangles} triangles`);

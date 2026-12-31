@@ -17,7 +17,7 @@ The Legacy Series has three assembly manuals and one physics guide. This page sa
 | Starter Kit Lite manual | The Starter Kit Lite | [Starter Kit Lite manual](/legacy/lite-manual) |
 | Guide "Rollercoaster Physics and Kinematics" | The physics and the looping | [Coaster physics](/layout/physics), [The Legacy train](/legacy/train) and [Building a looping](/layout/looping) |
 
-The parts of each kit are counted in the index of its manual page: the [parts index](/legacy/manual#parts-index) of the Legacy Kit, the [components index](/legacy/starter-manual#9-components-index) of the Starter Kit and the [parts index](/legacy/lite-manual#9-parts-index) of the Starter Kit Lite.
+The parts of each kit are counted in the index of its manual page: the [parts index](/legacy/manual#16-parts-index) of the Legacy Kit, the [components index](/legacy/starter-manual#9-components-index) of the Starter Kit and the [parts index](/legacy/lite-manual#9-parts-index) of the Starter Kit Lite.
 
 The Legacy Plus Kit is the Legacy Kit with two expansions in the box: see [Legacy Series kits](/legacy/kits#legacy-plus-kit). For the Founders Edition and the Zephyr, see [Which generation do I have?](/start/generations).
 
@@ -42,7 +42,7 @@ In every case, read [Before you build](/start/before-you-build) first: time, spa
 3. [Assembling and fitting the chain](/legacy/chain): chapter 13.
 4. [The Legacy train](/legacy/train): chapter 15.
 5. [First run](/legacy/train#first-run), on the train page.
-6. [Extension: the lift catwalk](/legacy/manual#extension-the-lift-catwalk): chapter 14. The lift catwalk is an extension sold separately. It is not in the box of the Legacy Kit.
+6. [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation): chapter 14. The lift catwalk is an extension sold separately. It is not in the box of the Legacy Kit.
 
 ### Starter Kit
 

@@ -3,8 +3,13 @@
      pick(p)    les pièces posées à cette étape : noires sur cette vue, grises ensuite
      black(p)   d'autres pièces à montrer en noir
      only(p)    la vue ne montre que ces pièces
-     apart(p)   le décalage d'une pièce écartée de sa place, avec sa flèche (`arrows: false` : sans) ; `seat` : le point visé
-     screws     { at, reach, shift } : les vis proches de `at`, sorties de leur trou du côté qu'on voit
+     apart(p)   le décalage d'une pièce écartée de sa place, avec sa flèche (`arrows: false` : sans ; sur le
+                vecteur, `show` : longueur de la flèche, 0 pour n'en pas mettre ; `seat` : point de l'axe de la flèche) ; `seat` : le point visé
+     screws     { at, reach, shift } : les vis proches de `at`, sorties de leur trou du côté qu'on voit ;
+                ou { pull(p) } : le décalage de chaque vis de la pièce (null : à sa place)
+     hide(p)    la pièce, déjà posée, n'est pas montrée sur cette vue (la scène le note : `off`)
+     pointers   [{ from, to }] : des flèches posées telles quelles
+     under      la vue regarde par-dessous : ni table ni ombre
      from       la direction d'où l'on regarde. Les quatre directions des manuels : ISO, FACE, OTHER, WIDE
      near       le recul autour des pièces de l'étape (1 : au plus près) ; sans `near`, la vue cadre tout ce qui est posé
      unit       avec `near` : garder aussi le bloc du lift dans le cadre
@@ -44,11 +49,12 @@ export function number(PLATES, pieces, fixed) {
 }
 
 /** Les vues telles que assets/js/scene.js les lit. */
-export const plates = (PLATES) => PLATES.map(({ pick, from, near, at, half, unit, black, apart, seat, screws, only, ...rest }) => (only ? { ...rest, only: true } : rest));
+export const plates = (PLATES) => PLATES.map(({ pick, hide, from, near, at, half, unit, black, apart, seat, screws, only, pointers, tagUp, ...rest }) => ({ ...rest, ...(only ? { only: true } : {}), ...(pointers ? { pointers: pointers.map((a) => [a.from, a.to].map((P) => P.toArray().map(r2))) } : {}) }));
 
 /** Ce qu'une ligne de pièce ajoute au fichier de la scène. */
 export const marks = (piece) => ({
   ...(piece.on ? { on: piece.on } : {}),
+  ...(piece.off ? { off: piece.off } : {}),
   ...(piece.apart ? { apart: piece.apart } : {}),
   ...(piece.pull && piece.pull.list.some(Boolean) ? { pull: piece.pull } : {}),
 });
@@ -63,10 +69,11 @@ export function compose({ PLATES, pieces, unitBox, path, lift }) {
       const own = piece.plate === def.n || (def.only && def.only(piece)) || (def.black && def.black(piece));
       if (own && piece.plate !== def.n) (piece.on ||= []).push(def.n);
       const shift = own && def.apart && def.apart(piece);
-      if (shift) (piece.apart ||= {})[def.n] = [...shift.toArray(), ...(def.seat ? def.seat.toArray() : [])].map(r2);
+      if (shift) (piece.apart ||= {})[def.n] = [...shift.toArray(), ...(shift.seat || def.seat ? (shift.seat || def.seat).toArray() : []), ...(shift.show !== undefined ? [shift.show] : [])].map(r2);
     }
     // Les vis d'une jonction, sorties de leur trou du côté qu'on voit.
-    if (def.screws) for (const piece of pieces.filter((p) => /^screw/.test(p.model) && p.instances)) piece.pull = { n: def.n, list: piece.instances.map((m) => { const P = V().setFromMatrixPosition(m); return P.distanceTo(def.screws.at) < def.screws.reach && P.z < 0 ? [0, 0, -def.screws.shift] : null; }) };
+    if (def.screws && def.screws.pull) for (const piece of pieces) { const pull = piece.instances && def.screws.pull(piece); if (pull) piece.pull = { n: def.n, list: pull.map((v) => v && v.toArray().map(r2)) }; }
+    else if (def.screws) for (const piece of pieces.filter((p) => /^screw/.test(p.model) && p.instances)) piece.pull = { n: def.n, list: piece.instances.map((m) => { const P = V().setFromMatrixPosition(m); return P.distanceTo(def.screws.at) < def.screws.reach && P.z < 0 ? [0, 0, -def.screws.shift] : null; }) };
   }
   /* Le cadrage : la caméra regarde depuis la direction `from` et recule jusqu'à tenir tout ce que la vue montre. */
   {
@@ -80,6 +87,7 @@ export function compose({ PLATES, pieces, unitBox, path, lift }) {
       }
       const pts = def.near && !def.unit ? [] : [...unitBox];
       for (const piece of pieces) {
+        if (piece.off && piece.off.includes(def.n)) continue;
         if (def.only ? !def.only(piece) : def.near ? piece.plate !== def.n : piece.plate > def.n && !def.final) continue;
         for (const m of piece.instances || [piece.m]) { const P = V().setFromMatrixPosition(m); if (piece.apart && piece.apart[def.n]) P.add(V(...piece.apart[def.n].slice(0, 3))); if (piece.length) pts.push(V(0, piece.length, 0).applyMatrix4(m)); pts.push(P, P.clone().setY(P.y + 14), P.clone().setY(Math.max(0, P.y - 14))); }
       }
@@ -104,6 +112,6 @@ export function compose({ PLATES, pieces, unitBox, path, lift }) {
   // Le nom des têtes, écrit au-dessus d'elles : un Track-B et un Track-C se ressemblent de loin.
   for (const def of PLATES) {
     const heads = def.pick ? hubs.filter((p) => p.plate === def.n) : [];
-    if (heads.length) def.tags = heads.map((p) => ({ text: `Track-${p.model.slice(-1).toUpperCase()}`, at: pos(p).add(V(...(((p.apart || {})[def.n] || [0, 0, 0]).slice(0, 3)))).toArray().map(r2), shift: [0, 1.45] }));
+    if (heads.length) def.tags = heads.map((p) => ({ text: `Track-${p.model.slice(-1).toUpperCase()}`, at: pos(p).add(V(...(((p.apart || {})[def.n] || [0, 0, 0]).slice(0, 3)))).toArray().map(r2), shift: [0, def.tagUp || 1.45] }));
   }
 }

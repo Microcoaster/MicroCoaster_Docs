@@ -1,265 +1,374 @@
 ---
 title: Manuel du Legacy Kit
 nav: Manuel Legacy Kit
-description: Le montage du Legacy Kit chapitre par chapitre, avec les pièces de chaque chapitre, l'index complet et la passerelle du lift.
+description: Le montage complet du Legacy Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et la passerelle du lift.
 forum: legacy
 updated: 2026-12-31
+toc: 2
 ---
 
-Voici le montage complet du [Legacy Kit](part:kit-legacy-kit), dès 8 ans, chapitre par chapitre. Cliquez sur une image pour l'agrandir. Sur la plupart des dessins des chapitres 2 à 10, les pièces grises sont déjà montées et les pièces noires sont celles que vous ajoutez.
+Le montage du [Legacy Kit](part:kit-legacy-kit) (dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
 
-![Le circuit du Legacy Kit terminé et les quinze chapitres du manuel](manual:legacy/overview)
+::scene legacy 1 | Le circuit terminé
 
-La passerelle du lift, au chapitre 14, n'est pas dans la boîte. Elle vient après le montage, dans [Extension : la passerelle du lift](/legacy/manual#extension-la-passerelle-du-lift).
+[Télécharger le manuel d'origine (PDF, 27 Mo)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
 
 :::note Avant de commencer
-Comptez vos pièces avec l'[index des pièces](/legacy/manual#index-des-pieces) de cette page et lisez [Avant de monter](/start/before-you-build).
+Comptez vos pièces avec l'[index](/legacy/manual#16-index-des-pieces) et lisez [Avant de monter](/start/before-you-build).
 :::
 
 ## 1. Les bases
 
-Les liaisons entre les pièces, le bloc du lift et les longueurs de support sont les mêmes dans le Legacy Kit et le Starter Kit. Lisez [Les bases du système](/legacy/basics) avant de commencer : tous les chapitres suivants s'en servent.
+Boulonner deux joints, planter un support, accrocher deux plateformes : ces gestes sont les mêmes dans tous les kits. Ils sont montrés une fois pour toutes dans [Les bases du système](/legacy/basics).
 
-Prévoyez un accu 18650 pour [le bloc du lift](/legacy/basics#le-bloc-du-lift) : il n'est pas fourni. Ce kit utilise les cinq longueurs de [support](/legacy/basics#les-cinq-longueurs-de-supports), du Support-A au Support-E.
+Prévoyez un accu 18650 pour [le bloc du lift](/legacy/basics#le-bloc-du-lift) : il n'est pas fourni. Les lettres des vues, de A à E, sont les [longueurs de support](/legacy/basics#les-cinq-longueurs-de-supports).
 
 ## 2. Monter le lift
 
 ::video legacy-chapter-1
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 2.1 Première plateforme
 
-::kitstep 2
+Posez le bloc du lift devant vous et accrochez une Platform-B dans son anneau : le disque entre dans l'anneau.
 
-</details>
+::kitstep legacy 2 2
 
-Le montage part du bloc du lift. Il est fourni avec le kit. Le disque de la première plateforme descend dans l'anneau de l'embase de son boîtier. Le chapitre dresse ensuite les chevalets, les paires de jambes qui portent le lift, et visse les segments du lift dessus.
+::scene legacy 2 sans | Une Platform-B au-dessus de l'anneau du bloc du lift, avec une flèche
 
-![La première plateforme descendue dans l'anneau du bloc du lift](manual:legacy/10)
+### 2.2 Petit chevalet et pied du lift
 
-![Le segment bas du lift vissé au bloc du lift avec des vis M2x4, et le premier chevalet qui le porte, fait de deux Support-C et d'un Support-A](manual:legacy/11)
+Vissez le [Lift-Segment-A](part:legacy-lift-segment-a) au bloc. Accrochez la seconde Platform-B, ses deux pieds et leurs Fundament, puis dressez le chevalet : un Support-C par jambe.
 
-:::warning Sur le lift, ce sont les vis M2x4
-Le kit a deux longueurs de vis, M2x4 et M2x5. Les segments du lift se vissent avec les plus courtes, les M2x4. Les M2x5, plus longues, servent aux passerelles.
-:::
+::kitstep legacy 2 3
 
-![La base du grand chevalet, deux Platform-C avec quatre pieds, et un Fundament pressé sur le bout rond de chaque pied](manual:legacy/12)
+::scene legacy 3 sans | Le petit chevalet, ses jambes marquées C, et le premier segment du lift
 
-![Les supports sur cette base, avec deux Support-E pour jambes et un Joint-C enfoncé au sommet de chacun](manual:legacy/13)
+Le sommet se monte dans cet ordre : un coude de deux Joint-A, le Support-A, le [Joint-D](part:legacy-joint-d) enfilé dessus, puis le second coude. La gouttière du Joint-D regarde vers le haut, dans le sens du lift.
 
-Un support trop serré ou trop lâche dans son joint se règle : voir [Supports et joints](/legacy/tips#supports-et-joints).
+::scene legacy 4 sans | Le sommet du chevalet, pièces écartées : coude, Support-A, Joint-D, coude
 
-![Le haut du grand chevalet, fait de Support-A, de Support-B et de Support-D](manual:legacy/14)
+Chaque jonction du lift se visse avec quatre vis M2x4, deux de chaque côté. Les M2x5, plus longues, servent aux passerelles.
 
-![Les segments du lift et la crête en place, et trois Track-B et Track-C sur le chevalet](manual:legacy/15)
+::scene legacy 5 sans | Deux vis M2x4 devant leurs trous, entre le Lift-Segment-A et le bloc du lift
+
+### 2.3 Base du grand chevalet
+
+Deux Platform-C, quatre pieds et leurs Fundament. La [Platform-E](part:legacy-platform-e) se glisse dans le côté de la ligne : le corkscrew partira de là.
+
+::kitstep legacy 2 6
+
+::scene legacy 6 sans | Deux Platform-C, quatre pieds, un Fundament au-dessus de son pied
+
+### 2.4 Bas du grand chevalet
+
+Les deux jambes sont des Support-E. Les jambes de force s'y serrent avec des [Joint-B](part:legacy-joint-b). Enfoncez un [Joint-C](part:legacy-joint-c) en haut de chaque jambe.
+
+::kitstep legacy 2 7
+
+::scene legacy 7 sans | Le bas du grand chevalet, un Joint-C au-dessus d'une jambe
+
+### 2.5 Haut du grand chevalet
+
+Prolongez chaque jambe d'un Support-D, d'un Joint-C et d'un Support-B. Le sommet est le même que celui du petit chevalet, avec son Joint-D.
+
+::kitstep legacy 2 8
+
+::scene legacy 8 sans | Le haut du grand chevalet, marqué A, B et D
+
+### 2.6 Le lift
+
+Vissez les deux [Lift-Segment-B](part:legacy-lift-segment-b), les deux [Lift-Segment-C](part:legacy-lift-segment-c), puis le [Lift-Segment-E](part:legacy-lift-top), qui ferme le haut. Posez les trois premières têtes de voie sur le grand chevalet.
+
+::kitstep legacy 2 9
+
+::scene legacy 9 sans | Le lift entier posé sur ses deux chevalets, et trois têtes de voie
 
 ## 3. Construire l'Immelmann
 
 ::video legacy-chapter-2
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+L'Immelmann est la première figure après la descente du lift. La vidéo couvre les chapitres 3 à 7.
 
-::kitstep 3
+### 3.1 La base
 
-</details>
+Cinq plateformes prolongent la ligne du lift. Le [Feet-D](part:legacy-feet-d), le plus long, part de la première ; un Fundament se pose sur chacun des quatre pieds.
 
-L'Immelmann est la première figure après la descente du lift. Ce chapitre prolonge la base, dresse les supports de la figure et pose ses embases, les Track-B et Track-C qui porteront la spine. La vidéo couvre les chapitres 3 à 7.
+::kitstep legacy 3 10
 
-![La base de l'Immelmann, cinq plateformes en ligne et quatre pieds, chacun avec son Fundament](manual:legacy/16)
+::scene legacy 10 sans | Cinq plateformes et quatre pieds, l'un au-dessus de sa fente
 
-![Les supports de l'Immelmann, marqués de A à D, deux Fundament pressés dans des plateformes, et un Track-C posé sur un Support-A](manual:legacy/17)
+### 3.2 Les supports
 
-![Trois autres Track-B et Track-C en tête des supports](manual:legacy/18)
+Le plus grand support est à l'extrémité de la ligne, sur trois jambes. Deux Fundament se posent directement sur les plateformes ; l'un d'eux porte un Support-A et un [Track-C](part:legacy-track-c).
 
-![La même structure vue depuis l'autre côté](manual:legacy/19)
+::kitstep legacy 3 11
+
+::scene legacy 11 sans | Les supports de l'Immelmann, marqués de A à D
+
+### 3.3 Les têtes
+
+Deux [Track-B](part:legacy-track-b) sur les joints, un Track-C au bout du Support-A penché.
+
+::kitstep legacy 3 12
+
+::scene legacy 12 sans | Trois têtes de voie sur les supports de l'Immelmann
+
+Vérifiez l'ensemble depuis l'autre côté.
+
+::scene legacy 13 sans | La même structure vue de l'autre côté
 
 ## 4. Construire le corkscrew
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 4.1 La base
 
-::kitstep 4
+Six plateformes partent de la Platform-E posée au chapitre 2 et serpentent vers vous. Deux Feet-C s'y glissent, de part et d'autre.
 
-</details>
+::kitstep legacy 4 14
 
-Le corkscrew est l'inversion qui suit l'Immelmann. Sa base serpente à la suite de la base déjà posée. La plupart de ses supports partent d'un Fundament pressé dans une plateforme, et non d'un pied. Ce chapitre ne pose aucune embase : celles du corkscrew se posent au chapitre 5.
+::scene legacy 14 sans | Six plateformes en S et deux pieds
 
-![La base du corkscrew, six plateformes et deux pieds avec leur Fundament](manual:legacy/20)
+### 4.2 Les supports
 
-![Les supports du corkscrew, marqués de A à D, dont quatre sur un Fundament pressé dans une plateforme](manual:legacy/21)
+Quatre Fundament se posent sur les plateformes, un Support-A dans chacun. Les [Joint-E](part:legacy-joint-e) tiennent les jambes de force en équerre. Les têtes viendront au chapitre suivant.
+
+::kitstep legacy 4 15
+
+::scene legacy 15 sans | Les supports du corkscrew, marqués de A à D
 
 ## 5. Construire l'hélice à plat
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 5.1 L'anneau
 
-::kitstep 5
+Une Platform-B, douze Platform-A, une [Platform-D](part:legacy-platform-d) et une Platform-E forment un anneau presque fermé. Quatre Feet-A pointent vers l'extérieur.
 
-</details>
+::kitstep legacy 5 16
 
-L'hélice à plat est un tour complet de voie près de la table. Sa base est un anneau de plateformes. Une fois ses supports debout, le chapitre pose d'un coup les embases de l'hélice et celles du corkscrew.
+::scene legacy 16 sans | L'anneau de plateformes et ses quatre pieds
 
-![L'anneau de plateformes sous l'hélice, avec ses pieds et ses Fundament](manual:legacy/22)
+### 5.2 Supports et têtes
 
-![Les supports de l'hélice, marqués A et B, et neuf Track-B et Track-C sur l'hélice et sur les supports du corkscrew](manual:legacy/23)
+Quatre Support-B penchés portent l'hélice, plus un Support-C droit, tenu par une jambe de force en Support-B. Un Support-A soutient la jambe restée libre du corkscrew. Posez ensuite les neuf têtes, celles de l'hélice et celles du corkscrew.
+
+::kitstep legacy 5 17
+
+::scene legacy 17 sans | Les supports de l'hélice, marqués de A à C, et neuf têtes de voie
 
 ## 6. Construire la zone de freinage
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 6.1 La base
 
-::kitstep 6
+Trois Platform-A en courbe, puis trois Platform-B. Un Feet-C et quatre Feet-A, chacun avec son Fundament.
 
-</details>
+::kitstep legacy 6 18
 
-La zone de freinage est la ligne droite où le [segment de freinage](part:legacy-brake-run-segment) ralentit le train. Ce chapitre pose sa base, dresse ses supports et pose le segment dessus.
+::scene legacy 18 sans | Six plateformes et cinq pieds pour la zone de freinage
 
-![La base de la zone de freinage, trois Platform-B et trois Platform-A, avec cinq pieds et leur Fundament](manual:legacy/24)
+Vue de dessous, chaque anneau doit entourer entièrement le disque de la plateforme suivante.
 
-![La même ligne de plateformes vue par-dessous, avec une flèche à chaque jonction où l'anneau d'une plateforme reçoit le disque de la suivante](manual:legacy/25)
+::scene legacy 19 sans | La même ligne vue de dessous, une flèche à chaque jonction
 
-![Les supports de la zone de freinage, marqués de A à D, et un Fundament de plus pressé dans une plateforme](manual:legacy/26)
+### 6.2 Les supports
 
-![Le segment de freinage posé sur ses supports, et un Track-B sur le support qui le précède](manual:legacy/27)
+Deux paires de jambes face à face porteront le segment de freinage. Un support seul, un Support-D avec sa jambe de force, les précède.
+
+::kitstep legacy 6 20
+
+::scene legacy 20 sans | Les supports de la zone de freinage, marqués de A à D
+
+### 6.3 Le segment de freinage
+
+Emboîtez le [segment de freinage](part:legacy-brake-run-segment) sur les quatre joints, puis le Track-B sur le support qui le précède.
+
+::kitstep legacy 6 21
+
+::scene legacy 21 sans | Le segment de freinage sur ses supports, un Track-B au-dessus du sien
 
 ## 7. Construire la courbe finale
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 7.1 Plateformes et supports
 
-::kitstep 7
+Six Platform-A et une Platform-B rejoignent le bloc du lift et ferment la base. Trois Fundament s'y posent, avec un Support-A dans chacun.
 
-</details>
+::kitstep legacy 7 22
 
-La courbe finale ramène la voie de la zone de freinage au bloc du lift et ferme le circuit. Elle est basse : ses supports sont tous des Support-A.
+::scene legacy 22 sans | Les plateformes de la courbe finale et trois Support-A
 
-![Les plateformes de la courbe finale, avec un Support-A sur chacun des trois Fundament](manual:legacy/28)
+### 7.2 Les têtes
 
-![Un Track-C et deux Track-B posés sur les supports de la courbe finale](manual:legacy/29)
+Un Track-C côté bloc, deux Track-B dans la courbe. La structure est alors complète.
 
-La structure est maintenant debout. Les chapitres suivants posent la voie dessus : d'abord la spine (chapitres 8 et 9), puis les traverses qui se clipsent sur la spine (chapitre 10), puis les deux rails (chapitre 12).
+::kitstep legacy 7 23
+
+::scene legacy 23 sans | Un Track-C au-dessus de son support et deux Track-B en place
 
 ## 8. Raccorder la spine de la voie
 
 ::video legacy-chapter-3
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+La spine est le tube noir du milieu de la voie. La vidéo couvre les chapitres 8 à 10 et 12.
 
-::kitstep 8
+### 8.1 Du lift à la fin de l'Immelmann
 
-</details>
+Posez la spine de tête en tête et bloquez-la sur chacune avec un [clip de spine](part:legacy-spine-clip).
 
-La spine est le tube noir qui passe au milieu de la voie. Elle commence en haut du lift. Un [clip de spine](part:legacy-spine-clip) la tient sur chaque Track-B et chaque Track-C. La vidéo couvre les chapitres 8 à 10 et 12.
+::kitstep legacy 8 24
 
-![La spine, du haut du lift jusqu'à la fin de l'Immelmann, tenue par huit clips de spine](manual:legacy/30)
+::scene legacy 24 sans | La spine de l'Immelmann, un clip devant chacune des huit têtes
 
-![La spine dans le corkscrew et l'hélice à plat, tenue par neuf clips de spine](manual:legacy/31)
+Elle commence dans le trou du Lift-Segment-E, en haut du lift.
 
-Une spine qui garde sa forme enroulée pousse les clips hors des supports. Ce que font les propriétaires dans ce cas est dans [Spine](/legacy/tips#spine).
+::scene legacy 25 sans | La spine engagée dans le haut du lift
+
+### 8.2 Corkscrew et hélice
+
+Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les clips, voyez [Spine](/legacy/tips#spine).
+
+::kitstep legacy 8 26
+
+::scene legacy 26 sans | La spine du corkscrew et de l'hélice, avec neuf clips
 
 ## 9. Ajuster la spine
 
-La spine ne passe pas dans la zone de freinage. Coupez la spine au début de la zone de freinage. Le morceau coupé sert ensuite à la courbe finale. Les trois clips de spine de ce chapitre sont comptés au chapitre 8.
+### 9.1 Couper à la zone de freinage
 
-![Couper la spine avec une lame (1), engager les bouts dans les deux extrémités de la zone de freinage (2, 3) et dans le bloc du lift (4)](manual:legacy/32)
+La spine ne traverse pas la zone de freinage. Coupez-la avec une lame au début du segment et engagez-y le bout. Coupée trop court, elle ne se rallonge qu'avec un [raccord collé](/legacy/tips#raccorder-deux-longueurs-de-spine).
 
-![La spine sur la courbe finale, de la zone de freinage au bloc du lift, avec trois clips de spine](manual:legacy/33)
+::scene legacy 27 sans | La spine à l'entrée du segment de freinage
 
-:::warning Si la spine est coupée trop court
-Une spine coupée trop court ne se rallonge qu'avec un raccord collé. Voir [Raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine).
-:::
+Le morceau coupé repart de l'autre bout du segment.
+
+::scene legacy 28 sans | La spine à la sortie du segment de freinage
+
+### 9.2 La courbe finale
+
+Posez la spine sur les trois dernières têtes, avec leurs clips.
+
+::kitstep legacy 8 30
+
+::scene legacy 30 sans | La spine de la courbe finale et ses trois clips
+
+Elle finit dans la bague du bloc du lift.
+
+::scene legacy 29 sans | La spine engagée dans la bague du bloc du lift
 
 ## 10. Monter la voie
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 10.1 Traverses de l'Immelmann
 
-::kitstep 10
+Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'un après l'autre, en partant du haut du lift. Il y en a environ 285 en tout.
 
-</details>
+::kitstep legacy 10 31
 
-Les traverses, les pièces [Track-A](part:legacy-track-a), se clipsent sur la spine, l'une après l'autre, tout le long du circuit.
+::scene legacy 31 sans | Les traverses de la descente et de l'Immelmann
 
-![Les traverses sur la première descente et l'Immelmann](manual:legacy/34)
+### 10.2 Traverses du corkscrew et de l'hélice
 
-![Les traverses sur le corkscrew et l'hélice à plat](manual:legacy/35)
+L'inclinaison de la voie se joue ici : voyez [Rails](/legacy/tips#rails).
 
-Une pièce spéciale, le [Track-Bridge](part:legacy-track-bridge), se pose sur la spine de la courbe finale, au-dessus de l'embase la plus proche du bloc du lift. Les rails partiront de lui et s'y termineront.
+::kitstep legacy 10 32
 
-![Les traverses de la courbe finale, et le Track-Bridge posé sur la spine au-dessus de l'embase la plus proche du bloc du lift](manual:legacy/36)
+::scene legacy 32 sans | Les traverses du corkscrew et de l'hélice
 
-L'inclinaison de la voie se joue à la pose des traverses. Le conseil de l'équipe est dans [Rails](/legacy/tips#rails).
+### 10.3 Traverses de la courbe finale
+
+Le [Track-Bridge](part:legacy-track-bridge) prend place au-dessus de la tête la plus proche du bloc du lift : les rails commenceront et finiront là.
+
+::kitstep legacy 10 33
+
+::scene legacy 33 sans | Les traverses de la courbe finale, et le Track-Bridge au-dessus de sa place
 
 ## 11. Installer la passerelle de freinage
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 11.1 Le garde-corps
 
-::kitstep 11
+Collez le garde-corps sur le tablier à la colle cyanoacrylate (super glue), qui n'est pas fournie. La dose par poteau est dans [Passerelles](/legacy/tips#passerelles).
 
-</details>
+::scene legacy 34 sans | Le garde-corps au-dessus du tablier de la passerelle
 
-La passerelle de freinage est dans la boîte : un tablier et un garde-corps. Collez d'abord le garde-corps sur le tablier. Vissez ensuite les consoles au segment de freinage, puis la passerelle sur les consoles. Chaque console prend quatre vis M2x5 : deux vers le segment et deux vers la passerelle.
+### 11.2 Les consoles
 
-![Le garde-corps collé sur la passerelle, une console vissée au segment de freinage, puis la passerelle posée sur ses deux consoles, avec des vis M2x5](manual:legacy/37)
+Vissez les deux [consoles](part:legacy-catwalk-bracket) sur le côté du segment de freinage, avec deux vis M2x5 chacune. Les quatre autres vis servent à l'étape 11.3.
 
-Le garde-corps se colle à la colle cyanoacrylate (super glue). La colle n'est pas dans la boîte. La quantité à mettre sur chaque poteau est dans [Passerelles](/legacy/tips#passerelles).
+::kitstep legacy 11 35
+
+::scene legacy 35 sans | Une console et ses deux vis M2x5
+
+### 11.3 La passerelle
+
+Posez la passerelle sur ses consoles et vissez-la par-dessous, avec deux vis M2x5 par console.
+
+::scene legacy 36 sans | La passerelle au-dessus de ses deux consoles
 
 ::gallery kit-legacy-kit 7,8 | La zone de freinage avec sa passerelle, le train arrêté dessus
 
 ## 12. Installer les rails
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+### 12.1 Les deux rails
 
-::kitstep 12
+Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rail en entier avant l'autre.
 
-</details>
+::kitstep legacy 12 37
 
-Chaque rail s'enfonce dans les extrémités des traverses, un côté après l'autre. Les deux rails partent du Track-Bridge, font le tour du circuit et y reviennent. Ils s'y coupent à la longueur avec une lame.
+::scene legacy 37 sans | Les deux rails posés sur tout le circuit
 
-![Les rails partent du Track-Bridge, avant le bloc du lift](manual:legacy/38)
+Partez du Track-Bridge, revenez-y, et coupez là le rail à la longueur avec une lame. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
-![Les deux rails posés, et coupés à la longueur avec une lame au Track-Bridge](manual:legacy/39)
-
-Enfoncer les rails demande de vraiment forcer. Les gestes qui aident sont dans [Rails](/legacy/tips#rails).
+::scene legacy 38 sans | Les rails sur le Track-Bridge, de près
 
 ## 13. Monter et installer la chaîne
 
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
+L'ordre des maillons et la pose, étape par étape, sont sur la page [Monter et poser la chaîne](/legacy/chain). Le nombre de maillons est exact : la chaîne n'a pas de tendeur, et un maillon de trop ou de moins la bloque ou la fait patiner.
 
-::kitstep 13
+::kitstep legacy 13
 
-</details>
+::scene legacy 39 sans | La chaîne dans le lift, entre les deux rails
 
-L'ordre des maillons et la pose de la chaîne, étape par étape, sont sur la page [Monter et poser la chaîne](/legacy/chain). Le nombre de maillons de la grille est exact : la chaîne n'a pas de tendeur, et un maillon de trop ou de moins la bloque ou la fait patiner.
+## 14. Installer la passerelle du lift
+
+Cette passerelle est une extension vendue à part, la [Catwalk for Lift-Hill](part:legacy-lift-catwalk), décrite dans [Extensions](/legacy/expansions#passerelle-du-lift). Sans elle, le circuit est complet : passez au chapitre 15.
+
+### 14.1 Les garde-corps
+
+La passerelle a cinq sections, chacune avec son garde-corps, collé comme au chapitre 11. Au bas des trois sections du pied et de la pente, un logement reste vide. Sur les deux sections droites, le garde-corps dépasse en haut.
+
+::scene legacy 41 sans | Les cinq sections de la passerelle le long du lift, garde-corps écartés
+
+### 14.2 Les consoles
+
+Chaque console se visse sur le côté du lift avec deux vis M2x5. Les quatorze autres vis servent à l'étape 14.3.
+
+::kitstep legacy 14 42
+
+::scene legacy 42 sans | Une console et ses deux vis M2x5, sur le côté du lift
+
+### 14.3 Les sections
+
+Vissez les sections sur les consoles, par-dessous, avec deux vis M2x5 par console.
+
+::scene legacy 43 sans | Une section de passerelle vissée par-dessous sur sa console
+
+### 14.4 Les liens
+
+Un [lien](part:legacy-catwalk-link) réunit deux sections voisines, avec deux vis M2x4. Il y en a deux sortes qui se ressemblent : un pour le sommet, trois pour le reste de la passerelle.
+
+::kitstep legacy 14 44
+
+::scene legacy 44 sans | Un lien de passerelle et ses deux vis M2x4
+
+::gallery legacy-lift-catwalk 1,3 | La passerelle montée au sommet du lift, et la passerelle entière du Legacy Kit, longue de deux segments de lift
 
 ## 15. Monter les roues du train
 
 Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/train#premier-tour).
 
-Une fois que ce circuit fonctionne, chaque pièce peut être réutilisée pour un circuit de votre création. Voir [Concevoir un circuit](/layout/design) et les [extensions](/legacy/expansions).
+::scene legacy 40 sans | Le train sur la pente du lift
 
-## Index des pièces
+Une fois que ce circuit fonctionne, chaque pièce peut servir à un circuit de votre création. Voir [Concevoir un circuit](/layout/design) et les [extensions](/legacy/expansions).
 
-Toutes les pièces du montage, avec leur quantité et les chapitres qui s'en servent. L'index est additionné à partir des grilles des chapitres ci-dessus.
+## 16. Index des pièces
+
+Chaque pièce du montage, avec sa quantité et les chapitres qui s'en servent. Les extensions sont comptées à part.
 
 ::kitindex legacy
 
-Ce total additionne toutes les pièces des chapitres de montage : structure, voie, spine, rails, maillons de chaîne, visserie et pièces du train. Les extensions sont comptées à part.
-
 Le bloc du lift, le tablier et le garde-corps de la passerelle de freinage, et les boulons et écrous des joints sont dans la boîte mais ne figurent pas dans l'index. L'accu 18650 et la colle cyanoacrylate (super glue) ne sont pas dans la boîte.
-
-## Extension : la passerelle du lift
-
-La passerelle du lift n'est pas dans la boîte du Legacy Kit. C'est une extension vendue à part, la [Catwalk for Lift-Hill](part:legacy-lift-catwalk), décrite dans [Extensions](/legacy/expansions#passerelle-du-lift). Le circuit est complet sans elle, et ses pièces ne sont pas dans l'index ci-dessus.
-
-### 14. Installer la passerelle du lift
-
-<details class="pfold" open><summary>Pièces de ce chapitre</summary>
-
-::kitstep 14
-
-</details>
-
-La passerelle est faite de cinq sections, chacune avec son garde-corps. Les garde-corps se collent comme au chapitre 11. Une croix rouge marque un logement qui ne reçoit pas de poteau. Un point d'exclamation signale le bout d'un garde-corps qui dépasse de sa section.
-
-![Les garde-corps collés sur les deux sections courbes du sommet (1, 2) et sur les deux sections droites (3, 4), puis sur la section courbe du pied, et la place de chaque section le long du lift](manual:legacy/42)
-
-Chaque console se visse sur le côté du lift avec deux vis M2x5. La passerelle se visse ensuite sur les consoles par-dessous, avec deux vis M2x5 par console. Les liens de passerelle réunissent les sections, avec deux vis M2x4 chacun. Les liens sont de deux sortes qui se ressemblent : l'un va au sommet, les autres le long de la passerelle. Comparez-les au dessin ci-dessous avant de visser.
-
-![Les deux sortes de lien de passerelle ; une console vissée au lift avec des vis M2x5 (5), la passerelle vissée sur les consoles par-dessous (6, 7), et un lien de passerelle vissé avec des vis M2x4 (8)](manual:legacy/43)
-
-::gallery legacy-lift-catwalk 1,3 | La passerelle montée au sommet du lift, et la passerelle entière du Legacy Kit, longue de deux segments de lift

@@ -66,7 +66,7 @@ La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas
 
 ::video legacy-unboxing
 
-Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Chaque pièce avec sa quantité : [index des pièces](/legacy/manual#index-des-pieces). Le montage : [Manuel du Legacy Kit](/legacy/manual), après [Les bases du système](/legacy/basics).
+Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Chaque pièce avec sa quantité : [index des pièces](/legacy/manual#16-index-des-pieces). Le montage : [Manuel du Legacy Kit](/legacy/manual), après [Les bases du système](/legacy/basics).
 
 ### Legacy Plus Kit
 

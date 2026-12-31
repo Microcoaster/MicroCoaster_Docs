@@ -1,265 +1,374 @@
 ---
 title: Legacy Kit manual
 nav: Legacy Kit manual
-description: The Legacy Kit build chapter by chapter, with the parts of each chapter, the full parts index and the lift catwalk extension.
+description: The full Legacy Kit build in 3D, step by step, with the parts of each step, the full index and the lift catwalk.
 forum: legacy
 updated: 2026-12-31
+toc: 2
 ---
 
-This is the complete build of the [Legacy Kit](part:kit-legacy-kit), age 8+, chapter by chapter. Click an image to enlarge it. On most drawings of chapters 2 to 10, the grey parts are already built and the black parts are the ones you add.
+The build of the [Legacy Kit](part:kit-legacy-kit) (age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
 
-![The finished Legacy Kit layout and the fifteen chapters of the manual](manual:legacy/overview)
+::scene legacy 1 | The finished layout
 
-The lift catwalk, in chapter 14, is not in the box. It comes after the build, in [Extension: the lift catwalk](/legacy/manual#extension-the-lift-catwalk).
+[Download the original manual (PDF, 27 MB)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
 
 :::note Before you start
-Count your parts against the [parts index](/legacy/manual#parts-index) of this page and read [Before you build](/start/before-you-build).
+Count your parts against the [index](/legacy/manual#16-parts-index) and read [Before you build](/start/before-you-build).
 :::
 
 ## 1. Fundamentals
 
-The connections between parts, the lift unit and the support lengths are the same in the Legacy Kit and the Starter Kit. Read [System fundamentals](/legacy/basics) before you start: every later chapter relies on it.
+Bolting two joints, fitting a support, hooking two platforms: these moves are the same in every kit. They are shown once and for all in [System fundamentals](/legacy/basics).
 
-Have an 18650 cell ready for [the lift unit](/legacy/basics#the-lift-unit): it is not included. This kit uses all five [support lengths](/legacy/basics#the-five-support-lengths), from Support-A to Support-E.
+Have an 18650 cell ready for [the lift unit](/legacy/basics#the-lift-unit): it is not included. The letters in the views, from A to E, are the [support lengths](/legacy/basics#the-five-support-lengths).
 
 ## 2. Lift assembly
 
 ::video legacy-chapter-1
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 2.1 First platform
 
-::kitstep 2
+Put the lift unit in front of you and hook a Platform-B into its ring: the disc goes into the ring.
 
-</details>
+::kitstep legacy 2 2
 
-The build starts at the lift unit. It comes with the kit. The disc of the first platform goes down into the ring at the base of its housing. The chapter then raises the trestles, the pairs of legs that carry the lift, and screws the lift segments on top.
+::scene legacy 2 sans | A Platform-B above the ring of the lift unit, with an arrow
 
-![The first platform lowered into the ring of the lift unit](manual:legacy/10)
+### 2.2 Small trestle and foot of the lift
 
-![The lower lift segment screwed to the lift unit with M2x4 fasteners, and the first trestle that carries it, made of two Support-C and one Support-A](manual:legacy/11)
+Screw the [Lift-Segment-A](part:legacy-lift-segment-a) to the unit. Hook on the second Platform-B, its two feet and their Fundament, then raise the trestle: one Support-C for each leg.
 
-:::warning Use the M2x4 fasteners on the lift
-The kit has two lengths of fastener, M2x4 and M2x5. The lift segments are screwed with the shorter M2x4. The longer M2x5 are for the catwalks.
-:::
+::kitstep legacy 2 3
 
-![The base of the tall trestle, two Platform-C with four feet, and a Fundament pressed onto the round end of each foot](manual:legacy/12)
+::scene legacy 3 sans | The small trestle, its legs marked C, and the first lift segment
 
-![The supports on this base, with two Support-E as legs and a Joint-C pushed into the top of each](manual:legacy/13)
+The top goes together in this order: an elbow of two Joint-A, the Support-A, the [Joint-D](part:legacy-joint-d) slid onto it, then the second elbow. The channel of the Joint-D faces up, in line with the lift.
 
-A support that is too tight or too loose in its joint can be adjusted: see [Supports and joints](/legacy/tips#supports-and-joints).
+::scene legacy 4 sans | The top of the trestle, taken apart: elbow, Support-A, Joint-D, elbow
 
-![The top of the tall trestle, built with Support-A, Support-B and Support-D](manual:legacy/14)
+Each joint of the lift is screwed with four M2x4 screws, two on each side. The M2x5, which are longer, are for the catwalks.
 
-![The lift segments and the crest in place, and three Track-B and Track-C on the trestle](manual:legacy/15)
+::scene legacy 5 sans | Two M2x4 screws in front of their holes, between the Lift-Segment-A and the lift unit
+
+### 2.3 Base of the tall trestle
+
+Two Platform-C, four feet and their Fundament. The [Platform-E](part:legacy-platform-e) slides into the side of the line: the corkscrew will start there.
+
+::kitstep legacy 2 6
+
+::scene legacy 6 sans | Two Platform-C, four feet, a Fundament above its foot
+
+### 2.4 Lower half of the tall trestle
+
+The two legs are Support-E. The braces clamp onto them with [Joint-B](part:legacy-joint-b). Push a [Joint-C](part:legacy-joint-c) into the top of each leg.
+
+::kitstep legacy 2 7
+
+::scene legacy 7 sans | The lower half of the tall trestle, a Joint-C above one leg
+
+### 2.5 Upper half of the tall trestle
+
+Extend each leg with a Support-D, a Joint-C and a Support-B. The top is the same as on the small trestle, with its Joint-D.
+
+::kitstep legacy 2 8
+
+::scene legacy 8 sans | The upper half of the tall trestle, marked A, B and D
+
+### 2.6 The lift
+
+Screw on the two [Lift-Segment-B](part:legacy-lift-segment-b), the two [Lift-Segment-C](part:legacy-lift-segment-c), then the [Lift-Segment-E](part:legacy-lift-top), which closes the top. Fit the first three track heads on the tall trestle.
+
+::kitstep legacy 2 9
+
+::scene legacy 9 sans | The whole lift resting on its two trestles, and three track heads
 
 ## 3. Immelmann construction
 
 ::video legacy-chapter-2
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+The Immelmann is the first element after the drop of the lift. The video covers chapters 3 to 7.
 
-::kitstep 3
+### 3.1 The base
 
-</details>
+Five platforms carry on the line of the lift. The [Feet-D](part:legacy-feet-d), the longest, leaves from the first one; a Fundament goes on each of the four feet.
 
-The Immelmann is the first element after the drop of the lift. This chapter extends the base, raises the supports of the element and sets its mounts, the Track-B and Track-C that will carry the spine. The video covers chapters 3 to 7.
+::kitstep legacy 3 10
 
-![The base of the Immelmann, five platforms in a line and four feet, each with its Fundament](manual:legacy/16)
+::scene legacy 10 sans | Five platforms and four feet, one above its slot
 
-![The supports of the Immelmann, lettered A to D, two Fundament pressed into platforms, and one Track-C set on a Support-A](manual:legacy/17)
+### 3.2 The supports
 
-![Three more Track-B and Track-C on top of the supports](manual:legacy/18)
+The tallest support is at the end of the line, on three legs. Two Fundament go straight onto the platforms; one of them carries a Support-A and a [Track-C](part:legacy-track-c).
 
-![The same structure seen from the other side](manual:legacy/19)
+::kitstep legacy 3 11
+
+::scene legacy 11 sans | The supports of the Immelmann, marked A to D
+
+### 3.3 The heads
+
+Two [Track-B](part:legacy-track-b) on the joints, a Track-C on the end of the leaning Support-A.
+
+::kitstep legacy 3 12
+
+::scene legacy 12 sans | Three track heads on the supports of the Immelmann
+
+Check the whole from the other side.
+
+::scene legacy 13 sans | The same structure seen from the other side
 
 ## 4. Corkscrew inversion construction
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 4.1 The base
 
-::kitstep 4
+Six platforms start from the Platform-E fitted in chapter 2 and wind towards you. Two Feet-C slide into them, one on each side.
 
-</details>
+::kitstep legacy 4 14
 
-The corkscrew is the inversion that follows the Immelmann. Its base winds on from the base already laid. Most of its supports stand on a Fundament pressed into a platform, not on a foot. This chapter sets no mount: chapter 5 sets those of the corkscrew.
+::scene legacy 14 sans | Six platforms in an S and two feet
 
-![The base of the corkscrew, six platforms and two feet with their Fundament](manual:legacy/20)
+### 4.2 The supports
 
-![The supports of the corkscrew, lettered A to D, four of them on a Fundament pressed into a platform](manual:legacy/21)
+Four Fundament go on the platforms, with a Support-A in each. The [Joint-E](part:legacy-joint-e) hold the braces at a right angle. The heads come in the next chapter.
+
+::kitstep legacy 4 15
+
+::scene legacy 15 sans | The supports of the corkscrew, marked A to D
 
 ## 5. Flat helix construction
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 5.1 The ring
 
-::kitstep 5
+One Platform-B, twelve Platform-A, a [Platform-D](part:legacy-platform-d) and a Platform-E make up the ring. Four Feet-A point outwards.
 
-</details>
+::kitstep legacy 5 16
 
-The flat helix is a full turn of track close to the table. Its base is a ring of platforms. Once its supports stand, the chapter sets the mounts of the helix and those of the corkscrew in one go.
+::scene legacy 16 sans | The ring of platforms and its four feet
 
-![The ring of platforms under the helix, with its feet and Fundament](manual:legacy/22)
+### 5.2 Supports and heads
 
-![The supports of the helix, lettered A and B, and nine Track-B and Track-C on the helix and on the supports of the corkscrew](manual:legacy/23)
+Four leaning Support-B carry the helix, plus an upright Support-C held by a Support-B brace. A Support-A holds the leg of the corkscrew that was left free. Then fit the nine heads, those of the helix and those of the corkscrew.
+
+::kitstep legacy 5 17
+
+::scene legacy 17 sans | The supports of the helix, marked A to C, and nine track heads
 
 ## 6. Brake run construction
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 6.1 The base
 
-::kitstep 6
+Three Platform-A in a curve, then three Platform-B. One Feet-C and four Feet-A, each with its Fundament.
 
-</details>
+::kitstep legacy 6 18
 
-The brake run is the straight stretch where the [brake-run segment](part:legacy-brake-run-segment) slows the train. This chapter lays its base, raises its supports and sets the segment on them.
+::scene legacy 18 sans | Six platforms and five feet for the brake run
 
-![The base of the brake run, three Platform-B and three Platform-A, with five feet and their Fundament](manual:legacy/24)
+Seen from below, each ring must go all the way round the disc of the next platform.
 
-![The same line of platforms seen from below, with an arrow at each junction where the ring of one platform takes the disc of the next](manual:legacy/25)
+::scene legacy 19 sans | The same line seen from below, with an arrow at each joint
 
-![The supports of the brake run, lettered A to D, and one more Fundament pressed into a platform](manual:legacy/26)
+### 6.2 The supports
 
-![The brake-run segment set on its supports, and a Track-B on the support before it](manual:legacy/27)
+Two pairs of legs facing each other will carry the brake-run segment. A single support, a Support-D with its brace, comes before them.
+
+::kitstep legacy 6 20
+
+::scene legacy 20 sans | The supports of the brake run, marked A to D
+
+### 6.3 The brake-run segment
+
+Fit the [brake-run segment](part:legacy-brake-run-segment) onto the four joints, then the Track-B onto the support before it.
+
+::kitstep legacy 6 21
+
+::scene legacy 21 sans | The brake-run segment on its supports, a Track-B above its own
 
 ## 7. Final curve construction
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 7.1 Platforms and supports
 
-::kitstep 7
+Six Platform-A and one Platform-B reach the lift unit and close the base. Three Fundament go on them, with a Support-A in each.
 
-</details>
+::kitstep legacy 7 22
 
-The final curve brings the track from the brake run back to the lift unit and closes the layout. It is low: its supports are all Support-A.
+::scene legacy 22 sans | The platforms of the final curve and three Support-A
 
-![The platforms of the final curve, with a Support-A on each of three Fundament](manual:legacy/28)
+### 7.2 The heads
 
-![One Track-C and two Track-B set on the supports of the final curve](manual:legacy/29)
+A Track-C on the unit side, two Track-B in the curve. The structure is then complete.
 
-The structure is now standing. The next chapters lay the track on it: first the spine (chapters 8 and 9), then the crossties that clip onto the spine (chapter 10), then the two rails (chapter 12).
+::kitstep legacy 7 23
+
+::scene legacy 23 sans | A Track-C above its support and two Track-B in place
 
 ## 8. Track spine connection
 
 ::video legacy-chapter-3
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+The spine is the black tube in the middle of the track. The video covers chapters 8 to 10 and 12.
 
-::kitstep 8
+### 8.1 From the lift to the end of the Immelmann
 
-</details>
+Lay the spine from head to head and lock it on each one with a [spine clip](part:legacy-spine-clip).
 
-The spine is the black tube that runs through the middle of the track. It starts at the top of the lift. A [spine clip](part:legacy-spine-clip) holds it on each Track-B and Track-C. The video covers chapters 8 to 10 and 12.
+::kitstep legacy 8 24
 
-![The spine from the top of the lift through the Immelmann, held by eight spine clips](manual:legacy/30)
+::scene legacy 24 sans | The spine of the Immelmann, a clip in front of each of the eight heads
 
-![The spine through the corkscrew and the flat helix, held by nine spine clips](manual:legacy/31)
+It starts in the hole of the Lift-Segment-E, at the top of the lift.
 
-A spine that keeps its coiled shape pushes the clips off the supports. What owners do about it is in [Spine](/legacy/tips#spine).
+::scene legacy 25 sans | The spine pushed into the top of the lift
+
+### 8.2 Corkscrew and helix
+
+Carry on with nine clips. If the spine keeps its coiled shape and pushes the clips off, see [Spine](/legacy/tips#spine).
+
+::kitstep legacy 8 26
+
+::scene legacy 26 sans | The spine of the corkscrew and the helix, with nine clips
 
 ## 9. Track spine adjustment
 
-The spine does not pass through the brake run. Cut the spine at the beginning of the brake run. The piece cut off then runs along the final curve. The three spine clips of this chapter are counted in chapter 8.
+### 9.1 Cut at the brake run
 
-![Cut the spine with a blade (1), fit the ends into both ends of the brake run (2, 3) and into the lift unit (4)](manual:legacy/32)
+The spine does not run through the brake run. Cut it with a blade at the beginning of the segment and push the end in. Cut too short, it can only be extended with a [glued joint](/legacy/tips#joining-two-lengths-of-spine).
 
-![The spine on the final curve, from the brake run to the lift unit, with three spine clips](manual:legacy/33)
+::scene legacy 27 sans | The spine at the entry of the brake-run segment
 
-:::warning If the spine is cut too short
-A spine cut too short can only be extended with a glued joint. See [Joining two lengths of spine](/legacy/tips#joining-two-lengths-of-spine).
-:::
+The piece you cut off starts again from the other end of the segment.
+
+::scene legacy 28 sans | The spine at the exit of the brake-run segment
+
+### 9.2 The final curve
+
+Lay the spine over the last three heads, with their clips.
+
+::kitstep legacy 8 30
+
+::scene legacy 30 sans | The spine of the final curve and its three clips
+
+It ends in the collar of the lift unit.
+
+::scene legacy 29 sans | The spine pushed into the collar of the lift unit
 
 ## 10. Track assembly
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 10.1 Crossties of the Immelmann
 
-::kitstep 10
+Clip the [Track-A](part:legacy-track-a) onto the spine, one after the other, starting from the top of the lift. There are about 285 in all.
 
-</details>
+::kitstep legacy 10 31
 
-The crossties, the [Track-A](part:legacy-track-a) parts, clip onto the spine, one after the other, all along the layout.
+::scene legacy 31 sans | The crossties of the drop and the Immelmann
 
-![Crossties on the first drop and the Immelmann](manual:legacy/34)
+### 10.2 Crossties of the corkscrew and the helix
 
-![Crossties on the corkscrew and the flat helix](manual:legacy/35)
+The banking of the track is decided here: see [Rails](/legacy/tips#rails).
 
-One special piece, the [Track-Bridge](part:legacy-track-bridge), goes on the spine of the final curve, above the mount nearest to the lift unit. The rails will start from it and end at it.
+::kitstep legacy 10 32
 
-![The crossties of the final curve, and the Track-Bridge set on the spine above the mount nearest to the lift unit](manual:legacy/36)
+::scene legacy 32 sans | The crossties of the corkscrew and the helix
 
-The banking of the track is decided when the crossties go on. The advice of the team is in [Rails](/legacy/tips#rails).
+### 10.3 Crossties of the final curve
+
+The [Track-Bridge](part:legacy-track-bridge) goes above the head nearest to the lift unit: the rails will start and end there.
+
+::kitstep legacy 10 33
+
+::scene legacy 33 sans | The crossties of the final curve, and the Track-Bridge above its place
 
 ## 11. Brake run catwalk installation
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 11.1 The fence
 
-::kitstep 11
+Glue the fence to the deck with super glue, which is not included. How much to put on each post is in [Catwalks](/legacy/tips#catwalks).
 
-</details>
+::scene legacy 34 sans | The fence above the deck of the catwalk
 
-The brake run catwalk is in the box: one deck and one fence. Glue the fence to the deck first. Then screw the brackets to the brake-run segment, and the catwalk onto the brackets. Each bracket takes four M2x5 fasteners: two into the segment and two into the catwalk.
+### 11.2 The brackets
 
-![The fence glued to the catwalk, a bracket screwed to the brake-run segment, then the catwalk set on its two brackets, with M2x5 fasteners](manual:legacy/37)
+Screw the two [brackets](part:legacy-catwalk-bracket) to the side of the brake-run segment, with two M2x5 screws each. The other four screws are for step 11.3.
 
-The fence is glued with super glue. The glue is not in the box. How much to put on each post is in [Catwalks](/legacy/tips#catwalks).
+::kitstep legacy 11 35
+
+::scene legacy 35 sans | A bracket and its two M2x5 screws
+
+### 11.3 The catwalk
+
+Set the catwalk on its brackets and screw it from below, with two M2x5 screws for each bracket.
+
+::scene legacy 36 sans | The catwalk above its two brackets
 
 ::gallery kit-legacy-kit 7,8 | The brake run with its catwalk, the train stopped on it
 
 ## 12. Rail installation
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+### 12.1 The two rails
 
-::kitstep 12
+Press each rail into the ends of the crossties, all the way round. Fit one rail completely before the other.
 
-</details>
+::kitstep legacy 12 37
 
-Each rail is pressed into the ends of the crossties, one side after the other. Both rails start at the Track-Bridge, go round the layout and come back to it, where they are cut to length with a blade.
+::scene legacy 37 sans | The two rails fitted on the whole layout
 
-![The rails start at the Track-Bridge, before the lift unit](manual:legacy/38)
+Start at the Track-Bridge, come back to it, and cut the rail to length there with a blade. More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
-![Both rails laid, and cut to length with a blade at the Track-Bridge](manual:legacy/39)
-
-Pressing the rails in takes real force. The moves that help are in [Rails](/legacy/tips#rails).
+::scene legacy 38 sans | The rails on the Track-Bridge, close up
 
 ## 13. Chain assembly & installation
 
-<details class="pfold" open><summary>Parts for this chapter</summary>
+The order of the links and the fitting, step by step, are on the page [Assembling and fitting the chain](/legacy/chain). The number of links is exact: the chain has no tensioner, and one link too many or too few makes it jam or slip.
 
-::kitstep 13
+::kitstep legacy 13
 
-</details>
+::scene legacy 39 sans | The chain in the lift, between the two rails
 
-The order of the links and the fitting of the chain, step by step, are on the page [Assembling and fitting the chain](/legacy/chain). The number of links in the grid is exact: the chain has no tensioner, and one link too many or too few makes it jam or slip.
+## 14. Lift hill catwalk installation
+
+This catwalk is an expansion sold separately, the [Catwalk for Lift-Hill](part:legacy-lift-catwalk), described in [Expansions](/legacy/expansions#catwalk-for-the-lift-hill). The layout is complete without it: go on to chapter 15.
+
+### 14.1 The fences
+
+The catwalk has five sections, each with its fence, glued as in chapter 11. At the lower end of the three sections of the foot and the slope, one slot stays empty. On the two straight sections, the fence overhangs at the top.
+
+::scene legacy 41 sans | The five sections of the catwalk along the lift, fences set apart
+
+### 14.2 The brackets
+
+Each bracket is screwed to the side of the lift with two M2x5 screws. The other fourteen screws are for step 14.3.
+
+::kitstep legacy 14 42
+
+::scene legacy 42 sans | A bracket and its two M2x5 screws, on the side of the lift
+
+### 14.3 The sections
+
+Screw the sections onto the brackets, from below, with two M2x5 screws for each bracket.
+
+::scene legacy 43 sans | A catwalk section screwed onto its bracket from below
+
+### 14.4 The links
+
+A [link](part:legacy-catwalk-link) joins two neighbouring sections, with two M2x4 screws. There are two kinds that look alike: one for the top, three for the rest of the catwalk.
+
+::kitstep legacy 14 44
+
+::scene legacy 44 sans | A catwalk link and its two M2x4 screws
+
+::gallery legacy-lift-catwalk 1,3 | The catwalk fitted at the top of the lift, and the whole catwalk of the Legacy Kit, two lift segments long
 
 ## 15. Wheel assembly guide
 
 The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/train#first-run).
 
-Once this layout runs, every part can be reused for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
+::scene legacy 40 sans | The train on the slope of the lift
 
-## Parts index
+Once this layout runs, every part can be used for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
 
-Every part of the build, with its quantity and the chapters that use it. The index is added up from the grids of the chapters above.
+## 16. Parts index
+
+Every part of the build, with its quantity and the chapters that use it. Extensions are counted apart.
 
 ::kitindex legacy
 
-This count adds every part of the build chapters: structure, track, spine, rails, chain links, fasteners and the parts of the train. Extensions are counted apart.
-
 The lift unit, the deck and the fence of the brake run catwalk, and the bolts and nuts of the joints are in the box but are not listed in the index. The 18650 cell and the super glue are not in the box.
-
-## Extension: the lift catwalk
-
-The lift catwalk is not in the box of the Legacy Kit. It is an extension sold separately, the [Catwalk for Lift-Hill](part:legacy-lift-catwalk), described in [Expansions](/legacy/expansions#catwalk-for-the-lift-hill). The layout is complete without it, and its parts are not in the index above.
-
-### 14. Lift hill catwalk installation
-
-<details class="pfold" open><summary>Parts for this chapter</summary>
-
-::kitstep 14
-
-</details>
-
-The catwalk comes in five sections, each with its fence. The fences are glued as in chapter 11. A red cross marks a slot that takes no post. An exclamation mark shows the end of a fence that overhangs its section.
-
-![The fences glued to the two curved sections of the top (1, 2) and to the two straight sections (3, 4), then to the curved section of the foot, and the place of each section along the lift](manual:legacy/42)
-
-Each bracket is screwed to the side of the lift with two M2x5 fasteners. The catwalk is then screwed onto the brackets from below, with two M2x5 fasteners for each bracket. The catwalk links join the sections, with two M2x4 fasteners each. The links come in two kinds that look alike: one goes at the top, the others along the catwalk. Compare them with the drawing below before you screw.
-
-![The two kinds of catwalk link; a bracket screwed to the lift with M2x5 fasteners (5), the catwalk screwed onto the brackets from below (6, 7), and a catwalk link screwed with M2x4 fasteners (8)](manual:legacy/43)
-
-::gallery legacy-lift-catwalk 1,3 | The catwalk fitted at the top of the lift, and the whole catwalk of the Legacy Kit, two lift segments long

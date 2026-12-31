@@ -11,7 +11,7 @@ Each part below opens a sheet with its official images, its role, its price and 
 
 Prices are in euros. Stock comes and goes.
 
-To count your parts, use the [parts index](/legacy/manual#parts-index) of the Legacy Kit manual. The same parts, chapter by chapter, are on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps).
+To count your parts, use the [parts index](/legacy/manual#16-parts-index) of the Legacy Kit manual. The same parts, chapter by chapter, are on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps).
 
 ## The structure
 

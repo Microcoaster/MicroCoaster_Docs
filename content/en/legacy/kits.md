@@ -66,7 +66,7 @@ The brake run catwalk is in the box. The catwalk of the lift hill is not in the 
 
 ::video legacy-unboxing
 
-Parts chapter by chapter: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Every part with its quantity: [parts index](/legacy/manual#parts-index). Assembly: [Legacy Kit manual](/legacy/manual), after [System fundamentals](/legacy/basics).
+Parts chapter by chapter: [Legacy Kit sheet](/parts/kit-legacy-kit#steps). Every part with its quantity: [parts index](/legacy/manual#16-parts-index). Assembly: [Legacy Kit manual](/legacy/manual), after [System fundamentals](/legacy/basics).
 
 ### Legacy Plus Kit
 
