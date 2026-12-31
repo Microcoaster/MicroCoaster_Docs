@@ -22,7 +22,7 @@ export const pos = (p) => V().setFromMatrixPosition(p.m);
 export const dirY = (p) => V(0, 1, 0).transformDirection(p.m);
 
 /** Le décalage d'un clip de spine : dans l'axe de la tête qui le porte. */
-export const clipOff = (pieces, by = 24) => {
+export const clipOff = (pieces, by = 30) => {
   const hubs = pieces.filter((p) => /^hub-/.test(p.model));
   return (p) => {
     if (!p.m || p.tag !== 'mounts') return null;

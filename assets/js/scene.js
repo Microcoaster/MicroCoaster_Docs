@@ -393,6 +393,24 @@ function arrow(THREE, from, to, thick) {
   return group;
 }
 
+/** La flèche d'une pièce sortie de sa place : elle part du bord de la pièce, jamais par-dessus, et finit là où ce bord
+    doit entrer. `axis` : un point de l'axe, sinon le milieu de la pièce. `reach` : la part du trajet montrée. */
+function guide(THREE, object, away, thick, axis, reach = 0.8) {
+  const d = away.clone().negate().normalize(), v = new THREE.Vector3(), box = new THREE.Box3();
+  let lead = -Infinity;
+  object.updateMatrixWorld(true);
+  object.traverse((node) => {
+    if (!node.isMesh) return;
+    const at = node.geometry.attributes.position;
+    for (let i = 0; i < at.count; i++) { v.fromBufferAttribute(at, i).applyMatrix4(node.matrixWorld); box.expandByPoint(v); lead = Math.max(lead, v.dot(d)); }
+  });
+  const from = axis ? axis.clone() : box.getCenter(new THREE.Vector3());
+  from.addScaledVector(d, lead - from.dot(d) + thick * 1.5);
+  const made = arrow(THREE, from, from.clone().addScaledVector(d, away.length() * reach), thick);
+  made.userData.along = d;
+  return made;
+}
+
 /** Le nom d'une pièce, écrit à côté d'elle. Même encre que les lettres des supports, en plus petit. */
 function tagSprite(THREE, tag) {
   const font = '700 62px "Instrument Sans", "Segoe UI", Arial, sans-serif';
@@ -478,6 +496,7 @@ export async function view(canvas, options) {
     return checkPaint.get(color);
   };
   const letters = [];
+  const pointers = [];
   const made = {};
   // La demi-hauteur de la vue, en millimètres : les flèches gardent la même épaisseur d'une vue à l'autre.
   const lens = Math.tan(((plate.fov || 30) * Math.PI) / 360);
@@ -521,7 +540,15 @@ export async function view(canvas, options) {
             if (pull) {
               const seat = at.clone();
               at.add(new THREE.Vector3(...pull));
-              if (!pulled.has(line.pull)) world.add(arrow(THREE, at.clone().lerp(seat, 0.15), seat.clone().lerp(at, 0.2), half * 0.011));
+              if (!pulled.has(line.pull)) {
+                // La vis mesure 4 mm sous la tête : la flèche va de sa pointe au trou, marqué d'un disque sombre.
+                const d = seat.clone().sub(at).normalize();
+                world.add(arrow(THREE, at.clone().addScaledVector(d, 4.6), seat.clone().addScaledVector(d, -0.3), half * 0.011));
+                const hole = new THREE.Mesh(new THREE.CircleGeometry(1.15, 24), new THREE.MeshBasicMaterial({ color: 0x17181b }));
+                hole.position.copy(seat).addScaledVector(d, -0.08);
+                hole.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.clone().negate());
+                world.add(hole);
+              }
             }
             const m = new THREE.Matrix4().compose(at, new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, 1, 1));
             mesh.setMatrixAt(i, m.multiply(local));
@@ -548,9 +575,13 @@ export async function view(canvas, options) {
       const shift = line.apart && line.apart[plate.n];
       if (shift) {
         const away = new THREE.Vector3(...shift.slice(0, 3));
-        const seat = shift.length > 3 ? new THREE.Vector3(...shift.slice(3)) : object.position.clone();
+        const seat = shift.length > 3 ? new THREE.Vector3(...shift.slice(3)) : null;
         object.position.add(away);
-        if (plate.arrows !== false) world.add(arrow(THREE, seat.clone().addScaledVector(away, 0.8), seat.clone().addScaledVector(away, 0.12), half * 0.0055));
+        if (plate.arrows !== false) {
+          const pointer = guide(THREE, object, away, half * 0.0065, seat);
+          pointers.push(pointer);
+          world.add(pointer);
+        }
       }
     }
     object.traverse((node) => {
@@ -628,6 +659,8 @@ export async function view(canvas, options) {
     // Les lettres gardent la même taille à l'écran, quelle que soit la largeur de la vue.
     const size = ((plate.letter || 0.026) * lens) / 0.268 * (renderer.domElement.width / renderer.getPixelRatio() < 500 ? 1 : 0.8); // plus grandes sur un téléphone, sinon comme sur les images
     for (const sprite of letters) sprite.scale.set(size * (sprite.userData.wide || 1), size, 1);
+    // Une flèche vue dans son axe n'est qu'un point : elle s'efface tant qu'on ne la voit pas de côté.
+    for (const p of pointers) p.visible = Math.abs(eye.subVectors(camera.position, controls.target).normalize().dot(p.userData.along)) < 0.88;
     renderer.render(scene, camera);
   };
   const ask = () => {

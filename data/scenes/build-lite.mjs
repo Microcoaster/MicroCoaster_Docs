@@ -875,7 +875,7 @@ const PLATES = [
   { step: 3, pick: tags('sup:centre', 'sup:waist'), from: WIDE, near: 1.3 },
   { step: 3, pick: tags('sup:right1', 'sup:right2', 'sup:right3'), from: WIDE, near: 1.3 },
   // 4. La spine
-  { step: 4, pick: tags('mounts', 'spine'), from: WIDE, near: 1.02, apart: clipOff(pieces) },
+  { step: 4, pick: tags('mounts', 'spine'), from: WIDE, near: 1.14, apart: clipOff(pieces) },
   { step: 4, black: tags('mounts', 'spine'), from: [-0.8, 0.6, -0.8], at: pos(waist), half: 24 },
   // 5. Les traverses
   { step: 5, pick: tags('ties'), from: FACE, at: V(225, 85, -100), half: 105 },
