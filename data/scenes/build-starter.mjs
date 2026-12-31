@@ -972,7 +972,7 @@ if (MAIN) {
     { step: 5, pick: on(31), from: WIDE, near: 1.12, apart: (p) => p === bridge && V(0, 34, 0) },
     // 6. Les rails : la structure en noir, les rails clairs
     { step: 6, pick: on(32), colour: true, from: WIDE },
-    { step: 6, colour: true, from: [-0.7, 0.75, -0.75], at: pos(bridge), half: 27, signs: [{ icon: 'blade', at: V(10, 1.2, -9).applyMatrix4(bridge.m), size: 0.75, lean: [0.1, 1, 0.1], turn: -1 }] },
+    { step: 6, colour: true, from: [-0.7, 0.75, -0.75], at: pos(bridge), half: 27 },
     // 7. La chaîne, 8. le train
     { step: 7, pick: on(34), colour: true, from: [-1, 0.75, 0.42], at: B.LIFTPATH[Math.round(B.LIFTPATH.length - 1 - 70 / STEP)].P.clone(), half: 62 },
     { final: true, from: [-0.62, 0.62, -0.8], at: crest, half: 56 },

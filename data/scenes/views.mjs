@@ -9,7 +9,7 @@
                 ou { pull(p) } : le décalage de chaque vis de la pièce (null : à sa place)
      hide(p)    la pièce, déjà posée, n'est pas montrée sur cette vue (la scène le note : `off`)
      pointers   [{ from, to }] : des flèches posées telles quelles
-     signs      [{ icon, at, size, lean, turn, shift }] : la colle (glue, drop), la lame (blade), et les signes (cross, mind, ring)
+     signs      [{ icon, at, size, lean }] : le flacon de colle (glue), sa goutte (drop), un logement à laisser vide (cross)
      words      [{ text, at, shift, size }] : un mot court à côté d'une pièce, par exemple la taille d'une vis
      under      la vue regarde par-dessous : ni table ni ombre
      from       la direction d'où l'on regarde. Les quatre directions des manuels : ISO, FACE, OTHER, WIDE

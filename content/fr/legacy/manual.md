@@ -235,7 +235,7 @@ Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les 
 
 La spine ne traverse pas la zone de freinage. Coupez-la avec une lame au début du segment et engagez-y le bout. Coupée trop court, elle ne se rallonge qu'avec un [raccord collé](/legacy/tips#raccorder-deux-longueurs-de-spine).
 
-::scene legacy 27 sans | La lame coupe la spine à la longueur, et le bout s'engage dans le segment de freinage
+::scene legacy 27 sans | Le bout coupé de la spine s'engage dans l'entrée du segment de freinage
 
 Le morceau coupé repart de l'autre bout du segment.
 
@@ -315,7 +315,7 @@ Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rai
 
 Partez du Track-Bridge, revenez-y, et coupez là le rail à la longueur avec une lame. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
-::scene legacy 38 sans | La lame coupe le rail sur le Track-Bridge
+::scene legacy 38 sans | Les rails sur le Track-Bridge, de près
 
 ## 13. Monter et installer la chaîne
 
@@ -333,7 +333,7 @@ Cette passerelle est une extension vendue à part, la [Catwalk for Lift-Hill](pa
 
 La passerelle a cinq sections, chacune avec son garde-corps, collé comme au chapitre 11. Au bas des trois sections du pied et de la pente, un logement reste vide. Sur les deux sections droites, le garde-corps dépasse en haut.
 
-::scene legacy 41 sans | Les cinq sections de la passerelle le long du lift, garde-corps écartés. Croix : logement à laisser vide. Cercle : le garde-corps dépasse
+::scene legacy 41 sans | Les cinq sections de la passerelle le long du lift, garde-corps écartés. Croix : logement à laisser vide
 
 ### 14.2 Les consoles
 

@@ -237,7 +237,7 @@ Press each rail into the ends of the crossties, all the way round. Fit one rail 
 
 Start at the Track-Bridge, come back to it, and cut the rail to length there with a blade. More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
-::scene starter 29 sans | The blade cuts the rail on the Track-Bridge
+::scene starter 29 sans | The rails on the Track-Bridge, close up
 
 ## 7. Chain assembly & installation
 

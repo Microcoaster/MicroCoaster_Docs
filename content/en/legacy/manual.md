@@ -235,7 +235,7 @@ Carry on with nine clips. If the spine keeps its coiled shape and pushes the cli
 
 The spine does not run through the brake run. Cut it with a blade at the beginning of the segment and push the end in. Cut too short, it can only be extended with a [glued joint](/legacy/tips#joining-two-lengths-of-spine).
 
-::scene legacy 27 sans | The blade cuts the spine to length, and the end goes into the brake-run segment
+::scene legacy 27 sans | The cut end of the spine goes into the entry of the brake-run segment
 
 The piece you cut off starts again from the other end of the segment.
 
@@ -315,7 +315,7 @@ Press each rail into the ends of the crossties, all the way round. Fit one rail 
 
 Start at the Track-Bridge, come back to it, and cut the rail to length there with a blade. More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
-::scene legacy 38 sans | The blade cuts the rail on the Track-Bridge
+::scene legacy 38 sans | The rails on the Track-Bridge, close up
 
 ## 13. Chain assembly & installation
 
@@ -333,7 +333,7 @@ This catwalk is an expansion sold separately, the [Catwalk for Lift-Hill](part:l
 
 The catwalk has five sections, each with its fence, glued as in chapter 11. At the lower end of the three sections of the foot and the slope, one slot stays empty. On the two straight sections, the fence overhangs at the top.
 
-::scene legacy 41 sans | The five sections of the catwalk along the lift, fences set apart. Cross: slot to leave empty. Circle: the fence overhangs
+::scene legacy 41 sans | The five sections of the catwalk along the lift, fences set apart. Cross: slot to leave empty
 
 ### 14.2 The brackets
 

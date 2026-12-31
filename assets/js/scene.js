@@ -505,7 +505,7 @@ function tagSprite(THREE, tag) {
   return sprite;
 }
 
-/* ---------- Les repères du montage : la colle, la lame et les signes ---------- */
+/* ---------- Les repères du montage : la colle et la croix ---------- */
 
 /** Le flacon de colle, la pointe en bas à l'origine, l'étiquette vers +z. Cotes en millimètres, 50 de haut. */
 function glueBottle(THREE) {
@@ -546,33 +546,8 @@ function glueDrop(THREE) {
   return new THREE.Mesh(new THREE.LatheGeometry(points, 40), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.12, emissive: 0x9fa6b4, emissiveIntensity: 0.35 }));
 }
 
-/** Une lame de rasoir à dos, le milieu du tranchant à l'origine, la face vers +z : 39 sur 19 millimètres. */
-function razorBlade(THREE) {
-  const steel = new THREE.MeshStandardMaterial({ color: 0xd2d5db, roughness: 0.34, metalness: 0.2 }), back = new THREE.MeshStandardMaterial({ color: 0x8d9199, roughness: 0.4, metalness: 0.35 }), ground = new THREE.MeshStandardMaterial({ color: 0xf6f7f9, roughness: 0.2, metalness: 0.2 });
-  const group = new THREE.Group(), add = (geometry, material, z) => { const mesh = new THREE.Mesh(geometry, material); mesh.position.z = z; mesh.castShadow = true; group.add(mesh); };
-  const W = 19.5, H = 19, body = new THREE.Shape(), slot = new THREE.Path();
-  body.moveTo(-W, 1.8).lineTo(W, 1.8).lineTo(W, 9.2);
-  body.absarc(W, 11, 1.8, -Math.PI / 2, Math.PI / 2, true);
-  body.lineTo(W, H).lineTo(-W, H).lineTo(-W, 12.8);
-  body.absarc(-W, 11, 1.8, Math.PI / 2, -Math.PI / 2, true);
-  body.closePath();
-  slot.absarc(0, 11.6, 1.5, 0, Math.PI, false);
-  slot.absarc(0, 8.4, 1.5, Math.PI, Math.PI * 2, false);
-  slot.closePath();
-  body.holes.push(slot);
-  add(new THREE.ExtrudeGeometry(body, { depth: 0.6, bevelEnabled: false, curveSegments: 20 }), steel, -0.3);
-  // Le tranchant : la lame s'amincit sur ses deux derniers millimètres.
-  const wedge = new THREE.Shape([new THREE.Vector2(-0.3, 1.8), new THREE.Vector2(0, 0), new THREE.Vector2(0.3, 1.8)]);
-  const edge = new THREE.ExtrudeGeometry(wedge, { depth: 2 * W, bevelEnabled: false });
-  edge.rotateY(Math.PI / 2).translate(-W, 0, 0);
-  add(edge, ground, 0);
-  const spine = new THREE.Shape([new THREE.Vector2(-W, 14.6), new THREE.Vector2(W, 14.6), new THREE.Vector2(W, H + 0.5), new THREE.Vector2(-W, H + 0.5)]);
-  add(new THREE.ExtrudeGeometry(spine, { depth: 1.5, bevelThickness: 0.2, bevelSize: 0.2, bevelSegments: 2 }), back, -0.75);
-  return group;
-}
-
 /** L'outil posé dans la vue : `lean` donne sa direction (droite, haut, vers l'œil), `size` son échelle. */
-const TOOLS = { glue: glueBottle, drop: glueDrop, blade: razorBlade };
+const TOOLS = { glue: glueBottle, drop: glueDrop };
 function toolSign(THREE, sign, plate) {
   const tool = TOOLS[sign.icon](THREE), eye = new THREE.Vector3(...plate.camera).sub(new THREE.Vector3(...plate.target)).normalize();
   const right = new THREE.Vector3(0, 1, 0).cross(eye).normalize(), up = eye.clone().cross(right);
@@ -584,26 +559,17 @@ function toolSign(THREE, sign, plate) {
   return tool;
 }
 
-/** Les signes à plat : la croix d'un logement à laisser vide, le point d'attention, le cercle qui montre un détail. */
-const MARKS = { cross: 1.6, mind: 2.4, ring: 3.4 };
-function markSprite(THREE, sign) {
-  const c = document.createElement('canvas'), g = c.getContext('2d');
+/** La croix rouge d'un logement à laisser vide. */
+function crossSprite(THREE, sign) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), path = new Path2D('M66 66L190 190M190 66L66 190');
   c.width = c.height = 256;
-  g.lineCap = g.lineJoin = 'round';
-  const trace = (path, inks) => { for (const [color, width] of inks) { g.strokeStyle = color; g.lineWidth = width; g.stroke(path); } };
-  if (sign.icon === 'cross') trace(new Path2D('M66 66L190 190M190 66L66 190'), [['#ffffff', 66], ['#d92b2f', 40]]);
-  else if (sign.icon === 'mind') trace(new Path2D('M128 44L128 148M128 212L128 212.1'), [['#17181b', 54], ['#ffffff', 34]]);
-  else {
-    const dash = (color, width, more) => { g.strokeStyle = color; g.lineWidth = width; for (let i = 0; i < 14; i++) { const a = (i * Math.PI) / 7; g.beginPath(); g.arc(128, 128, 108, a - more, a + 0.17 + more); g.stroke(); } };
-    dash('#17181b', 20, 0.02);
-    dash('#ffffff', 11, 0);
-  }
+  g.lineCap = 'round';
+  for (const [color, width] of [['#ffffff', 66], ['#d92b2f', 40]]) { g.strokeStyle = color; g.lineWidth = width; g.stroke(path); }
   const map = new THREE.CanvasTexture(c);
   map.colorSpace = THREE.SRGBColorSpace;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, depthTest: false, sizeAttenuation: false }));
-  const tall = MARKS[sign.icon] * (sign.size || 1), [dx, dy] = sign.shift || [0, 0];
+  const tall = 1.6 * (sign.size || 1);
   Object.assign(sprite.userData, { tall, wide: tall });
-  sprite.center.set(0.5 - dx / tall, 0.5 - dy / tall);
   sprite.position.set(...sign.at);
   sprite.renderOrder = 12;
   return sprite;
@@ -967,7 +933,7 @@ export async function view(canvas, options) {
       world.add(sprite);
     }
     for (const sign of plate.signs || []) {
-      const made = TOOLS[sign.icon] ? toolSign(THREE, sign, plate) : markSprite(THREE, sign);
+      const made = TOOLS[sign.icon] ? toolSign(THREE, sign, plate) : crossSprite(THREE, sign);
       if (made.isSprite) letters.push(made);
       world.add(made);
     }

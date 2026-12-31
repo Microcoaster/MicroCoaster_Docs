@@ -1257,7 +1257,7 @@ if (MAIN) {
     { step: 8, black: (p) => p.tag === 'spine', from: [0.75, -0.1, -0.7], at: topEnd.clone().setY(topEnd.y - 8), half: 30, pointers: [into(0, 1)] },
     { step: 8, pick: on(31), black: (p) => p.tag === 'spine', ...manual(31, mid('H5', 'H11')), apart: (p) => { const v = clip(p), d = V(...ISO).normalize(); return v && Math.abs(v.clone().normalize().dot(d)) > 0.8 ? v.multiplyScalar(0.4).add(V(0, 30, 0)) : v; /* dans l'axe du regard, la flèche ne se verrait pas */ } },
     // 9. L'ajustement de la spine
-    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, -1.5).setY(0.25).toArray(), at: brakeIn.clone().addScaledVector(heading, -8), half: 34, pointers: [into(cutIn, -1)], signs: [{ icon: 'blade', at: spineAt(cutIn - Math.round(36 / STEP)), size: 0.85, lean: [0.1, 1, 0.1], turn: 1 }] },
+    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, -1.5).setY(0.25).toArray(), at: brakeIn.clone().addScaledVector(heading, -8), half: 34, pointers: [into(cutIn, -1)] },
     { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, 1.5).setY(0.25).toArray(), at: brakeOut.clone().addScaledVector(heading, 8), half: 34, pointers: [into(cutOut, 1)] },
     { step: 9, black: (p) => p.tag === 'spine', from: [-0.6, 0.6, -0.75], at: lowEnd.clone().setY(lowEnd.y - 6), half: 30, pointers: [into(PATH.length - 1, -1)] },
     { step: 9, pick: on(33), black: (p) => p.tag === 'spine', ...manual(33, mid('G4')), apart: clip },
@@ -1266,18 +1266,18 @@ if (MAIN) {
     { step: 10, pick: on(35), ...manual(31, mid('H5', 'H11')) },
     { step: 10, pick: on(36), ...manual(33, mid('G4')), apart: (p) => p === B.bridge && dirY(p).multiplyScalar(34) },
     // 11. La passerelle du freinage
-    { step: 11, only: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)), pick: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)), from: beside.clone().addScaledVector(heading, -0.55).setY(0.6).toArray(), at: local(B.brake, 101, 14, -24), half: 74, apart: (p) => isRail(p) && far(inDir(p, 0, 26, 0), 0), pointers: brakeWalk.consoles.map((c) => drop(c, 26)), signs: glue(slot(B.brake, 24.5), V(0, 1, 0), 1, [0.75, 1, 0.5]) },
+    { step: 11, only: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)), pick: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)), from: beside.clone().addScaledVector(heading, -0.55).setY(0.6).toArray(), at: local(B.brake, 101, 14, -24), half: 74, apart: (p) => isRail(p) && far(inDir(p, 0, 26, 0), 0), pointers: brakeWalk.consoles.map((c) => drop(c, 26)), signs: glue(slot(B.brake, 18), V(0, 1, 0), 0.9, [0.3, 1, 0.55]) },
     { step: 11, pick: (p) => p.walk === 'brake', hide: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p) || p.tag === 'deck-screws'), under: true, from: inDir(console0, 0.75, -0.6, -1).toArray(), at: local(console0, 0, 5, -8), half: 27, screws: { pull: wallPull(console0, 13) }, words: [screwWord('M2x5', console0.wall, 13, [4.6, -0.4])] },
     { step: 11, black: walkOf('brake'), hide: (p) => p.walk === 'brake' && p.tag === 'deck-screws', from: [0.08, 0.8, -1], at: local(B.brake, 101, 0, -8), half: 118, apart: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)) && far(inDir(p, 0, 40, 0), 0), pointers: brakeWalk.consoles.map((c) => ({ from: topOf(c, 36), to: topOf(c, 3) })) },
     // 12. Les rails : la structure en noir, les rails clairs
     { step: 12, pick: on(38), colour: true, from: [0.12, 0.72, -1] },
-    { step: 12, colour: true, from: [-0.5, 0.4, -1], at: pos(B.bridge).addScaledVector(V(1, 0, 0).transformDirection(B.bridge.m), 10), half: 20, signs: [{ icon: 'blade', at: V(10, 1.2, -9).applyMatrix4(B.bridge.m), size: 0.55, lean: [0.1, 1, 0.1], turn: 1 }] },
+    { step: 12, colour: true, from: [-0.5, 0.4, -1], at: pos(B.bridge).addScaledVector(V(1, 0, 0).transformDirection(B.bridge.m), 10), half: 20 },
     // 13. La chaîne, puis le train
     { step: 13, pick: on(40), colour: true, from: [-1, 0.75, -0.42], at: along2[Math.round(along2.length - 1 - 45 / STEP)].P.clone(), half: 62 },
     { final: true, from: [0.62, 0.62, -0.8], at: crest, half: 56 },
     // 14. L'extension : la passerelle du lift
     { step: 14, pick: (p) => p.page === 42 && (isRail(p) || isDeck(p)), from: [0.05, 0.42, -1], at: local(LIFT[2], 0, 0, 0), half: 205, apart: (p) => isRail(p) && far(railUp(p).multiplyScalar(30), 0), pointers: B.walks.filter((w) => w.name !== 'brake').map((w) => drop(w.consoles[Math.floor(w.consoles.length / 2)], 30)),
-      signs: [...glue(slot(LIFT[2], 95), V(0, 1, 0), 1.9, [0.75, 1, 0.3]), ...[0, 1, 2].map((i) => ({ icon: 'cross', at: slot(LIFT[i], 1.5) })), ...[1, 2].flatMap((i) => { const at = slot(LIFT[i], 172, 43); return [{ icon: 'ring', at }, { icon: 'mind', at, shift: [2.7, 0.7] }]; })] },
+      signs: [0, 1, 2].map((i) => ({ icon: 'cross', at: slot(LIFT[i], 1.5) })) },
     { step: 14, pick: (p) => p.page === 42 && p.walk !== 'link', hide: (p) => p.page === 42 && (isRail(p) || isDeck(p) || p.tag === 'deck-screws'), under: true, from: inDir(console1, 0.75, -0.6, -1).toArray(), at: local(console1, 0, 5, -8), half: 27, screws: { pull: wallPull(console1, 13) }, words: [screwWord('M2x5', console1.wall, 13, [4.6, -1])] },
     { step: 14, black: walkOf('lift1'), under: true, from: inDir(console1, 0.6, -1, -0.9).toArray(), at: local(console1, 0, 9, -12), half: 32, screws: { pull: deckPull(console1, 13) }, words: [screwWord('M2x5', console1.under, 13, [0.8, -3.4])] },
     { step: 14, pick: walkOf('link'), under: true, from: dirY(link1).clone().addScaledVector(dirY(console1), -0.9).addScaledVector(inDir(console1, 1, 0, 0), 0.4).toArray(), at: pos(link1), half: 22, screws: { pull: (p) => p.of === link1 && p.instances.map((m) => V(0, 1, 0).transformDirection(m).multiplyScalar(12)) }, words: [{ text: 'M2x4', at: pos(link1).addScaledVector(dirY(link1), 12), shift: [1.4, -3.2] }] },

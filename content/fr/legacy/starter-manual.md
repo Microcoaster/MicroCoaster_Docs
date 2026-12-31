@@ -237,7 +237,7 @@ Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rai
 
 Partez du Track-Bridge, revenez-y, et coupez là le rail à la longueur avec une lame. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
-::scene starter 29 sans | La lame coupe le rail sur le Track-Bridge
+::scene starter 29 sans | Les rails sur le Track-Bridge, de près
 
 ## 7. Monter et poser la chaîne
 
