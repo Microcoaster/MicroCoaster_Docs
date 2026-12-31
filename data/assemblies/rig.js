@@ -106,6 +106,18 @@ export function rig(kit, set) {
     tube(foot.clone().addScaledVector(u, JA), top.clone().addScaledVector(u, -JA), material);
   };
 
+  /** Une contrefiche : du Fundament posé en `at` (sur un pied) à un collier serré sur le poteau `post` = [bas, boulon du haut], à `k` mm du bas. */
+  const brace = (post, at, k, material) => {
+    const a = post[1].clone().sub(post[0]).normalize(), K = post[0].clone().addScaledVector(a, k), low = base(at).add(V(0, 5.6 + JA, 0)), e = low.clone().sub(K);
+    e.addScaledVector(a, -e.dot(a)).normalize();
+    const pin = K.clone().addScaledVector(e, 14.7), u = pin.clone().sub(low).normalize(), h = e.clone().cross(a).normalize();
+    piece('joint-b', frame(K, a, e), material);
+    piece('joint-a', frame(pin.clone().addScaledVector(u, -JA), u, h), material);
+    hinge(low, V(0, -1, 0), u, material, h);
+    tube(low.clone().addScaledVector(u, JA), pin.clone().addScaledVector(u, -JA), material);
+    return [low, pin];
+  };
+
   /** La voie le long de `points` [{ P, t, n }] : les traverses, la spine, les deux rails. `trace` la redessine. */
   const track = (points, options = {}) => {
     const pitch = options.pitch || 9.4, tieInk = options.tie || paint.built, n = options.count || Math.floor(options.length / pitch), proto = kit.parts.get('tie'), ties = [];
@@ -171,7 +183,7 @@ export function rig(kit, set) {
     };
     return group;
   };
-  return { piece, hinge, tube, line, foot, base, support, track, train, arrow, legs };
+  return { piece, hinge, tube, line, foot, base, support, brace, track, train, arrow, legs };
 }
 
 /** Une voie dans le plan de la vue, tirée de sa courbure : `bends` [[longueur, courbure au début, courbure à la fin], …], en partant de `at` sous l'angle `turn`. */

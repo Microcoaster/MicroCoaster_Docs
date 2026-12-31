@@ -1,0 +1,43 @@
+---
+title: Un circuit complet
+description: "Un tracé à construire autour du lift du Legacy Kit : looping, grand virage incliné, corkscrew, bosse et virage final. Dimensions, longueur de voie et vue à bord."
+forum: circuits
+updated: 2026-12-31
+toc: 2
+---
+
+Le lift et la descente du [Legacy Kit](part:kit-legacy-kit), puis les figures qu'on croise le plus dans les parcs : un looping et un corkscrew, reliés par un grand virage. C'est une proposition de circuit, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
+
+::assembly classic | Un tour complet : looping, virage, corkscrew, bosse et retour au lift
+
+## Le parcours
+
+1. **La descente.** C'est celle du Legacy Kit, sans changement.
+2. **Le looping.** 15 cm de haut, juste après la descente, quand le train va le plus vite. La sortie se décale de 6 cm pour passer à côté de l'entrée.
+3. **Le grand virage incliné.** Un demi-tour presque à plat, qui ramène le train vers le lift.
+4. **Le corkscrew.** 11 cm de haut.
+5. **La bosse.** 5 cm, pour un peu d'[airtime](/layout/elements#bosses-et-descentes) avant la fin.
+6. **Le virage final.** Un second demi-tour, qui ramène le train au pied du lift.
+
+::assembly on-ride-classic | Le même tour, à bord
+
+## Les dimensions
+
+| | Ce circuit |
+|---|---|
+| Longueur | 1 330 mm |
+| Profondeur | 370 mm |
+| Voie après la crête du lift | 3,37 m |
+| Rayon le plus serré | 76 mm |
+| Inversions | 2 |
+
+La longueur et la profondeur sont celles de la voie. Les pieds dépassent de quelques centimètres de chaque côté.
+
+## Avant de vous lancer
+
+- **La voie.** Le tracé prend presque toute celle d'un Legacy Kit : voir [Combien de voie](/layout/design#combien-de-voie). Coupez en dernier.
+- **Les supports.** La voie repose sur 27 têtes, contre 20 dans le Legacy Kit. Il faut donc des pièces en plus.
+- **Le freinage.** Il n'est pas dessiné. Prévoyez-le sur la ligne droite, avant le virage final : voir [Extensions](/legacy/expansions#brake-run-expansion).
+- **Les essais.** Testez le train après chaque figure, avant de former la suivante.
+
+Pour remplacer une figure, choisissez-en une autre dans [Les figures](/layout/elements). Montrez votre version dans le [forum Circuits](forum:f/circuits).

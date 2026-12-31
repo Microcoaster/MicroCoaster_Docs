@@ -50,7 +50,7 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 - Décalez l'inclinaison, comme le font les jeux de conception de coasters.
 - Les rails sont très souples. Les virages serrés et les corkscrews serrés sont possibles, et le train passe sous les supports du lift.
 
-Onze formes à essayer, du camelback à l'Immelmann, sont animées dans [Les figures](/layout/elements).
+Treize formes à essayer, du camelback à la flèche, sont animées dans [Les figures](/layout/elements). [Un circuit complet](/layout/classic) en enchaîne plusieurs.
 
 ## La vitesse
 

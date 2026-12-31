@@ -15,6 +15,8 @@ The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (reference 150325
 
 ::assembly lite-build | The whole build of the Starter Kit Lite, in the order of the chapters, then a lap of the train
 
+::assembly on-ride-lite | One lap on board the Starter Kit Lite, tiny and very quick
+
 :::note Before you start
 Count your parts against the [index](/legacy/lite-manual#9-parts-index) and read [Before you build](/start/before-you-build). The moves common to every kit, bolting two joints, fitting a support, hooking two platforms, are shown in [System fundamentals](/legacy/basics). The letters in the views, from A to D, are the [support lengths](/legacy/basics#the-five-support-lengths).
 :::

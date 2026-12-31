@@ -17,6 +17,8 @@ The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+),
 
 ::assembly starter-build | The whole build of the Starter Kit, in the order of the chapters, then a lap of the train
 
+::assembly on-ride-starter | One lap on board the Starter Kit: the lift, the curve, the corkscrew and the second loop
+
 :::note Before you start
 Count your parts against the [index](/legacy/starter-manual#9-components-index) and read [Before you build](/start/before-you-build).
 :::

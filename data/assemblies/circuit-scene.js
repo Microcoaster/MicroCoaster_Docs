@@ -1,0 +1,61 @@
+/* Le circuit complet proposé par la documentation (directive ::assembly, page layout/classic) :
+     classic           le train monte le lift du Legacy Kit, puis enchaîne looping, virage incliné, corkscrew, bosse et virage final
+     on-ride-classic   le même tour, vu depuis l'avant du train
+   Tracé : circuit-paths.mjs. Le lift, son chevalet et les deux premières têtes viennent de data/scenes/legacy.json ; les autres
+   supports, de stand.js. */
+
+import * as THREE from '/vendor/three/three.module.min.js';
+import { stage } from './cut-scene.js';
+import { V, rig, reader, frame } from './rig.js';
+import { stand, FLOOR } from './stand.js';
+import { drive, ride } from './ride-scene.js';
+import { classic } from './circuit-paths.mjs';
+
+const START = 345, END = 150; // les deux premières têtes sont celles du kit, et le bloc du lift porte la fin de la voie
+
+function source(kit) {
+  const old = kit.legacy, { line } = classic(old.track.path), points = line.map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 })), L = points[points.length - 1].s;
+  const heads = old.steps[6].parts.filter((l) => l.model === 'tie-mount').slice(0, 2);
+  const lift = old.steps[0].parts.filter((l) => !(l.at && Math.abs(l.at[0] - 472) < 1 && Math.abs(l.at[2]) < 5)); // la tête du pied de chevalet portait la voie du kit, qui ne passe plus là
+  const data = { ...old, track: { ...old.track, path: line.map((q) => [...q.P, ...q.n]), spine: [[0, line.length - 1]], length: L }, steps: [{ ...old.steps[0], parts: lift }, { parts: heads }, old.steps[11]] };
+  const read = reader(points), thin = points.filter((_, i) => i % 3 === 0 || i === points.length - 1);
+  const count = Math.floor(L / 9.4), turn = new THREE.Quaternion(), at = Array.from({ length: count }, (_, i) => { const q = read(((i + 0.5) * L) / count); turn.setFromRotationMatrix(frame(q.P, q.n, q.t)); return [...q.P.toArray(), ...turn.toArray()]; });
+  data.steps.push({ parts: [{ model: 'tie', instances: at }] });
+  const dress = (tools) => {
+    const n = Math.round((L - START - END) / 122), spots = Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, [0, -10, 10, -20, 20, -30, 30, -40, 40, -50, 50, -60, 60, -70, 70]]);
+    const legs = [1, -1].flatMap((z) => [[V(182, 23, 48 * z), V(159, 74, 12 * z)], [V(471, 24, 90 * z), V(440, 305, 12 * z)], [V(339, 23, 66 * z), V(455, 145, 60 * z)]]), grounds = [V(184, FLOOR, 51), V(184, FLOOR, -51), V(334, FLOOR, 67), V(334, FLOOR, -67), V(472, FLOOR, 92), V(472, FLOOR, -92), V(472, FLOOR, 0), V(560, FLOOR, 0)];
+    return stand(tools, { read, thin, spots, legs, grounds });
+  };
+  return { data, points, thin, read, L, dress };
+}
+
+const gaps = (held, L) => { const at = [150, ...held, L]; return Math.round(Math.max(...at.slice(1).map((s, i) => s - at[i]))); };
+
+function circuit(kit) {
+  const { data, thin, read, L, dress } = source(kit), set = stage({ ...kit, legacy: data }, { fov: 15 }, V(400, 0, 150), 5000, { models: /^(?!chain|tie$)/, black: /./, shade: 820 }), { scene, camera, look, paint } = set;
+  const tools = rig(kit, { ...set, paint: { ...paint, built: paint.fresh } }), placed = dress(tools);
+  tools.track(thin, { length: L, at: (u) => read(u * L), tie: paint.fresh, spine: paint.fresh });
+  const T = data.track, lift = T.lift.map((q) => ({ P: V(...q.slice(0, 3)), n: V(...q.slice(3, 6)), t: V(1, 0, 0) }));
+  for (const side of [-1, 1]) { // les rails du lift
+    const curve = new THREE.CatmullRomCurve3(lift.map((q) => q.P.clone().add(V(0, 0, (side * T.gauge) / 2))), false, 'centripetal'), m = new THREE.Mesh(new THREE.TubeGeometry(curve, lift.length, T.railRadius, 14), paint.rail);
+    m.castShadow = m.receiveShadow = true;
+    scene.add(m);
+  }
+  const { line, total, run, set: go } = drive(kit, scene, tools, data);
+  const eye = V(0.45, 0.5, 1).normalize(), c = V(400, 90, 170), points = thin.map((q) => q.P).concat(placed.grounds.map((g) => g.clone().setY(0)), placed.feet.map((g) => g.clone().setY(0)), lift.map((q) => q.P.clone().add(V(0, 28, 0))), [V(-20, 0, 60), V(-20, 0, -60)]);
+  let far = 4000;
+  for (let k = 0; k < 14; k++) {
+    look(c.clone().addScaledVector(eye, far), c);
+    camera.updateMatrixWorld(true);
+    const seen = points.map((p) => p.clone().project(camera)), side = (i) => { const v = seen.map((p) => p.getComponent(i)); return [Math.min(...v), Math.max(...v)]; }, [x0, x1] = side(0), [y0, y1] = side(1), tall = far * Math.tan((15 * Math.PI) / 360);
+    c.addScaledVector(V().setFromMatrixColumn(camera.matrixWorld, 0), ((x0 + x1) / 2) * tall * 1.6).addScaledVector(V().setFromMatrixColumn(camera.matrixWorld, 1), ((y0 + y1) / 2) * tall);
+    far *= Math.max((x1 - x0) / 2 / 0.92, (y1 - y0) / 2 / 0.88) ** 0.9;
+  }
+  const STILL = 6.2, pose = (time) => { go(time >= total ? STILL : time); look(c.clone().addScaledVector(eye, far), c); };
+  return { scene, camera, pose, total, done: total, blur: 6, fps: 18, info: { L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, bare: placed.bare, gap: gaps(placed.held, L), far: Math.round(far) } };
+}
+
+export const CIRCUIT = {
+  classic: circuit,
+  'on-ride-classic': (kit) => { const s = source(kit); return ride(kit, s.data, 6.5, s.dress); },
+};

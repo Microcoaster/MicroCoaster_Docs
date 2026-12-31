@@ -17,6 +17,8 @@ Le montage du [Starter Kit](part:kit-starter-kit) (référence 130325, dès 8 an
 
 ::assembly starter-build | Tout le montage du Starter Kit, dans l'ordre des chapitres, puis un tour de train
 
+::assembly on-ride-starter | Un tour à bord du Starter Kit : le lift, la courbe, le corkscrew et la seconde boucle
+
 :::note Avant de commencer
 Comptez vos pièces avec l'[index](/legacy/starter-manual#9-index-des-pieces) et lisez [Avant de monter](/start/before-you-build).
 :::

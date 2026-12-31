@@ -1,13 +1,13 @@
 ---
 title: Elements
-description: Eleven roller coaster elements as animations, chosen to run under the lift of a Legacy Kit: the drop each one needs before it, its height and its track length.
+description: Thirteen roller coaster elements as animations, with their supports: the drop each one needs before it, its height and its track length.
 forum: circuits
 updated: 2026-12-31
 ---
 
 Here are elements to place in your layouts. Each one is drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion.
 
-Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the kits can do. The Immelmann, the corkscrew and the helix already run in a kit. The shapes of the eight others are proposals, drawn in 3D and not tested yet.
+Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the kits can do, except the spike, which needs a launch. The Immelmann, the corkscrew and the helix already run in a kit. The shapes of the ten others are proposals, drawn in 3D and not tested yet.
 
 ## Hills and drops
 
@@ -57,6 +57,12 @@ A climbing half-turn, banked past the vertical. At the top the train leans furth
 
 ## Rolls
 
+### Heartline roll
+
+A full roll without climbing. The track turns around the [heartline](/layout/physics#the-heartline), at the height of the rider's heart: the train rolls on itself and goes straight on.
+
+::assembly fig-heartline-roll | A full roll, almost level
+
 ### Corkscrew
 
 The track winds like a spring laid on its side. The train goes upside down across its path, then leaves in the same direction, shifted sideways.
@@ -83,6 +89,20 @@ The Immelmann taken backwards: the train arrives high up, turns over with a half
 
 ::assembly fig-dive-loop | The half roll at the top, then the dive
 
+### Spike
+
+A vertical dead-end track. The train backs into it, climbs until it stops, comes down and leaves forwards. A lift does not give it enough speed: it takes a launch, and a switch to send the train into the spike.
+
+::assembly fig-spike | The train backs into the spike, stops in mid-air and leaves
+
+A single post does not hold a vertical track. Its structure goes together in this order:
+
+1. A-frames under the level track.
+2. Two tripods under the curve, each with one post and two braces.
+3. A large A-frame behind the vertical part, on two feet set wide apart.
+4. Bars across the frame. The middle one and the top one hold the track.
+5. A brace, from the bottom bar down to the platform.
+
 ## Comparing the elements
 
 The height goes from the lowest to the highest point of the track. The length includes the straight parts at the entry and at the exit.
@@ -97,9 +117,11 @@ The height goes from the lowest to the highest point of the track. The length in
 | S-curve | No climb | 1 cm | 1.08 m | 0 | Same way | No |
 | Overbanked turn | 19 cm | 13 cm | 0.88 m | 0 | Half-turn | No |
 | Corkscrew | 20 cm | 12 cm | 0.89 m | 1 | Same way | Legacy Kit and Starter Kit |
+| Heartline roll | 6 cm | 3 cm | 0.89 m | 1 | Same way | No |
 | Zero-g roll | 23 cm | 17 cm | 1.01 m | 1 | Same way | No |
 | Immelmann | 25 cm | 16 cm | 1.16 m | 1 | Half-turn | Legacy Kit |
 | Dive loop | Entry 16 cm up | 16 cm | 1.16 m | 1 | Half-turn | No |
+| Spike | Launch | 39 cm | 0.89 m | 0 | The way it came in | No |
 
 The drop needed goes from the highest point down to the bottom of the element. It counts 20% of the energy lost on the way and a margin to get over the top: see [6.1 Calculating Forces](/layout/physics#6-1-calculating-forces). The drop of the Legacy Kit is about 26 cm. Only one of the tall elements can follow it. The others come later, and lower.
 

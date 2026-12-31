@@ -1,0 +1,43 @@
+---
+title: A complete layout
+description: "A layout to build around the lift of the Legacy Kit: loop, wide banked turn, corkscrew, hill and final turn. Dimensions, track length and on-board view."
+forum: circuits
+updated: 2026-12-31
+toc: 2
+---
+
+The lift and drop of the [Legacy Kit](part:kit-legacy-kit), then the elements you meet most often in parks: a loop and a corkscrew, joined by a wide turn. This is a suggested layout, drawn and checked in 3D. It has not been built for real yet.
+
+::assembly classic | One full lap: loop, turn, corkscrew, hill and back to the lift
+
+## The ride
+
+1. **The drop.** The one from the Legacy Kit, unchanged.
+2. **The loop.** 15 cm high, right after the drop, when the train is at its fastest. The exit shifts sideways by 6 cm to pass next to the entry.
+3. **The wide banked turn.** An almost level half-turn that brings the train back towards the lift.
+4. **The corkscrew.** 11 cm high.
+5. **The hill.** 5 cm, for a little [airtime](/layout/elements#hills-and-drops) before the end.
+6. **The final turn.** A second half-turn that takes the train back to the foot of the lift.
+
+::assembly on-ride-classic | The same lap, on board
+
+## Dimensions
+
+| | This layout |
+|---|---|
+| Length | 1,330 mm |
+| Depth | 370 mm |
+| Track after the lift crest | 3.37 m |
+| Tightest radius | 76 mm |
+| Inversions | 2 |
+
+Length and depth are those of the track. The feet stick out a few centimetres on each side.
+
+## Before you start
+
+- **Track.** The layout takes almost all the track of a Legacy Kit: see [How much track](/layout/design#how-much-track). Cut last.
+- **Supports.** The track rests on 27 heads, against 20 in the Legacy Kit, so you need extra parts.
+- **Brakes.** They are not drawn. Plan them on the straight, before the final turn: see [Expansions](/legacy/expansions#brake-run-expansion).
+- **Testing.** Run the train after each element, before shaping the next one.
+
+To swap an element, pick another one in [Elements](/layout/elements). Show your version in the [Layouts forum](forum:f/circuits).

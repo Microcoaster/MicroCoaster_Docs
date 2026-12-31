@@ -50,7 +50,7 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 - Offset the banking, the way coaster design games do.
 - The rails are very flexible. Tight turns and tight corkscrews are possible, and the train passes under the supports of the lift.
 
-Eleven shapes to try, from the camelback to the Immelmann, are animated in [Elements](/layout/elements).
+Thirteen shapes to try, from the camelback to the spike, are animated in [Elements](/layout/elements). [A complete layout](/layout/classic) links several of them.
 
 ## Speed
 

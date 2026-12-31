@@ -12,7 +12,38 @@ import { V, clamp, smooth, rig } from './rig.js';
 
 const HURRY = 0.7, LIFT = 120, HOME = 60, EYE = { back: 24, up: 31, ahead: 95, dip: 0.17, lead: 0.18 }; // l'œil : derrière le nez, au-dessus des rails ; la voie qu'il suit, à quel point il pique et anticipe
 
-function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filter((s) => !s.parts.some((l) => /^catwalk-low/.test(l.model))) }, STILL = 8.4) { // `STILL` : l'instant de l'image fixe
+/** Le train et la chaîne d'un circuit : la chaîne avance au pas du train tant qu'il monte ; le train part arrêté au pied du lift, fait
+    le tour et s'y arrête. Rend `set(t)`, qui pose les deux et rend l'abscisse du train. */
+export function drive(kit, scene, tools, data) {
+  const T = data.track;
+  const parts = data.steps.flatMap((s) => s.parts), of = (model) => parts.find((l) => l.model === model).instances, dogs = of('chain-link-dog'), flats = of('chain-link'), used = [0, 0], N = data.chain.links;
+  const rest = Array.from({ length: N }, (_, i) => { const k = i % 5 ? 1 : 0, a = [dogs, flats][k][used[k]++]; return { x: a[0], y: a[1], turn: 2 * Math.atan2(a[5], a[6]) }; });
+  const steel = new THREE.MeshStandardMaterial({ color: kit.INK.chain, roughness: 0.5, metalness: 0.05, shadowSide: THREE.DoubleSide });
+  const links = [merge([...body(true), clip()]), merge([...body(false), clip()])].map((s, k) => { const m = new THREE.InstancedMesh(s, steel, k ? N - N / 5 : N / 5); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
+  const M = new THREE.Matrix4(), scale = V(data.chain.pitch / 6, 1, 1);
+  const pull = (gone) => {
+    const slot = [0, 0], w = Math.floor(gone), f = gone - w;
+    for (let i = 0; i < N; i++) {
+      const a = rest[(i + w) % N], b = rest[(i + w + 1) % N], d = b.turn - a.turn, l = d - 2 * Math.PI * Math.round(d / (2 * Math.PI)), k = i % 5 ? 1 : 0;
+      links[k].setMatrixAt(slot[k]++, M.makeRotationZ(a.turn + l * f).scale(scale).setPosition(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 0));
+    }
+    for (const m of links) m.instanceMatrix.needsUpdate = true;
+  };
+
+  const line = kit.course(THREE, T), speed = pace(line, data.train.vehicles), train = tools.train(), DT = 0.005, table = [];
+  const END = HOME + line.length;
+  for (let s = HOME, t = 0; END - s > 0.4 && t < 60; t += DT) {
+    table.push(s);
+    const v = s < line.crest || s > line.length ? LIFT : Math.max(speed(s) * HURRY, LIFT), rest0 = Math.max(6, Math.min(LIFT * smooth(t / 0.7 + 0.12), Math.sqrt(2 * 260 * (END - s))));
+    s += (s < HOME + 200 || s > line.length - 80 ? Math.min(v, rest0) : v) * DT;
+  }
+  const run = table.length * DT, HOLD = 0.35, total = Math.round((run + 2 * HOLD) * 20) / 20, turns = 5 * Math.round((total * LIFT) / data.chain.pitch / 5);
+  const where = (t) => { const x = clamp((t - HOLD) / run) * (table.length - 1), i = Math.min(table.length - 2, Math.floor(x)); return table[i] + (table[i + 1] - table[i]) * (x - i); };
+  const set = (t) => { const s = where(t); train.place(line.poses(s, data.train)); pull(((t / total) * turns) % N); return s; };
+  return { line, run, turns, total, set };
+}
+
+export function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filter((s) => !s.parts.some((l) => /^catwalk-low/.test(l.model))) }, STILL = 8.4, dress = null) { // `STILL` : l'instant de l'image fixe
   const data = source, T = data.track;
   const set = stage({ ...kit, legacy: data }, { fov: 68 }, V(300, 0, -200), 5000, { models: /^(?!chain|spine|rail$)/, black: /./, shade: source === kit.plus ? 950 : 620 }), { scene, camera } = set, tools = rig(kit, set);
   // Le ciel et la table, d'une seule teinte à l'horizon.
@@ -33,33 +64,11 @@ function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filter((s) 
   const thin = (path) => path.filter((q, i) => i % 2 === 0 || i === path.length - 1), loop = thin(T.lift.slice(0, -1)).concat(thin(T.path.slice(0, -1)));
   const tube = (points, radius, closed, material) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, closed, 'centripetal'), points.length * 2, radius, 18, closed), material); m.castShadow = m.receiveShadow = true; scene.add(m); };
   for (const side of [-1, 1]) tube(offset(THREE, loop, (side * T.gauge) / 2, 0, true), T.railRadius, true, set.paint.rail);
-  for (const [a, b] of T.spine) tube(offset(THREE, thin(T.path.slice(a, b + 1)), 0, T.spineOffset, false), T.spineRadius, false, set.paint.fresh);
+  for (const [a, b] of T.spine || [[0, T.path.length - 1]]) tube(offset(THREE, thin(T.path.slice(a, b + 1)), 0, T.spineOffset, false), T.spineRadius, false, set.paint.fresh);
 
-  // La chaîne, au pas du train tant qu'il monte.
-  const parts = data.steps.flatMap((s) => s.parts), of = (model) => parts.find((l) => l.model === model).instances, dogs = of('chain-link-dog'), flats = of('chain-link'), used = [0, 0], N = data.chain.links;
-  const rest = Array.from({ length: N }, (_, i) => { const k = i % 5 ? 1 : 0, a = [dogs, flats][k][used[k]++]; return { x: a[0], y: a[1], turn: 2 * Math.atan2(a[5], a[6]) }; });
-  const steel = new THREE.MeshStandardMaterial({ color: kit.INK.chain, roughness: 0.5, metalness: 0.05, shadowSide: THREE.DoubleSide });
-  const links = [merge([...body(true), clip()]), merge([...body(false), clip()])].map((s, k) => { const m = new THREE.InstancedMesh(s, steel, k ? N - N / 5 : N / 5); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
-  const M = new THREE.Matrix4(), scale = V(data.chain.pitch / 6, 1, 1);
-  const pull = (gone) => {
-    const slot = [0, 0], w = Math.floor(gone), f = gone - w;
-    for (let i = 0; i < N; i++) {
-      const a = rest[(i + w) % N], b = rest[(i + w + 1) % N], d = b.turn - a.turn, l = d - 2 * Math.PI * Math.round(d / (2 * Math.PI)), k = i % 5 ? 1 : 0;
-      links[k].setMatrixAt(slot[k]++, M.makeRotationZ(a.turn + l * f).scale(scale).setPosition(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 0));
-    }
-    for (const m of links) m.instanceMatrix.needsUpdate = true;
-  };
+  const { line, run, turns, total, set: go } = drive(kit, scene, tools, data);
 
-  // L'allure : le train part arrêté au pied du lift, fait le tour, et s'y arrête.
-  const line = kit.course(THREE, T), speed = pace(line, data.train.vehicles), train = tools.train(), DT = 0.005, table = [];
-  const END = HOME + line.length;
-  for (let s = HOME, t = 0; END - s > 0.4 && t < 60; t += DT) {
-    table.push(s);
-    const v = s < line.crest || s > line.length ? LIFT : Math.max(speed(s) * HURRY, LIFT), rest0 = Math.max(6, Math.min(LIFT * smooth(t / 0.7 + 0.12), Math.sqrt(2 * 260 * (END - s))));
-    s += (s < HOME + 200 || s > line.length - 80 ? Math.min(v, rest0) : v) * DT;
-  }
-  const run = table.length * DT, HOLD = 0.35, total = Math.round((run + 2 * HOLD) * 20) / 20, turns = 5 * Math.round((total * LIFT) / data.chain.pitch / 5);
-  const where = (t) => { const x = clamp((t - HOLD) / run) * (table.length - 1), i = Math.min(table.length - 2, Math.floor(x)); return table[i] + (table[i + 1] - table[i]) * (x - i); };
+  if (dress) dress(rig(kit, { ...set, paint: { ...set.paint, built: set.paint.fresh } }));
 
   // Le regard : la voie lissée sur quelques centimètres, pour que l'image ne tremble pas.
   const frameAt = (s) => { const m = line.poses(s, data.train)[0]; return { P: V().setFromMatrixPosition(m), x: V().setFromMatrixColumn(m, 0), up: V().setFromMatrixColumn(m, 2) }; };
@@ -77,9 +86,7 @@ function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filter((s) 
   camera.far = 6000;
   camera.updateProjectionMatrix();
   const pose = (time) => {
-    const t = time >= total ? STILL : time, s = where(t);
-    train.place(line.poses(s, data.train));
-    pull(((t / total) * turns) % N);
+    const t = time >= total ? STILL : time, s = go(t);
     const here = frameAt(s), soft = blend(s, 46), far = blend(s + EYE.ahead, 70);
     const eye = here.P.clone().addScaledVector(here.x, -EYE.back).addScaledVector(soft.up, EYE.up);
     camera.position.copy(eye);
@@ -93,4 +100,4 @@ function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filter((s) 
   return { scene, camera, pose, total, done: total, blur: 14, fps: 17, info: { run, turns, length: line.length, crest: line.crest, STILL } };
 }
 
-export const RIDE = { 'on-ride': (kit) => ride(kit), 'on-ride-plus': (kit) => ride(kit, kit.plus, 10) };
+export const RIDE = { 'on-ride': (kit) => ride(kit), 'on-ride-plus': (kit) => ride(kit, kit.plus, 10), 'on-ride-starter': (kit) => ride(kit, kit.starter, 5), 'on-ride-lite': (kit) => ride(kit, kit.lite, 3) };

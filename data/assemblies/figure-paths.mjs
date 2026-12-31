@@ -13,12 +13,12 @@ const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 const unit = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const turnBy = (v, axis, a) => { const c = Math.cos(a), s = Math.sin(a), x = cross(axis, v), d = dot(axis, v) * (1 - c); return [0, 1, 2].map((i) => v[i] * c + x[i] * s + axis[i] * d); };
 const smooth = (x) => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
-const EASE = 0.36, wave = (u) => (u <= 0 || u >= 1 ? 0 : (smooth(u / EASE) * smooth((1 - u) / EASE)) / (1 - EASE)); // une rotation vient et s'en va en douceur
+const EASE = 0.36, wave = (u, ease = EASE) => (u <= 0 || u >= 1 ? 0 : (smooth(u / ease) * smooth((1 - u) / ease)) / (1 - ease)); // une rotation vient et s'en va en douceur
 export const HEART = 15, STEP = 2;
 
-function follow({ pitch = [], roll = [], hill = [], turn = [], length }) {
-  let P = [0, 0, 0], t = [1, 0, 0], n = [0, 1, 0];
-  const list = [{ P, t, n }], rate = (channel, s) => channel.reduce((x, [a, b, deg]) => x + (rad(deg) * wave((s - a) / (b - a))) / (b - a), 0);
+export function follow({ pitch = [], roll = [], hill = [], turn = [], length, from }) {
+  let { P, t, n } = from || { P: [0, 0, 0], t: [1, 0, 0], n: [0, 1, 0] };
+  const list = [{ P, t, n }], rate = (channel, s) => channel.reduce((x, [a, b, deg, ease]) => x + (rad(deg) * wave((s - a) / (b - a), ease)) / (b - a), 0);
   for (let s = STEP / 2; s < length; s += STEP) {
     const before = t, r = rate(roll, s) * STEP, p = rate(pitch, s) * STEP, h = rate(hill, s) * STEP, w = rate(turn, s) * STEP;
     if (r) n = turnBy(n, t, r);
@@ -89,4 +89,5 @@ export const FIGURES = {
   'zero-g': { make: () => ({ hill: [[90, 230, 33], [250, 730, -66], [750, 890, 33]], roll: [[190, 790, 360]], length: 980 }) },
   immelmann,
   'dive-loop': { ...immelmann, back: true },
+  'heartline-roll': { make: () => ({ roll: [[130, 750, 360]], length: 880 }) },
 };

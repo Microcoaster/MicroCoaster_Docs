@@ -1,13 +1,13 @@
 ---
 title: Les figures
-description: Onze figures de roller coaster en animation, choisies pour rouler sous le lift d'un Legacy Kit : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
+description: Treize figures de roller coaster en animation, avec leurs supports : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
 forum: circuits
 updated: 2026-12-31
 ---
 
 Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti.
 
-Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les tracés des huit autres sont des propositions, dessinées en 3D et pas encore testées.
+Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire, sauf la flèche, qui demande un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les tracés des dix autres sont des propositions, dessinées en 3D et pas encore testées.
 
 ## Bosses et descentes
 
@@ -57,6 +57,12 @@ Un demi-tour en montée, incliné au-delà de la verticale. Au sommet, le train 
 
 ## Vrilles
 
+### Heartline roll
+
+Une vrille complète sans monter. La voie tourne autour de la [heartline](/layout/physics#la-heartline), à la hauteur du cœur du passager : le train tourne sur lui-même et continue tout droit.
+
+::assembly fig-heartline-roll | Une vrille complète, presque à plat
+
 ### Corkscrew
 
 La voie s'enroule comme un ressort couché. Le train passe la tête en bas en travers de sa route, puis repart dans la même direction, décalé sur le côté.
@@ -83,6 +89,20 @@ L'Immelmann pris à l'envers : le train arrive en haut, se retourne d'une demi-v
 
 ::assembly fig-dive-loop | La demi-vrille en haut, puis le plongeon
 
+### Flèche (spike)
+
+Une voie verticale en cul-de-sac. Le train y recule, monte jusqu'à s'arrêter, redescend et repart en avant. Un lift ne lui donne pas assez d'élan : il faut un launch, et un aiguillage pour l'amener dans la flèche.
+
+::assembly fig-spike | Le train recule dans la flèche, s'arrête en l'air et repart
+
+La voie verticale ne tient pas sur un seul poteau. Sa structure se monte dans cet ordre :
+
+1. Des chevalets en A sous la voie à plat.
+2. Deux trépieds sous l'arrondi, chacun avec un poteau et deux contrefiches.
+3. Un grand cadre en A derrière la verticale, sur deux pieds écartés.
+4. Des barres en travers du cadre. Celle du milieu et celle du haut tiennent la voie.
+5. Une jambe de force, de la barre du bas jusqu'à la plateforme.
+
 ## Comparer les figures
 
 La hauteur est mesurée du point le plus bas au point le plus haut de la voie. La longueur compte les bouts droits de l'entrée et de la sortie.
@@ -97,9 +117,11 @@ La hauteur est mesurée du point le plus bas au point le plus haut de la voie. L
 | Virages en S | Pas de montée | 1 cm | 1,08 m | 0 | Même sens | Non |
 | Overbanked turn | 19 cm | 13 cm | 0,88 m | 0 | Demi-tour | Non |
 | Corkscrew | 20 cm | 12 cm | 0,89 m | 1 | Même sens | Legacy Kit et Starter Kit |
+| Heartline roll | 6 cm | 3 cm | 0,89 m | 1 | Même sens | Non |
 | Zero-g roll | 23 cm | 17 cm | 1,01 m | 1 | Même sens | Non |
 | Immelmann | 25 cm | 16 cm | 1,16 m | 1 | Demi-tour | Legacy Kit |
 | Dive loop | Entrée à 16 cm de haut | 16 cm | 1,16 m | 1 | Demi-tour | Non |
+| Flèche | Launch | 39 cm | 0,89 m | 0 | Par où il est venu | Non |
 
 La descente à prévoir part du point le plus haut et arrive au bas de la figure. Elle compte 20 % d'énergie perdue en route et une marge pour passer le sommet : voir [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces). Celle du Legacy Kit fait environ 26 cm. Une seule des figures hautes peut donc la suivre. Les autres viennent plus tard, plus basses.
 
