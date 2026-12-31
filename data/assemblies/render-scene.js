@@ -8,7 +8,7 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { GLTFLoader } from '/vendor/three/addons/GLTFLoader.js';
 
-const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4 }; // assets/js/scene.js
+const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4, spine: 0x3d4047 }; // assets/js/scene.js
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
@@ -179,7 +179,7 @@ function build(def) {
     }
     const tone = line.tone || 'plastic';
     const material = new THREE.MeshStandardMaterial(
-      tone === 'metal' ? { color: INK.metal, roughness: 0.4, metalness: 0.55 } : tone === 'rail' ? { color: INK.rail, roughness: 0.45, metalness: 0 } : { color: INK.fresh, roughness: 0.55, metalness: 0.05 }
+      tone === 'metal' ? { color: INK.metal, roughness: 0.4, metalness: 0.55 } : tone === 'rail' ? { color: INK.rail, roughness: 0.45, metalness: 0 } : { color: tone === 'spine' ? INK.spine : INK.fresh, roughness: 0.55, metalness: 0.05 }
     );
     material.shadowSide = THREE.DoubleSide;
     object.traverse((node) => {

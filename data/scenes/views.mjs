@@ -12,6 +12,9 @@
      colour     structure noire, rails et chaîne clairs ; `final` : le circuit fini, avec le train */
 import * as T from '../../assets/vendor/three/three.module.min.js';
 
+/** Les caisses du train sont blanches, dans toutes les scènes de montage. */
+export const TRAIN_WHITE = '#f6f6f4';
+
 export const ISO = [1, 1, -1], FACE = [0, 1, -1], OTHER = [-1, 1, 1], WIDE = [-1, 1, -1];
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);

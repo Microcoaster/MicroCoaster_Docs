@@ -171,9 +171,9 @@ function boltAndNut(Q, h, nutFrom = 14) {
 
 /* La voie : les traverses pressées sur la spine (planche 34), puis un rail de chaque côté (planche 6). */
 {
-  assembly('track', [58, 24, 1.02]);
-  const N = 6, L = (N - 1) * TRACK.pitch + 5;
-  shape({ kind: 'profile', radius: TRACK.spineRadius, bore: HOLLOW.spine, length: L }, along(V(-L / 2, TRACK.spineOffset, 0), X, Y), 'plastic', new T.Box3(V(-2, 0, -2), V(2, L, 2)));
+  assembly('track', [62, 13, 1.0]);
+  const N = 6, L = (N - 1) * TRACK.pitch + 5, OVER = 7; // la spine dépasse des traverses : on voit le tube tenu dans la pince
+  shape({ kind: 'profile', radius: TRACK.spineRadius, bore: HOLLOW.spine, length: L + 2 * OVER }, along(V(-L / 2 - OVER, TRACK.spineOffset, 0), X, Y), 'spine', new T.Box3(V(-2, 0, -2), V(2, L + 2 * OVER, 2)));
   const ties = [];
   for (let i = 0; i < N; i++) ties.push(add('tie', M4().makeTranslation((i - (N - 1) / 2) * TRACK.pitch, 0, 0)));
   for (const tie of ties) move(tie, V(0, 18, 0), 0.5);

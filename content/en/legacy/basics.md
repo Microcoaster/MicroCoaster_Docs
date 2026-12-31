@@ -50,7 +50,7 @@ The track rests on the structure through these mounts. They are pushed into the 
 
 ### The track
 
-::assembly track | The track: crossties pressed one by one onto the spine, then a rail on each side, clipped over the arm tips
+::assembly track | The track: crossties clipped one by one onto the spine, then a rail on each side, clipped over the arm tips
 
 The crosstie, the part [Track-A](part:legacy-track-a), joins the spine to the two rails. Its foot clips onto the spine. The rails are hollow and slotted along their whole length: the round tip of each arm clips into the slot.
 

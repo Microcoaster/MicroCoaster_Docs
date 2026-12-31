@@ -10,7 +10,7 @@
 
    Le modèle ne se découpe pas comme la liste du manuel (data/sets/train.json, 22 lignes). Trois tables font le lien :
      LIGNES    pour chaque pièce du modèle, les lignes de la liste qu'elle représente ;
-     unités    une roue est dessinée en trois volumes (bague extérieure, bague intérieure, axe) et un porte-roues en
+     unités    un roulement est dessiné en deux volumes (bague extérieure, bague intérieure) et un porte-roues en
                deux coquilles : le lecteur n'en voit qu'un objet, qu'il survole et isole d'un bloc ;
      REPERES   les repères numérotés de la vue éclatée, un par ligne de la liste, à l'endroit où la pièce se trouve.
    Le lecteur ne lit que les noms et les quantités de la liste, que la page fournit dans `.train3d-lines`. */
@@ -107,8 +107,8 @@ const PAS_TRAVERSE = 14.2;
 const MATIERE = {
   chariot: 'noir', nez: 'blanc', chassis_avant: 'timon', chassis_milieu: 'timon', chassis_arriere: 'timon', caisse: 'blanc',
   coque_siege: 'blanc', garniture: 'garniture', harnais_gauche: 'fil', harnais_droit: 'fil', coquille_avant: 'grenu', coquille_arriere: 'grenu',
-  roue_porteuse: 'acier', roue_laterale: 'acier', roue_dessous: 'acier', roulement_timon: 'acier', bague_porteuse: 'acier', bague_galet: 'acier',
-  axe_porteuse: 'visserie', axe_lateral: 'visserie', axe_dessous: 'visserie', vis_coquille: 'visserie', vis_caisse: 'visserie', vis_nez: 'visserie',
+  roue_porteuse: 'acier', roue_laterale: 'acier', roue_dessous: 'acier', roulement_timon: 'acier', bague_galet: 'acier',
+  vis_coquille: 'visserie', vis_caisse: 'visserie', vis_nez: 'visserie',
 };
 // Les lignes de la liste (numéros de data/sets/train.json, à partir de 1) que chaque pièce du modèle représente.
 const LIGNES = {
@@ -117,8 +117,8 @@ const LIGNES = {
   chassis_avant: [11, 13, 15], chassis_milieu: [11, 14, 15], chassis_arriere: [12, 14, 16],
   caisse: [17], garniture: [18], coque_siege: [19], harnais_gauche: [20], harnais_droit: [20], nez: [21, 22],
 };
-// Les bagues intérieures et les axes font partie de leur roue : ils prennent ses lignes.
-const DE_LA_ROUE = { p: [1], l: [2], d: [2], t0: [4], t1: [4] };
+// La bague intérieure d'un roulement en fait partie : elle prend sa ligne.
+const DE_LA_ROUE = { t0: [4], t1: [4] };
 
 /* Les repères de la vue éclatée. Un par ligne de la liste.
      n    les numéros portés                v   le véhicule : 0, le châssis avant ; 1 à 3, les wagons
@@ -145,7 +145,7 @@ const REPERES = [
   { n: [12], v: 3, p: 'chassis_arriere', at: [0.03, 0.5, 0.95], off: [4, 10] },
   { n: [16], v: 3, p: 'chassis_arriere', at: [0.35, 0.75, 0], off: [-8, -15] },
   { n: [7, 8], v: 3, p: 'coquille_arriere', s: 'porte-roues gauche', at: [0, 0.5, 0.7], off: [12, 8] },
-  { n: [1], v: 3, p: 'roue_porteuse', s: 'porte-roues gauche', at: [0.5, 0.5, 0.5], off: [6, 12] },
+  { n: [1], v: 3, p: 'roue_porteuse', s: 'porte-roues gauche', at: [0.76, 0.76, 0.5], off: [6, 12] },
   { n: [2], v: 3, p: 'roue_laterale', s: 'porte-roues gauche', at: [0.5, 0.5, 0.5], off: [13, -3] },
   { n: [3], v: 3, p: 'vis_coquille', s: 'porte-roues gauche', i: 1, at: [0.5, 0.5, 0.5], off: [-2, -14] },
 ];
@@ -158,7 +158,7 @@ const X_AVANT = [0, PI / 2, 0];
 const TETE_BAS = [PI, 0, 0];
 
 // Une liaison : [pièce, sur quoi, par quel point, orientation, écart de la vue éclatée, moment, compléments].
-// Une roue, sa bague intérieure et son axe partent ensemble : ils gardent le même écart.
+// Une roue est d'une seule pièce, avec son pivot en cône de chaque côté (data/scenes/wheels.mjs).
 function porteRoues(c, sur, cote, tete = 1) {
   const s = cote;
   const y = s * c.Y;
@@ -171,14 +171,8 @@ function porteRoues(c, sur, cote, tete = 1) {
     ['coquille_avant', sur, [0, y, 0], [0, 0, 0], [9, s * 17, 0], 0.35, { miroir: M, tete, g: 'c' }],
     ['coquille_arriere', sur, [0, y, 0], [0, 0, 0], [-9, s * 17, 0], 0.35, { miroir: M, tete, g: 'c' }],
     ...VIS_COQUILLE.map(([v, z]) => ['vis_coquille', sur, [tete * FACE_VIS, y + s * v, z], [0, (tete * PI) / 2, 0], [tete * 19, s * 17, 0], 0.15, {}]),
-    ['axe_porteuse', sur, t(0.275, c.zPorteuse), COUCHE, haut, 0.3, { g: 'p' }],
-    ['bague_porteuse', sur, t(0, c.zPorteuse), COUCHE, haut, 0.3, { g: 'p' }],
     ['roue_porteuse', sur, t(0, c.zPorteuse), COUCHE, haut, 0.3, { g: 'p' }],
-    ['axe_lateral', sur, t(c.yGalet, 0), [0, 0, 0], flanc, 0.3, { g: 'l' }],
-    ['bague_galet', sur, t(c.yGalet, 0), [0, 0, 0], flanc, 0.3, { g: 'l' }],
     ['roue_laterale', sur, t(c.yGalet, 0), [0, 0, 0], flanc, 0.3, { g: 'l' }],
-    ['axe_dessous', sur, t(-0.15, c.zDessous), COUCHE, bas, 0.3, { g: 'd' }],
-    ['bague_galet', sur, t(0, c.zDessous), COUCHE, bas, 0.3, { g: 'd' }],
     ['roue_dessous', sur, t(0, c.zDessous), COUCHE, bas, 0.3, { g: 'd' }],
   ];
   for (const l of L) l[6].sous = `porte-roues ${s > 0 ? 'gauche' : 'droit'}`;
@@ -299,9 +293,9 @@ function train(geo) {
    dans les creux (attribut « usure », premier canal), des arêtes éclaircies par le frottement (second canal), un grain
    plus gros sur le pan incliné des porte-roues, et des stries circulaires sur les pièces tournées. */
 
-const COULEURS = { blanc: '#c8bfad', noir: '#222325', garniture: '#ab7845', fil: '#17181a', acier: '#cfc8bd', visserie: '#bfb8ad' };
+const COULEURS = { blanc: '#d2d4d5', noir: '#222325', garniture: '#ab7845', fil: '#17181a', acier: '#c9cbce', visserie: '#b9bbbe' };
 const FICHES = {
-  blanc: { c: 'blanc', r: 0.42, m: 0, grain: 0.0012, taille: 5, creux: 0.3, poussiere: '#8f8673', arete: 0.02, voile: 0.16 },
+  blanc: { c: 'blanc', r: 0.42, m: 0, grain: 0.0012, taille: 5, creux: 0.3, poussiere: '#8a8c8e', arete: 0.02 },
   noir: { c: 'noir', r: 0.37, m: 0, grain: 0.0045, taille: 9, creux: 0.14, poussiere: '#6d6a63', arete: 0.1 },
   grenu: { c: 'noir', r: 0.37, m: 0, grain: 0.0045, taille: 9, creux: 0.14, poussiere: '#6d6a63', arete: 0.1, grenu: 1 },
   garniture: { c: 'garniture', r: 0.47, m: 0, grain: 0.0012, taille: 6, creux: 0.34, poussiere: '#6b4a2a', arete: 0.05, voile: 0.06 },

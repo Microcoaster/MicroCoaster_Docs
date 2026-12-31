@@ -50,7 +50,7 @@ C'est par ces embases que la voie repose sur la structure. Elles s'enfoncent dan
 
 ### La voie
 
-::assembly track | La voie : les traverses pressées une à une sur la spine, puis un rail de chaque côté, clipsé sur le bout des bras
+::assembly track | La voie : les traverses clipsées une à une sur la spine, puis un rail de chaque côté, clipsé sur le bout des bras
 
 La traverse, la pièce [Track-A](part:legacy-track-a), relie la spine aux deux rails. Son pied se clipse sur la spine. Les rails sont creux et fendus sur toute leur longueur : le bout rond de chaque bras se clipse dans la fente.
 

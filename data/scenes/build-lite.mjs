@@ -15,7 +15,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { ISO, FACE, OTHER, WIDE, pos, clipOff, number, compose, marks, plates } from './views.mjs';
+import { TRAIN_WHITE, ISO, FACE, OTHER, WIDE, pos, clipOff, number, compose, marks, plates } from './views.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -955,7 +955,7 @@ export function __assemble(three) {
       byKey.get(k).instances.push(pq(frame.clone().multiply(part.m)));
     }
   }
-  made.tones.blanc.color = '#ece8df'; // les caisses de la photo de la page 4 sont plus blanches que la matière de la page du train
+  made.tones.blanc.color = TRAIN_WHITE;
   return { model: '/models/train-pieces.bin', detail: 'leger', tones: made.tones, parts: [...byKey.values()] };
 }
 

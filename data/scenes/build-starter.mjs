@@ -15,7 +15,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as T from '../../assets/vendor/three/three.module.min.js';
-import { ISO, FACE, OTHER, WIDE, pos, dirY, clipOff, number, compose, marks, plates } from './views.mjs';
+import { TRAIN_WHITE, ISO, FACE, OTHER, WIDE, pos, dirY, clipOff, number, compose, marks, plates } from './views.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -605,12 +605,54 @@ function course(A) {
    segment d'avant et la paroi du suivant. */
 const LAP = { x: 2.4, y: -11.2, z: 6, unitZ: 6.1, screws: [-1.92, 1.92] };
 const CHAIN = { pitch: 5.9, up: -3.4, down: -13.9 };
+/* Le Track-Bridge est droit et rigide : la spine et les rails passent droits sur toute sa longueur. De part et d'autre, ils
+   prennent la courbe la plus souple qui rejoint la voie d'origine, sans bouger au clip `hold` : celle dont la courbure
+   varie le moins (moindres carrés sur la différence troisième). Sans cela, les extrémités du pont sortent des rails. */
+function straighten(PATH, from, to, hold, reach = 50) {
+  const old = PATH.map((q) => q.P.toArray()), a = from - Math.ceil(1 / STEP), b = to + Math.ceil(1 / STEP);
+  const first = a - Math.round(reach / STEP), last = Math.min(PATH.length - 5, hold + Math.round(reach / STEP));
+  // Les inconnues : chaque point libre, puis les deux bouts de la droite du pont.
+  const free = [], at = new Map();
+  for (let i = first; i <= last; i++) if ((i < a || i > b) && Math.abs(i - hold) > 1) { at.set(i, [[free.length, 1]]); free.push(i); }
+  const m = free.length + 2;
+  for (let i = a; i <= b; i++) { const f = (i - a) / (b - a); at.set(i, [[m - 2, 1 - f], [m - 1, f]]); }
+  const rows = [];
+  for (let i = first - 3; i <= last; i++) {
+    const row = new Array(m).fill(0), rest = [0, 0, 0];
+    [-1, 3, -3, 1].forEach((c, k) => { if (at.has(i + k)) for (const [u, w] of at.get(i + k)) row[u] += c * w; else old[i + k].forEach((v, d) => { rest[d] -= c * v; }); });
+    rows.push([row, rest]);
+  }
+  const N = Array.from({ length: m }, (_, r) => [...Array.from({ length: m }, (_, c) => rows.reduce((x, [row]) => x + row[r] * row[c], 0)), ...[0, 1, 2].map((d) => rows.reduce((x, [row, rest]) => x + row[r] * rest[d], 0))]);
+  for (let c = 0; c < m; c++) { // Gauss-Jordan
+    let pivot = c;
+    for (let r = c + 1; r < m; r++) if (Math.abs(N[r][c]) > Math.abs(N[pivot][c])) pivot = r;
+    [N[c], N[pivot]] = [N[pivot], N[c]];
+    for (let r = 0; r < m; r++) if (r !== c) { const k = N[r][c] / N[c][c]; if (k) for (let x = c; x < m + 3; x++) N[r][x] -= k * N[c][x]; }
+  }
+  const found = (u) => [0, 1, 2].map((d) => N[u][m + d] / N[u][u]);
+  let moved = 0;
+  for (const [i, terms] of at) {
+    PATH[i].P.set(0, 0, 0);
+    for (const [u, w] of terms) PATH[i].P.addScaledVector(V(...found(u)), w);
+    moved = Math.max(moved, PATH[i].P.distanceTo(V(...old[i])));
+  }
+  const flat = PATH[Math.round((a + b) / 2)].n.clone();
+  for (let i = first; i <= last; i++) {
+    const q = PATH[i], x = Math.min(1, Math.max(0, (a - i) / (a - first), (i - b) / (hold - b)));
+    q.t = PATH[i + 1].P.clone().sub(PATH[i - 1].P).normalize();
+    q.n.lerp(flat, 1 - x * x * (3 - 2 * x)); // et le même dévers sur toute la longueur du pont
+    q.n.addScaledVector(q.t, -q.n.dot(q.t)).normalize();
+  }
+  say(`Track-Bridge : voie droite sur le pont, déplacée de ${moved.toFixed(2)} mm au plus autour`);
+}
 export function build(over = {}) {
   const first = assemble(over, 'supports');
   const { PATH, LIFTPATH, AIMS } = course(first);
   const A = assemble({ ...over, aims: AIMS }, 'supports');
   const { add, joint, mate, along, onTrack, HEADS, LIFT, UNIT, D, pieces, JOINTS } = A;
   const TRACK_LENGTH = (PATH.length - 1) * STEP;
+  const bridgeIndex = AIMS.S11.index - Math.round(D.bridge / STEP), bridgeLength = 19.8;
+  straighten(PATH, bridgeIndex, bridgeIndex + Math.round(bridgeLength / STEP), AIMS.S11.index);
 
   A.setTag('mounts', 28);
   const mountAt = new Set();
@@ -627,7 +669,6 @@ export function build(over = {}) {
 
   /* Les traverses, à pas régulier, sauf à la place des clips et du Track-Bridge. Le pas est celui qui pose le nombre de
      traverses du sachet. */
-  const bridgeIndex = AIMS.S11.index - Math.round(D.bridge / STEP), bridgeLength = 19.8;
   const split = AIMS.S5.index + Math.round((AIMS.S7.index - AIMS.S5.index) / 2); // les planches 30 et 31 se partagent la voie
   const lay = (pitch) => {
     const out = [];
@@ -986,6 +1027,7 @@ export function __assemble(three) {
         byKey.get(k).instances.push(pq(frame.clone().multiply(part.m)));
       }
     }
+    made.tones.blanc.color = TRAIN_WHITE;
     return { model: '/models/train-pieces.bin', detail: 'leger', tones: made.tones, parts: [...byKey.values()] };
   }
 
