@@ -690,6 +690,10 @@ img[data-tone='cutout'] {
 .pview-wide .pview-fig a {
   aspect-ratio: 16 / 9;
 }
+/* Fiche de kit dont les images sont des rendus 16/9 : même grille que les autres kits, cadre au format de l'image */
+.pview-kit-wide .pview-fig a {
+  aspect-ratio: 16 / 9;
+}
 .pview-fig img {
   display: block;
   width: 100%;

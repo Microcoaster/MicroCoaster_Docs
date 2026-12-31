@@ -4393,10 +4393,10 @@
    ],
    "images": [
     {
-     "file": "kit-starter-kit-lite-3d-2",
+     "file": "kit-starter-kit-lite-3d-3",
      "view": "3d",
-     "w": 1584,
-     "h": 1200,
+     "w": 1400,
+     "h": 1400,
      "caption": {
       "en": "The finished layout in 3D.",
       "fr": "Le circuit terminé en 3D."

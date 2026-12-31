@@ -7,11 +7,13 @@
   };
   const views = [...new Set(item.images.map((i) => i.view))];
   // Des onglets « Dessin, 3D » disent ce qu'on va voir ; « 3D 1, 3D 2 », non : des vignettes le montrent.
-  const thumbs = item.images.length > 3 || (item.images.length > 1 && views.length === 1);
+  // Les fiches de kits ont toutes la même présentation : l'image à gauche, les faits et les vignettes à droite.
+  const kit = item.kind === 'kit' || item.kind === 'collector';
+  const thumbs = item.images.length > 3 || (kit && item.images.length > 1) || (item.images.length > 1 && views.length === 1);
   // La scène prend le format de la première image : carrée le plus souvent, large pour les rendus, haute pour les photos de téléphone.
   const lead = item.images[0];
   const ratio = lead && lead.w ? lead.w / lead.h : 1;
-  const stage = ratio > 1.3 ? ' pview-wide' : ratio < 0.8 ? ' pview-tall' : '';
+  const stage = kit ? (ratio > 1.5 ? ' pview-kit-wide' : '') : ratio > 1.3 ? ' pview-wide' : ratio < 0.8 ? ' pview-tall' : '';
   // Une seule version sans remise : le prix et le stock sont déjà écrits en tête, un tableau d'une ligne les répéterait.
   const priceTable = Boolean(item.variants) && (item.variants.length > 1 || item.variants.some((v) => v.was));
   const priceTitle = retired || priceTable ? t('parts.prices') : t('parts.price');
