@@ -955,7 +955,8 @@ export function build(over = {}) {
     chain.loop = 2 * length + 2 * turn;
     const where = (d) => {
       let k = run.findIndex((q) => q.s >= d);
-      if (k <= 0) k = 1;
+      if (k < 0) k = run.length - 1; // au bout du brin, à un arrondi près
+      if (k === 0) k = 1;
       const a = run[k - 1], b = run[k], u = (d - a.s) / (b.s - a.s || 1);
       return { P: a.P.clone().lerp(b.P, u), t: a.t.clone().lerp(b.t, u).normalize(), n: a.n.clone().lerp(b.n, u).normalize() };
     };
@@ -970,7 +971,7 @@ export function build(over = {}) {
       return onTrack(q.P.clone().addScaledVector(q.n, mid - radius * c).addScaledVector(q.t, -radius * sn), q.t.clone().multiplyScalar(-c).addScaledVector(q.n, sn), q.n.clone().multiplyScalar(-c).addScaledVector(q.t, -sn));
     };
     const links = { hook: [], flat: [] };
-    chain.links = Math.round(chain.loop / chain.pitch);
+    chain.links = 5 * Math.round(chain.loop / chain.pitch / 5); // un crochet tous les cinq maillons, sur toute la boucle
     for (let i = 0; i < chain.links; i++) (i % 5 === 0 ? links.hook : links.flat).push(place((i * chain.loop) / chain.links));
     const listed = JSON.parse(fs.readFileSync(path.join(here, '../sets/chain.json'), 'utf8')).legacy;
     const qty = (label) => listed.find((l) => l.label === label).qty;
@@ -1308,7 +1309,7 @@ if (MAIN) {
       gauge: 18, railRadius: 1.7, spineOffset: -SPINE, spineRadius: 2, spine: B.SPINES,
       path: PATH.map(sample), lift: LIFTPATH.map(sample), length: Math.round(TRACK_LENGTH), liftLength: Math.round((LIFTPATH.length - 1) * STEP),
     },
-    chain: { pitch: chain.pitch, loop: Math.round(chain.loop * 10) / 10, links: chain.links },
+    chain: { pitch: Math.round((chain.loop / chain.links) * 1000) / 1000, loop: Math.round(chain.loop * 10) / 10, links: chain.links },
     steps: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((n) => ({ n, parts: pieces.filter((p) => p.chapter === n).map(line) })),
     overview: [],
   };

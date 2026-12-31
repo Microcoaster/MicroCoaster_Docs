@@ -344,7 +344,7 @@ function kitsTable(labels) {
   };
   const euro = (value) => catalogue.money(labels.lang, value, cur, true);
   const last = (k) => (k.from === null ? unknown : `<span class="kits-price">${euro(k.from)}${k.from === k.to ? '' : ` – ${euro(k.to)}`}</span>`);
-  // Dans le tableau, toutes les images sont la photo de studio du kit : une image marquée `compare` passe avant la couverture.
+  // Dans le tableau, tous les kits ont la même prise de vue : l'image 3D marquée `compare`.
   const img = (k) => {
     const c = k.images.find((im) => im.compare) || catalogue.cover(k);
     return c.placeholder

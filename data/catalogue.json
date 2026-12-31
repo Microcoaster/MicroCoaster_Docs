@@ -3895,6 +3895,17 @@
      "w": 1000,
      "h": 1000,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Starter_Kit_Shopify_Image_7.webp"
+    },
+    {
+     "file": "kit-starter-kit-3d-1",
+     "view": "3d",
+     "w": 1400,
+     "h": 1400,
+     "caption": {
+      "en": "The finished layout in 3D.",
+      "fr": "Le circuit terminé en 3D."
+     },
+     "compare": true
     }
    ],
    "basis": "shop",
@@ -4180,6 +4191,17 @@
      "w": 1000,
      "h": 1000,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Choose_your_assembly.webp"
+    },
+    {
+     "file": "kit-legacy-kit-3d-1",
+     "view": "3d",
+     "w": 1400,
+     "h": 1400,
+     "caption": {
+      "en": "The finished layout in 3D.",
+      "fr": "Le circuit terminé en 3D."
+     },
+     "compare": true
     }
    ],
    "basis": "shop",
@@ -4395,7 +4417,7 @@
    ],
    "images": [
     {
-     "file": "kit-starter-kit-lite-3d-3",
+     "file": "kit-starter-kit-lite-3d-4",
      "view": "3d",
      "w": 1400,
      "h": 1400,
@@ -4734,6 +4756,17 @@
       "fr": "Même photo que sur la fiche du Legacy Kit : le circuit avant l'ajout des deux extensions."
      },
      "hidden": true
+    },
+    {
+     "file": "kit-legacy-plus-kit-3d-1",
+     "view": "3d",
+     "w": 1400,
+     "h": 1400,
+     "caption": {
+      "en": "The Legacy Kit in 3D, with the Length Expansion and the Height Expansion.",
+      "fr": "Le Legacy Kit en 3D, avec la Length Expansion et la Height Expansion."
+     },
+     "compare": true
     }
    ],
    "basis": "shop",

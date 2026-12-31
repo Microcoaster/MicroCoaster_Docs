@@ -308,16 +308,28 @@ function crankUnit(THREE, unit) {
   };
   const w = unit.wheel;
   group.add(drum(w.x, w.y, c.half - 1.5, w.z - 0.4, w.radius + 1.3, 48));
+  // Ce qui tourne : `turn`, les tours faits pour un tour du pignon de la chaîne ; négatif, dans le sens des aiguilles d'une montre.
+  const spin = (x, y, turn, ...nodes) => {
+    const pivot = new THREE.Group();
+    pivot.position.set(x, y, 0);
+    pivot.userData.turn = turn;
+    for (const node of nodes) {
+      node.position.x -= x;
+      node.position.y -= y;
+      pivot.add(node);
+    }
+    return pivot;
+  };
   const wheel = new THREE.Mesh(gear(w.radius, w.teeth, w.depth, 1.4));
   wheel.position.set(w.x, w.y, w.z);
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 3.7, w.handle, 20));
   handle.rotation.x = Math.PI / 2;
   handle.position.set(w.x + w.crank[0], w.y + w.crank[1], w.z + w.depth + 0.4 + w.handle / 2);
-  metal(wheel, drum(w.x, w.y, w.z + w.depth - 0.3, w.z + w.depth + 0.9, w.radius - 3.4, 48), drum(w.x, w.y, w.z + w.depth + 0.6, w.z + w.depth + 3.4, 2.4, 16), handle);
   const p = unit.pinion;
+  metal(spin(w.x, w.y, p.teeth / w.teeth, wheel, drum(w.x, w.y, w.z + w.depth - 0.3, w.z + w.depth + 0.9, w.radius - 3.4, 48), drum(w.x, w.y, w.z + w.depth + 0.6, w.z + w.depth + 3.4, 2.4, 16), handle));
   const pinion = new THREE.Mesh(gear(p.radius, p.teeth, p.depth, 1.3));
   pinion.position.set(p.x, p.y, w.z + 0.3);
-  group.add(pinion);
+  group.add(spin(p.x, p.y, -1, pinion));
   group.add(drum(p.x, p.y, -10.4, w.z + p.depth + 1.6, 2.3, 16)); // l'axe du pignon : il traverse le berceau et porte la roue de la chaîne
   group.add(drum(p.x, p.y, -2.1, 2.1, 3.3, 20)); // la roue de la chaîne, entre les deux flasques
   return group;
@@ -560,13 +572,14 @@ function course(THREE, track) {
   return { length, crest: start[track.lift.length - 1], poses, height: (s) => at(s)[1], gap };
 }
 
+const CHAIN = 85; // la vitesse de la chaîne du lift, en millimètres par seconde
+
 /**
  * La vitesse du train tout au long du tour, en millimètres par seconde, un nombre par millimètre. La chaîne le monte sans
  * hâte ; passé la crête, il prend sa vitesse de la hauteur perdue, moins les frottements, puis ralentit au freinage et avant
  * le bloc. La pesanteur est réduite : à la vraie vitesse, le tour durerait trois secondes.
  */
 function pace(line, vehicles) {
-  const CHAIN = 85;
   const PULL = 1150;
   const LOSS = 0.022;
   const middle = vehicles.reduce((sum, x) => sum + x, 0) / vehicles.length;
@@ -596,12 +609,51 @@ function pace(line, vehicles) {
   return (s) => speed[Math.floor(((s % line.length) + line.length) % line.length)] || CHAIN;
 }
 
+/**
+ * La chaîne en marche. `sets` : les maillons à crochet puis les plats, { meshes: [ { mesh, local } ], at: [ [x, y, z, 0, 0, qz, qw], … ] } ;
+ * `turning` : ce que le pignon entraîne. Le lift est droit vu de dessus : un maillon ne tourne qu'autour de z. Chacun glisse
+ * vers la place du suivant, le long de l'arc que dessinent leurs deux directions.
+ */
+function drive(THREE, { pitch, links }, sets, turning) {
+  const TEETH = 7; // une dent par maillon
+  const used = [0, 0];
+  const rest = [];
+  for (let i = 0; i < links; i++) {
+    const k = i % 5 === 0 ? 0 : 1; // un maillon à crochet, puis quatre plats
+    const a = sets[k].at[used[k]];
+    rest.push({ x: a[0], y: a[1], z: a[2], turn: 2 * Math.atan2(a[5], a[6]), k, slot: used[k]++ });
+  }
+  const wrap = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+  const start = turning.map((node) => node.rotation.z);
+  const m = new THREE.Matrix4();
+  let gone = 0; // le chemin fait par la chaîne, en maillons
+  return (distance) => {
+    gone = (gone + distance / pitch) % (links * TEETH * 40); // un compte rond pour le pignon comme pour la manivelle
+    const whole = Math.floor(gone);
+    const f = gone - whole;
+    const [h0, h1, h2, h3] = [(1 + 2 * f) * (1 - f) ** 2, f * (1 - f) ** 2, f * f * (3 - 2 * f), f * f * (f - 1)];
+    rest.forEach(({ k, slot }, i) => {
+      const a = rest[(i + whole) % links];
+      const b = rest[(i + whole + 1) % links];
+      const l = Math.hypot(b.x - a.x, b.y - a.y);
+      const swing = wrap(b.turn - a.turn);
+      const arc = Math.abs(swing) > 0.01 ? (l * swing) / 2 / Math.sin(swing / 2) : l;
+      const x = h0 * a.x + h2 * b.x + arc * (h1 * Math.cos(a.turn) + h3 * Math.cos(b.turn));
+      const y = h0 * a.y + h2 * b.y + arc * (h1 * Math.sin(a.turn) + h3 * Math.sin(b.turn));
+      m.makeRotationZ(a.turn + swing * f).setPosition(x, y, a.z);
+      for (const { mesh, local } of sets[k].meshes) mesh.setMatrixAt(slot, m.clone().multiply(local));
+    });
+    for (const { meshes } of sets) for (const { mesh } of meshes) mesh.instanceMatrix.needsUpdate = true;
+    turning.forEach((node, i) => (node.rotation.z = start[i] + (node.userData.turn * gone * 2 * Math.PI) / TEETH));
+  };
+}
+
 /** Les pièces d'un circuit qui ne bouge plus, regroupées par forme et par teinte : bien moins d'ordres à donner à la carte graphique. */
 function pack(THREE, world) {
   const groups = new Map();
   world.updateMatrixWorld(true);
   world.traverse((node) => {
-    if (!node.isMesh || node.isInstancedMesh) return;
+    if (!node.isMesh || node.isInstancedMesh || node.userData.turns) return;
     const id = `${node.geometry.uuid} ${node.material.uuid}`;
     if (!groups.has(id)) groups.set(id, []);
     groups.get(id).push(node);
@@ -684,6 +736,8 @@ export async function view(canvas, options) {
   const world = new THREE.Group();
   scene.add(world);
 
+  const turning = [];
+  const chain = [];
   const lines = data.steps.flatMap((s) => s.parts).concat(plate.final ? data.overview || [] : []);
   for (const line of lines) {
     if (!plate.final && line.plate > plate.n) continue;
@@ -737,6 +791,7 @@ export async function view(canvas, options) {
             mesh.setMatrixAt(i, m.multiply(local));
           });
           mesh.userData.painted = true;
+          mesh.userData.local = local;
           object.add(mesh);
           if (line.pull) pulled.add(line.pull);
         });
@@ -781,6 +836,16 @@ export async function view(canvas, options) {
     if (plate.under && /^(platform|foot)/.test(line.model)) object.traverse((node) => { if (node.isMesh && !node.userData.sole) { const under = sole(THREE, node.geometry); if (under) { const mesh = new THREE.Mesh(under, node.material); mesh.userData.sole = true; node.add(mesh); } } });
     object.name = line.model;
     world.add(object);
+    if (options.run) {
+      object.traverse((node) => {
+        if ((node.userData.name || node.name) === 'sprocket') node.userData.turn = -1; // le pignon du bloc motorisé
+        if (!node.userData.turn) return;
+        turning.push(node);
+        node.traverse((n) => (n.userData.turns = true));
+      });
+      const kind = ['chain-link-dog', 'chain-link'].indexOf(line.model);
+      if (kind >= 0) chain[kind] = { at: line.instances, meshes: object.children.map((mesh) => ({ mesh, local: mesh.userData.local })) };
+    }
     // Le repère d'un support, comme sur les planches du manuel : sa lettre, à mi-longueur, sur les pièces de l'étape.
     if (!check && !colour && fresh && line.length && (line.letter || /^Support-/.test(line.label || ''))) {
       const sprite = letterSprite(THREE, line.letter || line.label.slice(-1), made);
@@ -818,6 +883,17 @@ export async function view(canvas, options) {
     train = {
       at: line.crest - data.train.head,
       speed: options.run ? pace(line, data.train.vehicles) : null,
+      pull: options.run && chain[0] && chain[1] ? drive(THREE, data.chain, chain, turning) : null,
+      chain: CHAIN, // la vitesse de la chaîne à cet instant
+      go(dt) {
+        const step = train.speed(train.at) * dt;
+        train.at = (train.at + step) % line.length;
+        // La chaîne démarre quand le train arrive au pied du lift, et s'arrête quand le dernier wagon a passé la crête.
+        const wanted = train.at > line.length - 70 || train.at + data.train.vehicles[data.train.vehicles.length - 1] < line.crest ? CHAIN : 0;
+        train.chain += Math.max(-dt * 200, Math.min(dt * 200, wanted - train.chain));
+        train.moved += train.chain * dt;
+      },
+      moved: 0, // ce que la chaîne a avancé depuis la dernière image
       place() {
         const frames = line.poses(train.at, data.train);
         for (const { mesh, of, seats } of cars) {
@@ -879,8 +955,10 @@ export async function view(canvas, options) {
     if (gone || !last) return;
     let left = Math.min(0.1, Math.max(0, now - last) / 1000);
     last = now;
-    for (; left > 0; left -= 0.008) train.at += train.speed(train.at) * Math.min(left, 0.008);
+    for (; left > 0; left -= 0.008) train.go(Math.min(left, 0.008));
     train.place();
+    if (train.pull && train.moved) train.pull(train.moved);
+    train.moved = 0;
     render();
     requestAnimationFrame(roll);
   };
