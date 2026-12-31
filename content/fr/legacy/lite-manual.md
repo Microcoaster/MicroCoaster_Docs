@@ -1,14 +1,14 @@
 ---
 title: Manuel du Starter Kit Lite
 nav: Manuel Starter Kit Lite
-description: Le montage complet du Starter Kit Lite, de la première plateforme au train, avec les pièces de chaque chapitre, des vues 3D et les planches du manuel.
+description: Le montage complet du Starter Kit Lite, de la première plateforme au train, avec les pièces de chaque chapitre et des vues 3D.
 forum: legacy
 updated: 2026-12-31
 ---
 
-Voici le montage complet du [Starter Kit Lite](part:kit-starter-kit-lite) (référence 150325, dès 8 ans), de la première plateforme au train. Le manuel imprimé ne montre que le circuit terminé, la chaîne et le train. Il n'a aucune planche pour la base, le lift, les supports et la voie : pour ces chapitres, les images de cette page sont des vues 3D faites pour cette documentation. Sur ces vues, les pièces grises sont déjà montées et les pièces noires sont celles que vous ajoutez. Le bouton « Voir en 3D » ouvre la même vue, que vous pouvez faire tourner.
+Voici le montage complet du [Starter Kit Lite](part:kit-starter-kit-lite), dès 8 ans, de la première plateforme au train. Les chapitres 1 à 6 sont montrés par des vues 3D. Sur ces vues, les pièces grises sont déjà montées et les pièces noires sont celles que vous ajoutez. Le bouton « Voir en 3D » ouvre la même vue, que vous pouvez faire tourner.
 
-Cliquez sur une image pour l'agrandir. Les planches du manuel portent le numéro de leur page.
+Cliquez sur une image pour l'agrandir.
 
 :::note Avant de commencer
 Comptez vos pièces avec l'[index des pièces](/legacy/lite-manual#index-des-pieces) de cette page et lisez [Avant de monter](/start/before-you-build). Les assemblages qui reviennent partout, deux Joint-A boulonnés, un support dans un joint, deux plateformes accrochées, sont expliqués sur la page [Les bases du système](/legacy/basics). Les mots du système sont définis dans le [Glossaire](/start/glossary).
@@ -16,15 +16,15 @@ Comptez vos pièces avec l'[index des pièces](/legacy/lite-manual#index-des-pie
 
 ## Le circuit terminé
 
-Le manuel montre le circuit terminé en deux photos. Le lift monte en ligne droite depuis le bloc du lift et bascule à la crête. La voie redescend aussitôt en tournant à gauche, fait demi-tour au-dessus du premier lobe de la base, traverse en S vers le bloc, contourne son bout par un virage bas au-dessus du second lobe et rentre dans le bloc.
+Le lift monte en ligne droite depuis le bloc du lift et bascule à la crête. La voie redescend aussitôt en tournant à gauche, fait demi-tour au-dessus du premier lobe de la base, traverse en S vers le bloc, contourne son bout par un virage bas au-dessus du second lobe et rentre dans le bloc.
 
-![Planche 4 : le circuit terminé vu de trois quarts, avec la base de plateformes, le lift sur son chevalet, la voie et le train de trois wagons sur le lift](manual:lite/04)
+![Le circuit terminé vu de trois quarts, avec la base de plateformes, le lift sur son chevalet, la voie et le train de trois wagons sur le lift](manual:lite/04)
 
 Le bloc du lift de ce kit n'a ni moteur ni accu : une manivelle entraîne la chaîne. Elle est fixée sur la grande roue dentée du flanc du bloc.
 
-![Planche 5 : le bloc du lift vu de près, avec la manivelle sur sa grande roue dentée, le petit pignon au-dessus, et le train engagé sur le bas du lift](manual:lite/05)
+![Le bloc du lift vu de près, avec la manivelle sur sa grande roue dentée, le petit pignon au-dessus, et le train engagé sur le bas du lift](manual:lite/05)
 
-La même vue en 3D, refaite sur la photo de la planche 4 :
+La même vue en 3D :
 
 ::scene lite 1 | Vue 3D 1 : le circuit terminé, avec le train sur le lift
 
@@ -163,25 +163,25 @@ Chaque rail se presse dans les extrémités des traverses. Partez de l'entrée d
 
 </details>
 
-Le circuit est fermé. Ce chapitre assemble la chaîne et la fait entrer dans le lift. La chaîne est faite de deux sortes de maillons : des maillons plats, et des maillons à crochet qui attrapent le train. Le manuel dit : disposez toutes les pièces de la chaîne dans cet ordre. L'ordre dessiné sur la planche 6 est un maillon à crochet, puis quatre maillons plats.
+Le circuit est fermé. Ce chapitre assemble la chaîne et la fait entrer dans le lift. La chaîne est faite de deux sortes de maillons : des maillons plats, et des maillons à crochet qui attrapent le train. Disposez toutes les pièces de la chaîne dans l'ordre dessiné ci-dessous : un maillon à crochet, puis quatre maillons plats, et ainsi de suite.
 
-![Planche 6 : l'ordre des maillons, la chaîne descendue dans le haut du lift (1), puis guidée vers le bas avec un outil (2)](manual:lite/06)
+![L'ordre des maillons, la chaîne descendue dans le haut du lift (1), puis guidée vers le bas avec un outil (2)](manual:lite/06)
 
 Servez-vous d'un outil pour guider la chaîne de haut en bas jusqu'à ce qu'elle atteigne le pignon. Tournez ensuite la manivelle lentement : le pignon entraîne la chaîne, qui fait le tour par le dessous du lift et remonte. Arrêtez de tourner avant que la chaîne atteigne l'entrée en haut, et reliez-la à la première pièce. Le dernier maillon se ferme avec un clic.
 
-![Planche 7 : le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:lite/07)
+![Le dernier maillon rabattu sur le premier (6), fermé avec un clic (7)](manual:lite/07)
 
-Le manuel imprime « Stop the engine » sur la planche 7 : sur le Lite, arrêtez de tourner la manivelle. Les étapes de ses planches sont numérotées 1, 2, 6 et 7 : il n'y a rien à faire entre la 2 et la 6, sinon tourner la manivelle. Les planches donnent l'ordre des maillons, pas leur nombre : la grille de ce chapitre le donne. Tout le geste est expliqué sur la page [Monter et poser la chaîne](/legacy/chain#sur-le-starter-kit-lite-une-manivelle).
+La grille de ce chapitre donne le nombre de maillons. Tout le geste est expliqué sur la page [Monter et poser la chaîne](/legacy/chain#sur-le-starter-kit-lite-une-manivelle).
 
 ::scene lite 17 | Vue 3D 17 : la chaîne dans le lift, autour du pignon du bloc en bas et de la crête en haut, avec un maillon à crochet tous les cinq maillons
 
 ## 8. Monter le train
 
-Le train est le même pour tous les kits de la Legacy Series. Son montage, ses pièces et son entretien sont sur une seule page : [Le train Legacy](/legacy/train#montage). Le manuel imprimé lui consacre ses planches 8 à 11.
+Le train est le même pour tous les kits de la Legacy Series. Son montage, ses pièces et son entretien sont sur une seule page : [Le train Legacy](/legacy/train#montage).
 
 ## Après le montage
 
-Votre circuit doit maintenant ressembler à cette vue, et à la photo de la planche 4.
+Votre circuit doit maintenant ressembler à cette vue, et à la photo du circuit terminé, en haut de la page.
 
 ::scene lite 18 | Vue 3D 18 : le circuit terminé, avec le train sur le lift
 
@@ -194,11 +194,7 @@ Avant le premier tour complet :
 
 Si le train ne finit pas le tour, allez au [Dépannage](/help/troubleshooting). Une fois que ce circuit fonctionne, chaque pièce peut être réutilisée pour un circuit de votre création. Voir [Concevoir un circuit](/layout/design) et les [extensions](/legacy/expansions).
 
-Les deux autres manuels : [Manuel du Legacy Kit](/legacy/manual) et [Manuel du Starter Kit](/legacy/starter-manual).
-
-## Le manuel et la fiche du kit
-
-La couverture du manuel nomme ce kit « Lite-Kit ». Il a été annoncé sous le nom Legacy-Lite et il est vendu sous le nom Starter Kit Lite : c'est le même kit. Sa fiche, avec d'autres photos du circuit et une vidéo du kit en marche, est résumée sur la page [Les kits Legacy Series](/legacy/kits#starter-kit-lite).
+Les deux autres manuels : [Manuel du Legacy Kit](/legacy/manual) et [Manuel du Starter Kit](/legacy/starter-manual). Les photos et la vidéo du kit en marche sont sur la page [Les kits Legacy Series](/legacy/kits#starter-kit-lite).
 
 ## Index des pièces
 
@@ -206,14 +202,6 @@ Chaque pièce du montage, avec sa quantité et les chapitres qui s'en servent. L
 
 ::kitindex lite
 
-Ce total additionne toutes les pièces des chapitres de montage : structure, voie, spine, rails, maillons de chaîne, visserie et pièces du train. Les extensions sont comptées à part. La couverture du manuel imprime 184 pièces.
+Ce total additionne toutes les pièces des chapitres de montage : structure, voie, spine, rails, maillons de chaîne, visserie et pièces du train. Les extensions sont comptées à part.
 
 Le bloc du lift avec sa manivelle et les boulons et écrous des joints sont dans la boîte sans être comptés.
-
-## Sources
-
-- Manuel du Starter Kit Lite (« Lite-Kit »), référence 150325, 16 pages : planches 4 à 11.
-- Photos du circuit terminé, planches 4 et 5 du manuel et fiche du kit : le tracé, la base, le chevalet, les supports et le lift des chapitres 1 à 6.
-- Modèles 3D officiels des pièces du Legacy Kit, fournis par l'équipe : les vues 3D et les quantités des chapitres 1 à 6, comptées sur la scène.
-- Manuel du Starter Kit, référence 130325 : le même lift, avec l'ordre de ses segments et les quatre vis M2x4 par jonction.
-- Les conseils de l'équipe et des propriétaires sont réunis sur la page [Conseils de montage](/legacy/tips).

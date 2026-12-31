@@ -3,7 +3,7 @@ title: Quelle génération ai-je ?
 nav: Les trois générations
 description: Founders Edition, Legacy Series et Zephyr n'ont pas la même voie. Trouvez la vôtre avant de suivre un guide ou de commander une pièce.
 forum: entraide
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 MicroCoaster a sorti ses montagnes russes en trois générations. Un guide écrit pour l'une ne s'applique pas aux autres, et chacune a sa propre voie.
@@ -54,10 +54,9 @@ Aller à [Zephyr](/zephyr/overview).
 
 ::shots zephyr-train-hero zephyr-train-front zephyr-train-top | Le train Zephyr, menthe et noir, sur sa voie
 
-Le train Zephyr, cinq wagons menthe et noir : sur un circuit en mini briques, puis vu de face et vu de dessus. Ce sont les images de synthèse officielles, le train est encore en développement.
+Le train Zephyr, cinq wagons menthe et noir : sur un circuit en mini briques, puis vu de face et vu de dessus. Images de synthèse : le train est encore en développement.
 
 ## Puis-je mélanger les générations ?
 
 - **Founders et Legacy.** Mélanger les deux voies n'est pas recommandé.
 - **Legacy et Zephyr.** Elles sont construites à des échelles différentes, sur des voies différentes.
-

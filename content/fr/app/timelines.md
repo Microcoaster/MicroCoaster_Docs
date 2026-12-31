@@ -3,7 +3,7 @@ title: Timelines
 description: Un éditeur temporel qui place des actions audio et d'aiguillage sur huit pistes. Comment créer une timeline, régler chaque action, la lancer et la mettre en pause.
 forum: web-app
 status: dev
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 Une timeline est une séquence temporelle. Les actions de vos modules sont placées à un temps de début sur l'une des huit pistes. Dans la version 0.1.0, deux types de modules ont des actions de timeline : le lecteur audio, pour jouer un fichier, et le Switch Track, pour basculer à gauche ou à droite.
@@ -42,7 +42,3 @@ Une timeline sans action ne peut pas être lancée. La lecture ne démarre pas n
 La lecture est conduite par la page ouverte dans le navigateur. Une action sur un module hors ligne est ignorée avec un avertissement, et le reste de la timeline continue.
 
 La version 0.1.0 n'a pas de bouton qui vide une timeline. Les actions se suppriment une par une.
-
-## Sources
-
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : `views/timelines.ejs` et `public/js/timelines.js` pour les pistes, les actions, leurs réglages et la lecture.

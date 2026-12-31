@@ -4,7 +4,7 @@ nav: Modules
 description: Comment ajouter un module à votre compte avec son ID et son code, lire son état et le piloter à la main depuis la Web App.
 forum: web-app
 status: dev
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 ## Avant d'ajouter un module
@@ -62,8 +62,3 @@ Le fichier de traduction contient un libellé **Emergency Stop** (arrêt d'urgen
 ## Retirer un module
 
 Cliquez sur le bouton de suppression du panneau du module, puis confirmez dans la fenêtre **Delete Module** (supprimer le module). La fenêtre prévient que l'action ne peut pas être annulée. Le module quitte votre compte.
-
-## Sources
-
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les textes de l'interface, `views/modules.ejs`, `public/js/modules.js` et `routes/modules.js` pour la liste, les commandes, le formulaire d'ajout d'un module et ses messages.
-- Fiches de chaque module sur ce site, pour ce que font les commandes.

@@ -1,12 +1,12 @@
 ---
 title: La physique d'un coaster
 nav: Physique
-description: Le guide officiel MicroCoaster, complet et corrigé. Forces, énergie, frottement, forces g, éléments, exemples chiffrés et train.
+description: La physique d'un circuit MicroCoaster. Forces, énergie, frottement, forces g, éléments, exemples chiffrés et train.
 forum: circuits
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
-Cette page est le guide officiel « Rollercoaster Physics and Kinematics, A Comprehensive Guide », publié par MicroCoaster en 2025, dans une forme complète et corrigée. Le guide est écrit avec des mots, sans formule. Son sommaire annonce sept parties, et son texte en laisse plusieurs de côté. Cette page suit le sommaire. Elle restitue ce que le guide donne, le corrige là où la physique le demande, et ajoute les parties qui manquent. La section [Sources](/layout/physics#sources) dit ce qui vient d'où.
+Cette page explique la physique d'un circuit MicroCoaster : les forces, l'énergie, le frottement, les forces g, les éléments, le calcul et le train.
 
 La pratique est dans [Concevoir un circuit](/layout/design). Les pièces et les supports du looping sont dans [Construire un looping](/layout/looping). Le train a sa page : [Le train Legacy](/legacy/train). Les mots techniques sont dans le [glossaire](/start/glossary).
 
@@ -52,7 +52,7 @@ Le frottement est la force qui s'oppose au mouvement entre deux surfaces en cont
 
 Dans une pente, la gravité accélère le train et le frottement le retient. Le train gagne de la vitesse quand la pente est assez forte pour que la gravité l'emporte, et il en perd à plat et en montée.
 
-Une roue qui ne touche pas le rail ne tourne pas. Quand elle entre en contact, le rail doit la lancer à la vitesse du train. Cela prend chaque fois un peu d'énergie, que le guide appelle à juste titre une petite perte.
+Une roue qui ne touche pas le rail ne tourne pas. Quand elle entre en contact, le rail doit la lancer à la vitesse du train. Cela prend chaque fois un peu d'énergie : c'est une petite perte.
 
 Une roue appuyée plus fort sur le rail frotte plus fort. Le frottement augmente donc là où les forces g sont élevées : dans les creux, dans les courbes serrées et en bas d'un looping. Voir [Les forces g](/layout/physics#les-forces-g).
 
@@ -60,8 +60,8 @@ Une roue appuyée plus fort sur le rail frotte plus fort. Le frottement augmente
 
 Sur un modèle, l'énergie part à quatre endroits.
 
-- **Les roues et leurs axes.** La poussière les freine. Le guide demande de ne mettre aucun lubrifiant, parce qu'il retient la poussière, et de nettoyer régulièrement à l'air. Voir [Entretien](/legacy/train#entretien).
-- **Une voie qui bouge.** Un rail qui plie sous le train prend de l'énergie et ne la rend pas. Le guide donne une règle simple : un support tous les 15 cm. Plus il y a de supports, mieux c'est : voir [Les supports](/layout/design#les-supports).
+- **Les roues et leurs axes.** La poussière les freine. Ne mettez aucun lubrifiant, parce qu'il retient la poussière, et nettoyez régulièrement à l'air. Voir [Entretien](/legacy/train#entretien).
+- **Une voie qui bouge.** Un rail qui plie sous le train prend de l'énergie et ne la rend pas. La règle est simple : un support tous les 15 cm. Plus il y a de supports, mieux c'est : voir [Les supports](/layout/design#les-supports).
 - **Les appuis latéraux.** Dans une courbe pas assez inclinée, le train s'appuie sur ses roues de côté. L'inclinaison remet la charge sur les roues qui portent : voir [5.5 Virages inclinés](/layout/physics#5-5-virages-inclines).
 - **Les cassures.** Un changement brusque de direction ou d'inclinaison est une courbe très serrée sur une très courte longueur. La charge y fait un pic, et le frottement aussi. Des transitions douces coûtent moins : voir [Mettre la voie en forme](/layout/design#mettre-la-voie-en-forme).
 
@@ -84,21 +84,17 @@ L'endroit où chacun se produit dépend de la courbure de la voie et de la vites
 - **Plus léger là où la voie se courbe vers le bas.** C'est le sommet d'une bosse. La gravité fait une partie du virage, ou tout le virage. La force ressentie vaut 1 − v²/(r·g). Elle atteint 0 g quand v = √(g·r), et devient négative au-dessus de cette vitesse.
 - **Sur le côté dans une courbe à plat.** La force ressentie sur le côté vaut v²/(r·g).
 
-La page 6 du guide donne les exemples dans l'autre sens, plus lourd dans la montée d'une bosse et plus léger dans sa descente. La version ci-dessus est la bonne.
-
 Un modèle ne porte pas de passager, mais les mêmes chiffres valent pour le train. À 3 g, la voie porte trois fois le poids du train, les roues frottent trois fois plus fort et les rails plient trois fois plus. En dessous de 0 g, le train est suspendu aux roues qui passent sous les rails.
 
 ## Les éléments
 
-Le guide ouvre cette partie avec la heartline et la termine avec le looping. Les autres éléments de son sommaire sont ajoutés ici.
-
 ### La heartline
 
-La heartline est une ligne imaginaire qui suit la position moyenne du cœur du passager tout au long du parcours, à peu près à la hauteur de la poitrine d'un passager assis. Sur la planche 8, c'est la ligne en pointillés rouges.
+La heartline est une ligne imaginaire qui suit la position moyenne du cœur du passager tout au long du parcours, à peu près à la hauteur de la poitrine d'un passager assis. Sur le dessin ci-dessous, c'est la ligne en pointillés rouges.
 
-![Planche 8 du guide : la heartline en pointillés rouges, tracée au-dessus d'une voie inclinée posée sur ses supports et ses plateformes](manual:guide/08)
+![La heartline en pointillés rouges, tracée au-dessus d'une voie inclinée posée sur ses supports et ses plateformes](manual:guide/08)
 
-La ligne ne suit pas les rails. Elle passe au-dessus de la voie, du côté où se tient le passager. Quand une voie s'incline ou vrille en tournant autour de ses rails, tout ce qui est au-dessus des rails est balancé sur le côté. Quand elle tourne autour de la heartline, les rails tournent autour du passager et le passager continue tout droit. Les forces latérales sont plus faibles. C'est ce que veut dire le guide quand il écrit que la heartline guide la forme des descentes, des virages et des inversions. Sa page 9 prolonge le dessin et nomme une inversion de ce genre, la vrille tracée autour de la heartline.
+La ligne ne suit pas les rails. Elle passe au-dessus de la voie, du côté où se tient le passager. Quand une voie s'incline ou vrille en tournant autour de ses rails, tout ce qui est au-dessus des rails est balancé sur le côté. Quand elle tourne autour de la heartline, les rails tournent autour du passager et le passager continue tout droit. Les forces latérales sont plus faibles. La heartline guide donc la forme des descentes, des virages et des inversions. La vrille tracée autour de la heartline est une inversion de ce genre.
 
 Sur un modèle, la même règle vaut pour le train. Sa masse est au-dessus des rails. Une vrille dessinée autour d'une ligne située un peu au-dessus de la voie secoue moins le train qu'une vrille dessinée autour de la spine.
 
@@ -114,19 +110,19 @@ Un sommet atteint presque sans vitesse est l'endroit où un train s'arrête et r
 
 ### 5.2 Loopings
 
-Un looping est un tour vertical complet, avec le train la tête en bas au sommet. Le guide décrit sa forme en trois points : une entrée et une sortie progressives, la forme d'une goutte ou d'un œuf retourné, et de la voie courbe avant et après pour amener le train et le ramener.
+Un looping est un tour vertical complet, avec le train la tête en bas au sommet. Sa forme tient en trois points : une entrée et une sortie progressives, la forme d'une goutte ou d'un œuf retourné, et de la voie courbe avant et après pour amener le train et le ramener.
 
-![Planche 12 du guide : le looping vu de côté, ses supports repérés par les lettres A à E, une Track-B sur le flanc et une Track-C sur un support bas](manual:guide/12)
+![Le looping vu de côté, ses supports repérés par les lettres A à E, une Track-B sur le flanc et une Track-C sur un support bas](manual:guide/12)
 
 Au sommet, la gravité pointe vers le centre de la courbe. Elle peut faire tout le virage seule si le train passe à v = √(g·r), où r est le rayon au sommet. C'est la vitesse minimale. Plus vite, le train appuie sur les rails. Moins vite, il est suspendu aux roues qui passent sous les rails. C'est un stall, qui demande plus aux supports : voir [Les supports](/layout/design#les-supports).
 
 Cela explique la goutte. Un petit rayon au sommet demande peu de vitesse à cet endroit. Un grand rayon en bas garde la charge basse là où le train est le plus rapide. Un looping rond de même hauteur fait moins bien sur les deux points : les chiffres sont dans [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces).
 
-Mesuré sur la planche 12, avec le Support-E de 156 mm comme règle, le looping du guide fait environ 31 cm de haut, du point le plus bas de la voie au sommet. Son rayon est d'environ 6 cm au sommet et d'environ 30 cm dans les creux de chaque côté.
+Le looping de la page [Construire un looping](/layout/looping) fait environ 31 cm de haut, du point le plus bas de la voie au sommet. Son rayon est d'environ 6 cm au sommet et d'environ 30 cm dans les creux de chaque côté.
 
-![Planche 13 du guide : la liste des pièces, la base vue de dessus avec sept bras, et le looping vu en bout sur sa base](manual:guide/13)
+![La liste des pièces, la base vue de dessus avec sept bras, et le looping vu en bout sur sa base](manual:guide/13)
 
-La planche 13 montre que les deux branches passent côte à côte : le looping est légèrement vrillé pour que la sortie évite l'entrée. Les pièces, les supports et la base sont décrits dans [Construire un looping](/layout/looping).
+Les deux branches passent côte à côte : le looping est légèrement vrillé pour que la sortie évite l'entrée. Les pièces, les supports et la base sont décrits dans [Construire un looping](/layout/looping).
 
 ### 5.3 Corkscrews
 
@@ -152,7 +148,7 @@ Elle se comporte comme un virage incliné qui dure. La force latérale v²/(r·g
 - **Une hélice à plat** ne fait que ralentir le train. L'inclinaison qui est juste à l'entrée est trop forte à la sortie. Réduisez l'inclinaison le long de l'hélice, ou resserrez le rayon à mesure que le train ralentit.
 - **Une hélice qui monte** perd de la vitesse deux fois, par la hauteur et par le frottement. Gardez-la courte.
 
-Placez une hélice là où le train a de la vitesse en réserve. Quand le train ne revient pas au lift, des propriétaires relèvent la bosse qui précède la dernière hélice plutôt que l'hélice elle-même : voir [La vitesse](/layout/design#la-vitesse).
+Placez une hélice là où le train a de la vitesse en réserve. Quand le train ne revient pas au lift, relevez la bosse qui précède la dernière hélice plutôt que l'hélice elle-même : voir [La vitesse](/layout/design#la-vitesse).
 
 ### 5.5 Virages inclinés
 
@@ -188,7 +184,7 @@ Les formules sont celles des sections précédentes.
 - Hauteur de départ pour un looping de hauteur H et de rayon r au sommet : H + r/2 sans pertes, (H + r/2)/(1 − p) avec des pertes.
 - Force latérale dans une courbe à plat : v²/(r·g). Inclinaison qui l'annule : tan(angle) = v²/(r·g).
 
-Les hauteurs de l'exemple viennent des kits. Le circuit du Legacy Kit fait 35 cm de haut et celui du Starter Kit 24 cm : les descentes sont donc prises à 30 cm et à 20 cm. Le looping est celui du guide, avec les dimensions mesurées dans [5.2 Loopings](/layout/physics#5-2-loopings).
+Les hauteurs de l'exemple viennent des kits. Le circuit du Legacy Kit fait 35 cm de haut et celui du Starter Kit 24 cm : les descentes sont donc prises à 30 cm et à 20 cm. Le looping est celui de [Construire un looping](/layout/looping), aux dimensions données dans [5.2 Loopings](/layout/physics#5-2-loopings).
 
 | Question | Données | Résultat |
 |---|---|---|
@@ -208,13 +204,13 @@ Les hauteurs de l'exemple viennent des kits. Le circuit du Legacy Kit fait 35 cm
 Quatre choses se lisent dans ces chiffres.
 
 - **Les pertes coûtent moins en vitesse qu'en énergie.** Avec 20 % de l'énergie perdus, la vitesse baisse de 11 %, parce que la vitesse suit la racine carrée de l'énergie.
-- **Le looping du guide demande de la hauteur.** Le train doit partir d'au moins 34 cm au-dessus du bas du looping, et de 43 cm avec 20 % perdus. C'est plus qu'un circuit de Legacy Kit, qui fait 35 cm de haut en tout. Sous le lift du kit, dessinez le looping plus petit.
+- **Ce looping demande de la hauteur.** Le train doit partir d'au moins 34 cm au-dessus du bas du looping, et de 43 cm avec 20 % perdus. C'est plus qu'un circuit de Legacy Kit, qui fait 35 cm de haut en tout. Sous le lift du kit, dessinez le looping plus petit.
 - **La taille ne change pas les forces g.** Divisez par deux toutes les dimensions d'un élément et la hauteur de départ : les vitesses baissent, les forces g restent les mêmes. Une forme copiée sur un vrai coaster donne les mêmes g sur le modèle. Le frottement ne suit pas cette règle. Il pèse plus sur un petit train.
 - **La goutte vaut la peine.** Le looping rond demande 5 cm de hauteur de départ en plus et presque le double de charge en bas.
 
 ### L'art de la mise en forme
 
-Le sommaire du guide appelle cette partie « 6.2 Layout ». Ses pages 10 et 11 traitent de l'aspect de la voie. Un tracé est dicté d'abord par l'ingénierie, mais ce qu'on en voit compte aussi. Le guide donne six points.
+Un tracé est dicté d'abord par l'ingénierie, mais ce qu'on en voit compte aussi. Six points comptent pour l'aspect de la voie.
 
 - **De grandes courbes.** Des courbes longues qui mènent d'un élément au suivant, sans changement de direction brusque.
 - **Des transitions douces.** Des passages progressifs entre les descentes, les virages et les inversions. Ce sont aussi ceux qui coûtent le moins de vitesse : voir [3.2 Réduire les frottements](/layout/physics#3-2-reduire-les-frottements).
@@ -223,7 +219,7 @@ Le sommaire du guide appelle cette partie « 6.2 Layout ». Ses pages 10 et 11 t
 - **Des points d'attention.** Une grande descente ou une inversion placée là où elle attire le regard.
 - **L'intégration au décor.** Une voie qui s'accorde avec son environnement ou avec le thème du coaster.
 
-![Planche 11 du guide : une bosse de voie qui descend sur trois supports et une ligne de plateformes, à côté des trois derniers points](manual:guide/11)
+![Une bosse de voie qui descend sur trois supports et une ligne de plateformes](manual:guide/11)
 
 La physique fixe l'ordre des éléments. Les plus hauts et les plus rapides viennent en premier, tant que le train a son énergie. Les plus bas et les plus lents viennent à la fin. Les gestes pour former la voie sont dans [Mettre la voie en forme](/layout/design#mettre-la-voie-en-forme).
 
@@ -231,26 +227,18 @@ La physique fixe l'ordre des éléments. Les plus hauts et les plus rapides vien
 
 ### 7.1 Conception du train et répartition du poids
 
-La planche 7 du guide présente le train : trois wagons derrière un châssis avant, 120 mm de long, sur 24 roues en acier inoxydable.
+Le train compte trois wagons derrière un châssis avant. Il mesure 120 mm de long et roule sur 24 roues en acier inoxydable.
 
-![Planche 7 du guide : le train de trois wagons à taille réelle, et les conseils sur les roues, la lubrification et le nettoyage](manual:guide/07)
+![Le train de trois wagons à taille réelle, et les conseils sur les roues, la lubrification et le nettoyage](manual:guide/07)
 
 **La masse.** La masse du train disparaît de toutes les formules du point 6.1. Un train plus lourd ne va pas plus vite. Le frottement aux roues augmente avec le poids, et la flexion de la voie aussi. Ajouter un wagon n'est pas le moyen de passer un élément : voir [La vitesse](/layout/design#la-vitesse).
 
 **Les roues.** Le train roule sur quatre ensembles de roues de six roues chacun. Deux roues roulent sur le dessus des rails, deux contre leurs flancs et deux dessous. Elles tiennent le train sur la voie dans toutes les positions, tête en bas comprise. Chaque sorte prend la charge à son tour : les roues du dessus dans un creux, les roues de côté dans une courbe à plat, les roues du dessous sur un sommet pris vite. Leur montage et leur entretien sont dans [Le train Legacy](/legacy/train).
 
-**La longueur.** Le train n'est pas un point. Sur un sommet, les wagons de tête descendent déjà quand ceux de queue montent encore. Son centre de masse ne monte jamais tout à fait aussi haut que la voie, et ne descend jamais aussi bas. Au sommet du looping du guide, le train couvre environ 115 degrés de la courbe et son centre passe environ 1 cm sous le sommet de la voie. Les chiffres du point 6.1 sont donc légèrement du côté de la sécurité. Le revers est la courbe serrée : plus le rayon est court par rapport à la longueur d'un wagon, plus les wagons font un angle entre eux et plus les roues de côté travaillent.
+**La longueur.** Le train n'est pas un point. Sur un sommet, les wagons de tête descendent déjà quand ceux de queue montent encore. Son centre de masse ne monte jamais tout à fait aussi haut que la voie, et ne descend jamais aussi bas. Au sommet du looping de 31 cm, le train couvre environ 115 degrés de la courbe et son centre passe environ 1 cm sous le sommet de la voie. Les chiffres du point 6.1 sont donc légèrement du côté de la sécurité. Le revers est la courbe serrée : plus le rayon est court par rapport à la longueur d'un wagon, plus les wagons font un angle entre eux et plus les roues de côté travaillent.
 
 **La répartition du poids.** Dans une courbe, la charge se partage entre les quatre ensembles de roues. Elle se partage également quand chaque wagon pèse le même poids et quand ce poids est entre les deux rails. Si vous chargez le train, avec des figurines par exemple, mettez le même poids dans chaque wagon et le même des deux côtés. Un poids placé haut éloigne le centre de masse des rails. Le train s'appuie alors plus fort sur ses roues de côté dans toute courbe qui n'est pas inclinée exactement.
 
-**Le châssis avant.** Il mène le train dans chaque courbe et porte les deux roulements à billes. Le guide demande de vérifier qu'il roule librement quand le train perd de la vitesse : voir [Le train perd de la vitesse avec le temps](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps).
+**Le châssis avant.** Il mène le train dans chaque courbe et porte les deux roulements à billes. Quand le train perd de la vitesse, vérifiez que ce châssis roule librement : voir [Le train perd de la vitesse avec le temps](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps).
 
 Pour aller plus loin : [Les manuels et le guide](/start/manuals) donne l'ordre de lecture, le [Glossaire](/start/glossary) définit les mots et l'[Index général](/start/index) mène à chaque sujet.
-
-## Sources
-
-- Guide « Rollercoaster Physics and Kinematics, A Comprehensive Guide », MicroCoaster, 2025. Restitué d'après le guide : 1.1 à 1.3 (page 4), 2.1 à 2.3 (page 5), 3.1, 4.1 et 4.2 (page 6), la heartline (pages 8 et 9), les trois points sur la forme du looping (page 12), l'art de la mise en forme (pages 10 et 11), la description et l'entretien du train (page 7). Les planches 7, 8, 11, 12 et 13 sont montrées.
-- Corrigé par rapport au guide : la force centripète comme résultante (1.3), le bilan d'énergie avec les pertes (2.3), le frottement qui ne fait qu'enlever de la vitesse (3.1), l'origine de la sensation de poids (4.1) et la place des g positifs et négatifs (4.2).
-- Écrit pour cette documentation, parce que le sommaire du guide les annonce et que son texte ne les contient pas : 3.2 Minimizing Friction, 5.1 Drops and Hills, la physique de 5.2 Loops, 5.3 Corkscrews, 5.4 Helixes, 5.5 Banked Turns, 6.1 Calculating Forces, et les parties sur la masse, la longueur et la répartition du poids de 7.1 Train Design and Weight Distribution.
-- Dimensions utilisées dans les chiffres : les longueurs de supports de [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports), les hauteurs des circuits des kits données dans [Les kits](/legacy/kits), la longueur de voie libre donnée dans [Concevoir un circuit](/layout/design), les 120 mm du train sur la planche 7 du guide. Les dimensions du looping sont mesurées sur la planche 12.
-- Pages du guide qui ne sont pas montrées : la couverture, la lettre d'accueil, le sommaire, les deux pages de notes et la quatrième de couverture. Les pages 9 et 10 portent chacune la photo d'un vrai coaster.

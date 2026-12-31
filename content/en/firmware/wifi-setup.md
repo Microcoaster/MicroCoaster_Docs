@@ -3,7 +3,7 @@ title: Wi-Fi setup of a module
 nav: Wi-Fi setup
 description: How to connect a MicroCoaster module to your Wi-Fi network on first start, how to change the network later with the button, and what to check when it fails.
 forum: firmware
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 A module has no screen and no keyboard. To give it the name and the key of your network, it creates a network of its own, on which you open a setup page. Every MicroCoaster module works this way: they all start from the same base firmware, the WiFi Manager.
@@ -55,7 +55,7 @@ For developers. These are the settings of the WiFi Manager 2.0.0 as the Switch T
 | Automatic reconnection | On | The module retries without any action |
 | `/wifi.json` | Protected | A file system operation cannot erase it by accident |
 
-The team's note on the first line: an hour is comfortable while developing, but long for a module sitting in a layout, because an open access point is a way in. In service a few minutes are enough.
+On the first row: an hour is comfortable while developing, but long for a module sitting in a layout, because an open access point is a way in. In service a few minutes are enough.
 
 ## Common problems
 
@@ -65,9 +65,3 @@ The team's note on the first line: an hour is comfortable while developing, but 
 - **The module joined the network but stays offline in the Web App.** The Wi-Fi is not the cause any more: see [Protocol](/firmware/protocol#common-problems).
 
 For developers: the serial console at 115 200 baud traces every step and prints the connection status every thirty seconds, with the IP address and the signal strength.
-
-## Sources
-
-- `MicroCoaster_WifiManager` repository, README, version 2.0.0: the setup page, the button, the settings, the stored file. The README and the code say 2.0.0, while the CHANGELOG of the repository only lists 0.0.0.
-- `Switch-Track` repository, `src/main.cpp` and `include/env.h.example`, version 2.0.0: the values of the settings, the name and the key of the access point.
-- Technical manual of the Switch Track board v1.0: the BOOT button on IO0.

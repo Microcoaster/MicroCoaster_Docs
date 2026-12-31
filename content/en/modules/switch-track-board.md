@@ -1,11 +1,11 @@
 ---
 title: Switch Track board v1.0
 nav: Switch Track board
-description: The control board of the switch. Power chain, electrical values, connectors, test points, ESP32 pins, compatible sensors and safety rules, from its technical manual.
+description: The control board of the switch. Power chain, electrical values, connectors, test points, ESP32 pins, compatible sensors and safety rules.
 forum: switch-track
 status: prototype
 photo: t-pcb
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::warning Designed, not manufactured
@@ -289,7 +289,7 @@ With the switch on OFF the cells still supply 50 to 70 µA. For storage over sev
 
 ## Common problems
 
-No board exists, so no fault has been observed. These are the limits the manual already knows.
+No board exists, so no fault has been observed. These are the limits already known.
 
 | Situation | Cause | What to do |
 | --- | --- | --- |
@@ -299,11 +299,3 @@ No board exists, so no fault has been observed. These are the limits the manual 
 | The actuator is slow, or the H-bridge cuts out | On USB alone the BUS is at about 4.8 V | Fit the cells, or use a stronger USB supply |
 | A sensor gives nothing | Sensors are fed at about 3 V | Use a reed switch or a Hall sensor that works from 2.7 V |
 | The charge stays blocked | A cell is reversed, or below the threshold | Check the direction and the voltage of each cell |
-
-## Sources
-
-- Technical manual "Switch Track v1.0", reference MC-ST-MAN-001, revision A, dated 27 December 2026. Every value of this page comes from it.
-- Render of the board, the header image of this page: the engravings.
-- The manual points to the schematic, the test sheet, the design report and the test firmware of the same repository. They were not read for this page.
-- The board is open hardware under the CERN-OHL-S v2 licence, supplied without warranty.
-

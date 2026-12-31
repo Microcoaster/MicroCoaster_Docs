@@ -696,6 +696,10 @@ img[data-tone='cutout'] {
   height: 100%;
   object-fit: contain;
 }
+/* Un petit dessin reste à sa taille : étiré, il devient flou */
+.pview-fig img.is-native {
+  object-fit: scale-down;
+}
 /* Le bord gauche de deux dessins porte le reste d'une image voisine */
 :root:not([data-theme='dark']) .pview-fig img[data-tone='drawing'] {
   clip-path: inset(0 0 0 1.5%);

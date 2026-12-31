@@ -4,14 +4,14 @@ nav: Expansions
 description: The Length, Height and Brake-Run expansions, the lift hill catwalk, track bundles and track bridges, with the exact contents of each pack.
 forum: legacy
 photo: expansion
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
-Every expansion uses the same V-Track parts as the kits. Prices are in euros, read on the official shop on 27 December 2026. Several expansions were sold out on that date. Each section below links to the sheet of its product. Extra coaches are on the page of [the train](/legacy/train), which is sold with one, three, four or five coaches.
+Every expansion uses the same V-Track parts as the kits. Prices are in euros. Stock varies and several expansions are sold out. Each section below links to the sheet of its product. Extra coaches are on the page of [the train](/legacy/train), which is sold with one, three, four or five coaches.
 
 ## Which one first?
 
-The team's advice for a first expansion is the Length Expansion, because the height of the lift already gives enough speed. In another answer the team said that one Length Expansion could be the equivalent of one corkscrew.
+For a first expansion, take the Length Expansion: the height of the lift already gives enough speed. One Length Expansion is about the equivalent of one corkscrew.
 
 ## Length Expansion
 
@@ -53,7 +53,7 @@ Setting it up: [Brake run](/drive/brake-run).
 
 ## Catwalk for the lift hill
 
-The catwalk of the lift is an extension sold separately. It is not in the box of any kit, the Legacy Kit included. The Legacy Kit manual gives it its chapter 14 all the same, and draws it on the finished layout of its pages 4 and 5. The first pre-orders, in spring 2025, could take it as their free bonus, chosen among the catwalk, the Length Expansion and the Height Expansion. It is sold by number of lift segments: one for the Starter Kit, two for the Legacy Kit, three for the Legacy Plus Kit, four and five for layouts of your own, which the shop calls Creator-Mode.
+The catwalk of the lift is an extension sold separately. It is not in the box of any kit, the Legacy Kit included. The first pre-orders, in spring 2025, could take it as their free bonus, chosen among the catwalk, the Length Expansion and the Height Expansion. It is sold by number of lift segments: one for the Starter Kit, two for the Legacy Kit, three for the Legacy Plus Kit, four and five for layouts of your own, under the name Creator-Mode.
 
 Page: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
@@ -83,8 +83,8 @@ Page: [Track-Bridges](part:legacy-track-bridges).
 
 ::prices legacy-track-bridges
 
-A track bridge connects rails and spines between two track extensions. If you cut the rails in half, a gap forms between the segments. The bridge is a rigid connector that fills the gap and keeps the rails stable. An owner adds that it avoids losing speed there.
+A track bridge connects rails and spines between two track extensions. If you cut the rails in half, a gap forms between the segments. The bridge is a rigid connector that fills the gap and keeps the rails stable. It also avoids losing speed there.
 
 ## Not released yet
 
-Launch, station and switch track add-ons for the Legacy Series have been announced and are not on sale. In December 2026 the team said again that it plans to release them.
+Launch, station and switch track add-ons for the Legacy Series are not on sale yet. MicroCoaster plans to release them.

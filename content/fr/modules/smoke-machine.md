@@ -3,7 +3,7 @@ title: Smoke Machine
 description: Le module d'effet de fumée. Comment il est piloté, son câblage, la limite qui protège la résistance chauffante, ses commandes et ce qui manque encore.
 forum: effets
 status: spec
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note Spécification
@@ -103,9 +103,3 @@ Aucun firmware ne tourne encore, donc aucune panne n'a été signalée. La spéc
 | --- | --- |
 | Un ordre se perd ou la liaison tombe pendant la chauffe | La résistance est coupée au bout de 15 s au plus, par le module seul |
 | Le MOSFET chauffe | Le dimensionner pour le courant réel de la machine et vérifier sa dissipation |
-
-## Sources
-
-- Dépôt `Smoke-Machine`, README, `docs/schemas/cablage.png` et `include/config.h`, version 0.1.0-alpha : câblage, états, limite, commandes.
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les libellés, les types de module et les ID de module acceptés.
-- Discord MicroCoaster, salon open-discussion, 6 septembre 2025 (repris dans le forum, section Effets) : le prototype de fumée qui fonctionne, fait pour les launch coasters.

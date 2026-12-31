@@ -5,7 +5,7 @@ description: Ce que contient chaque kit Legacy Series, la longueur de voie, l'é
 forum: legacy
 status: paused
 photo: kit
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 :::note Disponibilité
@@ -28,19 +28,19 @@ Tout est modulaire : chaque pièce d'un kit peut être réutilisée dans un circ
 
 ## Les kits
 
-Quatre kits ont été vendus dans la Legacy Series, du plus petit au plus grand. Chaque nom ouvre sa fiche, avec ses photos, l'historique de ses prix et ses sources. Les manuels de ces kits et l'ordre dans lequel les lire sont présentés dans [Les manuels et le guide](/start/manuals).
+Quatre kits ont été vendus dans la Legacy Series, du plus petit au plus grand. Chaque nom ouvre sa fiche, avec ses photos et l'historique de ses prix. Les manuels de ces kits et l'ordre dans lequel les lire sont présentés dans [Les manuels et le guide](/start/manuals).
 
 ::kits
 
-Le premier prix est le plus ancien retrouvé, le dernier prix est le dernier affiché sur la page produit. Ce sont tous deux des prix d'époque, en euros.
+Les prix sont en euros. Le premier prix est le prix de départ, le dernier prix est le dernier affiché pour le kit.
 
 ### Starter Kit Lite
 
-Le plus petit kit, à 299 € : un mètre de voie et un lift tourné à la main. Il a été annoncé sous le nom Legacy-Lite le 1er avril 2025, présenté le 12 avril et retiré le 23 octobre 2025.
+Le plus petit kit : un mètre de voie et un lift tourné à la main. Son dernier prix était de 299 €. Il a été annoncé sous le nom Legacy-Lite le 1er avril 2025, présenté le 12 avril et retiré le 23 octobre 2025.
 
-Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Starter Kit Lite](/legacy/lite-manual), référence 150325. La couverture du manuel imprime 184 pièces.
+Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Starter Kit Lite](/legacy/lite-manual).
 
-::gallery kit-starter-kit-lite 1,2 | Le circuit entier et la manivelle du lift, deux images tirées du Reel Instagram que Tom a publié le 15 avril 2025
+::gallery kit-starter-kit-lite 2,4 | Le circuit terminé et la manivelle du lift
 
 ::video starter-kit-lite
 
@@ -48,21 +48,21 @@ Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Start
 
 Le kit d'entrée à lift motorisé : un circuit compact avec un lift d'un segment droit.
 
-Fiche : [Starter Kit](part:kit-starter-kit). Manuel : [manuel du Starter Kit](/legacy/starter-manual), référence 130325. La couverture du manuel imprime 335 pièces.
+Fiche : [Starter Kit](part:kit-starter-kit). Manuel : [manuel du Starter Kit](/legacy/starter-manual).
 
 ::gallery kit-starter-kit 1,2,5 | Le circuit entier, le train dans la première descente, et le bloc du lift avec son bouton et son interrupteur
 
 ### Legacy Kit
 
-Référence 140325, à partir de 8 ans. La couverture du manuel imprime 610 pièces. Le manuel monte un circuit avec un lift, un Immelmann, un corkscrew, une hélice à plat, une zone de freinage et une courbe finale.
+Référence 140325, à partir de 8 ans. Le circuit comprend un lift, un Immelmann, un corkscrew, une hélice à plat, une zone de freinage et une courbe finale.
 
 Fiche : [Legacy Kit](part:kit-legacy-kit).
 
 ::gallery kit-legacy-kit 1,2,7 | Le circuit entier, le train dans la première descente sous le sommet du lift, et le train sur la zone de freinage avec sa passerelle
 
-La boutique donne 3,5 m de V-Track pour le Legacy Kit. Le chiffre donné par l'équipe sur le forum est de 4000 mm de voie en tout, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage.
+Le Legacy Kit compte 4000 mm de voie en tout, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage. Les 3,5 m du tableau sont la voie hors lift.
 
-La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas dans la boîte standard, bien que les photos ci-dessus la montrent. C'est une extension vendue à part, voir [Extensions](/legacy/expansions#passerelle-du-lift). Le manuel lui consacre son chapitre 14 et la dessine sur le circuit terminé de ses pages 4 et 5. Les premières précommandes, au printemps 2025, venaient avec un bonus gratuit à choisir entre la passerelle du lift, la Length Expansion et la Height Expansion.
+La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas dans la boîte standard, bien que les photos ci-dessus la montrent. C'est une extension vendue à part, voir [Extensions](/legacy/expansions#passerelle-du-lift). Les premières précommandes, au printemps 2025, venaient avec un bonus gratuit à choisir entre la passerelle du lift, la Length Expansion et la Height Expansion.
 
 ::video legacy-unboxing
 
@@ -70,7 +70,7 @@ Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#
 
 ### Legacy Plus Kit
 
-Le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte. Il a été annoncé le 12 avril 2025 sous le nom Legacy+ Kit. Le 17 avril 2025, les premières précommandes européennes du Legacy Kit sont passées à cette version sans supplément. Le 18 avril 2025, l'équipe a décrit le kit comme contenant aussi la passerelle du lift. En novembre 2025, l'équipe a précisé que la passerelle du lift n'était pas incluse dans les kits.
+Le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte. Il a été annoncé le 12 avril 2025 sous le nom Legacy+ Kit. Le 17 avril 2025, les premières précommandes européennes du Legacy Kit sont passées à cette version sans supplément. La passerelle du lift n'est pas incluse.
 
 Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit).
 
@@ -80,7 +80,7 @@ Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit).
 
 Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de trois wagons à monter. Un train de cinq wagons et un train déjà monté étaient des options payantes. Le Starter Kit Lite était vendu en une seule version, avec un train de trois wagons.
 
-::gallery kit-legacy-kit 13,14 | Les deux tableaux d'options de la boutique : taille du train, et montage
+::gallery kit-legacy-kit 13,14 | Les options de taille du train et de montage
 
 ## Ce qui n'est pas dans la boîte
 
@@ -90,10 +90,6 @@ Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de tr
 ## Chronologie
 
 ::timeline legacy
-
-Les produits vendus avant la Legacy Series ont leurs propres fiches.
-
-::cards founders-kit founders-train-maveriq collector-edition collector-edition-steel-wheels
 
 ## Acheter en toute sécurité
 

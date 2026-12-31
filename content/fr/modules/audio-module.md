@@ -3,7 +3,7 @@ title: Audio Module
 description: Le module son. Des pistes sur une carte microSD, jouées sur ordre de la Web App. Câblage, formats de fichier, commandes et état actuel.
 forum: effets
 status: dev
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note En développement
@@ -87,7 +87,7 @@ Le module audio affiche une liste de lecture, des boutons Play, Pause et Stop, u
 
 ### La lecture est hachée
 
-Vérifiez que le bus I2S et le bus SPI ne partagent aucune broche. C'est la première cause citée par l'équipe.
+Vérifiez que le bus I2S et le bus SPI ne partagent aucune broche. C'est la première cause.
 
 ### Un son ne se joue pas
 
@@ -98,9 +98,3 @@ Sans délai, le module répond au serveur par une erreur de lecture générique.
 Le signal de vie du module dit si la carte est montée. Lisez la console série à 115 200 bauds au démarrage : le montage de la carte y est tracé.
 
 Pour le reste, posez la question dans le forum Effets, dont le lien est en bas de cette page.
-
-## Sources
-
-- Dépôt `Module-Audio`, `src/main.cpp`, `include/env.h.example`, `partitions.csv`, CHANGELOG et README, version 0.0.0 : broches, formats, commandes, volume, organisation de la mémoire.
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les commandes de l'interface et les ID de module acceptés.
-- Discord MicroCoaster, salon open-discussion, 6 septembre 2025 (repris dans le forum, section Effets) : le système son annoncé comme proche.

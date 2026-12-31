@@ -3,7 +3,7 @@ title: Smoke Machine
 description: The smoke effect module. How it is driven, its wiring, the limit that protects the heater, its commands and what is still missing.
 forum: effets
 status: spec
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note Specification
@@ -103,9 +103,3 @@ No firmware runs yet, so no fault has been reported. The specification answers t
 | --- | --- |
 | An order is lost or the link drops while the heater is on | The heater is cut after 15 s at most, by the module alone |
 | The MOSFET heats | Size it for the real current of the machine and check its dissipation |
-
-## Sources
-
-- `Smoke-Machine` repository, README, `docs/schemas/cablage.png` and `include/config.h`, version 0.1.0-alpha: wiring, states, limit, commands.
-- `MicroCoasterWebApp` repository, version 0.1.0: the label texts, the module types and the accepted module IDs.
-- MicroCoaster Discord, open-discussion channel, 6 September 2025 (taken up in the forum, Effects section): the working smoke prototype, made for launch coasters.

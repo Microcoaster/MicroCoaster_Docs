@@ -118,8 +118,8 @@
    },
    "notes": [
     {
-     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
-     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+     "en": "Five lengths exist, A the shortest and E the longest.",
+     "fr": "Cinq longueurs existent, A la plus courte et E la plus longue."
     }
    ],
    "twin": "legacy-support-beams"
@@ -164,8 +164,8 @@
    },
    "notes": [
     {
-     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
-     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+     "en": "Five lengths exist, A the shortest and E the longest.",
+     "fr": "Cinq longueurs existent, A la plus courte et E la plus longue."
     }
    ],
    "twin": "legacy-support-beams"
@@ -210,8 +210,8 @@
    },
    "notes": [
     {
-     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
-     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+     "en": "Five lengths exist, A the shortest and E the longest.",
+     "fr": "Cinq longueurs existent, A la plus courte et E la plus longue."
     }
    ],
    "twin": "legacy-support-beams"
@@ -256,8 +256,8 @@
    },
    "notes": [
     {
-     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
-     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+     "en": "Five lengths exist, A the shortest and E the longest.",
+     "fr": "Cinq longueurs existent, A la plus courte et E la plus longue."
     }
    ],
    "twin": "legacy-support-beams"
@@ -302,8 +302,8 @@
    },
    "notes": [
     {
-     "en": "The shop gives no length for the Founders tubes. The drawings show five lengths, A the shortest and E the longest.",
-     "fr": "La boutique ne donne aucune longueur pour les tubes Founders. Les dessins montrent cinq longueurs, A le plus court et E le plus long."
+     "en": "Five lengths exist, A the shortest and E the longest.",
+     "fr": "Cinq longueurs existent, A la plus courte et E la plus longue."
     }
    ],
    "twin": "legacy-support-beams"
@@ -492,8 +492,8 @@
    ],
    "basis": "unknown",
    "role": {
-    "en": "Flat link with a hexagonal seat at each end. Its use is not documented by MicroCoaster in any source found.",
-    "fr": "Biellette plate avec un logement hexagonal à chaque bout. Son usage n'est documenté par MicroCoaster dans aucune source trouvée."
+    "en": "Flat link with a hexagonal socket at each end.",
+    "fr": "Biellette plate avec un logement hexagonal à chaque bout."
    },
    "place": {
     "en": "Not documented.",
@@ -501,8 +501,8 @@
    },
    "notes": [
     {
-     "en": "The shop listing also carries a 3D render marked Joint-D. It shows the collar with a clip that the Legacy shop sells under that letter, a different part, so it is not shown here. Ask on the forum before ordering if you need one of the two.",
-     "fr": "L'annonce de la boutique porte aussi un rendu 3D marqué Joint-D. Il montre le collier à pince que la boutique Legacy vend sous cette lettre, une autre pièce : il n'est donc pas repris ici. Demandez sur le forum avant de commander si vous avez besoin de l'une des deux."
+     "en": "Do not confuse it with the Joint-D of the Legacy Series, a clip collar: it is not the same part.",
+     "fr": "Ne le confondez pas avec le Joint-D de la Legacy Series, un collier à pince : ce n'est pas la même pièce."
     }
    ]
   },
@@ -535,21 +535,23 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Collar with an open clip on top. The Legacy part of the same shape appears in the Legacy Kit manual only in the lift steps, where the structure carries the lift segments.",
-    "fr": "Collier surmonté d'une pince ouverte. La pièce Legacy de même forme n'apparaît dans le manuel du Legacy Kit que dans les étapes du lift, là où la structure porte les segments de lift."
+    "en": "Collar topped with an open clip.",
+    "fr": "Collier surmonté d'une pince ouverte."
    },
    "place": {
-    "en": "Slid over a beam at the lift. Plate 11 of the Legacy Kit manual shows the Legacy part of the same shape at the top of a trestle, its clip under the curved lift segment.",
-    "fr": "Glissé sur une poutre au niveau du lift. La planche 11 du manuel du Legacy Kit montre la pièce Legacy de même forme au sommet d'un chevalet, la pince sous le segment de lift courbe."
+    "en": "Slid over a beam at the lift, the clip under the lift segment.",
+    "fr": "Glissé sur une poutre au niveau du lift, la pince sous le segment de lift."
    },
    "notes": [
     {
      "en": "This product exists on the shop but is not listed in the Founders Edition collection. It is reached by its direct address only.",
-     "fr": "Ce produit existe sur la boutique mais n'est pas listé dans la collection Founders Edition. On n'y accède que par son adresse directe."
+     "fr": "Ce produit existe sur la boutique mais n'est pas listé dans la collection Founders Edition. On n'y accède que par son adresse directe.",
+     "internal": true
     },
     {
      "en": "The 3D render of the shop listing shows the collar with a side plug, which is the Founders Joint-F. It is not shown here.",
-     "fr": "Le rendu 3D de l'annonce de la boutique montre le collier à tenon latéral, c'est-à-dire le Joint-F Founders. Il n'est pas repris ici."
+     "fr": "Le rendu 3D de l'annonce de la boutique montre le collier à tenon latéral, c'est-à-dire le Joint-F Founders. Il n'est pas repris ici.",
+     "internal": true
     }
    ],
    "twin": "legacy-joint-d"
@@ -788,7 +790,8 @@
    "notes": [
     {
      "en": "The 3D render of the shop listing shows the closed disc, not the ring of the drawing. It is not shown here.",
-     "fr": "Le rendu 3D de l'annonce de la boutique montre le disque fermé, pas l'anneau du dessin. Il n'est pas repris ici."
+     "fr": "Le rendu 3D de l'annonce de la boutique montre le disque fermé, pas l'anneau du dessin. Il n'est pas repris ici.",
+     "internal": true
     }
    ],
    "twin": "legacy-platform-e"
@@ -834,7 +837,8 @@
    "notes": [
     {
      "en": "The 3D render of the shop listing shows the ring, not the closed disc of the drawing. It is not shown here.",
-     "fr": "Le rendu 3D de l'annonce de la boutique montre l'anneau, pas le disque fermé du dessin. Il n'est pas repris ici."
+     "fr": "Le rendu 3D de l'annonce de la boutique montre l'anneau, pas le disque fermé du dessin. Il n'est pas repris ici.",
+     "internal": true
     }
    ],
    "twin": "legacy-platform-d"
@@ -879,8 +883,8 @@
    },
    "notes": [
     {
-     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
-     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+     "en": "Four lengths exist, A the shortest and D the longest.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue."
     }
    ],
    "twin": "legacy-feet-a"
@@ -925,8 +929,8 @@
    },
    "notes": [
     {
-     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
-     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+     "en": "Four lengths exist, A the shortest and D the longest.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue."
     }
    ],
    "twin": "legacy-feet-b"
@@ -971,8 +975,8 @@
    },
    "notes": [
     {
-     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
-     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+     "en": "Four lengths exist, A the shortest and D the longest.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue."
     }
    ],
    "twin": "legacy-feet-c"
@@ -1017,8 +1021,8 @@
    },
    "notes": [
     {
-     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
-     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+     "en": "Four lengths exist, A the shortest and D the longest.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue."
     }
    ],
    "twin": "legacy-feet-d"
@@ -1054,8 +1058,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Hexagonal seat with six pins. The manual shows it pressed down onto a socket, under the foot of a support.",
-    "fr": "Embase hexagonale à six picots. Le manuel la montre pressée sur un emplacement, sous le pied d'un support."
+    "en": "Hexagonal base with six studs, pressed onto a slot, under the foot of a support.",
+    "fr": "Embase hexagonale à six picots, pressée sur un emplacement, sous le pied d'un support."
    },
    "place": {
     "en": "On a socket of a platform or of a foot. One per support that touches the ground.",
@@ -1403,8 +1407,8 @@
    },
    "notes": [
     {
-     "en": "The second image is a dimensioned drawing. It shows one link from the side and one from above, and the same drawing is used for both chain links. It carries four dimensions, 6, 3.49, 5.7 and 9.4, and does not print the unit.",
-     "fr": "La seconde image est un dessin coté. Il montre un maillon de côté et un de dessus, et le même dessin sert aux deux maillons. Il porte quatre cotes, 6, 3,49, 5,7 et 9,4, sans indiquer l'unité."
+     "en": "The second image is a dimensioned drawing: one link seen from the side and one from above. The same drawing applies to both links.",
+     "fr": "La seconde image est un dessin coté : un maillon vu de côté et un vu de dessus. Le même dessin vaut pour les deux maillons."
     }
    ]
   },
@@ -1455,8 +1459,8 @@
    },
    "notes": [
     {
-     "en": "The second image is a dimensioned drawing. It shows one link from the side and one from above, and the same drawing is used for both chain links. It carries four dimensions, 6, 3.49, 5.7 and 9.4, and does not print the unit.",
-     "fr": "La seconde image est un dessin coté. Il montre un maillon de côté et un de dessus, et le même dessin sert aux deux maillons. Il porte quatre cotes, 6, 3,49, 5,7 et 9,4, sans indiquer l'unité."
+     "en": "The second image is a dimensioned drawing: one link seen from the side and one from above. The same drawing applies to both links.",
+     "fr": "La seconde image est un dessin coté : un maillon vu de côté et un vu de dessus. Le même dessin vaut pour les deux maillons."
     }
    ]
   },
@@ -1540,7 +1544,8 @@
    "notes": [
     {
      "en": "The label on the image reads \"16,4ft / 5m\" while the product name says 19,6 ft / 6 m. The two do not agree, and neither says whether the length is that of one rail or of the two together.",
-     "fr": "L'étiquette de l'image indique « 16,4ft / 5m » alors que le nom du produit dit 19,6 ft / 6 m. Les deux ne concordent pas, et aucun ne dit si la longueur est celle d'un rail ou des deux réunis."
+     "fr": "L'étiquette de l'image indique « 16,4ft / 5m » alors que le nom du produit dit 19,6 ft / 6 m. Les deux ne concordent pas, et aucun ne dit si la longueur est celle d'un rail ou des deux réunis.",
+     "internal": true
     }
    ]
   },
@@ -1642,8 +1647,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Round tube that makes the legs and braces of the structure. The Legacy Kit manual lists them in the components of every structural step, from the lift to the final curve.",
-    "fr": "Tube rond qui forme les jambes et les contreventements de la structure. Le manuel du Legacy Kit les liste dans les composants de chaque étape de structure, du lift à la courbe finale."
+    "en": "Round tube that makes the legs and braces of the structure, from the lift to the final curve.",
+    "fr": "Tube rond qui forme les jambes et les contreventements de la structure, du lift à la courbe finale."
    },
    "place": {
     "en": "Between two joints. A joint goes into each end of the tube.",
@@ -1651,8 +1656,8 @@
    },
    "notes": [
     {
-     "en": "One product, five lengths. The title says \"A / B / C / D\" but the page offers five variants, A to E.",
-     "fr": "Un seul produit, cinq longueurs. Le titre dit « A / B / C / D » mais la page propose cinq variantes, de A à E."
+     "en": "One product, five lengths, A to E.",
+     "fr": "Un seul produit, cinq longueurs, de A à E."
     }
    ],
    "alias": "Support-A … Support-E"
@@ -1815,17 +1820,17 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Collar with an open clip on top. In the Legacy Kit manual it appears only in the lift steps, where the lift segments are carried by the structure.",
-    "fr": "Collier surmonté d'une pince ouverte. Dans le manuel du Legacy Kit, il n'apparaît que dans les étapes du lift, là où la structure porte les segments de lift."
+    "en": "Collar topped with an open clip. It is only used on the lift, where the structure carries the lift segments.",
+    "fr": "Collier surmonté d'une pince ouverte. Il ne sert qu'au lift, là où la structure porte les segments de lift."
    },
    "place": {
-    "en": "Slid over a short beam at the top of a trestle. Plate 11 of the manual shows it there, its clip under the curved lift segment.",
-    "fr": "Glissé sur une poutre courte au sommet d'un chevalet. La planche 11 du manuel le montre à cet endroit, la pince sous le segment de lift courbe."
+    "en": "Slid over a short beam at the top of a trestle, the clip under the curved lift segment.",
+    "fr": "Glissé sur une poutre courte au sommet d'un chevalet, la pince sous le segment de lift courbe."
    },
    "notes": [
     {
-     "en": "The source files of the Legacy Kit manual call this part \"Joint-E\", the letter it has in the Founders Edition.",
-     "fr": "Les fichiers source du manuel du Legacy Kit appellent cette pièce « Joint-E », la lettre qu'elle porte en Founders Edition."
+     "en": "This part carries the letter E in the Founders Edition.",
+     "fr": "Cette pièce porte la lettre E en Founders Edition."
     }
    ],
    "alias": "Joint-E",
@@ -1872,8 +1877,8 @@
    },
    "notes": [
     {
-     "en": "The source files of the Legacy Kit manual call this part \"Joint-F\", the letter it has in the Founders Edition.",
-     "fr": "Les fichiers source du manuel du Legacy Kit appellent cette pièce « Joint-F », la lettre qu'elle porte en Founders Edition."
+     "en": "This part carries the letter F in the Founders Edition.",
+     "fr": "Cette pièce porte la lettre F en Founders Edition."
     }
    ],
    "alias": "Joint-F",
@@ -2066,8 +2071,8 @@
    },
    "notes": [
     {
-     "en": "The letters D and E are swapped between sources. The Legacy shop calls the closed disc \"Platform-D\"; the Founders drawings and the source files of the manual call it \"Platform-E\".",
-     "fr": "Les lettres D et E sont inversées selon les sources. La boutique Legacy appelle le disque fermé « Platform-D » ; les dessins Founders et les fichiers source du manuel l'appellent « Platform-E »."
+     "en": "Mind the letters: in the Founders Edition, the closed disc is called Platform-E.",
+     "fr": "Attention aux lettres : en Founders Edition, le disque fermé s'appelle Platform-E."
     }
    ],
    "alias": "Platform-E",
@@ -2119,8 +2124,8 @@
    },
    "notes": [
     {
-     "en": "The letters D and E are swapped between sources. The Legacy shop calls the ring \"Platform-E\"; the Founders drawings and the source files of the manual call it \"Platform-D\".",
-     "fr": "Les lettres D et E sont inversées selon les sources. La boutique Legacy appelle l'anneau « Platform-E » ; les dessins Founders et les fichiers source du manuel l'appellent « Platform-D »."
+     "en": "Mind the letters: in the Founders Edition, the ring is called Platform-D.",
+     "fr": "Attention aux lettres : en Founders Edition, l'anneau s'appelle Platform-D."
     }
    ],
    "alias": "Platform-D",
@@ -2172,8 +2177,8 @@
    },
    "notes": [
     {
-     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
-     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+     "en": "Four lengths exist, A the shortest and D the longest.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue."
     }
    ],
    "alias": "Platform-Ext-A",
@@ -2225,8 +2230,8 @@
    },
    "notes": [
     {
-     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
-     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+     "en": "Four lengths exist, A the shortest and D the longest.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue."
     }
    ],
    "alias": "Platform-Ext-B",
@@ -2278,8 +2283,8 @@
    },
    "notes": [
     {
-     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
-     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+     "en": "Four lengths exist, A the shortest and D the longest.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue."
     }
    ],
    "alias": "Platform-Ext-C",
@@ -2331,8 +2336,8 @@
    },
    "notes": [
     {
-     "en": "Four lengths exist, A the shortest and D the longest. The shop gives no measurement.",
-     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue. La boutique ne donne aucune mesure."
+     "en": "Four lengths exist, A the shortest and D the longest.",
+     "fr": "Quatre longueurs existent, A la plus courte et D la plus longue."
     }
    ],
    "alias": "Platform-Ext-D",
@@ -2375,8 +2380,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Hexagonal seat with six pins. The manual shows it pressed down onto a socket, under the foot of a support.",
-    "fr": "Embase hexagonale à six picots. Le manuel la montre pressée sur un emplacement, sous le pied d'un support."
+    "en": "Hexagonal base with six studs, pressed onto a slot, under the foot of a support.",
+    "fr": "Embase hexagonale à six picots, pressée sur un emplacement, sous le pied d'un support."
    },
    "place": {
     "en": "On a socket of a platform or of a foot. One per support that touches the ground.",
@@ -2422,8 +2427,8 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "A round mount with a recess at its top, which takes a spine clip. It is where the track rests on the structure. The shop render shows it with its clip, the drawing of the manual shows the mount alone.",
-    "fr": "Une embase ronde avec un logement au sommet, qui reçoit un clip de spine. C'est là que la voie repose sur la structure. Le rendu de la boutique la montre avec son clip, le dessin du manuel montre l'embase seule."
+    "en": "A round mount with a socket at the top, which takes a spine clip. This is where the track rests on the structure. The first image shows it with its clip, the second shows the mount alone.",
+    "fr": "Une embase ronde avec un logement au sommet, qui reçoit un clip de spine. C'est là que la voie repose sur la structure. La première image la montre avec son clip, la seconde montre l'embase seule."
    },
    "place": {
     "en": "At the top of a support, under the spine.",
@@ -2431,8 +2436,8 @@
    },
    "notes": [
     {
-     "en": "The image labels it \"Female\": its base is a socket.",
-     "fr": "L'image l'étiquette « Female » : son embase est femelle."
+     "en": "Its mount is female.",
+     "fr": "Son embase est femelle."
     }
    ],
    "alias": "Crosstie-B",
@@ -2475,8 +2480,8 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "A round mount with a recess at its top, which takes a spine clip. It is where the track rests on the structure. The shop render shows it with its clip, the drawing of the manual shows the mount alone.",
-    "fr": "Une embase ronde avec un logement au sommet, qui reçoit un clip de spine. C'est là que la voie repose sur la structure. Le rendu de la boutique la montre avec son clip, le dessin du manuel montre l'embase seule."
+    "en": "A round mount with a socket at the top, which takes a spine clip. This is where the track rests on the structure. The first image shows it with its clip, the second shows the mount alone.",
+    "fr": "Une embase ronde avec un logement au sommet, qui reçoit un clip de spine. C'est là que la voie repose sur la structure. La première image la montre avec son clip, la seconde montre l'embase seule."
    },
    "place": {
     "en": "At the top of a support, under the spine.",
@@ -2484,8 +2489,8 @@
    },
    "notes": [
     {
-     "en": "The image labels it \"Male\": its base ends in a plug and is taller than Track-B.",
-     "fr": "L'image l'étiquette « Male » : son embase se termine par un tenon et elle est plus haute que Track-B."
+     "en": "Its mount ends in a plug and it is taller than Track-B.",
+     "fr": "Son embase se termine par un tenon et elle est plus haute que Track-B."
     }
    ],
    "alias": "Crosstie-C",
@@ -2559,7 +2564,8 @@
    "notes": [
     {
      "en": "The shop image file and the manual sources call this segment Lift-Segment-B. A Founders segment carries the same letter. The two are not matched here: the shop sells them with different numbers of chain links.",
-     "fr": "Le fichier image de la boutique et les sources du manuel appellent ce segment Lift-Segment-B. Un segment Founders porte la même lettre. Les deux ne sont pas rapprochés ici : la boutique les vend avec des nombres de maillons différents."
+     "fr": "Le fichier image de la boutique et les sources du manuel appellent ce segment Lift-Segment-B. Un segment Founders porte la même lettre. Les deux ne sont pas rapprochés ici : la boutique les vend avec des nombres de maillons différents.",
+     "internal": true
     }
    ],
    "alias": "Lift-Segment-B"
@@ -2636,7 +2642,8 @@
     },
     {
      "en": "The shop image file and the manual sources call this segment Lift-Segment-C. A Founders segment carries the same letter. The two are not matched here: the shop sells them with different numbers of chain links.",
-     "fr": "Le fichier image de la boutique et les sources du manuel appellent ce segment Lift-Segment-C. Un segment Founders porte la même lettre. Les deux ne sont pas rapprochés ici : la boutique les vend avec des nombres de maillons différents."
+     "fr": "Le fichier image de la boutique et les sources du manuel appellent ce segment Lift-Segment-C. Un segment Founders porte la même lettre. Les deux ne sont pas rapprochés ici : la boutique les vend avec des nombres de maillons différents.",
+     "internal": true
     }
    ],
    "alias": "Lift-Segment-C"
@@ -2709,7 +2716,8 @@
    "notes": [
     {
      "en": "The shop image file and the manual sources call this segment Lift-Segment-D. A Founders segment carries the same letter. The two are not matched here: the shop sells them with different numbers of chain links.",
-     "fr": "Le fichier image de la boutique et les sources du manuel appellent ce segment Lift-Segment-D. Un segment Founders porte la même lettre. Les deux ne sont pas rapprochés ici : la boutique les vend avec des nombres de maillons différents."
+     "fr": "Le fichier image de la boutique et les sources du manuel appellent ce segment Lift-Segment-D. Un segment Founders porte la même lettre. Les deux ne sont pas rapprochés ici : la boutique les vend avec des nombres de maillons différents.",
+     "internal": true
     }
    ],
    "alias": "Lift-Segment-D"
@@ -2869,8 +2877,8 @@
    },
    "notes": [
     {
-     "en": "The label on the image reads \"13,12 ft // 6,8 ft\", that is 400 cm and about 200 cm.",
-     "fr": "L'étiquette de l'image indique « 13,12 ft // 6,8 ft », soit 400 cm et environ 200 cm."
+     "en": "Two lengths: 400 cm and about 200 cm.",
+     "fr": "Deux longueurs : 400 cm et environ 200 cm."
     }
    ]
   },
@@ -3070,12 +3078,12 @@
    },
    "notes": [
     {
-     "en": "The three-coach train has four wheel assemblies, one under the front chassis and one under each coach. Each carries six wheels: two large road wheels of about 6 mm, and four small ones of about 5 mm, two against the side of the rail and two under it. That makes the 24 wheels of the shop text, which counts \"6 mirror polished wheels per car\".",
-     "fr": "Le train de trois wagons a quatre ensembles de roues, un sous le châssis avant et un sous chaque wagon. Chacun porte six roues : deux grandes roues porteuses d'environ 6 mm, et quatre petites d'environ 5 mm, deux contre le côté du rail et deux dessous. On retrouve les 24 roues du texte de la boutique, qui compte « 6 mirror polished wheels per car »."
+     "en": "The three-coach train has four wheel assemblies, one under the front chassis and one under each coach. Each carries six wheels: two large road wheels of about 6 mm, and four small ones of about 5 mm, two against the side of the rail and two underneath. That makes 24 wheels.",
+     "fr": "Le train de trois wagons a quatre ensembles de roues, un sous le châssis avant et un sous chaque wagon. Chacun porte six roues : deux grandes roues porteuses d'environ 6 mm, et quatre petites d'environ 5 mm, deux contre le côté du rail et deux dessous. Cela fait 24 roues."
     },
     {
-     "en": "The wheels are CNC-machined stainless steel. The shop does not sell them singly: for a missing or damaged wheel, open a ticket and say which size, large or small.",
-     "fr": "Les roues sont en acier inoxydable usiné CNC. La boutique ne les vend pas au détail : pour une roue manquante ou abîmée, ouvrez un ticket en précisant la taille, grande ou petite."
+     "en": "The wheels are CNC-machined stainless steel. They are not sold singly: for a missing or damaged wheel, open a ticket and say which size, large or small.",
+     "fr": "Les roues sont en acier inoxydable usiné CNC. Elles ne sont pas vendues au détail : pour une roue manquante ou abîmée, ouvrez un ticket en précisant la taille, grande ou petite."
     },
     {
      "en": "The three-coach train is made of 116 parts, with 16 pins, 2 ball bearings, 12 M2x4 screws and 2 M2x5 screws.",
@@ -3147,8 +3155,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "A friction brake run with its own supports. The braking strength is adjustable. The shop says it fits both the Starter Kit and the Legacy Kit, and that it is made of nylon.",
-    "fr": "Une zone de freinage à friction avec ses propres supports. La force de freinage est réglable. La boutique indique qu'elle va sur le Starter Kit comme sur le Legacy Kit, et qu'elle est en nylon."
+    "en": "A friction brake run with its own supports. The braking force is adjustable. It fits the Starter Kit as well as the Legacy Kit, and it is made of nylon.",
+    "fr": "Une zone de freinage à friction avec ses propres supports. La force de freinage est réglable. Elle va sur le Starter Kit comme sur le Legacy Kit, et elle est en nylon."
    },
    "place": {
     "en": "On a straight stretch before the station or before a final drop.",
@@ -3311,7 +3319,8 @@
    "notes": [
     {
      "en": "The shop gives no dimension for the height gained.",
-     "fr": "La boutique ne donne pas la hauteur gagnée."
+     "fr": "La boutique ne donne pas la hauteur gagnée.",
+     "internal": true
     }
    ]
   },
@@ -3542,8 +3551,8 @@
    },
    "notes": [
     {
-     "en": "The guide images tie each size to a kit: 1 segment for the Starter Kit, 2 for the Legacy Kit, 3 for the Legacy Plus Kit, 4 and 5 for \"Creator-Mode\".",
-     "fr": "Les images guides relient chaque taille à un kit : 1 segment pour le Starter Kit, 2 pour le Legacy Kit, 3 pour le Legacy Plus Kit, 4 et 5 pour le « Creator-Mode »."
+     "en": "Each size matches a kit: 1 segment for the Starter Kit, 2 for the Legacy Kit, 3 for the Legacy Plus Kit, 4 and 5 for \"Creator-Mode\".",
+     "fr": "Chaque taille correspond à un kit : 1 segment pour le Starter Kit, 2 pour le Legacy Kit, 3 pour le Legacy Plus Kit, 4 et 5 pour le « Creator-Mode »."
     }
    ]
   },
@@ -3563,8 +3572,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "The crosstie. It clips onto the spine and holds the two rails at the right gauge. The Legacy Kit manual prints about 285 of them, the Starter Kit manual about 168.",
-    "fr": "La traverse. Elle se clipse sur la spine et tient les deux rails au bon écartement. Le manuel du Legacy Kit en imprime environ 285, celui du Starter Kit environ 168."
+    "en": "The crosstie. It clips onto the spine and holds the two rails at the right gauge. The Legacy Kit has 285 of them, the Starter Kit 168 and the Starter Kit Lite 92.",
+    "fr": "La traverse. Elle se clipse sur la spine et tient les deux rails au bon écartement. Le Legacy Kit en compte 285, le Starter Kit 168 et le Starter Kit Lite 92."
    },
    "place": {
     "en": "All along the spine, one after the other.",
@@ -3572,8 +3581,8 @@
    },
    "notes": [
     {
-     "en": "Not sold alone on the Legacy shop: it comes in the Track-Bundles and in the Length-Expansion. The manual sources call it \"Crosstie-A\".",
-     "fr": "Non vendue seule sur la boutique Legacy : elle vient dans les Track-Bundles et dans la Length-Expansion. Les sources du manuel l'appellent « Crosstie-A »."
+     "en": "Not sold on its own: it comes in the Track-Bundles and in the Length-Expansion.",
+     "fr": "Non vendue seule : elle vient dans les Track-Bundles et dans la Length-Expansion."
     }
    ]
   },
@@ -3593,8 +3602,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Crosstie with a clamp in place of the plain clip. Chapter 8 of the manual uses 20 of them to connect the spine to the structure.",
-    "fr": "Traverse avec une pince à la place du simple clip. Le chapitre 8 du manuel en utilise 20 pour relier la spine à la structure."
+    "en": "Crosstie with a clamp in place of the plain clip. It ties the spine to the structure: the Legacy Kit uses 20 of them.",
+    "fr": "Traverse avec une pince à la place du simple clip. Elle relie la spine à la structure : le Legacy Kit en utilise 20."
    },
    "place": {
     "en": "On the spine, at each point where the structure holds the track.",
@@ -3603,7 +3612,8 @@
    "notes": [
     {
      "en": "Not listed on its own on the shop. The name is a descriptive one given here: the drawing file in the sources of the Legacy Kit manual is called Crosstie-Clib.",
-     "fr": "Non listée seule sur la boutique. Le nom est un nom descriptif donné ici : le fichier de dessin dans les sources du manuel du Legacy Kit s'appelle Crosstie-Clib."
+     "fr": "Non listée seule sur la boutique. Le nom est un nom descriptif donné ici : le fichier de dessin dans les sources du manuel du Legacy Kit s'appelle Crosstie-Clib.",
+     "internal": true
     }
    ]
   },
@@ -3623,17 +3633,17 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "The bridge of the Legacy Kit: a short rigid piece of track. Chapter 10 of the manual uses 1.",
-    "fr": "Le pont du Legacy Kit : un court tronçon de voie rigide. Le chapitre 10 du manuel en utilise 1."
+    "en": "The bridge of the Legacy Kit: a short stretch of rigid track. The kit uses 1.",
+    "fr": "Le pont du Legacy Kit : un court tronçon de voie rigide. Le kit en utilise 1."
    },
    "place": {
-    "en": "At the end of the final curve, next to the lift unit. Plate 36 of the manual shows it there.",
-    "fr": "Au bout de la courbe finale, à côté du bloc du lift. La planche 36 du manuel le montre à cet endroit."
+    "en": "At the end of the final curve, next to the lift unit.",
+    "fr": "Au bout de la courbe finale, à côté du bloc du lift."
    },
    "notes": [
     {
-     "en": "Not sold on its own: the shop sells the Track-Bridges Bundle, which holds three shapes. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
-     "fr": "Non vendu seul : la boutique vend le Track-Bridges Bundle, qui réunit trois formes. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+     "en": "Not sold on its own: the Track-Bridges Bundle gathers three shapes.",
+     "fr": "Non vendu seul : le Track-Bridges Bundle réunit trois formes."
     }
    ]
   },
@@ -3659,13 +3669,14 @@
      "note": {
       "en": "Photo from the Brake-Run Expansion listing. It shows the segment fitted on a layout, with its supports and the track around it.",
       "fr": "Photo de l'annonce Brake-Run Expansion. Elle montre le segment monté sur un circuit, avec ses supports et la voie autour."
-     }
+     },
+     "hidden": true
     }
    ],
    "basis": "manual",
    "role": {
-    "en": "The friction brake of the kit: a straight channel that slows the train. Chapter 6 of the manual installs one.",
-    "fr": "Le frein à friction du kit : un canal droit qui ralentit le train. Le chapitre 6 du manuel en installe un."
+    "en": "The friction brake of the kit: a straight channel that slows the train. The Legacy Kit has one.",
+    "fr": "Le frein à friction du kit : un canal droit qui ralentit le train. Le Legacy Kit en a un."
    },
    "place": {
     "en": "On the brake run, before the final curve.",
@@ -3674,7 +3685,8 @@
    "notes": [
     {
      "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
-     "fr": "Non vendu seul. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+     "fr": "Non vendu seul. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit.",
+     "internal": true
     }
    ]
   },
@@ -3704,7 +3716,8 @@
    "notes": [
     {
      "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
-     "fr": "Non vendu seul. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+     "fr": "Non vendu seul. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit.",
+     "internal": true
     }
    ]
   },
@@ -3734,7 +3747,8 @@
    "notes": [
     {
      "en": "Not sold on its own. The name is a descriptive one given here: the drawing file in the sources of the Legacy Kit manual is called L-Segment.",
-     "fr": "Non vendue seule. Le nom est un nom descriptif donné ici : le fichier de dessin dans les sources du manuel du Legacy Kit s'appelle L-Segment."
+     "fr": "Non vendue seule. Le nom est un nom descriptif donné ici : le fichier de dessin dans les sources du manuel du Legacy Kit s'appelle L-Segment.",
+     "internal": true
     }
    ]
   },
@@ -3754,8 +3768,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Small plate with two holes that joins two catwalk sections. Two versions exist: the manual uses 1 at the top and 3 along the catwalk, and warns to tell them apart.",
-    "fr": "Petite plaque à deux trous qui réunit deux sections de passerelle. Deux versions existent : le manuel en utilise 1 au sommet et 3 le long de la passerelle, et demande de ne pas les confondre."
+    "en": "Small plate with two holes that joins two catwalk sections. Two versions exist: 1 at the top and 3 along the catwalk. Do not mix them up.",
+    "fr": "Petite plaque à deux trous qui réunit deux sections de passerelle. Deux versions existent : 1 au sommet et 3 le long de la passerelle. Ne les confondez pas."
    },
    "place": {
     "en": "Between two sections of the lift catwalk.",
@@ -3764,7 +3778,8 @@
    "notes": [
     {
      "en": "Not sold on its own. The name is the one of the drawing file in the sources of the Legacy Kit manual.",
-     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit."
+     "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit.",
+     "internal": true
     }
    ]
   },
@@ -3794,7 +3809,8 @@
    "notes": [
     {
      "en": "Not sold on their own. The name is a descriptive one given here: the drawing file in the sources of the Legacy Kit manual is called M2.",
-     "fr": "Non vendues seules. Le nom est un nom descriptif donné ici : le fichier de dessin dans les sources du manuel du Legacy Kit s'appelle M2."
+     "fr": "Non vendues seules. Le nom est un nom descriptif donné ici : le fichier de dessin dans les sources du manuel du Legacy Kit s'appelle M2.",
+     "internal": true
     }
    ]
   },
@@ -3893,11 +3909,12 @@
    "notes": [
     {
      "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection and the shop redirects visitors to the Legacy Series page.",
-     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series."
+     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series.",
+     "internal": true
     },
     {
-     "en": "The cover of the manual prints 335 pieces. Every part of the build, with its quantity, is in the components index of the Starter Kit manual on this site.",
-     "fr": "La couverture du manuel imprime 335 pièces. Chaque pièce du montage, avec sa quantité, est dans l'index des pièces du manuel du Starter Kit sur ce site."
+     "en": "Every part of the build, with its quantity, is in the parts index of the Starter Kit manual.",
+     "fr": "Chaque pièce du montage, avec sa quantité, est dans l'index des pièces du manuel du Starter Kit."
     },
     {
      "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged apart, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
@@ -3964,7 +3981,8 @@
       "en": "Track length given on the forum",
       "fr": "Longueur de voie donnée sur le forum"
      },
-     "v": "6.39 ft"
+     "v": "6.39 ft",
+     "internal": true
     }
    ],
    "period": {
@@ -3997,8 +4015,8 @@
     {
      "date": "2025-03-16",
      "what": {
-      "en": "€399 on the product page",
-      "fr": "399 € sur la page produit"
+      "en": "€399",
+      "fr": "399 €"
      },
      "source": {
       "en": "Archived shop page",
@@ -4175,19 +4193,20 @@
    "notes": [
     {
      "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection and the shop redirects visitors to the Legacy Series page.",
-     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series."
+     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection et la boutique renvoie les visiteurs vers la page Legacy Series.",
+     "internal": true
     },
     {
-     "en": "The cover of the manual prints 610 pieces. Every part of the build, with its quantity, is in the parts index of the Legacy Kit manual on this site.",
-     "fr": "La couverture du manuel imprime 610 pièces. Chaque pièce du montage, avec sa quantité, est dans l'index des pièces du manuel du Legacy Kit sur ce site."
+     "en": "Every part of the build, with its quantity, is in the parts index of the Legacy Kit manual.",
+     "fr": "Chaque pièce du montage, avec sa quantité, est dans l'index des pièces du manuel du Legacy Kit."
     },
     {
-     "en": "The two track lengths in the table do not count the same thing. The shop lists 3.5 m of V-Track. On the forum the team gives 4000 mm of track in all, of which 500 mm go into the lift and 160 mm into the brake run, and speaks of about 3500 mm left to shape freely.",
-     "fr": "Les deux longueurs de voie du tableau ne comptent pas la même chose. La boutique indique 3,5 m de V-Track. Sur le forum, l'équipe donne 4000 mm de voie en tout, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage, et parle d'environ 3500 mm à mettre en forme librement."
+     "en": "The kit holds 4000 mm of track in all, of which 500 mm go in the lift and 160 mm in the brake run. About 3.5 m are shaped freely.",
+     "fr": "Le kit contient 4000 mm de voie en tout, dont 500 mm dans le lift et 160 mm dans la zone de freinage. Environ 3,5 m se mettent en forme librement."
     },
     {
-     "en": "The lift catwalk is not in the box. It is an extension sold separately, the Catwalk for Lift-Hill. The manual gives it its chapter 14 and draws it on the finished layout of its pages 4 and 5.",
-     "fr": "La passerelle du lift n'est pas dans la boîte. C'est une extension vendue à part, la Catwalk for Lift-Hill. Le manuel lui consacre son chapitre 14 et la dessine sur le circuit terminé de ses pages 4 et 5."
+     "en": "The lift catwalk is not in the box. It is an extension sold separately, the Catwalk for Lift-Hill.",
+     "fr": "La passerelle du lift n'est pas dans la boîte. C'est une extension vendue à part, la Catwalk for Lift-Hill."
     },
     {
      "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged apart, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
@@ -4261,7 +4280,8 @@
       "en": "Pieces on the manual cover",
       "fr": "Pièces sur la couverture du manuel"
      },
-     "v": "610"
+     "v": "610",
+     "internal": true
     },
     {
      "k": {
@@ -4275,7 +4295,8 @@
       "en": "Track length given on the forum",
       "fr": "Longueur de voie donnée sur le forum"
      },
-     "v": "13.12 ft (4 m)"
+     "v": "13.12 ft (4 m)",
+     "internal": true
     }
    ],
    "steps": true,
@@ -4309,8 +4330,8 @@
     {
      "date": "2025-03-16",
      "what": {
-      "en": "€799 on the product page",
-      "fr": "799 € sur la page produit"
+      "en": "€799",
+      "fr": "799 €"
      },
      "source": {
       "en": "Archived shop page",
@@ -4321,8 +4342,8 @@
     {
      "date": "2025-08-05",
      "what": {
-      "en": "€699 on the product page",
-      "fr": "699 € sur la page produit"
+      "en": "€699",
+      "fr": "699 €"
      },
      "source": {
       "en": "Archived shop page",
@@ -4344,8 +4365,8 @@
     {
      "date": "2026-12-27",
      "what": {
-      "en": "Last prices on the page: €699 to €897 depending on the train and its assembly. Sold out",
-      "fr": "Derniers prix de la page : 699 € à 897 € selon le train et son montage. Épuisé"
+      "en": "Last prices: €699 to €897 depending on the train and its assembly. Sold out",
+      "fr": "Derniers prix : 699 € à 897 € selon le train et son montage. Épuisé"
      },
      "source": {
       "en": "Official shop",
@@ -4377,8 +4398,8 @@
      "w": 1680,
      "h": 1184,
      "caption": {
-      "en": "The finished layout in 3D, drawn for this documentation from the photo of the manual.",
-      "fr": "Le circuit terminé en 3D, dessiné pour cette documentation d'après la photo du manuel."
+      "en": "The finished layout in 3D.",
+      "fr": "Le circuit terminé en 3D."
      }
     },
     {
@@ -4388,8 +4409,8 @@
      "w": 1600,
      "h": 1200,
      "caption": {
-      "en": "The finished layout, photo from page 4 of the manual.",
-      "fr": "Le circuit terminé, photo de la page 4 du manuel."
+      "en": "The finished layout.",
+      "fr": "Le circuit terminé."
      }
     },
     {
@@ -4444,7 +4465,8 @@
      "note": {
       "en": "Teaser posted by Tom on Discord on 1 April 2025. It shows a box, not the kit.",
       "fr": "Image d'annonce publiée par Tom sur Discord le 1er avril 2025. Elle montre une boîte, pas le kit."
-     }
+     },
+     "hidden": true
     }
    ],
    "basis": "shop",
@@ -4513,35 +4535,40 @@
       "en": "Platforms",
       "fr": "Plateformes"
      },
-     "v": "45"
+     "v": "45",
+     "internal": true
     },
     {
      "k": {
       "en": "Feet",
       "fr": "Pieds"
      },
-     "v": "4"
+     "v": "4",
+     "internal": true
     },
     {
      "k": {
       "en": "Joints",
       "fr": "Joints"
      },
-     "v": "46"
+     "v": "46",
+     "internal": true
     },
     {
      "k": {
       "en": "Supports",
       "fr": "Supports"
      },
-     "v": "11"
+     "v": "11",
+     "internal": true
     },
     {
      "k": {
       "en": "Track pieces",
       "fr": "Pièces de voie"
      },
-     "v": "107"
+     "v": "107",
+     "internal": true
     },
     {
      "k": {
@@ -4623,19 +4650,23 @@
    "notes": [
     {
      "en": "The photos are frames from the reel Tom posted on 15 April 2025, where he runs the kit and turns the crank. The product photos of the shop are no longer online.",
-     "fr": "Les photos sont des images tirées du réel que Tom a publié le 15 avril 2025, où il fait tourner le kit et actionne la manivelle. Les photos produit de la boutique ne sont plus en ligne."
+     "fr": "Les photos sont des images tirées du réel que Tom a publié le 15 avril 2025, où il fait tourner le kit et actionne la manivelle. Les photos produit de la boutique ne sont plus en ligne.",
+     "internal": true
     },
     {
      "en": "The archived page mixes two part lists. One is the Lite list given here. The other is a copy of the Starter Kit list, with a motorised lift and 161 crossties. The layout size it gives, 80 × 30 × 24 cm, is the one of the Starter Kit, so it is not repeated here.",
-     "fr": "La page archivée mélange deux listes de pièces. L'une est la liste du Lite donnée ici. L'autre est une copie de celle du Starter Kit, avec un lift motorisé et 161 traverses. La taille de circuit qu'elle donne, 80 × 30 × 24 cm, est celle du Starter Kit : elle n'est donc pas reprise ici."
+     "fr": "La page archivée mélange deux listes de pièces. L'une est la liste du Lite donnée ici. L'autre est une copie de celle du Starter Kit, avec un lift motorisé et 161 traverses. La taille de circuit qu'elle donne, 80 × 30 × 24 cm, est celle du Starter Kit : elle n'est donc pas reprise ici.",
+     "internal": true
     },
     {
      "en": "The archived page gives 4 m of rail and 1 m of V-Track.",
-     "fr": "La page archivée donne 4 m de rail et 1 m de V-Track."
+     "fr": "La page archivée donne 4 m de rail et 1 m de V-Track.",
+     "internal": true
     },
     {
      "en": "The archived page gives 165 pieces for the platform system and does not detail them. The families it lists add up to 106: 45 platforms, 4 feet, 46 joints and 11 supports.",
-     "fr": "La page archivée donne 165 pièces pour le système de plateformes, sans les détailler. Les familles qu'elle liste font 106 : 45 plateformes, 4 pieds, 46 joints et 11 supports."
+     "fr": "La page archivée donne 165 pièces pour le système de plateformes, sans les détailler. Les familles qu'elle liste font 106 : 45 plateformes, 4 pieds, 46 joints et 11 supports.",
+     "internal": true
     }
    ],
    "shopText": "",
@@ -4699,7 +4730,8 @@
      "caption": {
       "en": "Same photo as on the Legacy Kit sheet: the layout before the two expansions are added.",
       "fr": "Même photo que sur la fiche du Legacy Kit : le circuit avant l'ajout des deux extensions."
-     }
+     },
+     "hidden": true
     }
    ],
    "basis": "shop",
@@ -4807,8 +4839,8 @@
     {
      "date": "2025-04-22",
      "what": {
-      "en": "€799 on the product page",
-      "fr": "799 € sur la page produit"
+      "en": "€799",
+      "fr": "799 €"
      },
      "source": {
       "en": "Archived shop page",
@@ -4819,8 +4851,8 @@
     {
      "date": "2026-12-27",
      "what": {
-      "en": "Last prices on the page: €799 to €997 depending on the train and its assembly. Sold out",
-      "fr": "Derniers prix de la page : 799 € à 997 € selon le train et son montage. Épuisé"
+      "en": "Last prices: €799 to €997 depending on the train and its assembly. Sold out",
+      "fr": "Derniers prix : 799 € à 997 € selon le train et son montage. Épuisé"
      },
      "source": {
       "en": "Official shop",
@@ -4831,11 +4863,12 @@
    "notes": [
     {
      "en": "The page still answers at its address, with every variant marked sold out, but it is no longer listed in any collection.",
-     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection."
+     "fr": "La page répond encore à son adresse, avec toutes les variantes marquées épuisées, mais elle n'est plus listée dans aucune collection.",
+     "internal": true
     },
     {
-     "en": "The shop matches this kit with the catwalk for three lift segments: the two straight segments of the Legacy Kit and the one of the Height Expansion in the box.",
-     "fr": "La boutique associe ce kit à la passerelle pour trois segments de lift : les deux segments droits du Legacy Kit et celui de la Height Expansion de la boîte."
+     "en": "This kit goes with the catwalk for three lift segments: the two straight segments of the Legacy Kit and the one of the Height Expansion in the box.",
+     "fr": "Ce kit va avec la passerelle pour trois segments de lift : les deux segments droits du Legacy Kit et celui de la Height Expansion de la boîte."
     }
    ],
    "shopText": ""
@@ -4977,12 +5010,13 @@
    "twin": "collector-edition-steel-wheels",
    "notes": [
     {
-     "en": "The product page says 980 numbered units. With the 20 units of the steel-wheel version that makes 1,000, the figure given on the home page of the time.",
-     "fr": "La page produit annonce 980 exemplaires numérotés. Avec les 20 exemplaires de la version à roues en acier, cela fait 1 000, le chiffre donné sur la page d'accueil de l'époque."
+     "en": "980 numbered units. With the 20 units of the steel-wheel version, that makes 1,000.",
+     "fr": "980 exemplaires numérotés. Avec les 20 exemplaires de la version à roues en acier, cela fait 1 000."
     },
     {
      "en": "The photos of the real object that were on the page are no longer online. The images here are the official renders.",
-     "fr": "Les photos de l'objet réel qui figuraient sur la page ne sont plus en ligne. Les images ici sont les rendus officiels."
+     "fr": "Les photos de l'objet réel qui figuraient sur la page ne sont plus en ligne. Les images ici sont les rendus officiels.",
+     "internal": true
     }
    ],
    "shopText": "Laser Sintered Details\nSolid Nylon Material\nDimensions: 154x60x60mm\nStep into the future of model engineering with the Collectors-Edition, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 980 numbered units, this Collectors-Edition is your chance to join a select group of enthusiasts who help turn dreams into reality."
@@ -5086,7 +5120,8 @@
    "notes": [
     {
      "en": "The renders on the listing show the black model. No image found shows the steel wheels themselves.",
-     "fr": "Les rendus de l'annonce montrent le modèle noir. Aucune image trouvée ne montre les roues en acier elles-mêmes."
+     "fr": "Les rendus de l'annonce montrent le modèle noir. Aucune image trouvée ne montre les roues en acier elles-mêmes.",
+     "internal": true
     }
    ],
    "shopText": "Step into the future of model engineering with the Collectors-Edition with Steel-Wheels, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 20 numbered units.",
@@ -5175,8 +5210,8 @@
     "fr": "Bons de réservation en mai 2023, précommandes à partir du 1er juin 2023, encore affiché mi-2024"
    },
    "role": {
-    "en": "The first MicroCoaster kit, limited to 100 units: 1,270 pieces, 19 ft of track according to the home page of May 2023, an electric lift unit whose chain speed is set with a knob, and a train printed in yellow or grey.",
-    "fr": "Le premier kit MicroCoaster, limité à 100 exemplaires : 1 270 pièces, 19 ft de voie d'après la page d'accueil de mai 2023, un lift électrique dont la vitesse de chaîne se règle avec un bouton, et un train imprimé en jaune ou en gris."
+    "en": "The first MicroCoaster kit, limited to 100 units: 1,270 pieces, 19 ft of track, an electric lift unit whose chain speed is set with a knob, and a train printed in yellow or grey.",
+    "fr": "Le premier kit MicroCoaster, limité à 100 exemplaires : 1 270 pièces, 19 ft de voie, un lift électrique dont la vitesse de chaîne se règle avec un bouton, et un train imprimé en jaune ou en gris."
    },
    "place": {
     "en": "A complete layout on its own. Its spare parts are the Founders Edition parts of this catalogue.",
@@ -5212,10 +5247,7 @@
       "en": "Track",
       "fr": "Voie"
      },
-     "v": {
-      "en": "19 ft announced on the home page of May 2023",
-      "fr": "19 ft annoncés sur la page d'accueil de mai 2023"
-     }
+     "v": "19 ft"
     },
     {
      "k": {
@@ -5271,8 +5303,8 @@
     {
      "date": "2023-05-26",
      "what": {
-      "en": "Home page: \"Only 100 coasters available\", 900+ parts, 19 ft of track, a train with 30 steel wheels",
-      "fr": "Page d'accueil : « Only 100 coasters available », plus de 900 pièces, 19 ft de voie, un train à 30 roues en acier"
+      "en": "\"Only 100 coasters available\", 900+ parts, 19 ft of track, a train with 30 steel wheels",
+      "fr": "« Only 100 coasters available », plus de 900 pièces, 19 ft de voie, un train à 30 roues en acier"
      },
      "source": {
       "en": "Archived home page",
@@ -5295,12 +5327,12 @@
    ],
    "notes": [
     {
-     "en": "Two prices exist for this kit: €690, or €590 with a voucher, in May 2023, then €1,200 on the page of 2024, which also says \"new parts and more supports than originally sold\". Nothing found explains the change in so many words.",
-     "fr": "Deux prix existent pour ce kit : 690 €, ou 590 € avec un bon, en mai 2023, puis 1 200 € sur la page de 2024, qui précise aussi « new parts and more supports than originally sold ». Aucune source trouvée n'explique ce changement."
+     "en": "Two prices existed: €690, or €590 with a voucher, in May 2023, then €1,200 in 2024, with new parts and more supports.",
+     "fr": "Deux prix ont existé : 690 €, ou 590 € avec un bon, en mai 2023, puis 1 200 € en 2024, avec de nouvelles pièces et plus de supports."
     },
     {
-     "en": "Tom wrote on the MicroCoaster Discord on 8 September 2025 that he shipped all 80 orders of 2023 over six months.",
-     "fr": "Tom a écrit sur le Discord MicroCoaster le 8 septembre 2025 qu'il avait expédié les 80 commandes de 2023 en six mois."
+     "en": "The 80 orders of 2023 were shipped over six months.",
+     "fr": "Les 80 commandes de 2023 ont été expédiées en six mois."
     }
    ],
    "shopText": "MICROCOASTER – Founders Edition\n210423 | 1270 pcs | Age 10+\nEngineering performance train.\nMovable platform for quick adjustments.\nFlexible track for every shape imaginable.\n+ New parts and more supports than originally sold.\n+ 2 Year guarantee on all parts.\nIntroducing the Electrical Lift-Unit-1. Seamlessly elevate your train with pinpoint precision, by controlling the chain speed with a potentiometer.\nEarly-Adopters earn more! + free Brake-Station"
@@ -5349,8 +5381,8 @@
    ],
    "basis": "shop",
    "period": {
-    "en": "Seen on the shop on 28 May 2024",
-    "fr": "Vu sur la boutique le 28 mai 2024"
+    "en": "On the shop in May 2024",
+    "fr": "Sur la boutique en mai 2024"
    },
    "role": {
     "en": "The train of the Founders Edition, sold on its own: four coaches, 3D printed in one colour, yellow or grey, delivered in a transport box with a foam insert.",
@@ -5371,8 +5403,8 @@
    ],
    "notes": [
     {
-     "en": "The drawing on the listing is labelled Maveriq. The home page of 2023 describes the train as inspired by Maverick, with 30 steel wheels.",
-     "fr": "Le dessin de l'annonce porte le nom Maveriq. La page d'accueil de 2023 décrit le train comme inspiré de Maverick, avec 30 roues en acier."
+     "en": "The train is inspired by Maverick and runs on 30 steel wheels.",
+     "fr": "Le train est inspiré de Maverick et roule sur 30 roues en acier."
     }
    ]
   }
@@ -5481,8 +5513,8 @@
   {
    "date": "2026-12-10",
    "what": {
-    "en": "Python Signature Ride: a display model in an edition of 9, on the new N track, announced by newsletter. No product page or price found",
-    "fr": "Python Signature Ride : un modèle d'exposition en 9 exemplaires, sur la nouvelle voie N, annoncé par lettre d'information. Ni page produit ni prix trouvés"
+    "en": "Python Signature Ride: a display model in an edition of 9, on the new N track",
+    "fr": "Python Signature Ride : un modèle d'exposition en 9 exemplaires, sur la nouvelle voie N"
    }
   }
  ]

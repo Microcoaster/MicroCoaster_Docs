@@ -4,7 +4,7 @@ nav: Premiers pas
 description: À quoi sert la Web App MicroCoaster, comment créer un compte et ce que montre le tableau de bord.
 forum: web-app
 status: dev
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note En développement
@@ -51,7 +51,3 @@ De là, **View Modules** (voir les modules) ouvre vos modules et **Add Module** 
 ## Notifications
 
 Dans votre profil, sous Notification Preferences (préférences de notification), vous pouvez demander à être prévenu quand l'un de vos modules se connecte ou se déconnecte, et quand une erreur système se produit.
-
-## Sources
-
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : README pour l'adresse, `views/register.ejs`, `views/profile.ejs` et `views/dashboard.ejs` pour les formulaires et les tuiles, `routes/modules.js` pour la façon d'ajouter un module.

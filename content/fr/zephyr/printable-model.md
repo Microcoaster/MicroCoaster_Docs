@@ -5,7 +5,7 @@ description: Un modèle de montagnes russes gratuit, à imprimer d'un seul bloc 
 forum: impression-3d
 photo: cat:zprint-contour-forest
 status: available
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 MicroCoaster propose un petit coaster à imprimer chez soi, gratuitement, sous forme de fichiers 3MF. Il a été conçu par Ben Jacobs Coaster Designs et MicroCoaster.
@@ -39,4 +39,4 @@ Choisissez le fichier qui correspond à la buse de votre imprimante. Les support
 
 ## Puis-je imprimer un kit MicroCoaster ?
 
-MicroCoaster produit ses pièces par SLS et par moulage par injection, et ne vend pas ses fichiers CAO. Des membres de la communauté ajoutent que les pièces des kits sont trop petites et trop détaillées pour une imprimante personnelle courante.
+MicroCoaster produit ses pièces par SLS et par moulage par injection, et ne vend pas ses fichiers CAO.

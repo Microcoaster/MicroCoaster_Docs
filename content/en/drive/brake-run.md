@@ -1,9 +1,9 @@
 ---
 title: Brake run
-description: How the friction brake works, how to set it with its two screws, which kits it fits, and what the next version will add.
+description: How the friction brake works, how to set it with its two screws, which kits it fits, and what version 2 will add.
 forum: propulsion
 photo: cat:kit-legacy-kit-photo-7
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 ## How it works
@@ -35,7 +35,7 @@ The spine does not pass through the brake run. It is cut at its entrance: see [c
 
 The Brake-Run Expansion fits the Starter Kit and the Legacy Kit. It is sold with or without its catwalk. See [Expansions](/legacy/expansions).
 
-A second version has been announced. It will hold the train and release it after a time you program.
+A second version is planned. It will hold the train and release it after a time you program.
 
 ## Using it
 
@@ -46,7 +46,7 @@ A second version has been announced. It will hold the train and release it after
 The usual aim is a train that leaves the brake run with just enough speed to reach the [lift](/drive/lift-hill).
 
 :::tip Full stop
-At full strength the train stops in the brake run. For that, design the layout so that the train arrives with almost no speed left. A Legacy train is a little lighter than the one used in the first demonstrations.
+At full strength the train stops in the brake run. For that, design the layout so that the train arrives with almost no speed left.
 :::
 
 ## Common problems
@@ -60,9 +60,3 @@ The brake is too tight. Loosen the two screws a little at a time until the train
 Even at full strength, the brake only stops a train that arrives slowly. Take speed off earlier in the layout.
 
 For anything else, ask in the [Lift Hill & Launch Track forum](forum:f/propulsion).
-
-## Sources
-
-- MicroCoaster forum, Lift Hill & Launch Track section: the principle of the brake, March 2025; the two setting screws and the announced version 2, October 2025; the 160 mm of track, March 2025.
-- Official shop, sheet of the Brake-Run Expansion: material, compatible kits, catwalk option.
-- Legacy Kit manual, chapters 6 and 9: the segment and the cut of the spine.

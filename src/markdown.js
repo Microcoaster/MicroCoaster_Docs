@@ -298,7 +298,7 @@ function webpWidth(file) {
 }
 
 /** Ligne sous une galerie : la légende s'il y en a une, puis le crédit. */
-const credit = (labels, caption) => `<p class="pcredit">${caption ? `<span>${esc(typo(labels.lang, caption))}</span> ` : ''}${esc(labels.parts.credit)}.</p>`;
+const credit = (labels, caption) => (caption ? `<p class="pcredit"><span>${esc(typo(labels.lang, caption))}</span></p>` : '');
 
 /**
  * Attributs `src` et `srcset` d'une image du catalogue : la vignette de 480 px, et l'image entière pour les écrans
@@ -353,7 +353,7 @@ function timeline(labels, edition = '') {
   const rows = (labels.cat.timeline || []).filter((e) => !edition || e.edition === edition).map((e) => {
     const part = e.part ? labels.cat.byId.get(e.part) : null;
     const what = esc(pair(labels, e.what));
-    const link = part ? ` <a class="partlink" href="${labels.prefix}/parts/${part.id}">${thumb(part, 22)}${esc(part.name)}</a>` : e.url ? ` <a class="ext" href="${esc(e.url)}" rel="noopener">${esc(labels.parts.source)}</a>` : '';
+    const link = part ? ` <a class="partlink" href="${labels.prefix}/parts/${part.id}">${thumb(part, 22)}${esc(part.name)}</a>` : '';
     return `<li><time datetime="${esc(e.date)}">${esc(typo(labels.lang, catalogue.when(labels.lang, e.date)))}</time><p>${what}${link}</p></li>`;
   });
   return `<ol class="ptimeline">${rows.join('')}</ol>`;
@@ -527,9 +527,9 @@ function directive(name, args, labels) {
     const poster = fs.existsSync(path.join(dir, `${file}.jpg`)) ? ` poster="/video/${file}.jpg"` : '';
     const meta = videos()[file];
     const caption = meta
-      ? `<strong>${esc(pair(labels, meta.title))}</strong><span>${esc(labels.parts.video_by)} ${esc(typo(labels.lang, catalogue.when(labels.lang, meta.date)))}</span><a href="${esc(meta.url)}" rel="noopener">${esc(labels.parts.video_source)}${icon('arrow-up-right')}</a>`
-      : esc(labels.parts.video_credit);
-    return `<figure class="pvideo"><video controls playsinline preload="metadata"${poster}${meta ? ` aria-label="${esc(pair(labels, meta.title))}"` : ''}><source src="/video/${file}.mp4" type="video/mp4"></video><figcaption>${caption}</figcaption></figure>`;
+      ? `<strong>${esc(pair(labels, meta.title))}</strong>`
+      : '';
+    return `<figure class="pvideo"><video controls playsinline preload="metadata"${poster}${meta ? ` aria-label="${esc(pair(labels, meta.title))}"` : ''}><source src="/video/${file}.mp4" type="video/mp4"></video>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
   }
   if (name === 'scene') {
     // `::scene lite 3 | légende` : une planche de montage faite en 3D. L'image fixe (assets/img/manual/lite3d/03) s'agrandit

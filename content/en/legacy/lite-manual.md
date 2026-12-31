@@ -1,14 +1,14 @@
 ---
 title: Starter Kit Lite manual
 nav: Starter Kit Lite manual
-description: The complete Starter Kit Lite build, from the first platform to the train, with the parts of each chapter, 3D views and the plates of the manual.
+description: The complete Starter Kit Lite build, from the first platform to the train, with the parts of each chapter and 3D views.
 forum: legacy
 updated: 2026-12-31
 ---
 
-This is the complete build of the [Starter Kit Lite](part:kit-starter-kit-lite) (reference 150325, ages 8 and up), from the first platform to the train. The printed manual only shows the finished layout, the chain and the train. It has no plates for the base, the lift, the supports and the track: for those chapters, the images on this page are 3D views made for this documentation. On these views, grey parts are already built and black parts are the ones you add. The "View in 3D" button opens the same view, which you can turn.
+This is the complete build of the [Starter Kit Lite](part:kit-starter-kit-lite), ages 8 and up, from the first platform to the train. Chapters 1 to 6 are shown with 3D views. On these views, grey parts are already built and black parts are the ones you add. The "View in 3D" button opens the same view, which you can turn.
 
-Click an image to enlarge it. The plates of the manual carry the number of their page.
+Click an image to enlarge it.
 
 :::note Before you start
 Count your parts with the [parts index](/legacy/lite-manual#parts-index) on this page and read [Before you build](/start/before-you-build). The assemblies that come back everywhere, two bolted Joint-A, a support in a joint, two hooked platforms, are explained on the page [The basics of the system](/legacy/basics). The words of the system are defined in the [Glossary](/start/glossary).
@@ -16,15 +16,15 @@ Count your parts with the [parts index](/legacy/lite-manual#parts-index) on this
 
 ## The finished layout
 
-The manual shows the finished layout in two photos. The lift climbs in a straight line from the lift unit and tips over at the crest. The track comes down at once while turning left, turns back above the first lobe of the base, crosses towards the unit in an S, goes round its end in a low curve above the second lobe and enters the unit.
+The lift climbs in a straight line from the lift unit and tips over at the crest. The track comes down at once while turning left, turns back above the first lobe of the base, crosses towards the unit in an S, goes round its end in a low curve above the second lobe and enters the unit.
 
-![Plate 4: the finished layout seen at an angle, with the base of platforms, the lift on its trestle, the track and the three-coach train on the lift](manual:lite/04)
+![The finished layout seen at an angle, with the base of platforms, the lift on its trestle, the track and the three-coach train on the lift](manual:lite/04)
 
 The lift unit of this kit has no motor and no battery: a hand crank drives the chain. It is fixed on the large toothed wheel on the side of the unit.
 
-![Plate 5: the lift unit seen close up, with the hand crank on its large toothed wheel, the small gear above it, and the train engaged on the bottom of the lift](manual:lite/05)
+![The lift unit seen close up, with the hand crank on its large toothed wheel, the small gear above it, and the train engaged on the bottom of the lift](manual:lite/05)
 
-The same view in 3D, rebuilt on the photo of plate 4:
+The same view in 3D:
 
 ::scene lite 1 | 3D view 1: the finished layout, with the train on the lift
 
@@ -163,25 +163,25 @@ Each rail is pressed into the ends of the ties. Start from the entry of the lift
 
 </details>
 
-The layout is closed. This chapter assembles the chain and feeds it into the lift. The chain is made of two kinds of links: flat links, and hook links that catch the train. The manual says: lay out all the chain pieces in this order. The order drawn on plate 6 is one hook link, then four flat links.
+The layout is closed. This chapter assembles the chain and feeds it into the lift. The chain is made of two kinds of links: flat links, and hook links that catch the train. Lay out all the chain pieces in the order drawn below: one hook link, then four flat links, and so on.
 
-![Plate 6: the order of the links, the chain lowered into the top of the lift (1), then guided downwards with a tool (2)](manual:lite/06)
+![The order of the links, the chain lowered into the top of the lift (1), then guided downwards with a tool (2)](manual:lite/06)
 
 Use a tool to guide the chain from the top down until it reaches the gear. Then turn the crank slowly: the gear drives the chain, which goes round under the lift and comes back up. Stop turning before the chain reaches the entry at the top, and connect it to the first piece. The last link closes with a click.
 
-![Plate 7: the last link folded onto the first (6), closed with a click (7)](manual:lite/07)
+![The last link folded onto the first (6), closed with a click (7)](manual:lite/07)
 
-The manual prints "Stop the engine" on plate 7: on the Lite, stop turning the crank. The steps of its plates are numbered 1, 2, 6 and 7: there is nothing to do between 2 and 6 except turn the crank. The plates give the order of the links, not their number: the grid of this chapter gives it. The whole technique is explained on the page [Assembling and fitting the chain](/legacy/chain#on-the-starter-kit-lite-a-hand-crank).
+The grid of this chapter gives the number of links. The whole technique is explained on the page [Assembling and fitting the chain](/legacy/chain#on-the-starter-kit-lite-a-hand-crank).
 
 ::scene lite 17 | 3D view 17: the chain in the lift, round the gear of the unit at the foot and round the crest at the top, with one hook link every five links
 
 ## 8. Train assembly
 
-The train is the same for every kit of the Legacy Series. Its assembly, its parts and its care are on one page: [The Legacy train](/legacy/train#assembly). The printed manual covers it in plates 8 to 11.
+The train is the same for every kit of the Legacy Series. Its assembly, its parts and its care are on one page: [The Legacy train](/legacy/train#assembly).
 
 ## After the build
 
-Your layout should now look like this view, and like the photo of plate 4.
+Your layout should now look like this view, and like the photo of the finished layout at the top of the page.
 
 ::scene lite 18 | 3D view 18: the finished layout, with the train on the lift
 
@@ -194,11 +194,7 @@ Before the first full run:
 
 If the train does not finish the run, go to [Troubleshooting](/help/troubleshooting). Once this layout works, every part can be reused for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
 
-The two other manuals: [Legacy Kit manual](/legacy/manual) and [Starter Kit manual](/legacy/starter-manual).
-
-## The manual and the kit sheet
-
-The cover of the manual names this kit "Lite-Kit". It was announced as Legacy-Lite and it is sold as the Starter Kit Lite: it is the same kit. Its sheet, with other photos of the layout and a video of the kit running, is summarised on the page [The Legacy Series kits](/legacy/kits#starter-kit-lite).
+The two other manuals: [Legacy Kit manual](/legacy/manual) and [Starter Kit manual](/legacy/starter-manual). The photos and the video of the kit running are on the page [The Legacy Series kits](/legacy/kits#starter-kit-lite).
 
 ## Parts index
 
@@ -206,14 +202,6 @@ Every part of the build, with its quantity and the chapters that use it. The ind
 
 ::kitindex lite
 
-This count adds every part of the build chapters: structure, track, spine, rails, chain links, fasteners and the parts of the train. Extensions are counted apart. The cover of the manual prints 184 pieces.
+This count adds every part of the build chapters: structure, track, spine, rails, chain links, fasteners and the parts of the train. Extensions are counted apart.
 
 The lift unit with its crank and the bolts and nuts of the joints are in the box without being counted.
-
-## Sources
-
-- Starter Kit Lite manual ("Lite-Kit"), reference 150325, 16 pages: plates 4 to 11.
-- Photos of the finished layout, plates 4 and 5 of the manual and the kit sheet: the route, the base, the trestle, the supports and the lift of chapters 1 to 6.
-- Official 3D models of the Legacy Kit parts, supplied by the team: the 3D views and the quantities of chapters 1 to 6, counted on the scene.
-- Starter Kit manual, reference 130325: the same lift, with the order of its segments and the four M2x4 screws per junction.
-- Advice from the team and from owners is gathered on the page [Assembly tips](/legacy/tips).

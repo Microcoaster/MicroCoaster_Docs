@@ -3,7 +3,7 @@ title: LED
 description: Lighting on a MicroCoaster layout. What exists today, what has only been announced, and what not to confuse it with.
 forum: effets
 status: soon
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 ## How it works
@@ -23,9 +23,3 @@ A project named LED exists among the firmware. It is a test bench for the [Switc
 ## Using it
 
 In the meantime, owners light their layouts with their own LEDs, along the lift for example. Show yours and ask how others did it in the Effects forum, linked at the bottom of this page.
-
-## Sources
-
-- MicroCoaster Discord, open-discussion channel (taken up in the forum, Effects section): light named among the planned effects, 2 August 2025. A member's lights along the chain lift, January 2025.
-- `MicroCoasterWebApp` repository, version 0.1.0: the Light Switch and Light Status labels, the Light FX type.
-- `ESP-32-led` repository, README: the test bench.

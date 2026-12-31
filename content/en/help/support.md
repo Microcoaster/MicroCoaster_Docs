@@ -2,7 +2,7 @@
 title: Support and warranty
 description: Where to ask for help, how to activate your warranty, what to do when a part is broken or missing, and how to reach MicroCoaster.
 forum: entraide
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 ## Which way to go
@@ -73,9 +73,3 @@ The details are in the [shipping policy](https://microcoaster.com/policies/shipp
 ## Buying safely
 
 microcoaster.com is the only official shop. A site that sells "MicroCoaster" kits under another address is not MicroCoaster.
-
-## Sources
-
-- microcoaster.com, contact page, shipping policy and refund policy, read on 27 December 2026: the Satisfaction Guarantee, the company address, shipping and returns.
-- Announcement of the team, 19 November 2025: the activation codes, the one-year warranty and the Premium status.
-- Parts catalogue of this site, from the official shop: the 2-year guarantee of the Founders Edition and the spare parts collections.

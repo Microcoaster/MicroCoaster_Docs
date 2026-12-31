@@ -4,7 +4,7 @@ nav: Overview
 description: The connected modules of MicroCoaster, what each one does, where each one stands today, the pins they use and how their sheets are laid out.
 forum: effets
 photo: t-pcb
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 A module is a small electronic board with an ESP32 that drives one thing on the layout: a switch, a launch, a smoke machine, a speaker. Every module joins your Wi-Fi network and takes its orders from the [Web App](/app/getting-started).
@@ -72,18 +72,12 @@ The [Switch Track board v1.0](/modules/switch-track-board#esp32-pins) has its ow
 
 ## How the sheets are laid out
 
-Every module sheet follows the same order: how it works, specifications, wiring and components, compatibility and variants, using it, common problems, sources. A value that is not published is said to be missing. Nothing is filled in by guesswork.
+Every module sheet follows the same order: how it works, specifications, wiring and components, compatibility and variants, using it, common problems. A value that is not published is said to be missing. Nothing is filled in by guesswork.
 
 The modules run next to a layout, they are not part of a kit. For the trains, the track and the kits, see [Kits](/legacy/kits), [The train](/legacy/train) and the [parts catalogue](/parts).
 
 ## Can I build my own?
 
-Yes. The team has said the boards will expose their inputs, their outputs and their serial port, and that you may run your own firmware on the ESP32. See [Building and flashing](/firmware/flashing).
+Yes. The boards will expose their inputs, their outputs and their serial port, and you may run your own firmware on the ESP32. See [Building and flashing](/firmware/flashing).
 
 The firmware and the Web App are published as readable source under a proprietary licence. They are not open source software. The Switch Track board is the exception: its hardware is under the CERN-OHL-S v2 licence.
-
-## Sources
-
-- Repositories `Switch-Track` 2.0.0, `Lift-Hill` 0.1.0, `Launch-Track` 0.1.0, `Smoke-Machine` 0.1.0-alpha, `Module-Audio` 0.0.0 and `MicroCoaster_WifiManager` 2.0.0: states, pins, licences. The WiFi Manager is numbered 2.0.0 in its README and its code, while its CHANGELOG only lists 0.0.0.
-- Technical manual of the Switch Track board v1.0, reference MC-ST-MAN-001 revision A.
-- MicroCoaster forum, statements of the team between August 2025 and February 2026: the announced modules, access to the inputs and outputs, the licence, the pause of the Switch Track.

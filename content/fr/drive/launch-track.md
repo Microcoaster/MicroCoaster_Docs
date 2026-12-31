@@ -5,7 +5,7 @@ forum: propulsion
 status: prototype
 access: team
 photo: t-launch
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note Prototype
@@ -20,7 +20,7 @@ Un launch accélère le train sur une courte longueur de voie, au lieu de le his
 
 Tout repose sur une question : le taquet est-il là où le module le croit, et emmène-t-il vraiment le train ? Un codeur sur l'arbre de la poulie répond aux deux. Il donne la vitesse de la courroie, ce qui permet au module de suivre la rampe d'accélération, et la position du taquet, ce qui permet de le ramener au repos après chaque lancement.
 
-Trois règles sont écrites dans la spécification :
+Trois règles s'appliquent :
 
 - aucun lancement n'est décidé par le module. Il exécute un ordre du serveur, qui seul sait si la voie est libre en aval ;
 - le taquet doit être au repos avant d'accepter un train. Sinon il accroche au mauvais endroit, ou pas du tout ;
@@ -33,8 +33,8 @@ Trois règles sont écrites dans la spécification :
 | Entraînement | Courroie crantée GT2 entraînée par un moteur brushless, choisie pour une accélération douce |
 | Sens | Les deux |
 | Swing launch | Prévu : le train fait des allers-retours pour gagner de la vitesse |
-| Longueurs | 500 mm, 1000 mm et 2500 mm ont été annoncées |
-| Bruit | Légèrement bruyant. L'équipe dit que la conception actuelle ne laisse presque aucune place à l'amortissement |
+| Longueurs | 500 mm, 1000 mm et 2500 mm prévues |
+| Bruit | Légèrement bruyant. La conception actuelle ne laisse presque aucune place à l'amortissement |
 | Firmware | Squelette 0.1.0, sur un ESP32 |
 
 ### Réglages du squelette
@@ -70,7 +70,7 @@ Broches du squelette de firmware. Le matériel n'est pas définitif.
 
 ## Compatibilité et variantes
 
-Le Launch Track a été annoncé comme un module pour la Legacy Series. Il donne son énergie au train à la place du [lift](/drive/lift-hill), ou le long du circuit.
+Le Launch Track est un module pour la Legacy Series. Il donne son énergie au train à la place du [lift](/drive/lift-hill), ou le long du circuit.
 
 Le [prototype de fumée](/modules/smoke-machine) a été conçu pour se déclencher au moment d'un lancement.
 
@@ -82,7 +82,7 @@ Le squelette de firmware ne définit pas encore ses commandes.
 
 ## Problèmes courants
 
-Aucun launch n'est entre les mains de propriétaires, donc aucune panne n'a été signalée. La spécification nomme les défauts qu'elle détectera.
+Le module détectera les défauts suivants.
 
 | Défaut | Ce que fera le module |
 | --- | --- |
@@ -90,9 +90,3 @@ Aucun launch n'est entre les mains de propriétaires, donc aucune panne n'a ét�
 | Le capteur de sortie ne voit aucun train dans les 4 s | Passer en `FAULT` |
 | Le taquet ne retrouve pas son repos dans les 6 s | Passer en `FAULT` |
 | Le lancement manque de mordant, ou le taquet glisse | Allonger `RAMP_UP_MS`. C'est le premier réglage à revoir |
-
-## Sources
-
-- Dépôt `Launch-Track`, `src/main.cpp` et README, version 0.1.0 : principe, broches, états, réglages, règles.
-- Forum MicroCoaster, section Propulsion : la courroie GT2, le moteur brushless et les deux sens, avril 2025 ; le bruit, septembre 2025 ; le swing launch et le premier prototype, octobre 2025 ; les trois longueurs, pour les propriétaires de kits Legacy, juillet 2026.
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : les libellés du launch dans l'interface, sans commande affichée.

@@ -4,7 +4,7 @@ nav: Getting started
 description: What the MicroCoaster Web App is for, how to create an account, and what the dashboard shows.
 forum: web-app
 status: dev
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note In development
@@ -51,7 +51,3 @@ From there, **View Modules** opens your modules and **Add Module** adds one. Nex
 ## Notifications
 
 In your profile, under Notification Preferences, you can ask to be told when one of your modules connects or disconnects, and when a system error occurs.
-
-## Sources
-
-- `MicroCoasterWebApp` repository, version 0.1.0: README for the address, `views/register.ejs`, `views/profile.ejs` and `views/dashboard.ejs` for the forms and the tiles, `routes/modules.js` for the way a module is added.

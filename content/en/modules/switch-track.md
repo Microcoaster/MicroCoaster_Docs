@@ -4,11 +4,11 @@ description: The motorised switch of MicroCoaster. How it moves, how the develop
 forum: switch-track
 status: paused
 photo: switch
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note Paused
-The Switch Track project has been paused since February 2026. The models are ready, and the team has said it will come back to it. It is not on sale.
+The Switch Track project has been paused since February 2026. The models are ready, and the team will come back to it. It is not on sale.
 :::
 
 ## How it works
@@ -79,7 +79,7 @@ The Web App 0.1.0 sends a `ping` every 6 s and closes the link when no `pong` co
 
 The firmware 2.0.0 cannot run on the board v1.0 as it is: on that board GPIO 2 authorises the charge of the cells.
 
-A transfer track, which slides a whole section sideways, was suggested by a community member in August 2025. A team member answered that it would be simple. It is an idea, not a project.
+A transfer track, which slides a whole section sideways, would be simple to make. It is an idea, not a project.
 
 ## Using it
 
@@ -133,12 +133,3 @@ The module has lost its link to the server. Check the Wi-Fi and the server addre
 The firmware refuses orders until the server has accepted its identification. On the console the line says the module is not authenticated. Check the module ID and the module secret in `include/env.h`.
 
 For anything else, ask in the Switch Track forum, linked at the bottom of this page.
-
-## Sources
-
-- `Switch-Track` repository, `src/main.cpp`, `platformio.ini` and README, version 2.0.0: pins, timings, commands, replies.
-- `ESP-32-led` repository, README: the test bench.
-- `MicroCoasterWebApp` repository, version 0.1.0: `websocket/esp-server.js` for the ping, `esp/switch-track.cpp` and `sim/sim-switch-track.cjs`.
-- Technical manual of the Switch Track board v1.0, reference MC-ST-MAN-001 revision A: the column of the board.
-- MicroCoaster forum, Switch Track section: the pause of the project, announced in February 2026.
-- MicroCoaster Discord, open-discussion channel, 2 August 2025: the transfer track idea.

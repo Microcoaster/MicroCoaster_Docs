@@ -2,18 +2,18 @@
 title: Before you build
 description: Time, space and tools to plan before you open the bags. Written for the Legacy Series, most of it holds for a Founders kit too.
 forum: entraide
-updated: 2026-12-30
+updated: 2026-12-31
 photo: workshop
 ---
 
 ## Time
 
-Owners of the Founders Edition who had built it before report six to eight hours for a new build. One of them says his first build took a week, a few hours at a time. The maker counts about thirty minutes to assemble one train.
+To rebuild a Founders Edition you have already built once, count six to eight hours. A first build can take a week, a few hours at a time. Count about thirty minutes to assemble one train.
 
 ## Space
 
 - The Starter Kit layout measures 80 × 30 cm, the Legacy Kit layout 150 × 65 cm.
-- One owner uses a table of 66 × 122 cm (26 × 48 in) and advises a longer one for the Legacy Kit, whose layout is longer than that table.
+- A table of 66 × 122 cm (26 × 48 in) is too short for the Legacy Kit layout. Plan a longer one.
 - For a compact layout of your own with interlocking elements, 1 m x 0.5 m to 1.5 m x 0.5 m is enough. It depends on your experience: build the layout from the manual first.
 - A table you can leave set up is worth it. Rebuilding wears the rails and the spine.
 
@@ -46,12 +46,12 @@ An electric precision screwdriver with a set of bits makes the long screwing ses
 ::cards legacy-m2-screws legacy-bolt-nut
 
 :::warning M2x4 and M2x5 look alike
-Sort them before you start. The lift segments take the M2x4. When an owner reported coaches coming apart on the lift, the team asked first whether the lift segments had the M2x4.
+Sort them before you start. The lift segments take the M2x4. With M2x5 instead, the coaches can come apart on the lift.
 :::
 
 ## Power
 
-The lift unit runs on one 18650 lithium cell, 3.7 V. The cell is not included, and it is charged apart, in a charger. The USB-C socket of the lift unit does not charge it and is not a way to run the lift. See [Batteries and power](/drive/batteries). The plate of the manual that shows the cell and the controls is explained in [The lift unit](/legacy/basics#the-lift-unit).
+The lift unit runs on one 18650 lithium cell, 3.7 V. The cell is not included, and it is charged apart, in a charger. The USB-C socket of the lift unit does not charge it and is not a way to run the lift. The Starter Kit Lite has a hand-cranked lift and takes no cell. See [Batteries and power](/drive/batteries). The cell and the controls are shown in [The lift unit](/legacy/basics#the-lift-unit).
 
 ## While you build
 

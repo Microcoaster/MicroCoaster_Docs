@@ -4,11 +4,11 @@ description: L'aiguillage motorisé de MicroCoaster. Comment il bouge, comment l
 forum: switch-track
 status: paused
 photo: switch
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note En pause
-Le projet Switch Track est en pause depuis février 2026. Les modèles sont prêts, et l'équipe a dit qu'elle y reviendrait. Il n'est pas en vente.
+Le projet Switch Track est en pause depuis février 2026. Les modèles sont prêts, et l'équipe y reviendra. Il n'est pas en vente.
 :::
 
 ## Fonctionnement
@@ -79,7 +79,7 @@ La Web App 0.1.0 envoie un `ping` toutes les 6 s et ferme la liaison quand aucun
 
 Le firmware 2.0.0 ne peut pas tourner tel quel sur la carte v1.0 : sur cette carte, GPIO 2 autorise la charge des accus.
 
-Une voie de transfert, qui fait glisser tout un tronçon sur le côté, a été proposée par un membre de la communauté en août 2025. Un membre de l'équipe a répondu que ce serait simple. C'est une idée, pas un projet.
+Une voie de transfert, qui fait glisser tout un tronçon sur le côté, serait simple à réaliser. C'est une idée, pas un projet.
 
 ## Utilisation
 
@@ -133,12 +133,3 @@ Le module a perdu sa liaison avec le serveur. Vérifiez le Wi-Fi et l'adresse du
 Le firmware refuse les ordres tant que le serveur n'a pas accepté son identification. Sur la console, la ligne indique que le module n'est pas authentifié. Vérifiez l'ID et le secret du module dans `include/env.h`.
 
 Pour le reste, posez la question dans le forum Switch Track, dont le lien est en bas de cette page.
-
-## Sources
-
-- Dépôt `Switch-Track`, `src/main.cpp`, `platformio.ini` et README, version 2.0.0 : broches, durées, commandes, réponses.
-- Dépôt `ESP-32-led`, README : le banc de test.
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : `websocket/esp-server.js` pour le ping, `esp/switch-track.cpp` et `sim/sim-switch-track.cjs`.
-- Manuel technique de la carte Switch Track v1.0, référence MC-ST-MAN-001 révision A : la colonne de la carte.
-- Forum MicroCoaster, section Switch Track : la pause du projet, annoncée en février 2026.
-- Discord MicroCoaster, salon open-discussion, 2 août 2025 : l'idée de voie de transfert.

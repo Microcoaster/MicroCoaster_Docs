@@ -3,7 +3,7 @@ title: Index général
 nav: Index général
 description: Tous les sujets et toutes les pièces de la documentation par ordre alphabétique, chacun avec le lien vers la page et la section qui le traite.
 forum: entraide
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 Cet index range les sujets et les pièces par ordre alphabétique. Chaque ligne mène à la page de référence du sujet, à la section qui le traite. Pour une définition courte, passez par le [Glossaire](/start/glossary). Pour l'ordre de lecture, partez de [Les manuels et le guide](/start/manuals).
@@ -16,7 +16,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **acheter en toute sécurité** : [Acheter en toute sécurité](/legacy/kits#acheter-en-toute-securite), dans Les kits Legacy Series
 - **airtime** (glossaire) : [Les forces g](/layout/physics#les-forces-g), dans La physique d'un coaster
 - **alimentation du lift** : [Batteries et alimentation](/drive/batteries)
-- **assemblages de base** : [Les six assemblages de la planche 6](/legacy/basics#les-six-assemblages-de-la-planche-6), dans Les bases du système
+- **assemblages de base** : [Les six assemblages](/legacy/basics#les-six-assemblages), dans Les bases du système
 - **attelage** (glossaire) : [Étape 6 : l'attelage](/legacy/train#etape-6-l-attelage), dans Le train Legacy
 - **avant de monter : temps, place, outils** : [Avant de monter](/start/before-you-build)
 - **barre d'attelage** (glossaire) : [Étapes 2 à 5 : le châssis avant et les trois châssis de wagon](/legacy/train#etapes-2-a-5-le-chassis-avant-et-les-trois-chassis-de-wagon), dans Le train Legacy
@@ -28,7 +28,6 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **caisse de wagon** (glossaire) : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
 - **calcul des forces, exemples chiffrés** : [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces), dans La physique d'un coaster
 - **capot avant** (glossaire) : [Les sièges, les caisses de wagon et le capot avant](/legacy/train#les-sieges-les-caisses-de-wagon-et-le-capot-avant), dans Le train Legacy
-- **case** (glossaire) : [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel), dans Les manuels et le guide
 - **chaîne** (glossaire) : [Monter et poser la chaîne](/legacy/chain)
 - **chaîne qui se bloque** : [La chaîne se bloque](/drive/lift-hill#la-chaine-se-bloque), dans Lift
 - **chaîne, nombre de maillons** : [Combien de maillons](/legacy/chain#combien-de-maillons), dans Monter et poser la chaîne
@@ -54,9 +53,7 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **dépannage** : [Dépannage](/help/troubleshooting)
 - **dépendances entre les sujets** : [Ce qui dépend de quoi](/start/manuals#ce-qui-depend-de-quoi), dans Les manuels et le guide
 - **descentes et bosses** : [5.1 Descentes et bosses](/layout/physics#5-1-descentes-et-bosses), dans La physique d'un coaster
-- **différences entre les manuels, chapitre 1** : [Ce qui diffère entre les deux manuels](/legacy/basics#ce-qui-differe-entre-les-deux-manuels), dans Les bases du système
-- **différences entre les manuels, la chaîne** : [Ce qui change d'un manuel à l'autre](/legacy/chain#ce-qui-change-d-un-manuel-a-l-autre), dans Monter et poser la chaîne
-- **documents officiels** : [Les quatre documents](/start/manuals#les-quatre-documents), dans Les manuels et le guide
+- **manuels et guide** : [Les quatre documents](/start/manuals#les-quatre-documents), dans Les manuels et le guide
 - **élément** (glossaire) : [L'art de la mise en forme](/layout/physics#l-art-de-la-mise-en-forme), dans La physique d'un coaster
 - **embase** (glossaire) : [Track-B et Track-C](/legacy/basics#track-b-et-track-c), dans Les bases du système
 - **emplacement** (glossaire) : [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a), dans Les bases du système
@@ -115,8 +112,8 @@ Les mots suivis de « glossaire » y sont définis. Le lien mène à la page où
 - **manuel du Starter Kit** : [Manuel du Starter Kit](/legacy/starter-manual)
 - **manuel du Starter Kit Lite** : [Manuel du Starter Kit Lite](/legacy/lite-manual)
 - **mise en forme de la voie, les gestes** : [Mettre la voie en forme](/layout/design#mettre-la-voie-en-forme), dans Concevoir un circuit
-- **mise en forme de la voie, selon le guide** : [L'art de la mise en forme](/layout/physics#l-art-de-la-mise-en-forme), dans La physique d'un coaster
-- **noms des pièces selon les sources** : [Une pièce, trois noms](/legacy/parts#une-piece-trois-noms), dans Les pièces de la Legacy Series
+- **mise en forme de la voie, l'aspect** : [L'art de la mise en forme](/layout/physics#l-art-de-la-mise-en-forme), dans La physique d'un coaster
+- **noms des pièces d'une gamme à l'autre** : [Une pièce, trois noms](/legacy/parts#une-piece-trois-noms), dans Les pièces de la Legacy Series
 - **œil** (glossaire) : [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a), dans Les bases du système
 - **ordre de lecture selon le kit** : [Par où commencer selon votre kit](/start/manuals#par-ou-commencer-selon-votre-kit), dans Les manuels et le guide
 - **outils** : [Les outils](/start/before-you-build#les-outils), dans Avant de monter
@@ -234,8 +231,3 @@ Les pages de la documentation, dans l'ordre du sommaire.
 - **Circuits** : [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics), [Construire un looping](/layout/looping)
 - **Lift, freins et launch** : [Lift](/drive/lift-hill), [Zone de freinage](/drive/brake-run), [Batteries et alimentation](/drive/batteries)
 - **Aide** : [Dépannage](/help/troubleshooting), [Support et garantie](/help/support)
-
-## Sources
-
-- Les pages de cette documentation. Celles qui sont tirées des documents officiels citent leurs planches dans leur section Sources.
-- Catalogue des pièces de ce site, pour les noms des pièces et des kits.

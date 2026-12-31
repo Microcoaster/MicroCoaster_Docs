@@ -3,7 +3,7 @@ title: Audio Module
 description: The sound module. Tracks on a microSD card, played on order from the Web App. Wiring, file formats, commands and current state.
 forum: effets
 status: dev
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note In development
@@ -87,7 +87,7 @@ The audio module shows a playlist, Play, Pause and Stop buttons, a volume contro
 
 ### Playback is choppy
 
-Check that the I2S bus and the SPI bus do not share a pin. It is the first cause given by the team.
+Check that the I2S bus and the SPI bus do not share a pin. It is the first cause.
 
 ### A sound does not play
 
@@ -98,9 +98,3 @@ Without a delay, the module answers the server with a generic playback error. Wi
 The heartbeat of the module says whether the card is mounted. Read the serial console at 115 200 baud at start-up: the mounting of the card is traced there.
 
 For anything else, ask in the Effects forum, linked at the bottom of this page.
-
-## Sources
-
-- `Module-Audio` repository, `src/main.cpp`, `include/env.h.example`, `partitions.csv`, CHANGELOG and README, version 0.0.0: pins, formats, commands, volume, memory layout.
-- `MicroCoasterWebApp` repository, version 0.1.0: the controls of the interface and the accepted module IDs.
-- MicroCoaster Discord, open-discussion channel, 6 September 2025 (taken up in the forum, Effects section): the sound system announced as close.

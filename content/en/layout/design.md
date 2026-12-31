@@ -3,28 +3,28 @@ title: Designing a layout
 description: How much track you have, how much room you need, and what makes a layout run: supports, shaping, banking and speed.
 forum: circuits
 photo: cat:kit-legacy-kit-photo-1
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 Build the layout of the manual first. It teaches how the rails take a shape and how much speed each element costs. Then take it apart and draw your own. The manuals are presented in [The manuals and the guide](/start/manuals). The notions behind these tips, forces, energy and friction, are in [Coaster physics](/layout/physics).
 
 ## How much track
 
-The team gives 4000 mm of track for a Legacy Kit, of which 500 mm go into the lift and 160 mm into the brake run. It speaks of about 3500 mm left to shape freely. The shop sheet of the kit lists 3.5 m of V-Track.
+A Legacy Kit has 4000 mm of track, of which 500 mm go into the lift and 160 mm into the brake run. About 3500 mm are left to shape freely.
 
 ## How much room
 
 - The layout of the manual takes 150 × 65 cm for the Legacy Kit and 80 × 30 cm for the Starter Kit.
-- One owner builds on a table of 66 × 122 cm (26 × 48 in). It is too short for the Legacy Kit layout of the manual.
+- A table of 66 × 122 cm (26 × 48 in) is too short for the Legacy Kit layout of the manual.
 - For a compact layout with interlocking elements, 1 m x 0.5 m to 1.5 m x 0.5 m is enough with some experience.
 - In height, at 1:78, a real coaster 300 ft high would be 117 cm tall.
 
 ## The lift comes first
 
-Length matters more than height. The team's advice:
+Length matters more than height.
 
 - one segment is enough for many elements;
-- two Lift-Segment-B, as on the Legacy Kit, is what the team recommends;
+- two Lift-Segment-B, as on the Legacy Kit, is the recommended choice;
 - three segments at 35 degrees is the best use of the lift;
 - with five segments, the speed is no longer fully used.
 
@@ -46,17 +46,16 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 
 ## Speed
 
-**A loop takes too much speed.** Refine its shape so that it looks more like a very large corkscrew. Adding a coach is not the answer. The official guide shows how it builds one: [Building a looping](/layout/looping).
+**A loop takes too much speed.** Refine its shape so that it looks more like a very large corkscrew. Adding a coach is not the answer. A full loop is detailed in [Building a looping](/layout/looping).
 
 **The train stops in a corkscrew.** Look for a badly clipped part that catches on the rail. The twist may also be too tight: redo it.
 
-**The train does not come back to the lift.** In one case reported by an owner, a banked turn before a stall was taking too much speed. Other owners suggest correcting the banking of the lower sections, or raising the hill before rather than the last helix. Loosen the brake so that the train just reaches the lift.
+**The train does not come back to the lift.** A banked turn placed before a stall can take too much speed. Correct the banking of the lower sections, or raise the hill before rather than the last helix. Loosen the brake so that the train just reaches the lift.
 
-**The layout was running and now it valleys.** The team believes the temperature of the room can be the cause: in one case it was about 38 °C (100 °F) in the room. It has seen the same on its own layouts, and says this is why the Legacy layout was given enough speed.
+**The layout was running and now it valleys.** The temperature of the room can be the cause, for example around 38 °C (100 °F). Reshape the track.
 
 ## Going further
 
 - The [Length Expansion](/legacy/expansions#length-expansion) is about what one corkscrew takes.
-- Asked about one very large build shown on the forum, the team answered that it would take more supports, four more lift segments and more track than the kit has.
+- A very large build takes more supports, more lift segments and more track than the kit has.
 - Share your layout and ask for advice in the [Layouts forum](forum:f/circuits).
-

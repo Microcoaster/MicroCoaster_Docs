@@ -1,9 +1,9 @@
 ---
 title: Zone de freinage
-description: Comment fonctionne le frein à friction, comment le régler avec ses deux vis, avec quels kits il est compatible, et ce que la prochaine version apportera.
+description: Comment fonctionne le frein à friction, comment le régler avec ses deux vis, avec quels kits il est compatible, et ce que la version 2 apportera.
 forum: propulsion
 photo: cat:kit-legacy-kit-photo-7
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 ## Fonctionnement
@@ -35,7 +35,7 @@ La spine ne traverse pas la zone de freinage. Elle est coupée à son entrée : 
 
 La Brake-Run Expansion est compatible avec le Starter Kit et le Legacy Kit. Elle est vendue avec ou sans sa passerelle. Voir [Extensions](/legacy/expansions).
 
-Une deuxième version a été annoncée. Elle retiendra le train et le relâchera après une durée que vous programmerez.
+Une deuxième version est prévue. Elle retiendra le train et le relâchera après une durée que vous programmerez.
 
 ## Utilisation
 
@@ -46,7 +46,7 @@ Une deuxième version a été annoncée. Elle retiendra le train et le relâcher
 Le but habituel est un train qui quitte la zone de freinage avec juste assez de vitesse pour atteindre le [lift](/drive/lift-hill).
 
 :::tip Arrêt complet
-À pleine force, le train s'arrête dans la zone de freinage. Pour cela, concevez le circuit de sorte que le train arrive presque sans vitesse. Un train Legacy est un peu plus léger que celui utilisé dans les premières démonstrations.
+À pleine force, le train s'arrête dans la zone de freinage. Pour cela, concevez le circuit de sorte que le train arrive presque sans vitesse.
 :::
 
 ## Problèmes courants
@@ -60,9 +60,3 @@ Le frein est trop serré. Desserrez les deux vis petit à petit jusqu'à ce que 
 Même à pleine force, le frein n'arrête qu'un train qui arrive lentement. Retirez de la vitesse plus tôt dans le circuit.
 
 Pour le reste, posez la question dans le [forum Lift Hill et Launch Track](forum:f/propulsion).
-
-## Sources
-
-- Forum MicroCoaster, section Lift Hill et Launch Track : le principe du frein, mars 2025 ; les deux vis de réglage et la version 2 annoncée, octobre 2025 ; les 160 mm de voie, mars 2025.
-- Boutique officielle, fiche de la Brake-Run Expansion : matière, kits compatibles, option passerelle.
-- Manuel du Legacy Kit, chapitres 6 et 9 : le segment et la coupe de la spine.

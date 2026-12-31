@@ -2,18 +2,18 @@
 title: Avant de monter
 description: Le temps, la place et les outils à prévoir avant d'ouvrir les sachets. Écrit pour la Legacy Series, l'essentiel vaut aussi pour un kit Founders.
 forum: entraide
-updated: 2026-12-30
+updated: 2026-12-31
 photo: workshop
 ---
 
 ## Le temps
 
-Des propriétaires de la Founders Edition, qui l'avaient déjà montée, disent mettre six à huit heures pour un nouveau montage. L'un d'eux dit que son premier montage lui a pris une semaine, quelques heures à la fois. Le fabricant compte environ trente minutes pour assembler un train.
+Pour remonter une Founders Edition déjà montée une fois, comptez six à huit heures. Un premier montage peut prendre une semaine, à raison de quelques heures à la fois. Comptez environ trente minutes pour assembler un train.
 
 ## La place
 
 - Le circuit du Starter Kit mesure 80 × 30 cm, celui du Legacy Kit 150 × 65 cm.
-- Un propriétaire utilise une table de 66 × 122 cm (26 × 48 in) et conseille plus long pour le Legacy Kit, dont le circuit dépasse cette table.
+- Une table de 66 × 122 cm (26 × 48 in) est trop courte pour le circuit du Legacy Kit. Prévoyez plus long.
 - Pour un circuit compact de votre création avec des éléments imbriqués, 1 m x 0,5 m à 1,5 m x 0,5 m suffisent. Cela dépend de votre expérience : montez d'abord le circuit du manuel.
 - Une table que vous pouvez laisser en place vaut la peine. Les remontages usent les rails et la spine.
 
@@ -46,12 +46,12 @@ Un tournevis électrique de précision avec un jeu d'embouts facilite les longue
 ::cards legacy-m2-screws legacy-bolt-nut
 
 :::warning Les M2x4 et les M2x5 se ressemblent
-Triez-les avant de commencer. Les segments du lift prennent les M2x4. Quand un propriétaire a signalé des wagons qui se détachaient sur le lift, l'équipe a d'abord demandé si les segments du lift avaient bien les M2x4.
+Triez-les avant de commencer. Les segments du lift prennent les M2x4. Avec des M2x5 à la place, les wagons peuvent se détacher sur le lift.
 :::
 
 ## L'alimentation
 
-Le bloc du lift fonctionne avec un accu lithium 18650, 3,7 V. L'accu n'est pas fourni, et il se charge à part, dans un chargeur. La prise USB-C du bloc du lift ne le charge pas et n'est pas un moyen de faire tourner le lift. Voir [Batteries et alimentation](/drive/batteries). La planche du manuel qui montre l'accu et les commandes est expliquée dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
+Le bloc du lift fonctionne avec un accu lithium 18650, 3,7 V. L'accu n'est pas fourni, et il se charge à part, dans un chargeur. La prise USB-C du bloc du lift ne le charge pas et n'est pas un moyen de faire tourner le lift. Voir [Batteries et alimentation](/drive/batteries). L'accu et les commandes sont montrés dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
 
 ## Pendant le montage
 

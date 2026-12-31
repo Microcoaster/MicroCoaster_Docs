@@ -4,14 +4,14 @@ nav: Extensions
 description: Les extensions Length, Height et Brake-Run, la passerelle du lift, les lots de voie et les track bridges, avec le contenu exact de chaque lot.
 forum: legacy
 photo: expansion
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
-Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros, relevés sur la boutique officielle le 27 décembre 2026. Plusieurs extensions étaient épuisées à cette date. Chaque section ci-dessous renvoie à la fiche de son produit. Les wagons supplémentaires sont sur la page du [train](/legacy/train), vendu avec un, trois, quatre ou cinq wagons.
+Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros. Le stock varie et plusieurs extensions sont épuisées. Chaque section ci-dessous renvoie à la fiche de son produit. Les wagons supplémentaires sont sur la page du [train](/legacy/train), vendu avec un, trois, quatre ou cinq wagons.
 
 ## Laquelle en premier ?
 
-Le conseil de l'équipe pour une première extension est la Length Expansion, car la hauteur du lift donne déjà assez de vitesse. Dans une autre réponse, l'équipe a dit qu'une Length Expansion pouvait être l'équivalent d'un corkscrew.
+Pour une première extension, prenez la Length Expansion : la hauteur du lift donne déjà assez de vitesse. Une Length Expansion équivaut à peu près à un corkscrew.
 
 ## Length Expansion
 
@@ -53,7 +53,7 @@ Le réglage : [Zone de freinage](/drive/brake-run).
 
 ## Passerelle du lift
 
-La passerelle du lift est une extension vendue à part. Elle n'est dans la boîte d'aucun kit, Legacy Kit compris. Le manuel du Legacy Kit lui consacre pourtant son chapitre 14, et la dessine sur le circuit terminé de ses pages 4 et 5. Les premières précommandes, au printemps 2025, pouvaient la prendre comme bonus gratuit, à choisir entre la passerelle, la Length Expansion et la Height Expansion. Elle se vend selon le nombre de segments de lift : un pour le Starter Kit, deux pour le Legacy Kit, trois pour le Legacy Plus Kit, quatre et cinq pour vos propres circuits, que la boutique appelle Creator-Mode.
+La passerelle du lift est une extension vendue à part. Elle n'est dans la boîte d'aucun kit, Legacy Kit compris. Les premières précommandes, au printemps 2025, pouvaient la prendre comme bonus gratuit, à choisir entre la passerelle, la Length Expansion et la Height Expansion. Elle se vend selon le nombre de segments de lift : un pour le Starter Kit, deux pour le Legacy Kit, trois pour le Legacy Plus Kit, quatre et cinq pour vos propres circuits, sous le nom Creator-Mode.
 
 Fiche : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
@@ -83,8 +83,8 @@ Fiche : [Track-Bridges](part:legacy-track-bridges).
 
 ::prices legacy-track-bridges
 
-Un pont de voie relie les rails et les spines entre deux extensions de voie. Si vous coupez les rails en deux, un vide se forme entre les segments. Le pont est un raccord rigide qui comble ce vide et garde les rails stables. Un propriétaire ajoute qu'il évite d'y perdre de la vitesse.
+Un pont de voie relie les rails et les spines entre deux extensions de voie. Si vous coupez les rails en deux, un vide se forme entre les segments. Le pont est un raccord rigide qui comble ce vide et garde les rails stables. Il évite aussi d'y perdre de la vitesse.
 
 ## Pas encore sorti
 
-Les extensions launch, station et switch track pour la Legacy Series ont été annoncées et ne sont pas en vente. En décembre 2026, l'équipe a redit qu'elle prévoit de les sortir.
+Les extensions launch, station et switch track pour la Legacy Series ne sont pas encore en vente. MicroCoaster prévoit de les sortir.

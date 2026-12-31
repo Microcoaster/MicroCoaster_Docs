@@ -3,7 +3,7 @@ title: Which generation do I have?
 nav: The three generations
 description: Founders Edition, Legacy Series and Zephyr do not share the same track. Find yours before you follow a guide or order a part.
 forum: entraide
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 MicroCoaster has released its coasters in three generations. A guide written for one does not apply to the others, and each has its own track.
@@ -54,10 +54,9 @@ Go to [Zephyr](/zephyr/overview).
 
 ::shots zephyr-train-hero zephyr-train-front zephyr-train-top | The Zephyr train, mint and black, on its track
 
-The Zephyr train, five mint and black cars: on a mini brick layout, then from the front and from above. These are the official renders, the train is still in development.
+The Zephyr train, five mint and black cars: on a mini brick layout, then from the front and from above. Renders: the train is still in development.
 
 ## Can I mix generations?
 
 - **Founders and Legacy.** Mixing the two tracks is not recommended.
 - **Legacy and Zephyr.** They are built at different scales, on different tracks.
-

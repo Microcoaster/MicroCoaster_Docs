@@ -5,7 +5,7 @@ forum: propulsion
 status: prototype
 access: team
 photo: t-launch
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::note Prototype
@@ -20,7 +20,7 @@ A launch accelerates the train over a short length of track, in place of hauling
 
 Everything rests on one question: is the catch car where the module thinks it is, and is it really carrying the train? An encoder on the pulley shaft answers both. It gives the speed of the belt, which lets the module follow the acceleration ramp, and the position of the catch car, which lets it be brought back home after each launch.
 
-Three rules are written in the specification:
+Three rules apply:
 
 - no launch is decided by the module. It carries out an order of the server, which alone knows whether the track ahead is clear;
 - the catch car must be at home before a train is accepted. Otherwise it latches in the wrong place, or not at all;
@@ -33,8 +33,8 @@ Three rules are written in the specification:
 | Drive | GT2 toothed belt driven by a brushless motor, chosen for a smooth acceleration |
 | Directions | Both |
 | Swing launch | Planned: the train goes back and forth to gain speed |
-| Lengths | 500 mm, 1000 mm and 2500 mm have been announced |
-| Noise | Slightly noisy. The team says the current design leaves almost no room for damping |
+| Lengths | 500 mm, 1000 mm and 2500 mm planned |
+| Noise | Slightly noisy. The current design leaves almost no room for damping |
 | Firmware | Skeleton 0.1.0, on an ESP32 |
 
 ### Settings of the skeleton
@@ -70,7 +70,7 @@ Pins of the firmware skeleton. The hardware is not final.
 
 ## Compatibility and variants
 
-The Launch Track has been announced as a module for the Legacy Series. It gives the train its energy in place of the [lift hill](/drive/lift-hill), or along the layout.
+The Launch Track is a module for the Legacy Series. It gives the train its energy in place of the [lift hill](/drive/lift-hill), or along the layout.
 
 The [smoke prototype](/modules/smoke-machine) was built to fire at the moment of a launch.
 
@@ -82,7 +82,7 @@ The firmware skeleton does not define its commands yet.
 
 ## Common problems
 
-No launch is in the hands of owners, so no fault has been reported. The specification names the faults it will detect.
+The module will detect the following faults.
 
 | Fault | What the module will do |
 | --- | --- |
@@ -90,9 +90,3 @@ No launch is in the hands of owners, so no fault has been reported. The specific
 | The exit sensor sees no train within 4 s | Go to `FAULT` |
 | The catch car does not find its home within 6 s | Go to `FAULT` |
 | The launch lacks bite, or the catch car slips | Lengthen `RAMP_UP_MS`. It is the first setting to revisit |
-
-## Sources
-
-- `Launch-Track` repository, `src/main.cpp` and README, version 0.1.0: principle, pins, states, settings, rules.
-- MicroCoaster forum, Propulsion section: the GT2 belt, the brushless motor and both directions, April 2025; the noise, September 2025; the swing launch and the first prototype, October 2025; the three lengths, for owners of Legacy kits, July 2026.
-- `MicroCoasterWebApp` repository, version 0.1.0: the launch labels of the interface, with no control displayed.

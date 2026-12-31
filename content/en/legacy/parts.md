@@ -4,12 +4,14 @@ nav: Parts and spare parts
 description: Every Legacy part with its picture, what it does, where it goes and what it costs today. Find the part you hold in your hand, then open its sheet.
 forum: legacy
 photo: parts
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 Each part below opens a sheet with its official images, its role, its price and the kits and expansions that contain it. To search by shape across both editions, use the [visual index](/parts). The words used here are defined in the [Glossary](/start/glossary).
 
-Prices are in euros, read on the official shop on 27 December 2026. The shop is the reference, and stock comes and goes.
+Prices are in euros. Stock comes and goes.
+
+To count your parts, use the [parts index](/legacy/manual#parts-index) of the Legacy Kit manual. The same parts, chapter by chapter, are on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps).
 
 ## The structure
 
@@ -17,7 +19,7 @@ The structure is made of tubes, joints pushed into them, and M3 bolts that hold 
 
 ::grid legacy support,joint,fastener
 
-The supports plug into holes of 10 mm. That figure comes from the team, on the forum.
+The supports plug into holes of 10 mm.
 
 ## The base
 
@@ -26,12 +28,12 @@ Platforms chain to one another on the table. Feet carry a support away from the 
 ::grid legacy platform,foot,base
 
 :::warning Platform-D and Platform-E
-In the Legacy Series, Platform-D is the closed disc and Platform-E the ring. The Founders drawings use the opposite letters. Order by the picture, not by the letter.
+In the Legacy Series, Platform-D is the closed disc and Platform-E the ring. On the Founders Edition the letters are the other way round. Order by the picture, not by the letter.
 :::
 
 ## The track
 
-Track-A is the standard crosstie. Track-B and Track-C are the round mounts pushed into the top of a support. Each takes a spine clip, which holds the spine. The spine is a black ABS tube of 4 mm outer diameter, a figure given by the team on the forum.
+Track-A is the standard crosstie. Track-B and Track-C are the round mounts pushed into the top of a support. Each takes a spine clip, which holds the spine. The spine is a black ABS tube of 4 mm outer diameter.
 
 ::grid legacy track,rail,bundle
 
@@ -43,26 +45,12 @@ Lift-Segment A, B and C are each sold with the chain links that go with their le
 
 ## One part, three names
 
-The Legacy shop renamed several parts. The Founders Edition shop and the source files of the Legacy Kit manual still use the older names. This table reads across. It was built by comparing the shapes on the official images.
+Some parts carry another name, or another letter, on the Founders Edition and in the files of the Legacy Kit manual. This table helps you recognise them.
 
 ::names
-
-The three lift segments are not matched with those of the Founders Edition in this table.
-
-## The index of the earlier manual
-
-An earlier edition of the Legacy Kit manual, in thirteen steps, ended with an index. Its last plate drew the parts of the box with their quantities, without their names. The brackets and links of the lift catwalk were not on it. It was the only plate that counted the chain, and it printed 45 links with a hook and 150 flat links. The total, 195, is right. The split is 39 links with a hook and 156 flat links: see [How many links](/legacy/chain#how-many-links).
-
-The official manual, in fifteen chapters, prints no index. This site adds one up from the parts of each chapter, with names and pictures: the [parts index](/legacy/manual#parts-index) of the Legacy Kit manual. It is the one to count your parts against. The same parts, chapter by chapter, are on the [Legacy Kit sheet](/parts/kit-legacy-kit#steps).
 
 ## Ordering
 
 - **Parts.** Order on [the Legacy spare parts shop](https://microcoaster.com/collections/legacy-series-shop).
 - **Train.** It has its own page: [The train](/legacy/train).
 - **Not sure which part you need?** [Ask in the Legacy Series forum](/help/support) with a photo.
-
-## Sources
-
-- Official shop, collections Legacy Series Spare Parts (26 products) and Legacy Series Shop, read on 27 December 2026.
-- Legacy Kit manual, reference 140325, and the names of its drawing files. Its earlier edition in thirteen steps, for the index.
-- Forum, Legacy Series: support hole of 10 mm, spine in ABS tube of 4 mm outer diameter.

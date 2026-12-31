@@ -1,11 +1,11 @@
 ---
 title: Carte Switch Track v1.0
 nav: Carte Switch Track
-description: La carte de commande de l'aiguillage. Chaîne d'alimentation, valeurs électriques, connecteurs, points de test, broches de l'ESP32, détecteurs compatibles et règles de sécurité, d'après son manuel technique.
+description: La carte de commande de l'aiguillage. Chaîne d'alimentation, valeurs électriques, connecteurs, points de test, broches de l'ESP32, détecteurs compatibles et règles de sécurité.
 forum: switch-track
 status: prototype
 photo: t-pcb
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 :::warning Conçue, non fabriquée
@@ -289,7 +289,7 @@ Interrupteur sur OFF, les accus fournissent encore 50 à 70 µA. Pour un rangeme
 
 ## Problèmes courants
 
-Aucune carte n'existe, donc aucune panne n'a été observée. Voici les limites que le manuel connaît déjà.
+Aucune carte n'existe, donc aucune panne n'a été observée. Voici les limites déjà connues.
 
 | Situation | Cause | Que faire |
 | --- | --- | --- |
@@ -299,11 +299,3 @@ Aucune carte n'existe, donc aucune panne n'a été observée. Voici les limites 
 | Le vérin est lent, ou le pont en H se met en sécurité | Sur USB seul, le BUS est à environ 4,8 V | Montez les accus, ou utilisez une alimentation USB plus forte |
 | Un détecteur ne donne rien | Les détecteurs sont alimentés à environ 3 V | Utilisez un contact à lame souple ou un capteur Hall fonctionnant dès 2,7 V |
 | La charge reste bloquée | Un accu est inversé, ou sous le seuil | Vérifiez le sens et la tension de chaque accu |
-
-## Sources
-
-- Manuel technique « Switch Track v1.0 », référence MC-ST-MAN-001, révision A, daté du 27 décembre 2026. Toutes les valeurs de cette page en viennent.
-- Rendu de la carte, l'image d'en-tête de cette page : les gravures.
-- Le manuel renvoie au schéma, à la fiche de tests, au rapport de conception et au firmware de test du même dépôt. Ils n'ont pas été lus pour cette page.
-- La carte est du matériel libre sous licence CERN-OHL-S v2, fournie sans garantie.
-

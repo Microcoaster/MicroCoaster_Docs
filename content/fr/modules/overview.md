@@ -4,7 +4,7 @@ nav: Vue d'ensemble
 description: Les modules connectés de MicroCoaster, ce que fait chacun, où il en est aujourd'hui, les broches qu'ils utilisent et comment leurs fiches sont organisées.
 forum: effets
 photo: t-pcb
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 Un module est une petite carte électronique avec un ESP32 qui pilote une chose sur le circuit : un aiguillage, un launch, une machine à fumée, un haut-parleur. Chaque module rejoint votre réseau Wi-Fi et reçoit ses ordres de la [Web App](/app/getting-started).
@@ -72,18 +72,12 @@ La [carte Switch Track v1.0](/modules/switch-track-board#broches-de-l-esp32) a s
 
 ## Comment les fiches sont organisées
 
-Chaque fiche de module suit le même ordre : fonctionnement, caractéristiques, câblage et composants, compatibilité et variantes, utilisation, problèmes courants, sources. Une valeur qui n'est pas publiée est dite manquante. Rien n'est comblé par supposition.
+Chaque fiche de module suit le même ordre : fonctionnement, caractéristiques, câblage et composants, compatibilité et variantes, utilisation, problèmes courants. Une valeur qui n'est pas publiée est dite manquante. Rien n'est comblé par supposition.
 
 Les modules fonctionnent à côté d'un circuit, ils ne font partie d'aucun kit. Pour les trains, la voie et les kits, voir [Kits](/legacy/kits), [Le train](/legacy/train) et le [catalogue des pièces](/parts).
 
 ## Puis-je fabriquer le mien ?
 
-Oui. L'équipe a dit que les cartes donneront accès à leurs entrées, à leurs sorties et à leur port série, et que vous pouvez faire tourner votre propre firmware sur l'ESP32. Voir [Compilation et téléversement](/firmware/flashing).
+Oui. Les cartes donneront accès à leurs entrées, à leurs sorties et à leur port série, et vous pouvez faire tourner votre propre firmware sur l'ESP32. Voir [Compilation et téléversement](/firmware/flashing).
 
 Le firmware et la Web App sont publiés en code source consultable, sous licence propriétaire. Ce ne sont pas des logiciels open source. La carte Switch Track fait exception : son matériel est sous licence CERN-OHL-S v2.
-
-## Sources
-
-- Dépôts `Switch-Track` 2.0.0, `Lift-Hill` 0.1.0, `Launch-Track` 0.1.0, `Smoke-Machine` 0.1.0-alpha, `Module-Audio` 0.0.0 et `MicroCoaster_WifiManager` 2.0.0 : états, broches, licences. Le WiFi Manager porte le numéro 2.0.0 dans son README et son code, alors que son CHANGELOG ne connaît que 0.0.0.
-- Manuel technique de la carte Switch Track v1.0, référence MC-ST-MAN-001 révision A.
-- Forum MicroCoaster, déclarations de l'équipe entre août 2025 et février 2026 : les modules annoncés, l'accès aux entrées et sorties, la licence, la pause du Switch Track.

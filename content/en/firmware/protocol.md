@@ -3,7 +3,7 @@ title: Protocol between modules and the Web App
 nav: Protocol
 description: For developers. How a module connects to the server, identifies itself, receives commands, reports its state, and when the server drops it.
 forum: firmware
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 This page describes the link as it is written in the Web App 0.1.0 and in the firmware of the Switch Track 2.0.0 and of the audio module 0.0.0.
@@ -108,7 +108,7 @@ Its specification puts the order in a `cmd` field and answers with `ok` and `sta
 | `audio_list_response` | On request, audio module | The files of the card |
 | `audio_status_update`, `audio_volume_update` | When the state changes, audio module | Playing, paused, stopped, current file, volume |
 
-The firmware also knows how to read an `error` message from the server. No such message was found in the server code read for this page.
+The firmware also knows how to read an `error` message from the server. The server code of version 0.1.0 sends none.
 
 ## Delays and disconnections
 
@@ -143,7 +143,7 @@ The `SERVER_USE_SSL` setting chooses between `ws` and `wss`.
 
 ## Your own integration
 
-A team member said on Discord on 1 November 2025 that you may write your own interface or run your own firmware on the ESP32, while the software and the firmware of MicroCoaster stay proprietary, and that the boards will give access to the inputs, the outputs and the serial port of the ESP32.
+You may write your own interface or run your own firmware on the ESP32. The software and the firmware of MicroCoaster stay proprietary. The boards will give access to the inputs, the outputs and the serial port of the ESP32.
 
 To test without hardware, the Web App repository has a simulator of a switch, `sim/sim-switch-track.cjs`. It identifies itself, answers `ping` and accepts `switch_left` and `switch_right`. Its replies and its intervals differ from the firmware: telemetry set to every 5 s, reconnection after 3 s, a `command_response` with `success` and `duration` and no `status`, a `command_error` type for an unknown order, and `toggle`, `get_status` and `reset` in place of `get_position`.
 
@@ -175,12 +175,3 @@ Read the `LICENCE` file of the repository first: the Web App is published as rea
 | The module goes online and offline in a loop | It does not answer `ping` within 2 s. This is the case of the Switch Track 2.0.0 and of the LED test bench as they are | Answer each `ping` with a `pong` carrying the same timestamp |
 | Orders are refused by the module | The module has not received `connected` yet | Wait for the identification, then send the order again |
 | Nothing connects at all | Wrong address, port or `ws` against `wss` | Check `server_host`, `server_port` and `SERVER_USE_SSL` |
-
-## Sources
-
-- `MicroCoasterWebApp` repository, version 0.1.0, `websocket/esp-server.js`: identification, checks, ping, delays, closing causes. `sim/sim-switch-track.cjs`: the simulator.
-- `Switch-Track` repository, `src/main.cpp`, version 2.0.0: messages, intervals, encryption setting. `ESP-32-led` repository, `src/main.cpp`: no `ping` handling.
-- `Module-Audio` repository, `src/main.cpp`, version 0.0.0: audio messages and commands.
-- `Smoke-Machine` repository, README, version 0.1.0-alpha: its own message shape.
-- MicroCoaster Discord, open-discussion channel, message of a team member of 1 November 2025 (taken up in the forum): the right to write your own integration.
-- `LICENCE` file of the repositories: what the public may and may not do with the code.

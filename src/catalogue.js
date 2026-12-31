@@ -93,6 +93,10 @@ function load() {
     item.usedIn = [];
     // Nom affiché dans une carte : « V-Track-System » ne se coupe pas à ses traits d'union.
     item.label = item.name.replace(/V-Track-System/g, 'V\u2011Track\u2011System');
+    // Une image, une note ou une caractéristique marquée `hidden` ou `internal` reste dans les données et ne s'affiche pas.
+    item.images = item.images.filter((image) => !image.hidden);
+    if (item.specs) item.specs = item.specs.filter((sp) => !sp.internal);
+    if (item.notes) item.notes = item.notes.filter((n) => !n.internal);
     for (const image of item.images) {
       image.dir = image.dir || 'catalogue';
       image.tone = tone(image);

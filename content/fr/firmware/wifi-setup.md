@@ -3,7 +3,7 @@ title: Configuration Wi-Fi d'un module
 nav: Configuration Wi-Fi
 description: Comment connecter un module MicroCoaster à votre réseau Wi-Fi au premier démarrage, comment changer de réseau plus tard avec le bouton, et quoi vérifier en cas d'échec.
 forum: firmware
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 Un module n'a ni écran ni clavier. Pour lui donner le nom et la clé de votre réseau, il crée son propre réseau, sur lequel vous ouvrez une page de configuration. Tous les modules MicroCoaster fonctionnent ainsi : ils partent tous du même firmware de base, le WiFi Manager.
@@ -55,7 +55,7 @@ Pour les développeurs. Ce sont les réglages du WiFi Manager 2.0.0 tels que le 
 | Reconnexion automatique | Active | Le module réessaie sans intervention |
 | `/wifi.json` | Protégé | Une opération sur le système de fichiers ne peut pas l'effacer par accident |
 
-La remarque de l'équipe sur la première ligne : une heure est confortable en développement, mais longue pour un module posé dans un circuit, car un point d'accès ouvert est une porte d'entrée. En service, quelques minutes suffisent.
+Sur la première ligne : une heure est confortable en développement, mais longue pour un module posé dans un circuit, car un point d'accès ouvert est une porte d'entrée. En service, quelques minutes suffisent.
 
 ## Problèmes courants
 
@@ -65,9 +65,3 @@ La remarque de l'équipe sur la première ligne : une heure est confortable en d
 - **Le module a rejoint le réseau mais reste hors ligne dans la Web App.** Le Wi-Fi n'est plus en cause : voir [Protocole](/firmware/protocol#problemes-courants).
 
 Pour les développeurs : la console série à 115 200 bauds trace chaque étape et affiche l'état de la connexion toutes les trente secondes, avec l'adresse IP et la force du signal.
-
-## Sources
-
-- Dépôt `MicroCoaster_WifiManager`, README, version 2.0.0 : la page de configuration, le bouton, les réglages, le fichier enregistré. Le README et le code disent 2.0.0, alors que le CHANGELOG du dépôt ne connaît que 0.0.0.
-- Dépôt `Switch-Track`, `src/main.cpp` et `include/env.h.example`, version 2.0.0 : les valeurs des réglages, le nom et la clé du point d'accès.
-- Manuel technique de la carte Switch Track v1.0 : le bouton BOOT sur IO0.

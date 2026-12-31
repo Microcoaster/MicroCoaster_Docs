@@ -3,7 +3,7 @@ title: General index
 nav: General index
 description: Every subject and every part of the documentation in alphabetical order, each with the link to the page and the section that covers it.
 forum: entraide
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 This index lists subjects and parts in alphabetical order. Each line leads to the reference page of the subject, at the section that covers it. For a short definition, go through the [Glossary](/start/glossary). For the reading order, start from [The manuals and the guide](/start/manuals).
@@ -18,10 +18,9 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **ball bearing** (glossary): [Step 6: the coupling](/legacy/train#step-6-the-coupling), in The Legacy train
 - **banked turns**: [5.5 Banked Turns](/layout/physics#5-5-banked-turns), in Coaster physics
 - **base** (glossary): [The platform connection](/legacy/basics#the-platform-connection), in System fundamentals
-- **basic assemblies**: [The six assemblies of plate 6](/legacy/basics#the-six-assemblies-of-plate-6), in System fundamentals
+- **basic assemblies**: [The six assemblies](/legacy/basics#the-six-assemblies), in System fundamentals
 - **before you build: time, space, tools**: [Before you build](/start/before-you-build)
 - **bolt and nut** (glossary): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
-- **box** (glossary): [Reading a manual page](/start/manuals#reading-a-manual-page), in The manuals and the guide
 - **bracket** (glossary): [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
 - **brake run** (glossary): [Brake run](/drive/brake-run)
 - **brake-run catwalk**: [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation), in Legacy Kit manual
@@ -50,8 +49,6 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **crosstie** (glossary): [The track](/legacy/basics#the-track), in System fundamentals
 - **crossties, fitting them**: [10. Track assembly](/legacy/manual#10-track-assembly), in Legacy Kit manual
 - **dependencies between subjects**: [What depends on what](/start/manuals#what-depends-on-what), in The manuals and the guide
-- **differences between the manuals, chapter 1**: [What differs between the two manuals](/legacy/basics#what-differs-between-the-two-manuals), in System fundamentals
-- **differences between the manuals, the chain**: [What changes from one manual to the next](/legacy/chain#what-changes-from-one-manual-to-the-next), in Assembling and fitting the chain
 - **drawbar** (glossary): [Steps 2 to 5: the front chassis and the three coach chassis](/legacy/train#steps-2-to-5-the-front-chassis-and-the-three-coach-chassis), in The Legacy train
 - **drops and hills**: [5.1 Drops and Hills](/layout/physics#5-1-drops-and-hills), in Coaster physics
 - **element** (glossary): [The art of shaping](/layout/physics#the-art-of-shaping), in Coaster physics
@@ -114,9 +111,9 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **M2x4 and M2x5 fasteners** (glossary): [Fasteners](/start/before-you-build#fasteners), in Before you build
 - **manual** (glossary): [The four documents](/start/manuals#the-four-documents), in The manuals and the guide
 - **mount** (glossary): [Track-B and Track-C](/legacy/basics#track-b-and-track-c), in System fundamentals
-- **official documents**: [The four documents](/start/manuals#the-four-documents), in The manuals and the guide
+- **manuals and guide**: [The four documents](/start/manuals#the-four-documents), in The manuals and the guide
 - **ordering a part**: [Ordering](/legacy/parts#ordering), in Legacy Series parts
-- **part names depending on the source**: [One part, three names](/legacy/parts#one-part-three-names), in Legacy Series parts
+- **part names across the ranges**: [One part, three names](/legacy/parts#one-part-three-names), in Legacy Series parts
 - **parts index, Legacy Kit**: [Parts index](/legacy/manual#parts-index), in Legacy Kit manual
 - **parts index, Starter Kit**: [9. Components index](/legacy/starter-manual#9-components-index), in Starter Kit manual
 - **parts, illustrated index**: [Legacy Series parts](/legacy/parts)
@@ -136,7 +133,7 @@ The words followed by "glossary" are defined there. The link leads to the page w
 - **reading order by kit**: [Where to start with your kit](/start/manuals#where-to-start-with-your-kit), in The manuals and the guide
 - **seat** (glossary): [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
 - **seats and coach bodies**: [The seats, the coach bodies and the front cover](/legacy/train#the-seats-the-coach-bodies-and-the-front-cover), in The Legacy train
-- **shaping the track, according to the guide**: [The art of shaping](/layout/physics#the-art-of-shaping), in Coaster physics
+- **shaping the track, the look**: [The art of shaping](/layout/physics#the-art-of-shaping), in Coaster physics
 - **shaping the track, the handling**: [Shaping the track](/layout/design#shaping-the-track), in Designing a layout
 - **sheet** (glossary): [Legacy Series parts](/legacy/parts)
 - **socket** (glossary): [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a), in System fundamentals
@@ -234,8 +231,3 @@ The pages of the documentation, in the order of the table of contents.
 - **Layouts**: [Designing a layout](/layout/design), [Coaster physics](/layout/physics), [Building a looping](/layout/looping)
 - **Lift, brakes and launch**: [Lift hill](/drive/lift-hill), [Brake run](/drive/brake-run), [Batteries and power](/drive/batteries)
 - **Help**: [Troubleshooting](/help/troubleshooting), [Support and warranty](/help/support)
-
-## Sources
-
-- The pages of this documentation. Those drawn from the official documents cite their plates in their Sources section.
-- Parts catalogue of this site, for the names of parts and kits.

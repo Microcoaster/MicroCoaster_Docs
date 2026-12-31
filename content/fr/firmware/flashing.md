@@ -3,7 +3,7 @@ title: Compiler et téléverser le firmware
 nav: Compilation et téléversement
 description: Pour les développeurs. Comment compiler le firmware d'un module avec PlatformIO, régler son identité et son serveur, le téléverser sur un ESP32 et lire la console série.
 forum: firmware
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 Cette page s'adresse à l'équipe, qui maintient le firmware des modules, et à ceux qui écrivent le leur. Pour utiliser un module, vous n'avez besoin de rien de tout cela.
@@ -98,10 +98,3 @@ La carte Switch Track v1.0 a ses propres contraintes, en particulier pour la cha
 - **Le module démarre mais n'affiche aucune page de configuration.** Les pages n'ont pas été envoyées. Lancez `pio run -t uploadfs`.
 - **L'ordinateur ne voit pas la carte.** Utilisez un câble USB qui transporte les données. Sur la carte Switch Track, l'interrupteur général doit aussi être sur ON.
 - **Le module se connecte au Wi-Fi mais pas au serveur.** Voir [Protocole](/firmware/protocol#problemes-courants).
-
-## Sources
-
-- README et `platformio.ini` des dépôts `MicroCoaster_WifiManager` 2.0.0, `Switch-Track` 2.0.0, `ESP-32-led`, `Launch-Track` 0.1.0, `Lift-Hill` 0.1.0 et `Module-Audio` 0.0.0 : commandes, bibliothèques, licence. `Smoke-Machine` 0.1.0-alpha n'a pas de `platformio.ini` : son README et sa licence seulement.
-- Dépôt `Switch-Track`, `include/env.h.example` et `src/main.cpp` : les réglages des deux tableaux.
-- Dépôt `MicroCoasterWebApp`, version 0.1.0 : le dossier `sim/`, et `websocket/esp-server.js` pour le ping.
-- Manuel technique de la carte Switch Track v1.0 : la programmation demande l'interrupteur sur ON.

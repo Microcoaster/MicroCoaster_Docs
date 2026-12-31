@@ -5,7 +5,7 @@ description: A free roller coaster model to print in one piece on a home 3D prin
 forum: impression-3d
 photo: cat:zprint-contour-forest
 status: available
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 MicroCoaster offers a small roller coaster to print at home, free, as 3MF files. It was designed by Ben Jacobs Coaster Designs and MicroCoaster.
@@ -39,4 +39,4 @@ Choose the file that matches the nozzle of your printer. The coaster's supports 
 
 ## Can I print a MicroCoaster kit?
 
-MicroCoaster produces its parts by SLS and by injection moulding, and does not sell its CAD files. Members of the community add that the parts of the kits are too small and too detailed for an average home printer.
+MicroCoaster produces its parts by SLS and by injection moulding, and does not sell its CAD files.

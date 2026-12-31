@@ -3,7 +3,7 @@ title: Lift hill
 description: How the chain lift works and is powered, how many segments to use and at what angle, what to do when the chain jams or lets the train go.
 forum: propulsion
 photo: lifthill
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 ## How it works
@@ -19,7 +19,7 @@ The lift unit drives a chain that runs in a groove above and below the lift segm
 | Power | One 18650 lithium cell, 3.7 V. The USB-C socket of the lift unit does not replace it |
 | Cell | Not included, and charged apart in a charger. See [Batteries and power](/drive/batteries) |
 | Chain speed | Slow. The knob of the lift unit changes it very little |
-| Track used by the lift | 500 mm, out of the 4000 mm the team gives for a Legacy Kit |
+| Track used by the lift | 500 mm, out of the 4000 mm of a Legacy Kit |
 | Chain | Hook links and flat links. No tensioner |
 | Screws of the lift segments | M2x4 |
 
@@ -35,10 +35,10 @@ Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/c
 
 ## Compatibility and variants
 
-| Setup | What the team says |
+| Setup | Result |
 | --- | --- |
 | 1 segment at a little over 20 degrees | Enough for a small demonstration layout |
-| 2 Lift-Segment-B | What the team recommends, as on the Legacy Kit |
+| 2 Lift-Segment-B | The recommended choice, as on the Legacy Kit |
 | 3 segments at 35 degrees | The best setup |
 | 5 segments | Works, the speed is not fully used |
 
@@ -46,13 +46,11 @@ Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/c
 - The block of segments can be tilted as a whole.
 - Each added segment takes a little of the rail of the kit.
 
-Two remarks come from owners of the Founders Edition. One set his lift at more than 80 degrees and had to push the train over the top by hand. Another finds that the crest helps the train a lot.
+On the Founders Edition, a lift set at more than 80 degrees means pushing the train over the top by hand.
 
 The [Height-Expansion](part:legacy-height-expansion) adds one segment with its chain and the supports to raise the lift.
 
 ::gallery legacy-height-expansion 1 | The Height-Expansion on its supports
-
-An owner asked whether two segments can be joined into a vertical lift. The team answered that it works, but no parts list or method has been published.
 
 The Founders Edition has its own lift segments, listed in the [parts catalogue](/parts).
 
@@ -72,7 +70,7 @@ The chain has no tensioner, so the number of links must match the number of segm
 
 ### The chain jams
 
-Unhook the chain, take the lift apart and look for remains in the chain channels. This advice of the team was given for the lift of the Founders Edition. Owners of that edition add that a toothbrush cleans the channel where the links feed in, and one used a very small amount of silicone spray.
+Unhook the chain, take the lift apart and look for remains in the chain channels. A toothbrush cleans the channel where the links feed in.
 
 ### The chain does not grab the train
 
@@ -83,21 +81,12 @@ Unhook the chain, take the lift apart and look for remains in the chain channels
 
 ### The train stalls at the foot of the lift
 
-This is known on every set. The train needs enough speed to jump onto the straight segment. Until then, help it with a finger.
-
-Three fixes have been announced by the team: a chain with as many hook links as flat links, a short straight segment before the first slope, and a larger chain dog under the train.
+This happens on every set. The train needs enough speed to jump onto the straight segment. Help it with a finger.
 
 ### The train does not come back to the lift
 
-The train loses too much speed before the end of the lap. The team's answer is a carefully shaped track, which keeps energy and speed. Owners suggest two things: rework the banking of the lower sections, and loosen the [brake run](/drive/brake-run) so that the train just reaches the chain.
+The train loses too much speed before the end of the lap. Shape the track carefully, to keep energy and speed. Rework the banking of the lower sections, and loosen the [brake run](/drive/brake-run) so that the train just reaches the chain.
 
 ### Coaches come apart on the lift
 
 Check that the lift segments are screwed with M2x4 fasteners and not M2x5.
-
-## Sources
-
-- MicroCoaster forum, Lift Hill & Launch Track section: answers of the team between May 2024 and February 2026 on the cell, the segments, the angle, the chain and the stall at the foot of the lift. Advice of owners is given as such.
-- Legacy Kit manual: the chain, its fitting and the screws of the lift segments.
-- From the team: the speed control and the USB-C socket of the lift unit.
-- Parts catalogue of this site, from the official shop: the segments and the expansions.

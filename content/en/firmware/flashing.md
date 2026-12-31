@@ -3,7 +3,7 @@ title: Building and flashing the firmware
 nav: Building and flashing
 description: For developers. How to build the firmware of a module with PlatformIO, set its identity and its server, upload it to an ESP32 and read the serial console.
 forum: firmware
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 This page is for the team, which maintains the firmware of the modules, and for those who write their own. To use a module you do not need any of it.
@@ -98,10 +98,3 @@ The Switch Track board v1.0 has its own constraints, in particular for charging.
 - **The module starts but shows no setup page.** The pages were not sent. Run `pio run -t uploadfs`.
 - **The computer does not see the board.** Use a USB cable that carries data. On the Switch Track board the main switch must also be on ON.
 - **The module connects to the Wi-Fi but not to the server.** See [Protocol](/firmware/protocol#common-problems).
-
-## Sources
-
-- README and `platformio.ini` of the repositories `MicroCoaster_WifiManager` 2.0.0, `Switch-Track` 2.0.0, `ESP-32-led`, `Launch-Track` 0.1.0, `Lift-Hill` 0.1.0 and `Module-Audio` 0.0.0: commands, libraries, licence. `Smoke-Machine` 0.1.0-alpha has no `platformio.ini`: its README and its licence only.
-- `Switch-Track` repository, `include/env.h.example` and `src/main.cpp`: the settings of the two tables.
-- `MicroCoasterWebApp` repository, version 0.1.0: the `sim/` folder, and `websocket/esp-server.js` for the ping.
-- Technical manual of the Switch Track board v1.0: programming needs the switch on ON.

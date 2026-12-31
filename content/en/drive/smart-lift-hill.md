@@ -1,10 +1,10 @@
 ---
 title: Smart lift hill
-description: The connected lift under development: what it drives, its pins, its settings and the rules of its specification.
+description: The connected lift under development: what it drives, its pins, its settings and its rules.
 forum: propulsion
 access: team
 status: prototype
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 A connected version of the lift, driven from the Web App, is being developed. It drives the chain motor, watches the real speed and detects the arrival at the top.
@@ -33,11 +33,7 @@ A connected version of the lift, driven from the Web App, is being developed. It
 | `STALL_TIMEOUT_MS` | 800 | Silence of the Hall sensor tolerated before a stall is declared |
 | `LIFT_TIMEOUT_MS` | 20 000 | Longest climb before a fault |
 
-### Rules written in the specification
+### Rules
 
 - The anti-rollback is mechanical. The firmware watches it and never replaces it.
 - A loss of the link during a climb does not cut the motor. The climb finishes, then the module waits. A train stopped on the slope would roll back.
-
-## Sources
-
-- `Lift-Hill` repository, `src/main.cpp` and README, version 0.1.0: pins, states, settings and rules of the connected lift.

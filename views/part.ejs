@@ -31,7 +31,6 @@
     item.usedIn.length && ['used-in', t('parts.usedin')],
     showTwin && ['twin', t('parts.twin')],
     item.shopText && ['shop', t('parts.shoptext')],
-    ['sources', t('parts.sources')],
   ].filter(Boolean).map(([id, text, level]) => ({ id, text, level: level || 2 }));
 %>
 <%- include('partials/head', { rail: true, toc }) %>
@@ -50,8 +49,8 @@
           <% } %>
           <% item.images.forEach((im, n) => { const alt = item.name + ', ' + t('parts.v_' + im.view).toLowerCase() + (item.images.filter((x) => x.view === im.view).length > 1 ? ' ' + (item.images.filter((x) => x.view === im.view).indexOf(im) + 1) : ''); %>
             <figure class="pview-fig<%= im.w && im.w / im.h < 0.8 ? ' is-tall' : '' %>" data-pview-fig="<%= n %>"<%= n > 0 ? ' data-rest' : '' %>>
-              <a href="<%= partSrc(im) %>" data-zoom aria-label="<%= t('parts.zoom') + colon + alt %>"><img src="<%= partSrc(im) %>" alt="<%= alt %>" width="<%= im.size[0] %>" height="<%= im.size[1] %>"<%- n > 0 ? ' loading="lazy"' : '' %> decoding="async" data-tone="<%= im.tone %>"></a>
-              <figcaption><% if (im.caption) { %><em class="pview-cap"><%= tr(im.caption) %></em><% } %><span><%= t('parts.v_' + im.view) %> · <%= cat.meta.credit %></span><% if (im.note) { %><strong class="pview-warn"><%- icon('triangle-alert') %><%= tr(im.note) %></strong><% } %></figcaption>
+              <a href="<%= partSrc(im) %>" data-zoom aria-label="<%= t('parts.zoom') + colon + alt %>"><img src="<%= partSrc(im) %>" alt="<%= alt %>" width="<%= im.size[0] %>" height="<%= im.size[1] %>"<%- n > 0 ? ' loading="lazy"' : '' %> decoding="async" data-tone="<%= im.tone %>"<%- Math.max(im.size[0], im.size[1]) < 560 ? ' class="is-native"' : '' %>></a>
+              <figcaption><% if (im.caption) { %><em class="pview-cap"><%= tr(im.caption) %></em><% } %><% if (!im.caption) { %><span><%= t('parts.v_' + im.view) %></span><% } %></figcaption>
             </figure>
           <% }) %>
         </div>
@@ -85,12 +84,11 @@
           <h2 id="place"><%= t('parts.place') %></h2>
           <p><%= tr(item.place) %></p>
           <% } %>
-          <% if (item.basis !== 'unknown') { %><p class="basis basis-<%= item.basis %>"><%- icon(item.basis === 'shape' || item.basis === 'unknown' ? 'circle-help' : 'badge-check') %><span><%= t('parts.b_' + item.basis) %></span></p><% } %>
         <% } %>
 
-        <% if (item.notes) { %>
+        <% const notes = item.notes || []; if (notes.length) { %>
           <div class="callout callout-note"><p class="callout-title"><%- icon('info') %><span><%= t('parts.notes') %></span></p>
-            <% if (item.notes.length === 1) { %><p><%= tr(item.notes[0]) %></p><% } else { %><ul><% item.notes.forEach((n) => { %><li><%= tr(n) %></li><% }) %></ul><% } %>
+            <% if (notes.length === 1) { %><p><%= tr(notes[0]) %></p><% } else { %><ul><% notes.forEach((n) => { %><li><%= tr(n) %></li><% }) %></ul><% } %>
           </div>
         <% } %>
 
@@ -109,8 +107,8 @@
 
         <% if (item.priceHistory) { %>
           <h2 id="history"><%= t('parts.history') %></h2>
-          <div class="table-wrap"><table class="ptable phistory"><thead><tr><th scope="col"><%= t('parts.h_date') %></th><th scope="col"><%= t('parts.h_what') %></th><th scope="col"><%= t('parts.h_source') %></th></tr></thead><tbody>
-            <% item.priceHistory.forEach((h) => { %><tr><td class="pdate"><time datetime="<%= h.date %>"><%= when(h.date) %></time></td><td><%= tr(h.what) %></td><td><% if (h.url) { %><a class="ext" href="<%= h.url %>" rel="noopener"><%= tr(h.source) %></a><% } else { %><%= tr(h.source) %><% } %></td></tr><% }) %>
+          <div class="table-wrap"><table class="ptable phistory"><thead><tr><th scope="col"><%= t('parts.h_date') %></th><th scope="col"><%= t('parts.h_what') %></th></tr></thead><tbody>
+            <% item.priceHistory.forEach((h) => { %><tr><td class="pdate"><time datetime="<%= h.date %>"><%= when(h.date) %></time></td><td><%= tr(h.what) %></td></tr><% }) %>
           </tbody></table></div>
         <% } %>
 
@@ -128,14 +126,13 @@
               <li><% if (l.p) { const c = cover(l.p, l.label); %><a href="<%= url('parts/' + l.p.id) %>"><span class="pthumb"><img src="<%= partSrc(c, true) %>" alt="" width="56" height="56" data-tone="<%= c.tone %>" loading="lazy"></span><b><%= l.qty %> ×</b><span><%- cat.refs(l.name) %></span></a><% } else { %><span class="plist-plain"><% const pc = l.pic ? { src: '/img/parts/' + l.pic + '.webp', tone: 'light' } : (l.name && item.name.includes(l.name)) ? { src: partSrc(cover(item), true), tone: cover(item).tone } : null; %><% if (pc) { %><span class="pthumb"><img src="<%= pc.src %>" alt="" width="56" height="56" data-tone="<%= pc.tone %>" loading="lazy"></span><% } else { %><span class="pthumb pthumb-none"></span><% } %><b><%= l.qty %> ×</b><span><%= l.name %></span></span><% } %></li>
             <% }) %>
           </ul>
-          <p class="pnote"><%= t('parts.includes_src') %></p>
         <% } %>
 
         <% if (item.steps) { %>
           <h2 id="steps"><%= t('parts.steps') %></h2>
           <p class="pnote"><%= t('parts.steps_note') %></p>
           <% steps.forEach((s) => { %>
-            <h3 id="step-<%= s.n %>"><%= s.n %>. <%= tr(s.title) %> <small><%= t(/[–-]/.test(s.pages) ? 'parts.pages' : 'parts.page') %> <%= s.pages %></small></h3>
+            <h3 id="step-<%= s.n %>"><%= s.n %>. <%= tr(s.title) %></h3>
             <ul class="plist">
               <% s.parts.map(line).forEach((l) => { %>
                 <li><% if (l.p) { const c = cover(l.p, l.label); %><a href="<%= url('parts/' + l.p.id) %>"><span class="pthumb"><img src="<%= partSrc(c, true) %>" alt="" width="56" height="56" data-tone="<%= c.tone %>" loading="lazy"></span><b><%= l.qty %> ×</b><span><%- cat.refs(l.name) %></span></a><% } else { %><span class="plist-plain"><% const pc = l.pic ? { src: '/img/parts/' + l.pic + '.webp', tone: 'light' } : (l.name && item.name.includes(l.name)) ? { src: partSrc(cover(item), true), tone: cover(item).tone } : null; %><% if (pc) { %><span class="pthumb"><img src="<%= pc.src %>" alt="" width="56" height="56" data-tone="<%= pc.tone %>" loading="lazy"></span><% } else { %><span class="pthumb pthumb-none"></span><% } %><b><%= l.qty %> ×</b><span><%= l.name %></span></span><% } %></li>
@@ -193,15 +190,6 @@
             <% for (const b of shopBlocks) { if (b.ul) { %><ul><% for (const li of b.ul) { %><li><%= li %></li><% } %></ul><% } else if (b.h) { %><p><strong><%= b.h %></strong></p><% } else { %><p><%= b.p %></p><% } } %>
           </blockquote>
         <% } %>
-
-        <h2 id="sources"><%= t('parts.sources') %></h2>
-        <ul>
-          <% if (item.url) { %><li><%= t('parts.src_shop') %><%= colon %><a class="ext" href="<%= item.url %>" rel="noopener"><%= item.url.replace('https://', '') %></a><% if (item.listedSince) { %>. <%= t('parts.listed') %> <%= day(item.listedSince) %>.<% } %></li>
-          <% if (item.collections) { %><li><%= t('parts.src_snapshot') %> <%= day(cat.meta.priced) %>.</li><% } %><% } %>
-          <% (item.priceHistory || []).filter((h) => h.url).forEach((h) => { %><li><a class="ext" href="<%= h.url %>" rel="noopener"><%= tr(h.source) %></a>, <%= when(h.date) %></li><% }) %>
-          <% if (item.edition === 'legacy' && item.kind !== 'kit' && (item.alias || item.kind === 'kitpart' || item.basis === 'manual') || item.steps) { %><li><%= t('parts.src_manual') %><% if (item.alias) { %>. <%= t('parts.alias') %><%= colon %><code><%= item.alias %></code><% } %></li><% } %>
-          <% (item.sources || []).forEach((s) => { %><li><% if (s.url) { %><a class="ext" href="<%= s.url %>" rel="noopener"><%= tr(s.label) %></a><% } else { %><%= tr(s.label) %><% } %></li><% }) %>
-        </ul>
       </div>
     </article>
 

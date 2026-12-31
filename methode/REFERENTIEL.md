@@ -2,6 +2,8 @@
 
 Ce document fixe la manière d'écrire une page de documentation à partir d'un document officiel MicroCoaster. Il est tiré de la page du manuel du Legacy Kit (`content/en/legacy/manual.md` et `content/fr/legacy/manual.md`), qui reste le modèle. Quand une règle manque ici, on fait comme cette page. Quand cette page s'écarte d'une règle d'ici, c'est la règle qui compte : les écarts connus sont listés en section 11.
 
+**Décision du propriétaire, 31 décembre 2026 : les pages publiques ne citent plus leurs sources.** Le site est la documentation officielle. Plus de section `## Sources`, plus de « Planche N : » ni de numéro de page dans les légendes, plus d'attribution (« selon la boutique », « de l'équipe », « le manuel imprime »), plus de comparaison entre documents, plus de crédit de provenance sous les images. Cette décision remplace tout ce que les sections 2.2, 2.5, 2.7, 3, 6 et 8 demandent d'afficher. La provenance reste tenue dans le dépôt (`SOURCES.md`, `methode/`, champs `src`, `source`, `sources`, `basis` et éléments marqués `internal` ou `hidden` de `data/catalogue.json`), elle ne s'affiche plus.
+
 Les mots « doit », « jamais » et « toujours » sont à prendre au pied de la lettre. La section 9 reprend toutes les règles sous forme de liste de contrôle.
 
 ## 1. Principe et public visé

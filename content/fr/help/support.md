@@ -2,7 +2,7 @@
 title: Support et garantie
 description: Où demander de l'aide, comment activer votre garantie, que faire quand une pièce est cassée ou manquante, et comment joindre MicroCoaster.
 forum: entraide
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 ## Où aller
@@ -73,9 +73,3 @@ Les détails sont dans la [politique de livraison](https://microcoaster.com/poli
 ## Acheter en toute sécurité
 
 microcoaster.com est la seule boutique officielle. Un site qui vend des kits « MicroCoaster » sous une autre adresse n'est pas MicroCoaster.
-
-## Sources
-
-- microcoaster.com, page de contact, politique de livraison et politique de remboursement, lues le 27 décembre 2026 : la Satisfaction Guarantee, l'adresse de la société, la livraison et les retours.
-- Annonce de l'équipe, 19 novembre 2025 : les codes d'activation, la garantie d'un an et le statut Premium.
-- Catalogue des pièces de ce site, d'après la boutique officielle : la garantie de 2 ans de la Founders Edition et les collections de pièces détachées.
