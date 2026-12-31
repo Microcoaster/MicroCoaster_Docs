@@ -4393,19 +4393,19 @@
    ],
    "images": [
     {
-     "file": "kit-starter-kit-lite-3d-1",
+     "file": "kit-starter-kit-lite-3d-2",
      "view": "3d",
-     "w": 1680,
-     "h": 1184,
+     "w": 1584,
+     "h": 1200,
      "caption": {
       "en": "The finished layout in 3D.",
       "fr": "Le circuit terminé en 3D."
-     }
+     },
+     "compare": true
     },
     {
      "file": "kit-starter-kit-lite-photo-1",
      "view": "photo",
-     "compare": true,
      "w": 1600,
      "h": 1200,
      "caption": {
@@ -4422,7 +4422,8 @@
      "caption": {
       "en": "The whole layout, with the three-coach train.",
       "fr": "Le circuit entier, avec le train de trois wagons."
-     }
+     },
+     "hidden": true
     },
     {
      "file": "kit-starter-kit-lite-photo-3",
@@ -4444,7 +4445,8 @@
      "caption": {
       "en": "The layout seen from the side.",
       "fr": "Le circuit vu de côté."
-     }
+     },
+     "hidden": true
     },
     {
      "file": "kit-starter-kit-lite-photo-5",
@@ -4455,7 +4457,8 @@
      "caption": {
       "en": "The train coming down from the lift.",
       "fr": "Le train à la descente du lift."
-     }
+     },
+     "hidden": true
     },
     {
      "file": "kit-starter-kit-lite-teaser-1",
@@ -4535,32 +4538,28 @@
       "en": "Platforms",
       "fr": "Plateformes"
      },
-     "v": "45",
-     "internal": true
+     "v": "22"
     },
     {
      "k": {
       "en": "Feet",
       "fr": "Pieds"
      },
-     "v": "4",
-     "internal": true
+     "v": "4"
     },
     {
      "k": {
       "en": "Joints",
       "fr": "Joints"
      },
-     "v": "46",
-     "internal": true
+     "v": "31"
     },
     {
      "k": {
       "en": "Supports",
       "fr": "Supports"
      },
-     "v": "11",
-     "internal": true
+     "v": "11"
     },
     {
      "k": {

@@ -111,33 +111,37 @@ function move(pieces, from, time = 1.3, extra = {}) {
    Planche 6
    ===================================================================================================================== */
 
-/** Le boulon M3 et son écrou sur l'axe d'une articulation. `Q` : le centre de l'articulation ; `h` : l'axe, de l'écrou
-    vers la tête ; les faces extérieures des deux œils sont à 6 mm de part et d'autre. La tête et l'écrou sont noyés dans
-    leur logement : ils dépassent de la face comme les six-pans du modèle, que ces deux pièces remplacent. */
-const EYE = 6, HEAD_OUT = 1.2, NUT_OUT = 0.6;
+/** Le logement à six pans d'un œil. Le modèle web a une face pleine à cet endroit : render-scene.js y creuse le trou et
+    dessine la bague de la vraie pièce (rendus officiels du Joint-A et du Joint-B). Fond à 3,7 mm du plan de joint, bord à
+    6,9 mm : un boulon M3x10 y tient entier, tête et écrou sous le bord. `at` et `axis` : dans le repère de la pièce. */
+const POCKET = { floor: 3.7, face: 6.9, across: 5.7, radius: 3.85, hole: 1.6 };
+const POCKET_A = { ...POCKET, at: [0, JA, 0], axis: [1, 0, 0], corner: [0, 1, 0] };
+const POCKET_B = { ...POCKET, at: [JB, 0, 0], axis: [0, 0, -1], corner: [1, 0, 0] };
+/** Le boulon M3x10 et son écrou sur l'axe d'une articulation, posés au fond de leur logement. `Q` : le centre de
+    l'articulation ; `h` : l'axe, de l'écrou vers la tête. Les pointes de l'écrou suivent Y, comme celles du logement. */
 function boltAndNut(Q, h, nutFrom = 14) {
-  const n = shape(M3.nut, along(Q.clone().addScaledVector(h, -(EYE + NUT_OUT)), h.clone().negate()), 'metal', new T.Box3(V(-3.2, -2.4, -3.2), V(3.2, 0, 3.2)));
-  const b = shape({ ...M3.bolt, length: 10 }, along(Q.clone().addScaledVector(h, EYE + HEAD_OUT - M3.bolt.height), h), 'metal', new T.Box3(V(-2.75, -10, -2.75), V(2.75, 3, 2.75)));
+  const n = shape(M3.nut, along(Q.clone().addScaledVector(h, -(POCKET.floor + M3.nut.height)), h.clone().negate(), Y), 'metal', new T.Box3(V(-3.2, -2.4, -3.2), V(3.2, 0, 3.2)));
+  const b = shape({ ...M3.bolt, length: 10 }, along(Q.clone().addScaledVector(h, POCKET.floor), h, Y), 'metal', new T.Box3(V(-2.75, -10, -2.75), V(2.75, 3, 2.75)));
   move(n, h.clone().multiplyScalar(-nutFrom), 1.0);
   move(b, h.clone().multiplyScalar(30), 1.9, { screw: 4, pitch: 1 });
 }
 
 /* Joint-A > Joint-A : les deux œils l'un contre l'autre, l'écrou dans le joint du bas, le boulon par le joint du haut. */
 {
-  assembly('joint-aa', [20, 14]);
+  assembly('joint-aa', [44, 16]);
   const Q = V(0, 0, 0);
-  add('joint-a', along(Q.clone().addScaledVector(Y, -JA), Y, X), { hide: ['metal'] });
-  const upper = add('joint-a', along(Q.clone().addScaledVector(Y, JA), Y.clone().negate(), X.clone().negate()), { hide: ['metal'] });
+  add('joint-a', along(Q.clone().addScaledVector(Y, -JA), Y, X), { hide: ['metal'], pocket: POCKET_A });
+  const upper = add('joint-a', along(Q.clone().addScaledVector(Y, JA), Y.clone().negate(), X.clone().negate()), { hide: ['metal'], pocket: POCKET_A });
   move(upper, V(-12, 0, 0), 1.3);
   boltAndNut(Q, V(-1, 0, 0));
 }
 
 /* Joint-A > Joint-B : le collier en haut, alésage à l'horizontale ; le Joint-A vient contre son œil. */
 {
-  assembly('joint-ab', [70, 14]);
+  assembly('joint-ab', [46, 16]);
   const Q = V(0, 0, 0), a = X.clone(), e = Y.clone().negate(), hb = e.clone().cross(a).normalize();
-  add('joint-b', oriented(Q.clone().addScaledVector(e, -JB), Y, a, X, e), { hide: ['metal'] });
-  const lower = add('joint-a', along(Q.clone().addScaledVector(Y, -JA), Y, hb), { hide: ['metal'] });
+  add('joint-b', oriented(Q.clone().addScaledVector(e, -JB), Y, a, X, e), { hide: ['metal'], pocket: POCKET_B });
+  const lower = add('joint-a', along(Q.clone().addScaledVector(Y, -JA), Y, hb), { hide: ['metal'], pocket: POCKET_A });
   move(lower, hb.clone().multiplyScalar(12), 1.3);
   boltAndNut(Q, hb.clone().negate(), 26); // l'écrou part de plus loin que le Joint-A, qui arrive du même côté
 }
@@ -272,7 +276,7 @@ for (const a of Object.values(out)) {
     size: SIZE, fov: FOV, camera: target.clone().addScaledVector(eye, dist).toArray().map(r2), target: target.toArray().map(r2),
     radius: r2(Math.max(x1 - x0, y1 - y0, z1 - z0) / 2), floor: a.floor,
     timing: { lead: 0.7, hold: 1.6 },
-    parts: a.parts.map((p) => ({ model: p.model, at: pq(p.m), ...(p.sy ? { sy: r5(p.sy) } : {}), ...(p.shape ? { shape: p.shape } : {}), ...(p.tone ? { tone: p.tone } : {}), ...(p.hide ? { hide: p.hide } : {}) })),
+    parts: a.parts.map((p) => ({ model: p.model, at: pq(p.m), ...(p.sy ? { sy: r5(p.sy) } : {}), ...(p.shape ? { shape: p.shape } : {}), ...(p.tone ? { tone: p.tone } : {}), ...(p.hide ? { hide: p.hide } : {}), ...(p.pocket ? { pocket: p.pocket } : {}) })),
     moves: a.moves,
   };
   console.log(`${a.id.padEnd(12)} ${a.parts.length} pièces, ${a.moves.length} gestes, boucle de ${(0.7 + total + 1.6 + 0.5).toFixed(1)} s`);

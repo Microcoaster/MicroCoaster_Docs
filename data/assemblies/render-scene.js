@@ -98,6 +98,36 @@ function rod(s) {
 }
 const SHAPES = { bolt, nut, rod };
 
+/** Creuse l'œil d'un joint : tout ce qui est devant le fond du logement, et le trou du boulon, n'est plus dessiné. */
+function carve(material, p) {
+  const vec = (a) => `vec3(${a.map((x) => Number(x).toFixed(4)).join(', ')})`;
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLocal;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocal = position * 1000.0;');
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLocal;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      vec3 pv = vLocal - ${vec(p.at)};
+      float pa = dot(pv, ${vec(p.axis)});
+      float pr = length(pv - pa * ${vec(p.axis)});
+      if (pr < ${p.hole.toFixed(3)} || (pa > ${(p.floor - 0.2).toFixed(3)} && pr < ${(p.radius - 0.15).toFixed(3)})) discard;`);
+  };
+  material.customProgramCacheKey = () => JSON.stringify(p);
+}
+/** La bague de l'œil, son logement à six pans, le fond percé et le trou du boulon. Millimètres, axe du logement en +Y. */
+function pocket(p) {
+  const group = new THREE.Group();
+  const bevel = 0.15, r = p.radius - bevel;
+  const disc = (hole) => { const s = new THREE.Shape(); s.absarc(0, 0, r, 0, Math.PI * 2, false); s.holes.push(hole); return s; };
+  group.add(new THREE.Mesh(prism(disc(hexPath(p.across + 2 * bevel)), p.floor - 0.2, p.face, bevel)));
+  group.add(new THREE.Mesh(prism(disc(ringPath(p.hole)), p.floor - 0.3, p.floor)));
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(p.hole, p.hole, p.floor - 0.1, 28, 1, true));
+  tube.position.y = (p.floor - 0.1) / 2;
+  group.add(tube);
+  const y = new THREE.Vector3(...p.axis), x = new THREE.Vector3(...p.corner);
+  group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)));
+  group.position.set(...p.at).multiplyScalar(0.001);
+  group.scale.setScalar(0.001);
+  return group;
+}
+
 /* ---------- Une scène par assemblage ---------- */
 
 const smooth = (u) => { const x = Math.min(1, Math.max(0, u)); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -153,12 +183,21 @@ function build(def) {
       node.castShadow = true;
       node.receiveShadow = false;
     });
+    let lining = null;
+    if (line.pocket) {
+      lining = material.clone();
+      lining.side = THREE.DoubleSide;
+      carve(material, line.pocket);
+      const eye = pocket(line.pocket);
+      eye.traverse((node) => { if (node.isMesh) { node.material = lining; node.castShadow = true; } });
+      object.add(eye);
+    }
     const home = new THREE.Vector3(line.at[0], line.at[1], line.at[2]);
     const turn = new THREE.Quaternion(line.at[3], line.at[4], line.at[5], line.at[6]);
     object.position.copy(home);
     object.quaternion.copy(turn);
     scene.add(object);
-    return { object, material, tone, home, turn, move: null };
+    return { object, material, lining, tone, home, turn, move: null };
   });
   // Le calendrier : une pièce à la fois.
   let clock = def.timing.lead;
@@ -194,6 +233,7 @@ function build(def) {
         ink = Math.max(ink, Math.min(smooth((t - m.t0 + 0.25) / 0.25), 1 - smooth((t - m.t1 - 0.1) / 0.25)));
       }
       if (item.tone === 'plastic') item.material.color.copy(built).lerp(fresh, ink);
+      if (item.lining) item.lining.color.copy(item.material.color);
     }
   };
   return { scene, camera, pose, total, done };
