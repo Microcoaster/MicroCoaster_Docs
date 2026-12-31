@@ -496,12 +496,116 @@ function tagSprite(THREE, tag) {
   const map = new THREE.CanvasTexture(c);
   map.colorSpace = THREE.SRGBColorSpace;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, depthTest: false, sizeAttenuation: false }));
-  const wide = c.width / c.height;
+  const tall = tag.size || 1, wide = (c.width / c.height) * tall;
   const [dx, dy] = tag.shift || [0, 0];
-  sprite.center.set(0.5 - dx / wide, 0.5 - dy);
+  sprite.center.set(0.5 - dx / wide, 0.5 - dy / tall);
   sprite.position.set(...tag.at);
-  sprite.userData.wide = wide;
+  Object.assign(sprite.userData, { tall, wide });
   sprite.renderOrder = 11;
+  return sprite;
+}
+
+/* ---------- Les repères du montage : la colle, la lame et les signes ---------- */
+
+/** Le flacon de colle, la pointe en bas à l'origine, l'étiquette vers +z. Cotes en millimètres, 50 de haut. */
+function glueBottle(THREE) {
+  const plastic = new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.42 }), cap = new THREE.MeshStandardMaterial({ color: 0x2b2c30, roughness: 0.5 });
+  const group = new THREE.Group(), add = (geometry, material) => { const mesh = new THREE.Mesh(geometry, material); mesh.castShadow = true; group.add(mesh); return mesh; };
+  const turn = (points) => new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), 72);
+  add(turn([[0, 0], [0.55, 0], [0.75, 0.5], [2.7, 11.5], [3, 12.4], [0, 12.4]]), plastic);
+  // La bague, crantée comme un bouchon.
+  const ring = new THREE.Shape(), teeth = 30;
+  for (let i = 0; i <= teeth * 6; i++) { const a = (i / (teeth * 6)) * Math.PI * 2, r = 5 + 0.22 * Math.cos(a * teeth); ring[i ? 'lineTo' : 'moveTo'](r * Math.cos(a), r * Math.sin(a)); }
+  const collar = new THREE.ExtrudeGeometry(ring, { depth: 5, bevelThickness: 0.35, bevelSize: 0.35, bevelSegments: 3, curveSegments: 1 });
+  collar.rotateX(-Math.PI / 2).translate(0, 12.2, 0);
+  add(collar, cap);
+  add(turn([[4.6, 17.5], [4.9, 18.6], [6.2, 20.2], [8.2, 21.8], [9.2, 23.4], [9.5, 25.2], [9.5, 46.2], [9.2, 48.2], [8.2, 49.5], [6.6, 50], [0, 50]]), plastic);
+  // L'étiquette, enroulée sur le devant.
+  const c = document.createElement('canvas'), g = c.getContext('2d'), arc = 2.5, high = 17;
+  c.width = 1024; c.height = Math.round((1024 * high) / (9.6 * arc));
+  g.fillStyle = '#17181b';
+  g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#ffffff';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = '700 232px "Instrument Sans", "Segoe UI", Arial, sans-serif';
+  g.fillText('SUPER', 512, c.height * 0.32);
+  g.fillText('GLUE', 512, c.height * 0.69);
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  const label = add(new THREE.CylinderGeometry(9.62, 9.62, high, 64, 1, true, -arc / 2, arc), new THREE.MeshStandardMaterial({ map, roughness: 0.55 }));
+  label.position.y = 35.6;
+  return group;
+}
+
+/** Une goutte, le bas à l'origine, 5 millimètres de haut. */
+function glueDrop(THREE) {
+  const points = [];
+  for (let i = 0; i <= 40; i++) { const a = (i / 40) * Math.PI; points.push(new THREE.Vector2(1.75 * Math.sin(a) * Math.pow(Math.sin(a / 2 + Math.PI / 2), 1.1) * 1.25, 2.5 - 2.5 * Math.cos(a))); }
+  return new THREE.Mesh(new THREE.LatheGeometry(points, 40), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.12, emissive: 0x9fa6b4, emissiveIntensity: 0.35 }));
+}
+
+/** Une lame de rasoir à dos, le milieu du tranchant à l'origine, la face vers +z : 39 sur 19 millimètres. */
+function razorBlade(THREE) {
+  const steel = new THREE.MeshStandardMaterial({ color: 0xd2d5db, roughness: 0.34, metalness: 0.2 }), back = new THREE.MeshStandardMaterial({ color: 0x8d9199, roughness: 0.4, metalness: 0.35 }), ground = new THREE.MeshStandardMaterial({ color: 0xf6f7f9, roughness: 0.2, metalness: 0.2 });
+  const group = new THREE.Group(), add = (geometry, material, z) => { const mesh = new THREE.Mesh(geometry, material); mesh.position.z = z; mesh.castShadow = true; group.add(mesh); };
+  const W = 19.5, H = 19, body = new THREE.Shape(), slot = new THREE.Path();
+  body.moveTo(-W, 1.8).lineTo(W, 1.8).lineTo(W, 9.2);
+  body.absarc(W, 11, 1.8, -Math.PI / 2, Math.PI / 2, true);
+  body.lineTo(W, H).lineTo(-W, H).lineTo(-W, 12.8);
+  body.absarc(-W, 11, 1.8, Math.PI / 2, -Math.PI / 2, true);
+  body.closePath();
+  slot.absarc(0, 11.6, 1.5, 0, Math.PI, false);
+  slot.absarc(0, 8.4, 1.5, Math.PI, Math.PI * 2, false);
+  slot.closePath();
+  body.holes.push(slot);
+  add(new THREE.ExtrudeGeometry(body, { depth: 0.6, bevelEnabled: false, curveSegments: 20 }), steel, -0.3);
+  // Le tranchant : la lame s'amincit sur ses deux derniers millimètres.
+  const wedge = new THREE.Shape([new THREE.Vector2(-0.3, 1.8), new THREE.Vector2(0, 0), new THREE.Vector2(0.3, 1.8)]);
+  const edge = new THREE.ExtrudeGeometry(wedge, { depth: 2 * W, bevelEnabled: false });
+  edge.rotateY(Math.PI / 2).translate(-W, 0, 0);
+  add(edge, ground, 0);
+  const spine = new THREE.Shape([new THREE.Vector2(-W, 14.6), new THREE.Vector2(W, 14.6), new THREE.Vector2(W, H + 0.5), new THREE.Vector2(-W, H + 0.5)]);
+  add(new THREE.ExtrudeGeometry(spine, { depth: 1.5, bevelThickness: 0.2, bevelSize: 0.2, bevelSegments: 2 }), back, -0.75);
+  return group;
+}
+
+/** L'outil posé dans la vue : `lean` donne sa direction (droite, haut, vers l'œil), `size` son échelle. */
+const TOOLS = { glue: glueBottle, drop: glueDrop, blade: razorBlade };
+function toolSign(THREE, sign, plate) {
+  const tool = TOOLS[sign.icon](THREE), eye = new THREE.Vector3(...plate.camera).sub(new THREE.Vector3(...plate.target)).normalize();
+  const right = new THREE.Vector3(0, 1, 0).cross(eye).normalize(), up = eye.clone().cross(right);
+  const [r, u, e] = sign.lean || [0, 1, 0], y = right.clone().multiplyScalar(r).addScaledVector(up, u).addScaledVector(eye, e).normalize();
+  const face = eye.clone().applyAxisAngle(y, sign.turn || 0), z = face.addScaledVector(y, -face.dot(y)).normalize();
+  tool.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(y.clone().cross(z), y, z));
+  tool.position.set(...sign.at);
+  tool.scale.setScalar(sign.size || 1);
+  return tool;
+}
+
+/** Les signes à plat : la croix d'un logement à laisser vide, le point d'attention, le cercle qui montre un détail. */
+const MARKS = { cross: 1.6, mind: 2.4, ring: 3.4 };
+function markSprite(THREE, sign) {
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = c.height = 256;
+  g.lineCap = g.lineJoin = 'round';
+  const trace = (path, inks) => { for (const [color, width] of inks) { g.strokeStyle = color; g.lineWidth = width; g.stroke(path); } };
+  if (sign.icon === 'cross') trace(new Path2D('M66 66L190 190M190 66L66 190'), [['#ffffff', 66], ['#d92b2f', 40]]);
+  else if (sign.icon === 'mind') trace(new Path2D('M128 44L128 148M128 212L128 212.1'), [['#17181b', 54], ['#ffffff', 34]]);
+  else {
+    const dash = (color, width, more) => { g.strokeStyle = color; g.lineWidth = width; for (let i = 0; i < 14; i++) { const a = (i * Math.PI) / 7; g.beginPath(); g.arc(128, 128, 108, a - more, a + 0.17 + more); g.stroke(); } };
+    dash('#17181b', 20, 0.02);
+    dash('#ffffff', 11, 0);
+  }
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, depthTest: false, sizeAttenuation: false }));
+  const tall = MARKS[sign.icon] * (sign.size || 1), [dx, dy] = sign.shift || [0, 0];
+  Object.assign(sprite.userData, { tall, wide: tall });
+  sprite.center.set(0.5 - dx / tall, 0.5 - dy / tall);
+  sprite.position.set(...sign.at);
+  sprite.renderOrder = 12;
   return sprite;
 }
 
@@ -862,6 +966,11 @@ export async function view(canvas, options) {
       letters.push(sprite);
       world.add(sprite);
     }
+    for (const sign of plate.signs || []) {
+      const made = TOOLS[sign.icon] ? toolSign(THREE, sign, plate) : markSprite(THREE, sign);
+      if (made.isSprite) letters.push(made);
+      world.add(made);
+    }
   }
 
   // Le train, sur les vues du circuit fini : les volumes de la page du train, aux teintes de leurs matières.
@@ -938,7 +1047,7 @@ export async function view(canvas, options) {
     fill.position.copy(camera.position).addScaledVector(left, -500).add(new THREE.Vector3(0, 80, 0));
     // Les lettres gardent la même taille à l'écran, quelle que soit la largeur de la vue.
     const size = ((plate.letter || 0.026) * lens) / 0.268 * (renderer.domElement.width / renderer.getPixelRatio() < 500 ? 1 : 0.8); // plus grandes sur un téléphone, sinon comme sur les images
-    for (const sprite of letters) sprite.scale.set(size * (sprite.userData.wide || 1), size, 1);
+    for (const sprite of letters) sprite.scale.set(size * (sprite.userData.wide || 1), size * (sprite.userData.tall || 1), 1);
     // Une flèche vue dans son axe n'est qu'un point : elle s'efface tant qu'on ne la voit pas de côté.
     for (const p of pointers) p.visible = Math.abs(eye.subVectors(camera.position, controls.target).normalize().dot(p.userData.along)) < 0.88;
     renderer.render(scene, camera);

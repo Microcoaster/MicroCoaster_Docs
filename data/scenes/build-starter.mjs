@@ -935,6 +935,8 @@ if (MAIN) {
   const T1 = B.T1, crown = (p) => p.tag === 'sup:T1' && (p.model === 'joint-d' || p.model === 'support-a' || (p.model === 'joint-a' && (near(T1.T1a.P, 14)(p) || near(T1.T1b.P, 14)(p))));
   const foot12 = V(0, 0, 0).applyMatrix4(B.LIFT[0].m), firstScrews = (p) => /^screw/.test(p.model);
   const post24 = pieces.filter((p) => p.page === 24 && p.model === 'support-a')[1], tc27 = pieces.filter((p) => p.page === 27 && p.model === 'hub-c')[1];
+  const spineAt = (i) => B.PATH[i].P.clone().addScaledVector(B.PATH[i].n, -10.8); // le centre de la spine, à `i` pas du début
+  const into = (i, way) => ({ from: spineAt(i + way * Math.round(24 / STEP)), to: spineAt(i + way * Math.round(3 / STEP)) });
   const PLATES = [
     { final: true, from: WIDE },
     // 2. Le lift
@@ -943,7 +945,7 @@ if (MAIN) {
     { step: 2, only: crown, from: ISO, near: 1, arrows: false,
       apart: (p) => V(0, 0, p.model === 'support-a' ? 0 : p.model === 'joint-d' ? -34 : near(T1.T1a.P, 14)(p) ? -62 : 22) },
     { step: 2, pick: on(12), from: ISO, near: 1.12 },
-    { step: 2, black: (p) => p.model === 'lift-low' || firstScrews(p), from: [0.55, 0.45, -1], at: foot12.clone().add(V(-2, -9, 0)), half: 25, screws: { at: foot12, reach: 24, shift: 14 } },
+    { step: 2, black: (p) => p.model === 'lift-low' || firstScrews(p), from: [0.55, 0.45, -1], at: foot12.clone().add(V(-2, -9, 0)), half: 25, screws: { at: foot12, reach: 24, shift: 14 }, words: [{ text: 'M2x4', at: foot12.clone().add(V(-2, -4, -24)), shift: [0, 1.6] }] },
     { step: 2, pick: on(13), from: ISO, near: 1.15 },
     { step: 2, pick: on(14), from: ISO, near: 1.2 },
     { step: 2, pick: on(15), from: FACE, near: 1.5 },
@@ -962,15 +964,15 @@ if (MAIN) {
     { step: 3, pick: on(27), from: WIDE, near: 1.2, apart: (p) => p === tc27 && dirY(p).multiplyScalar(22) },
     // 4. La spine
     { step: 4, pick: on(28), from: WIDE, near: 1.12, apart: clip },
-    { step: 4, black: (p) => p.tag === 'spine', from: [-0.75, -0.1, -0.7], at: topEnd.clone().setY(topEnd.y - 8), half: 26 },
+    { step: 4, black: (p) => p.tag === 'spine', from: [-0.75, -0.1, -0.7], at: topEnd.clone().setY(topEnd.y - 8), half: 26, pointers: [into(0, 1)] },
     { step: 4, pick: on(29), black: (p) => p.tag === 'spine', from: WIDE, near: 1.3, apart: clip },
-    { step: 4, black: (p) => p.tag === 'spine', from: [0.1, 0.75, -0.75], at: lowEnd.clone().setY(lowEnd.y - 6), half: 30 },
+    { step: 4, black: (p) => p.tag === 'spine', from: [0.1, 0.75, -0.75], at: lowEnd.clone().setY(lowEnd.y - 6), half: 30, pointers: [into(B.PATH.length - 1, -1)] },
     // 5. Les traverses
     { step: 5, pick: on(30), from: WIDE, near: 1.1 },
     { step: 5, pick: on(31), from: WIDE, near: 1.12, apart: (p) => p === bridge && V(0, 34, 0) },
     // 6. Les rails : la structure en noir, les rails clairs
     { step: 6, pick: on(32), colour: true, from: WIDE },
-    { step: 6, colour: true, from: [-0.7, 0.75, -0.75], at: pos(bridge), half: 27 },
+    { step: 6, colour: true, from: [-0.7, 0.75, -0.75], at: pos(bridge), half: 27, signs: [{ icon: 'blade', at: V(10, 1.2, -9).applyMatrix4(bridge.m), size: 0.75, lean: [0.1, 1, 0.1], turn: -1 }] },
     // 7. La chaîne, 8. le train
     { step: 7, pick: on(34), colour: true, from: [-1, 0.75, 0.42], at: B.LIFTPATH[Math.round(B.LIFTPATH.length - 1 - 70 / STEP)].P.clone(), half: 62 },
     { final: true, from: [-0.62, 0.62, -0.8], at: crest, half: 56 },

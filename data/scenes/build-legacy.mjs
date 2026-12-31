@@ -1214,13 +1214,20 @@ if (MAIN) {
   const railUp = (p) => { const c = B.walks.find((w) => w.name === p.walk).consoles; return dirY(c[Math.floor(c.length / 2)]).clone(); };
   const isRail = (p) => p.tag === 'railing', isDeck = (p) => p.tag === 'deck';
   const under = ['K1', 'K2', 'K3', 'K4'].map((n) => B.platforms[n]);
+  /* Les repères du manuel. `spineAt` : le centre de la spine à `i` pas du début de la voie ; `into` : la flèche qui la fait
+     entrer dans une pièce. Un logement de garde-corps s'écrit dans le repère du segment que le tablier longe. */
+  const spineAt = (i) => PATH[i].P.clone().addScaledVector(PATH[i].n, -10.8), nearest = (P) => PATH.reduce((b, q, i) => (q.P.distanceTo(P) < PATH[b].P.distanceTo(P) ? i : b), 0);
+  const into = (i, way) => ({ from: spineAt(i + way * Math.round(24 / STEP)), to: spineAt(i + way * Math.round(3 / STEP)) });
+  const cutIn = nearest(B.brakeEnds[0].P), cutOut = nearest(B.brakeEnds[1].P);
+  const slot = (host, x, y = 9.7) => V(x, y, -27.5).applyMatrix4(host.m), glue = (at, up, size, lean) => [{ icon: 'drop', at, size }, { icon: 'glue', at: at.clone().addScaledVector(up, 6 * size), size, lean }];
+  const screwWord = (text, list, by, shift) => ({ text, at: list.reduce((q, m) => q.add(V().setFromMatrixPosition(m)).addScaledVector(V(0, 1, 0).transformDirection(m), by), V()).multiplyScalar(1 / list.length), shift });
   const PLATES = [
     { final: true, from: [0.12, 0.72, -1] },
     // 2. Le lift
     { step: 2, pick: on(10), from: ISO, near: 1.12, unit: true, apart: (p) => p.model === 'platform-b' && V(0, 46, 0), seat: B.UNIT.ring },
     { step: 2, pick: on(11), ...manual(11, foot11) },
     { step: 2, only: crown, from: ISO, near: 1, arrows: false, apart: (p) => V(0, 0, p.model === 'support-a' ? 0 : p.model === 'joint-d' ? -34 : near(T1.P.T1b, 14)(p) ? -62 : 22) },
-    { step: 2, black: (p) => p.model === 'lift-low' || p.seam === 0, from: [0.55, 0.45, -1], at: foot11.clone().add(V(-2, -9, 0)), half: 25, screws: { at: foot11, reach: 24, shift: 14 } },
+    { step: 2, black: (p) => p.model === 'lift-low' || p.seam === 0, from: [0.55, 0.45, -1], at: foot11.clone().add(V(-2, -9, 0)), half: 25, screws: { at: foot11, reach: 24, shift: 14 }, words: [{ text: 'M2x4', at: foot11.clone().add(V(-2, -4, -24)), shift: [0, 1.6] }] },
     { step: 2, pick: on(12), ...manual(12, mid('M3', 'M4'), 1.04), apart: lifted('T2a', 34) },
     { step: 2, pick: on(13), ...manual(13, mid('M4')), apart: (p) => p === ring7 && legAxis.clone().multiplyScalar(26) },
     { step: 2, pick: on(14), ...manual(14, mid('M4'), 1.12) },
@@ -1247,32 +1254,33 @@ if (MAIN) {
     { step: 7, tagUp: 1.8, pick: on(29), ...manual(29, mid('G4')), apart: (p) => p === HEADS.F3.head && dirY(p).multiplyScalar(30) },
     // 8. La spine
     { step: 8, pick: on(30), ...manual(30, mid('N1'), 1, 4), apart: clip },
-    { step: 8, black: (p) => p.tag === 'spine', from: [0.75, -0.1, -0.7], at: topEnd.clone().setY(topEnd.y - 8), half: 30 },
+    { step: 8, black: (p) => p.tag === 'spine', from: [0.75, -0.1, -0.7], at: topEnd.clone().setY(topEnd.y - 8), half: 30, pointers: [into(0, 1)] },
     { step: 8, pick: on(31), black: (p) => p.tag === 'spine', ...manual(31, mid('H5', 'H11')), apart: (p) => { const v = clip(p), d = V(...ISO).normalize(); return v && Math.abs(v.clone().normalize().dot(d)) > 0.8 ? v.multiplyScalar(0.4).add(V(0, 30, 0)) : v; /* dans l'axe du regard, la flèche ne se verrait pas */ } },
     // 9. L'ajustement de la spine
-    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, -1.5).setY(0.25).toArray(), at: brakeIn.clone().addScaledVector(heading, -8), half: 34 },
-    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, 1.5).setY(0.25).toArray(), at: brakeOut.clone().addScaledVector(heading, 8), half: 34 },
-    { step: 9, black: (p) => p.tag === 'spine', from: [-0.6, 0.6, -0.75], at: lowEnd.clone().setY(lowEnd.y - 6), half: 30 },
+    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, -1.5).setY(0.25).toArray(), at: brakeIn.clone().addScaledVector(heading, -8), half: 34, pointers: [into(cutIn, -1)], signs: [{ icon: 'blade', at: spineAt(cutIn - Math.round(36 / STEP)), size: 0.85, lean: [0.1, 1, 0.1], turn: 1 }] },
+    { step: 9, black: (p) => p.tag === 'spine', from: beside.clone().addScaledVector(heading, 1.5).setY(0.25).toArray(), at: brakeOut.clone().addScaledVector(heading, 8), half: 34, pointers: [into(cutOut, 1)] },
+    { step: 9, black: (p) => p.tag === 'spine', from: [-0.6, 0.6, -0.75], at: lowEnd.clone().setY(lowEnd.y - 6), half: 30, pointers: [into(PATH.length - 1, -1)] },
     { step: 9, pick: on(33), black: (p) => p.tag === 'spine', ...manual(33, mid('G4')), apart: clip },
     // 10. Les traverses
     { step: 10, pick: on(34), ...manual(30, mid('N1'), 1, 4), apart: (p) => p === B.lastTie && dirY(p).multiplyScalar(24) },
     { step: 10, pick: on(35), ...manual(31, mid('H5', 'H11')) },
     { step: 10, pick: on(36), ...manual(33, mid('G4')), apart: (p) => p === B.bridge && dirY(p).multiplyScalar(34) },
     // 11. La passerelle du freinage
-    { step: 11, only: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)), pick: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)), from: beside.clone().addScaledVector(heading, -0.55).setY(0.6).toArray(), at: local(B.brake, 101, 14, -24), half: 74, apart: (p) => isRail(p) && far(inDir(p, 0, 26, 0), 0), pointers: brakeWalk.consoles.map((c) => drop(c, 26)) },
-    { step: 11, pick: (p) => p.walk === 'brake', hide: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p) || p.tag === 'deck-screws'), under: true, from: inDir(console0, 0.75, -0.6, -1).toArray(), at: local(console0, 0, 5, -8), half: 27, screws: { pull: wallPull(console0, 13) } },
+    { step: 11, only: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)), pick: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)), from: beside.clone().addScaledVector(heading, -0.55).setY(0.6).toArray(), at: local(B.brake, 101, 14, -24), half: 74, apart: (p) => isRail(p) && far(inDir(p, 0, 26, 0), 0), pointers: brakeWalk.consoles.map((c) => drop(c, 26)), signs: glue(slot(B.brake, 24.5), V(0, 1, 0), 1, [0.75, 1, 0.5]) },
+    { step: 11, pick: (p) => p.walk === 'brake', hide: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p) || p.tag === 'deck-screws'), under: true, from: inDir(console0, 0.75, -0.6, -1).toArray(), at: local(console0, 0, 5, -8), half: 27, screws: { pull: wallPull(console0, 13) }, words: [screwWord('M2x5', console0.wall, 13, [4.6, -0.4])] },
     { step: 11, black: walkOf('brake'), hide: (p) => p.walk === 'brake' && p.tag === 'deck-screws', from: [0.08, 0.8, -1], at: local(B.brake, 101, 0, -8), half: 118, apart: (p) => p.walk === 'brake' && (isRail(p) || isDeck(p)) && far(inDir(p, 0, 40, 0), 0), pointers: brakeWalk.consoles.map((c) => ({ from: topOf(c, 36), to: topOf(c, 3) })) },
     // 12. Les rails : la structure en noir, les rails clairs
     { step: 12, pick: on(38), colour: true, from: [0.12, 0.72, -1] },
-    { step: 12, colour: true, from: [-0.5, 0.4, -1], at: pos(B.bridge).addScaledVector(V(1, 0, 0).transformDirection(B.bridge.m), 10), half: 20 },
+    { step: 12, colour: true, from: [-0.5, 0.4, -1], at: pos(B.bridge).addScaledVector(V(1, 0, 0).transformDirection(B.bridge.m), 10), half: 20, signs: [{ icon: 'blade', at: V(10, 1.2, -9).applyMatrix4(B.bridge.m), size: 0.55, lean: [0.1, 1, 0.1], turn: 1 }] },
     // 13. La chaîne, puis le train
     { step: 13, pick: on(40), colour: true, from: [-1, 0.75, -0.42], at: along2[Math.round(along2.length - 1 - 45 / STEP)].P.clone(), half: 62 },
     { final: true, from: [0.62, 0.62, -0.8], at: crest, half: 56 },
     // 14. L'extension : la passerelle du lift
-    { step: 14, pick: (p) => p.page === 42 && (isRail(p) || isDeck(p)), from: [0.05, 0.42, -1], at: local(LIFT[2], 0, 0, 0), half: 205, apart: (p) => isRail(p) && far(railUp(p).multiplyScalar(30), 0), pointers: B.walks.filter((w) => w.name !== 'brake').map((w) => drop(w.consoles[Math.floor(w.consoles.length / 2)], 30)) },
-    { step: 14, pick: (p) => p.page === 42 && p.walk !== 'link', hide: (p) => p.page === 42 && (isRail(p) || isDeck(p) || p.tag === 'deck-screws'), under: true, from: inDir(console1, 0.75, -0.6, -1).toArray(), at: local(console1, 0, 5, -8), half: 27, screws: { pull: wallPull(console1, 13) } },
-    { step: 14, black: walkOf('lift1'), under: true, from: inDir(console1, 0.6, -1, -0.9).toArray(), at: local(console1, 0, 9, -12), half: 32, screws: { pull: deckPull(console1, 13) } },
-    { step: 14, pick: walkOf('link'), under: true, from: dirY(link1).clone().addScaledVector(dirY(console1), -0.9).addScaledVector(inDir(console1, 1, 0, 0), 0.4).toArray(), at: pos(link1), half: 22, screws: { pull: (p) => p.of === link1 && p.instances.map((m) => V(0, 1, 0).transformDirection(m).multiplyScalar(12)) } },
+    { step: 14, pick: (p) => p.page === 42 && (isRail(p) || isDeck(p)), from: [0.05, 0.42, -1], at: local(LIFT[2], 0, 0, 0), half: 205, apart: (p) => isRail(p) && far(railUp(p).multiplyScalar(30), 0), pointers: B.walks.filter((w) => w.name !== 'brake').map((w) => drop(w.consoles[Math.floor(w.consoles.length / 2)], 30)),
+      signs: [...glue(slot(LIFT[2], 95), V(0, 1, 0), 1.9, [0.75, 1, 0.3]), ...[0, 1, 2].map((i) => ({ icon: 'cross', at: slot(LIFT[i], 1.5) })), ...[1, 2].flatMap((i) => { const at = slot(LIFT[i], 172, 43); return [{ icon: 'ring', at }, { icon: 'mind', at, shift: [2.7, 0.7] }]; })] },
+    { step: 14, pick: (p) => p.page === 42 && p.walk !== 'link', hide: (p) => p.page === 42 && (isRail(p) || isDeck(p) || p.tag === 'deck-screws'), under: true, from: inDir(console1, 0.75, -0.6, -1).toArray(), at: local(console1, 0, 5, -8), half: 27, screws: { pull: wallPull(console1, 13) }, words: [screwWord('M2x5', console1.wall, 13, [4.6, -1])] },
+    { step: 14, black: walkOf('lift1'), under: true, from: inDir(console1, 0.6, -1, -0.9).toArray(), at: local(console1, 0, 9, -12), half: 32, screws: { pull: deckPull(console1, 13) }, words: [screwWord('M2x5', console1.under, 13, [0.8, -3.4])] },
+    { step: 14, pick: walkOf('link'), under: true, from: dirY(link1).clone().addScaledVector(dirY(console1), -0.9).addScaledVector(inDir(console1, 1, 0, 0), 0.4).toArray(), at: pos(link1), half: 22, screws: { pull: (p) => p.of === link1 && p.instances.map((m) => V(0, 1, 0).transformDirection(m).multiplyScalar(12)) }, words: [{ text: 'M2x4', at: pos(link1).addScaledVector(dirY(link1), 12), shift: [1.4, -3.2] }] },
   ];
   /*__/PLATES__*/
   /* Le chapitre du manuel (l'étape de data/kits/legacy.json) qui pose chaque pièce. */

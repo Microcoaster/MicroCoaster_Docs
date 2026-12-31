@@ -9,6 +9,8 @@
                 ou { pull(p) } : le décalage de chaque vis de la pièce (null : à sa place)
      hide(p)    la pièce, déjà posée, n'est pas montrée sur cette vue (la scène le note : `off`)
      pointers   [{ from, to }] : des flèches posées telles quelles
+     signs      [{ icon, at, size, lean, turn, shift }] : la colle (glue, drop), la lame (blade), et les signes (cross, mind, ring)
+     words      [{ text, at, shift, size }] : un mot court à côté d'une pièce, par exemple la taille d'une vis
      under      la vue regarde par-dessous : ni table ni ombre
      from       la direction d'où l'on regarde. Les quatre directions des manuels : ISO, FACE, OTHER, WIDE
      near       le recul autour des pièces de l'étape (1 : au plus près) ; sans `near`, la vue cadre tout ce qui est posé
@@ -49,7 +51,7 @@ export function number(PLATES, pieces, fixed) {
 }
 
 /** Les vues telles que assets/js/scene.js les lit. */
-export const plates = (PLATES) => PLATES.map(({ pick, hide, from, near, at, half, unit, black, apart, seat, screws, only, pointers, tagUp, ...rest }) => ({ ...rest, ...(only ? { only: true } : {}), ...(pointers ? { pointers: pointers.map((a) => [a.from, a.to].map((P) => P.toArray().map(r2))) } : {}) }));
+export const plates = (PLATES) => PLATES.map(({ pick, hide, from, near, at, half, unit, black, apart, seat, screws, only, pointers, signs, words, tagUp, ...rest }) => ({ ...rest, ...(only ? { only: true } : {}), ...(pointers ? { pointers: pointers.map((a) => [a.from, a.to].map((P) => P.toArray().map(r2))) } : {}), ...(signs ? { signs: signs.map((s) => ({ ...s, at: s.at.toArray().map(r2) })) } : {}), ...(words ? { tags: (rest.tags || []).concat(words.map((w) => ({ size: 1.6, ...w, at: w.at.toArray().map(r2) }))) } : {}) }));
 
 /** Ce qu'une ligne de pièce ajoute au fichier de la scène. */
 export const marks = (piece) => ({

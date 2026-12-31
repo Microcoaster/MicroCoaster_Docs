@@ -810,7 +810,7 @@ const PLATES = [
   { step: 2, only: crown, from: ISO, near: 1, arrows: false,
     apart: (p) => V(0, 0, p.model === 'support-a' ? 0 : p.model === 'joint-d' ? -34 : by(-1)(p) ? -62 : 22) },
   { step: 2, pick: tags('lift', 'screws'), from: ISO, near: 1.12 },
-  { step: 2, black: (p) => p.model === 'lift-low' || p.tag === 'screws', from: [0.55, 0.45, -1], at: liftFoot.clone().add(V(-2, -9, 0)), half: 25, screws: { at: liftFoot, reach: 24, shift: 14 } },
+  { step: 2, black: (p) => p.model === 'lift-low' || p.tag === 'screws', from: [0.55, 0.45, -1], at: liftFoot.clone().add(V(-2, -9, 0)), half: 25, screws: { at: liftFoot, reach: 24, shift: 14 }, words: [{ text: 'M2x4', at: liftFoot.clone().add(V(-2, -4, -24)), shift: [0, 1.6] }] },
   { step: 2, black: tags('lift', 'screws'), from: [0.5, 0.35, -1], at: V(TRESTLE.x, TRESTLE.y + 14, 0), half: 38 },
   // 3. Les supports
   { step: 3, pick: tags('sup:backLeft', 'sup:frontLeft'), from: FACE, near: 1.5 },
