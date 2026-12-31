@@ -3947,7 +3947,8 @@
      "v": {
       "en": "308 pieces at launch",
       "fr": "308 pièces au lancement"
-     }
+     },
+     "internal": true
     },
     {
      "k": {
@@ -4239,7 +4240,8 @@
      "v": {
       "en": "469 pieces at launch",
       "fr": "469 pièces au lancement"
-     }
+     },
+     "internal": true
     },
     {
      "k": {
@@ -4511,7 +4513,8 @@
      "v": {
       "en": "165 pieces",
       "fr": "165 pièces"
-     }
+     },
+     "internal": true
     },
     {
      "k": {
@@ -4789,7 +4792,8 @@
      "v": {
       "en": "That of the Legacy Kit, plus the two expansions",
       "fr": "Celui du Legacy Kit, plus les deux extensions"
-     }
+     },
+     "internal": true
     },
     {
      "k": {
