@@ -21,6 +21,8 @@ The Lift V1 is the chain lift of the Legacy Series. It comes in two versions. Th
 
 A chain runs in a groove above and below the lift segments. Some links carry a hook. The hook catches the chain dog under the train and carries it to the top, where the crest lets the train go.
 
+::assembly chain-catch | The train slows down on the slope, a hook catches up with it, comes up against the chain dog and carries it away. The lift is shown see-through
+
 ::gallery kit-legacy-kit 16,17 | The train picked up at the foot of the lift, and at the top
 
 ## Specifications

@@ -315,7 +315,7 @@ Press each rail into the ends of the crossties, all the way round. Fit one rail 
 
 ::scene legacy 37 sans | The two rails fitted on the whole layout
 
-Start at the middle of the Track-Bridge and come back to it. Cut both rails there, left and right, with a blade, then clip their ends onto the piece. The Track-Bridge is a large block: it gives a wide area to clip the rails on top, and the spine underneath. This is where the rails come off, to put the train on the track. More useful moves are in the [Assembly tips](/legacy/tips#rails).
+Start at the middle of the Track-Bridge and come back to it. Cut both rails there, left and right, with a blade, then clip their ends onto the piece. The Track-Bridge is a large block: it gives a wide area to clip the rails on top, and the spine underneath. This is where the rails come off, to [put the train on the track](/legacy/train#first-run). More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
 ::assembly cut-rail | Both rails are cut at the middle of the Track-Bridge, then their ends clip onto it
 

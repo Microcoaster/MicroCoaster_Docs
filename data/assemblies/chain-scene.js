@@ -30,7 +30,7 @@ function slab(points, half, holes = [], bevel = 0.09) {
 const arc = (cx, cy, r, from, to, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (from + ((to - from) * i) / n) * RAD; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
 
 /** La pince. `flex` : ce que son bras s'écarte quand un axe passe, en radians. */
-function clip(flex = 0) {
+export function clip(flex = 0) {
   const inner = arc(PITCH, 0, 1.1, 54, -180, 36);
   const outer = arc(PITCH, 0, 1.9, -47, 52, 18);
   const bend = ([x, y]) => {
@@ -41,7 +41,7 @@ function clip(flex = 0) {
   };
   return slab([...inner.map(bend), [4.97, 0.35], [4.97, 1.45], [3.5, 1.45], [3.5, -1.45], [2.42, -1.45], [2.95, -1.98], [6.6, -1.98], ...outer.map(bend)], 1.14, [], 0.07);
 }
-function body(hook) {
+export function body(hook) {
   const side = [...arc(0, 0, 1.5, 270, 90, 24), ...arc(3.75, 0.45, 1.05, 90, 35, 8), ...arc(4.05, -0.2, 0.62, 20, -40, 6), [4.35, -1.5]];
   const parts = [];
   for (const s of [-1, 1]) { const g = slab(side, 0.345); g.translate(0, 0, s * 1.6); parts.push(g); }
@@ -54,7 +54,7 @@ function body(hook) {
   return parts;
 }
 /** Plusieurs volumes en un seul, pour dessiner toute la chaîne d'un coup. */
-function merge(list) {
+export function merge(list) {
   const P = [], N = [];
   for (const g0 of list) { const g = g0.index ? g0.toNonIndexed() : g0; P.push(...g.attributes.position.array); N.push(...g.attributes.normal.array); }
   const out = new THREE.BufferGeometry();

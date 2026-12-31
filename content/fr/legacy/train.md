@@ -158,6 +158,10 @@ Le train est terminé.
 
 ## Premier tour
 
+Sur le Starter Kit et le Legacy Kit, le train se met sur la voie au Track-Bridge, là où les rails sont coupés. Déclipsez les deux bouts de rail du côté du lift et soulevez-les. Enfilez-y le train, l'avant vers le lift, puis reclipsez les rails.
+
+::assembly train-on | Le Track-Bridge, en noir : les deux rails se soulèvent, le train s'enfile dessus et roule au pied du lift, puis les rails se reclipsent
+
 1. Faites rouler le train à la main sur tout le circuit. Il ne doit accrocher nulle part.
 2. Placez le train au pied du lift et mettez le bloc du lift en marche, ou tournez la manivelle du Starter Kit Lite. La chaîne attrape le train et le monte jusqu'à la crête. Avec le moteur, elle monte lentement, quelle que soit la position du bouton de vitesse.
 3. Sur le Legacy Kit, regardez ce premier tour depuis le côté de la zone de freinage et réglez ses deux vis : elles règlent la force du ralentissement, jusqu'à l'arrêt complet. Voir [Zone de freinage](/drive/brake-run).

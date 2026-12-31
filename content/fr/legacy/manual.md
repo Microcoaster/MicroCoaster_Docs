@@ -315,7 +315,7 @@ Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rai
 
 ::scene legacy 37 sans | Les deux rails posés sur tout le circuit
 
-Partez du milieu du Track-Bridge et revenez-y. Coupez là les deux rails, le gauche et le droit, avec une lame, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour mettre le train sur la voie. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
+Partez du milieu du Track-Bridge et revenez-y. Coupez là les deux rails, le gauche et le droit, avec une lame, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour [mettre le train sur la voie](/legacy/train#premier-tour). D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
 ::assembly cut-rail | Les deux rails se coupent au milieu du Track-Bridge, puis leurs bouts se clipsent dessus
 
