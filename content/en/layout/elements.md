@@ -35,6 +35,10 @@ A very steep climb, a tight top, then the same slope on the other side. It goes 
 
 ::assembly fig-top-hat | A 72-degree climb, the top, then the same slope on the way down
 
+With the [Height Expansion](/legacy/expansions#height-expansion), the drop gains 12 cm. The top hat can then reach 28 cm.
+
+::assembly fig-top-hat-tall | The tall top hat, 10 cm higher
+
 ## Turns
 
 ### Helix
@@ -113,6 +117,7 @@ The height goes from the lowest to the highest point of the track. The length in
 | Bunny hops | 12 cm | 7 cm | 1.26 m | 0 | Same way | No |
 | Double down | It is the drop | 25 cm | 0.90 m | 0 | Same way | No |
 | Top hat | 24 cm | 17 cm | 0.78 m | 0 | Same way | No |
+| Tall top hat | 37 cm | 28 cm | 1.07 m | 0 | Same way | No |
 | Helix | No climb | 10 cm | 1.11 m | 0 | Same way | Legacy Kit |
 | S-curve | No climb | 1 cm | 1.08 m | 0 | Same way | No |
 | Overbanked turn | 19 cm | 13 cm | 0.88 m | 0 | Half-turn | No |

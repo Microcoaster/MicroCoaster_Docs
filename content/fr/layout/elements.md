@@ -35,6 +35,10 @@ Une montée très raide, un sommet serré, puis la même pente de l'autre côté
 
 ::assembly fig-top-hat | Une montée à 72 degrés, le sommet, puis la même pente en descendant
 
+Avec la [Height Expansion](/legacy/expansions#height-expansion), la descente gagne 12 cm. Le top hat peut alors monter à 28 cm.
+
+::assembly fig-top-hat-tall | Le grand top hat, 10 cm plus haut
+
 ## Virages
 
 ### Hélice
@@ -113,6 +117,7 @@ La hauteur est mesurée du point le plus bas au point le plus haut de la voie. L
 | Bunny hops | 12 cm | 7 cm | 1,26 m | 0 | Même sens | Non |
 | Double down | Elle est la descente | 25 cm | 0,90 m | 0 | Même sens | Non |
 | Top hat | 24 cm | 17 cm | 0,78 m | 0 | Même sens | Non |
+| Grand top hat | 37 cm | 28 cm | 1,07 m | 0 | Même sens | Non |
 | Hélice | Pas de montée | 10 cm | 1,11 m | 0 | Même sens | Legacy Kit |
 | Virages en S | Pas de montée | 1 cm | 1,08 m | 0 | Même sens | Non |
 | Overbanked turn | 19 cm | 13 cm | 0,88 m | 0 | Demi-tour | Non |

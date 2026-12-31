@@ -7,7 +7,8 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { V, rig, reader, frame } from './rig.js';
-import { stand, FLOOR } from './stand.js';
+import { FLOOR, guide, chain, lay } from './ground.js';
+import { stand } from './stand.js';
 import { drive, ride } from './ride-scene.js';
 import { classic } from './circuit-paths.mjs';
 
@@ -22,9 +23,11 @@ function source(kit) {
   const count = Math.floor(L / 9.4), turn = new THREE.Quaternion(), at = Array.from({ length: count }, (_, i) => { const q = read(((i + 0.5) * L) / count); turn.setFromRotationMatrix(frame(q.P, q.n, q.t)); return [...q.P.toArray(), ...turn.toArray()]; });
   data.steps.push({ parts: [{ model: 'tie', instances: at }] });
   const dress = (tools) => {
-    const n = Math.round((L - START - END) / 122), spots = Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, [0, -10, 10, -20, 20, -30, 30, -40, 40, -50, 50, -60, 60, -70, 70]]);
+    const n = Math.round((L - START - END) / 122), spots = Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, 70]);
+    // La base repart de la dernière plateforme du lift, suit la voie au sol et se referme derrière le bloc du lift, comme dans le kit.
+    const ring = chain(guide(read, [V(509.4), [265, 365], V(715, 0, 20), [890, 1745], V(640, 0, 352), V(612, 0, 325), V(606, 0, 290), V(608, 0, 245), V(596, 0, 205), V(560, 0, 188), [2175, L - 105], V(-85.4)]), V(-85.4)), base = lay(tools, ring);
     const legs = [1, -1].flatMap((z) => [[V(182, 23, 48 * z), V(159, 74, 12 * z)], [V(471, 24, 90 * z), V(440, 305, 12 * z)], [V(339, 23, 66 * z), V(455, 145, 60 * z)]]), grounds = [V(184, FLOOR, 51), V(184, FLOOR, -51), V(334, FLOOR, 67), V(334, FLOOR, -67), V(472, FLOOR, 92), V(472, FLOOR, -92), V(472, FLOOR, 0), V(560, FLOOR, 0)];
-    return stand(tools, { read, thin, spots, legs, grounds });
+    return { ...stand(tools, { read, thin, spots, base, legs, grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join('') };
   };
   return { data, points, thin, read, L, dress };
 }
@@ -42,7 +45,7 @@ function circuit(kit) {
     scene.add(m);
   }
   const { line, total, run, set: go } = drive(kit, scene, tools, data);
-  const eye = V(0.45, 0.5, 1).normalize(), c = V(400, 90, 170), points = thin.map((q) => q.P).concat(placed.grounds.map((g) => g.clone().setY(0)), placed.feet.map((g) => g.clone().setY(0)), lift.map((q) => q.P.clone().add(V(0, 28, 0))), [V(-20, 0, 60), V(-20, 0, -60)]);
+  const eye = V(0.45, 0.5, 1).normalize(), c = V(400, 90, 170), points = thin.map((q) => q.P).concat(placed.seats, placed.joints, lift.map((q) => q.P.clone().add(V(0, 28, 0))), [V(-20, 0, 60), V(-20, 0, -60)]);
   let far = 4000;
   for (let k = 0; k < 14; k++) {
     look(c.clone().addScaledVector(eye, far), c);
@@ -52,7 +55,7 @@ function circuit(kit) {
     far *= Math.max((x1 - x0) / 2 / 0.92, (y1 - y0) / 2 / 0.88) ** 0.9;
   }
   const STILL = 6.2, pose = (time) => { go(time >= total ? STILL : time); look(c.clone().addScaledVector(eye, far), c); };
-  return { scene, camera, pose, total, done: total, blur: 6, fps: 18, info: { L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, bare: placed.bare, gap: gaps(placed.held, L), far: Math.round(far) } };
+  return { scene, camera, pose, total, done: total, blur: 6, fps: 18, info: { L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, bare: placed.bare, why: placed.why, off: placed.off, types: placed.types, gap: gaps(placed.held, L), far: Math.round(far) } };
 }
 
 export const CIRCUIT = {

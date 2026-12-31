@@ -36,7 +36,8 @@ La longueur et la profondeur sont celles de la voie. Les pieds dépassent de que
 ## Avant de vous lancer
 
 - **La voie.** Le tracé prend presque toute celle d'un Legacy Kit : voir [Combien de voie](/layout/design#combien-de-voie). Coupez en dernier.
-- **Les supports.** La voie repose sur 27 têtes, contre 20 dans le Legacy Kit. Il faut donc des pièces en plus.
+- **La base.** Les plateformes forment une seule boucle : elle part de la ligne du lift et revient derrière son bloc.
+- **Les supports.** La voie repose sur 25 têtes, contre 20 dans le Legacy Kit. Il faut donc des pièces en plus.
 - **Le freinage.** Il n'est pas dessiné. Prévoyez-le sur la ligne droite, avant le virage final : voir [Extensions](/legacy/expansions#brake-run-expansion).
 - **Les essais.** Testez le train après chaque figure, avant de former la suivante.
 
