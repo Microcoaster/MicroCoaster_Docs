@@ -76,10 +76,11 @@ Unhook the chain, take the lift apart and look for remains in the chain channels
 
 ### The chain does not grab the train
 
-1. Check the chain dog under the train, and that no wheel has popped out.
-2. Squeeze the rail so that it sits fully on the lift. This fixes most cases.
-3. If one section of track is the cause, move it further back in the layout.
-4. A loose ball joint on the train has the same effect: see [The train](/legacy/train#the-ball-joint-feels-loose).
+1. Check [which way round the chain goes](/legacy/chain#which-way-round-the-chain-goes). The wrong way round, it never catches the train.
+2. Check the chain dog under the train, and that no wheel has popped out.
+3. Squeeze the rail so that it sits fully on the lift. This fixes most cases.
+4. If one section of track is the cause, move it further back in the layout.
+5. A loose ball joint on the train has the same effect: see [The train](/legacy/train#the-ball-joint-feels-loose).
 
 ### The train stalls at the foot of the lift
 

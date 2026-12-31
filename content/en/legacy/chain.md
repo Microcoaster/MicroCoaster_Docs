@@ -28,6 +28,12 @@ Once the chain is closed, the pattern runs all the way round: every fifth link c
 
 The chain is fitted on a layout whose track is finished. The steps below are those of the motorised lift unit of the Legacy Kit and the Starter Kit. The Starter Kit Lite has [its own steps](#on-the-starter-kit-lite-a-hand-crank).
 
+### Which way round the chain goes
+
+The chain has a direction, the same on every kit. Once fitted, on top of the lift, the straight face of each hook looks up the slope: that face is the one that pushes the train. Fitted the wrong way round, the chain runs, but the hooks do not catch the train. Check the direction before feeding it into the lift.
+
+### The steps
+
 1. Hold the assembled chain above the top of the lift and feed it into its groove. It goes in at the summit.
 2. Use a tool to guide the chain from top to bottom until it reaches the gear. The gear is the toothed wheel of the [lift unit](/legacy/basics#the-lift-unit), at the foot of the lift. An Allen key does the job.
 3. Turn the potentiometer to zero. The potentiometer is the "Speed-Controll" knob of the lift unit.
@@ -84,13 +90,13 @@ The lift of the Starter Kit Lite has no motor, no knob and no switch. It is turn
 
 Here is the whole operation, in order:
 
-1. Hold the assembled chain above the top of the lift and feed it into its groove, at the summit.
-2. Use a tool to guide the chain from top to bottom until it reaches the gear, at the foot of the lift.
+1. Check [which way round the chain goes](#which-way-round-the-chain-goes), then feed it into its groove at the summit of the lift.
+2. Slip the short arm of an Allen key under the lift, behind a link, and push the chain down. Take it again higher up and push once more, until it reaches the gear, at the foot of the lift.
 3. Turn the crank slowly, in the direction that makes the chain climb on top of the lift. The gear takes the chain and pulls it round.
 4. Stop turning before the chain reaches the entrance at the top. Both ends must stay within reach.
 5. Fold the last link onto the first. It closes with a click, and the chain is a closed loop.
 
-Going down and closing work as in [the animation of the motorised lift](#fitting-the-chain): the crank simply takes the place of the motor.
+::assembly chain-lift-lite | Fitting on the Starter Kit Lite, lift seen through: the Allen key pushes the chain from below, then the crank brings it back up
 
 ## Reopening the chain, or keeping it fitted
 

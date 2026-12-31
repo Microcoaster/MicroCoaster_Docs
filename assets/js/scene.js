@@ -206,7 +206,7 @@ const thin = (path) => path.filter((q, i) => i % 2 === 0 || i === path.length - 
  * dentée grise dans son carter noir, sa poignée conique, et le petit pignon noir de l'axe de la chaîne. Aucune pièce ne
  * partage une face avec une autre ni avec le lift : deux faces confondues scintillent à l'écran.
  */
-function crankUnit(THREE, unit) {
+export function crankUnit(THREE, unit) {
   const group = new THREE.Group();
   const L = unit.length;
   const stadium = (x0, x1, half) => {

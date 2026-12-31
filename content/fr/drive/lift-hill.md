@@ -76,10 +76,11 @@ Décrochez la chaîne, démontez le lift et cherchez des résidus dans les rainu
 
 ### La chaîne n'accroche pas le train
 
-1. Vérifiez le taquet sous le train, et qu'aucune roue n'est sortie.
-2. Pincez le rail pour qu'il soit bien en place sur le lift. Cela règle la plupart des cas.
-3. Si un tronçon de voie en est la cause, placez-le plus loin dans le circuit.
-4. Une rotule desserrée sur le train a le même effet : voir [Le train](/legacy/train#la-rotule-semble-lache).
+1. Vérifiez [le sens de la chaîne](/legacy/chain#le-sens-de-la-chaine). À l'envers, elle n'accroche jamais le train.
+2. Vérifiez le taquet sous le train, et qu'aucune roue n'est sortie.
+3. Pincez le rail pour qu'il soit bien en place sur le lift. Cela règle la plupart des cas.
+4. Si un tronçon de voie en est la cause, placez-le plus loin dans le circuit.
+5. Une rotule desserrée sur le train a le même effet : voir [Le train](/legacy/train#la-rotule-semble-lache).
 
 ### Le train cale au pied du lift
 

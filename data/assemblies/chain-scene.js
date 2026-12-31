@@ -1,5 +1,6 @@
 /* Les deux boucles de la chaîne (directive ::assembly) :
      chain-links   un maillon à crochet, quatre plats, puis le suivant : chaque axe s'enfonce dans la pince du voisin
+     chain-lift-lite  la même pose sur le lift du Starter Kit Lite : une clé Allen pousse la chaîne, une manivelle la remonte
      chain-lift    la pose dans le lift, vu en transparence : la chaîne descend, prend le pignon, remonte et se referme
    Même fond, mêmes lumières et mêmes teintes que les autres boucles (render-scene.js).
 
@@ -146,8 +147,23 @@ function links(kit) {
 
 /* ---------- Seconde boucle : la pose dans le lift ---------- */
 
-function lift(kit) {
-  const data = kit.starter;
+/** Une clé Allen, en mm : le petit bras part de l'origine vers -Y, le grand repart du coude vers +X. */
+function allenKey(material) {
+  const r = 1.45, bend = 5, short = 19, long = 62, curve = new THREE.CurvePath();
+  curve.add(new THREE.LineCurve3(V(0, 0, 0), V(0, -short + bend, 0)));
+  curve.add(new THREE.QuadraticBezierCurve3(V(0, -short + bend, 0), V(0, -short, 0), V(bend, -short, 0)));
+  curve.add(new THREE.LineCurve3(V(bend, -short, 0), V(long, -short, 0)));
+  const key = new THREE.Group(), tube = new THREE.TubeGeometry(curve, 90, r, 6, false);
+  key.add(new THREE.Mesh(tube.toNonIndexed(), material));
+  key.children[0].geometry.computeVertexNormals(); // six pans francs
+  for (const [p, a] of [[V(0, 0, 0), V(0, 1, 0)], [V(long, -short, 0), V(1, 0, 0)]]) { const cap = new THREE.Mesh(new THREE.CircleGeometry(r, 6), material); cap.position.copy(p); cap.quaternion.setFromUnitVectors(V(0, 0, 1), a); key.add(cap); }
+  key.traverse((n) => { n.castShadow = true; });
+  return key;
+}
+
+/** `lite` : le lift du Starter Kit Lite, à manivelle. */
+function lift(kit, lite = false) {
+  const data = lite ? kit.lite : kit.starter;
   const { scene, camera, look } = studio(kit, { reach: 150, far: 1800 });
   const fresh = new THREE.Color(kit.INK.fresh), built = new THREE.Color(kit.INK.built);
 
@@ -159,10 +175,11 @@ function lift(kit) {
   const dark = plastic(kit.INK.fresh);
   const moving = {};
   for (const line of data.steps.flatMap((s) => s.parts)) {
-    if (!/^lift/.test(line.model)) continue;
+    if (!/^(lift|crank-unit)/.test(line.model)) continue;
     const proto = kit.parts.get(line.model);
     let object;
-    if (line.bend) {
+    if (line.model === 'crank-unit') object = kit.crankUnit(THREE, { ...data.unit, pinion: { ...data.unit.pinion, y: 36 } });
+    else if (line.bend) {
       object = new THREE.Group();
       proto.updateMatrixWorld(true);
       const local = new THREE.Matrix4().makeScale(1000, 1000, 1000).multiply(new THREE.Matrix4().copy(proto.matrixWorld).invert());
@@ -171,9 +188,9 @@ function lift(kit) {
     object.position.set(...line.at.slice(0, 3));
     object.quaternion.set(...line.at.slice(3));
     scene.add(object);
-    const own = (n) => { for (let q = n; q && q !== object; q = q.parent) { const name = q.userData.name || q.name; if (/^(sprocket|knob|switch)$/.test(name)) { moving[name] = q; return true; } } return false; };
+    const own = (n) => { for (let q = n; q && q !== object; q = q.parent) { if (q.userData.turn) { (moving.turning ||= new Set()).add(q); return true; } const name = q.userData.name || q.name; if (/^(sprocket|knob|switch)$/.test(name)) { moving[name] = q; return true; } } return false; };
     const shells = [];
-    object.traverse((n) => { if (!n.isMesh) return; if (own(n)) { n.material = dark; n.castShadow = true; } else shells.push(n); });
+    object.traverse((n) => { if (!n.isMesh) return; if (own(n)) { n.material = n.userData.tone === 'metal' ? metal : dark; n.castShadow = true; } else shells.push(n); });
     for (const n of shells) {
       if (/metal/i.test(n.material.name)) { n.material = metal; n.visible = !/unit/.test(line.model); continue; }
       const mask = new THREE.Mesh(n.geometry, veil);
@@ -184,10 +201,19 @@ function lift(kit) {
       n.castShadow = true;
     }
   }
-  for (const [name, node] of Object.entries(moving)) node.userData.rest = node.quaternion.clone();
+  if (lite) { // la roue de la chaîne : celle du bloc motorisé, sur l'axe de la manivelle
+    let found = null;
+    kit.parts.get('lift-unit').traverse((n) => { if ((n.userData.name || n.name) === 'sprocket') found = n; });
+    const wheel = (moving.sprocket = found.clone(true));
+    wheel.scale.setScalar(1000);
+    wheel.position.set(-45.4, 36, found.position.z * 1000);
+    wheel.traverse((n) => { if (n.isMesh) { n.material = dark; n.castShadow = true; } });
+    scene.add(wheel);
+  }
+  for (const name of ['sprocket', 'knob', 'switch']) if (moving[name]) moving[name].userData.rest = moving[name].quaternion.clone();
 
   // Le trajet de la chaîne, dans l'ordre où elle avance : le bout du lift, le dessous, le pignon, le dessus, le bout.
-  const UP = 3.4, DOWN = 13.9, END = 22, GEAR = V(41.6, 38, 0), R = 48 - UP - GEAR.y;
+  const UP = 3.4, DOWN = 13.9, END = 22, GEAR = lite ? V(-45.4, 36, 0) : V(41.6, 38, 0), R = (lite ? 46 : 48) - UP - GEAR.y;
   const raw = data.track.lift.map((p) => ({ P: V(p[0], p[1], 0), n: V(p[3], p[4], 0) })).filter((q) => q.P.x >= GEAR.x - 1e-6).slice(0, -Math.round(END / 2));
   const last = raw[raw.length - 1], tip = last.P.clone().sub(raw[raw.length - 2].P).normalize();
   const r = (DOWN - UP) / 2, hub = last.P.clone().addScaledVector(last.n, -(UP + DOWN) / 2);
@@ -252,13 +278,34 @@ function lift(kit) {
   };
 
   // Le calendrier, en secondes.
-  const T = { in: 0.5, gear: 4.0, flick: 4.5, knob: 5.1, pull: 5.5, stop: 9.2, fold: 9.5, click: 11.0, run: 11.5, end: 15.2 };
+  const T = lite ? { in: 0.4, wait: 1.5, key: 2.3, grip: 4.7, again: 5.5, gear: 6.9, away: 7.7, pull: 7.9, stop: 12.0, fold: 12.3, click: 13.8, run: 14.3, end: 18.2 } : { in: 0.5, gear: 4.0, flick: 4.5, knob: 5.1, pull: 5.5, stop: 9.2, fold: 9.5, click: 11.0, run: 11.5, end: 15.2 };
   const travel = (t) => {
     const first = s0 - 14, a = clamp((t - T.in) / (T.gear - T.in)), b = clamp((t - T.pull) / (T.stop - T.pull));
     const soft = (u) => { const e = 0.16; return u < e ? (u * u) / (2 * e * (1 - e)) : u > 1 - e ? 1 - ((1 - u) ** 2) / (2 * e * (1 - e)) : (u - e / 2) / (1 - e); };
+    if (lite && !b) { // la chaîne entre de quelques centimètres, la clé la pousse, se reprend plus haut, et pousse jusqu'au pignon
+      const hold = first + 14 + S[entry + 16] - s0 + 24, near = sGear - 75;
+      if (t < T.key) return first + (hold - first) * smooth((t - T.in) / (T.wait - T.in));
+      return hold + (near - hold) * smooth((t - T.key) / (T.grip - T.key)) + (sGear - near) * smooth((t - T.again) / (T.gear - T.again));
+    }
     return b > 0 ? sGear + (stop - sGear) * soft(b) : first + (sGear - first) * soft(a);
   };
-  const eyeAt = [ // [instant, point regardé, recul, azimut, hauteur]
+  const key = lite ? allenKey(metal) : null;
+  if (key) scene.add(key);
+  const headAt = (t) => at(travel(t));
+  const eyeAt = lite ? [
+    [0, top.clone().add(V(-8, 6, 0)), 210, -22, 0.16],
+    [1.4, top.clone().add(V(-14, -4, 0)), 200, -24, 0.12],
+    [2.4, (t) => headAt(t).add(V(4, -6, 0)), 165, -26, 0.0],
+    [4.6, (t) => headAt(t).add(V(12, -4, 0)), 175, -24, 0.02],
+    [5.6, V(18, 46, 0), 270, -24, 0.08],
+    [7.0, V(-4, 42, 0), 285, -24, 0.16],
+    [7.8, V(-36, 36, 0), 225, -24, 0.24],
+    [8.8, V(-40, 36, 0), 215, -24, 0.26],
+    [11.8, around(0).add(V(-16, 0, 0)), 170, -23, 0.34],
+    [14.2, around(0).add(V(-16, 0, 0)), 150, -23, 0.34],
+    [16.2, V(48, 78, 0), 600, -26, 0.24],
+    [99, V(48, 78, 0), 600, -26, 0.24],
+  ] : [ // [instant, point regardé, recul, azimut, hauteur]
     [0, top.clone().add(V(-6, 10, 0)), 250, 205, 0.22],
     [1.2, top.clone().add(V(-10, 0, 0)), 250, 205, 0.2],
     [3.8, GEAR.clone().add(V(4, 6, 0)), 330, 208, 0.3],
@@ -303,6 +350,21 @@ function lift(kit) {
       const turned = near ? Math.atan2(near.y - GEAR.y, near.x - GEAR.x) - Math.PI + Math.PI / 7 : Math.PI / 7;
       moving.sprocket.quaternion.setFromAxisAngle(V(0, 0, 1), turned);
     }
+    if (moving.turning) {
+      const gone = t < T.pull ? 0 : t < T.run ? travel(t) - sGear : stop - sGear + (t - T.run < 0.6 ? (70 * (t - T.run) ** 2) / 1.2 : 70 * (t - T.run - 0.3));
+      for (const node of moving.turning) node.rotation.z = (node.userData.turn * gone) / R;
+    }
+    if (key) { // la pointe appuie derrière le premier maillon, par-dessous ; elle suit la rainure, puis se retire
+      const g = smooth((t - T.grip) / (T.again - T.grip)), i = 1 + 15 * g, k = Math.floor(i), f = i - k;
+      const p = pins[k].clone().lerp(pins[k + 1], f), d = pins[k - 1].clone().lerp(pins[k], f).sub(p).normalize(), out = V(d.y, -d.x, 0);
+      if (out.y > 0 || (Math.abs(out.y) < 0.2 && out.x > 0)) out.negate();
+      const coming = 1 - smooth((t - T.wait) / (T.key - 0.1 - T.wait)), leaving = smooth((t - T.gear - 0.05) / (T.away - T.gear));
+      const back = d.clone().multiplyScalar(-0.93).add(V(0, 0, 0.37)).normalize();
+      key.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(back, out.clone().negate(), back.clone().cross(out.clone().negate())));
+      const off = 75 * (coming + leaving) + 13 * Math.sin(Math.PI * g);
+      key.position.copy(p).addScaledVector(d, -1.6).addScaledVector(out, off - 0.6);
+      key.visible = t > T.wait && t < T.away;
+    }
     // L'interrupteur bascule vers le haut, puis le bouton tourne lentement.
     if (moving.switch) moving.switch.quaternion.setFromAxisAngle(V(1, 0, 0), 0.5 * (1 - 2 * smooth((t - T.flick) / 0.25))).multiply(moving.switch.userData.rest);
     if (moving.knob) moving.knob.quaternion.setFromAxisAngle(V(0, 0, 1), -2.2 * smooth((t - T.knob) / 1.1)).multiply(moving.knob.userData.rest);
@@ -317,13 +379,15 @@ function lift(kit) {
     while (eyeAt[k + 1][0] <= t) k++;
     const [t0, p0, d0, a0, h0] = eyeAt[k], [t1, p1, d1, a1, h1] = eyeAt[k + 1];
     const u = smooth((t - t0) / (t1 - t0)), mix = (x, y) => x + (y - x) * u;
-    let target = p0.clone().lerp(p1, u);
-    if (t > 1.2 && t < 3.8) target = at(s0 + (sGear - s0) * u).lerp(target, Math.max(1 - 6 * u, 6 * u - 5, 0)); // la caméra accompagne la tête
-    if (t > 5.9 && t < 8.9) target = at(sGear + (sTop - sGear) * u).lerp(target, Math.max(1 - 6 * u, 6 * u - 5, 0));
+    const spot = (p) => (typeof p === 'function' ? p(t) : p.clone());
+    let target = spot(p0).lerp(spot(p1), u);
+    if (lite && t > 8.8 && t < 11.8) target = headAt(t).lerp(target, Math.max(1 - 5 * u, 6 * u - 5, 0));
+    if (!lite && t > 1.2 && t < 3.8) target = at(s0 + (sGear - s0) * u).lerp(target, Math.max(1 - 6 * u, 6 * u - 5, 0)); // la caméra accompagne la tête
+    if (!lite && t > 5.9 && t < 8.9) target = at(sGear + (sTop - sGear) * u).lerp(target, Math.max(1 - 6 * u, 6 * u - 5, 0));
     const dist = mix(d0, d1), az = mix(a0, a1) * RAD, h = mix(h0, h1);
     look(target.clone().add(V(Math.sin(az) * Math.cos(h) * dist, Math.sin(h) * dist, Math.cos(az) * Math.cos(h) * dist)), target);
   };
   return { scene, camera, pose, total: T.end, done: T.run, blur: 12, fps: 20, info: { N, pitch, loop, gap: shut[N].distanceTo(shut[0]) } };
 }
 
-export const CHAIN = { 'chain-links': links, 'chain-lift': lift };
+export const CHAIN = { 'chain-links': links, 'chain-lift': (kit) => lift(kit), 'chain-lift-lite': (kit) => lift(kit, true) };

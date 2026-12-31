@@ -28,6 +28,12 @@ Une fois la chaîne fermée, le motif fait tout le tour : un maillon sur cinq po
 
 La chaîne se pose sur un circuit dont la voie est finie. Les étapes ci-dessous sont celles du bloc du lift motorisé du Legacy Kit et du Starter Kit. Le Starter Kit Lite a [ses propres étapes](#sur-le-starter-kit-lite-une-manivelle).
 
+### Le sens de la chaîne
+
+La chaîne a un sens, le même sur tous les kits. Une fois posée, sur le dessus du lift, la face droite de chaque crochet regarde vers le haut de la pente : c'est elle qui pousse le train. Montée à l'envers, la chaîne tourne, mais les crochets n'attrapent pas le train. Vérifiez le sens avant de la faire entrer dans le lift.
+
+### Les étapes
+
 1. Présentez la chaîne assemblée au-dessus du haut du lift et faites-la entrer dans sa rainure. Elle entre par le sommet.
 2. Utilisez un outil pour guider la chaîne du haut vers le bas, jusqu'à ce qu'elle atteigne le pignon. Le pignon est la roue dentée du [bloc du lift](/legacy/basics#le-bloc-du-lift), au pied du lift. Une clé Allen convient.
 3. Mettez le potentiomètre à zéro. Le potentiomètre est le bouton « Speed-Controll » du bloc du lift.
@@ -84,13 +90,13 @@ Le lift du Starter Kit Lite n'a ni moteur, ni bouton, ni interrupteur. Il se tou
 
 Voici toute l'opération, dans l'ordre :
 
-1. Présentez la chaîne assemblée au-dessus du haut du lift et faites-la entrer dans sa rainure, par le sommet.
-2. Utilisez un outil pour guider la chaîne du haut vers le bas, jusqu'à ce qu'elle atteigne le pignon, au pied du lift.
+1. Vérifiez [le sens de la chaîne](#le-sens-de-la-chaine), puis faites-la entrer dans sa rainure par le sommet du lift.
+2. Glissez le petit bras d'une clé Allen sous le lift, derrière un maillon, et poussez la chaîne vers le bas. Reprenez-la plus haut et poussez encore, jusqu'à ce qu'elle atteigne le pignon, au pied du lift.
 3. Tournez lentement la manivelle, dans le sens qui fait monter la chaîne sur le dessus du lift. Le pignon prend la chaîne et l'entraîne.
 4. Arrêtez de tourner avant que la chaîne atteigne l'entrée en haut. Les deux bouts doivent rester accessibles.
 5. Rabattez le dernier maillon sur le premier. Il se ferme avec un clic, et la chaîne forme une boucle fermée.
 
-La descente et la fermeture se font comme dans [l'animation du lift motorisé](#poser-la-chaine) : seule la manivelle remplace le moteur.
+::assembly chain-lift-lite | La pose sur le Starter Kit Lite, lift vu en transparence : la clé Allen pousse la chaîne par-dessous, puis la manivelle la remonte
 
 ## Rouvrir la chaîne, ou la garder montée
 

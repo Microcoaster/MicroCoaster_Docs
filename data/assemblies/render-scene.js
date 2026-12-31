@@ -7,7 +7,7 @@
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { GLTFLoader } from '/vendor/three/addons/GLTFLoader.js';
-import { rebend } from '/js/scene.js';
+import { rebend, crankUnit } from '/js/scene.js';
 import { CHAIN } from './chain-scene.js';
 import { CUT } from './cut-scene.js';
 
@@ -249,7 +249,7 @@ function build(def) {
 }
 
 const made = new Map();
-const kit = { INK, parts, backdrop, rebend, starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
+const kit = { INK, parts, backdrop, rebend, crankUnit, lite: await (await fetch('/scenes/lite.json')).json(), starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
 const OWN = { ...CHAIN, ...CUT };
 const get = (id) => {
   if (!made.has(id)) made.set(id, OWN[id] ? OWN[id](kit) : build(data.assemblies[id]));
