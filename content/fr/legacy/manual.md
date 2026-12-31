@@ -235,9 +235,9 @@ Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les 
 
 La spine ne traverse pas la zone de freinage. Coupez-la avec une lame au début du segment et engagez-y le bout. Coupée trop court, elle ne se rallonge qu'avec un [raccord collé](/legacy/tips#raccorder-deux-longueurs-de-spine).
 
-::assembly cut-spine | Présentez la spine à côté du segment, coupez ce qui dépasse, puis engagez le bout dans son logement
+::assembly cut-spine | Présentez la spine à côté du segment et coupez-la à l'entrée. Le bout s'engage dans son logement, et l'autre partie repart de la sortie
 
-Le morceau coupé repart de l'autre bout du segment.
+Gardez l'autre partie : elle est longue et sert pour toute la courbe finale.
 
 ::scene legacy 28 sans | La spine à la sortie du segment de freinage
 

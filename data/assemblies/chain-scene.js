@@ -278,19 +278,19 @@ function lift(kit, lite = false) {
   };
 
   // Le calendrier, en secondes.
-  const T = lite ? { in: 0.4, wait: 1.5, key: 2.3, grip: 4.7, again: 5.5, gear: 6.9, away: 7.7, pull: 7.9, stop: 12.0, fold: 12.3, click: 13.8, run: 14.3, end: 18.2 } : { in: 0.5, gear: 4.0, flick: 4.5, knob: 5.1, pull: 5.5, stop: 9.2, fold: 9.5, click: 11.0, run: 11.5, end: 15.2 };
+  const T = lite ? { in: 0.4, wait: 1.5, key: 2.3, grip: 4.7, again: 5.5, gear: 6.9, away: 7.7, pull: 7.9, stop: 12.0, fold: 12.3, click: 13.8, run: 14.3, end: 18.2 } : { in: 0.4, wait: 1.5, key: 2.3, grip: 5.0, again: 5.8, gear: 7.2, away: 8.0, flick: 8.3, knob: 8.9, pull: 9.3, stop: 13.4, fold: 13.7, click: 15.2, run: 15.7, end: 19.4 };
   const travel = (t) => {
-    const first = s0 - 14, a = clamp((t - T.in) / (T.gear - T.in)), b = clamp((t - T.pull) / (T.stop - T.pull));
+    const first = s0 - 14, b = clamp((t - T.pull) / (T.stop - T.pull));
     const soft = (u) => { const e = 0.16; return u < e ? (u * u) / (2 * e * (1 - e)) : u > 1 - e ? 1 - ((1 - u) ** 2) / (2 * e * (1 - e)) : (u - e / 2) / (1 - e); };
-    if (lite && !b) { // la chaîne entre de quelques centimètres, la clé la pousse, se reprend plus haut, et pousse jusqu'au pignon
+    if (!b) { // la chaîne entre de quelques centimètres, la clé la pousse, se reprend plus haut, et pousse jusqu'au pignon
       const hold = first + 14 + S[entry + 16] - s0 + 24, near = sGear - 75;
       if (t < T.key) return first + (hold - first) * smooth((t - T.in) / (T.wait - T.in));
       return hold + (near - hold) * smooth((t - T.key) / (T.grip - T.key)) + (sGear - near) * smooth((t - T.again) / (T.gear - T.again));
     }
-    return b > 0 ? sGear + (stop - sGear) * soft(b) : first + (sGear - first) * soft(a);
+    return sGear + (stop - sGear) * soft(b);
   };
-  const key = lite ? allenKey(metal) : null;
-  if (key) scene.add(key);
+  const key = allenKey(metal);
+  scene.add(key);
   const headAt = (t) => at(travel(t));
   const eyeAt = lite ? [
     [0, top.clone().add(V(-8, 6, 0)), 210, -22, 0.16],
@@ -306,13 +306,17 @@ function lift(kit, lite = false) {
     [16.2, V(48, 78, 0), 600, -26, 0.24],
     [99, V(48, 78, 0), 600, -26, 0.24],
   ] : [ // [instant, point regardé, recul, azimut, hauteur]
-    [0, top.clone().add(V(-6, 10, 0)), 250, 205, 0.22],
-    [1.2, top.clone().add(V(-10, 0, 0)), 250, 205, 0.2],
-    [3.8, GEAR.clone().add(V(4, 6, 0)), 330, 208, 0.3],
-    [5.9, GEAR.clone().add(V(4, 6, 0)), 330, 208, 0.3],
-    [8.9, around(0).add(V(-16, 0, 0)), 190, 203, 0.34],
-    [11.4, around(0).add(V(-16, 0, 0)), 165, 203, 0.34],
-    [13.6, V(262, 218, 0), 330, 224, 0.6],
+    [0, top.clone().add(V(-8, 6, 0)), 210, 202, 0.16],
+    [1.4, top.clone().add(V(-14, -4, 0)), 200, 204, 0.12],
+    [2.4, (t) => headAt(t).add(V(4, -6, 0)), 165, 206, 0.0],
+    [4.9, (t) => headAt(t).add(V(12, -4, 0)), 185, 205, 0.02],
+    [5.9, GEAR.clone().add(V(52, 14, 0)), 300, 206, 0.1],
+    [7.3, GEAR.clone().add(V(30, 8, 0)), 330, 207, 0.2],
+    [8.2, GEAR.clone().add(V(4, 6, 0)), 330, 208, 0.3],
+    [9.7, GEAR.clone().add(V(4, 6, 0)), 330, 208, 0.3],
+    [13.1, around(0).add(V(-16, 0, 0)), 190, 203, 0.34],
+    [15.6, around(0).add(V(-16, 0, 0)), 165, 203, 0.34],
+    [17.8, V(262, 218, 0), 330, 224, 0.6],
     [99, V(262, 218, 0), 330, 224, 0.6],
   ];
   const pose = (t) => {
@@ -354,12 +358,12 @@ function lift(kit, lite = false) {
       const gone = t < T.pull ? 0 : t < T.run ? travel(t) - sGear : stop - sGear + (t - T.run < 0.6 ? (70 * (t - T.run) ** 2) / 1.2 : 70 * (t - T.run - 0.3));
       for (const node of moving.turning) node.rotation.z = (node.userData.turn * gone) / R;
     }
-    if (key) { // la pointe appuie derrière le premier maillon, par-dessous ; elle suit la rainure, puis se retire
+    { // la pointe appuie derrière le premier maillon, par-dessous ; elle suit la rainure, puis se retire
       const g = smooth((t - T.grip) / (T.again - T.grip)), i = 1 + 15 * g, k = Math.floor(i), f = i - k;
       const p = pins[k].clone().lerp(pins[k + 1], f), d = pins[k - 1].clone().lerp(pins[k], f).sub(p).normalize(), out = V(d.y, -d.x, 0);
       if (out.y > 0 || (Math.abs(out.y) < 0.2 && out.x > 0)) out.negate();
       const coming = 1 - smooth((t - T.wait) / (T.key - 0.1 - T.wait)), leaving = smooth((t - T.gear - 0.05) / (T.away - T.gear));
-      const back = d.clone().multiplyScalar(-0.93).add(V(0, 0, 0.37)).normalize();
+      const back = d.clone().multiplyScalar(-0.93).add(V(0, 0, lite ? 0.37 : -0.37)).normalize();
       key.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(back, out.clone().negate(), back.clone().cross(out.clone().negate())));
       const off = 75 * (coming + leaving) + 13 * Math.sin(Math.PI * g);
       key.position.copy(p).addScaledVector(d, -1.6).addScaledVector(out, off - 0.6);
@@ -381,9 +385,7 @@ function lift(kit, lite = false) {
     const u = smooth((t - t0) / (t1 - t0)), mix = (x, y) => x + (y - x) * u;
     const spot = (p) => (typeof p === 'function' ? p(t) : p.clone());
     let target = spot(p0).lerp(spot(p1), u);
-    if (lite && t > 8.8 && t < 11.8) target = headAt(t).lerp(target, Math.max(1 - 5 * u, 6 * u - 5, 0));
-    if (!lite && t > 1.2 && t < 3.8) target = at(s0 + (sGear - s0) * u).lerp(target, Math.max(1 - 6 * u, 6 * u - 5, 0)); // la caméra accompagne la tête
-    if (!lite && t > 5.9 && t < 8.9) target = at(sGear + (sTop - sGear) * u).lerp(target, Math.max(1 - 6 * u, 6 * u - 5, 0));
+    if (lite ? t > 8.8 && t < 11.8 : t > 9.7 && t < 13.1) target = headAt(t).lerp(target, Math.max(1 - 5 * u, 6 * u - 5, 0)); // la caméra accompagne la tête
     const dist = mix(d0, d1), az = mix(a0, a1) * RAD, h = mix(h0, h1);
     look(target.clone().add(V(Math.sin(az) * Math.cos(h) * dist, Math.sin(h) * dist, Math.cos(az) * Math.cos(h) * dist)), target);
   };

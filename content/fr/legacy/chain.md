@@ -42,7 +42,7 @@ La chaîne a un sens, le même sur tous les kits. Une fois posée, sur le dessus
 6. Arrêtez le moteur avant que la chaîne atteigne l'entrée en haut. Rabattez le dernier maillon sur le premier.
 7. Le maillon se ferme avec un clic. La chaîne forme alors une boucle fermée.
 
-::assembly chain-lift | La pose, lift vu en transparence : la chaîne descend jusqu'au pignon, le moteur la remonte, et le dernier maillon se rabat sur le premier
+::assembly chain-lift | La pose, lift vu en transparence : la clé Allen pousse la chaîne par-dessous jusqu'au pignon, le moteur la remonte, et le dernier maillon se rabat sur le premier
 
 L'ordre des étapes suit le trajet de la chaîne. Elle est poussée à la main seulement jusqu'au pignon. Une fois qu'elle y est engagée, c'est le moteur qui tire le reste et le ramène vers le haut. Le moteur s'arrête avant l'entrée du haut parce que les deux bouts doivent rester accessibles pour être reliés.
 

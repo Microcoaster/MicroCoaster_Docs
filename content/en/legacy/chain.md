@@ -42,7 +42,7 @@ The chain has a direction, the same on every kit. Once fitted, on top of the lif
 6. Stop the motor before the chain reaches the entrance at the top. Fold the last link onto the first.
 7. The link closes with a click. The chain is now a closed loop.
 
-::assembly chain-lift | Fitting the chain, with a see-through lift: the chain goes down to the gear, the motor brings it back up, and the last link folds onto the first
+::assembly chain-lift | Fitting the chain, with a see-through lift: the Allen key pushes the chain from below down to the gear, the motor brings it back up, and the last link folds onto the first
 
 The order of the steps follows from the way the chain travels. It is pushed by hand only as far as the gear. Once it is engaged there, the motor pulls the rest and brings it back towards the top. The motor stops before the entrance at the top because both ends must stay within reach to be connected.
 

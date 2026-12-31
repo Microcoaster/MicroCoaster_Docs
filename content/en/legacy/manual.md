@@ -235,9 +235,9 @@ Carry on with nine clips. If the spine keeps its coiled shape and pushes the cli
 
 The spine does not run through the brake run. Cut it with a blade at the beginning of the segment and push the end in. Cut too short, it can only be extended with a [glued joint](/legacy/tips#joining-two-lengths-of-spine).
 
-::assembly cut-spine | Hold the spine beside the segment, cut off what sticks out, then push the end into its slot
+::assembly cut-spine | Hold the spine beside the segment and cut it at the entrance. The end goes into its slot, and the other part starts again from the exit
 
-The piece you cut off starts again from the other end of the segment.
+Keep the other part: it is long and covers the whole final curve.
 
 ::scene legacy 28 sans | The spine at the exit of the brake-run segment
 
