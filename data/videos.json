@@ -64,8 +64,8 @@
  "forum-warranty": {
   "wide": true,
   "title": {
-   "en": "Open your profile, choose My warranty, enter the code",
-   "fr": "Ouvrir son profil, choisir Ma garantie, saisir le code"
+   "en": "Open your profile, choose Activate my warranty, enter the code",
+   "fr": "Ouvrir son profil, choisir Activer ma garantie, saisir le code"
   }
  }
 }

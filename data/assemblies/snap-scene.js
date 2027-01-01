@@ -1,6 +1,6 @@
 /* Les deux pièces qui cassent le plus souvent, et le geste qui les ménage (directive ::assembly, page help/troubleshooting) :
-     snap-clip    le rail est poussé de côté sur le bout d'un clip de spine, sa fente de travers : le bras plie et casse. Au support suivant,
-                  on tourne le rail jusqu'à mettre sa fente en face du bras, et il s'enfonce
+     snap-clip    on force d'un coup sur le rail, contre le bout d'un clip de spine : le bras plie et casse. Au support suivant, on appuie
+                  peu à peu, et le rail s'enfonce
      snap-link    un maillon présenté de travers force la pince du précédent, qui casse. Le maillon cassé sort, un neuf le remplace, bien droit,
                   et la chaîne continue
    Cotes en millimètres. */
@@ -64,20 +64,20 @@ function snapClip(kit) {
   white.vertexColors = true;
   set.scene.add(rail);
   const front = (x, gap) => { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (D * smooth(m) < gap) lo = m; else hi = m; } return x - W * lo; }; // où le rail se pose pour être à `gap` du bras en x
-  const T = { touch: 1.3, press: 1.6, snap: 2.6, away: 3.2, pan: 4.6, there: 6.2, turn: 6.5, turned: 7.6, push: 7.9, in: 8.9, along: 10.3, out: 11.6 }, HINGE = V(0, -2.7, CUT), G = 110;
+  const T = { touch: 1.3, press: 1.5, snap: 2.5, away: 3.1, pan: 4.4, there: 6.0, push: 6.3, in: 9.0, along: 10.6, out: 11.8 }, HINGE = V(0, -2.7, CUT), G = 110;
   const turn = (a, drop, spin) => new THREE.Matrix4().makeTranslation(drop.x, drop.y, drop.z).multiply(new THREE.Matrix4().makeTranslation(HINGE.x, HINGE.y, HINGE.z)).multiply(new THREE.Matrix4().makeRotationX(a)).multiply(new THREE.Matrix4().makeRotationZ(spin)).multiply(new THREE.Matrix4().makeTranslation(-HINGE.x, -HINGE.y, -HINGE.z));
   const pose = (time) => {
     const t = time >= T.out ? T.snap + 0.5 : time;
-    // De côté et fente de travers : le rail pousse sur le bout du bras, qui plie vers le haut et casse. Au support suivant, la fente tourne en face du bras, et le rail entre.
+    // La fente est en face du bras. On force d'un coup : le bras plie et casse avant que le rail s'ouvre. Au support suivant, on appuie peu à peu : la fente s'ouvre, et le rail entre.
     const push = clamp((t - T.press) / (T.snap - T.press)) ** 1.3, back = ramp(t, T.snap + 0.1, T.away + 0.5), to = ramp(t, T.pan, T.there), into = ramp(t, T.push, T.in), on = ramp(t, T.in, T.along);
-    const gapA = 6.5 - 3.8 * ramp(t, 0.2, T.touch) - 1.1 * push - 0.5 * ramp(t, T.snap, T.snap + 0.1) * (1 - back) + 4.6 * back;
-    const F = THREE.MathUtils.lerp(THREE.MathUtils.lerp(front(A.x, gapA), front(B.x, 5), to), front(B.x, 0) + 6, into) + 560 * on, skew = -1.15 * (1 - ramp(t, T.turn, T.turned));
+    const gapA = 6.5 - 4.5 * ramp(t, 0.2, T.touch) - 1.2 * push - 0.5 * ramp(t, T.snap, T.snap + 0.1) * (1 - back) + 4.7 * back;
+    const F = THREE.MathUtils.lerp(THREE.MathUtils.lerp(front(A.x, gapA), front(B.x, 5), to), front(B.x, 0) + 6, into) + 560 * on;
     rail.trace((x) => {
-      const d = D * smooth((x - F) / W), spread = skew ? 0 : 17 * Math.exp(-(((d - 1.15) / 0.5) ** 2));
-      return { y: Y + Math.sin(TILT) * d, z: GAUGE / 2 + Math.cos(TILT) * d, roll: SEAT + skew * smooth((x - F) / (W * 0.45)), open: SLOT + spread };
+      const d = D * smooth((x - F) / W), spread = (t > T.pan ? 20 : 4) * Math.exp(-(((d - 1.15) / 0.5) ** 2));
+      return { y: Y + Math.sin(TILT) * d, z: GAUGE / 2 + Math.cos(TILT) * d, roll: SEAT, open: SLOT + spread };
     });
-    const bend = -0.3 * push, fall = Math.max(0, t - T.snap), ground = Y - 6 - FLOOR, drop = Math.min(ground, 0.5 * G * fall * fall), slide = Math.min(1, drop / ground);
-    arm.matrix.copy(home.clone().multiply(turn(t < T.snap ? bend : -0.3 + 1.6 * slide, V(2 * slide, -drop, 11 * slide), 0.5 * slide)));
+    const bend = -0.36 * push, fall = Math.max(0, t - T.snap), ground = Y - 6 - FLOOR, drop = Math.min(ground, 0.5 * G * fall * fall), slide = Math.min(1, drop / ground);
+    arm.matrix.copy(home.clone().multiply(turn(t < T.snap ? bend : -0.36 + 1.6 * slide, V(2 * slide, -drop, 11 * slide), 0.5 * slide)));
     const wide = ramp(t, T.in + 0.2, T.along), at = V(A.x + 3, Y - 2, 5).lerp(V(B.x + 3, Y - 2, 5), to).add(V(92 * wide, -12 * wide, 0));
     look(at.clone().addScaledVector(V(1, 0.72, 0.36).lerp(V(1.15, 0.62, 1), wide).normalize(), 135 + 280 * wide), at);
   };

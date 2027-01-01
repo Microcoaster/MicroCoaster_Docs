@@ -71,9 +71,9 @@ Two parts are thin and mostly break while you clip them. If it happens to you, [
 
 ### A spine clip
 
-This is the part with two arms, at the top of each support. Its arms hold the rails. They often break while the rail is being clipped: it is pushed in from the side, its slot does not face the arm, and the arm bends instead. First turn the rail so that its slot faces the tip of the arm, then push: it goes in.
+This is the part with two arms, at the top of each support. Its arms hold the rails. They often break while the rail is being clipped: you press hard on it, the arm bends, then breaks. On a spine clip, press little by little, without jerking. If the rail resists, do not press harder: [soften it](/legacy/track#the-rails).
 
-::assembly snap-clip | The rail pushes from the side with its slot turned away, and the arm breaks. At the next support, the rail is turned, its slot faces the arm, and it goes in
+::assembly snap-clip | The rail is forced, the arm bends and breaks. At the next support, the rail is pressed little by little, and it goes in
 
 ### A chain link
 

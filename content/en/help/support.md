@@ -48,7 +48,7 @@ The warranty is activated with a code sent by email. For the codes sent on 19 No
 
 1. Find the activation code you received by email.
 2. Sign in to the forum, then click your profile, at the top right.
-3. Choose **My warranty**: the [activation page](forum:activate) opens.
+3. Choose **Activate my warranty**: the [activation page](forum:activate) opens.
 4. Enter the code and click **Activate**.
 
 ::video forum-warranty

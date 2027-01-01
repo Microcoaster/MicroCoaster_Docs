@@ -41,11 +41,11 @@ Leave the supports before and after the curve level. Lean those at the entry and
 
 **Before you press.** Lay the rail along the layout, then turn it so that its slit faces the crossties squarely. A rail left in the sun for a while is easier to work.
 
-**Pressing them in.** It takes a lot of thumb force. A hair dryer helps, without overheating. Fit one rail completely before the other.
+**Pressing them in.** It takes a lot of thumb force on the crossties, but not on [the spine clips](/help/troubleshooting#a-spine-clip), which break. A hair dryer helps, without overheating. Fit one rail completely before the other.
 
 ::assembly rail-press | The rail turns until its slit faces the ties, then it is pressed on, tie after tie
 
-**Twist rather than force.** Turn the rail so that it follows the direction of the track by itself. A rail forced sideways slides off the crossties, and a rail pushed in with its slot turned away can break [a spine clip](/help/troubleshooting#a-spine-clip).
+**Twist rather than force.** Turn the rail so that it follows the direction of the track by itself. A rail forced sideways slides off the crossties.
 
 **Trimming.** Expect to trim: in a roll or a loop one rail is shorter than the other. Keep the offcuts. The cut at the Track-Bridge is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation).
 

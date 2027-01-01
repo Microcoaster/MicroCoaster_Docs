@@ -41,11 +41,11 @@ Laissez à plat les supports avant et après la courbe. Penchez un peu ceux de l
 
 **Avant d'appuyer.** Étendez le rail le long du circuit, puis tournez-le pour que sa fente soit bien en face des traverses. Un rail laissé un moment au soleil est plus facile à travailler.
 
-**Les enfoncer.** Il faut beaucoup forcer avec les pouces. Un sèche-cheveux aide, sans surchauffer. Posez un rail en entier avant l'autre.
+**Les enfoncer.** Il faut beaucoup forcer avec les pouces sur les traverses, mais pas sur [les clips de spine](/help/troubleshooting#un-clip-de-spine), qui cassent. Un sèche-cheveux aide, sans surchauffer. Posez un rail en entier avant l'autre.
 
 ::assembly rail-press | Le rail tourne jusqu'à présenter sa fente aux traverses, puis se presse, traverse après traverse
 
-**Tourner plutôt que forcer.** Tournez le rail pour qu'il suive de lui-même la direction de la voie. Un rail forcé sur le côté glisse hors des traverses, et un rail poussé sans que sa fente soit en face peut casser [un clip de spine](/help/troubleshooting#un-clip-de-spine).
+**Tourner plutôt que forcer.** Tournez le rail pour qu'il suive de lui-même la direction de la voie. Un rail forcé sur le côté glisse hors des traverses.
 
 **Recouper.** Attendez-vous à recouper : dans un tonneau ou un looping, un rail est plus court que l'autre. Gardez les chutes. La coupe au Track-Bridge est animée dans [le manuel du Legacy Kit](/legacy/manual#12-installer-les-rails).
 

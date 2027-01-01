@@ -48,7 +48,7 @@ La garantie s'active avec un code envoyé par e-mail. Pour les codes envoyés le
 
 1. Retrouvez le code d'activation reçu par e-mail.
 2. Connectez-vous au forum, puis cliquez sur votre profil, en haut à droite.
-3. Choisissez **Ma garantie** : la [page d'activation](forum:activate) s'ouvre.
+3. Choisissez **Activer ma garantie** : la [page d'activation](forum:activate) s'ouvre.
 4. Saisissez le code et cliquez sur **Activer**.
 
 ::video forum-warranty
