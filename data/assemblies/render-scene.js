@@ -296,7 +296,7 @@ const get = (id) => {
 /** Une pièce de visserie ou un profilé, hors du modèle. */
 const shapeOf = (shape, material) => { const o = SHAPES[shape.kind](shape); o.traverse((n) => { if (n.isMesh) { n.material = material; n.castShadow = true; } }); return o; };
 const sizeOf = (id) => (OWN[id] ? [1680, 1050] : data.assemblies[id].size);
-window.info = (id) => ({ total: get(id).total, done: get(id).done, size: sizeOf(id), fps: get(id).fps, more: get(id).info });
+window.info = (id) => ({ total: get(id).total, done: get(id).done, size: sizeOf(id), fps: get(id).fps, loop: !!get(id).loop, more: get(id).info });
 const sum = document.createElement('canvas'); // plusieurs instants dans une même image : le flou du mouvement
 /** Dessine l'image de l'instant `t` (secondes) ; `t` < 0 : l'assemblage terminé. `view` : [azimut, hauteur, recul], pour le contrôle. */
 window.frame = (id, t, width, view = null) => {

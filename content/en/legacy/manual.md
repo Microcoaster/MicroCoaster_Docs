@@ -335,7 +335,7 @@ This catwalk is an expansion sold separately, the [Catwalk for Lift-Hill](part:l
 
 The catwalk has five sections, each with its own fence, glued as in chapter 11. Glue each fence to its section before you fit the section to the lift.
 
-::assembly glue-lift | One drop in each slot, section after section. Cross: slot to leave empty, with no glue
+::assembly glue-lift | One drop per slot, section after section, then the two straight sections join. Cross: slot to leave empty, with no glue
 
 Three slots get no glue: the first one, at the bottom, of the foot section and of the two straight sections. At the top of the section below, the last post of the fence sticks out. It drops into the empty slot of the straight section when the two meet. At the foot of the lift, the slot stays empty.
 

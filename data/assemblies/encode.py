@@ -22,9 +22,9 @@ for im in frames:  # les temps d'arrêt
         kept.append(im)
         durations.append(step)
 # Le fondu de fermeture : cinq images, deux fois plus longues.
-n = 5
+n = 5 if fade else 0  # sans durée : la boucle se referme d'elle-même
 kept += [Image.blend(frames[-1], frames[0], (i + 1) / (n + 1)) for i in range(n)]
-durations += [round(1000 * fade / n)] * n
+durations += [round(1000 * fade / max(n, 1))] * n
 # Une image clé toutes les quatre images au plus : sans cela, les pièces en mouvement laissent une traînée sur le fond
 # et les fondus se pavent de petits carrés.
 target = os.path.join(out, f'{name}.webp')

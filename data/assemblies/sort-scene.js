@@ -19,19 +19,19 @@ const apart = (a, b) => { // la plus courte distance entre deux tubes couchés, 
 function sort(kit) {
   const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 360 }), { scene, camera, look } = set, tools = rig(kit, set), roll = dice(11);
   const black = new THREE.Color(kit.INK.fresh), grey = new THREE.Color(kit.INK.built), tubes = [], letters = [];
-  let x = 22;
+  let x = -126;
   SIZES.forEach(([letter, long, model], g) => {
     const from = x;
-    for (let i = 0; i < EACH; i++) { tubes.push({ letter, long, g, to: V(x + R, R, 78 - long / 2), ink: set.paint.built.clone(), sy: long / model }); x += 2 * R + 1.4; }
+    for (let i = 0; i < EACH; i++) { tubes.push({ letter, long, g, to: V(x + R, R, 176 - long / 2), ink: set.paint.built.clone(), sy: long / model }); x += 2 * R + 1.4; }
     letters.push({ letter, x: (from + x - 1.4) / 2 });
     x += 13;
   });
-  // En vrac, à gauche : les plus longs d'abord, chacun à un endroit libre.
+  // En vrac, au fond : les plus longs d'abord, chacun à un endroit libre.
   const laid = [];
   for (const q of [...tubes].reverse()) {
     for (let n = 0; n < 20000; n++) {
-      const turn = roll() * Math.PI, h = q.long / 2, c = Math.cos(turn), s = Math.sin(turn), p = { x: -150 + (roll() - 0.5) * 290, z: (roll() - 0.5) * 210, c, s, h };
-      if (Math.abs(p.x + 150) + Math.abs(c * h) > 143 || Math.abs(p.z) + Math.abs(s * h) > 100 || laid.some((o) => apart(o, p) < 2 * R + 6)) continue;
+      const turn = roll() * Math.PI, h = q.long / 2, c = Math.cos(turn), s = Math.sin(turn), p = { x: (roll() - 0.5) * 330, z: -112 + (roll() - 0.5) * 190, c, s, h };
+      if (Math.abs(p.x) + Math.abs(c * h) > 168 || Math.abs(p.z + 112) + Math.abs(s * h) > 96 || laid.some((o) => apart(o, p) < 2 * R + 6)) continue;
       laid.push(p);
       q.from = p;
       break;
@@ -60,7 +60,7 @@ function sort(kit) {
     l.m = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false });
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), l.m);
     plane.rotation.x = -Math.PI / 2;
-    plane.position.set(l.x, 0.3, 95);
+    plane.position.set(l.x, 0.3, 193);
     scene.add(plane);
     l.from = Math.max(...tubes.filter((q) => q.g === g).map((q) => q.at)) + MOVE - 0.1;
   });
@@ -75,8 +75,8 @@ function sort(kit) {
       q.ink.color.copy(grey).lerp(black, Math.max(done, ramp(t, q.at - 0.2, q.at) - ramp(t, q.at + MOVE + 0.25, q.at + MOVE + 0.75)));
     }
     for (const l of letters) l.m.opacity = ramp(t, l.from, l.from + 0.4);
-    const near = ramp(t, DONE - 1.1, DONE + 0.9), at = V(-14, 0, -14).lerp(V(136, 0, -2), near);
-    look(at.clone().addScaledVector(V(0.12 * (1 - near), 0.8, 1).normalize(), 1490 - 520 * near), at);
+    const near = ramp(t, DONE - 1.1, DONE + 0.9), at = V(0, 0, -6).lerp(V(-4, 0, 100), near);
+    look(at.clone().addScaledVector(V(0.12 * (1 - near), 0.8, 1).normalize(), 1400 - 420 * near), at);
   };
   return { scene, camera, pose, total: DONE + 2.8, done: DONE + 0.9, blur: 8, fps: 20 };
 }

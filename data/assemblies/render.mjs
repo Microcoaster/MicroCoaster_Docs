@@ -87,7 +87,7 @@ try {
       const n = Math.round(info.total * fps);
       for (let i = 0; i < n; i++) await save(path.join(tmp, `f${String(i).padStart(4, '0')}.png`), id, i / fps, WIDTH * OVER);
       await save(path.join(tmp, 'still.png'), id, -1, 1680 * OVER);
-      const r = spawnSync('python', ['-I', '-X', 'utf8', path.join(here, 'encode.py'), tmp, outDir, id, String(fps), String(WIDTH), String(FADE)], { stdio: 'inherit' });
+      const r = spawnSync('python', ['-I', '-X', 'utf8', path.join(here, 'encode.py'), tmp, outDir, id, String(fps), String(WIDTH), String(info.loop ? 0 : FADE)], { stdio: 'inherit' });
       if (r.status) throw new Error(`encodage de ${id} : ${r.status}`);
       if (process.env.ASSEMBLY_KEEP) console.log(tmp); else fs.rmSync(tmp, { recursive: true, force: true });
     }

@@ -103,21 +103,20 @@ const plastic = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.
 function links(kit) {
   const { scene, camera, look } = studio(kit, { reach: 40, floor: -2 });
   const fresh = new THREE.Color(kit.INK.fresh), built = new THREE.Color(kit.INK.built);
-  const COUNT = 6; // le crochet, quatre plats, et le crochet qui recommence le motif
-  const LEAD = 0.7, STEP = 1.05, MOVE = 0.95, HOLD = 1.7;
+  // La chaîne vient du bord du cadre. Cinq maillons s'ajoutent, un motif entier, et l'œil avance d'autant : la dernière image
+  // est la première, la boucle n'a pas de raccord.
+  const BACK = 20, COUNT = BACK + 6, STEP = 1.15, MOVE = 1.0, hook = (i) => (i - BACK) % 5 === 0;
   const items = Array.from({ length: COUNT }, (_, i) => {
     const material = plastic(kit.INK.built);
     const group = new THREE.Group();
-    for (const g of body(i % 5 === 0)) group.add(new THREE.Mesh(g, material));
+    for (const g of body(hook(i))) group.add(new THREE.Mesh(g, material));
     const jaw = new THREE.Mesh(clip(), material);
     group.add(jaw);
     group.traverse((n) => { n.castShadow = true; });
     scene.add(group);
-    return { group, jaw, material, flex: 0, t0: LEAD + (i - 1) * STEP };
+    return { group, jaw, material, flex: 0, t0: (i - BACK - 1) * STEP };
   });
-  const done = LEAD + (COUNT - 2) * STEP + MOVE;
-  const total = done + HOLD;
-  const mid = PITCH * (COUNT - 1) * 0.5 + 2;
+  const total = 5 * STEP;
   const pose = (t) => {
     const flex = Array(COUNT).fill(0);
     items.forEach((item, i) => {
@@ -125,12 +124,11 @@ function links(kit) {
       // Il arrive par le dessus, un peu penché, se présente dans l'ouverture de la pince, puis s'enfonce d'un coup sec.
       const near = smooth(u / 0.62), push = ease((u - 0.74) / 0.12);
       const y = 26 * (1 - near) + 2.05 * (1 - push);
-      item.group.visible = !i || t > item.t0;
-      item.group.position.set(PITCH * i + 4 * (1 - near), i ? y : 0, 0);
+      item.group.visible = t > item.t0;
+      item.group.position.set(PITCH * (i - BACK) + 4 * (1 - near), i ? y : 0, 0);
       item.group.rotation.z = i ? 0.42 * (1 - near) + 0.16 * (1 - push) : 0;
       if (i) flex[i - 1] = 0.17 * Math.max(0, 1 - Math.abs((y - 1.05) / 0.95)) * (u < 1 ? 1 : 0);
-      const end = smooth((t - done) / 0.3);
-      const ink = i ? Math.max(end, Math.min(smooth((t - item.t0 + 0.2) / 0.2), 1 - smooth((t - item.t0 - MOVE - 0.05) / 0.2))) : end;
+      const ink = 1 - smooth((t - item.t0 - MOVE - 0.1) / 0.5);
       item.material.color.copy(built).lerp(fresh, ink);
     });
     items.forEach((item, i) => {
@@ -139,11 +137,10 @@ function links(kit) {
       item.jaw.geometry = clip(flex[i]);
       item.flex = flex[i];
     });
-    const a = 0.5 + 0.1 * (t / total);
-    const target = V(mid, 1.6, 0);
+    const a = 0.5, target = V(PITCH * (t / STEP) - 5, 3.2, 0);
     look(target.clone().add(V(Math.sin(a) * 60, 36, Math.cos(a) * 60)), target);
   };
-  return { scene, camera, pose, total, done, blur: 20, fps: 20 };
+  return { scene, camera, pose, total, done: total, blur: 20, fps: 20, loop: true };
 }
 
 /* ---------- Seconde boucle : la pose dans le lift ---------- */

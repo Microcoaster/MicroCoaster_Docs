@@ -1,6 +1,6 @@
 /* La boucle des garde-corps de la passerelle du lift (directive ::assembly) :
-     glue-lift   cinq sections écartées : une goutte par logement, le garde-corps descend ; puis les sections s'emboîtent, et
-                 le dernier poteau de chacune entre dans le premier logement de la section du dessus, resté sans colle
+     glue-lift   cinq sections posées sur la table : une goutte par logement, le garde-corps descend ; puis les deux
+                 sections droites s'emboîtent : le dernier poteau de l'une entre dans le premier logement de l'autre, sans colle
    Les tabliers viennent du modèle, à leur place sur le lift (data/scenes/legacy.json). Le rebord, ses encoches et les
    garde-corps sont dessinés ici d'après la planche du manuel : dans le modèle, les poteaux n'arrivent pas en face des croix.
    Repère : x et y dans le plan de la pente, z < 0 le bord extérieur. Cotes en millimètres. */
@@ -97,7 +97,7 @@ export function catwalk(kit, set, world) {
 }
 
 function lift(kit) {
-  const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 330 }), world = new THREE.Group();
+  const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 460 }), world = new THREE.Group();
   set.scene.add(world);
   const built = set.paint.built.color, fresh = set.paint.fresh.color, sections = catwalk(kit, set, world);
   const wet = drop(), ball = new THREE.SphereGeometry(1, 24, 18);
@@ -105,6 +105,20 @@ function lift(kit) {
   const falling = new THREE.Mesh(ball, wet), bottle = glueBottle(THREE), tilt = V(0.4, 1, -0.3).normalize();
   world.add(falling, bottle);
   { const z = V(0, 0, -1).addScaledVector(tilt, tilt.z).normalize(); bottle.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(tilt.clone().cross(z), tilt, z)); }
+  // Chaque section, à plat sur la table : on la redresse de son angle moyen. Les deux droites devant, les trois cintrées derrière.
+  const UPZ = V(0, 0, 1), ROW = [[20, 84], [0, 0], [34, 0], [56, 84], [56, 84]], edges = { 0: 0, 84: 0 }; // l'écart avec la précédente, le rang
+  sections.forEach((s, k) => {
+    s.angle = -(s.spec.a[0] + s.spec.a[1]) / 2;
+    s.rail.visible = false;
+    const box = new THREE.Box3(), turn = new THREE.Matrix4().makeRotationZ(s.angle);
+    for (const m of s.group.children) if (m.isMesh && !s.beads.includes(m)) box.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position.clone().applyMatrix4(turn)));
+    const [gap, row] = ROW[k];
+    edges[row] += gap;
+    s.home = V(edges[row] - box.min.x, -box.min.y, row);
+    edges[row] += box.max.x - box.min.x;
+    s.group.rotation.z = s.angle;
+  });
+  const MID = edges[0] / 2;
   const crosses = sections.map((s) => {
     if (!s.cross) return null;
     const ink = new THREE.MeshBasicMaterial({ color: 0xe0262b, transparent: true, depthTest: false }), g = new THREE.Group();
@@ -116,18 +130,20 @@ function lift(kit) {
   // Le calendrier : section par section, les premières gouttes lentement.
   const drops = [], T = { rail: [] };
   { let t = 2.7; sections.forEach((s, k) => { s.own.forEach((p, i) => { drops.push({ k, i, t }); t += k === 0 ? 0.9 : k === 1 && i < 2 ? 0.5 : k < 3 ? 0.13 : 0.17; }); T.rail.push(t - (k ? 0.1 : 0.4)); t += k === 0 ? 1.7 : k === 4 ? 0 : 0.75; }); T.away = t; }
-  T.dock = [T.rail[4] + 6.2, T.rail[4] + 4.3, T.rail[4] + 2.7, T.rail[4] + 2.1]; // le pied en dernier
-  T.close = T.dock[0] + 1.5; T.wide = T.close + 2.1; T.end = T.wide + 1.7;
-  const along = V(Math.cos(slope), Math.sin(slope), 0), GAP = 24, HOVER = 3.4;
-  const shift = (k, t) => { // chaque section attend plus bas que la suivante, un peu soulevée ; elle monte, puis descend dans la case
-    const o = V();
-    for (let j = k; j < 4; j++) { const u = (t - T.dock[j]) / 1.4, go = 1 - smooth(u / 0.62), drop = 1 - smooth((u - 0.6) / 0.4); o.addScaledVector(j === 3 ? V(1, 0.1, 0) : along, -GAP * go); o.y += (HAND - 1) * drop * smooth((u + 0.3) / 0.3); }
-    return o;
+  T.dock = T.rail[4] + 3.4; T.close = T.dock + 1.5; T.wide = T.close + 2.1; T.end = T.wide + 1.7;
+  const along = V(Math.cos(slope), Math.sin(slope), 0), HOVER = 3.4;
+  // La première section droite se lève, avance, puis descend : son dernier poteau entre dans la case de la suivante.
+  const SLIDE = sections[2].home.clone().sub(sections[1].home);
+  const place = (k, t) => {
+    const at = sections[k].home.clone();
+    if (k === 1) { const u = (t - T.dock) / 1.5, drop = 1 - smooth((u - 0.62) / 0.38), o = V(0, (HAND - 1) * drop * smooth((u + 0.35) / 0.35), 0).applyAxisAngle(UPZ, sections[1].angle); at.addScaledVector(SLIDE, smooth(u / 0.62)).add(o); }
+    return at;
   };
-  const spot = (d, t) => sections[d.k].own[d.i].clone().add(shift(d.k, t));
+  const real = (k, p, t) => p.clone().applyAxisAngle(UPZ, sections[k].angle).add(place(k, t));
+  const spot = (d, t) => real(d.k, sections[d.k].own[d.i], t);
     const pose = (t) => {
     sections.forEach((s, k) => {
-      s.group.position.copy(shift(k, t));
+      s.group.position.copy(place(k, t));
       const a = T.rail[k], down = 1 - ramp(t, a, a + 1.1), press = 1 - ramp(t, a + 1.0, a + 1.5);
       s.rail.visible = t > a - 0.3;
       s.rail.position.y = 24 * down + 5 * press;
@@ -141,28 +157,28 @@ function lift(kit) {
     const travel = t < drops[0].t ? 0 : n === d ? 0 : ramp(t, d.t + Math.min(0.3, (n.t - d.t) * 0.35), n.t - Math.min(0.06, (n.t - d.t) * 0.2));
     const nib = from.clone().lerp(to, travel), hop = d.k !== n.k ? Math.sin(Math.PI * travel) * 34 : 0, off = 1 - ramp(t, 1.7, 2.45) + ramp(t, drops[drops.length - 1].t + 0.35, drops[drops.length - 1].t + 1.2);
     bottle.visible = off < 1;
-    bottle.position.set(nib.x, nib.y + HOVER + hop, Z - hop * 0.8).addScaledVector(tilt, 120 * off);
+    bottle.position.set(nib.x, nib.y + HOVER + hop, nib.z + Z - hop * 0.8).addScaledVector(tilt, 120 * off);
     falling.visible = false;
     drops.forEach((q) => {
       const s = sections[q.k], b = s.beads[q.i], p = s.own[q.i], f = t - q.t, down = 1 - ramp(t, T.rail[q.k] + 1.0, T.rail[q.k] + 1.5), grow = 0.55 + 0.45 * ramp(f, 0.08, 0.26);
       b.visible = f > 0.08 && down > 0.02;
       b.scale.set(0.8 * grow, 0.66 * grow * (0.3 + 0.7 * down), 0.8 * grow);
       b.position.set(p.x, p.y - 0.45, Z);
-      if (f > -0.1 && f <= 0.08) { const swell = ramp(f, -0.1, 0), fall = clamp(f / 0.08) ** 2; falling.visible = true; falling.scale.setScalar(0.62 * swell + 0.01); falling.position.set(nib.x, nib.y + HOVER - 0.5 - (HOVER - 0.6) * fall, Z); }
+      if (f > -0.1 && f <= 0.08) { const swell = ramp(f, -0.1, 0), fall = clamp(f / 0.08) ** 2; falling.visible = true; falling.scale.setScalar(0.62 * swell + 0.01); falling.position.set(nib.x, nib.y + HOVER - 0.5 - (HOVER - 0.6) * fall, nib.z + Z); }
     });
     crosses.forEach((c, k) => {
       if (!c) return;
-      const start = k ? T.rail[k - 1] + 1.6 : 1.1, filled = k ? T.dock[k - 1] + 1.0 : T.wide - 0.2, on = ramp(t, start, start + 0.35) - ramp(t, filled, filled + 0.35);
+      const start = k ? T.rail[k - 1] + 1.6 : 1.1, filled = k === 2 ? T.dock + 1.1 : T.wide - 0.2, on = ramp(t, start, start + 0.35) - ramp(t, filled, filled + 0.35);
       c.g.visible = on > 0.01; c.ink.opacity = on; c.g.scale.setScalar(0.6 + 0.4 * on);
-      c.g.position.copy(sections[k].cross).add(shift(k, t)).add(V(0, 0.8, -29.5));
+      c.g.position.copy(real(k, sections[k].cross, t)).add(V(0, 0.8, -29.5));
       c.g.quaternion.copy(set.camera.quaternion);
     });
     // La caméra : l'ensemble, le pied de près, la remontée avec le flacon, puis les emboîtements.
-    const out = V(-0.32, 0.5, -1), wide = { p: V(228, 158, -20), d: V(-0.22, 0.2, -1), far: 1680 }, whole = { p: V(270, 195, -20), d: V(-0.22, 0.2, -1), far: 1380 };
-    const near = (k, s, far, dir = out) => ({ p: sections[k].curve(s, 12).add(shift(k, t)).setZ(-26), d: dir, far });
-    const foot = near(0, 26, 285), climb = { p: nib.clone().setZ(-26), d: out, far: 420 };
-    const join = (k, far) => near(k + 1, 2, far);
-    const stops = [[0, wide], [0.4, wide], [1.9, foot], [T.rail[0] + 1.6, foot], [drops.find((q) => q.k === 1).t, near(1, 18, 300)], [drops.find((q) => q.k === 1 && q.i === 2).t, near(1, 24, 300)], [drops.find((q) => q.k === 1 && q.i === 6).t, climb], [drops[drops.length - 1].t, climb], [T.rail[4] + 1.6, wide], [T.dock[2] + 0.6, wide], [T.dock[1] - 0.1, join(1, 300)], [T.dock[1] + 1.5, join(1, 270)], [T.dock[0] + 0.1, join(0, 300)], [T.close, join(0, 260)], [T.close + 0.5, join(0, 260)], [T.wide, whole], [99, whole]];
+    const out = V(-0.32, 0.5, -1), wide = { p: V(MID, 4, 26), d: V(-0.3, 0.7, -1), far: 1120 };
+    const near = (k, s, far, dir = out) => ({ p: real(k, sections[k].curve(s, 12), t).add(V(0, 0, -26)), d: dir, far });
+    const foot = near(0, 26, 285), climb = { p: nib.clone().add(V(0, 0, -26)), d: out, far: 420 };
+    const join = (far) => near(2, 2, far);
+    const stops = [[0, wide], [0.4, wide], [1.9, foot], [T.rail[0] + 1.6, foot], [drops.find((q) => q.k === 1).t, near(1, 18, 300)], [drops.find((q) => q.k === 1 && q.i === 2).t, near(1, 24, 300)], [drops.find((q) => q.k === 1 && q.i === 6).t, climb], [drops[drops.length - 1].t, climb], [T.rail[4] + 1.9, wide], [T.rail[4] + 2.5, wide], [T.dock - 0.1, join(330)], [T.dock + 0.9, join(300)], [T.close + 0.6, join(280)], [T.wide, wide], [99, wide]];
     let i = 0;
     while (stops[i + 1][0] <= t) i++;
     const [t0, a] = stops[i], [t1, b] = stops[i + 1], u = ramp(t, t0, t1), p = a.p.clone().lerp(b.p, u);

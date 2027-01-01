@@ -8,13 +8,13 @@ import { stage } from './cut-scene.js';
 import { V, HEAD, BOLT, clamp, smooth, ramp, rig, frame, reader, open } from './rig.js';
 import { driver } from './train-scene.js';
 
-const JA = 7.5, A = 45.8, COUNT = 13, R = 230, HIGH = 1.4 + 59 + JA; // la hauteur des boulons : un Support-C debout dans une plateforme
-const ANGLES = [0, 20, 38, 20, 0].map((a) => (a * Math.PI) / 180), G = 9810, SLOW = 0.16;
+const JA = 7.5, A = 45.8, MORE = 8, COUNT = 13 + 2 * MORE, R = 230, HIGH = 1.4 + 59 + JA; // la hauteur des boulons : un Support-C debout dans une plateforme
+const ANGLES = [0, 20, 38, 20, 0].map((a) => (a * Math.PI) / 180), G = 9810, SLOW = 0.24;
 
 function tilt(kit) {
-  const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 420 }), { scene, camera, look, paint } = set, tools = rig(kit, set), eye = kit.eye;
+  const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 700 }), { scene, camera, look, paint } = set, tools = rig(kit, set), eye = kit.eye;
   const FULL = COUNT * A, flat = [];
-  { let h = 0; const P = V(); for (let s = 0; s <= FULL + 8; s++) { const k = smooth((s - 60) / 150) * smooth((FULL - 60 - s) / 150); flat.push({ P: P.clone(), k, s, t: V(Math.cos(h), 0, -Math.sin(h)), in: V(-Math.sin(h), 0, -Math.cos(h)) }); h += k / R; P.add(V(Math.cos(h), 0, -Math.sin(h))); } }
+  { let h = 0; const P = V(); for (let s = 0; s <= FULL + 8; s++) { const k = smooth((s - 60 - MORE * A) / 150) * smooth((FULL - 60 - MORE * A - s) / 150); flat.push({ P: P.clone(), k, s, t: V(Math.cos(h), 0, -Math.sin(h)), in: V(-Math.sin(h), 0, -Math.cos(h)) }); h += k / R; P.add(V(Math.cos(h), 0, -Math.sin(h))); } }
   const mid = flat[Math.round(FULL / 2)].P.clone();
   for (const q of flat) q.P.sub(mid);
   // Les plateformes, bout à bout : chaque corde fait 45,8 mm, décalée pour que son trou tombe sous la voie.
@@ -33,13 +33,15 @@ function tilt(kit) {
   const joint = (m) => { const p = tools.piece('joint-a', m, paint.built.clone()), own = []; p.traverse((n) => { if (n.isMesh) { if (n.material === paint.metal) n.visible = false; else own.push(n.material); } }); own.forEach((x) => eye.carve(x, eye.pocketA)); const lining = paint.built.clone(), ring = eye.pocket(eye.pocketA); lining.side = THREE.DoubleSide; ring.traverse((n) => { if (n.isMesh) { n.material = lining; n.castShadow = true; } }); p.children[0].add(ring); return p; };
   const metal = (o) => { const g = new THREE.Group(); o.traverse((n) => { if (n.isMesh) { n.material = paint.metal; n.castShadow = true; } }); g.add(o); g.matrixAutoUpdate = false; scene.add(g); return g; };
   const heads = [0, 3, 6, 9, 12].map((i, k) => {
-    const { h, s } = holes[i], q = flat[s], top = h.clone().setY(HIGH), t = q.t, low = top.clone().add(V(0, -JA, 0));
+    const { h, s } = holes[i + MORE], q = flat[s], top = h.clone().setY(HIGH), t = q.t, low = top.clone().add(V(0, -JA, 0));
     tools.base(h.clone().setY(9.9));
     tools.tube(h.clone().setY(1.4), low, paint.built, 'c');
     joint(frame(low, V(0, 1, 0), t.clone().negate()));
     metal(eye.nut()).matrix.copy(frame(top.clone().addScaledVector(t, -eye.pocketA.floor - 2.4), t.clone().negate(), V(0, 1, 0)));
     return { s, top, t, in: q.in, want: ANGLES[k], up: joint(new THREE.Matrix4()), hub: tools.piece('hub-b', new THREE.Matrix4()), clip: tools.piece('tie-mount', new THREE.Matrix4()), bolt: metal(eye.bolt()) };
   });
+  // De part et d'autre, la voie continue tout droit sur ses supports, jusqu'au bord du cadre.
+  for (const i of [-6, -3, 15, 18]) { const { h, s } = holes[i + MORE], q = flat[s]; tools.support({ P: q.P.clone().setY(HIGH + BOLT), t: q.t, n: V(0, 1, 0), k: 0 }, h.clone().setY(9.9)); }
   const length = FULL, road = { read: null, line: null }, angle = [0, 0, 0, 0, 0];
   const lay = () => {
     const list = flat.slice(0, length + 1).map((q) => {
@@ -95,7 +97,7 @@ function tilt(kit) {
     const at = a.top.clone().lerp(b.top, u), T = a.t.clone().lerp(b.t, u).normalize(), O = V(T.z, 0, -T.x), wide = ramp(t, END - 0.5, END + 0.5);
     const side = O.dot(heads[2].in) > 0 ? O.negate() : O, near = T.clone().addScaledVector(side, 0.62).add(V(0, 0.3, 0)).normalize();
     const all = T.clone().addScaledVector(side, 0.2).add(V(0, 0.4, 0)).normalize(), c = at.add(V(0, 6, 0)).lerp(V(0, 52, 0).addScaledVector(heads[2].in, 45), wide), d = near.lerp(all, wide).normalize();
-    c.addScaledVector(V(-d.z, 0, d.x).normalize(), 28 * wide).add(V(0, -12 * wide, 0));
+    c.addScaledVector(V(-d.z, 0, d.x).normalize(), -62 * wide).add(V(0, -12 * wide, 0));
     look(c.clone().addScaledVector(d, 640 + 840 * wide), c);
   };
   const train = tools.train();

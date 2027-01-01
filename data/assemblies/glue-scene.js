@@ -118,7 +118,7 @@ function glue(kit, spec) {
       cross.scale.setScalar(0.6 + 0.4 * on);
     }
     // La caméra : l'ensemble, le bec de près, puis elle recule avec les gouttes et pour le garde-corps.
-    const wide = { p: V(mid, 12, -22), far: 740 * (span / 180), d: V(-0.42, 0.72, -1) };
+    const wide = { p: V(mid, 12, -22), far: 560 * (span / 180), d: V(-0.42, 0.72, -1) };
     const near = { p: V(x + 5, 15, -26), far: 235, d: out.clone().setX(-0.45) };
     const run = { p: V(x + 2, 17, -26), far: 330, d: out.clone().setX(-0.25) };
     const land = { p: V(spec.x[0] + 42, 17, -26), far: 400, d: out.clone().setX(-0.5) };
