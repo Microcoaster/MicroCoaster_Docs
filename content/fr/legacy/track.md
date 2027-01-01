@@ -45,7 +45,7 @@ Laissez à plat les supports avant et après la courbe. Penchez un peu ceux de l
 
 ::assembly rail-press | Le rail tourne jusqu'à présenter sa fente aux traverses, puis se presse, traverse après traverse
 
-**Tourner plutôt que forcer.** Tournez le rail pour qu'il suive de lui-même la direction de la voie. Un rail forcé sur le côté glisse hors des traverses, et un rail poussé par le dessus peut casser [un clip de spine](/help/troubleshooting#un-clip-de-spine).
+**Tourner plutôt que forcer.** Tournez le rail pour qu'il suive de lui-même la direction de la voie. Un rail forcé sur le côté glisse hors des traverses, et un rail poussé sans que sa fente soit en face peut casser [un clip de spine](/help/troubleshooting#un-clip-de-spine).
 
 **Recouper.** Attendez-vous à recouper : dans un tonneau ou un looping, un rail est plus court que l'autre. Gardez les chutes. La coupe au Track-Bridge est animée dans [le manuel du Legacy Kit](/legacy/manual#12-installer-les-rails).
 

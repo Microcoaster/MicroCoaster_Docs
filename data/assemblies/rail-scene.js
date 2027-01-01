@@ -11,11 +11,12 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (u) => Math.min(1, Math.max(0, u));
 const smooth = (u) => { const x = clamp(u); return x * x * x * (x * (x * 6 - 15) + 10); };
 
-const R = 1.7, BORE = 1.05, SLOT = 38, PITCH = 9.4, COUNT = 9, HALF = 45, GAUGE = 9, TILT = Math.atan2(3.3646, 12.557), ARC = 26;
+export const TILT = Math.atan2(3.3646, 12.557), SLOT = 38;
+const R = 1.7, BORE = 1.05, PITCH = 9.4, COUNT = 9, HALF = 45, GAUGE = 9, ARC = 26;
 
 /** Un rail fendu le long de X, redessiné à chaque image. `at(x)` : { y, z, roll, open }, `roll` l'angle de la fente, `open` son demi-angle. */
-function slotted(material) {
-  const N = 150, K = 2 * ARC + 2, mesh = new THREE.Mesh(new THREE.BufferGeometry(), material), P = new Float32Array((N + 1) * K * 3), index = [];
+export function slotted(material, from = -HALF, to = HALF, N = 150) {
+  const K = 2 * ARC + 2, mesh = new THREE.Mesh(new THREE.BufferGeometry(), material), P = new Float32Array((N + 1) * K * 3), index = [];
   for (let i = 0; i < N; i++) for (let k = 0; k < K; k++) { const a = i * K + k, b = i * K + ((k + 1) % K); index.push(a, a + K, b, b, a + K, b + K); }
   for (const i of [0, N]) for (let k = 0; k < ARC; k++) { const a = i * K + k, b = a + 1, c = i * K + K - 1 - k, d = c - 1; index.push(...(i ? [a, c, b, b, c, d] : [a, b, c, b, d, c])); }
   mesh.geometry.setAttribute('position', new THREE.BufferAttribute(P, 3));
@@ -24,7 +25,7 @@ function slotted(material) {
   mesh.frustumCulled = false;
   mesh.trace = (at) => {
     for (let i = 0; i <= N; i++) {
-      const x = -HALF + (2 * HALF * i) / N, q = at(x), open = (q.open * Math.PI) / 180;
+      const x = from + ((to - from) * i) / N, q = at(x), open = (q.open * Math.PI) / 180;
       for (let k = 0; k < K; k++) {
         const outer = k <= ARC, u = (outer ? k : K - 1 - k) / ARC, a = q.roll + open + u * (2 * Math.PI - 2 * open), r = outer ? R : BORE;
         P.set([x, q.y + r * Math.sin(a), q.z + r * Math.cos(a)], (i * K + k) * 3);
