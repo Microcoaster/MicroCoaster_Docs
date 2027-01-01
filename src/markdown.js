@@ -555,20 +555,28 @@ function directive(name, args, labels) {
     return figures.sheet(args.trim(), labels.lang) ? partList(labels, figures.extra(args.trim(), cat)) : '';
   }
   if (name === 'figure') {
-    // `::figure fig-camelback` : les pièces et les supports d'une figure, repliés sous son animation (src/figures.js).
-    const id = args.trim(), sheet = figures.sheet(id, labels.lang);
+    // `::figure fig-camelback parts` : une partie de la fiche d'une figure, lue dans data/figures.json (src/figures.js) : brief (ses
+    // mesures), parts (ses pièces), tools (ses outils), supports (la place de chacun) ou steps (le montage). Sans rien : base et supports.
+    const [id, part] = args.trim().split(/\s+/), sheet = figures.sheet(id, labels.lang);
     if (!sheet) return '';
-    const say = (x) => esc(typo(labels.lang, x));
-    const table = sheet.rows.length
-      ? `<div class="table-wrap"><table class="${stackClass(sheet.heads)}"><thead><tr>${sheet.heads.map((h) => `<th scope="col">${say(h)}</th>`).join('')}</tr></thead><tbody>${sheet.rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ` data-label="${say(sheet.heads[i])}"` : ''}>${say(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-      : '';
-    return `<details class="pfold pfigure"><summary>${say(sheet.title)}</summary>${sheet.kit ? '' : partList(labels, figures.parts(id))}<div class="pfigure-text">${sheet.notes.map((n) => `<p>${say(n)}</p>`).join('')}</div>${table}</details>`;
+    const say = (x) => esc(typo(labels.lang, x)), rich = (x) => say(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    const grid = (heads, rows, cls) => `<div class="table-wrap"><table class="${cls}"><thead><tr>${heads.map((h) => `<th scope="col">${say(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ` data-label="${say(heads[i])}"` : ''}>${say(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (part === 'parts') return partList(labels, figures.parts(id));
+    if (part === 'tools') return `<ul class="plist">${figures.tools(labels.lang).map(([pic, label]) => `<li><span class="plist-plain">${pic ? `<span class="pthumb"><img src="/img/parts/${pic}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : ''}<span>${say(label)}</span></span></li>`).join('')}</ul>`;
+    if (part === 'brief') return `<div class="table-wrap"><table><tbody>${figures.brief(id, labels.lang).map(([k, v]) => `<tr><th scope="row">${say(k)}</th><td>${say(v)}</td></tr>`).join('')}</tbody></table></div>`;
+    if (part === 'steps') {
+      const steps = figures.guide(id, labels.lang) || [];
+      return `<ol class="fsteps">${steps.map(([title, text, subs]) => `<li><strong>${say(title)}.</strong> ${text.map(rich).join(' ')}${subs && subs.length ? `<ul>${subs.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol>`;
+    }
+    const table = sheet.rows.length ? grid(sheet.heads, sheet.rows, stackClass(sheet.heads)) : '';
+    if (part === 'supports') return `<div class="pfigure">${table}</div>`;
+    return `<div class="pfigure">${sheet.notes.map((n) => `<p>${say(n)}</p>`).join('')}${table}</div>`;
   }
   if (name === 'fit') {
     // `::fit 21 12 - 24` : le filtre du tableau des figures qui suit. Une valeur par ligne du tableau : la descente qu'il faut avant la
     // figure, en centimètres ; un tiret pour celles qui partent d'un launch. Les hauteurs des kits vont de la crête du lift au point le
-    // plus bas de leur voie (data/scenes). Sans script, rien ne s'affiche et le tableau reste entier.
-    const fr = labels.lang === 'fr', kits = [['Starter Kit Lite', 10], ['Starter Kit', 20], ['Legacy Kit', 29], ['Legacy Plus', 41]];
+    // plus bas de leur voie (data/scenes), moins 4 cm : une figure entre à 9 cm de la table, la descente d'un kit finit à 5. Sans script, rien ne s'affiche et le tableau reste entier.
+    const fr = labels.lang === 'fr', kits = [['Starter Kit Lite', 6], ['Starter Kit', 16], ['Legacy Kit', 25], ['Legacy Plus', 37]];
     const needs = args.trim().split(/\s+/).map((v) => (/^\d+$/.test(v) ? v : '')).join(',');
     return (
       `<div class="pfit" data-fit="${needs}" data-one="${fr ? '1 figure passe' : '1 element gets through'}" data-many="${fr ? '# figures passent' : '# elements get through'}" data-all="${fr ? 'Toutes les figures' : 'All the elements'}" hidden>` +
@@ -578,12 +586,14 @@ function directive(name, args, labels) {
   }
   if (name === 'circuit') {
     // `::circuit classic | layout/classic | nom | précision | description` : un circuit à construire, avec sa vue d'ensemble
-    // (assets/img/circuits). Les lignes qui se suivent forment une grille. La carte entière mène à la page.
+    // (assets/img/circuits) ou, pour un nom en fig-…, l'image d'une figure (assets/img/assembly). Les lignes qui se suivent forment une grille. La carte entière mène à la page.
     const [file = '', slug = '', title = '', spec = '', text = ''] = args.split('|').map((x) => x.trim());
     const say = (x) => esc(typo(labels.lang, x));
-    if (!/^[a-z-]+$/.test(file) || !fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'circuits', `${file}-960.webp`))) return '';
+    const fig = /^fig-[a-z-]+$/.test(file) && fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'assembly', `${file}-840.webp`));
+    const pic = fig ? `<img src="/img/assembly/${file}-840.webp" sizes="(max-width: 640px) 100vw, 362px" alt="" width="840" height="525" loading="lazy" decoding="async">` : `<img src="/img/circuits/${file}-480.webp" srcset="/img/circuits/${file}-480.webp 480w, /img/circuits/${file}-960.webp 960w" sizes="(max-width: 640px) 100vw, 362px" alt="" width="960" height="600" loading="lazy" decoding="async">`;
+    if (!fig && (!/^[a-z-]+$/.test(file) || !fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'circuits', `${file}-960.webp`)))) return '';
     return (
-      `<div class="ccard"><a href="${labels.prefix}/${slug}"><img src="/img/circuits/${file}-480.webp" srcset="/img/circuits/${file}-480.webp 480w, /img/circuits/${file}-960.webp 960w" sizes="(max-width: 640px) 100vw, 362px" alt="" width="960" height="600" loading="lazy" decoding="async">` +
+      `<div class="ccard"><a href="${labels.prefix}/${slug}">${pic}` +
       `<span class="ccard-body"><strong>${say(title)}</strong><span class="ccard-spec">${say(spec)}</span><span class="ccard-text">${say(text)}</span></span></a></div>`
     );
   }

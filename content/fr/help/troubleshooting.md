@@ -20,7 +20,7 @@ Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème
 
 ### Une bosse trop haute
 
-Le train arrive au pied de la bosse sans assez d'élan : il ralentit, s'arrête avant le sommet et redescend dans le creux. Abaissez le sommet avec un support plus court, puis relancez le train. L'[ordre des figures](/layout/design#la-vitesse) compte aussi.
+Le train arrive au pied de la bosse sans assez d'élan : il ralentit, s'arrête avant le sommet et redescend dans le creux. Abaissez le sommet avec un support plus court, puis relancez le train. L'[ordre des figures](/layout/physics#l-art-de-la-mise-en-forme) compte aussi.
 
 ::assembly fault-hill | Le train cale sur la bosse et redescend. On le ramène, un tube plus court abaisse le sommet, et le train passe
 

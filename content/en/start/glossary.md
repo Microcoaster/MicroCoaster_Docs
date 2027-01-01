@@ -18,12 +18,10 @@ These words name the manuals and their images. They mean the same thing on every
 |---|---|---|
 | **Chapter** (chapitre) | A numbered division of a manual, as its table of contents gives it. | [Reading a manual page](/start/manuals#reading-a-manual-page) |
 | **Guide** | "Rollercoaster Physics and Kinematics, A Comprehensive Guide", published by MicroCoaster in 2025. | [Coaster physics](/layout/physics) |
-| **Inset** (vignette) | A detail drawing inside a plate. | [Reading a manual page](/start/manuals#reading-a-manual-page) |
 | **"Items" list** (liste « Items ») | The list drawn at the head of the train plates. It counts wheels, pins, ball bearings and screws. | [The parts of the train](/legacy/train#the-parts-of-the-train) |
 | **Manual** (manuel) | One of the three assembly manuals: Legacy Kit, Starter Kit or Starter Kit Lite. | [The four documents](/start/manuals#the-four-documents) |
-| **Plate** (planche) | A page of a manual reproduced as an image. | [Reading a manual page](/start/manuals#reading-a-manual-page) |
 | **Sheet** (fiche) | The page of a part or of a kit in the catalogue of this site, with its images, its role and its price. | [Legacy Series parts](/legacy/parts) |
-| **Step** (étape) | A numbered action inside a plate. | [Reading a manual page](/start/manuals#reading-a-manual-page) |
+| **Step** (étape) | One moment of the build, inside a chapter of the manual. | [Reading a manual page](/start/manuals#reading-a-manual-page) |
 
 ## The base and the structure
 
@@ -130,9 +128,9 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 | **Inertia** (inertie) | The property of an object to resist a change in its motion. | [Forces](/layout/physics#forces) |
 | **Inversion** | An element in which the train goes upside down, such as the corkscrew and the looping. | [The shape](/layout/looping#the-shape) |
 | **Kinetic energy** (énergie cinétique) | The energy of motion, proportional to the mass and to the square of the speed. | [Energy](/layout/physics#energy) |
-| **Looping** | A vertical loop shaped like a teardrop. The page Building a looping details one. Also written loop on these pages. | [Looping](/layout/elements#looping) |
+| **Looping** | A vertical loop shaped like a teardrop. The page Building a looping details one. Also written loop on these pages. | [Looping](/layout/looping) |
 | **Potential energy** (énergie potentielle) | The energy due to the height of the train, proportional to its mass and its height. | [Energy](/layout/physics#energy) |
-| **Stall** | A passage where the train hangs upside down at low speed. | [Stall](/layout/elements#stall) |
+| **Stall** | A passage where the train hangs upside down at low speed. | [Stall](/layout/stall) |
 
 ## One thing, several names
 

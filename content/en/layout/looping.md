@@ -6,9 +6,11 @@ forum: circuits
 updated: 2027-01-01
 ---
 
-::assembly loop-ride | A loop in a complete layout: the train comes down from the lift, goes round and carries on
+::assembly fig-looping | The train climbs the side, goes over the top upside down and comes out next to its entry
 
-The element on its own, with the train, is in [Elements](/layout/elements#looping). It is built with the [basic assemblies](/legacy/basics) of the system. Its physics is explained in [Loops](/layout/physics#loops).
+A full vertical turn, shaped like a teardrop, upside down at the top. It is built with the [basic assemblies](/legacy/basics) of the system. Its physics is explained in [Loops](/layout/physics#loops).
+
+**It is too tall for the lift of the kits.** This looping needs about 43 cm of drop: no kit gives that much, even with the [Height Expansion](/legacy/expansions#height-expansion). To run it behind a kit lift, build it smaller: halve its dimensions and the drop it needs is halved too. Three layouts show a smaller one: [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions) and [The eye of the needle](/layout/needle).
 
 ## The shape
 
@@ -48,7 +50,20 @@ Each half has six assemblies.
 
 The drawing names two track pieces. The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are the round mounts through which the track rests on a support. The "Track-B" arrow points to the mount of the right-hand side: it is carried by a [Joint-A](part:legacy-joint-a), which lets it take the angle of the track. The "Track-C" arrow points to the mount of the low support: it is pushed straight into the end of the Support-C. The loop rests on eight mounts. The six Track-B are on the two sides, on each side of the crossing and on the two end posts. The two Track-C are on the two low supports.
 
-Eight mounts on 1.12 m of track make one rest about every 16 cm. This follows the rule of one support every 15 cm: see [The Legacy train](/legacy/train#the-train-loses-speed-over-time).
+Eight mounts on 1.12 m of track make one rest about every 16 cm. The largest gap is at the top, with 28 cm of track between the two large legs.
+
+Here is where each mount holds the track. The distance is measured along the track, from the entry, and the height from the table.
+
+| No. | Distance from the entry | Height of the track | Support | Mount |
+|---|---|---|---|---|
+| 1 | 0 cm | 8 cm | End post | Track-B |
+| 2 | 13 cm | 10 cm | Low support | Track-C |
+| 3 | 28 cm | 19 cm | Leg under the crossing | Track-B |
+| 4 | 40 cm | 30 cm | Large leaning leg | Track-B |
+| 5 | 68 cm | 30 cm | Large leaning leg | Track-B |
+| 6 | 80 cm | 19 cm | Leg under the crossing | Track-B |
+| 7 | 95 cm | 10 cm | Low support | Track-C |
+| 8 | 108 cm | 8 cm | End post | Track-B |
 
 ## The parts
 
@@ -76,7 +91,7 @@ The right-hand drawing shows the loop seen from the end. The two branches pass s
 
 ::assembly looping-build | The looping is built in the order of the steps below. In the 3D view, the train runs through, and the hammer button replays the build
 
-The order of assembly is the one of the manuals: the base, the supports, the mounts, the spine, the crossties, then the rails. The two halves are identical. Build the first one, then the second one turned half a turn. Each bolt takes its nut.
+Build in this order: the base, the supports, the mounts, the spine, the crossties, then the rails. The two halves are identical. Build the first one, then the second one turned half a turn. Each bolt takes its nut.
 
 1. **The base.** Link the six platforms in the order A, B, C, C, B, A. Turn the connection between each Platform-B and the Platform-C next to it by one notch, in the same direction at both ends.
 2. **The feet.** On one half, fit on the same side a Feet-B on the Platform-A, a Feet-C in the notch of the Platform-B nearest the Platform-A, and a Feet-D in the notch of the Platform-C nearest the middle of the base. Fit the Feet-A on the other side, in the notch of the Platform-C nearest the Platform-B. On the other half, swap the sides.

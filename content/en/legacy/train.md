@@ -23,7 +23,6 @@ The Legacy train is the Python coach, built for the V-Track system. It is made o
 | Wheels | Six in each assembly, 24 for the train. CNC-machined stainless steel |
 | Front chassis | It pivots on two ball bearings. It is also called the Zero-Coach |
 | Coupling | A ball held in a clip, between the coaches |
-| Magnets | Ready for a future magnetic brake and launch |
 
 ### The wheels
 

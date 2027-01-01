@@ -23,7 +23,6 @@ Le train Legacy est le Python coach, construit pour le système V-Track. Il se c
 | Roues | Six par ensemble, 24 pour le train. Acier inoxydable usiné CNC |
 | Châssis avant | Il pivote sur deux roulements à billes. Il s'appelle aussi le Zero-Coach |
 | Attelage | Une boule tenue dans un clip, entre les wagons |
-| Aimants | Prêt pour un futur frein magnétique et un launch |
 
 ### Les roues
 

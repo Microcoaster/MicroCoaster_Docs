@@ -5,6 +5,7 @@
 
 import { V, HEAD, frame } from './rig.js';
 import { REACH, SLOT } from './ground.js';
+import { seat as spot } from './stand.js';
 
 const JA = 7.5, COLLAR = 14.7, SEAT = 32.6; // du rail au milieu de la barre
 const LENGTH = { a: 23, b: 37, c: 59, d: 96, e: 156 }, JC = 1.6, long = (s) => [...s].reduce((n, l) => n + LENGTH[l], 0) + JC * (s.length - 1);
@@ -58,14 +59,14 @@ export function tower(tools, { read, L, base, options }) {
     const upside = S.filter((q) => q.n.y < -0.93), x0 = upside[0].P.x, x1 = upside[upside.length - 1].P.x, info = [];
     for (let i = 0; i < options.gantry; i++) {
       const hole = nearest(x0 + ((x1 - x0) * i) / (options.gantry - 1)), q = upside.reduce((p, o) => (Math.abs(seat(o).x - hole.at.x) < Math.abs(seat(p).x - hole.at.x) ? o : p)), c = seat(q);
-      let tubes = '';
+      const two = [];
       for (const z of [1, -1]) {
         const low = ground(hole, z, options.foot), high = V(c.x, c.y, z * half), u = high.clone().sub(low).normalize();
         tools.hinge(low, V(0, -1, 0), u);
         tools.hinge(high, u.clone().negate(), V(0, 0, -z), undefined, V(1, 0, 0));
-        tubes = rod(low.clone().addScaledVector(u, JA), high.clone().addScaledVector(u, -JA));
+        two.push(rod(low.clone().addScaledVector(u, JA), high.clone().addScaledVector(u, -JA)));
       }
-      plan.push({ s: q.s, y: q.P.y, kind: 'gantry', tubes, bar: rod(V(c.x, c.y, -BAR / 2), V(c.x, c.y, BAR / 2)), foot: options.foot });
+      plan.push({ s: q.s, y: q.P.y, kind: 'gantry', tubes: two[0], ...(two[1] !== two[0] && { other: two[1] }), bar: rod(V(c.x, c.y, -BAR / 2), V(c.x, c.y, BAR / 2)), foot: options.foot, at: spot(base, hole, Math.sign(hole.side.z)) });
       head(q);
       info.push([Math.round(c.x - hole.at.x), Math.round(c.y)]);
     }
@@ -89,7 +90,7 @@ export function tower(tools, { read, L, base, options }) {
     });
     mark(`bar${k}`);
     const gap = (q) => seat(q).x - pair[0].at(seat(q).y)[0].x, near = S.filter((q) => (q.s - apex.s) * way > 30 && Math.abs(seat(q).y - level) < 90), q = near.reduce((p, o) => (Math.abs(gap(o)) < Math.abs(gap(p)) ? o : p)), y = seat(q).y;
-    plan.push({ s: q.s, y: q.P.y, kind: 'rung', bar: link(pair[0].at(y), pair[1].at(y)), tubes: pair[0].tubes, foot: options.foot });
+    plan.push({ s: q.s, y: q.P.y, kind: 'rung', bar: link(pair[0].at(y), pair[1].at(y)), tubes: pair[0].tubes, foot: options.foot, at: spot(base, nearest(x), 1) });
     head(q);
     info.push([Math.round(nearest(x).at.x), Math.round(y), Math.round(gap(q) * 10) / 10]);
     return pair;

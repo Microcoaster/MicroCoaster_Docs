@@ -88,7 +88,3 @@ Page: [Track-Bridges](part:legacy-track-bridges).
 ::prices legacy-track-bridges
 
 A track bridge connects rails and spines between two track extensions. If you cut the rails in half, a gap forms between the segments. The bridge is a rigid connector that fills the gap and keeps the rails stable. It also avoids losing speed there.
-
-## Not released yet
-
-Launch, station and switch track add-ons for the Legacy Series are not on sale yet. MicroCoaster plans to release them.

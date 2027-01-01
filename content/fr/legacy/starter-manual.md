@@ -103,7 +103,7 @@ Emboîtez la [Platform-D](part:legacy-platform-d) dans le côté de la Platform-
 
 ## 3. Construire le corkscrew
 
-Le [corkscrew](/layout/elements#corkscrew) retourne le train pendant qu'il continue d'avancer.
+Le [corkscrew](/layout/corkscrew) retourne le train pendant qu'il continue d'avancer.
 
 ### 3.1 Pieds de la branche
 

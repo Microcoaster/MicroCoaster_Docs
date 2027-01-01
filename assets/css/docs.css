@@ -933,8 +933,8 @@ input[type='search']::-webkit-search-cancel-button {
 .prose > * + * {
   margin-top: var(--sp-4);
 }
-.prose > :where(.table-wrap, .code, .figure, .callout, .steps, .plist, .pgallery, .pgrid, .pfold, .pvideo, .dg, .pshop, .ptimeline, .pused),
-.prose > :where(.table-wrap, .code, .figure, .callout, .steps, .plist, .pgallery, .pgrid, .pfold, .pvideo, .dg, .pshop, .ptimeline, .pused, .pcredit) + * {
+.prose > :where(.table-wrap, .code, .figure, .callout, .steps, .plist, .pgallery, .pgrid, .pfold, .pvideo, .dg, .pshop, .ptimeline, .pfigure, .fsteps, .pused),
+.prose > :where(.table-wrap, .code, .figure, .callout, .steps, .plist, .pgallery, .pgrid, .pfold, .pvideo, .dg, .pshop, .ptimeline, .pfigure, .fsteps, .pused, .pcredit) + * {
   margin-top: var(--sp-5);
 }
 /* `lead` : le paragraphe finit par deux-points et annonce la liste (src/content.js) */

@@ -14,10 +14,10 @@ Le lift du [Legacy Kit](part:kit-legacy-kit), et un tracé en L qui se glisse da
 
 1. **La descente.** C'est celle du Legacy Kit, sans changement.
 2. **Le premier angle.** Un quart de tour à 5 cm de la table, et la voie part le long du second côté.
-3. **[Le corkscrew](/layout/elements#corkscrew).** Le train passe la tête en bas et ressort décalé.
+3. **[Le corkscrew](/layout/corkscrew).** Le train passe la tête en bas et ressort décalé.
 4. **Le demi-tour.** Au bout du second côté, large et incliné, il remonte jusqu'à 12 cm.
 5. **Le retour.** La voie longe l'intérieur du L et tourne dans l'angle.
-6. **[La vrille](/layout/elements#heartline-roll).** Un tour complet sur place, sur la ligne droite, puis une petite bosse.
+6. **[La vrille](/layout/heartline-roll).** Un tour complet sur place, sur la ligne droite, puis une petite bosse.
 7. **Le virage final.** Un dernier demi-tour ramène le train au pied du lift.
 
 ::assembly on-ride-corner | Le même tour, à bord

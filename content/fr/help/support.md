@@ -24,7 +24,7 @@ Posez votre question dans le forum qui correspond à votre sujet.
 | Founders Edition | [Founders Edition](forum:f/founders) |
 | Zephyr | [Zephyr](forum:f/zephyr) |
 | Circuits | [Circuits et tracés](forum:f/circuits) |
-| Lift, freins, launch | [Lift Hill et Launch Track](forum:f/propulsion) |
+| Lift et freins | [Lift Hill et Launch Track](forum:f/propulsion) |
 | Impression 3D | [Impression 3D](forum:f/impression-3d) |
 
 Une bonne question indique le kit que vous avez, ce qui se passe et ce que vous avez déjà essayé, avec une photo ou une courte vidéo.

@@ -13,9 +13,9 @@ The lift of the [Starter Kit](part:kit-starter-kit), and a spiral that tightens 
 ## The ride
 
 1. **The drop.** A short one: the track stops going down 15 cm above the table.
-2. **[The spiral](/layout/elements#helix).** One and a half turns, tighter and tighter. The train sinks gently to 7 cm.
+2. **[The spiral](/layout/helix).** One and a half turns, tighter and tighter. The train sinks gently to 7 cm.
 3. **The pass.** The track comes out under the entry of the spiral.
-4. **[The roll](/layout/elements#heartline-roll).** A full turn on the spot, 5 cm above the table.
+4. **[The roll](/layout/heartline-roll).** A full turn on the spot, 5 cm above the table.
 5. **The final turn.** A half-turn takes the train back to the foot of the lift.
 
 ::assembly on-ride-snail | The same lap, on board

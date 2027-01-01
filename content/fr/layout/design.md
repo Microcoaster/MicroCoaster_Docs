@@ -40,7 +40,7 @@ Mettez autant de supports que possible. Une voie qui fléchit ou qui bouge prend
 
 ::assembly track-sag | Devant, un support tous les 15 cm environ. Derrière, un tous les 50 cm : la voie plie sous le train, qui ralentit. La flexion est exagérée
 
-Un stall, où le train est suspendu la tête en bas à basse vitesse, demande plus de supports des deux côtés : voir [Stall](/layout/elements#stall).
+Un stall, où le train est suspendu la tête en bas à basse vitesse, demande plus de supports des deux côtés : voir [Stall](/layout/stall).
 
 ## Mettre la voie en forme
 
@@ -64,7 +64,7 @@ Laissez à plat les supports avant et après la courbe. Penchez un peu ceux de l
 
 ### Des formes à essayer
 
-Dix-sept formes à essayer, du camelback à la flèche, sont animées dans [Les figures](/layout/elements). Des circuits entiers, qui en enchaînent plusieurs, sont dans [Les circuits à construire](/layout/circuits).
+Dix-neuf formes à essayer, du camelback à la flèche, sont animées dans [Les figures](/layout/elements). Des circuits entiers, qui en enchaînent plusieurs, sont dans [Les circuits à construire](/layout/circuits).
 
 ## La vitesse
 

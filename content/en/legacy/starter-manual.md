@@ -103,7 +103,7 @@ Fit the [Platform-D](part:legacy-platform-d) into the side of the first Platform
 
 ## 3. Corkscrew construction
 
-The [corkscrew](/layout/elements#corkscrew) turns the train upside down while it keeps moving forward.
+The [corkscrew](/layout/corkscrew) turns the train upside down while it keeps moving forward.
 
 ### 3.1 Feet of the branch
 

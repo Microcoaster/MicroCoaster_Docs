@@ -73,7 +73,7 @@ Each subject shared by several kits is explained on a single page. The manual pa
 
 | Subject | Reference page |
 |---|---|
-| Basic assemblies, lift unit, support lengths, platform connection | [System fundamentals](/legacy/basics) |
+| Basic assemblies, support lengths, platform connection | [System fundamentals](/legacy/basics) |
 | Structure and track of the Legacy Kit | [Legacy Kit manual](/legacy/manual) |
 | Legacy Plus Kit layout | [The Legacy Plus layout](/legacy/plus-layout) |
 | Structure and track of the Starter Kit | [Starter Kit manual](/legacy/starter-manual) |

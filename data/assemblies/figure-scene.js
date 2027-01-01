@@ -38,6 +38,9 @@ const LOOK = {
   'heartline-roll': { view: [-0.55, 0.34, 1], ground: (at) => ({ main: [at(-15, 0), at(900, 0)] }) },
 };
 
+/** La place que prend la base, en millimètres : [longueur, largeur], demi-largeur des pièces comprise. */
+const footprint = (points) => ['x', 'z'].map((k) => { const v = points.map((p) => p[k]); return Math.round(Math.max(...v) - Math.min(...v) + 34); });
+
 /** `make` : au lieu d'une voie finie, sa pose, geste par geste, avant le passage du train (shape-scene.js). */
 export function figure(kit, name, make) {
   const want = LOOK[name], raw = lay(FIGURES[name]).map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 }));
@@ -66,12 +69,15 @@ export function figure(kit, name, make) {
     offs.push(run.length() - 196.2, run.x);
     lanes.push(['second', second.types.join('')], ['bridge', 'bab']);
   }
+  const marks = []; // où commence chaque support, pour son montage animé (build-scene.js)
+  if (make) tools.mark = (name) => { const last = marks.length ? marks[marks.length - 1][1] : 'base'; marks.push([tools.made.length, name || 'base']); return last; };
   const mast = want.tower ? tower(tools, { read, L, base, options: want.tower }) : null;
   const posts = mast ? mast.legs : [], arms = mast ? mast.arms : [];
   const spots = (want.spots ? want.spots.map((s) => (Array.isArray(s) ? s : [s, 45])) : Array.from({ length: n + 1 }, (_, i) => [30 + (i * (L - 60)) / n, 60])).filter(([s]) => !mast || s < mast.from - 90 || s > mast.to + 90), { held, skipped, bare, seats, plan } = stand(tools, { fit: true, read, thin, spots, base, legs: posts, ...(mast && { grounds: mast.grounds }), arms });
 
   const own = tools.made.slice(); // les pièces de la figure seule, sans ses approches
-  const sheet = tools.sheet(own, L, size.y, lanes, plan.concat(mast ? mast.plan : []));
+  const sheet = { ...tools.sheet(own, L, size.y, lanes, plan.concat(mast ? mast.plan : [])), ends: [0, L].map((s) => Math.round(read(s).P.y)), box: footprint([...base.pieces.flat(), ...seats]), bend: [main, ...ends.slice(1)].some((g) => g.joints.some((p, i, l) => i > 1 && p.clone().sub(l[i - 1]).angleTo(l[i - 1].clone().sub(l[i - 2])) > 0.07)) };
+  delete tools.mark;
 
   // Le passage du train : la distance entre l'axe d'une jambe et le gabarit du train, 15 mm de chaque côté et 24 mm au-dessus des rails.
   const gauge = thin.flatMap((q) => { const b = q.t.clone().cross(q.n); return [-15, 15].flatMap((d) => [0, 12, 24].map((h) => q.P.clone().addScaledVector(b, d).addScaledVector(q.n, h))); });
@@ -109,7 +115,7 @@ export function figure(kit, name, make) {
   }
   const wide = (k) => Array.from({ length: Math.floor((to - from) / k) + 1 }, (_, i) => { const s = from + i * k, q = read(s); q.s = s; return q; }), long = wide(4), COUNT = Math.round((to - from) / 9.4);
   const added = stand(tools, { fit: true, read, thin: wide(8), spots: spots2, base, legs: posts, grounds: seats2, arms });
-  const made = make && make({ tools, paint, read, from, to, L });
+  const made = make && make({ tools, paint, read, from, to, L, own, marks });
   if (!made) tools.track(long, { count: COUNT, at: (u) => read(from + u * (to - from)), spine: paint.fresh });
 
   // Le train : v² = 2·g·(départ − hauteur).

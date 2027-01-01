@@ -6,9 +6,11 @@ forum: circuits
 updated: 2027-01-01
 ---
 
-::assembly loop-ride | Un looping dans un circuit complet : le train descend du lift, passe la boucle et continue
+::assembly fig-looping | Le train monte le flanc, passe le sommet la tête en bas et ressort à côté de son entrée
 
-La figure seule, avec le train, est dans [Les figures](/layout/elements#looping). Elle se monte avec les [assemblages de base](/legacy/basics) du système. Sa physique est expliquée dans [Loopings](/layout/physics#loopings).
+Un tour vertical complet, en forme de goutte, la tête en bas au sommet. Il se monte avec les [assemblages de base](/legacy/basics) du système. Sa physique est expliquée dans [Loopings](/layout/physics#loopings).
+
+**Il est trop haut pour le lift des kits.** Ce looping demande environ 43 cm de descente : aucun kit n'en donne autant, même avec la [Height Expansion](/legacy/expansions#height-expansion). Pour le rouler derrière un lift de kit, réduisez-le : avec des dimensions divisées par deux, la descente l'est aussi. Trois circuits en montrent un plus petit : [Un circuit complet](/layout/classic), [Quatre inversions](/layout/four-inversions) et [Le chas de l'aiguille](/layout/needle).
 
 ## La forme
 
@@ -48,7 +50,20 @@ Chaque moitié compte six ensembles.
 
 Le dessin nomme deux pièces de voie. Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont les embases rondes par lesquelles la voie repose sur un support. La flèche « Track-B » désigne l'embase du flanc droit : elle est portée par un [Joint-A](part:legacy-joint-a), ce qui lui laisse prendre l'angle de la voie. La flèche « Track-C » désigne l'embase du support bas : elle s'enfonce directement dans le bout du Support-C. Le looping repose sur huit embases. Les six Track-B sont sur les deux flancs, de chaque côté du croisement et sur les deux poteaux d'extrémité. Les deux Track-C sont sur les deux supports bas.
 
-Huit embases sur 1,12 m de voie, cela fait un appui tous les 16 cm environ. Cela respecte la règle d'un support tous les 15 cm : voir [Le train Legacy](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps).
+Huit embases sur 1,12 m de voie, cela fait un appui tous les 16 cm environ. Le plus grand écart est au sommet, avec 28 cm de voie entre les deux grandes jambes.
+
+Voici où chaque embase tient la voie. La distance se mesure le long de la voie, depuis l'entrée, et la hauteur depuis la table.
+
+| N° | Distance de l'entrée | Hauteur de la voie | Support | Embase |
+|---|---|---|---|---|
+| 1 | 0 cm | 8 cm | Poteau d'extrémité | Track-B |
+| 2 | 13 cm | 10 cm | Support bas | Track-C |
+| 3 | 28 cm | 19 cm | Jambe sous le croisement | Track-B |
+| 4 | 40 cm | 30 cm | Grande jambe penchée | Track-B |
+| 5 | 68 cm | 30 cm | Grande jambe penchée | Track-B |
+| 6 | 80 cm | 19 cm | Jambe sous le croisement | Track-B |
+| 7 | 95 cm | 10 cm | Support bas | Track-C |
+| 8 | 108 cm | 8 cm | Poteau d'extrémité | Track-B |
 
 ## Les pièces
 
@@ -76,7 +91,7 @@ Le dessin de droite montre le looping vu en bout. Les deux branches y passent c�
 
 ::assembly looping-build | Le looping se monte dans l'ordre des étapes ci-dessous. Dans la vue 3D, le train passe, et le bouton au marteau relance le montage
 
-L'ordre de montage est celui des manuels : la base, les supports, les embases, la spine, les traverses, puis les rails. Les deux moitiés sont identiques. Montez la première, puis la seconde tournée d'un demi-tour. Chaque boulon reçoit son écrou.
+Montez dans cet ordre : la base, les supports, les embases, la spine, les traverses, puis les rails. Les deux moitiés sont identiques. Montez la première, puis la seconde tournée d'un demi-tour. Chaque boulon reçoit son écrou.
 
 1. **La base.** Liez les six plateformes dans l'ordre A, B, C, C, B, A. Tournez d'un cran la liaison entre chaque Platform-B et la Platform-C voisine, dans le même sens des deux côtés.
 2. **Les pieds.** Sur une moitié, posez du même côté un Feet-B sur la Platform-A, un Feet-C dans l'encoche de la Platform-B la plus proche de la Platform-A, et un Feet-D dans l'encoche de la Platform-C la plus proche du milieu de la base. Posez le Feet-A de l'autre côté, dans l'encoche de la Platform-C la plus proche de la Platform-B. Sur l'autre moitié, inversez les côtés.

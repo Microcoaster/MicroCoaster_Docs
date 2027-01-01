@@ -53,7 +53,7 @@ Fiche : [Starter Kit](part:kit-starter-kit). Manuel : [manuel du Starter Kit](/l
 
 ### Legacy Kit
 
-Référence 140325, à partir de 8 ans. Le circuit comprend un lift, un [Immelmann](/layout/elements#immelmann), un [corkscrew](/layout/elements#corkscrew), une [hélice à plat](/layout/elements#helice), une [zone de freinage](/drive/brake-run) et une courbe finale.
+Référence 140325, à partir de 8 ans. Le circuit comprend un lift, un [Immelmann](/layout/immelmann), un [corkscrew](/layout/corkscrew), une [hélice à plat](/layout/helix), une [zone de freinage](/drive/brake-run) et une courbe finale.
 
 Fiche : [Legacy Kit](part:kit-legacy-kit).
 

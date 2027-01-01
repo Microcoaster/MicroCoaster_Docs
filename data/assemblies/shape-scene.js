@@ -10,7 +10,7 @@ import { figure } from './figure-scene.js';
 const T = { slide: 0.9, spine: [0.9, 5.5], ties: [5.5, 7.9], rails: [[7.9, 11.9], [11.9, 15.9]], train: 16.2 }, STEP = 4, AWAY = 1100;
 const spread = (u) => u * u * (3 - 2 * u) * 0.5 + u * 0.5; // on démarre et on finit doucement
 
-function maker({ tools, paint, read, from, to, L }) {
+export function maker({ tools, paint, read, from, to, L }) {
   const N = Math.round(L / STEP), ds = L / N, quat = (q) => { const b = q.t.clone().cross(q.n).normalize(); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(q.t, b.clone().cross(q.t), b)); };
   const home = Array.from({ length: N + 1 }, (_, i) => read(i * ds)), Q = home.map(quat), bend = Q.slice(1).map((q, i) => Q[i].clone().invert().multiply(q)), none = new THREE.Quaternion();
   const shift = (q, d, e) => { const b = q.t.clone().cross(q.n).normalize(); return q.P.clone().addScaledVector(b, d).addScaledVector(q.n, e); };
@@ -36,6 +36,7 @@ function maker({ tools, paint, read, from, to, L }) {
   const drop = (m, n, u, h) => new THREE.Matrix4().makeTranslation(...n.clone().multiplyScalar(h * (1 - smooth(u))).toArray()).multiply(m);
   const pose = (t) => {
     const gait = ([a, b]) => L * spread(clamp((t - a) / (b - a))), p = gait(T.spine), sl = (a) => AWAY * (1 - ramp(t, a - T.slide, a)) ;
+    mine.lines[0].visible = t > T.spine[0] - T.slide;
     mine.lines[0].trace(rod(p, 0, -DROP, 0, sl(T.spine[0])));
     for (const c of clips) { const u = (p - c.s + 14) / 14; c.holder.visible = u > 0 || t >= T.spine[1]; c.holder.matrix.copy(drop(c.m, c.n, t >= T.spine[1] ? 1 : u, 14)); }
     const wave = clamp((t - T.ties[0]) / (T.ties[1] - T.ties[0])) * (COUNT + 8);

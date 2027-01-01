@@ -1213,19 +1213,21 @@ img[data-tone='cutout'] {
   border: 0;
   background: none;
 }
-/* La fiche d'une figure (::figure) : sa liste de pièces, sa base en deux phrases, le tableau de ses supports. */
-.pfigure-text {
-  padding: var(--sp-3) var(--sp-4);
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-ui);
-}
-.prose .pfigure-text p + p {
-  margin-top: var(--sp-2);
+/* La fiche d'une figure (::figure) : sa base en deux phrases, le tableau de ses supports, puis son montage étape par étape. */
+.pfigure > * + * {
+  margin-top: var(--sp-3);
 }
 .prose .pfigure .table-wrap {
   margin: 0;
-  border-width: 1px 0 0;
-  border-radius: 0;
+}
+.prose .pfigure > p + .table-wrap {
+  margin-top: var(--sp-4);
+}
+.prose .fsteps > li + li {
+  margin-top: var(--sp-4);
+}
+.prose .fsteps ul {
+  margin-top: var(--sp-2);
 }
 
 /* Description officielle, citée telle quelle */

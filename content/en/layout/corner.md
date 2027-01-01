@@ -14,10 +14,10 @@ The lift of the [Legacy Kit](part:kit-legacy-kit), and an L-shaped layout that f
 
 1. **The drop.** The one from the Legacy Kit, unchanged.
 2. **The first corner.** A quarter-turn 5 cm above the table, and the track runs off along the second side.
-3. **[The corkscrew](/layout/elements#corkscrew).** The train goes upside down and comes out shifted to the side.
+3. **[The corkscrew](/layout/corkscrew).** The train goes upside down and comes out shifted to the side.
 4. **The half-turn.** At the end of the second side, wide and banked, it climbs up to 12 cm.
 5. **The return.** The track follows the inside of the L and turns in the corner.
-6. **[The roll](/layout/elements#heartline-roll).** A full turn on the spot, on the straight, then a small hill.
+6. **[The roll](/layout/heartline-roll).** A full turn on the spot, on the straight, then a small hill.
 7. **The final turn.** One last half-turn takes the train back to the foot of the lift.
 
 ::assembly on-ride-corner | The same lap, on board

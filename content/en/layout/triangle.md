@@ -13,7 +13,7 @@ The hand-cranked lift of the [Starter Kit Lite](part:kit-starter-kit-lite), and 
 ## The ride
 
 1. **The drop.** It dives into the first turn, right after the lift.
-2. **[The roll](/layout/elements#heartline-roll).** A full turn on the spot, between 6 and 7 cm above the table.
+2. **[The roll](/layout/heartline-roll).** A full turn on the spot, between 6 and 7 cm above the table.
 3. **The tip.** A tight turn, across from the lift.
 4. **The return.** A straight, then one last turn takes the train back to the foot of the lift.
 

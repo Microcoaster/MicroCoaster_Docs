@@ -10,6 +10,8 @@ const HEX = 31; // entre deux Fundament
 const near = (a, b, p) => { const d = b.clone().sub(a), u = clamp(p.clone().sub(a).dot(d) / d.lengthSq()); return p.distanceTo(a.clone().addScaledVector(d, u)); };
 const apart = (a, b) => { let m = 1e9; for (let i = 0; i <= 14; i++) m = Math.min(m, near(b[0], b[1], a[0].clone().lerp(a[1], i / 14)), near(a[0], a[1], b[0].clone().lerp(b[1], i / 14))); return m; };
 const low = (p) => V(p.x, 0, p.z);
+/** Où un support se pose : le rang de la plateforme, celui de son trou (compté depuis l'entrée), et le côté du pied (1 : à gauche). */
+export const seat = (base, hole, side) => { const own = base.holes.filter((h) => h.body === hole.body); return [base.pieces.indexOf(hole.body), own.length - 1 - own.indexOf(hole), side]; };
 
 /** `read(s)` : la voie ; `thin` : ses points ; `spots` : [[abscisse, glissement permis], …] ; `base` : { pieces, holes } de ground.js ;
     `legs`, `grounds`, `arms` : les tubes, les Fundament et les pieds déjà là, à contourner. */
@@ -26,7 +28,8 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     seats.push(p.at);
     return p.at.clone().setY(p.y);
   };
-  const plan = []; // la fiche de chaque support : { s, y, kind, tubes, foot, braces }, pour data/figures.json
+  const plan = []; // la fiche de chaque support : { s, y, kind, tubes, foot, braces, at }, pour data/figures.json
+  const where = (p) => seat(base, p.hole, p.foot ? p.s : 0), mark = tools.mark || (() => {});
   const clearOf = (a, b, s, skip) => { let m = 1e9; for (const q of soft) if (Math.abs(q.s - s) > skip) m = Math.min(m, near(a, b, q.P)); return m; };
 
   /** Un chevalet : deux jambes symétriques, une barre entre elles, et la tête sur un collier qui tourne avec la pente. */
@@ -68,7 +71,8 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     tools.piece('tie-mount', frame(q.P, q.n, q.t));
     tools.piece('hub-b', frame(q.P.clone().addScaledVector(q.n, -HEAD), q.n, q.t));
     held.push(Math.round(q.s));
-    plan.push({ s: q.s, y: q.P.y, kind: 'frame', tubes: suite(ways[0].leg[0].distanceTo(ways[0].leg[1]) - 15).s, bar: best.wide > 19 ? 'b' : 'a', foot: ways[0].p.foot });
+    const two = ways.map(({ leg }) => suite(leg[0].distanceTo(leg[1]) - 15).s); // les deux jambes : une seule suite, sauf si l'une est plus longue
+    plan.push({ s: q.s, y: q.P.y, kind: 'frame', tubes: two[0], ...(two[1] !== two[0] && { other: two[1] }), bar: best.wide > 19 ? 'b' : 'a', foot: ways[0].p.foot, at: where(ways[0].p) });
     return true;
   };
 
@@ -114,11 +118,11 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     legs.push([best.foot, best.top]);
     placed.push(best);
     const form = shape(best.q, best.p, best.top, best.top.distanceTo(best.foot), Math.hypot(best.top.x - best.p.at.x, best.top.z - best.p.at.z));
-    best.sheet = { s: best.q.s, y: best.q.P.y, kind: form.kind, tubes: form.L ? suite(form.L).s : '', foot: best.p.foot, braces: [] };
+    best.sheet = { s: best.q.s, y: best.q.P.y, kind: form.kind, tubes: form.L ? suite(form.L).s : '', foot: best.p.foot, braces: [], at: where(best.p) };
     plan.push(best.sheet);
     tools.support({ ...best.q, n: best.q.n.clone() }, best.g, undefined, fit && form.kind);
   };
-  for (const [s, slip] of spots) if (!trestle(s, slip)) place(s, slip);
+  spots.forEach(([s, slip], i) => { mark(`s${i}`); if (!trestle(s, slip)) place(s, slip); });
 
   const strut = ([foot, top], [low, K]) => { const a = top.clone().sub(foot).normalize(), e = low.clone().sub(K); e.addScaledVector(a, -e.dot(a)).normalize(); return K.clone().addScaledVector(e, 14.7).distanceTo(low) - 15; };
   // Les contrefiches des poteaux hauts : deux jambes, de part et d'autre, chacune d'une place libre à un collier sous la tête.
@@ -144,8 +148,9 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
       }
       if (!best) continue;
       put.push(best.out);
+      mark(`b${placed.indexOf(p)}`);
       tools.brace(post, take(best.c), tall - best.drop, undefined, fit);
-      p.sheet.braces.push([suite(strut(post, best.leg)).s, best.c.foot]);
+      p.sheet.braces.push([suite(strut(post, best.leg)).s, best.c.foot, where(best.c)]);
       best.leg.post = own;
       braces.push(best.leg);
     }

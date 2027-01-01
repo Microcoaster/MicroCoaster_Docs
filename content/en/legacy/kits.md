@@ -53,7 +53,7 @@ Page: [Starter Kit](part:kit-starter-kit). Manual: [Starter Kit manual](/legacy/
 
 ### Legacy Kit
 
-Reference 140325, age 8 and up. The layout has a lift, an [Immelmann](/layout/elements#immelmann), a [corkscrew](/layout/elements#corkscrew), a [flat helix](/layout/elements#helix), a [brake run](/drive/brake-run) and a final curve.
+Reference 140325, age 8 and up. The layout has a lift, an [Immelmann](/layout/immelmann), a [corkscrew](/layout/corkscrew), a [flat helix](/layout/helix), a [brake run](/drive/brake-run) and a final curve.
 
 Page: [Legacy Kit](part:kit-legacy-kit).
 

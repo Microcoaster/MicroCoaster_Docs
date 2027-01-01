@@ -13,7 +13,7 @@ Le lift à manivelle du [Starter Kit Lite](part:kit-starter-kit-lite), et trois 
 ## Le parcours
 
 1. **La descente.** Elle plonge dans le premier virage, à la sortie du lift.
-2. **[La vrille](/layout/elements#heartline-roll).** Un tour complet sur place, entre 6 et 7 cm de la table.
+2. **[La vrille](/layout/heartline-roll).** Un tour complet sur place, entre 6 et 7 cm de la table.
 3. **La pointe.** Un virage serré, en face du lift.
 4. **Le retour.** Une ligne droite, puis un dernier virage ramène le train au pied du lift.
 

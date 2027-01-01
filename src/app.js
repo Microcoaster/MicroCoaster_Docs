@@ -42,7 +42,7 @@ const FORUMS = {
 };
 
 /* Nom court d'une rubrique, pour la barre étroite du téléphone. Les autres y tiennent en entier. */
-const SHORT = { drive: { en: 'Lift and launch', fr: 'Lift et launch' } };
+const SHORT = { drive: { en: 'Lift and brakes', fr: 'Lift et freins' } };
 
 const strings = {};
 for (const lang of LANGS) strings[lang] = deep(lang, JSON.parse(fs.readFileSync(path.join(root, 'locales', `${lang}.json`), 'utf8')));

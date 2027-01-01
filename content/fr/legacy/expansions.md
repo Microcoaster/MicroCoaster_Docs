@@ -88,7 +88,3 @@ Fiche : [Track-Bridges](part:legacy-track-bridges).
 ::prices legacy-track-bridges
 
 Un pont de voie relie les rails et les spines entre deux extensions de voie. Si vous coupez les rails en deux, un vide se forme entre les segments. Le pont est un raccord rigide qui comble ce vide et garde les rails stables. Il évite aussi d'y perdre de la vitesse.
-
-## Pas encore sorti
-
-Les extensions launch, station et switch track pour la Legacy Series ne sont pas encore en vente. MicroCoaster prévoit de les sortir.

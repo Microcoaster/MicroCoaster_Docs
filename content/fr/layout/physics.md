@@ -127,7 +127,7 @@ Le looping de la page [Construire un looping](/layout/looping) fait environ 31 c
 
 ### Corkscrews
 
-Un [corkscrew](/layout/elements#corkscrew) retourne le train pendant qu'il continue d'avancer. La voie s'enroule comme un ressort couché sur le côté.
+Un [corkscrew](/layout/corkscrew) retourne le train pendant qu'il continue d'avancer. La voie s'enroule comme un ressort couché sur le côté.
 
 Un corkscrew ne monte que de son propre diamètre : il coûte donc peu de hauteur. Un train qui entre à 2,0 m/s dans un corkscrew de 8 cm de diamètre a encore environ 1,6 m/s au sommet, avant les pertes. Le même train n'atteindrait pas le sommet du looping de 31 cm.
 
@@ -141,7 +141,7 @@ Un train qui s'arrête dans un corkscrew signale une vrille trop serrée : voir 
 
 ### Hélices
 
-Une [hélice](/layout/elements#helice) est une courbe qui continue de tourner pendant un tour complet ou plus, à plat, en descendant ou en montant.
+Une [hélice](/layout/helix) est une courbe qui continue de tourner pendant un tour complet ou plus, à plat, en descendant ou en montant.
 
 Elle se comporte comme un virage incliné qui dure. La force latérale v²/(r·g) est là pendant tout le tour, et la voie est longue : un tour de 15 cm de rayon fait 94 cm de voie. Une hélice prend donc plus de vitesse que sa taille ne le laisse penser.
 

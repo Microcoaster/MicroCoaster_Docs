@@ -40,7 +40,7 @@ Put as many supports as you can. A track that flexes or moves takes kinetic ener
 
 ::assembly track-sag | In front, a support about every 15 cm. Behind, one every 50 cm: the track bends under the train, which slows down. The bending is exaggerated
 
-A stall, where the train hangs upside down at low speed, needs more supports on both sides: see [Stall](/layout/elements#stall).
+A stall, where the train hangs upside down at low speed, needs more supports on both sides: see [Stall](/layout/stall).
 
 ## Shaping the track
 
@@ -64,7 +64,7 @@ Leave the supports before and after the curve level. Lean those at the entry and
 
 ### Shapes to try
 
-Seventeen shapes to try, from the camelback to the spike, are animated in [Elements](/layout/elements). Full layouts that link several of them are in [Layouts to build](/layout/circuits).
+Nineteen shapes to try, from the camelback to the spike, are animated in [Elements](/layout/elements). Full layouts that link several of them are in [Layouts to build](/layout/circuits).
 
 ## Speed
 

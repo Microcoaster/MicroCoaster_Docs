@@ -17,13 +17,11 @@ Ces mots servent à désigner les manuels et leurs images. Ils ont le même sens
 | Terme | Définition | Page de référence |
 |---|---|---|
 | **Chapitre** (chapter) | Une division numérotée d'un manuel, telle que son sommaire la donne. | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
-| **Étape** (step) | Une action numérotée à l'intérieur d'une planche. | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
+| **Étape** (step) | Un moment du montage, à l'intérieur d'un chapitre du manuel. | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
 | **Fiche** (sheet) | La page d'une pièce ou d'un kit dans le catalogue de ce site, avec ses images, son rôle et son prix. | [Les pièces de la Legacy Series](/legacy/parts) |
 | **Guide** | « Rollercoaster Physics and Kinematics, A Comprehensive Guide », publié par MicroCoaster en 2025. | [La physique d'un coaster](/layout/physics) |
-| **Liste « Items »** ("Items" list) | La liste dessinée en tête des planches du train. Elle compte des roues, des goupilles, des roulements à billes et des vis. | [Les pièces du train](/legacy/train#les-pieces-du-train) |
+| **Liste « Items »** ("Items" list) | La liste dessinée en tête du montage du train. Elle compte des roues, des goupilles, des roulements à billes et des vis. | [Les pièces du train](/legacy/train#les-pieces-du-train) |
 | **Manuel** (manual) | Un des trois manuels de montage : celui du Legacy Kit, du Starter Kit ou du Starter Kit Lite. | [Les quatre documents](/start/manuals#les-quatre-documents) |
-| **Planche** (plate) | Une page d'un manuel reproduite en image. | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
-| **Vignette** (inset) | Un dessin de détail à l'intérieur d'une planche. | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
 
 ## La base et la structure
 
@@ -113,7 +111,7 @@ La voie se pose sur la structure dans cet ordre : la spine, les traverses, les r
 
 ## Les figures et les notions du guide
 
-Les noms de figures restent en anglais. Les manuels montent les figures, et la page [La physique des montagnes russes](/layout/physics#les-elements) explique comment chacune fonctionne.
+Les noms de figures restent en anglais. Les manuels montent les figures, et la page [La physique d'un coaster](/layout/physics#les-elements) explique comment chacune fonctionne.
 
 | Terme | Définition | Page de référence |
 |---|---|---|
@@ -131,8 +129,8 @@ Les noms de figures restent en anglais. Les manuels montent les figures, et la p
 | **Immelmann** | La première figure après la descente du lift sur le circuit du Legacy Kit. Elle est montée au chapitre 3 du manuel. | [3. Construire l'Immelmann](/legacy/manual#3-construire-l-immelmann) |
 | **Inertie** (inertia) | La propriété d'un objet de résister à un changement de son mouvement. | [Les forces](/layout/physics#les-forces) |
 | **Inversion** | Une figure où le train passe la tête en bas, comme le corkscrew et le looping. | [La forme](/layout/looping#la-forme) |
-| **Looping** | Une boucle verticale en forme de goutte. La page Construire un looping en détaille un. | [Looping](/layout/elements#looping) |
-| **Stall** | Un passage où le train est suspendu la tête en bas à basse vitesse. | [Stall](/layout/elements#stall) |
+| **Looping** | Une boucle verticale en forme de goutte. La page Construire un looping en détaille un. | [Looping](/layout/looping) |
+| **Stall** | Un passage où le train est suspendu la tête en bas à basse vitesse. | [Stall](/layout/stall) |
 
 ## Un même objet, plusieurs noms
 

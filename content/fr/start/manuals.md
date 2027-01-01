@@ -73,7 +73,7 @@ Chaque sujet commun à plusieurs kits est expliqué sur une seule page. Les page
 
 | Sujet | Page de référence |
 |---|---|
-| Assemblages de base, bloc du lift, longueurs des supports, liaison des plateformes | [Les bases du système](/legacy/basics) |
+| Assemblages de base, longueurs des supports, liaison des plateformes | [Les bases du système](/legacy/basics) |
 | Structure et voie du Legacy Kit | [Manuel du Legacy Kit](/legacy/manual) |
 | Circuit du Legacy Plus Kit | [Le circuit Legacy Plus](/legacy/plus-layout) |
 | Structure et voie du Starter Kit | [Manuel du Starter Kit](/legacy/starter-manual) |

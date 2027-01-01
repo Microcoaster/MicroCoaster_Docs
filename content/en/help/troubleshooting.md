@@ -20,7 +20,7 @@ Find your symptom, try the fix. If it does not solve it, ask in the [Help forum]
 
 ### A hill that is too high
 
-The train reaches the foot of the hill without enough speed: it slows down, stops before the top and rolls back into the valley. Lower the top with a shorter support, then run the train again. The [order of the elements](/layout/design#speed) matters too.
+The train reaches the foot of the hill without enough speed: it slows down, stops before the top and rolls back into the valley. Lower the top with a shorter support, then run the train again. The [order of the elements](/layout/physics#the-art-of-shaping) matters too.
 
 ::assembly fault-hill | The train stalls on the hill and rolls back. It is brought back, a shorter tube lowers the top, and the train gets through
 

@@ -12,6 +12,7 @@ This index lists subjects and parts in alphabetical order. Each line leads to th
 
 The name of the page is written next to each subject.
 
+- [101-degree top hat](/layout/top-hat-launch)
 - [18650 cell](/drive/lift-hill#the-cell) Lift V1
 - [Airtime](/layout/physics#g-forces) Coaster physics
 - [Assembly tips](/legacy/tips)
@@ -25,10 +26,10 @@ The name of the page is written next to each subject.
 - [Brake run](/drive/brake-run)
 - [Brake-run catwalk](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
 - [Brake-run segment](/drive/brake-run) Brake run
-- [Bunny hops](/layout/elements#bunny-hops) Elements
+- [Bunny hops](/layout/bunny-hops)
 - [Buying safely](/legacy/kits#buying-safely) Legacy Series kits
 - [Calculating forces, worked figures](/layout/physics#calculating-forces) Coaster physics
-- [Camelback](/layout/elements#camelback) Elements
+- [Camelback](/layout/camelback)
 - [Care of the train](/legacy/train#care) The Legacy train
 - [Catwalk](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
 - [Catwalk link](/legacy/manual#14-lift-hill-catwalk-installation) Legacy Kit manual
@@ -45,22 +46,26 @@ The name of the page is written next to each subject.
 - [Coach](/legacy/train#what-it-is) The Legacy train
 - [Coach body](/legacy/train#step-8-the-front-cover-and-the-bodies) The Legacy train
 - [Coach chassis](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
-- [Cobra roll](/layout/elements#cobra-roll) Elements
+- [Cobra roll](/layout/cobra-roll)
+- [Complete layout](/layout/classic)
 - [Corkscrew](/layout/physics#corkscrews) Coaster physics
 - [Corkscrew, building it](/legacy/manual#4-corkscrew-inversion-construction) Legacy Kit manual
+- [Corner, layout](/layout/corner)
 - [Coupling](/legacy/train#step-6-the-coupling) The Legacy train
 - [Crest](/drive/lift-hill#how-it-works) Lift V1
 - [Crosstie](/legacy/basics#the-track) System fundamentals
 - [Crossties, fitting them](/legacy/manual#10-track-assembly) Legacy Kit manual
 - [Dependencies between subjects](/start/manuals#what-depends-on-what) The manuals and the guide
-- [Dive loop](/layout/elements#dive-loop) Elements
-- [Double down](/layout/elements#double-down) Elements
+- [Desktop layout](/layout/compact)
+- [Dive loop](/layout/dive-loop)
+- [Double down](/layout/double-down)
 - [Drawbar](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
 - [Drops and hills](/layout/physics#drops-and-hills) Coaster physics
 - [Element](/layout/physics#the-art-of-shaping) Coaster physics
-- [Elements, all seventeen animated](/layout/elements) Elements
+- [Elements, one page each](/layout/elements)
 - [Energy](/layout/physics#energy) Coaster physics
 - [Expansions](/legacy/expansions) Legacy Series expansions
+- [Eye of the needle, layout](/layout/needle)
 - [Eye](/legacy/basics#joint-a-to-joint-a) System fundamentals
 - [Fence](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
 - [First run](/legacy/train#first-run) The Legacy train
@@ -70,6 +75,7 @@ The name of the page is written next to each subject.
 - [Flat link](/legacy/chain#what-the-chain-is-made-of) Assembling and fitting the chain
 - [Foot](/legacy/basics#feet-a-to-platform-a) System fundamentals
 - [Forces](/layout/physics#forces) Coaster physics
+- [Four inversions, layout](/layout/four-inversions)
 - [Friction](/layout/physics#friction) Coaster physics
 - [Friction, reducing it](/layout/physics#minimizing-friction) Coaster physics
 - [Front chassis](/legacy/train#step-2-the-front-chassis) The Legacy train
@@ -82,7 +88,7 @@ The name of the page is written next to each subject.
 - [Guide](/layout/physics) Coaster physics
 - [Hand crank](/drive/lift-hill#the-hand-cranked-version) Lift V1
 - [Heartline](/layout/physics#the-heartline) Coaster physics
-- [Heartline roll](/layout/elements#heartline-roll) Elements
+- [Heartline roll](/layout/heartline-roll)
 - [Helixes](/layout/physics#helixes) Coaster physics
 - [Immelmann](/legacy/manual#3-immelmann-construction) Legacy Kit manual
 - [Inertia](/layout/physics#forces) Coaster physics
@@ -109,7 +115,7 @@ The name of the page is written next to each subject.
 - [Lift, speed control](/drive/lift-hill#the-speed-control) Lift V1
 - [Lift-Segment-E](part:legacy-lift-top) Lift-Segment-E
 - [Link with hook](/legacy/chain#the-order-of-the-links) Assembling and fitting the chain
-- [Looping](/layout/elements#looping) Elements
+- [Looping](/layout/looping)
 - [Looping, shape and dimensions](/layout/looping#the-shape) Building a looping
 - [Looping, parts list](/layout/looping#the-parts) Building a looping
 - [Looping, supports](/layout/looping#the-supports) Building a looping
@@ -119,7 +125,7 @@ The name of the page is written next to each subject.
 - [Manuals and guide](/start/manuals#the-four-documents) The manuals and the guide
 - [Mount](/legacy/basics#track-b-and-track-c) System fundamentals
 - [Ordering a part](/legacy/parts#ordering) Legacy Series parts
-- [Overbanked turn](/layout/elements#overbanked-turn) Elements
+- [Overbanked turn](/layout/overbanked-turn)
 - [Part names across the ranges](/legacy/parts#one-part-three-names) Legacy Series parts
 - [Parts index, Legacy Kit](/legacy/manual#16-parts-index) Legacy Kit manual
 - [Parts index, Starter Kit](/legacy/starter-manual#9-components-index) Starter Kit manual
@@ -138,23 +144,24 @@ The name of the page is written next to each subject.
 - [Rails, fitting them](/legacy/manual#12-rail-installation) Legacy Kit manual
 - [Rails, tips](/legacy/tips#rails) Assembly tips for the Legacy Series
 - [Reading order by kit](/start/manuals#where-to-start-with-your-kit) The manuals and the guide
-- [S-curve](/layout/elements#s-curve) Elements
-- [Sea serpent](/layout/elements#sea-serpent) Elements
+- [S-curve](/layout/s-curve)
+- [Sea serpent](/layout/sea-serpent)
 - [Seat](/legacy/train#step-7-the-seats) The Legacy train
 - [Seats and coach bodies](/legacy/train#step-7-the-seats) The Legacy train
 - [Shaping the track, the look](/layout/physics#the-art-of-shaping) Coaster physics
 - [Shaping the track, the handling](/layout/design#shaping-the-track) Designing a layout
 - [Sheet](/legacy/parts) Legacy Series parts
+- [Snail, layout](/layout/snail)
 - [Socket](/legacy/basics#feet-a-to-platform-a) System fundamentals
 - [Speed control](/drive/lift-hill#the-speed-control) Lift V1
 - [Speed of the layout](/layout/design#speed) Designing a layout
-- [Spike](/layout/elements#spike) Elements
+- [Spike](/layout/spike)
 - [Spine](/legacy/manual#8-track-spine-connection) Legacy Kit manual
 - [Spine clip](/legacy/basics#track-b-and-track-c) System fundamentals
 - [Spine, connecting it](/legacy/manual#8-track-spine-connection) Legacy Kit manual
 - [Spine, cutting it](/legacy/manual#9-track-spine-adjustment) Legacy Kit manual
 - [Spine, joining two lengths](/legacy/tips#joining-two-lengths-of-spine) Assembly tips for the Legacy Series
-- [Stall](/layout/elements#stall) Elements
+- [Stall](/layout/stall)
 - [Starter Kit Lite manual](/legacy/lite-manual)
 - [Starter Kit manual](/legacy/starter-manual)
 - [Step](/start/manuals#reading-a-manual-page) The manuals and the guide
@@ -162,8 +169,9 @@ The name of the page is written next to each subject.
 - [Support](/legacy/basics#the-five-support-lengths) System fundamentals
 - [Support and warranty](/help/support)
 - [Support lengths](/legacy/basics#the-five-support-lengths) System fundamentals
+- [Tall top hat](/layout/top-hat-tall)
 - [Tools](/start/before-you-build#tools) Before you build
-- [Top hat](/layout/elements#top-hat) Elements
+- [Top hat](/layout/top-hat)
 - [Track](/legacy/basics#the-track) System fundamentals
 - [Track-B and Track-C](/legacy/basics#track-b-and-track-c) System fundamentals
 - [Track-Bridge](/legacy/manual#10-track-assembly) Legacy Kit manual
@@ -173,12 +181,14 @@ The name of the page is written next to each subject.
 - [Train, the parts](/legacy/train#the-parts-of-the-train) The Legacy train
 - [Train, weight distribution](/layout/physics#train-design-and-weight-distribution) Coaster physics
 - [Trestle](/legacy/basics#joint-a-to-joint-a) System fundamentals
+- [Triangle, layout](/layout/triangle)
 - [Troubleshooting](/help/troubleshooting)
+- [Under the lift, layout](/layout/under-lift)
 - [USB-C socket of the lift unit](/drive/lift-hill#the-cell) Lift V1
 - [V-Track](/legacy/kits#the-system) Legacy Series kits
 - [Wheel assembly](/legacy/train#step-1-the-four-wheel-assemblies) The Legacy train
 - [Wheels](/legacy/train#the-wheels) The Legacy train
-- [Zero-g roll](/layout/elements#zero-g-roll) Elements
+- [Zero-g roll](/layout/zero-g-roll)
 
 ## Parts
 
@@ -240,6 +250,7 @@ The pages of the documentation, in the order of the table of contents.
 - **Legacy Series**: [Legacy Series kits](/legacy/kits), [System fundamentals](/legacy/basics), [Legacy Kit manual](/legacy/manual), [Starter Kit manual](/legacy/starter-manual), [Starter Kit Lite manual](/legacy/lite-manual), [The Legacy Plus layout](/legacy/plus-layout), [Assembling and fitting the chain](/legacy/chain), [The Legacy train](/legacy/train), [Legacy Series parts](/legacy/parts), [Legacy Series expansions](/legacy/expansions), [Assembly tips for the Legacy Series](/legacy/tips)
 - [Founders Edition](/founders/overview)
 - **Zephyr**: [Zephyr](/zephyr/overview), [Printable all-in-one model](/zephyr/printable-model)
-- **Legacy Series layouts**: [Layouts to build](/layout/circuits), [Designing a layout](/layout/design), [Coaster physics](/layout/physics), [Building a looping](/layout/looping), [Elements](/layout/elements), [A desktop layout](/layout/compact), [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions)
-- **Lift, brakes and launch**: [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run)
+- **Legacy Series layouts**: [Layouts to build](/layout/circuits), [The triangle](/layout/triangle), [Under the lift](/layout/under-lift), [A desktop layout](/layout/compact), [The snail](/layout/snail), [A complete layout](/layout/classic), [The corner](/layout/corner), [The eye of the needle](/layout/needle), [Four inversions](/layout/four-inversions), [Designing a layout](/layout/design), [Coaster physics](/layout/physics)
+- **Elements**: [Elements](/layout/elements), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Tall top hat](/layout/top-hat-tall), [101-degree top hat](/layout/top-hat-launch), [Helix](/layout/helix), [S-curve](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Building a looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Spike](/layout/spike)
+- **Lift and brakes**: [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run)
 - **Help**: [Troubleshooting](/help/troubleshooting), [Support and warranty](/help/support)

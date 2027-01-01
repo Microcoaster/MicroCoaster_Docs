@@ -13,9 +13,9 @@ Le lift du [Starter Kit](part:kit-starter-kit), et une spirale qui se resserre c
 ## Le parcours
 
 1. **La descente.** Courte : la voie s'arrête de descendre à 15 cm de la table.
-2. **[La spirale](/layout/elements#helice).** Un tour et demi, de plus en plus serré. Le train descend doucement jusqu'à 7 cm.
+2. **[La spirale](/layout/helix).** Un tour et demi, de plus en plus serré. Le train descend doucement jusqu'à 7 cm.
 3. **Le passage.** La voie ressort sous l'entrée de la spirale.
-4. **[La vrille](/layout/elements#heartline-roll).** Un tour complet sur place, à 5 cm de la table.
+4. **[La vrille](/layout/heartline-roll).** Un tour complet sur place, à 5 cm de la table.
 5. **Le virage final.** Un demi-tour ramène le train au pied du lift.
 
 ::assembly on-ride-snail | Le même tour, à bord
