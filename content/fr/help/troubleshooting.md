@@ -2,7 +2,7 @@
 title: Dépannage
 description: Les problèmes que les propriétaires rencontrent le plus souvent, avec leur cause et leur solution. Train, lift, voie et structure.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème, posez la question dans le [forum Entraide](forum:f/entraide) : indiquez quel kit vous avez et ce que vous avez déjà essayé, et ajoutez une photo ou une courte vidéo. Pour une pièce cassée ou manquante, allez sur [Support et garantie](/help/support).
@@ -18,6 +18,20 @@ Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème
 | Ne revient pas sur le lift | Vitesse perdue dans une section inclinée plus tôt dans le circuit | Corrigez l'inclinaison des sections basses, rehaussez la colline qui précède. Desserrez le frein |
 | Roulait bien, reste maintenant coincé dans un creux | Changement de température dans la pièce | Remodelez la voie |
 
+### Une bosse trop haute
+
+Le train arrive au pied de la bosse sans assez d'élan : il ralentit, s'arrête avant le sommet et redescend dans le creux. Abaissez le sommet avec un support plus court, puis relancez le train. L'[ordre des figures](/layout/design#la-vitesse) compte aussi.
+
+::assembly fault-hill | Le train cale sur la bosse et redescend. On le ramène, un tube plus court abaisse le sommet, et le train passe
+
+### Une traverse mal clipsée
+
+Le train s'arrête d'un coup, toujours au même endroit. Poussez-le à la main pour trouver la pièce qui dépasse, reculez-le, puis reclipsez-la sur le rail.
+
+::assembly fault-tie | La traverse noire est sortie du rail et arrête les roues. On recule le train, elle se reclipse, et le train passe
+
+Si la voie plie sous le train, le remède est d'ajouter un support : voir [Les supports](/layout/design#les-supports).
+
 ## Sur le lift
 
 | Symptôme | Cause probable | Solution |
@@ -29,6 +43,12 @@ Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème
 | Les wagons se détachent sur le lift | Mauvaises vis dans les segments du lift | Utilisez des M2x4 |
 | Le lift reste lent quel que soit le réglage du bouton | Le bouton de vitesse change très peu la vitesse de la chaîne | Rien à corriger : c'est normal |
 | Le lift ne tourne pas | Accu vide ou placé à l'envers | Vérifiez le sens de l'accu, puis chargez-le à part, dans un chargeur. Voir [L'accu du lift](/drive/lift-hill#l-accu) |
+
+### La chaîne à l'envers
+
+La chaîne tourne, mais le train reste au pied du lift. Ses crochets présentent leur côté arrondi et glissent sous le taquet du train. Retirez la chaîne et reposez-la dans [le bon sens](/legacy/chain#le-sens-de-la-chaine).
+
+::assembly fault-chain | Lift vu en transparence : les crochets, en noir, passent sous le train sans l'attraper
 
 Les détails sont sur [Lift V1](/drive/lift-hill#problemes-courants).
 

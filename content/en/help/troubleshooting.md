@@ -2,7 +2,7 @@
 title: Troubleshooting
 description: The problems owners meet most often, with their cause and their fix. Train, lift, track and structure.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Find your symptom, try the fix. If it does not solve it, ask in the [Help forum](forum:f/entraide): say which kit you have and what you have already tried, and add a photo or a short video. For a broken or missing part, go to [Support and warranty](/help/support).
@@ -18,6 +18,20 @@ Find your symptom, try the fix. If it does not solve it, ask in the [Help forum]
 | Does not come back onto the lift | Speed lost in a banked section earlier in the layout | Correct the banking of the lower sections, raise the hill before. Loosen the brake |
 | Ran well, now gets stuck in a valley | Change of temperature in the room | Reshape the track |
 
+### A hill that is too high
+
+The train reaches the foot of the hill without enough speed: it slows down, stops before the top and rolls back into the valley. Lower the top with a shorter support, then run the train again. The [order of the elements](/layout/design#speed) matters too.
+
+::assembly fault-hill | The train stalls on the hill and rolls back. It is brought back, a shorter tube lowers the top, and the train gets through
+
+### A badly clipped crosstie
+
+The train stops dead, always in the same place. Push it by hand to find the part that sticks out, move it back, then clip that part onto the rail again.
+
+::assembly fault-tie | The black crosstie has come off the rail and stops the wheels. The train is moved back, the crosstie is clipped on again, and the train gets through
+
+If the track flexes under the train, the fix is to add a support: see [Supports](/layout/design#supports).
+
 ## On the lift
 
 | Symptom | Likely cause | Fix |
@@ -29,6 +43,12 @@ Find your symptom, try the fix. If it does not solve it, ask in the [Help forum]
 | Coaches come apart on the lift | Wrong fasteners in the lift segments | Use M2x4 |
 | The lift stays slow whatever the knob | The speed control changes the speed of the chain very little | Nothing to fix: this is normal |
 | The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, then charge it separately, in a charger. See [The lift's cell](/drive/lift-hill#the-cell) |
+
+### The chain the wrong way round
+
+The chain turns, but the train stays at the foot of the lift. The hooks show their rounded side and slide under the chain dog of the train. Take the chain off and fit it again [the right way round](/legacy/chain#which-way-round-the-chain-goes).
+
+::assembly fault-chain | The lift seen through: the hooks, in black, pass under the train without grabbing it
 
 Details on [Lift V1](/drive/lift-hill#common-problems).
 
