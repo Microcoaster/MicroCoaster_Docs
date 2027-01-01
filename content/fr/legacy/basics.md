@@ -71,6 +71,14 @@ Un Fundament se pose aussi directement sur une plateforme.
 
 ::assembly fundament | Un Fundament posé sur le trou d'une plateforme, puis un support planté dedans
 
+## Un joint trop serré ou trop lâche
+
+**Un joint est trop serré.** Les joints serrent fort, et c'est voulu : les rails mettent toute la structure sous tension. Ils s'assouplissent à l'usage. Servez-vous de l'outil métallique du kit comme d'un levier et tournez le support pour le mettre en place. Un léger coup de papier de verre fonctionne aussi.
+
+**Un joint est trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle. Si un raccord ne tient vraiment pas, [ouvrez un ticket](/help/support).
+
+::assembly joint-tape | Le support a du jeu : un tour de ruban isolant sur l'embout mâle, et il tient
+
 ## Les cinq longueurs de supports
 
 Un support est un tube rond. Les supports font les jambes et les jambes de force de la structure, et leurs bouts reçoivent les joints. Le dessin ci-dessous les range par longueur et leur donne une lettre.
@@ -91,7 +99,7 @@ Triez les vôtres avant de monter : la bonne longueur se trouve alors d'un coup 
 
 Les lettres servent dans toute la suite. Les dessins de montage les écrivent sur chaque tube. Les supports sont vendus ensemble sous le nom [Support-Beams A / B / C / D / E](part:legacy-support-beams).
 
-Les mêmes lettres désignent les supports du looping, voir [Construire un looping](/layout/looping). L'écart à garder entre deux supports est donné dans [Le train perd de la vitesse](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps). Si une longueur manque ou ne rentre pas, voir [Supports et joints](/legacy/tips#supports-et-joints).
+Les mêmes lettres désignent les supports du looping, voir [Construire un looping](/layout/looping). L'écart à garder entre deux supports est donné dans [Le train perd de la vitesse](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps). S'il manque une longueur, voir [Support](/help/support).
 
 ## La liaison des plateformes
 

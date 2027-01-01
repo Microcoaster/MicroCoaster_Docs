@@ -4,7 +4,7 @@ nav: Starter Kit manual
 description: The full Starter Kit build in 3D, step by step, with the parts of each step, the full index and the manual as a PDF.
 forum: legacy
 updated: 2027-01-01
-prev: legacy/basics
+prev: legacy/track
 next: legacy/chain
 toc: 2
 ---
@@ -209,7 +209,7 @@ Carry on to the lift unit, with the last five clips.
 
 ::scene starter 24 sans | The spine on the second loop, with five clips
 
-It ends in the collar of the lift unit. More useful moves are in the [Assembly tips](/legacy/tips#spine).
+It ends in the collar of the lift unit. More useful moves are in [Laying and shaping the track](/legacy/track#the-spine).
 
 ::scene starter 25 sans | The spine pushed into the collar of the lift unit
 
@@ -241,7 +241,7 @@ Start at the middle of the Track-Bridge and come back to it. Press each rail int
 
 ::scene starter 28 sans | The two rails fitted on the whole layout
 
-Back at the middle of the Track-Bridge, cut both rails with a blade: the move is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation). More useful moves are in the [Assembly tips](/legacy/tips#rails).
+Back at the middle of the Track-Bridge, cut both rails with a blade: the move is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation). More useful moves are in [Laying and shaping the track](/legacy/track#the-rails).
 
 ::scene starter 29 sans | The rails on the Track-Bridge, close up
 
@@ -255,7 +255,7 @@ The order of the links and the fitting, step by step, are on the page [Assemblin
 
 ## 8. Chassis assembly guide
 
-The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/train#first-run).
+The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/first-run).
 
 ::scene starter 31 sans | The train on the slope of the lift
 

@@ -51,7 +51,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Colle des garde-corps](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
 - [Collerette](/legacy/basics#joint-c) Les bases du système
 - [Commander une pièce](/legacy/parts#commander) Les pièces de la Legacy Series
-- [Conseils de montage](/legacy/tips)
+- [Poser et former la voie](/legacy/track)
 - [Console](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
 - [Corkscrew](/layout/corkscrew) Figures Legacy Series
 - [Corkscrew, le monter](/legacy/manual#4-construire-le-corkscrew) Manuel du Legacy Kit
@@ -99,7 +99,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Index des pièces, Starter Kit Lite](/legacy/lite-manual#9-index-des-pieces) Manuel du Starter Kit Lite
 - [Inertie](/layout/physics#les-forces) La physique d'un coaster
 - [Inversion](/layout/looping#la-forme) Construire un looping
-- [Joint trop serré ou trop lâche](/legacy/tips#supports-et-joints) Conseils de montage pour la Legacy Series
+- [Joint trop serré ou trop lâche](/legacy/basics#un-joint-trop-serre-ou-trop-lache) Les bases du système
 - [Joint-A](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Joint-B](/legacy/basics#joint-a-sur-joint-b) Les bases du système
 - [Joint-C](/legacy/basics#joint-c) Les bases du système
@@ -142,12 +142,12 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Pignon](/legacy/chain#poser-la-chaine) Monter et poser la chaîne
 - [Plateforme](/legacy/basics#la-liaison-des-plateformes) Les bases du système
 - [Platform-D et Platform-E](/legacy/parts#la-base) Les pièces de la Legacy Series
-- [Premier tour](/legacy/train#premier-tour) Le train Legacy
+- [Premier tour](/legacy/first-run) Premier tour et réglages
 - [Prise USB-C du bloc du lift](/drive/lift-hill#l-accu) Lift V1
 - [Python coach](/legacy/train#ce-que-c-est) Le train Legacy
 - [Quatre inversions, circuit](/layout/four-inversions)
 - [Rail](/legacy/manual#12-installer-les-rails) Manuel du Legacy Kit
-- [Rails, conseils](/legacy/tips#rails) Conseils de montage pour la Legacy Series
+- [Rails, conseils](/legacy/track#les-rails) Poser et former la voie
 - [Rails, les poser](/legacy/manual#12-installer-les-rails) Manuel du Legacy Kit
 - [Roues](/legacy/train#les-roues) Le train Legacy
 - [Roulement à billes](/legacy/train#etape-6-l-attelage) Le train Legacy
@@ -160,7 +160,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Spine](/legacy/manual#8-raccorder-la-spine-de-la-voie) Manuel du Legacy Kit
 - [Spine, la couper](/legacy/manual#9-ajuster-la-spine) Manuel du Legacy Kit
 - [Spine, la raccorder](/legacy/manual#8-raccorder-la-spine-de-la-voie) Manuel du Legacy Kit
-- [Spine, raccorder deux longueurs](/legacy/tips#raccorder-deux-longueurs-de-spine) Conseils de montage pour la Legacy Series
+- [Spine, raccorder deux longueurs](/layout/joining#raccorder-deux-longueurs-de-spine) Raccorder une figure
 - [Stall](/layout/stall)
 - [Structure](/start/manuals#ce-qui-depend-de-quoi) Les manuels et le guide
 - [Support](/legacy/basics#les-cinq-longueurs-de-supports) Les bases du système
@@ -247,9 +247,9 @@ Les pages de la documentation, dans l'ordre du sommaire.
 
 - **Pour commencer** : [Quelle génération ai-je ?](/start/generations), [Les manuels et le guide](/start/manuals), [Avant de monter](/start/before-you-build), [Glossaire](/start/glossary)
 - [Founders Edition](/founders/overview)
-- **Legacy Series** : [Les kits Legacy Series](/legacy/kits), [Les bases du système](/legacy/basics), [Manuel du Starter Kit Lite](/legacy/lite-manual), [Manuel du Starter Kit](/legacy/starter-manual), [Manuel du Legacy Kit](/legacy/manual), [Monter et poser la chaîne](/legacy/chain), [Le train Legacy](/legacy/train), [Les extensions Legacy Series](/legacy/expansions), [Les pièces de la Legacy Series](/legacy/parts), [Conseils de montage pour la Legacy Series](/legacy/tips)
+- **Legacy Series** : [Les kits Legacy Series](/legacy/kits), [Les bases du système](/legacy/basics), [Poser et former la voie](/legacy/track), [Manuel du Starter Kit Lite](/legacy/lite-manual), [Manuel du Starter Kit](/legacy/starter-manual), [Manuel du Legacy Kit](/legacy/manual), [Monter et poser la chaîne](/legacy/chain), [Le train Legacy](/legacy/train), [Premier tour et réglages](/legacy/first-run), [Les extensions Legacy Series](/legacy/expansions), [Démonter, réutiliser, ranger](/legacy/take-apart), [Les pièces de la Legacy Series](/legacy/parts)
 - **Circuits Legacy Series** : [Les circuits à construire](/layout/circuits), [Le circuit Legacy Plus](/legacy/plus-layout), [Le triangle](/layout/triangle), [Sous le lift](/layout/under-lift), [Un circuit de bureau](/layout/compact), [L'escargot](/layout/snail), [Un circuit complet](/layout/classic), [L'équerre](/layout/corner), [Le chas de l'aiguille](/layout/needle), [Quatre inversions](/layout/four-inversions), [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics)
-- **Figures Legacy Series** : [Les figures](/layout/elements), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Grand top hat](/layout/top-hat-tall), [Top hat à 101 degrés](/layout/top-hat-launch), [Hélice](/layout/helix), [Virages en S](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Construire un looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Flèche](/layout/spike)
-- **Modules** : [Lift V1](/drive/lift-hill), [Zone de freinage](/drive/brake-run), [Les prochains modules](/drive/coming-soon)
+- **Figures Legacy Series** : [Les figures](/layout/elements), [Raccorder une figure](/layout/joining), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Grand top hat](/layout/top-hat-tall), [Top hat à 101 degrés](/layout/top-hat-launch), [Hélice](/layout/helix), [Virages en S](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Construire un looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Flèche](/layout/spike)
+- **Modules Legacy Series** : [Lift V1](/drive/lift-hill), [Zone de freinage](/drive/brake-run), [Les prochains modules](/drive/coming-soon)
 - **Zephyr** : [Zephyr](/zephyr/overview), [Modèle tout-en-un à imprimer](/zephyr/printable-model)
 - **Aide** : [Dépannage](/help/troubleshooting), [Support et garantie](/help/support)

@@ -4,7 +4,7 @@ nav: Manuel Starter Kit Lite
 description: Le montage complet du Starter Kit Lite en 3D, étape par étape, avec les pièces de chaque étape et l'index complet.
 forum: legacy
 updated: 2026-12-31
-prev: legacy/basics
+prev: legacy/track
 next: legacy/chain
 toc: 2
 ---
@@ -137,7 +137,7 @@ La spine est le tube noir du milieu de la voie. Elle part du haut du lift, passe
 
 ::scene lite 16 sans | La spine sur les sept têtes, un clip au-dessus de chacune
 
-Tournez chaque tête dans l'axe de la spine, puis serrez les boulons. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#spine).
+Tournez chaque tête dans l'axe de la spine, puis serrez les boulons. D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#la-spine).
 
 ::scene lite 17 sans | Un clip de spine en place sur sa tête
 
@@ -165,7 +165,7 @@ Partez de l'entrée du bloc et revenez-y. Pressez chaque rail dans les bouts des
 
 ::scene lite 20 sans | Les deux rails posés sur tout le circuit
 
-De retour à l'entrée du bloc, coupez chaque rail à la longueur. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
+De retour à l'entrée du bloc, coupez chaque rail à la longueur. D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#les-rails).
 
 ::scene lite 21 sans | Les rails à l'entrée du bloc du lift, de près
 
@@ -179,7 +179,7 @@ L'ordre des maillons est sur la page [Monter et poser la chaîne](/legacy/chain#
 
 ## 8. Monter le train
 
-Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/train#premier-tour).
+Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/first-run).
 
 ::scene lite 23 sans | Le train sur la pente du lift
 

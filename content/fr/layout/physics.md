@@ -72,7 +72,7 @@ L'air freine aussi le train, mais aux vitesses d'un modèle c'est une petite par
 
 Les pertes s'additionnent avec la longueur de voie. Sur un Legacy Kit, environ 30 cm de descente alimentent environ 3,5 m de voie libre. Le tour ne se boucle que si la voie prend, en moyenne, moins de 9 cm de hauteur par mètre.
 
-Pour mesurer les pertes d'une section, lâchez le train d'une hauteur connue h1 et notez la hauteur h2 qu'il atteint dans la montée suivante. La fraction perdue est 1 − h2/h1. Pour trouver où une section frotte, poussez le train lentement à la main, comme décrit dans [Pendant vos essais](/legacy/tips#pendant-vos-essais).
+Pour mesurer les pertes d'une section, lâchez le train d'une hauteur connue h1 et notez la hauteur h2 qu'il atteint dans la montée suivante. La fraction perdue est 1 − h2/h1. Pour trouver où une section frotte, poussez le train lentement à la main, comme décrit dans [Un tour à la main](/legacy/first-run#un-tour-a-la-main).
 
 Le frottement est aussi ce qui arrête le train à la fin du tour : voir [Zone de freinage](/drive/brake-run).
 
@@ -135,7 +135,7 @@ Ce que coûte un corkscrew, c'est la vrille. Plus elle est serrée, plus le trai
 
 - Étirez-le. Un corkscrew plus long retourne le train plus lentement pour le même résultat.
 - Vrillez régulièrement d'un bout à l'autre, autour de la heartline plutôt qu'autour de la spine.
-- Recoupez les rails. Dans une vrille, un rail est plus court que l'autre : voir [Rails](/legacy/tips#rails).
+- Recoupez les rails. Dans une vrille, un rail est plus court que l'autre : voir [Rails](/legacy/track#les-rails).
 
 Un train qui s'arrête dans un corkscrew signale une vrille trop serrée : voir [La vitesse](/layout/design#la-vitesse).
 

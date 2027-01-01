@@ -72,7 +72,7 @@ The air also slows the train, but at the speeds of a model it is a small share o
 
 Losses add up with the length of track. On a Legacy Kit, about 30 cm of descent feed about 3.5 m of free track. The lap closes only if the track takes, on average, less than 9 cm of height per metre.
 
-To measure the losses of a section, let the train go from a known height h1 and note the height h2 it reaches on the next climb. The fraction lost is 1 − h2/h1. To find where a section rubs, push the train slowly by hand, as described in [While you test](/legacy/tips#while-you-test).
+To measure the losses of a section, let the train go from a known height h1 and note the height h2 it reaches on the next climb. The fraction lost is 1 − h2/h1. To find where a section rubs, push the train slowly by hand, as described in [One lap by hand](/legacy/first-run#one-lap-by-hand).
 
 Friction is also what stops the train at the end of the lap: see [Brake run](/drive/brake-run).
 
@@ -135,7 +135,7 @@ What a corkscrew costs is the twist. The tighter it is, the faster the train has
 
 - Stretch it. A longer corkscrew rolls the train more slowly for the same result.
 - Twist evenly from one end to the other, around the heartline rather than around the spine.
-- Trim the rails. In a roll one rail is shorter than the other: see [Rails](/legacy/tips#rails).
+- Trim the rails. In a roll one rail is shorter than the other: see [Rails](/legacy/track#the-rails).
 
 A train that stops in a corkscrew points to a twist that is too tight: see [Speed](/layout/design#speed).
 

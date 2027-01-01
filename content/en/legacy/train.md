@@ -154,22 +154,6 @@ The train is complete.
 - Hobby tweezers help with the small parts.
 - Put all the wheels in, snap the assembly shut, then press on the middle beam while you push the pins in.
 
-## First run
-
-On the Starter Kit, the Legacy Kit and the Legacy Plus Kit, the train goes onto the track at the Track-Bridge, where the rails are cut. Unclip the two rail ends on the lift side and lift them. Slide the train onto them, front towards the lift, then clip the rails back.
-
-The Starter Kit Lite has no Track-Bridge. The move is the same at the entry of the lift unit, where the rails are cut: unclip their ends, slide the train on, then clip them back.
-
-::assembly train-on | The Track-Bridge, in black: the two rails lift, the train slides onto them and rolls to the foot of the lift, then the rails clip back
-
-1. Roll the train by hand through the whole layout. It must not catch anywhere.
-2. Put the train at the foot of the lift and switch the lift unit on, or turn the crank of the Starter Kit Lite. The chain catches the train and carries it up to the crest. With the motor it climbs slowly, wherever the speed control is set.
-3. On the Legacy Kit, watch this first run from the side of the brake run and set its two screws: they set how hard it slows the train, up to a full stop. See [Brake run](/drive/brake-run).
-
-::gallery kit-legacy-kit 6 | The train at the foot of the lift, picked up by the chain
-
-If the train does not finish the lap, go to [Troubleshooting](/help/troubleshooting).
-
 ## Care
 
 Two rules are enough.

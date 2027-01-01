@@ -4,7 +4,7 @@ nav: Starter Kit Lite manual
 description: The full Starter Kit Lite build in 3D, step by step, with the parts of each step and the full index.
 forum: legacy
 updated: 2026-12-31
-prev: legacy/basics
+prev: legacy/track
 next: legacy/chain
 toc: 2
 ---
@@ -137,7 +137,7 @@ The spine is the black tube in the middle of the track. It starts at the top of 
 
 ::scene lite 16 sans | The spine over the seven heads, with a clip above each one
 
-Turn each head in line with the spine, then tighten the bolts. More useful moves are in the [Assembly tips](/legacy/tips#spine).
+Turn each head in line with the spine, then tighten the bolts. More useful moves are in [Laying and shaping the track](/legacy/track#the-spine).
 
 ::scene lite 17 sans | A spine clip in place on its head
 
@@ -165,7 +165,7 @@ Start at the entry of the unit and come back to it. Press each rail into the end
 
 ::scene lite 20 sans | The two rails fitted on the whole layout
 
-Back at the entry of the unit, cut each rail to length. More useful moves are in the [Assembly tips](/legacy/tips#rails).
+Back at the entry of the unit, cut each rail to length. More useful moves are in [Laying and shaping the track](/legacy/track#the-rails).
 
 ::scene lite 21 sans | The rails at the entry of the lift unit, close up
 
@@ -179,7 +179,7 @@ The order of the links is on the page [Assembling and fitting the chain](/legacy
 
 ## 8. Train assembly
 
-The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/train#first-run).
+The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/first-run).
 
 ::scene lite 23 sans | The train on the slope of the lift
 

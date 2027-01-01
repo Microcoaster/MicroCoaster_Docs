@@ -397,6 +397,8 @@ function create() {
   const DOORS = { start: 'start/generations', founders: 'founders/overview', legacy: 'legacy/kits', layout: 'layout/circuits', drive: 'drive/lift-hill', zephyr: 'zephyr/overview', help: 'help/troubleshooting' };
   app.get(`${langPath}/:door(${Object.keys(DOORS).join('|')})`, (req, res) => res.redirect(302, `${prefix(langOf(req))}/${DOORS[req.params.door]}`));
   app.get('/en', (req, res) => res.redirect(302, '/'));
+  // Page dissoute en janvier 2027 : ses conseils sont sur les pages des gestes.
+  app.get(`${langPath}/legacy/tips`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/legacy/track`));
 
   app.get(`${langPath}/:section/:page`, (req, res, next) => {
     const lang = langOf(req);

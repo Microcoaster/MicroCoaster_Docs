@@ -59,6 +59,6 @@ Les gestes sont détaillés dans Les bases du système : [lier deux plateformes]
 
 ## Raccorder et essayer
 
-La voie entre à 10 cm de la table, et le train ressort par là. La première plateforme se lie à celles du circuit. La spine se prolonge bout à bout : voir [Raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine). Les rails se coupent à l'entrée. Un [pont de voie](/legacy/expansions#track-bridges-bundle) y fait un raccord propre ; il n'est pas obligatoire.
+La voie entre à 10 cm de la table, et le train ressort par là. Le raccord de l'entrée se fait comme pour les autres figures : voir [Raccorder une figure](/layout/joining).
 
 Poussez d'abord le train à la main jusque dans l'arrondi, puis laissez-le redescendre. Le haut de la voie est ouvert : augmentez l'élan petit à petit, et gardez une main au-dessus pendant les premiers essais.

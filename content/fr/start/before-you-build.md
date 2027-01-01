@@ -30,7 +30,7 @@ Dans la boîte :
 - une lame, pour couper la spine et les rails, et un mètre ruban ;
 - un très petit tournevis plat, du type utilisé pour les lunettes, pour ouvrir les maillons ;
 - des brucelles (pince fine de modélisme) pour le train ;
-- de la colle cyanoacrylate (super glue) pour les garde-corps des [passerelles](/legacy/tips#passerelles). Elle n'est pas dans la boîte ;
+- de la colle cyanoacrylate (super glue) pour les garde-corps des [passerelles](/legacy/manual#11-installer-la-passerelle-de-freinage). Elle n'est pas dans la boîte ;
 - du papier de verre fin pour un joint trop serré ;
 - du ruban isolant pour un joint trop lâche ;
 - un sèche-cheveux, utilisé avec douceur, pour ramollir un rail qui résiste.

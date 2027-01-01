@@ -71,6 +71,14 @@ A Fundament also goes straight onto a platform.
 
 ::assembly fundament | A Fundament set on the hole of a platform, then a support pushed into it
 
+## A joint too tight or too loose
+
+**A joint is too tight.** The joints grip hard on purpose: the rails put the whole structure under tension. They ease with use. Use the metal tool from the kit as a lever and twist the support into place. A light pass of sandpaper also works.
+
+**A joint is too loose.** Wrap a small piece of electrical tape around the male end. If a connector really does not hold, [open a ticket](/help/support).
+
+::assembly joint-tape | The support has some play: one turn of electrical tape around the male end, and it holds
+
 ## The five support lengths
 
 A support is a round tube. Supports make the legs and the braces of the structure, and their ends receive the joints. The drawing below lines them up by length and gives each a letter.
@@ -91,7 +99,7 @@ Sort yours before you build: the right length is then found at a glance.
 
 The letters are used all the way through. The build drawings write them on each tube. The supports are sold together as [Support-Beams A / B / C / D / E](part:legacy-support-beams).
 
-The same letters name the supports of the looping, see [Building a looping](/layout/looping). The spacing to keep between two supports is given in [The train loses speed](/legacy/train#the-train-loses-speed-over-time). If a length is missing or does not fit, see [Supports and joints](/legacy/tips#supports-and-joints).
+The same letters name the supports of the looping, see [Building a looping](/layout/looping). The spacing to keep between two supports is given in [The train loses speed](/legacy/train#the-train-loses-speed-over-time). If a length is missing, see [Support](/help/support).
 
 ## The platform connection
 

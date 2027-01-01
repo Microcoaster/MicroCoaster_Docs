@@ -38,13 +38,13 @@ The length of track does not include the lift.
 
 The order is the same for these eight layouts. The page of each one gives what is specific to it: the steps of the manual to keep, the place of the supports, the length to cut and the brake.
 
-1. **The lift.** Build it with the manual of your kit. If it is already built, take only the rest apart: it [keeps its chain](/legacy/tips#chain).
+1. **The lift.** Build it with the manual of your kit. If it is already built, take only the rest apart: it [keeps its chain](/legacy/take-apart#keeping-the-lift).
 2. **The base, the supports and the heads.** Follow [Building an element](/layout/elements#building-an-element), with the platforms and the table of the layout.
 3. **The spine.** It starts [in the top of the lift](/legacy/manual#8-track-spine-connection), goes from head to head and ends [in the ring of the lift unit](/legacy/manual#9-track-spine-adjustment).
 4. **The crossties.** Clip them onto the spine, then place the Track-Bridge [on the head nearest to the lift unit](/legacy/manual#10-track-assembly).
 5. **The rails.** They start from the Track-Bridge and come back to it: see [Rail installation](/legacy/manual#12-rail-installation).
 6. **The chain.** If it is not in the lift yet, [fit it](/legacy/chain#fitting-the-chain). The lift is the one of your kit, with the same [number of links](/legacy/chain#how-many-links). For the Legacy Plus, see [its step 7](/legacy/plus-layout#7-the-chain).
-7. **The first lap.** [Put the train on the track](/legacy/train#first-run) and push it round one lap by hand. If it catches or slows down, see [While you test](/legacy/tips#while-you-test).
+7. **The first lap.** [Put the train on the track](/legacy/first-run) and push it round one lap by hand. If it catches or slows down, see [One lap by hand](/legacy/first-run#one-lap-by-hand).
 
 ### The track
 
@@ -55,7 +55,7 @@ Track already cut for the layout of the manual is too short for these layouts, e
 - [Rails&Spine Replacement](part:legacy-rails-spine): two rails and one spine, without crossties;
 - [Track-Bundles](part:legacy-track-bundles): the rails, the spine and some Track-A. Those in the list of a layout are not sold on their own: they come with this set.
 
-A set shorter than the cut given extends your track. The rails then meet on a [track bridge](/legacy/expansions#track-bridges-bundle), and the spine is [joined](/legacy/tips#joining-two-lengths-of-spine).
+A set shorter than the cut given extends your track. The rails then meet on a [track bridge](/legacy/expansions#track-bridges-bundle), and the spine is [joined](/layout/joining#joining-two-lengths-of-spine).
 
 ### The brake
 

@@ -4,7 +4,7 @@ nav: Manuel Legacy Kit
 description: Le montage complet du Legacy Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et la passerelle du lift.
 forum: legacy
 updated: 2027-01-01
-prev: legacy/basics
+prev: legacy/track
 next: legacy/chain
 toc: 2
 ---
@@ -225,7 +225,7 @@ Elle commence dans le trou du Lift-Segment-E, en haut du lift.
 
 ### 8.2 Corkscrew et hélice
 
-Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les clips, voyez [Spine](/legacy/tips#spine).
+Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les clips, voyez [Spine](/legacy/track#la-spine).
 
 ::kitstep legacy 8 26
 
@@ -235,7 +235,7 @@ Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les 
 
 ### 9.1 Couper à la zone de freinage
 
-La spine ne traverse pas la zone de freinage. Coupez-la avec une lame au début du segment et engagez-y le bout. Coupée trop court, elle ne se rallonge qu'avec un [raccord collé](/legacy/tips#raccorder-deux-longueurs-de-spine).
+La spine ne traverse pas la zone de freinage. Coupez-la avec une lame au début du segment et engagez-y le bout. Coupée trop court, elle ne se rallonge qu'avec un [raccord collé](/layout/joining#raccorder-deux-longueurs-de-spine).
 
 ::assembly cut-spine | Présentez la spine à côté du segment et coupez-la à l'entrée. Le bout s'engage dans son logement, et l'autre partie repart de la sortie
 
@@ -267,7 +267,7 @@ Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'un après l'autre, en
 
 ### 10.2 Traverses du corkscrew et de l'hélice
 
-L'inclinaison de la voie se joue ici : voyez [Rails](/legacy/tips#rails).
+L'inclinaison de la voie se joue ici : voyez [Rails](/legacy/track#les-rails).
 
 ::kitstep legacy 10 32
 
@@ -285,7 +285,7 @@ Le [Track-Bridge](part:legacy-track-bridge) prend place au-dessus de la tête la
 
 ### 11.1 Le garde-corps
 
-Collez le garde-corps sur le tablier à la colle cyanoacrylate (super glue), qui n'est pas fournie. La dose par poteau est dans [Passerelles](/legacy/tips#passerelles).
+Collez le garde-corps sur le tablier à la colle cyanoacrylate (super glue), qui n'est pas fournie. Une goutte d'environ 1 mm par poteau suffit.
 
 ::assembly glue-brake | Une goutte dans chaque logement, le garde-corps descend d'un seul geste, et la passerelle ira se poser sur ses deux consoles
 
@@ -315,7 +315,7 @@ Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bout
 
 ::scene legacy 37 sans | Les deux rails posés sur tout le circuit
 
-Coupez au milieu du Track-Bridge les deux rails, le gauche et le droit, avec une lame, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour [mettre le train sur la voie](/legacy/train#premier-tour). D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
+Coupez au milieu du Track-Bridge les deux rails, le gauche et le droit, avec une lame, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour [mettre le train sur la voie](/legacy/first-run). D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#les-rails).
 
 ::assembly cut-rail | Les deux rails se coupent au milieu du Track-Bridge, puis leurs bouts se clipsent dessus
 
@@ -356,7 +356,7 @@ Trois logements restent sans colle : le premier, en bas, de la section du pied e
 
 ## 15. Monter les roues du train
 
-Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/train#premier-tour).
+Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/first-run).
 
 ::scene legacy 40 sans | Le train sur la pente du lift
 

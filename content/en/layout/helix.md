@@ -39,4 +39,4 @@ The gestures are detailed in the basics of the system: [linking two platforms](/
 
 The track enters 18 cm above the table and leaves at 9 cm. The train enters high up and goes down all through the turn. It needs almost no speed.
 
-The first and the last platform link to those of the layout. The spine carries on end to end: see [Joining two lengths of spine](/legacy/tips#joining-two-lengths-of-spine). The rails are cut at each end. A [track bridge](/legacy/expansions#track-bridges-bundle) at the entry and one at the exit make a clean joint; they are not required. Then release the train from the top of the lift. If it stalls or comes out too slowly, see [Speed](/layout/design#speed).
+The joint at both ends is the same for every element: see [Joining an element](/layout/joining). Then release the train from the top of the lift. If it stalls or comes out too slowly, see [Speed](/layout/design#speed).

@@ -40,7 +40,7 @@ Dans tous les cas, lisez d'abord [Avant de monter](/start/before-you-build) : le
 2. [Manuel du Legacy Kit](/legacy/manual), chapitres 2 à 12 : la structure, la spine, les traverses, la passerelle de freinage et les rails.
 3. [Monter et poser la chaîne](/legacy/chain) : le chapitre 13.
 4. [Le train Legacy](/legacy/train) : le chapitre 15.
-5. [Premier tour](/legacy/train#premier-tour), sur la page du train.
+5. [Premier tour](/legacy/first-run) : mettre le train sur la voie, puis lancer.
 6. [14. Installer la passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift) : le chapitre 14. La passerelle du lift est une extension vendue à part. Elle n'est pas dans la boîte du Legacy Kit.
 
 ### Starter Kit
@@ -49,7 +49,7 @@ Dans tous les cas, lisez d'abord [Avant de monter](/start/before-you-build) : le
 2. [Manuel du Starter Kit](/legacy/starter-manual), chapitres 2 à 6 : la structure, la spine, les traverses et les rails.
 3. [Monter et poser la chaîne](/legacy/chain) : le chapitre 7.
 4. [Le train Legacy](/legacy/train) : le chapitre 8.
-5. [Premier tour](/legacy/train#premier-tour), sur la page du train.
+5. [Premier tour](/legacy/first-run) : mettre le train sur la voie, puis lancer.
 
 ### Starter Kit Lite
 
@@ -57,7 +57,7 @@ Dans tous les cas, lisez d'abord [Avant de monter](/start/before-you-build) : le
 2. [Manuel du Starter Kit Lite](/legacy/lite-manual), chapitres 1 à 6 : la base, le lift, les supports, la spine, les traverses et les rails.
 3. [Monter et poser la chaîne](/legacy/chain), avec sa section sur le lift à manivelle.
 4. [Le train Legacy](/legacy/train).
-5. [Premier tour](/legacy/train#premier-tour), sur la page du train.
+5. [Premier tour](/legacy/first-run) : mettre le train sur la voie, puis lancer.
 
 ### Legacy Plus Kit
 
@@ -85,7 +85,7 @@ Chaque sujet commun à plusieurs kits est expliqué sur une seule page. Les page
 | Camelback, top hat, corkscrew, cobra roll et les autres figures | [Les figures](/layout/elements) |
 | Un circuit de bout en bout | [Les circuits à construire](/layout/circuits) |
 | Rôle, nom et prix d'une pièce | [Les pièces de la Legacy Series](/legacy/parts) |
-| Conseils de montage | [Conseils de montage](/legacy/tips) |
+| Conseils de montage | [Poser et former la voie](/legacy/track) |
 | Pannes | [Dépannage](/help/troubleshooting) |
 
 ## Ce qui dépend de quoi

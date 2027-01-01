@@ -39,4 +39,4 @@ Les gestes sont détaillés dans Les bases du système : [lier deux plateformes]
 
 La voie entre à 34 cm de la table et ressort à 9 cm. Elle part de 34 cm de haut. Placez-la à la sortie du lift, à la place de sa descente, ou après une figure qui ressort en hauteur.
 
-La première et la dernière plateforme se lient à celles du circuit. La spine se prolonge bout à bout : voir [Raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine). Les rails se coupent à chaque bout. Un [pont de voie](/legacy/expansions#track-bridges-bundle) à l'entrée et un à la sortie font un raccord propre ; ils ne sont pas obligatoires. Lâchez ensuite le train du haut du lift. S'il cale ou ressort trop lentement, voir [La vitesse](/layout/design#la-vitesse).
+Le raccord aux deux bouts est le même pour toutes les figures : voir [Raccorder une figure](/layout/joining). Lâchez ensuite le train du haut du lift. S'il cale ou ressort trop lentement, voir [La vitesse](/layout/design#la-vitesse).

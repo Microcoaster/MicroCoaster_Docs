@@ -30,7 +30,7 @@ Worth having next to you:
 - a blade, to cut the spine and the rails, and a tape measure;
 - a very small flat screwdriver, the kind used for glasses, to open chain links;
 - hobby tweezers for the train;
-- super glue for the fences of the [catwalks](/legacy/tips#catwalks). It is not in the box;
+- super glue for the fences of the [catwalks](/legacy/manual#11-brake-run-catwalk-installation). It is not in the box;
 - fine sandpaper for a joint that is too tight;
 - electrical tape for a joint that is too loose;
 - a hair dryer, used gently, to soften a rail that resists.

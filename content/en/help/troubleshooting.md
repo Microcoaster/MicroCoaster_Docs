@@ -27,7 +27,7 @@ The train reaches the foot of the hill without enough speed: it slows down, stop
 
 ### A badly clipped rail
 
-The train stops dead, always in the same place. Look at the track from above: where the rail is not pushed all the way into the clips of the crossties, it makes a small bump outwards. Move the train back, then press the rail with your thumb, crosstie after crosstie, until it sits at the bottom of the clips. The full technique is in [Rails](/legacy/tips#rails).
+The train stops dead, always in the same place. Look at the track from above: where the rail is not pushed all the way into the clips of the crossties, it makes a small bump outwards. Move the train back, then press the rail with your thumb, crosstie after crosstie, until it sits at the bottom of the clips. The full technique is in [Rails](/legacy/track#the-rails).
 
 ::assembly fault-rail | The rail makes a small bump and the train gets stuck on it. The train is moved back, the rail is pressed to the bottom of the clips, and the train gets through
 
@@ -77,4 +77,4 @@ Details on [The train](/legacy/train#when-something-is-wrong).
 | Crossties loose on a rail that was on the lift or the brake run | The lift and brake crossties have widened the groove of the rail | [Open a ticket](/help/support) if it blocks your build |
 | The whole layout slides on the table | Smooth table | Rubber drawer liner under the platforms |
 
-The moves are shown in the [Assembly tips](/legacy/tips).
+The moves are shown in [Laying and shaping the track](/legacy/track).

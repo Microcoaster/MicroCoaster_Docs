@@ -4,7 +4,7 @@ nav: Legacy Kit manual
 description: The full Legacy Kit build in 3D, step by step, with the parts of each step, the full index and the lift catwalk.
 forum: legacy
 updated: 2027-01-01
-prev: legacy/basics
+prev: legacy/track
 next: legacy/chain
 toc: 2
 ---
@@ -225,7 +225,7 @@ It starts in the hole of the Lift-Segment-E, at the top of the lift.
 
 ### 8.2 Corkscrew and helix
 
-Carry on with nine clips. If the spine keeps its coiled shape and pushes the clips off, see [Spine](/legacy/tips#spine).
+Carry on with nine clips. If the spine keeps its coiled shape and pushes the clips off, see [Spine](/legacy/track#the-spine).
 
 ::kitstep legacy 8 26
 
@@ -235,7 +235,7 @@ Carry on with nine clips. If the spine keeps its coiled shape and pushes the cli
 
 ### 9.1 Cut at the brake run
 
-The spine does not run through the brake run. Cut it with a blade at the beginning of the segment and push the end in. Cut too short, it can only be extended with a [glued joint](/legacy/tips#joining-two-lengths-of-spine).
+The spine does not run through the brake run. Cut it with a blade at the beginning of the segment and push the end in. Cut too short, it can only be extended with a [glued joint](/layout/joining#joining-two-lengths-of-spine).
 
 ::assembly cut-spine | Hold the spine beside the segment and cut it at the entrance. The end goes into its slot, and the other part starts again from the exit
 
@@ -267,7 +267,7 @@ Clip the [Track-A](part:legacy-track-a) onto the spine, one after the other, sta
 
 ### 10.2 Crossties of the corkscrew and the helix
 
-The banking of the track is decided here: see [Rails](/legacy/tips#rails).
+The banking of the track is decided here: see [Rails](/legacy/track#the-rails).
 
 ::kitstep legacy 10 32
 
@@ -285,7 +285,7 @@ The [Track-Bridge](part:legacy-track-bridge) goes above the head nearest to the 
 
 ### 11.1 The fence
 
-Glue the fence to the deck with super glue, which is not included. How much to put on each post is in [Catwalks](/legacy/tips#catwalks).
+Glue the fence to the deck with super glue, which is not included. One drop of about 1 mm per post is enough.
 
 ::assembly glue-brake | One drop in each slot, the railing goes down in a single move, and the catwalk will sit on its two brackets
 
@@ -315,7 +315,7 @@ Start at the middle of the Track-Bridge and come back to it. Press each rail int
 
 ::scene legacy 37 sans | The two rails fitted on the whole layout
 
-Cut both rails at the middle of the Track-Bridge, left and right, with a blade, then clip their ends onto the piece. The Track-Bridge is a large block: it gives a wide area to clip the rails on top, and the spine underneath. This is where the rails come off, to [put the train on the track](/legacy/train#first-run). More useful moves are in the [Assembly tips](/legacy/tips#rails).
+Cut both rails at the middle of the Track-Bridge, left and right, with a blade, then clip their ends onto the piece. The Track-Bridge is a large block: it gives a wide area to clip the rails on top, and the spine underneath. This is where the rails come off, to [put the train on the track](/legacy/first-run). More useful moves are in [Laying and shaping the track](/legacy/track#the-rails).
 
 ::assembly cut-rail | Both rails are cut at the middle of the Track-Bridge, then their ends clip onto it
 
@@ -356,7 +356,7 @@ Three slots get no glue: the first one, at the bottom, of the foot section and o
 
 ## 15. Wheel assembly guide
 
-The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/train#first-run).
+The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/first-run).
 
 ::scene legacy 40 sans | The train on the slope of the lift
 

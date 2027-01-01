@@ -50,17 +50,7 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 - Décalez l'inclinaison, comme le font les jeux de conception de coasters.
 - Les rails sont très souples. Les virages serrés et les corkscrews serrés sont possibles, et le train passe sous les supports du lift.
 
-### Incliner un virage
-
-L'inclinaison se règle à la tête des supports, l'une après l'autre :
-
-1. Desserrez le boulon du coude avec la clé Allen, juste assez pour que la tête bascule.
-2. Penchez la voie vers l'intérieur de la courbe.
-3. Resserrez le boulon en tenant la voie, puis passez au support suivant.
-
-::assembly tilt-set | Trois supports réglés l'un après l'autre. Celui du milieu penche le plus
-
-Laissez à plat les supports avant et après la courbe. Penchez un peu ceux de l'entrée et de la sortie, et davantage ceux du milieu. Le bon angle est expliqué dans [Virages inclinés](/layout/physics#virages-inclines).
+Pour pencher la voie, support après support : [Incliner un virage](/legacy/track#incliner-un-virage).
 
 ### Des formes à essayer
 

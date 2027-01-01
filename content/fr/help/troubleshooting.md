@@ -27,7 +27,7 @@ Le train arrive au pied de la bosse sans assez d'élan : il ralentit, s'arrête 
 
 ### Un rail mal clipsé
 
-Le train s'arrête d'un coup, toujours au même endroit. Regardez la voie de dessus : là où le rail n'est pas enfoncé à fond dans les clips des traverses, il fait une petite bosse vers l'extérieur. Reculez le train, puis pressez le rail avec le pouce, traverse après traverse, jusqu'au fond des clips. Le geste complet est dans [Rails](/legacy/tips#rails).
+Le train s'arrête d'un coup, toujours au même endroit. Regardez la voie de dessus : là où le rail n'est pas enfoncé à fond dans les clips des traverses, il fait une petite bosse vers l'extérieur. Reculez le train, puis pressez le rail avec le pouce, traverse après traverse, jusqu'au fond des clips. Le geste complet est dans [Rails](/legacy/track#les-rails).
 
 ::assembly fault-rail | Le rail fait une petite bosse et le train s'y coince. On le recule, on presse le rail jusqu'au fond des clips, et le train passe
 
@@ -77,4 +77,4 @@ Les détails sont sur [Le train](/legacy/train#en-cas-de-probleme).
 | Traverses lâches sur un rail qui était sur le lift ou la zone de freinage | Les traverses du lift et du frein ont élargi la rainure du rail | [Ouvrez un ticket](/help/support) si cela bloque votre montage |
 | Tout le circuit glisse sur la table | Table lisse | Tapis de tiroir en caoutchouc sous les plateformes |
 
-Les gestes sont montrés dans les [Conseils de montage](/legacy/tips).
+Les gestes sont montrés dans [Poser et former la voie](/legacy/track).

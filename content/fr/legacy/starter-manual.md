@@ -4,7 +4,7 @@ nav: Manuel Starter Kit
 description: Le montage complet du Starter Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et le manuel en PDF.
 forum: legacy
 updated: 2027-01-01
-prev: legacy/basics
+prev: legacy/track
 next: legacy/chain
 toc: 2
 ---
@@ -209,7 +209,7 @@ Continuez jusqu'au bloc du lift, avec les cinq derniers clips.
 
 ::scene starter 24 sans | La spine sur la seconde boucle, avec cinq clips
 
-Elle finit dans la bague du bloc du lift. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#spine).
+Elle finit dans la bague du bloc du lift. D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#la-spine).
 
 ::scene starter 25 sans | La spine engagée dans la bague du bloc du lift
 
@@ -241,7 +241,7 @@ Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bout
 
 ::scene starter 28 sans | Les deux rails posés sur tout le circuit
 
-De retour au milieu du Track-Bridge, coupez les deux rails avec une lame : le geste est animé dans [le manuel du Legacy Kit](/legacy/manual#12-installer-les-rails). D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
+De retour au milieu du Track-Bridge, coupez les deux rails avec une lame : le geste est animé dans [le manuel du Legacy Kit](/legacy/manual#12-installer-les-rails). D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#les-rails).
 
 ::scene starter 29 sans | Les rails sur le Track-Bridge, de près
 
@@ -255,7 +255,7 @@ L'ordre des maillons et la pose, étape par étape, sont sur la page [Monter et 
 
 ## 8. Monter les châssis
 
-Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/train#premier-tour).
+Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/first-run).
 
 ::scene starter 31 sans | Le train sur la pente du lift
 

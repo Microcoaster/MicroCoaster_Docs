@@ -40,7 +40,7 @@ In every case, read [Before you build](/start/before-you-build) first: time, spa
 2. [Legacy Kit manual](/legacy/manual), chapters 2 to 12: the structure, the spine, the crossties, the brake-run catwalk and the rails.
 3. [Assembling and fitting the chain](/legacy/chain): chapter 13.
 4. [The Legacy train](/legacy/train): chapter 15.
-5. [First run](/legacy/train#first-run), on the train page.
+5. [First run](/legacy/first-run): put the train on the track, then launch.
 6. [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation): chapter 14. The lift catwalk is an expansion sold separately. It is not in the box of the Legacy Kit.
 
 ### Starter Kit
@@ -49,7 +49,7 @@ In every case, read [Before you build](/start/before-you-build) first: time, spa
 2. [Starter Kit manual](/legacy/starter-manual), chapters 2 to 6: the structure, the spine, the crossties and the rails.
 3. [Assembling and fitting the chain](/legacy/chain): chapter 7.
 4. [The Legacy train](/legacy/train): chapter 8.
-5. [First run](/legacy/train#first-run), on the train page.
+5. [First run](/legacy/first-run): put the train on the track, then launch.
 
 ### Starter Kit Lite
 
@@ -57,7 +57,7 @@ In every case, read [Before you build](/start/before-you-build) first: time, spa
 2. [Starter Kit Lite manual](/legacy/lite-manual), chapters 1 to 6: the base, the lift, the supports, the spine, the crossties and the rails.
 3. [Assembling and fitting the chain](/legacy/chain), with its section on the hand-cranked lift.
 4. [The Legacy train](/legacy/train).
-5. [First run](/legacy/train#first-run), on the train page.
+5. [First run](/legacy/first-run): put the train on the track, then launch.
 
 ### Legacy Plus Kit
 
@@ -85,7 +85,7 @@ Each subject shared by several kits is explained on a single page. The manual pa
 | Camelback, top hat, corkscrew, cobra roll and the other elements | [Elements](/layout/elements) |
 | A layout from start to finish | [Layouts to build](/layout/circuits) |
 | Role, name and price of a part | [Legacy Series parts](/legacy/parts) |
-| Assembly advice | [Assembly tips](/legacy/tips) |
+| Assembly advice | [Laying and shaping the track](/legacy/track) |
 | Faults | [Troubleshooting](/help/troubleshooting) |
 
 ## What depends on what

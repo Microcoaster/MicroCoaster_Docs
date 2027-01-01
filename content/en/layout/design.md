@@ -50,17 +50,7 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 - Offset the banking, the way coaster design games do.
 - The rails are very flexible. Tight turns and tight corkscrews are possible, and the train passes under the supports of the lift.
 
-### Banking a turn
-
-The banking is set at the head of the supports, one after the other:
-
-1. Loosen the bolt of the elbow with the Allen key, just enough for the head to tilt.
-2. Lean the track towards the inside of the curve.
-3. Tighten the bolt while you hold the track, then move on to the next support.
-
-::assembly tilt-set | Three supports set one after the other. The middle one leans the most
-
-Leave the supports before and after the curve level. Lean those at the entry and the exit a little, and those in the middle more. The right angle is explained in [Banked turns](/layout/physics#banked-turns).
+To lean the track, one support after the other: [Banking a turn](/legacy/track#banking-a-turn).
 
 ### Shapes to try
 

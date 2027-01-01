@@ -15,7 +15,7 @@ The name of the page is written next to each subject.
 - [101-degree top hat](/layout/top-hat-launch)
 - [18650 cell](/drive/lift-hill#the-cell) Lift V1
 - [Airtime](/layout/physics#g-forces) Coaster physics
-- [Assembly tips](/legacy/tips)
+- [Laying and shaping the track](/legacy/track)
 - [Ball bearing](/legacy/train#step-6-the-coupling) The Legacy train
 - [Banked turns](/layout/physics#banked-turns) Coaster physics
 - [Base](/legacy/basics#the-platform-connection) System fundamentals
@@ -68,7 +68,7 @@ The name of the page is written next to each subject.
 - [Eye of the needle, layout](/layout/needle)
 - [Eye](/legacy/basics#joint-a-to-joint-a) System fundamentals
 - [Fence](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
-- [First run](/legacy/train#first-run) The Legacy train
+- [First run](/legacy/first-run) First run and settings
 - [Flange](/legacy/basics#joint-c) System fundamentals
 - [Flat helix](/layout/physics#helixes) Coaster physics
 - [Flat helix, building it](/legacy/manual#5-flat-helix-construction) Legacy Kit manual
@@ -94,7 +94,7 @@ The name of the page is written next to each subject.
 - [Inertia](/layout/physics#forces) Coaster physics
 - [Inversion](/layout/looping#the-shape) Building a looping
 - ["Items" list](/legacy/train#the-parts-of-the-train) The Legacy train
-- [Joint too tight or too loose](/legacy/tips#supports-and-joints) Assembly tips for the Legacy Series
+- [Joint too tight or too loose](/legacy/basics#a-joint-too-tight-or-too-loose) System fundamentals
 - [Joint-A](/legacy/basics#joint-a-to-joint-a) System fundamentals
 - [Joint-B](/legacy/basics#joint-a-to-joint-b) System fundamentals
 - [Joint-C](/legacy/basics#joint-c) System fundamentals
@@ -141,7 +141,7 @@ The name of the page is written next to each subject.
 - [Python coach](/legacy/train#what-it-is) The Legacy train
 - [Rail](/legacy/manual#12-rail-installation) Legacy Kit manual
 - [Rails, fitting them](/legacy/manual#12-rail-installation) Legacy Kit manual
-- [Rails, tips](/legacy/tips#rails) Assembly tips for the Legacy Series
+- [Rails, tips](/legacy/track#the-rails) Laying and shaping the track
 - [Reading order by kit](/start/manuals#where-to-start-with-your-kit) The manuals and the guide
 - [S-curve](/layout/s-curve)
 - [Sea serpent](/layout/sea-serpent)
@@ -159,7 +159,7 @@ The name of the page is written next to each subject.
 - [Spine clip](/legacy/basics#track-b-and-track-c) System fundamentals
 - [Spine, connecting it](/legacy/manual#8-track-spine-connection) Legacy Kit manual
 - [Spine, cutting it](/legacy/manual#9-track-spine-adjustment) Legacy Kit manual
-- [Spine, joining two lengths](/legacy/tips#joining-two-lengths-of-spine) Assembly tips for the Legacy Series
+- [Spine, joining two lengths](/layout/joining#joining-two-lengths-of-spine) Joining an element
 - [Stall](/layout/stall)
 - [Starter Kit Lite manual](/legacy/lite-manual)
 - [Starter Kit manual](/legacy/starter-manual)
@@ -247,9 +247,9 @@ The pages of the documentation, in the order of the table of contents.
 
 - **Start here**: [Which generation do I have?](/start/generations), [The manuals and the guide](/start/manuals), [Before you build](/start/before-you-build), [Glossary](/start/glossary)
 - [Founders Edition](/founders/overview)
-- **Legacy Series**: [Legacy Series kits](/legacy/kits), [System fundamentals](/legacy/basics), [Starter Kit Lite manual](/legacy/lite-manual), [Starter Kit manual](/legacy/starter-manual), [Legacy Kit manual](/legacy/manual), [Assembling and fitting the chain](/legacy/chain), [The Legacy train](/legacy/train), [Legacy Series expansions](/legacy/expansions), [Legacy Series parts](/legacy/parts), [Assembly tips for the Legacy Series](/legacy/tips)
+- **Legacy Series**: [Legacy Series kits](/legacy/kits), [System fundamentals](/legacy/basics), [Laying and shaping the track](/legacy/track), [Starter Kit Lite manual](/legacy/lite-manual), [Starter Kit manual](/legacy/starter-manual), [Legacy Kit manual](/legacy/manual), [Assembling and fitting the chain](/legacy/chain), [The Legacy train](/legacy/train), [First run and settings](/legacy/first-run), [Legacy Series expansions](/legacy/expansions), [Taking apart, reusing, storing](/legacy/take-apart), [Legacy Series parts](/legacy/parts)
 - **Legacy Series layouts**: [Layouts to build](/layout/circuits), [The Legacy Plus layout](/legacy/plus-layout), [The triangle](/layout/triangle), [Under the lift](/layout/under-lift), [A desktop layout](/layout/compact), [The snail](/layout/snail), [A complete layout](/layout/classic), [The corner](/layout/corner), [The eye of the needle](/layout/needle), [Four inversions](/layout/four-inversions), [Designing a layout](/layout/design), [Coaster physics](/layout/physics)
-- **Legacy Series elements**: [Elements](/layout/elements), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Tall top hat](/layout/top-hat-tall), [101-degree top hat](/layout/top-hat-launch), [Helix](/layout/helix), [S-curve](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Building a looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Spike](/layout/spike)
-- **Modules**: [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run), [Upcoming modules](/drive/coming-soon)
+- **Legacy Series elements**: [Elements](/layout/elements), [Joining an element](/layout/joining), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Tall top hat](/layout/top-hat-tall), [101-degree top hat](/layout/top-hat-launch), [Helix](/layout/helix), [S-curve](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Building a looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Spike](/layout/spike)
+- **Legacy Series modules**: [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run), [Upcoming modules](/drive/coming-soon)
 - **Zephyr**: [Zephyr](/zephyr/overview), [Printable all-in-one model](/zephyr/printable-model)
 - **Help**: [Troubleshooting](/help/troubleshooting), [Support and warranty](/help/support)
