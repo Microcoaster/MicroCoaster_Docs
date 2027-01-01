@@ -120,8 +120,8 @@ The name of the page is written next to each subject.
 - [Looping, supports](/layout/looping#the-supports) Building a looping
 - [Loops, the physics](/layout/physics#loops) Coaster physics
 - [M2x4 and M2x5 fasteners](/start/before-you-build#fasteners) Before you build
-- [Manual](/start/manuals#the-four-documents) The manuals and the guide
-- [Manuals and guide](/start/manuals#the-four-documents) The manuals and the guide
+- [Manual](/start/manuals#one-manual-per-kit) The manuals and the guide
+- [Manuals and guide](/start/manuals#one-manual-per-kit) The manuals and the guide
 - [Mount](/legacy/basics#track-b-and-track-c) System fundamentals
 - [Ordering a part](/help/support#spare-parts) Support
 - [Overbanked turn](/layout/overbanked-turn)

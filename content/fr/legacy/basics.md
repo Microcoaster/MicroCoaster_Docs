@@ -99,7 +99,7 @@ Triez les vôtres avant de monter : la bonne longueur se trouve alors d'un coup 
 
 Les lettres servent dans toute la suite. Les dessins de montage les écrivent sur chaque tube. Les supports sont vendus ensemble sous le nom [Support-Beams A / B / C / D / E](part:legacy-support-beams).
 
-Les mêmes lettres désignent les supports du looping, voir [Construire un looping](/layout/looping). L'écart à garder entre deux supports est donné dans [Le train perd de la vitesse](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps). S'il manque une longueur, voir [Support](/help/support).
+Les mêmes lettres désignent les supports de toutes [les figures](/layout/elements). L'écart à garder entre deux supports est donné dans [Le train perd de la vitesse](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps). S'il manque une longueur, voir [Support](/help/support).
 
 ## La liaison des plateformes
 

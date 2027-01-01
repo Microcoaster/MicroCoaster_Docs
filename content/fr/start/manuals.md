@@ -8,14 +8,16 @@ updated: 2027-01-01
 
 La Legacy Series a trois manuels de montage et un guide de physique. Les mots employés sont définis dans le [Glossaire](/start/glossary), et chaque sujet se retrouve par son nom dans l'[Index général](/start/index).
 
-## Les quatre documents
+## Un manuel par kit
 
-| Document | Pour quoi | Où il est repris |
-|---|---|---|
-| Manuel du Legacy Kit | Le Legacy Kit et le Legacy Plus Kit | [Manuel du Legacy Kit](/legacy/manual) |
-| Manuel du Starter Kit | Le Starter Kit | [Manuel du Starter Kit](/legacy/starter-manual) |
-| Manuel du Starter Kit Lite | Le Starter Kit Lite | [Manuel du Starter Kit Lite](/legacy/lite-manual) |
-| Guide « Rollercoaster Physics and Kinematics » | La physique et le looping | [La physique d'un coaster](/layout/physics), [Le train Legacy](/legacy/train) et [Construire un looping](/layout/looping) |
+| Votre kit | Son montage |
+|---|---|
+| Starter Kit Lite | [Manuel du Starter Kit Lite](/legacy/lite-manual) |
+| Starter Kit | [Manuel du Starter Kit](/legacy/starter-manual) |
+| Legacy Kit | [Manuel du Legacy Kit](/legacy/manual) |
+| Legacy Plus Kit | [Manuel du Legacy Kit](/legacy/manual), puis [Le circuit Legacy Plus](/legacy/plus-layout) |
+
+Le guide de physique, lui, vaut pour tous les kits : voir [La physique d'un coaster](/layout/physics). Pour aller plus loin que votre kit, [Les figures](/layout/elements) montre comment en monter dix-neuf.
 
 Les pièces de chaque kit sont comptées dans l'index de la page de son manuel : l'[index des pièces](/legacy/manual#16-index-des-pieces) du Legacy Kit, l'[index des pièces](/legacy/starter-manual#9-index-des-pieces) du Starter Kit et l'[index des pièces](/legacy/lite-manual#9-index-des-pieces) du Starter Kit Lite.
 
@@ -81,8 +83,7 @@ Chaque sujet commun à plusieurs kits est expliqué sur une seule page. Les page
 | Chaîne du lift | [Monter et poser la chaîne](/legacy/chain) |
 | Train | [Le train Legacy](/legacy/train) |
 | Forces, énergie, frottement, forces g, figures, calculs chiffrés, train sur la voie | [La physique d'un coaster](/layout/physics) |
-| Looping | [Construire un looping](/layout/looping) |
-| Camelback, top hat, corkscrew, cobra roll et les autres figures | [Les figures](/layout/elements) |
+| Looping, camelback, top hat, corkscrew et les autres figures | [Les figures](/layout/elements) |
 | Un circuit de bout en bout | [Les circuits à construire](/layout/circuits) |
 | Rôle, nom et prix d'une pièce | [Pièces détachées Legacy](/parts?edition=legacy&group=part) |
 | Conseils de montage | [Poser et former la voie](/legacy/track) |
@@ -106,7 +107,7 @@ Le tableau dit ce qu'il faut avoir lu ou monté avant chaque sujet, et pourquoi.
 | Le train | Rien du circuit | Le train se monte à part |
 | Le premier tour | La chaîne fermée et le train monté | La chaîne emmène le train en haut du lift |
 | La physique | Rien | La page part des forces et finit par des calculs chiffrés |
-| Le looping | Les bases, et un circuit de kit déjà monté une fois | Son montage suit le même ordre qu'un manuel |
+| Une figure | Les bases, et un circuit de kit déjà monté une fois | Son montage suit le même ordre qu'un manuel |
 | Concevoir son circuit | Le circuit du manuel, monté une fois | Il apprend comment les rails prennent forme |
 
 Dans un manuel, l'ordre est donc toujours le même : les bases, la structure, la spine, les traverses, les rails, la chaîne, le train.

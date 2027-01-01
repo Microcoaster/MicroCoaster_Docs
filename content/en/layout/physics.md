@@ -7,7 +7,7 @@ photo: coaster-orange
 updated: 2027-01-01
 ---
 
-The practical side is in [Designing a layout](/layout/design). The parts and supports of the loop are in [Building a looping](/layout/looping). The train has its page: [The Legacy train](/legacy/train). The technical words are in the [glossary](/start/glossary).
+The practical side is in [Designing a layout](/layout/design). The assembly of each element is in [Elements](/layout/elements). The train has its page: [The Legacy train](/legacy/train). The technical words are in the [glossary](/start/glossary).
 
 The formulas use four letters. v is the speed of the train in metres per second. h is a height in metres. r is the radius of a curve in metres. g is the acceleration of gravity, 9.81 m/s². The mass of the train appears in none of them: see [Calculating Forces](/layout/physics#calculating-forces).
 

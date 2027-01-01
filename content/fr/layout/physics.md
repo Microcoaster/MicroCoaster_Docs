@@ -7,7 +7,7 @@ photo: coaster-orange
 updated: 2027-01-01
 ---
 
-La pratique est dans [Concevoir un circuit](/layout/design). Les pièces et les supports du looping sont dans [Construire un looping](/layout/looping). Le train a sa page : [Le train Legacy](/legacy/train). Les mots techniques sont dans le [glossaire](/start/glossary).
+La pratique est dans [Concevoir un circuit](/layout/design). Le montage de chaque figure est dans [Les figures](/layout/elements). Le train a sa page : [Le train Legacy](/legacy/train). Les mots techniques sont dans le [glossaire](/start/glossary).
 
 Les formules emploient quatre lettres. v est la vitesse du train en mètres par seconde. h est une hauteur en mètres. r est le rayon d'une courbe en mètres. g est l'accélération de la pesanteur, 9,81 m/s². La masse du train n'apparaît dans aucune : voir [Calculer les forces](/layout/physics#calculer-les-forces).
 

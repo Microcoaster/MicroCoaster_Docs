@@ -122,11 +122,11 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Maillon à crochet](/legacy/chain#l-ordre-des-maillons) Monter et poser la chaîne
 - [Maillon plat](/legacy/chain#de-quoi-la-chaine-est-faite) Monter et poser la chaîne
 - [Manivelle](/drive/lift-hill#la-version-a-manivelle) Lift V1
-- [Manuel](/start/manuals#les-quatre-documents) Les manuels et le guide
+- [Manuel](/start/manuals#un-manuel-par-kit) Les manuels et le guide
 - [Manuel du Legacy Kit](/legacy/manual)
 - [Manuel du Starter Kit](/legacy/starter-manual)
 - [Manuel du Starter Kit Lite](/legacy/lite-manual)
-- [Manuels et guide](/start/manuals#les-quatre-documents) Les manuels et le guide
+- [Manuels et guide](/start/manuals#un-manuel-par-kit) Les manuels et le guide
 - [Mise en forme de la voie, les gestes](/layout/design#mettre-la-voie-en-forme) Concevoir un circuit
 - [Mise en forme de la voie, l'aspect](/layout/physics#l-art-de-la-mise-en-forme) La physique d'un coaster
 - [Noms des pièces d'une gamme à l'autre](/start/glossary#une-piece-trois-noms) Glossaire

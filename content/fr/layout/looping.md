@@ -1,6 +1,6 @@
 ---
 title: Construire un looping
-nav: Construire un looping
+nav: Looping
 description: Un looping vertical monté avec des pièces de la Legacy Series. Sa forme, ses dimensions, la liste complète des pièces et l'ordre de montage.
 forum: circuits
 updated: 2027-01-01

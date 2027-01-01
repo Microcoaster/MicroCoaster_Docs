@@ -1,6 +1,6 @@
 ---
 title: Building a looping
-nav: Building a looping
+nav: Looping
 description: A vertical loop built with Legacy Series parts. Its shape, its dimensions, the complete list of parts and the order of assembly.
 forum: circuits
 updated: 2027-01-01

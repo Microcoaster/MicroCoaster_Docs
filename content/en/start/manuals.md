@@ -8,14 +8,16 @@ updated: 2027-01-01
 
 The Legacy Series has three assembly manuals and one physics guide. The words used are defined in the [Glossary](/start/glossary), and each subject can be found by name in the [General index](/start/index).
 
-## The four documents
+## One manual per kit
 
-| Document | What it is for | Where it is covered |
-|---|---|---|
-| Legacy Kit manual | The Legacy Kit and the Legacy Plus Kit | [Legacy Kit manual](/legacy/manual) |
-| Starter Kit manual | The Starter Kit | [Starter Kit manual](/legacy/starter-manual) |
-| Starter Kit Lite manual | The Starter Kit Lite | [Starter Kit Lite manual](/legacy/lite-manual) |
-| Guide "Rollercoaster Physics and Kinematics" | The physics and the looping | [Coaster physics](/layout/physics), [The Legacy train](/legacy/train) and [Building a looping](/layout/looping) |
+| Your kit | Its assembly |
+|---|---|
+| Starter Kit Lite | [Starter Kit Lite manual](/legacy/lite-manual) |
+| Starter Kit | [Starter Kit manual](/legacy/starter-manual) |
+| Legacy Kit | [Legacy Kit manual](/legacy/manual) |
+| Legacy Plus Kit | [Legacy Kit manual](/legacy/manual), then [The Legacy Plus layout](/legacy/plus-layout) |
+
+The physics guide applies to every kit: see [Coaster physics](/layout/physics). To go further than your kit, [Elements](/layout/elements) shows how to build nineteen of them.
 
 The parts of each kit are counted in the index of its manual page: the [parts index](/legacy/manual#16-parts-index) of the Legacy Kit, the [components index](/legacy/starter-manual#9-components-index) of the Starter Kit and the [parts index](/legacy/lite-manual#9-parts-index) of the Starter Kit Lite.
 
@@ -81,8 +83,7 @@ Each subject shared by several kits is explained on a single page. The manual pa
 | Lift chain | [Assembling and fitting the chain](/legacy/chain) |
 | Train | [The Legacy train](/legacy/train) |
 | Forces, energy, friction, g-forces, the elements, worked figures, the train on the track | [Coaster physics](/layout/physics) |
-| Looping | [Building a looping](/layout/looping) |
-| Camelback, top hat, corkscrew, cobra roll and the other elements | [Elements](/layout/elements) |
+| Looping, camelback, top hat, corkscrew and the other elements | [Elements](/layout/elements) |
 | A layout from start to finish | [Layouts to build](/layout/circuits) |
 | Role, name and price of a part | [Legacy spare parts](/parts?edition=legacy&group=part) |
 | Assembly advice | [Laying and shaping the track](/legacy/track) |
@@ -106,7 +107,7 @@ The table says what must be read or built before each subject, and why.
 | The train | Nothing from the layout | The train is built on its own |
 | The first run | The closed chain and the built train | The chain carries the train to the top of the lift |
 | The physics | Nothing | The page starts from the forces and ends with worked figures |
-| The looping | The fundamentals, and a kit layout built once | It is built in the same order as a manual |
+| An element | The fundamentals, and a kit layout built once | It is built in the same order as a manual |
 | Designing your own layout | The layout of the manual, built once | It teaches how the rails take a shape |
 
 In a manual, the order is therefore always the same: the fundamentals, the structure, the spine, the crossties, the rails, the chain, the train.

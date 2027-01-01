@@ -99,7 +99,7 @@ Sort yours before you build: the right length is then found at a glance.
 
 The letters are used all the way through. The build drawings write them on each tube. The supports are sold together as [Support-Beams A / B / C / D / E](part:legacy-support-beams).
 
-The same letters name the supports of the looping, see [Building a looping](/layout/looping). The spacing to keep between two supports is given in [The train loses speed](/legacy/train#the-train-loses-speed-over-time). If a length is missing, see [Support](/help/support).
+The same letters name the supports of all [the elements](/layout/elements). The spacing to keep between two supports is given in [The train loses speed](/legacy/train#the-train-loses-speed-over-time). If a length is missing, see [Support](/help/support).
 
 ## The platform connection
 
