@@ -28,8 +28,9 @@ const nearest = (line, p) => { // le point de la ligne, pas seulement le sommet 
 };
 const corner = (line, p) => { let best = line[0], d = 1e18; for (const q of line) { const e = q.distanceToSquared(p); if (e < d) { d = e; best = q; } } return best; };
 
-/** Les plateformes sous la ligne `line`. `end` : l'accroche où la chaîne doit arriver juste. Rend { types, joints, off }. */
-export function chain(line, end = null) {
+/** Les plateformes sous la ligne `line`. `end` : l'accroche où la chaîne doit arriver juste. `stock` : ce qu'il y a dans la boîte, { a, b, c }. Rend { types, joints, off }. */
+export function chain(line, end = null, stock = null) {
+  const fits = (types) => !stock || ['a', 'b', 'c'].every((t) => types.filter((x) => x === t).length <= stock[t]);
   const lay = (stop) => {
     const types = [], joints = [line[0].clone()];
     let i = 0;
@@ -37,6 +38,7 @@ export function chain(line, end = null) {
       const p = joints[joints.length - 1];
       let step = null;
       for (const t of ['c', 'b', 'a']) {
+        if (!fits(types.concat(t))) continue;
         let j = i;
         while (j < line.length - 1 && line[j].distanceTo(p) < LEN[t]) j++;
         if (line[j].distanceTo(p) < LEN[t] - 2.5 && (t !== 'a' || end)) continue;
@@ -74,7 +76,7 @@ export function chain(line, end = null) {
   for (const a of 'abc') { tails.push([a]); for (const b of 'abc') { tails.push([a, b]); for (const c of 'ab') tails.push([a, b, c]); } }
   for (let cut = 0; cut <= 3; cut++) for (const tail of tails) {
     const keep = first.types.length - cut;
-    if (keep < 1) continue;
+    if (keep < 1 || !fits(first.types.slice(0, keep).concat(tail))) continue;
     const from = first.joints[keep], sum = tail.reduce((v, t) => v + LEN[t], 0), gap = from.distanceTo(end);
     if (sum < gap - 9 || sum > gap + 9) continue;
     const joints = first.joints.slice(0, keep + 1);
@@ -83,6 +85,7 @@ export function chain(line, end = null) {
     const s = settle(first.types.slice(0, keep).concat(tail), joints), cost = s.slack * 40 + s.miss.reduce((v, x) => v + Math.min(4, x), 0) * 3 + Math.max(...s.off) + s.off.reduce((v, x) => v + x, 0) * 0.2;
     if (!best || cost < best.cost) best = { ...s, cost };
   }
+  if (!best) throw new Error(`base impossible : ${first.types.join('')}, il reste ${Math.round(first.joints[first.joints.length - 1].distanceTo(end))} mm`);
   return best;
 }
 

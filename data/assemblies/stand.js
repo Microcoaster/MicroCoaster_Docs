@@ -13,7 +13,7 @@ const low = (p) => V(p.x, 0, p.z);
 
 /** `read(s)` : la voie ; `thin` : ses points ; `spots` : [[abscisse, glissement permis], …] ; `base` : { pieces, holes } de ground.js ;
     `legs`, `grounds`, `arms` : les tubes, les Fundament et les pieds déjà là, à contourner. */
-export function stand(tools, { read, thin, spots, base, legs = [], grounds = [], arms = [], fit = false }) {
+export function stand(tools, { read, thin, spots, base, legs = [], grounds = [], arms = [], fit = false, tilt = 0 }) {
   const JUST = 2, off = (L) => (fit ? Math.max(0, suite(L).miss - JUST) * 9 * fit + (suite(L).s.length - 1) * 3 : 0); // `fit` : des places où un tube du kit tombe juste ; un nombre plus grand le demande plus fort
   const skipped = [], held = [], placed = [], braces = [], bare = [], why = [], seats = grounds.map(low);
   const soft = thin.map((q) => ({ s: q.s, P: q.P.clone().addScaledVector(q.n, 4) }));
@@ -77,8 +77,12 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     const sole = p.y > 5 ? 1.4 : p.y + 1.4, hub = q.P.clone().addScaledVector(q.n, -HEAD), list = [];
     if (q.n.y > 0.999 && Math.hypot(hub.x - p.at.x, hub.z - p.at.z) < 1.5) list.push(['post', hub.y - sole]);
     if (r < 1.5) list.push(['elbow', top.y - 7.5 - sole]); else list.push(['lean', tall - 15]);
+    if (tilt && (r >= 1.5 || list[0][0] !== 'post')) { // dans l'axe de la tête : un Track-C au bout du tube, et un seul coude, en bas
+      const u = hub.clone().sub(p.at).setY(hub.y - p.y - 13.1), L = u.length();
+      if (u.angleTo(q.n) < 0.075 && L > 20) list.push(['tilt', L - 7.5]);
+    }
     if (!fit) return { kind: list[0][0], L: list[0][1], extra: 0 };
-    const best = list.map(([kind, L]) => ({ kind, L, extra: off(L) })).reduce((a, b) => (b.extra < a.extra ? b : a)), gap = Math.abs(top.y - p.y - 13.1);
+    const best = list.map(([kind, L]) => ({ kind, L, extra: off(L) - (kind === 'tilt' || (tilt && kind === 'post') ? tilt : 0) })).reduce((a, b) => (b.extra < a.extra ? b : a)), gap = Math.abs(top.y - p.y - 13.1);
     return r < 1.5 && gap < 2.5 && gap * 4 < best.extra ? { kind: 'stub', L: 0, extra: gap * 4 } : best;
   };
   const place = (s, slip) => {

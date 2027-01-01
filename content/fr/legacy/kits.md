@@ -83,7 +83,7 @@ Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de tr
 
 ## D'autres circuits avec votre kit
 
-Chaque kit suit un circuit officiel. Trois autres se montent autour du même lift, avec quelques pièces en plus : voir [Les circuits à construire](/layout/circuits#d-autres-circuits-a-essayer).
+Chaque kit suit un circuit officiel. Quatre autres se montent autour du même lift. L'un d'eux, [Tout en bosses](/layout/hills), ne demande que les pièces du Legacy Kit. Pour les autres, voir [Les circuits à construire](/layout/circuits#d-autres-circuits-a-essayer).
 
 ## Ce qui n'est pas dans la boîte
 

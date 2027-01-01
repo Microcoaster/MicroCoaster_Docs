@@ -101,11 +101,17 @@ export function rig(kit, set) {
       return;
     }
     const top = q.P.clone().addScaledVector(down, BOLT);
-    piece('hub-b', frame(hub, q.n, q.t), material);
+    piece(fit === 'tilt' ? 'hub-c' : 'hub-b', frame(hub, q.n, q.t), material);
     if (fit === 'stub') return hinge(top, q.n, V(0, -1, 0), material); // sans tube, comme au plus bas des kits : deux Joint-A, l'un dans l'embase, l'autre dans le Fundament
     if (fit ? fit === 'elbow' : Math.hypot(top.x - low.x, top.z - low.z) < 1.5) { // un tube debout, un coude au sommet
       hinge(top, q.n, V(0, -1, 0), material);
       tube(V(low.x, sole.y, low.z), top.clone().add(V(0, -JA, 0)), material, fit && suite(top.y - JA - sole.y).s);
+      return;
+    }
+    if (fit === 'tilt') { // un Track-C au bout d'un tube penché, un coude en bas
+      const knee = low.clone().add(V(0, 5.6 + JA, 0)), v = hub.clone().sub(knee).normalize();
+      hinge(knee, V(0, -1, 0), v, material);
+      tube(knee.clone().addScaledVector(v, JA), hub, material, suite(hub.distanceTo(knee) - JA).s);
       return;
     }
     const foot = low.clone().add(V(0, 5.6 + JA, 0)), u = top.clone().sub(foot).normalize(); // un tube penché, un coude à chaque bout

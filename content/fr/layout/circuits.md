@@ -1,7 +1,7 @@
 ---
 title: Les circuits à construire
 nav: Circuits à construire
-description: Les circuits de la Legacy Series. Ceux des quatre kits, avec leur manuel, et trois autres à construire avec les mêmes pièces.
+description: Les circuits de la Legacy Series. Ceux des quatre kits, avec leur manuel, et quatre autres à construire avec les mêmes pièces.
 forum: circuits
 updated: 2027-01-01
 ---
@@ -21,8 +21,9 @@ Commencez par celui de votre kit. Ses pièces sont toutes dans la boîte.
 
 ## D'autres circuits à essayer
 
-Votre premier circuit roule ? Démontez-le et reprenez son lift pour l'un de ceux-ci. Ce sont des propositions, dessinées et contrôlées en 3D, mais pas encore montées en vrai. Il faut quelques pièces en plus de celles du kit : chaque page dit ce qu'il faut prévoir.
+Votre premier circuit roule ? Démontez-le et reprenez son lift pour l'un de ceux-ci. Ce sont des propositions, dessinées et contrôlées en 3D, mais pas encore montées en vrai. Le premier se monte avec les seules pièces du Legacy Kit. Les autres en demandent quelques-unes en plus : chaque page dit lesquelles.
 
+::circuit hills | layout/hills | Tout en bosses | 120 × 21 cm, 2,4 m de voie, aucune inversion | Avec le Legacy Kit, sans pièce en plus. Un virage en hauteur, une replongée et deux bosses.
 ::circuit compact | layout/compact | Un circuit de bureau | 99 × 21 cm, 2 m de voie, aucune inversion | Avec le lift du Starter Kit. Long et étroit, pour le fond d'un bureau.
 ::circuit classic | layout/classic | Un circuit complet | 133 × 37 cm, 3,4 m de voie, 2 inversions | Avec le lift du Legacy Kit. Un looping, un grand virage et un corkscrew.
 ::circuit four | layout/four-inversions | Quatre inversions | 192 × 50 cm, 5 m de voie, 4 inversions | Avec le lift du Legacy Plus. Un looping, un zero-g roll et deux corkscrews.

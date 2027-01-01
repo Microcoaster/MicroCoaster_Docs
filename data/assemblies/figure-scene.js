@@ -38,7 +38,8 @@ const LOOK = {
   'heartline-roll': { view: [-0.55, 0.34, 1], ground: (at) => ({ main: [at(-15, 0), at(900, 0)] }) },
 };
 
-export function figure(kit, name) {
+/** `make` : au lieu d'une voie finie, sa pose, geste par geste, avant le passage du train (shape-scene.js). */
+export function figure(kit, name, make) {
   const want = LOOK[name], raw = lay(FIGURES[name]).map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 }));
   const box = new THREE.Box3().setFromPoints(raw.map((q) => q.P)), mid = box.getCenter(V()), size = box.getSize(V());
   for (const q of raw) { q.P.x -= mid.x; q.P.z -= mid.z; }
@@ -108,7 +109,8 @@ export function figure(kit, name) {
   }
   const wide = (k) => Array.from({ length: Math.floor((to - from) / k) + 1 }, (_, i) => { const s = from + i * k, q = read(s); q.s = s; return q; }), long = wide(4), COUNT = Math.round((to - from) / 9.4);
   const added = stand(tools, { fit: true, read, thin: wide(8), spots: spots2, base, legs: posts, grounds: seats2, arms });
-  tools.track(long, { count: COUNT, at: (u) => read(from + u * (to - from)), spine: paint.fresh });
+  const made = make && make({ tools, paint, read, from, to, L });
+  if (!made) tools.track(long, { count: COUNT, at: (u) => read(from + u * (to - from)), spine: paint.fresh });
 
   // Le train : v² = 2·g·(départ − hauteur).
   const high = box.max.y, start = high + Math.max(26, 0.16 * (high - box.min.y)), DT = 0.004, TAIL = 125, train = tools.train(), line = open(kit, long);
@@ -121,6 +123,10 @@ export function figure(kit, name) {
     train.place(line.poses(k, kit.legacy.train));
     look(c.clone().addScaledVector(eye, far), c);
   };
+  if (made) {
+    const { start: go } = made;
+    return { scene, camera, pose: (time) => { made.pose(time); pose(clamp((time - go) / total) * total * 0.9999); }, total: go + total, done: go + still, blur: 6, fps: 18 };
+  }
   const views = () => {
     const walk = march(-out[0] - MIST - 25, L + out[1] + MIST + TAIL), STEP = 10;
     return three(kit, { tools, read, from, to, ties: COUNT, run: { step: DT * STEP, still: (walk.indexOf(walk.find((x) => x >= table[Math.floor(still / DT)])) * DT), at: walk.filter((_, i) => i % STEP === 0) }, fades: [-1, 1].map((dir) => { const q = read((dir < 0 ? -out[0] : L + out[1]) + dir * MIST); return { at: q.P, out: q.t.clone().multiplyScalar(dir) }; }), eye: c.clone().addScaledVector(eye, far), aim: c, extent: Math.max(size.x, size.z) / 2 + 420 });

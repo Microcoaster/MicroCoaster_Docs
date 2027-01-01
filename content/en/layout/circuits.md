@@ -1,7 +1,7 @@
 ---
 title: Layouts to build
 nav: Layouts to build
-description: The layouts of the Legacy Series. Those of the four kits, with their manual, and three more to build with the same parts.
+description: The layouts of the Legacy Series. Those of the four kits, with their manual, and four more to build with the same parts.
 forum: circuits
 updated: 2027-01-01
 ---
@@ -21,8 +21,9 @@ Start with the one of your kit. All its parts are in the box.
 
 ## More layouts to try
 
-Your first layout runs? Take it apart and reuse its lift for one of these. They are proposals, drawn and checked in 3D, but not built for real yet. They need a few more parts than the kit holds: each page says what to plan for.
+Your first layout runs? Take it apart and reuse its lift for one of these. They are proposals, drawn and checked in 3D, but not built for real yet. The first one is built with nothing but the parts of the Legacy Kit. The others need a few more: each page says which.
 
+::circuit hills | layout/hills | All hills | 120 × 21 cm, 2.4 m of track, no inversion | With the Legacy Kit, no extra part. A raised turn, a second dive and two hills.
 ::circuit compact | layout/compact | A desktop layout | 99 × 21 cm, 2 m of track, no inversion | With the lift of the Starter Kit. Long and narrow, for the back of a desk.
 ::circuit classic | layout/classic | A complete layout | 133 × 37 cm, 3.4 m of track, 2 inversions | With the lift of the Legacy Kit. A looping, a wide turn and a corkscrew.
 ::circuit four | layout/four-inversions | Four inversions | 192 × 50 cm, 5 m of track, 4 inversions | With the lift of the Legacy Plus. A looping, a zero-g roll and two corkscrews.

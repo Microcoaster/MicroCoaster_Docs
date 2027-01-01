@@ -1,6 +1,7 @@
-/* Les circuits complets proposés par la documentation (directive ::assembly, pages layout/classic, layout/compact et layout/four-inversions) :
+/* Les circuits complets proposés par la documentation (directive ::assembly, pages layout/classic, layout/hills, layout/compact et layout/four-inversions) :
      classic           le train monte le lift du Legacy Kit, puis enchaîne looping, virage incliné, corkscrew, bosse et virage final
      on-ride-classic   le même tour, vu depuis l'avant du train
+     hills             tout en bosses, avec les seules pièces du Legacy Kit (`stock` limite la base à ses plateformes)
      compact, four     les deux autres, et leurs tours embarqués
    Tracés : circuit-paths.mjs et layout-paths.mjs. Le lift, son chevalet et les deux premières têtes viennent de data/scenes/legacy.json ; les autres
    supports, de stand.js. */
@@ -32,6 +33,12 @@ export const PLANS = {
     ring: (L) => [V(509.4), [265, 365], V(715, 0, 20), [890, 1745], V(640, 0, 352), V(612, 0, 325), V(606, 0, 290), V(608, 0, 245), V(596, 0, 205), V(560, 0, 188), [2175, L - 105], V(-85.4)],
     legs: [1, -1].flatMap((z) => [[V(182, 23, 48 * z), V(159, 74, 12 * z)], [V(471, 24, 90 * z), V(440, 305, 12 * z)], [V(339, 23, 66 * z), V(455, 145, 60 * z)]]),
     grounds: [V(184, FLOOR, 51), V(184, FLOOR, -51), V(334, FLOOR, 67), V(334, FLOOR, -67), V(472, FLOOR, 92), V(472, FLOOR, -92), V(472, FLOOR, 0), V(560, FLOOR, 0)],
+  },
+  hills: {
+    raise: [[3, -40, -210]], tilt: 60, slip: 60, spots: [374, 485, 600, 740, 870, 1045, 1172, 1383, 1317, 1572, 1470, 1723, 1900, 2040, 2160, 2280], kit: 'legacy', path: LAYOUTS.hills, start: 345, step: 130, extent: 1000, shade: 800, still: 6.2, c: V(350, 90, 170), stock: { a: 25, b: 10, c: 2 },
+    lift: (steps) => PLANS.classic.lift(steps), heads: (steps) => PLANS.classic.heads(steps),
+    ring: (L) => [V(509.4), [265, L - 105], V(-85.4)],
+    get legs() { return PLANS.classic.legs; }, get grounds() { return PLANS.classic.grounds; },
   },
   compact: {
     raise: [[3, -140, -20]], kit: 'starter', path: LAYOUTS.compact, start: 24, step: 125, extent: 900, shade: 700, still: 5, c: V(250, 80, 95),
@@ -67,8 +74,8 @@ function source(kit, plan = PLANS.classic) {
   data.steps.push({ parts: [{ model: 'tie', instances: ties }] });
   const dress = (tools) => {
     const n = Math.round((L - START - END) / plan.step), spots = plan.spots ? plan.spots.map((v) => [v, plan.slip]) : Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, 70]);
-    const ring = chain(guide(read, plan.ring(L, marks, read)), V(-85.4)), base = lay(tools, ring);
-    return { ...stand(tools, { fit: 4, read, thin, spots, base, legs: [...plan.legs], grounds: plan.grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join('') };
+    const ring = chain(guide(read, plan.ring(L, marks, read)), V(-85.4), plan.stock), base = lay(tools, ring);
+    return { ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs], grounds: plan.grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join('') };
   };
   return { data, points, thin, read, L, dress, marks };
 }
@@ -124,6 +131,7 @@ export function circuit(kit, view, plan = PLANS.classic) {
 
 export const CIRCUIT = {
   classic: (kit) => circuit(kit),
+  hills: (kit) => circuit(kit, null, PLANS.hills),
   compact: (kit) => circuit(kit, null, PLANS.compact),
   four: (kit) => circuit(kit, null, PLANS.four),
   ...Object.fromEntries(Object.keys(PLANS).map((id) => [`on-ride-${id}`, (kit) => { const s = source(kit, PLANS[id]); return ride(kit, s.data, 2, s.dress, 420); }])),

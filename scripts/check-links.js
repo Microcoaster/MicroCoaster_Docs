@@ -78,6 +78,8 @@ function checkSources() {
       const source = fs.readFileSync(file, 'utf8');
       for (const m of source.matchAll(/\]\(part:([^)\s#]+)/g)) if (!cat.byId.has(m[1])) fail(where, `part:${m[1]} ne désigne aucune fiche`);
       for (const m of source.matchAll(/\]\(manual:([^)\s]+)\)/g)) if (!plates[m[1]]) fail(where, `manual:${m[1]} n'est pas dans le manifeste des planches`);
+      // Un circuit sans liste ::extra se monte avec les seules pièces de son kit : on le recompte.
+      for (const m of source.matchAll(/^::figure[ \t]+(\S+)$/gm)) if (figures[m[1]] && figures[m[1]].kit && !source.includes(`::extra ${m[1]}`)) for (const l of require('../src/figures').extra(m[1], cat)) fail(where, `${m[1]} demande ${l.qty} ${l.label || l.part} de plus que son kit`);
       for (const m of source.matchAll(/^::(figure|extra)[ \t]+(\S+)$/gm)) if (!figures[m[2]]) fail(where, `::${m[1]} ${m[2]} n'a pas de fiche dans data/figures.json`);
       for (const m of source.matchAll(/^::kitstep[ \t]+(.+)$/gm)) {
         const args = m[1].trim().split(/\s+/);
