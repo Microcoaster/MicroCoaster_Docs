@@ -13,7 +13,7 @@ The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the clim
 
 The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (reference 150325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
 
-::assembly lite-build | The whole build of the Starter Kit Lite, in the order of the chapters, then a lap of the train
+::assembly lite-build | The whole build of the Starter Kit Lite, in the order of the chapters, then a lap of the train. In 3D, it builds itself before your eyes
 
 ::assembly on-ride-lite | One lap on board the Starter Kit Lite, tiny and very quick
 

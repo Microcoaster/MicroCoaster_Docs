@@ -624,9 +624,10 @@ function directive(name, args, labels) {
     const dir = path.join(__dirname, '..', 'assets', 'img', 'assembly');
     if (!/^[a-z0-9-]+$/.test(id) || !fs.existsSync(path.join(dir, `${id}.webp`)) || !fs.existsSync(path.join(dir, `${id}-840.webp`))) return '';
     const base = `/img/assembly/${id}`;
-    const solid = fs.existsSync(path.join(__dirname, '..', 'data', 'scenes', `${id}.json`)); // une vue 3D existe : le bouton, et la scène à la place de l'image
+    const kit = (id.match(/^(legacy|starter|lite)-build$/) || [])[1]; // le film d'un kit entier : sa vue 3D monte la scène du manuel
+    const solid = Boolean(kit) || fs.existsSync(path.join(__dirname, '..', 'data', 'scenes', `${id}.json`)); // une vue 3D existe : le bouton, et la scène à la place de l'image
     return (
-      `<figure class="figure assembly${solid ? ` scene" data-scene="${id}" data-plate="1" data-src="/scenes/${id}.json" data-run="click"><div class="scene-stage">` : '">'}<picture>` +
+      `<figure class="figure assembly${solid ? ` scene" data-scene="${id}" data-plate="1" data-src="/scenes/${kit || id}.json" data-run="click"${kit ? ' data-build' : ''}><div class="scene-stage">` : '">'}<picture>` +
       `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 600px) 100vw, 512px">` +
       `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>${solid ? `${sceneTools(labels, true)}</div>${sceneBar(labels)}` : ''}` +
       `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`

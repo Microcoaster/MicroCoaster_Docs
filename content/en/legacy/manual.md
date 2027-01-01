@@ -15,7 +15,7 @@ The build of the [Legacy Kit](part:kit-legacy-kit) (reference 140325, age 8+), s
 
 [Download the original manual (PDF, 27 MB)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
 
-::assembly legacy-build | The whole build of the Legacy Kit, in the order of the chapters, then a lap of the train
+::assembly legacy-build | The whole build of the Legacy Kit, in the order of the chapters, then a lap of the train. In 3D, it builds itself before your eyes
 
 :::note Before you start
 Count your parts against the [index](/legacy/manual#16-parts-index) and read [Before you build](/start/before-you-build).

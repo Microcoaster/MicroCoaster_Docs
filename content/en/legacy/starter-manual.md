@@ -15,7 +15,7 @@ The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+),
 
 [Download the original manual (PDF, 15 MB)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 
-::assembly starter-build | The whole build of the Starter Kit, in the order of the chapters, then a lap of the train
+::assembly starter-build | The whole build of the Starter Kit, in the order of the chapters, then a lap of the train. In 3D, it builds itself before your eyes
 
 ::assembly on-ride-starter | One lap on board the Starter Kit: the lift, the curve, the corkscrew and the second loop
 

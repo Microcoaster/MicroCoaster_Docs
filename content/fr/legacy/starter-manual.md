@@ -15,7 +15,7 @@ Le montage du [Starter Kit](part:kit-starter-kit) (référence 130325, dès 8 an
 
 [Télécharger le manuel d'origine (PDF, 15 Mo)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 
-::assembly starter-build | Tout le montage du Starter Kit, dans l'ordre des chapitres, puis un tour de train
+::assembly starter-build | Tout le montage du Starter Kit, dans l'ordre des chapitres, puis un tour de train. En 3D, il se monte sous vos yeux
 
 ::assembly on-ride-starter | Un tour à bord du Starter Kit : le lift, la courbe, le corkscrew et la seconde boucle
 

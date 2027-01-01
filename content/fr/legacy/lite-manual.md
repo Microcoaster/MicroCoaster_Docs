@@ -13,7 +13,7 @@ La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la mo
 
 Le montage du [Starter Kit Lite](part:kit-starter-kit-lite) (référence 150325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
 
-::assembly lite-build | Tout le montage du Starter Kit Lite, dans l'ordre des chapitres, puis un tour de train
+::assembly lite-build | Tout le montage du Starter Kit Lite, dans l'ordre des chapitres, puis un tour de train. En 3D, il se monte sous vos yeux
 
 ::assembly on-ride-lite | Un tour à bord du Starter Kit Lite, tout petit et très rapide
 
