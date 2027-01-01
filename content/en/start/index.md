@@ -16,7 +16,7 @@ The name of the page is written next to each subject.
 - [Airtime](/layout/physics#g-forces) Coaster physics
 - [Assembly tips](/legacy/tips)
 - [Ball bearing](/legacy/train#step-6-the-coupling) The Legacy train
-- [Banked turns](/layout/physics#5-5-banked-turns) Coaster physics
+- [Banked turns](/layout/physics#banked-turns) Coaster physics
 - [Base](/legacy/basics#the-platform-connection) System fundamentals
 - [Basic assemblies](/legacy/basics#the-six-assemblies) System fundamentals
 - [Before you build: time, space, tools](/start/before-you-build)
@@ -26,7 +26,7 @@ The name of the page is written next to each subject.
 - [Brake-run catwalk](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
 - [Brake-run segment](/drive/brake-run) Brake run
 - [Buying safely](/legacy/kits#buying-safely) Legacy Series kits
-- [Calculating forces, worked figures](/layout/physics#6-1-calculating-forces) Coaster physics
+- [Calculating forces, worked figures](/layout/physics#calculating-forces) Coaster physics
 - [Care of the train](/legacy/train#care) The Legacy train
 - [Catwalk](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
 - [Catwalk link](/legacy/manual#14-lift-hill-catwalk-installation) Legacy Kit manual
@@ -43,7 +43,7 @@ The name of the page is written next to each subject.
 - [Coach](/legacy/train#what-it-is) The Legacy train
 - [Coach body](/legacy/train#step-8-the-front-cover-and-the-bodies) The Legacy train
 - [Coach chassis](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
-- [Corkscrew](/layout/physics#5-3-corkscrews) Coaster physics
+- [Corkscrew](/layout/physics#corkscrews) Coaster physics
 - [Corkscrew, building it](/legacy/manual#4-corkscrew-inversion-construction) Legacy Kit manual
 - [Coupling](/legacy/train#step-6-the-coupling) The Legacy train
 - [Crest](/drive/lift-hill#how-it-works) Lift V1
@@ -51,7 +51,7 @@ The name of the page is written next to each subject.
 - [Crossties, fitting them](/legacy/manual#10-track-assembly) Legacy Kit manual
 - [Dependencies between subjects](/start/manuals#what-depends-on-what) The manuals and the guide
 - [Drawbar](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
-- [Drops and hills](/layout/physics#5-1-drops-and-hills) Coaster physics
+- [Drops and hills](/layout/physics#drops-and-hills) Coaster physics
 - [Element](/layout/physics#the-art-of-shaping) Coaster physics
 - [Energy](/layout/physics#energy) Coaster physics
 - [Expansions](/legacy/expansions) Legacy Series expansions
@@ -59,13 +59,13 @@ The name of the page is written next to each subject.
 - [Fence](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
 - [First run](/legacy/train#first-run) The Legacy train
 - [Flange](/legacy/basics#joint-c) System fundamentals
-- [Flat helix](/layout/physics#5-4-helixes) Coaster physics
+- [Flat helix](/layout/physics#helixes) Coaster physics
 - [Flat helix, building it](/legacy/manual#5-flat-helix-construction) Legacy Kit manual
 - [Flat link](/legacy/chain#what-the-chain-is-made-of) Assembling and fitting the chain
 - [Foot](/legacy/basics#feet-a-to-platform-a) System fundamentals
 - [Forces](/layout/physics#forces) Coaster physics
 - [Friction](/layout/physics#friction) Coaster physics
-- [Friction, reducing it](/layout/physics#3-2-minimizing-friction) Coaster physics
+- [Friction, reducing it](/layout/physics#minimizing-friction) Coaster physics
 - [Front chassis](/legacy/train#step-2-the-front-chassis) The Legacy train
 - [Front cover](/legacy/train#step-8-the-front-cover-and-the-bodies) The Legacy train
 - [Fundament](/legacy/basics#feet-a-to-platform-a) System fundamentals
@@ -76,7 +76,7 @@ The name of the page is written next to each subject.
 - [Guide](/layout/physics) Coaster physics
 - [Hand crank](/drive/lift-hill#the-hand-cranked-version) Lift V1
 - [Heartline](/layout/physics#the-heartline) Coaster physics
-- [Helixes](/layout/physics#5-4-helixes) Coaster physics
+- [Helixes](/layout/physics#helixes) Coaster physics
 - [Immelmann](/legacy/manual#3-immelmann-construction) Legacy Kit manual
 - [Inertia](/layout/physics#forces) Coaster physics
 - [Inset](/start/manuals#reading-a-manual-page) The manuals and the guide
@@ -105,7 +105,7 @@ The name of the page is written next to each subject.
 - [Looping](/layout/looping#the-shape) Building a looping
 - [Looping, parts list](/layout/looping#the-parts) Building a looping
 - [Looping, supports](/layout/looping#the-supports) Building a looping
-- [Loops, the physics](/layout/physics#5-2-loops) Coaster physics
+- [Loops, the physics](/layout/physics#loops) Coaster physics
 - [M2x4 and M2x5 fasteners](/start/before-you-build#fasteners) Before you build
 - [Manual](/start/manuals#the-four-documents) The manuals and the guide
 - [Manuals and guide](/start/manuals#the-four-documents) The manuals and the guide
@@ -158,7 +158,7 @@ The name of the page is written next to each subject.
 - [Train that loses speed](/legacy/train#the-train-loses-speed-over-time) The Legacy train
 - [Train, the assembly](/legacy/train#assembly) The Legacy train
 - [Train, the parts](/legacy/train#the-parts-of-the-train) The Legacy train
-- [Train, weight distribution](/layout/physics#7-1-train-design-and-weight-distribution) Coaster physics
+- [Train, weight distribution](/layout/physics#train-design-and-weight-distribution) Coaster physics
 - [Trestle](/legacy/basics#joint-a-to-joint-a) System fundamentals
 - [Troubleshooting](/help/troubleshooting)
 - [USB-C socket of the lift unit](/legacy/basics#the-lift-unit) System fundamentals

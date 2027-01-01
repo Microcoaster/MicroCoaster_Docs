@@ -60,7 +60,7 @@ The banking is set at the head of the supports, one after the other:
 
 ::assembly tilt-set | Three supports set one after the other. The middle one leans the most
 
-Leave the supports before and after the curve level. Lean those at the entry and the exit a little, and those in the middle more. The right angle is explained in [Banked turns](/layout/physics#5-5-banked-turns).
+Leave the supports before and after the curve level. Lean those at the entry and the exit a little, and those in the middle more. The right angle is explained in [Banked turns](/layout/physics#banked-turns).
 
 ### Shapes to try
 

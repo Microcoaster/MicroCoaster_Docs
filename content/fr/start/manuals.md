@@ -6,7 +6,7 @@ forum: legacy
 updated: 2026-12-31
 ---
 
-La Legacy Series a trois manuels de montage et un guide de physique. Cette page dit lequel sert à quel kit, par où commencer et dans quel ordre lire. Les mots employés sont définis dans le [Glossaire](/start/glossary), et chaque sujet se retrouve par son nom dans l'[Index général](/start/index).
+La Legacy Series a trois manuels de montage et un guide de physique. Les mots employés sont définis dans le [Glossaire](/start/glossary), et chaque sujet se retrouve par son nom dans l'[Index général](/start/index).
 
 ## Les quatre documents
 

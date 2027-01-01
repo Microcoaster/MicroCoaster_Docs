@@ -2,13 +2,13 @@
 title: Un circuit complet
 description: Un tracé à construire autour du lift du Legacy Kit : looping, grand virage incliné, corkscrew, bosse et virage final. Dimensions, longueur de voie et vue à bord.
 forum: circuits
-updated: 2026-12-31
+updated: 2027-01-01
 toc: 2
 ---
 
-Le lift et la descente du [Legacy Kit](part:kit-legacy-kit), puis les figures qu'on croise le plus dans les parcs : un looping et un corkscrew, reliés par un grand virage. C'est une proposition de circuit, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
-
 ::assembly classic | Un tour complet : looping, virage, corkscrew, bosse et retour au lift
+
+Le lift et la descente du [Legacy Kit](part:kit-legacy-kit), puis les figures qu'on croise le plus dans les parcs : un looping et un corkscrew, reliés par un grand virage. C'est une proposition de circuit, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
 
 ## Le parcours
 

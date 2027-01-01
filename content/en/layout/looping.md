@@ -6,9 +6,9 @@ forum: circuits
 updated: 2027-01-01
 ---
 
-This page builds a vertical loop with Legacy Series parts: its shape, its dimensions, the complete list of parts and the order of assembly. Click an image to enlarge it.
+::assembly loop-ride | The finished loop, and the train running through it
 
-The physics of the loop is explained in [5.2 Loops](/layout/physics#5-2-loops). The assemblies used here are shown one by one on the page [System fundamentals](/legacy/basics).
+It is built with the [basic assemblies](/legacy/basics) of the system. Its physics is explained in [Loops](/layout/physics#loops).
 
 ## The shape
 

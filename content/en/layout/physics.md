@@ -3,22 +3,21 @@ title: Coaster physics
 nav: Physics
 description: The physics of a MicroCoaster layout. Forces, energy, friction, g-forces, the elements, worked figures and the train.
 forum: circuits
+photo: coaster-orange
 updated: 2027-01-01
 ---
 
-This page explains the physics of a MicroCoaster layout: forces, energy, friction, g-forces, the elements, the calculations and the train.
-
 The practical side is in [Designing a layout](/layout/design). The parts and supports of the loop are in [Building a looping](/layout/looping). The train has its page: [The Legacy train](/legacy/train). The technical words are in the [glossary](/start/glossary).
 
-The formulas use four letters. v is the speed of the train in metres per second. h is a height in metres. r is the radius of a curve in metres. g is the acceleration of gravity, 9.81 m/s². The mass of the train appears in none of them: see [6.1 Calculating Forces](/layout/physics#6-1-calculating-forces).
+The formulas use four letters. v is the speed of the train in metres per second. h is a height in metres. r is the radius of a curve in metres. g is the acceleration of gravity, 9.81 m/s². The mass of the train appears in none of them: see [Calculating Forces](/layout/physics#calculating-forces).
 
 ## Forces
 
-- **1.1 Gravity.** Gravity pulls the train down, towards the centre of the Earth, with a force equal to its weight. It never stops and never changes. It is the only engine of the layout once the train has left the lift.
-- **1.2 Inertia.** An object keeps its motion as long as no force changes it. A moving train goes on in a straight line, at constant speed. To make it turn, climb or dive, the track has to push on it.
-- **1.3 Centripetal force.** To follow a curve of radius r at speed v, the train needs a net force towards the centre of the curve equal to its mass times v²/r. This is the centripetal force. It is not one more force added to the others. It is the name of what gravity and the push of the rails must add up to, towards the centre.
+- **Gravity.** Gravity pulls the train down, towards the centre of the Earth, with a force equal to its weight. It never stops and never changes. It is the only engine of the layout once the train has left the lift.
+- **Inertia.** An object keeps its motion as long as no force changes it. A moving train goes on in a straight line, at constant speed. To make it turn, climb or dive, the track has to push on it.
+- **Centripetal force.** To follow a curve of radius r at speed v, the train needs a net force towards the centre of the curve equal to its mass times v²/r. This is the centripetal force. It is not one more force added to the others. It is the name of what gravity and the push of the rails must add up to, towards the centre.
 
-Three consequences follow from 1.3.
+Three consequences follow from the centripetal force.
 
 - The force needed grows with the square of the speed. Twice as fast in the same curve takes four times the force.
 - The force needed grows as the curve tightens. Half the radius takes twice the force.
@@ -28,9 +27,9 @@ On a MicroCoaster layout, the rails supply this force through the wheels, and th
 
 ## Energy
 
-- **2.1 Potential energy.** It comes from height. It equals mass × g × h. The lift gives it to the train: the higher the top of the lift, the more energy there is for the lap.
-- **2.2 Kinetic energy.** It comes from motion. It equals half the mass times v². Because of the square, twice the speed is four times the energy.
-- **2.3 Conservation of energy.** Energy is neither created nor destroyed. As the train descends, potential energy turns into kinetic energy. As it climbs, the reverse happens.
+- **Potential energy.** It comes from height. It equals mass × g × h. The lift gives it to the train: the higher the top of the lift, the more energy there is for the lap.
+- **Kinetic energy.** It comes from motion. It equals half the mass times v². Because of the square, twice the speed is four times the energy.
+- **Conservation of energy.** Energy is neither created nor destroyed. As the train descends, potential energy turns into kinetic energy. As it climbs, the reverse happens.
 
 Without any loss, the sum of the two energies would stay the same along the whole lap. At any point, the kinetic energy gained would equal the potential energy lost since the top. This gives the speed after a descent of height h, starting from rest:
 
@@ -52,7 +51,7 @@ How much lift a layout needs is in [The lift comes first](/layout/design#the-lif
 
 Friction is the force that opposes the motion between two surfaces in contact. On a coaster it acts between the wheels and the rails, and inside the wheels, on their axles. It always takes speed away. It never gives any.
 
-### 3.1 Friction and Acceleration
+### Friction and Acceleration
 
 On a slope, gravity accelerates the train and friction holds it back. The train gains speed when the slope is steep enough for gravity to win, and loses speed on the flat and uphill.
 
@@ -60,13 +59,13 @@ A wheel that does not touch the rail does not turn. When it comes into contact, 
 
 A wheel pressed harder on the rail rubs harder. Friction therefore grows where the g-forces are high: in the valleys, in tight curves and at the bottom of a loop. See [G-forces](/layout/physics#g-forces).
 
-### 3.2 Minimizing Friction
+### Minimizing Friction
 
 On a model, the energy goes to four places.
 
 - **The wheels and their axles.** Dust slows them down. Use no lubricant at all, because it holds the dust, and clean regularly with air. See [Care](/legacy/train#care).
 - **A track that moves.** A rail that bends under the train takes energy and does not give it back. The rule of thumb is one support every 15 cm. The more supports, the better: see [Supports](/layout/design#supports).
-- **Side loads.** In a curve that is not banked enough, the train leans on its side wheels. Banking puts the load back on the running wheels: see [5.5 Banked Turns](/layout/physics#5-5-banked-turns).
+- **Side loads.** In a curve that is not banked enough, the train leans on its side wheels. Banking puts the load back on the running wheels: see [Banked Turns](/layout/physics#banked-turns).
 - **Kinks.** An abrupt change of direction or of banking is a very tight curve over a very short length. The load peaks there, and so does the friction. Smooth transitions cost less: see [Shaping the track](/layout/design#shaping-the-track).
 
 The air also slows the train, but at the speeds of a model it is a small share of the losses.
@@ -79,8 +78,8 @@ Friction is also what stops the train at the end of the lap: see [Brake run](/dr
 
 ## G-forces
 
-- **4.1 What are G-forces?** What a rider feels as weight is not gravity itself. It is the push of the seat. A g-force compares this push with the rider's weight. Sitting still, the seat pushes with exactly the weight: 1 g. In free fall, nothing pushes: 0 g. One g is also the name of the acceleration of gravity, about 9.8 m/s².
-- **4.2 Positive and Negative G-forces.** More than 1 g makes the rider feel heavier and presses them into the seat. Less than 1 g makes them feel lighter. At 0 g the rider floats: this is airtime. Below 0 g the rider is lifted from the seat and held by the restraint: these are negative g.
+- **What are G-forces?** What a rider feels as weight is not gravity itself. It is the push of the seat. A g-force compares this push with the rider's weight. Sitting still, the seat pushes with exactly the weight: 1 g. In free fall, nothing pushes: 0 g. One g is also the name of the acceleration of gravity, about 9.8 m/s².
+- **Positive and Negative G-forces.** More than 1 g makes the rider feel heavier and presses them into the seat. Less than 1 g makes them feel lighter. At 0 g the rider floats: this is airtime. Below 0 g the rider is lifted from the seat and held by the restraint: these are negative g.
 
 Where each one happens depends on the curve of the track and on the speed, not on going up or down.
 
@@ -104,7 +103,7 @@ On a model the same rule holds for the train. Its mass sits above the rails. A r
 
 ::assembly roll-axis | The same roll, taken at the same speed. At the back, the track turns around the spine: the line, which follows the riders' hearts, makes a corkscrew. At the front, it turns around the heartline: the line stays straight. Time is slowed down
 
-### 5.1 Drops and Hills
+### Drops and Hills
 
 **A drop** turns height into speed. Without losses the speed at the bottom is v = √(2·g·h). It depends on the height lost, not on the slope and not on the mass of the train. A steeper drop reaches the same speed over less track, so it loses less on the way.
 
@@ -114,19 +113,19 @@ On a model the same rule holds for the train. Its mass sits above the rails. A r
 
 A crest reached with almost no speed is where a train stops and rolls back. Keep a margin, because the losses change from day to day: see [Speed](/layout/design#speed).
 
-### 5.2 Loops
+### Loops
 
 A loop is a full vertical turn, with the train upside down at the top. It is shaped like a teardrop rather than a circle: see [The shape](/layout/looping#the-shape).
 
 At the top, gravity points to the centre of the curve. It can do all the turning alone if the train goes at v = √(g·r), where r is the radius at the top. This is the minimum speed. Faster, the train presses on the rails. Slower, it hangs from the wheels under the rails. This is a stall, which asks more of the supports: see [Supports](/layout/design#supports).
 
-This explains the teardrop. A small radius at the top asks for little speed there. A large radius at the bottom keeps the load low where the train is fastest. A round loop of the same height does worse on both counts: the figures are in [6.1 Calculating Forces](/layout/physics#6-1-calculating-forces).
+This explains the teardrop. A small radius at the top asks for little speed there. A large radius at the bottom keeps the load low where the train is fastest. A round loop of the same height does worse on both counts: the figures are in [Calculating Forces](/layout/physics#calculating-forces).
 
 ::assembly loop-shapes | A round loop, then a teardrop of the same height, taken in one run without losses. The longer the line, the greater the force felt. Time is slowed down
 
 The loop of the page [Building a looping](/layout/looping) is about 31 cm high from the lowest point of the track to the top. Its radius is about 6 cm at the top and about 30 cm in the valleys on each side.
 
-### 5.3 Corkscrews
+### Corkscrews
 
 A corkscrew turns the train upside down while it keeps moving forward. The track winds like a spring laid on its side.
 
@@ -140,7 +139,7 @@ What a corkscrew costs is the twist. The tighter it is, the faster the train has
 
 A train that stops in a corkscrew points to a twist that is too tight: see [Speed](/layout/design#speed).
 
-### 5.4 Helixes
+### Helixes
 
 A helix is a curve that keeps turning for a full circle or more, flat or while descending or climbing.
 
@@ -152,7 +151,7 @@ It behaves like a banked turn that lasts. The side force v²/(r·g) is there the
 
 Place a helix where the train has speed to spare. When the train does not come back to the lift, raise the hill before the last helix rather than the helix itself: see [Speed](/layout/design#speed).
 
-### 5.5 Banked Turns
+### Banked Turns
 
 In a flat curve the rails must push the train sideways, towards the centre. The train leans on its side wheels, and the force tries to tip it outward. The side force, in g, is v²/(r·g).
 
@@ -172,13 +171,13 @@ The banking has to come in gradually, together with the curve. A curve that star
 
 ## Designing
 
-### 6.1 Calculating Forces
+### Calculating Forces
 
 Three assumptions keep the calculation simple.
 
 - g = 9.81 m/s².
 - The train is treated as a single point. Its mass cancels out of every formula: a heavier train is not faster.
-- The losses are given as a percentage of the starting energy. The 20 % used below is an example. Measure your own with the method of [3.2 Minimizing Friction](/layout/physics#3-2-minimizing-friction).
+- The losses are given as a percentage of the starting energy. The 20 % used below is an example. Measure your own with the method of [Minimizing Friction](/layout/physics#minimizing-friction).
 
 The formulas are those of the sections above.
 
@@ -188,7 +187,7 @@ The formulas are those of the sections above.
 - Starting height for a loop of height H and top radius r: H + r/2 without losses, (H + r/2)/(1 − p) with losses.
 - Side force in a flat curve: v²/(r·g). Banking that cancels it: tan(angle) = v²/(r·g).
 
-The heights of the example come from the kits. The layout of the Legacy Kit is 35 cm high and the one of the Starter Kit is 24 cm high, so the drops are taken at 30 cm and 20 cm. The loop is the one of [Building a looping](/layout/looping), with the dimensions given in [5.2 Loops](/layout/physics#5-2-loops).
+The heights of the example come from the kits. The layout of the Legacy Kit is 35 cm high and the one of the Starter Kit is 24 cm high, so the drops are taken at 30 cm and 20 cm. The loop is the one of [Building a looping](/layout/looping), with the dimensions given in [Loops](/layout/physics#loops).
 
 | Question | Data | Result |
 |---|---|---|
@@ -217,7 +216,7 @@ Four things can be read in these figures.
 A layout is driven first by engineering, but what is seen counts too. Six points matter for the look of the track.
 
 - **Sweeping curves.** Long curves that lead from one element to the next, with no abrupt change of direction.
-- **Smooth transitions.** Gradual passages between drops, turns and inversions. They are also what costs the least speed: see [3.2 Minimizing Friction](/layout/physics#3-2-minimizing-friction).
+- **Smooth transitions.** Gradual passages between drops, turns and inversions. They are also what costs the least speed: see [Minimizing Friction](/layout/physics#minimizing-friction).
 - **Dynamic elevation changes.** Rises, drops and hills of different heights, for a varied profile.
 - **Balance and symmetry.** Symmetrical elements give harmony. Small variations keep the layout from being monotonous.
 - **Visual focal points.** A large drop or an inversion placed where it draws the eye.
@@ -231,15 +230,15 @@ The physics sets the order of the elements. The tall ones and the fast ones come
 
 ## Dynamics
 
-### 7.1 Train Design and Weight Distribution
+### Train Design and Weight Distribution
 
 The train has three coaches behind a front chassis. It is 120 mm long and rides on 24 stainless steel wheels.
 
-**Mass.** The mass of the train cancels out of every formula of 6.1. A heavier train is not faster. The friction at the wheels grows with the weight, and so does the bending of the track. Adding a coach is not the way to get through an element: see [Speed](/layout/design#speed).
+**Mass.** The mass of the train cancels out of every formula of [Calculating Forces](/layout/physics#calculating-forces). A heavier train is not faster. The friction at the wheels grows with the weight, and so does the bending of the track. Adding a coach is not the way to get through an element: see [Speed](/layout/design#speed).
 
 **Wheels.** The train rides on four wheel assemblies of six wheels each. Two wheels run on top of the rails, two against their sides and two under them. They hold the train on the track in every position, upside down included. Each kind takes its load in turn: the top wheels in a valley, the side wheels in a flat curve, the wheels under the rails over a fast crest. Their assembly and care are in [The Legacy train](/legacy/train).
 
-**Length.** The train is not a point. Over a crest, the front coaches are already going down while the rear ones still climb. Its centre of mass never rises quite as high as the track, nor sinks as low. At the top of the 31 cm loop, the train covers about 115 degrees of the curve and its centre passes about 1 cm below the top of the track. The figures of 6.1 are therefore slightly on the safe side. The other side of the coin is the tight curve: the shorter the radius against the length of a coach, the more the coaches angle against each other and the harder the side wheels work.
+**Length.** The train is not a point. Over a crest, the front coaches are already going down while the rear ones still climb. Its centre of mass never rises quite as high as the track, nor sinks as low. At the top of the 31 cm loop, the train covers about 115 degrees of the curve and its centre passes about 1 cm below the top of the track. The figures of that section are therefore slightly on the safe side. The other side of the coin is the tight curve: the shorter the radius against the length of a coach, the more the coaches angle against each other and the harder the side wheels work.
 
 ::assembly curve-angle | The angle between two neighbouring coaches, seen from above: closed on a straight, about 10 degrees in a curve of 28 cm radius, about 22 degrees in a curve of 12.5 cm. Time is slowed down
 

@@ -35,20 +35,27 @@ function ribbon(material) {
 }
 
 function tape(kit) {
-  const { scene, camera, look, paint } = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 60 });
-  scene.children.filter((n) => n.isMesh).forEach((n) => (n.visible = false));
-  const put = (name, material) => {
+  const spot = (model, x, y, z) => kit.legacy.steps.flatMap((s) => s.parts).filter((l) => l.model === model).flatMap((l) => (l.instances || [l.at]).map((a) => ({ a, sy: l.sy || 1 }))).find(({ a }) => V(a[0] - x, a[1] - y, a[2] - z).length() < 2);
+  const at4 = ({ a }) => new THREE.Matrix4().compose(V(a[0], a[1], a[2]), new THREE.Quaternion(a[3], a[4], a[5], a[6]), V(1, 1, 1));
+  const knee = spot('joint-a', 471, 24, 90), under = spot('joint-a', 472, 10, 92), leg = spot('support-e', 471, 24, 90); // le pied d'une grande jambe du lift
+  const { scene, camera, look, paint } = stage(kit, { fov: 15 }, V(472, 10, 92), 420, { models: /^(platform|foot|base)/, shade: 190 });
+  const root = new THREE.Group(), frame = at4(knee).multiply(new THREE.Matrix4().makeRotationX(Math.PI)); // l'embout mâle vers le haut
+  frame.decompose(root.position, root.quaternion, V());
+  scene.add(root);
+  const put = (name, material, sy = 1) => {
     const o = kit.parts.get(name).clone(true), g = new THREE.Group();
-    o.scale.setScalar(1000);
+    o.scale.set(1000, 1000 * sy, 1000);
     o.traverse((n) => { if (!n.isMesh) return; if (/metal/i.test(n.material.name)) { n.material = paint.metal; n.castShadow = true; return; } n.material = material; n.castShadow = n.receiveShadow = true; });
     g.add(o);
-    scene.add(g);
+    root.add(g);
     return g;
   };
-  const joint = put('joint-a', paint.built), sleeve = paint.built.clone(), support = put('support-a', sleeve), band = ribbon(paint.fresh.clone());
+  const joint = put('joint-a', paint.built), sleeve = paint.built.clone(), support = put('support-e', sleeve, leg.sy), band = ribbon(paint.fresh.clone());
   joint.rotation.x = Math.PI; // l'embout mâle vers le haut
   band.material.side = THREE.DoubleSide;
-  scene.add(band);
+  root.add(band);
+  const low = put('joint-a', paint.built);
+  frame.clone().invert().multiply(at4(under)).decompose(low.position, low.quaternion, V());
 
   const T = { loose: 0.7, calm: 2.5, off: 2.8, away: 3.7, come: 3.7, there: 4.5, wind: 4.7, wound: 7.4, down: 7.9, home: 9.1, try: 9.4, held: 10.6, total: 11.8 }, UP = 15;
   const black = new THREE.Color(kit.INK.fresh), grey = new THREE.Color(kit.INK.built);
@@ -65,8 +72,8 @@ function tape(kit) {
     const start = 0.4; // le premier bord se colle devant, face à la caméra
     band.rotation.y = start;
     band.position.set(0, 0, 0).addScaledVector(V(Math.cos(start), 0, -Math.sin(start)), 16 * (1 - come));
-    const at = V(0, 5 + 6 * up, 0), near = smooth((t - T.off) / 1.4) * (1 - smooth((t - T.down) / 1.6));
-    look(at.clone().addScaledVector(V(0.55, 0.42, 0.8).normalize(), 215 + 15 * near), at);
+    const at = V(0, 2 + 6 * up, 0).applyMatrix4(frame), near = smooth((t - T.off) / 1.4) * (1 - smooth((t - T.down) / 1.6));
+    look(at.clone().addScaledVector(V(0.75, 0.34, 0.7).normalize(), 300 - 60 * near), at);
   };
   return { scene, camera, pose, total: T.total, done: T.home, blur: 10, fps: 20 };
 }

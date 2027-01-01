@@ -32,10 +32,9 @@
         return p.section === page.section || p.title.includes(name) ? '' : ' · ' + name;
       };
       // Un bandeau ne porte une image que si elle montre le sujet de la page visée : sa photo de tête,
-      // une photo choisie pour elle, ou la première image de son contenu. Sinon, pas d'image.
-      const BANNERS = { 'start/before-you-build': 'workshop', 'legacy/tips': 'screws' };
+      // ou la première image de son contenu. Sinon, pas d'image.
       const thumb = (p) => {
-        const name = p.photo || BANNERS[p.slug];
+        const name = p.photo;
         if (name && name.startsWith('cat:')) return `<span class="pager-pic"><img src="/img/catalogue/${name.slice(4)}-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>`;
         const pic = name ? photo(name, { sizes: '160px' }) : '';
         if (pic) return `<span class="pager-pic">${pic}</span>`;

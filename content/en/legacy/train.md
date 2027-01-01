@@ -4,10 +4,10 @@ nav: The train
 description: The Python coach of the Legacy Series. Its parts, the assembly of the wheels, chassis and coaches step by step, its care and its known problems.
 forum: legacy
 photo: legacytrain
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
-This page is the reference for the train: what it is, how it is built from the wheels up, how to care for it, and what to do when something is wrong. The train is the same in every kit of the Legacy Series.
+The train is the same in every kit of the Legacy Series. It is built from the wheels up, then the chassis, the coaches and the seats.
 
 ## What it is
 

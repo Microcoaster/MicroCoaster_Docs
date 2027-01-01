@@ -60,7 +60,7 @@ L'inclinaison se règle à la tête des supports, l'une après l'autre :
 
 ::assembly tilt-set | Trois supports réglés l'un après l'autre. Celui du milieu penche le plus
 
-Laissez à plat les supports avant et après la courbe. Penchez un peu ceux de l'entrée et de la sortie, et davantage ceux du milieu. Le bon angle est expliqué dans [Virages inclinés](/layout/physics#5-5-virages-inclines).
+Laissez à plat les supports avant et après la courbe. Penchez un peu ceux de l'entrée et de la sortie, et davantage ceux du milieu. Le bon angle est expliqué dans [Virages inclinés](/layout/physics#virages-inclines).
 
 ### Des formes à essayer
 

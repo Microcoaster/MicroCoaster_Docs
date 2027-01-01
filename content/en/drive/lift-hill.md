@@ -3,7 +3,7 @@ title: Lift V1
 description: The chain lift of the Legacy Series, electric or hand-cranked. Its cell, its controls, how many segments to use, and what to do when the chain jams or lets the train go.
 forum: propulsion
 photo: lifthill
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 The Lift V1 is the chain lift of the Legacy Series. It comes in two versions. The chain, the segments and the advice on this page apply to both. Only what drives the chain changes.
@@ -21,7 +21,7 @@ The Lift V1 is the chain lift of the Legacy Series. It comes in two versions. Th
 
 A chain runs in a groove above and below the lift segments. Some links carry a hook. The hook catches the chain dog under the train and carries it to the top, where the crest lets the train go.
 
-::assembly chain-catch | The train slows down on the slope, a hook catches up with it, comes up against the chain dog and carries it away. The lift is shown see-through
+::assembly chain-catch | The train waits at the foot of the lift. The chain starts, a hook comes up against the chain dog and carries the train to the top. The lift is shown see-through
 
 ::gallery kit-legacy-kit 16,17 | The train picked up at the foot of the lift, and at the top
 
@@ -46,6 +46,8 @@ The knob that the lift unit labels "Speed-Controll" is the speed control. The ch
 ### The cell
 
 ::gallery kit-legacy-kit 10 | The 18650 cell in the lift unit, cover removed
+
+::assembly cell-in | The cover comes off, the cell goes into its slot, the cover goes back on
 
 | | |
 | --- | --- |

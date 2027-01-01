@@ -2,13 +2,13 @@
 title: A complete layout
 description: A layout to build around the lift of the Legacy Kit: loop, wide banked turn, corkscrew, hill and final turn. Dimensions, track length and on-board view.
 forum: circuits
-updated: 2026-12-31
+updated: 2027-01-01
 toc: 2
 ---
 
-The lift and drop of the [Legacy Kit](part:kit-legacy-kit), then the elements you meet most often in parks: a loop and a corkscrew, joined by a wide turn. This is a suggested layout, drawn and checked in 3D. It has not been built for real yet.
-
 ::assembly classic | One full lap: loop, turn, corkscrew, hill and back to the lift
+
+The lift and drop of the [Legacy Kit](part:kit-legacy-kit), then the elements you meet most often in parks: a loop and a corkscrew, joined by a wide turn. This is a suggested layout, drawn and checked in 3D. It has not been built for real yet.
 
 ## The ride
 

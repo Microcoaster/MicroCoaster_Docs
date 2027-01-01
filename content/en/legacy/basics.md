@@ -3,12 +3,12 @@ title: System fundamentals
 nav: Fundamentals
 description: The basic assemblies of the Legacy Series, the lift unit, the five support lengths and the platform connection.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
-This page shows how the parts of the Legacy Series hold together. It applies to every kit, except for the lift unit: the one in the Starter Kit Lite is turned by hand.
+::assembly kit-layers | The Legacy Kit in layers: the base, the supports, the lift, the heads, the spine, the ties and the rails
 
-The three manuals are reached from [The manuals and the guide](/start/manuals). The words of the system are defined in the [Glossary](/start/glossary).
+These assemblies apply to every kit, except for the lift unit: the one in the Starter Kit Lite is turned by hand. The manuals are reached from [The manuals and the guide](/start/manuals), and the words are defined in the [Glossary](/start/glossary).
 
 ## The six assemblies
 

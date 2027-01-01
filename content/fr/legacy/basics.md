@@ -3,12 +3,12 @@ title: Les bases du système
 nav: Les bases
 description: Les assemblages de base de la Legacy Series, le bloc du lift, les cinq longueurs de supports et la liaison des plateformes.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
-Cette page montre comment les pièces de la Legacy Series tiennent ensemble. Elle vaut pour tous les kits, sauf le bloc du lift : celui du Starter Kit Lite se tourne à la main.
+::assembly kit-layers | Le Legacy Kit en couches : la base, les supports, le lift, les têtes, la spine, les traverses et les rails
 
-Les trois manuels se lisent depuis [Les manuels et le guide](/start/manuals). Les mots du système sont définis dans le [Glossaire](/start/glossary).
+Ces assemblages valent pour tous les kits, sauf le bloc du lift : celui du Starter Kit Lite se tourne à la main. Les manuels se lisent depuis [Les manuels et le guide](/start/manuals), et les mots sont définis dans le [Glossaire](/start/glossary).
 
 ## Les six assemblages
 

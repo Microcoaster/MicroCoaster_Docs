@@ -81,10 +81,11 @@ function photo(name, { alt = '', sizes = '100vw', lazy = true, cls = '' } = {}) 
 
 /* Cadrage des photos de tête (docs.css, .doc-photo), quand le milieu de l'image n'est pas le bon :
    top   garde le haut, où se trouve le sujet ;
+   high  garde le quart du haut, pour une photo en hauteur ;
    upper remonte un peu, quand le milieu couperait la tête du sujet ;
    full  montre l'image dans ses propres proportions, sans rien couper ;
    low   resserre un peu depuis le bas, pour laisser hors champ une trace du fond. */
-const FRAMES = { 'cat:legacy-python-coach-photo-1': 'upper', 't-pcb': 'full', 'switch-b': 'full', kit: 'low' };
+const FRAMES = { 'legacy-curve': 'high', 'cat:legacy-python-coach-photo-1': 'upper', 't-pcb': 'full', 'switch-b': 'full', kit: 'low' };
 const frame = (name) => (FRAMES[name] ? ` doc-photo-${FRAMES[name]}` : '');
 
 module.exports = { icon, navPic, photo, frame, esc, PHOTOS };

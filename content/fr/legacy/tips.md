@@ -3,7 +3,8 @@ title: Conseils de montage pour la Legacy Series
 nav: Conseils de montage
 description: Les conseils de montage de la Legacy Series pour les supports, les rails, la spine et la chaîne, réunis au même endroit.
 forum: legacy
-updated: 2026-12-31
+photo: legacy-curve
+updated: 2027-01-01
 ---
 
 Ces conseils complètent les manuels, présentés dans [Les manuels et le guide](/start/manuals).

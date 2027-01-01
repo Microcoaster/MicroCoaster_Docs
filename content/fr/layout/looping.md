@@ -6,9 +6,9 @@ forum: circuits
 updated: 2027-01-01
 ---
 
-Cette page monte un looping vertical avec des pièces de la Legacy Series : sa forme, ses dimensions, la liste complète des pièces et l'ordre de montage. Cliquez sur une image pour l'agrandir.
+::assembly loop-ride | Le looping terminé, et le train qui le parcourt
 
-La physique du looping est expliquée dans [5.2 Loopings](/layout/physics#5-2-loopings). Les assemblages utilisés ici sont montrés un par un sur la page [Les bases du système](/legacy/basics).
+Il se monte avec les [assemblages de base](/legacy/basics) du système. Sa physique est expliquée dans [Loopings](/layout/physics#loopings).
 
 ## La forme
 

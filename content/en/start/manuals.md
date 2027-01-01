@@ -6,7 +6,7 @@ forum: legacy
 updated: 2026-12-31
 ---
 
-The Legacy Series has three assembly manuals and one physics guide. This page says which one serves which kit, where to start and in what order to read. The words used are defined in the [Glossary](/start/glossary), and each subject can be found by name in the [General index](/start/index).
+The Legacy Series has three assembly manuals and one physics guide. The words used are defined in the [Glossary](/start/glossary), and each subject can be found by name in the [General index](/start/index).
 
 ## The four documents
 

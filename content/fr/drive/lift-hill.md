@@ -3,7 +3,7 @@ title: Lift V1
 description: Le lift à chaîne de la Legacy Series, en version électrique ou à manivelle. Son accu, ses commandes, combien de segments utiliser, et que faire quand la chaîne se bloque ou lâche le train.
 forum: propulsion
 photo: lifthill
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Le Lift V1 est le lift à chaîne de la Legacy Series. Il existe en deux versions. La chaîne, les segments et les conseils de cette page valent pour les deux. Seul change ce qui entraîne la chaîne.
@@ -21,7 +21,7 @@ Le Lift V1 est le lift à chaîne de la Legacy Series. Il existe en deux version
 
 Une chaîne circule dans une rainure au-dessus et au-dessous des segments du lift. Certains maillons portent un crochet. Le crochet attrape le taquet situé sous le train et l'emmène jusqu'en haut, où la crête lâche le train.
 
-::assembly chain-catch | Le train ralentit dans la pente, un crochet le rattrape, se plaque contre le taquet et l'emmène. Le lift est montré en transparence
+::assembly chain-catch | Le train attend au pied du lift. La chaîne démarre, un crochet vient contre le taquet et emmène le train jusqu'en haut. Le lift est montré en transparence
 
 ::gallery kit-legacy-kit 16,17 | Le train pris au pied du lift, puis en haut
 
@@ -46,6 +46,8 @@ Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitess
 ### L'accu
 
 ::gallery kit-legacy-kit 10 | L'accu 18650 dans le bloc du lift, capot retiré
+
+::assembly cell-in | Le capot s'enlève, l'accu entre dans son logement, le capot revient
 
 | | |
 | --- | --- |

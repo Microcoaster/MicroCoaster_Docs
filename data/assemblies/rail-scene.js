@@ -4,6 +4,8 @@
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
+import { trim, unitDetail } from './unit-detail.js';
+import { offset } from '/js/scene.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (u) => Math.min(1, Math.max(0, u));
@@ -35,10 +37,20 @@ function slotted(material) {
 }
 
 function press(kit) {
-  const { scene, camera, look, paint } = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 90 });
-  scene.children.filter((n) => n.isMesh).forEach((n) => (n.visible = false)); // pas de sol : la voie est en l'air
-  const add = (geometry, material) => { const m = new THREE.Mesh(geometry, material); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
-  const spine = add(new THREE.CylinderGeometry(2, 2, 2 * HALF + 8, 40), paint.fresh);
+  // Sur le bas du Legacy Kit, derrière le bloc du lift, où la voie est droite ; les traverses du geste y remplacent celles du kit.
+  const home0 = V(-47, 48.6, 0), { scene, camera, look, paint } = stage(kit, { fov: 15 }, home0, 420, { models: /^(platform|foot|base|support|joint|hub|tie|lift)/, shade: 230 });
+  scene.children.filter((n) => Math.abs(n.position.x - home0.x) < HALF + 1 && Math.abs(n.position.z) < 3 && n.position.y > 44 && n.position.y < 56).forEach((n) => { let tie = false; n.traverse((m) => { tie ||= m.userData.model === 'tie'; }); if (tie) n.visible = false; });
+  const units = [], std = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness }), ink = paint.built, T0 = kit.legacy.track;
+  scene.updateMatrixWorld(true);
+  scene.traverse((n) => { if (n.isMesh && n.userData.model === 'lift-unit') units.push(n); });
+  units.forEach((n) => trim(THREE, n));
+  scene.add(unitDetail(THREE, { ink, smooth: ink, steel: paint.metal, brass: std(0xb08d4a, 0.4, 0.4), dark: std(0x1b1c20, 0.7), seam: std(0x6d717a, 0.6), logo: kit.logo }).group);
+  for (const [a, b] of T0.spine) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(offset(THREE, T0.path.slice(a, b + 1).filter((q, i, l) => i % 2 === 0 || i === l.length - 1), 0, T0.spineOffset, false), false, 'centripetal'), b - a, T0.spineRadius - 0.03, 16), ink); m.castShadow = m.receiveShadow = true; scene.add(m); }
+  const root = new THREE.Group();
+  root.position.copy(home0);
+  scene.add(root);
+  const add = (geometry, material) => { const m = new THREE.Mesh(geometry, material); m.castShadow = m.receiveShadow = true; root.add(m); return m; };
+  const spine = add(new THREE.CylinderGeometry(2, 2, 2 * HALF + 8, 40), paint.built);
   spine.rotation.z = Math.PI / 2;
   spine.position.y = -10.8;
   for (let k = 0; k < COUNT; k++) {
@@ -46,12 +58,12 @@ function press(kit) {
     tie.scale.setScalar(1000);
     tie.position.x = (k - (COUNT - 1) / 2) * PITCH;
     tie.traverse((n) => { if (n.isMesh) { n.material = paint.built; n.castShadow = n.receiveShadow = true; } });
-    scene.add(tie);
+    root.add(tie);
   }
   const white = paint.rail.clone();
   white.side = THREE.DoubleSide;
   const far = slotted(white), live = slotted(white);
-  scene.add(far, live);
+  root.add(far, live);
   // La fente regarde la traverse : vers -z, un peu vers le bas, pour le rail du côté +z.
   const home = Math.PI + TILT, away = V(0, Math.sin(TILT), Math.cos(TILT));
   far.trace(() => ({ y: 0, z: -GAUGE, roll: -TILT, open: SLOT }));
@@ -70,7 +82,8 @@ function press(kit) {
     // De près sur le bout du rail tant qu'il tourne, puis la caméra suit le geste.
     const back = smooth((t - T.near) / 1.6), end = smooth((t - T.wide) / (T.still - T.wide));
     const at = V(36, -2, 8).lerp(V(8, -4, 3), back).lerp(V(0, -5, 0), end), dir = V(0.86, 0.36, 0.5).lerp(V(0.8, 0.5, 0.62), back).lerp(V(0.72, 0.5, 0.78), end).normalize();
-    look(at.clone().addScaledVector(dir, 165 + 85 * back + 45 * end), at);
+    at.add(home0);
+    look(at.clone().addScaledVector(dir, 165 + 65 * back + 55 * end), at);
   };
   return { scene, camera, pose, total: T.total, done: T.home, blur: 10, fps: 20 };
 }

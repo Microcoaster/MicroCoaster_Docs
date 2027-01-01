@@ -3,22 +3,21 @@ title: La physique d'un coaster
 nav: Physique
 description: La physique d'un circuit MicroCoaster. Forces, énergie, frottement, forces g, éléments, exemples chiffrés et train.
 forum: circuits
+photo: coaster-orange
 updated: 2027-01-01
 ---
 
-Cette page explique la physique d'un circuit MicroCoaster : les forces, l'énergie, le frottement, les forces g, les éléments, le calcul et le train.
-
 La pratique est dans [Concevoir un circuit](/layout/design). Les pièces et les supports du looping sont dans [Construire un looping](/layout/looping). Le train a sa page : [Le train Legacy](/legacy/train). Les mots techniques sont dans le [glossaire](/start/glossary).
 
-Les formules emploient quatre lettres. v est la vitesse du train en mètres par seconde. h est une hauteur en mètres. r est le rayon d'une courbe en mètres. g est l'accélération de la pesanteur, 9,81 m/s². La masse du train n'apparaît dans aucune : voir [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces).
+Les formules emploient quatre lettres. v est la vitesse du train en mètres par seconde. h est une hauteur en mètres. r est le rayon d'une courbe en mètres. g est l'accélération de la pesanteur, 9,81 m/s². La masse du train n'apparaît dans aucune : voir [Calculer les forces](/layout/physics#calculer-les-forces).
 
 ## Les forces
 
-- **1.1 La gravité.** La gravité tire le train vers le bas, vers le centre de la Terre, avec une force égale à son poids. Elle ne s'arrête jamais et ne change jamais. C'est le seul moteur du circuit une fois que le train a quitté le lift.
-- **1.2 L'inertie.** Un objet garde son mouvement tant qu'aucune force ne le change. Un train lancé continue en ligne droite, à vitesse constante. Pour le faire tourner, monter ou plonger, la voie doit pousser dessus.
-- **1.3 La force centripète.** Pour suivre une courbe de rayon r à la vitesse v, le train a besoin d'une force résultante dirigée vers le centre de la courbe, égale à sa masse multipliée par v²/r. C'est la force centripète. Ce n'est pas une force de plus qui s'ajoute aux autres. C'est le nom de ce que la gravité et la poussée des rails doivent donner ensemble, vers le centre.
+- **La gravité.** La gravité tire le train vers le bas, vers le centre de la Terre, avec une force égale à son poids. Elle ne s'arrête jamais et ne change jamais. C'est le seul moteur du circuit une fois que le train a quitté le lift.
+- **L'inertie.** Un objet garde son mouvement tant qu'aucune force ne le change. Un train lancé continue en ligne droite, à vitesse constante. Pour le faire tourner, monter ou plonger, la voie doit pousser dessus.
+- **La force centripète.** Pour suivre une courbe de rayon r à la vitesse v, le train a besoin d'une force résultante dirigée vers le centre de la courbe, égale à sa masse multipliée par v²/r. C'est la force centripète. Ce n'est pas une force de plus qui s'ajoute aux autres. C'est le nom de ce que la gravité et la poussée des rails doivent donner ensemble, vers le centre.
 
-Trois conséquences découlent du point 1.3.
+Trois conséquences découlent de la force centripète.
 
 - La force nécessaire croît avec le carré de la vitesse. Deux fois plus vite dans la même courbe demande quatre fois plus de force.
 - La force nécessaire croît quand la courbe se resserre. Un rayon deux fois plus petit demande deux fois plus de force.
@@ -28,9 +27,9 @@ Sur un circuit MicroCoaster, les rails fournissent cette force à travers les ro
 
 ## L'énergie
 
-- **2.1 L'énergie potentielle.** Elle vient de la hauteur. Elle vaut masse × g × h. Le lift la donne au train : plus le sommet du lift est haut, plus il y a d'énergie pour le tour.
-- **2.2 L'énergie cinétique.** Elle vient du mouvement. Elle vaut la moitié de la masse multipliée par v². À cause du carré, deux fois plus de vitesse représente quatre fois plus d'énergie.
-- **2.3 La conservation de l'énergie.** L'énergie n'est ni créée ni détruite. Quand le train descend, l'énergie potentielle se change en énergie cinétique. Quand il monte, c'est l'inverse.
+- **L'énergie potentielle.** Elle vient de la hauteur. Elle vaut masse × g × h. Le lift la donne au train : plus le sommet du lift est haut, plus il y a d'énergie pour le tour.
+- **L'énergie cinétique.** Elle vient du mouvement. Elle vaut la moitié de la masse multipliée par v². À cause du carré, deux fois plus de vitesse représente quatre fois plus d'énergie.
+- **La conservation de l'énergie.** L'énergie n'est ni créée ni détruite. Quand le train descend, l'énergie potentielle se change en énergie cinétique. Quand il monte, c'est l'inverse.
 
 Sans aucune perte, la somme des deux énergies resterait la même sur tout le tour. En tout point, l'énergie cinétique gagnée serait égale à l'énergie potentielle perdue depuis le sommet. Cela donne la vitesse après une descente de hauteur h, en partant de l'arrêt :
 
@@ -52,7 +51,7 @@ Ce qu'il faut de lift se lit dans [Le lift d'abord](/layout/design#le-lift-d-abo
 
 Le frottement est la force qui s'oppose au mouvement entre deux surfaces en contact. Sur un coaster, il agit entre les roues et les rails, et dans les roues, sur leurs axes. Il enlève toujours de la vitesse. Il n'en donne jamais.
 
-### 3.1 Frottement et accélération
+### Frottement et accélération
 
 Dans une pente, la gravité accélère le train et le frottement le retient. Le train gagne de la vitesse quand la pente est assez forte pour que la gravité l'emporte, et il en perd à plat et en montée.
 
@@ -60,13 +59,13 @@ Une roue qui ne touche pas le rail ne tourne pas. Quand elle entre en contact, l
 
 Une roue appuyée plus fort sur le rail frotte plus fort. Le frottement augmente donc là où les forces g sont élevées : dans les creux, dans les courbes serrées et en bas d'un looping. Voir [Les forces g](/layout/physics#les-forces-g).
 
-### 3.2 Réduire les frottements
+### Réduire les frottements
 
 Sur un modèle, l'énergie part à quatre endroits.
 
 - **Les roues et leurs axes.** La poussière les freine. Ne mettez aucun lubrifiant, parce qu'il retient la poussière, et nettoyez régulièrement à l'air. Voir [Entretien](/legacy/train#entretien).
 - **Une voie qui bouge.** Un rail qui plie sous le train prend de l'énergie et ne la rend pas. La règle est simple : un support tous les 15 cm. Plus il y a de supports, mieux c'est : voir [Les supports](/layout/design#les-supports).
-- **Les appuis latéraux.** Dans une courbe pas assez inclinée, le train s'appuie sur ses roues de côté. L'inclinaison remet la charge sur les roues qui portent : voir [5.5 Virages inclinés](/layout/physics#5-5-virages-inclines).
+- **Les appuis latéraux.** Dans une courbe pas assez inclinée, le train s'appuie sur ses roues de côté. L'inclinaison remet la charge sur les roues qui portent : voir [Virages inclinés](/layout/physics#virages-inclines).
 - **Les cassures.** Un changement brusque de direction ou d'inclinaison est une courbe très serrée sur une très courte longueur. La charge y fait un pic, et le frottement aussi. Des transitions douces coûtent moins : voir [Mettre la voie en forme](/layout/design#mettre-la-voie-en-forme).
 
 L'air freine aussi le train, mais aux vitesses d'un modèle c'est une petite part des pertes.
@@ -79,8 +78,8 @@ Le frottement est aussi ce qui arrête le train à la fin du tour : voir [Zone d
 
 ## Les forces g
 
-- **4.1 Que sont les forces g ?** Ce qu'un passager ressent comme son poids n'est pas la gravité elle-même. C'est la poussée du siège. Une force g compare cette poussée au poids du passager. Assis sans bouger, le siège pousse exactement avec le poids : 1 g. En chute libre, rien ne pousse : 0 g. Un g est aussi le nom de l'accélération de la pesanteur, environ 9,8 m/s².
-- **4.2 Les g positifs et négatifs.** Plus de 1 g fait se sentir plus lourd et plaque le passager dans son siège. Moins de 1 g fait se sentir plus léger. À 0 g le passager flotte : c'est l'airtime. En dessous de 0 g, le passager est soulevé de son siège et retenu par son harnais : ce sont les g négatifs.
+- **Que sont les forces g ?** Ce qu'un passager ressent comme son poids n'est pas la gravité elle-même. C'est la poussée du siège. Une force g compare cette poussée au poids du passager. Assis sans bouger, le siège pousse exactement avec le poids : 1 g. En chute libre, rien ne pousse : 0 g. Un g est aussi le nom de l'accélération de la pesanteur, environ 9,8 m/s².
+- **Les g positifs et négatifs.** Plus de 1 g fait se sentir plus lourd et plaque le passager dans son siège. Moins de 1 g fait se sentir plus léger. À 0 g le passager flotte : c'est l'airtime. En dessous de 0 g, le passager est soulevé de son siège et retenu par son harnais : ce sont les g négatifs.
 
 L'endroit où chacun se produit dépend de la courbure de la voie et de la vitesse, pas du fait de monter ou de descendre.
 
@@ -104,7 +103,7 @@ Sur un modèle, la même règle vaut pour le train. Sa masse est au-dessus des r
 
 ::assembly roll-axis | La même vrille, prise à la même vitesse. Derrière, la voie tourne autour de la spine : le trait, qui suit le cœur des passagers, fait un tire-bouchon. Devant, elle tourne autour de la heartline : le trait reste droit. Le temps est ralenti
 
-### 5.1 Descentes et bosses
+### Descentes et bosses
 
 **Une descente** change la hauteur en vitesse. Sans pertes, la vitesse en bas vaut v = √(2·g·h). Elle dépend de la hauteur perdue, pas de la pente ni de la masse du train. Une descente plus raide atteint la même vitesse sur moins de voie : elle perd donc moins en route.
 
@@ -114,19 +113,19 @@ Sur un modèle, la même règle vaut pour le train. Sa masse est au-dessus des r
 
 Un sommet atteint presque sans vitesse est l'endroit où un train s'arrête et repart en arrière. Gardez une marge, parce que les pertes changent d'un jour à l'autre : voir [La vitesse](/layout/design#la-vitesse).
 
-### 5.2 Loopings
+### Loopings
 
 Un looping est un tour vertical complet, avec le train la tête en bas au sommet. Il a la forme d'une goutte plutôt que d'un cercle : voir [La forme](/layout/looping#la-forme).
 
 Au sommet, la gravité pointe vers le centre de la courbe. Elle peut faire tout le virage seule si le train passe à v = √(g·r), où r est le rayon au sommet. C'est la vitesse minimale. Plus vite, le train appuie sur les rails. Moins vite, il est suspendu aux roues qui passent sous les rails. C'est un stall, qui demande plus aux supports : voir [Les supports](/layout/design#les-supports).
 
-Cela explique la goutte. Un petit rayon au sommet demande peu de vitesse à cet endroit. Un grand rayon en bas garde la charge basse là où le train est le plus rapide. Un looping rond de même hauteur fait moins bien sur les deux points : les chiffres sont dans [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces).
+Cela explique la goutte. Un petit rayon au sommet demande peu de vitesse à cet endroit. Un grand rayon en bas garde la charge basse là où le train est le plus rapide. Un looping rond de même hauteur fait moins bien sur les deux points : les chiffres sont dans [Calculer les forces](/layout/physics#calculer-les-forces).
 
 ::assembly loop-shapes | Un looping rond, puis une goutte de même hauteur, pris du même élan et sans pertes. Plus le trait est long, plus la force ressentie est grande. Le temps est ralenti
 
 Le looping de la page [Construire un looping](/layout/looping) fait environ 31 cm de haut, du point le plus bas de la voie au sommet. Son rayon est d'environ 6 cm au sommet et d'environ 30 cm dans les creux de chaque côté.
 
-### 5.3 Corkscrews
+### Corkscrews
 
 Un corkscrew retourne le train pendant qu'il continue d'avancer. La voie s'enroule comme un ressort couché sur le côté.
 
@@ -140,7 +139,7 @@ Ce que coûte un corkscrew, c'est la vrille. Plus elle est serrée, plus le trai
 
 Un train qui s'arrête dans un corkscrew signale une vrille trop serrée : voir [La vitesse](/layout/design#la-vitesse).
 
-### 5.4 Hélices
+### Hélices
 
 Une hélice est une courbe qui continue de tourner pendant un tour complet ou plus, à plat, en descendant ou en montant.
 
@@ -152,7 +151,7 @@ Elle se comporte comme un virage incliné qui dure. La force latérale v²/(r·g
 
 Placez une hélice là où le train a de la vitesse en réserve. Quand le train ne revient pas au lift, relevez la bosse qui précède la dernière hélice plutôt que l'hélice elle-même : voir [La vitesse](/layout/design#la-vitesse).
 
-### 5.5 Virages inclinés
+### Virages inclinés
 
 Dans une courbe à plat, les rails doivent pousser le train sur le côté, vers le centre. Le train s'appuie sur ses roues de côté, et la force cherche à le faire basculer vers l'extérieur. La force latérale, en g, vaut v²/(r·g).
 
@@ -172,13 +171,13 @@ L'inclinaison doit venir progressivement, en même temps que la courbe. Une cour
 
 ## La conception
 
-### 6.1 Calculer les forces
+### Calculer les forces
 
 Trois hypothèses gardent le calcul simple.
 
 - g = 9,81 m/s².
 - Le train est traité comme un seul point. Sa masse disparaît de toutes les formules : un train plus lourd ne va pas plus vite.
-- Les pertes sont données en pourcentage de l'énergie de départ. Les 20 % utilisés plus bas sont un exemple. Mesurez les vôtres avec la méthode de [3.2 Réduire les frottements](/layout/physics#3-2-reduire-les-frottements).
+- Les pertes sont données en pourcentage de l'énergie de départ. Les 20 % utilisés plus bas sont un exemple. Mesurez les vôtres avec la méthode de [Réduire les frottements](/layout/physics#reduire-les-frottements).
 
 Les formules sont celles des sections précédentes.
 
@@ -188,7 +187,7 @@ Les formules sont celles des sections précédentes.
 - Hauteur de départ pour un looping de hauteur H et de rayon r au sommet : H + r/2 sans pertes, (H + r/2)/(1 − p) avec des pertes.
 - Force latérale dans une courbe à plat : v²/(r·g). Inclinaison qui l'annule : tan(angle) = v²/(r·g).
 
-Les hauteurs de l'exemple viennent des kits. Le circuit du Legacy Kit fait 35 cm de haut et celui du Starter Kit 24 cm : les descentes sont donc prises à 30 cm et à 20 cm. Le looping est celui de [Construire un looping](/layout/looping), aux dimensions données dans [5.2 Loopings](/layout/physics#5-2-loopings).
+Les hauteurs de l'exemple viennent des kits. Le circuit du Legacy Kit fait 35 cm de haut et celui du Starter Kit 24 cm : les descentes sont donc prises à 30 cm et à 20 cm. Le looping est celui de [Construire un looping](/layout/looping), aux dimensions données dans [Loopings](/layout/physics#loopings).
 
 | Question | Données | Résultat |
 |---|---|---|
@@ -217,7 +216,7 @@ Quatre choses se lisent dans ces chiffres.
 Un tracé est dicté d'abord par l'ingénierie, mais ce qu'on en voit compte aussi. Six points comptent pour l'aspect de la voie.
 
 - **De grandes courbes.** Des courbes longues qui mènent d'un élément au suivant, sans changement de direction brusque.
-- **Des transitions douces.** Des passages progressifs entre les descentes, les virages et les inversions. Ce sont aussi ceux qui coûtent le moins de vitesse : voir [3.2 Réduire les frottements](/layout/physics#3-2-reduire-les-frottements).
+- **Des transitions douces.** Des passages progressifs entre les descentes, les virages et les inversions. Ce sont aussi ceux qui coûtent le moins de vitesse : voir [Réduire les frottements](/layout/physics#reduire-les-frottements).
 - **Des variations de hauteur.** Des montées, des descentes et des bosses de hauteurs différentes, pour un profil varié.
 - **Équilibre et symétrie.** Les éléments symétriques donnent de l'harmonie. De petites variations évitent la monotonie.
 - **Des points d'attention.** Une grande descente ou une inversion placée là où elle attire le regard.
@@ -231,15 +230,15 @@ La physique fixe l'ordre des éléments. Les plus hauts et les plus rapides vien
 
 ## La dynamique
 
-### 7.1 Conception du train et répartition du poids
+### Conception du train et répartition du poids
 
 Le train compte trois wagons derrière un châssis avant. Il mesure 120 mm de long et roule sur 24 roues en acier inoxydable.
 
-**La masse.** La masse du train disparaît de toutes les formules du point 6.1. Un train plus lourd ne va pas plus vite. Le frottement aux roues augmente avec le poids, et la flexion de la voie aussi. Ajouter un wagon n'est pas le moyen de passer un élément : voir [La vitesse](/layout/design#la-vitesse).
+**La masse.** La masse du train disparaît de toutes les formules de [Calculer les forces](/layout/physics#calculer-les-forces). Un train plus lourd ne va pas plus vite. Le frottement aux roues augmente avec le poids, et la flexion de la voie aussi. Ajouter un wagon n'est pas le moyen de passer un élément : voir [La vitesse](/layout/design#la-vitesse).
 
 **Les roues.** Le train roule sur quatre ensembles de roues de six roues chacun. Deux roues roulent sur le dessus des rails, deux contre leurs flancs et deux dessous. Elles tiennent le train sur la voie dans toutes les positions, tête en bas comprise. Chaque sorte prend la charge à son tour : les roues du dessus dans un creux, les roues de côté dans une courbe à plat, les roues du dessous sur un sommet pris vite. Leur montage et leur entretien sont dans [Le train Legacy](/legacy/train).
 
-**La longueur.** Le train n'est pas un point. Sur un sommet, les wagons de tête descendent déjà quand ceux de queue montent encore. Son centre de masse ne monte jamais tout à fait aussi haut que la voie, et ne descend jamais aussi bas. Au sommet du looping de 31 cm, le train couvre environ 115 degrés de la courbe et son centre passe environ 1 cm sous le sommet de la voie. Les chiffres du point 6.1 sont donc légèrement du côté de la sécurité. Le revers est la courbe serrée : plus le rayon est court par rapport à la longueur d'un wagon, plus les wagons font un angle entre eux et plus les roues de côté travaillent.
+**La longueur.** Le train n'est pas un point. Sur un sommet, les wagons de tête descendent déjà quand ceux de queue montent encore. Son centre de masse ne monte jamais tout à fait aussi haut que la voie, et ne descend jamais aussi bas. Au sommet du looping de 31 cm, le train couvre environ 115 degrés de la courbe et son centre passe environ 1 cm sous le sommet de la voie. Les chiffres de cette partie sont donc légèrement du côté de la sécurité. Le revers est la courbe serrée : plus le rayon est court par rapport à la longueur d'un wagon, plus les wagons font un angle entre eux et plus les roues de côté travaillent.
 
 ::assembly curve-angle | L'angle entre deux wagons voisins, vu de dessus : fermé en ligne droite, environ 10 degrés dans une courbe de 28 cm de rayon, environ 22 degrés dans une courbe de 12,5 cm. Le temps est ralenti
 

@@ -40,6 +40,8 @@ import { SAG } from './sag-scene.js';
 import { FIGURE } from './figure-scene.js';
 import { SPIKE } from './spike-scene.js';
 import { CIRCUIT } from './circuit-scene.js';
+import { OPEN } from './open-scene.js';
+import { PLACES, place } from './place-scene.js';
 
 const INK = { fresh: 0x17181b, built: 0xa4a8b0, rail: 0xeef0f3, metal: 0x9a9da4, spine: 0x3d4047, chain: 0xd3d5da }; // assets/js/scene.js
 const canvas = document.getElementById('c');
@@ -138,17 +140,17 @@ function profile(s) {
 const SHAPES = { bolt, nut, profile };
 
 /** Creuse l'œil d'un joint : tout ce qui est devant le fond du logement, et le trou du boulon, n'est plus dessiné. */
-function carve(material, p) {
+function carve(material, p, unit = 1000) {
   const vec = (a) => `vec3(${a.map((x) => Number(x).toFixed(4)).join(', ')})`;
   material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLocal;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocal = position * 1000.0;');
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLocal;').replace('#include <begin_vertex>', `#include <begin_vertex>\nvLocal = position * ${unit.toFixed(1)};`);
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLocal;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
       vec3 pv = vLocal - ${vec(p.at)};
       float pa = dot(pv, ${vec(p.axis)});
       float pr = length(pv - pa * ${vec(p.axis)});
       if (pr < ${p.hole.toFixed(3)} || (pa > ${(p.floor - 0.2).toFixed(3)} && pr < ${(p.radius - 0.15).toFixed(3)})) discard;`);
   };
-  material.customProgramCacheKey = () => JSON.stringify(p);
+  material.customProgramCacheKey = () => JSON.stringify([p, unit]);
 }
 /** La bague de l'œil, son logement à six pans, le fond percé et le trou du boulon. Millimètres, axe du logement en +Y. */
 function pocket(p) {
@@ -286,11 +288,13 @@ const kit = { INK, parts, backdrop, rebend, crankUnit, course, logo, lite: await
 const JOINT = data.assemblies['joint-aa'].parts, fastener = (kind) => JOINT.find((p) => p.shape && p.shape.kind === kind).shape;
 kit.eye = { carve, pocket, pocketA: JOINT.find((p) => p.pocket).pocket, bolt: () => bolt(fastener('bolt')), nut: () => nut(fastener('nut')) }; // le boulon M3 et son logement, pour tilt-scene.js
 kit.train = await trainPieces(kit.legacy.train, THREE);
-const OWN = { ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...BUILD, ...RAIL, ...TAPE, ...CATCH, ...ENTER, ...EXPAND, ...PLUS, ...CELL_IN, ...ENERGY, ...BANK, ...TILT, ...LOOP, ...TOWER_BUILD, ...CURVE, ...ROLL_AXIS, ...ORDER, ...LOOPING, ...RIDE, ...BRIDGE, ...SORT, ...GRIP, ...SAG, ...FIGURE, ...SPIKE, ...CIRCUIT };
+const OWN = { ...OPEN, ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...BUILD, ...RAIL, ...TAPE, ...CATCH, ...ENTER, ...EXPAND, ...PLUS, ...CELL_IN, ...ENERGY, ...BANK, ...TILT, ...LOOP, ...TOWER_BUILD, ...CURVE, ...ROLL_AXIS, ...ORDER, ...LOOPING, ...RIDE, ...BRIDGE, ...SORT, ...GRIP, ...SAG, ...FIGURE, ...SPIKE, ...CIRCUIT };
 const get = (id) => {
-  if (!made.has(id)) made.set(id, OWN[id] ? OWN[id](kit) : build(data.assemblies[id]));
+  if (!made.has(id)) made.set(id, OWN[id] ? OWN[id](kit) : PLACES[id] ? place(kit, data.assemblies[id], PLACES[id], shapeOf) : build(data.assemblies[id]));
   return made.get(id);
 };
+/** Une pièce de visserie ou un profilé, hors du modèle. */
+const shapeOf = (shape, material) => { const o = SHAPES[shape.kind](shape); o.traverse((n) => { if (n.isMesh) { n.material = material; n.castShadow = true; } }); return o; };
 const sizeOf = (id) => (OWN[id] ? [1680, 1050] : data.assemblies[id].size);
 window.info = (id) => ({ total: get(id).total, done: get(id).done, size: sizeOf(id), fps: get(id).fps, more: get(id).info });
 const sum = document.createElement('canvas'); // plusieurs instants dans une même image : le flou du mouvement

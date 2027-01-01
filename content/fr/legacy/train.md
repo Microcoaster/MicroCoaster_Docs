@@ -4,10 +4,10 @@ nav: Le train
 description: Le Python coach de la Legacy Series. Ses pièces, le montage des roues, des châssis et des wagons étape par étape, son entretien et ses problèmes connus.
 forum: legacy
 photo: legacytrain
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
-Cette page est la référence du train : ce que c'est, comment il se monte à partir des roues, comment l'entretenir, et que faire en cas de problème. Le train est le même dans tous les kits de la Legacy Series.
+Le train est le même dans tous les kits de la Legacy Series. Il se monte à partir des roues, puis les châssis, les wagons et les sièges.
 
 ## Ce que c'est
 

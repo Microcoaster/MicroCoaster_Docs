@@ -3,7 +3,8 @@ title: Assembly tips for the Legacy Series
 nav: Assembly tips
 description: Assembly tips for the Legacy Series on supports, rails, the spine and the chain, gathered in one place.
 forum: legacy
-updated: 2026-12-31
+photo: legacy-curve
+updated: 2027-01-01
 ---
 
 These tips add to the manuals, presented in [The manuals and the guide](/start/manuals).

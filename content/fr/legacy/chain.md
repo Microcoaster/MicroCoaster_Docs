@@ -3,10 +3,12 @@ title: Monter et poser la chaîne
 nav: La chaîne
 description: La chaîne du lift de la Legacy Series. L'ordre et le nombre de maillons de chaque kit, la pose en sept étapes, et la manivelle du Starter Kit Lite.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
-Cette page est la référence pour la chaîne du lift de la Legacy Series : de quoi elle est faite, dans quel ordre ses maillons s'assemblent, combien de maillons demande chaque kit et comment elle se pose. Elle vaut pour tous les kits, et chaque manuel y renvoie. Le fonctionnement du lift, son alimentation et ses pannes sont sur la page [Lift V1](/drive/lift-hill).
+::assembly chain-pull | Le train pris par la chaîne au pied du lift, jusqu'à la crête
+
+La chaîne est la même dans tous les kits. Seuls changent le nombre de maillons et ce qui l'entraîne. Le fonctionnement du lift, son alimentation et ses pannes sont sur la page [Lift V1](/drive/lift-hill).
 
 ## De quoi la chaîne est faite
 

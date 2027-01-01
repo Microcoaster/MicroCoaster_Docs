@@ -6,6 +6,10 @@
   width: min(100%, 32rem);
   margin-inline: auto;
 }
+/* En tête de page, la largeur des photos de tête (.doc-photo) et des vues 3D */
+.prose > .assembly:first-child {
+  width: min(100%, 40rem);
+}
 .assembly picture {
   display: block;
 }

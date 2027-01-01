@@ -26,7 +26,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Boulon et écrou](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) Lift V1
 - [Caisse de wagon](/legacy/train#etape-8-le-capot-avant-et-les-caisses) Le train Legacy
-- [Calcul des forces, exemples chiffrés](/layout/physics#6-1-calculer-les-forces) La physique d'un coaster
+- [Calcul des forces, exemples chiffrés](/layout/physics#calculer-les-forces) La physique d'un coaster
 - [Capot avant](/legacy/train#etape-8-le-capot-avant-et-les-caisses) Le train Legacy
 - [Chaîne](/legacy/chain) Monter et poser la chaîne
 - [Chaîne qui se bloque](/drive/lift-hill#la-chaine-se-bloque) Lift V1
@@ -47,12 +47,12 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Commander une pièce](/legacy/parts#commander) Les pièces de la Legacy Series
 - [Conseils de montage](/legacy/tips)
 - [Console](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
-- [Corkscrew](/layout/physics#5-3-corkscrews) La physique d'un coaster
+- [Corkscrew](/layout/physics#corkscrews) La physique d'un coaster
 - [Corkscrew, le monter](/legacy/manual#4-construire-le-corkscrew) Manuel du Legacy Kit
 - [Crête](/drive/lift-hill#fonctionnement) Lift V1
 - [Dépannage](/help/troubleshooting)
 - [Dépendances entre les sujets](/start/manuals#ce-qui-depend-de-quoi) Les manuels et le guide
-- [Descentes et bosses](/layout/physics#5-1-descentes-et-bosses) La physique d'un coaster
+- [Descentes et bosses](/layout/physics#descentes-et-bosses) La physique d'un coaster
 - [Élément](/layout/physics#l-art-de-la-mise-en-forme) La physique d'un coaster
 - [Embase](/legacy/basics#track-b-et-track-c) Les bases du système
 - [Emplacement](/legacy/basics#feet-a-sur-platform-a) Les bases du système
@@ -68,7 +68,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Forces](/layout/physics#les-forces) La physique d'un coaster
 - [Forces g](/layout/physics#les-forces-g) La physique d'un coaster
 - [Frottement](/layout/physics#le-frottement) La physique d'un coaster
-- [Frottement, le réduire](/layout/physics#3-2-reduire-les-frottements) La physique d'un coaster
+- [Frottement, le réduire](/layout/physics#reduire-les-frottements) La physique d'un coaster
 - [Fundament](/legacy/basics#feet-a-sur-platform-a) Les bases du système
 - [Garde-corps](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
 - [Générations de produits](/start/generations) Quelle génération ai-je ?
@@ -76,9 +76,9 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Gravité](/layout/physics#les-forces) La physique d'un coaster
 - [Guide](/layout/physics) La physique d'un coaster
 - [Heartline](/layout/physics#la-heartline) La physique d'un coaster
-- [Hélice à plat](/layout/physics#5-4-helices) La physique d'un coaster
+- [Hélice à plat](/layout/physics#helices) La physique d'un coaster
 - [Hélice à plat, la monter](/legacy/manual#5-construire-l-helice-a-plat) Manuel du Legacy Kit
-- [Hélices](/layout/physics#5-4-helices) La physique d'un coaster
+- [Hélices](/layout/physics#helices) La physique d'un coaster
 - [Immelmann](/legacy/manual#3-construire-l-immelmann) Manuel du Legacy Kit
 - [Index des pièces, Legacy Kit](/legacy/manual#16-index-des-pieces) Manuel du Legacy Kit
 - [Index des pièces, Starter Kit](/legacy/starter-manual#9-index-des-pieces) Manuel du Starter Kit
@@ -102,7 +102,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Looping](/layout/looping#la-forme) Construire un looping
 - [Looping, liste des pièces](/layout/looping#les-pieces) Construire un looping
 - [Looping, supports](/layout/looping#les-supports) Construire un looping
-- [Loopings, la physique](/layout/physics#5-2-loopings) La physique d'un coaster
+- [Loopings, la physique](/layout/physics#loopings) La physique d'un coaster
 - [Maillon à crochet](/legacy/chain#l-ordre-des-maillons) Monter et poser la chaîne
 - [Maillon plat](/legacy/chain#de-quoi-la-chaine-est-faite) Monter et poser la chaîne
 - [Manivelle](/drive/lift-hill#la-version-a-manivelle) Lift V1
@@ -154,12 +154,12 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Train qui perd de la vitesse](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps) Le train Legacy
 - [Train, le montage](/legacy/train#montage) Le train Legacy
 - [Train, les pièces](/legacy/train#les-pieces-du-train) Le train Legacy
-- [Train, répartition du poids](/layout/physics#7-1-conception-du-train-et-repartition-du-poids) La physique d'un coaster
+- [Train, répartition du poids](/layout/physics#conception-du-train-et-repartition-du-poids) La physique d'un coaster
 - [Traverse](/legacy/basics#la-voie) Les bases du système
 - [Traverses, les poser](/legacy/manual#10-monter-la-voie) Manuel du Legacy Kit
 - [V-Track](/legacy/kits#le-systeme) Les kits Legacy Series
 - [Vignette](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
-- [Virages inclinés](/layout/physics#5-5-virages-inclines) La physique d'un coaster
+- [Virages inclinés](/layout/physics#virages-inclines) La physique d'un coaster
 - [Vis M2x4 et vis M2x5](/start/before-you-build#les-vis) Avant de monter
 - [Vitesse du circuit](/layout/design#la-vitesse) Concevoir un circuit
 - [Voie](/legacy/basics#la-voie) Les bases du système

@@ -2,6 +2,7 @@
 title: Les figures
 description: Seize figures de roller coaster en animation, avec leurs supports : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
 forum: circuits
+photo: cover-blue
 updated: 2027-01-01
 ---
 
@@ -174,13 +175,13 @@ La hauteur est mesurée du point le plus bas au point le plus haut de la voie. L
 | Dive loop | Entrée à 16 cm de haut | 16 cm | 1,16 m | 1 | Demi-tour | Non |
 | Flèche | Launch | 39 cm | 0,89 m | 0 | Par où il est venu | Non |
 
-La descente à prévoir part du point le plus haut et arrive au bas de la figure. Elle compte 20 % d'énergie perdue en route et une marge pour passer le sommet : voir [6.1 Calculer les forces](/layout/physics#6-1-calculer-les-forces). Celle du Legacy Kit fait environ 26 cm. Une seule des figures hautes peut donc la suivre. Les autres viennent plus tard, plus basses.
+La descente à prévoir part du point le plus haut et arrive au bas de la figure. Elle compte 20 % d'énergie perdue en route et une marge pour passer le sommet : voir [Calculer les forces](/layout/physics#calculer-les-forces). Celle du Legacy Kit fait environ 26 cm. Une seule des figures hautes peut donc la suivre. Les autres viennent plus tard, plus basses.
 
 Un Legacy Kit laisse environ 3,5 m de voie à mettre en forme : voir [Combien de voie](/layout/design#combien-de-voie).
 
 ## Les deux figures détaillées ailleurs
 
-- Le looping vertical : sa forme et sa physique dans [5.2 Loopings](/layout/physics#5-2-loopings), son montage dans [Construire un looping](/layout/looping).
-- Le virage incliné : [5.5 Virages inclinés](/layout/physics#5-5-virages-inclines).
+- Le looping vertical : sa forme et sa physique dans [Loopings](/layout/physics#loopings), son montage dans [Construire un looping](/layout/looping).
+- Le virage incliné : [Virages inclinés](/layout/physics#virages-inclines).
 
 Les conseils pour former la voie sont dans [Mettre la voie en forme](/layout/design#mettre-la-voie-en-forme). Montrez vos figures dans le [forum Circuits](forum:f/circuits).

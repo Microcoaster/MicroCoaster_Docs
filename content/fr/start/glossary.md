@@ -6,7 +6,7 @@ forum: entraide
 updated: 2026-12-31
 ---
 
-Ce glossaire réunit les mots employés dans les manuels et sur les pages de la documentation. Chaque mot a une définition courte et un lien vers la page où il est expliqué en entier. Un mot désigne la même chose sur toutes les pages.
+Un mot désigne la même chose sur toutes les pages.
 
 Les noms de pièces et de figures restent en anglais dans les deux langues. Pour les autres mots, le terme anglais des pages anglaises est donné entre parenthèses. Les manuels se lisent depuis [Les manuels et le guide](/start/manuals), et les sujets se retrouvent par ordre alphabétique dans l'[Index général](/start/index).
 
@@ -118,7 +118,7 @@ Les noms de figures restent en anglais. Les manuels montent les figures, et la p
 | Terme | Définition | Page de référence |
 |---|---|---|
 | **Airtime** | La sensation d'apesanteur des g négatifs, où le passager flotte un instant au-dessus de son siège. | [Les forces g](/layout/physics#les-forces-g) |
-| **Corkscrew** | Une inversion où la voie s'enroule comme un ressort couché sur le côté. Elle est montée au chapitre 4 du manuel du Legacy Kit et au chapitre 3 du manuel du Starter Kit. | [5.3 Corkscrews](/layout/physics#5-3-corkscrews) |
+| **Corkscrew** | Une inversion où la voie s'enroule comme un ressort couché sur le côté. Elle est montée au chapitre 4 du manuel du Legacy Kit et au chapitre 3 du manuel du Starter Kit. | [Corkscrews](/layout/physics#corkscrews) |
 | **Élément** (element) | Une partie du circuit qui porte un nom, comme l'Immelmann, le corkscrew, l'hélice à plat ou le looping. On dit aussi figure. | [Les figures](/layout/elements) |
 | **Énergie cinétique** (kinetic energy) | L'énergie du mouvement, proportionnelle à la masse et au carré de la vitesse. | [L'énergie](/layout/physics#l-energie) |
 | **Énergie potentielle** (potential energy) | L'énergie due à la hauteur du train, proportionnelle à sa masse et à sa hauteur. | [L'énergie](/layout/physics#l-energie) |
@@ -127,7 +127,7 @@ Les noms de figures restent en anglais. Les manuels montent les figures, et la p
 | **Frottement** (friction) | La force qui s'oppose au mouvement entre deux surfaces en contact. | [Le frottement](/layout/physics#le-frottement) |
 | **Gravité** (gravity) | La force qui tire le train et ses passagers vers le bas. | [Les forces](/layout/physics#les-forces) |
 | **Heartline** | Une ligne imaginaire qui représente la position moyenne du cœur ou du corps du passager le long du parcours. | [La heartline](/layout/physics#la-heartline) |
-| **Hélice à plat** (flat helix) | Une courbe qui tourne sur un tour complet, près de la table. Elle est montée au chapitre 5 du manuel du Legacy Kit. | [5.4 Hélices](/layout/physics#5-4-helices) |
+| **Hélice à plat** (flat helix) | Une courbe qui tourne sur un tour complet, près de la table. Elle est montée au chapitre 5 du manuel du Legacy Kit. | [Hélices](/layout/physics#helices) |
 | **Immelmann** | La première figure après la descente du lift sur le circuit du Legacy Kit. Elle est montée au chapitre 3 du manuel. | [3. Construire l'Immelmann](/legacy/manual#3-construire-l-immelmann) |
 | **Inertie** (inertia) | La propriété d'un objet de résister à un changement de son mouvement. | [Les forces](/layout/physics#les-forces) |
 | **Inversion** | Une figure où le train passe la tête en bas, comme le corkscrew et le looping. | [La forme](/layout/looping#la-forme) |

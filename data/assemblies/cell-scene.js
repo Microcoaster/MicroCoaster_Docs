@@ -1,7 +1,6 @@
 /* La boucle de l'accu du lift (directive ::assembly) :
-     cell-in         le capot s'enlève, l'accu 18650 entre dans son logement, le capot revient ; le + du côté de l'anneau
-     cell-in-photo   la même, le + du côté du disque
-   Les deux sens existent tant que le bon n'est pas confirmé : aucune des deux n'est sur le site.
+     cell-in         le capot s'enlève, l'accu 18650 entre dans son logement, le capot revient
+   Le sens de l'accu n'est pas confirmé : ses deux bouts sont pareils, sans + ni -. Passer 1 (le + du côté de l'anneau) ou -1 (du côté du disque) à `cell` pour le montrer.
    Le logement et le capot, absents du modèle du bloc, sont dessinés d'après la photo de la boutique. Cotes en millimètres, repère du bloc. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
@@ -63,25 +62,26 @@ function cell(kit, plus) {
   const g = print.getContext('2d');
   g.fillStyle = '#17181c'; g.fillRect(0, 0, 2048, 1024);
   g.strokeStyle = g.fillStyle = '#e9b43c';
-  g.fillRect(2048 * (plus > 0 ? 0.87 : 0.13) - 6, 0, 12, 1024);
+  if (plus) g.fillRect(2048 * (plus > 0 ? 0.87 : 0.13) - 6, 0, 12, 1024);
   g.lineWidth = 13;
   for (const v of [0, 512]) {
-    for (const [x, sign] of [[2048 * (plus > 0 ? 0.93 : 0.07), 1], [2048 * (plus > 0 ? 0.07 : 0.93), 0]]) { g.beginPath(); g.arc(x, v + 256, 52, 0, 7); g.stroke(); g.fillRect(x - 27, v + 250, 54, 13); if (sign) g.fillRect(x - 6.5, v + 229, 13, 54); }
+    if (plus) for (const [x, sign] of [[2048 * (plus > 0 ? 0.93 : 0.07), 1], [2048 * (plus > 0 ? 0.07 : 0.93), 0]]) { g.beginPath(); g.arc(x, v + 256, 52, 0, 7); g.stroke(); g.fillRect(x - 27, v + 250, 54, 13); if (sign) g.fillRect(x - 6.5, v + 229, 13, 54); }
     g.font = '600 120px Montserrat, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('18650', 1024, v + 258);
   }
   const map = new THREE.CanvasTexture(print);
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   const R = 9, L = 65, skin = new THREE.CylinderGeometry(R, R, L - 2, 72, 1, true), uv = skin.attributes.uv; // la longueur de l'image suit l'axe
-  for (let i = 0; i < uv.count; i++) plus > 0 ? uv.setXY(i, uv.getY(i), 1 - uv.getX(i)) : uv.setXY(i, 1 - uv.getY(i), uv.getX(i));
+  for (let i = 0; i < uv.count; i++) plus >= 0 ? uv.setXY(i, uv.getY(i), 1 - uv.getX(i)) : uv.setXY(i, 1 - uv.getY(i), uv.getX(i));
   const add = (geometry, material, y) => { const o = new THREE.Mesh(geometry, material); o.position.y = y; o.castShadow = o.receiveShadow = true; accu.add(o); return o; };
   add(skin, new THREE.MeshStandardMaterial({ map, roughness: 0.32 }), 0);
   const dark = std(0x17181c, 0.4);
   add(new THREE.CylinderGeometry(R, R, 0.01, 72), dark, L / 2 - 1);
   add(new THREE.CylinderGeometry(8.2, 8.2, 0.5, 48), paint.metal, -L / 2 + 0.9);
   add(new THREE.CylinderGeometry(R, R, 0.01, 72), dark, -L / 2 + 1);
-  add(new THREE.CylinderGeometry(4, 4.3, 1.3, 40), paint.metal, L / 2 - 0.5); // le téton du +
+  if (plus) add(new THREE.CylinderGeometry(4, 4.3, 1.3, 40), paint.metal, L / 2 - 0.5); // le téton du +
+  else add(new THREE.CylinderGeometry(8.2, 8.2, 0.5, 48), paint.metal, L / 2 - 0.9);
   const body = new THREE.Group();
-  accu.rotation.z = plus > 0 ? -Math.PI / 2 : Math.PI / 2;
+  accu.rotation.z = plus >= 0 ? -Math.PI / 2 : Math.PI / 2;
   const roll = new THREE.Group(); // le marquage face à la caméra
   roll.add(accu);
   roll.rotation.x = ROLL;
@@ -111,9 +111,9 @@ function cell(kit, plus) {
     body.position.copy(pivot).add(V(-(L / 2) * Math.cos(swing) - 2.6 * (1 - seat), 0, (L / 2) * Math.sin(swing) + 6.5 * (1 - seat))).add(V(-20, 26, 95).multiplyScalar(1 - come)).add(V(0, 30 * Math.sin(Math.PI * come), 0));
     body.rotation.set(0, swing, 0);
     const at = V(-7, 21, 14);
-    look(at.clone().addScaledVector(V(-0.42, 0.62, 1).normalize(), 580), at);
+    look(at.clone().addScaledVector(V(-0.42, 0.62, 1).normalize(), 490), at);
   };
   return { scene, camera, pose, total: X.total, done: X.shut, blur: 10, fps: 20 };
 }
 
-export const CELL_IN = { 'cell-in': (kit) => cell(kit, 1), 'cell-in-photo': (kit) => cell(kit, -1) };
+export const CELL_IN = { 'cell-in': (kit) => cell(kit, 0) };

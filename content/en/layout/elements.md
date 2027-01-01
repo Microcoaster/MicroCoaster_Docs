@@ -2,6 +2,7 @@
 title: Elements
 description: Sixteen roller coaster elements as animations, with their supports: the drop each one needs before it, its height and its track length.
 forum: circuits
+photo: cover-blue
 updated: 2027-01-01
 ---
 
@@ -174,13 +175,13 @@ The height goes from the lowest to the highest point of the track. The length in
 | Dive loop | Entry 16 cm up | 16 cm | 1.16 m | 1 | Half-turn | No |
 | Spike | Launch | 39 cm | 0.89 m | 0 | The way it came in | No |
 
-The drop needed goes from the highest point down to the bottom of the element. It counts 20% of the energy lost on the way and a margin to get over the top: see [6.1 Calculating Forces](/layout/physics#6-1-calculating-forces). The drop of the Legacy Kit is about 26 cm. Only one of the tall elements can follow it. The others come later, and lower.
+The drop needed goes from the highest point down to the bottom of the element. It counts 20% of the energy lost on the way and a margin to get over the top: see [Calculating Forces](/layout/physics#calculating-forces). The drop of the Legacy Kit is about 26 cm. Only one of the tall elements can follow it. The others come later, and lower.
 
 A Legacy Kit leaves about 3.5 m of track to shape: see [How much track](/layout/design#how-much-track).
 
 ## The two elements detailed elsewhere
 
-- The vertical looping: its shape and physics in [5.2 Loopings](/layout/physics#5-2-loops), its assembly in [Building a looping](/layout/looping).
-- The banked turn: [5.5 Banked turns](/layout/physics#5-5-banked-turns).
+- The vertical looping: its shape and physics in [Loopings](/layout/physics#loops), its assembly in [Building a looping](/layout/looping).
+- The banked turn: [Banked turns](/layout/physics#banked-turns).
 
 Tips for shaping the track are in [Shaping the track](/layout/design#shaping-the-track). Show your elements in the [Layouts forum](forum:f/circuits).

@@ -3,10 +3,12 @@ title: Assembling and fitting the chain
 nav: The chain
 description: The lift chain of the Legacy Series. The order and the number of links for each kit, fitting in seven steps, and the hand crank of the Starter Kit Lite.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
-This page is the reference for the lift chain of the Legacy Series: what it is made of, in what order its links go together, how many links each kit needs and how the chain is fitted. It applies to every kit, and each manual refers to it. How the lift works, how it is powered and what goes wrong with it are on the [Lift V1](/drive/lift-hill) page.
+::assembly chain-pull | The train taken by the chain at the foot of the lift, up to the crest
+
+The chain is the same in every kit. Only the number of links and what drives it change. How the lift works, how it is powered and what goes wrong with it are on the [Lift V1](/drive/lift-hill) page.
 
 ## What the chain is made of
 

@@ -1371,6 +1371,8 @@ td > .partlink:first-child .pthumb {
 }
 /* Vues larges (::shots) : format panoramique, la première en pleine largeur si leur nombre est impair */
 .pshots {
+  width: min(100%, 40rem);
+  margin-inline: auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .pshots a {
