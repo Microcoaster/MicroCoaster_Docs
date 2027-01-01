@@ -1,6 +1,6 @@
 /* Deux autres circuits proposés par la documentation (circuit-scene.js, pages layout/compact et layout/four-inversions) :
      compact   sous le lift du Starter Kit : descente droite, virage penché, deux bosses, virage final
-     hills     sous le lift du Legacy Kit, avec ses seules pièces : virage en hauteur, grande bosse, petite bosse, virage final
+     under     sous le lift du Legacy Kit, avec ses seules pièces : virage en hauteur, bosse, passage sous le lift, virage final
      four      sous le lift du Legacy Plus : looping, bosse, grand virage, zero-g roll, double corkscrew, virage final
    Le tracé part de la crête (ou du bas de la descente) et se referme au pied du lift. Sans dépendance : se vérifie avec Node. */
 
@@ -30,21 +30,25 @@ function compact(slope, [turn1, rise, leg]) {
   return w.end();
 }
 
-/** La voie remonte aussitôt, tourne en hauteur, replonge, puis deux bosses. Court : il n'y a que les plateformes et les supports du kit. */
-function hills(slope, [turn1, rise, leg]) {
+/** Un S autour du lift : virage en hauteur, une bosse au retour, puis la voie passe sous le lift et finit de l'autre côté.
+    `back` : la ligne droite du retour, réglée pour passer sous le lift au bon endroit. */
+const under = (back) => (slope, [cross, rise, leg]) => {
   const w = writer(), { run, mark, put } = w;
   run(10); mark('turn');
-  put('hill', 0, 130, 30); put('hill', 150, 290, -30); run(117);
-  put('turn', 0, turn1, 180, 0.3); put('roll', -30, 150, 46); put('roll', turn1 - 150, turn1 + 30, -46); run(turn1);
+  put('hill', 0, 130, 30); put('hill', 130, 260, -30); run(90);
+  put('turn', 0, 340, 180, 0.2); put('roll', -30, 130, 48); put('roll', 210, 370, -48); run(340);
   mark('dive');
-  put('hill', -40, 90, -27); put('hill', 130, 270, 27); run(276); mark('hops');
-  put('hill', 0, 90, 30); put('hill', 90, 270, -60); put('hill', 270, 360, 30); run(365);
-  put('hill', 0, 70, 24); put('hill', 70, 200, -48); put('hill', 200, 270, 24 + rise); run(275);
-  run(leg); mark('last');
-  put('turn', 0, 400, 180, 0.26); put('roll', -50, 100, 40); put('roll', 300, 450, -40); run(400);
-  run(130);
+  put('hill', -40, 80, -27); put('hill', 100, 220, 27); run(215); mark('hop');
+  put('hill', 0, 70, 22); put('hill', 70, 200, -44); put('hill', 200, 270, 22); run(270);
+  run(back); mark('in');
+  put('turn', 0, 190, 90, 0.3); put('roll', -40, 80, 32); put('roll', 110, 230, -32); run(190);
+  run(cross / 2); mark('under'); run(cross / 2); mark('out');
+  put('turn', 0, 190, -90, 0.3); put('roll', -40, 80, -32); put('roll', 110, 230, 32); run(190);
+  put('hill', 0, 200, rise); run(leg); mark('last');
+  put('turn', 0, 316, -180, 0.26); put('roll', -50, 100, -42); put('roll', 216, 366, 42); run(316);
+  run(85);
   return w.end();
-}
+};
 
 /** Looping, bosse, grand virage, zero-g roll, deux corkscrews à la suite, virage final. */
 function four(slope, [turn1, rise, leg]) {
@@ -88,4 +92,12 @@ export function close(path, make, x, keep) {
   return { line, marks: Object.fromEntries(Object.entries(make(-slope, x).marks).map(([k, v]) => [k, v + start])), found: x, miss: end, slope };
 }
 
-export const LAYOUTS = { hills: (path) => close(path, hills, [520, 0, 20], true), compact: (path) => close(path, compact, [480, 0, 60], false), four: (path) => close(path, four, [980, 0, 60], true) };
+/** Le même, avec le passage sous le lift à l'abscisse `x`, là où la ligne du lift a une fente libre de chaque côté. */
+function crossing(path, x) {
+  const at = (back) => { const r = close(path, under(back), [20, 0, 200], true); return { ...r, x: r.line.find((q) => q.s >= r.marks.under).P[0] }; };
+  let a = 0, b = 40, fa = at(a).x - x, got = null;
+  for (let k = 0; k < 12; k++) { got = at(b); const fb = got.x - x; if (Math.abs(fb) < 0.05) break; const c = b - (fb * (b - a)) / (fb - fa); a = b; fa = fb; b = c; }
+  return { ...got, back: b };
+}
+
+export const LAYOUTS = { under: (path) => crossing(path, 270.6), compact: (path) => close(path, compact, [480, 0, 60], false), four: (path) => close(path, four, [980, 0, 60], true) };

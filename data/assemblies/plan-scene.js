@@ -1,6 +1,6 @@
 /* Les vues d'ensemble des huit circuits (directive ::circuits, page layout/circuits) :
      view-lite, view-starter, view-legacy, view-plus   les circuits des manuels
-     view-hills, view-compact, view-classic, view-four             ceux que propose la documentation
+     view-under, view-compact, view-classic, view-four             ceux que propose la documentation
    Une image fixe par circuit, toutes prises du même angle, d'assez haut pour lire le tracé. Écrites dans assets/img/circuits par plans.py. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
@@ -60,7 +60,7 @@ export const PLAN = {
   'view-starter': (kit) => official(kit, kit.starter, 4),
   'view-legacy': (kit) => official(kit, bare(kit.legacy), 5),
   'view-plus': (kit) => official(kit, kit.plus, 7),
-  'view-hills': proposed('hills'),
+  'view-under': proposed('under'),
   'view-compact': proposed('compact'),
   'view-classic': proposed('classic'),
   'view-four': proposed('four'),

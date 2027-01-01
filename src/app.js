@@ -384,6 +384,9 @@ function create() {
   // L'accu du lift avait sa page : il est traité sur celle du lift.
   app.get(`${langPath}/drive/batteries`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/drive/lift-hill#${langOf(req) === 'fr' ? 'l-accu' : 'the-cell'}`));
 
+  // « Tout en bosses » a laissé sa place à un circuit du même kit, au tracé différent.
+  app.get(`${langPath}/layout/hills`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/layout/under-lift`));
+
   app.get(`${langPath}/:section/:page`, (req, res, next) => {
     const lang = langOf(req);
     const slug = `${req.params.section}/${req.params.page}`;

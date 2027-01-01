@@ -23,7 +23,7 @@ Start with the one of your kit. All its parts are in the box.
 
 Your first layout runs? Take it apart and reuse its lift for one of these. They are proposals, drawn and checked in 3D, but not built for real yet. The first one is built with nothing but the parts of the Legacy Kit. The others need a few more: each page says which.
 
-::circuit hills | layout/hills | All hills | 120 × 21 cm, 2.4 m of track, no inversion | With the Legacy Kit, no extra part. A raised turn, a second dive and two hills.
+::circuit under | layout/under-lift | Under the lift | 107 × 34 cm, 2.4 m of track, no inversion | With the Legacy Kit, no extra part. A raised turn, a hill, and the track crosses under the lift.
 ::circuit compact | layout/compact | A desktop layout | 99 × 21 cm, 2 m of track, no inversion | With the lift of the Starter Kit. Long and narrow, for the back of a desk.
 ::circuit classic | layout/classic | A complete layout | 133 × 37 cm, 3.4 m of track, 2 inversions | With the lift of the Legacy Kit. A looping, a wide turn and a corkscrew.
 ::circuit four | layout/four-inversions | Four inversions | 192 × 50 cm, 5 m of track, 4 inversions | With the lift of the Legacy Plus. A looping, a zero-g roll and two corkscrews.

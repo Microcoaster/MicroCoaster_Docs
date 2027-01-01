@@ -1,7 +1,7 @@
-/* Les circuits complets proposés par la documentation (directive ::assembly, pages layout/classic, layout/hills, layout/compact et layout/four-inversions) :
+/* Les circuits complets proposés par la documentation (directive ::assembly, pages layout/classic, layout/under-lift, layout/compact et layout/four-inversions) :
      classic           le train monte le lift du Legacy Kit, puis enchaîne looping, virage incliné, corkscrew, bosse et virage final
      on-ride-classic   le même tour, vu depuis l'avant du train
-     hills             tout en bosses, avec les seules pièces du Legacy Kit (`stock` limite la base à ses plateformes)
+     under             la voie passe sous le lift, avec les seules pièces du Legacy Kit (`stock` limite la base à ses plateformes)
      compact, four     les deux autres, et leurs tours embarqués
    Tracés : circuit-paths.mjs et layout-paths.mjs. Le lift, son chevalet et les deux premières têtes viennent de data/scenes/legacy.json ; les autres
    supports, de stand.js. */
@@ -9,7 +9,7 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { V, clamp, rig, reader, frame } from './rig.js';
-import { FLOOR, guide, chain, lay } from './ground.js';
+import { branch, FLOOR, guide, chain, lay } from './ground.js';
 import { stand } from './stand.js';
 import { drive, ride } from './ride-scene.js';
 import { classic } from './circuit-paths.mjs';
@@ -34,10 +34,11 @@ export const PLANS = {
     legs: [1, -1].flatMap((z) => [[V(182, 23, 48 * z), V(159, 74, 12 * z)], [V(471, 24, 90 * z), V(440, 305, 12 * z)], [V(339, 23, 66 * z), V(455, 145, 60 * z)]]),
     grounds: [V(184, FLOOR, 51), V(184, FLOOR, -51), V(334, FLOOR, 67), V(334, FLOOR, -67), V(472, FLOOR, 92), V(472, FLOOR, -92), V(472, FLOOR, 0), V(560, FLOOR, 0)],
   },
-  hills: {
-    raise: [[3, -40, -210]], tilt: 60, slip: 60, spots: [374, 485, 600, 740, 870, 1045, 1172, 1383, 1317, 1572, 1470, 1723, 1900, 2040, 2160, 2280], kit: 'legacy', path: LAYOUTS.hills, start: 345, step: 130, extent: 1000, shade: 800, still: 6.2, c: V(350, 90, 170), stock: { a: 25, b: 10, c: 2 },
-    lift: (steps) => PLANS.classic.lift(steps), heads: (steps) => PLANS.classic.heads(steps),
-    ring: (L) => [V(509.4), [265, L - 105], V(-85.4)],
+  under: {
+    tilt: 60, slip: 45, spots: [307, 485, 636, 800, 903, 1045, 1193, 1340, 1537, 1690, 1830, 1940, 2050, 2172], kit: 'legacy', path: LAYOUTS.under, start: 260, extent: 1000, shade: 800, still: 6.2, c: V(330, 90, 0), stock: { a: 25, b: 10, c: 2 },
+    lift: (steps) => PLANS.classic.lift(steps).filter((l) => l.model !== 'platform-e'), heads: (steps) => PLANS.classic.heads(steps),
+    cross: 270.6, // la voie passe sous le lift : une ligne arrive d'un côté, sur une Platform-D, l'autre repart en face, d'une Platform-E
+    ring: (L, m) => [[V(509.4), [265, m.under - 40]], [[m.under + 40, L - 105], V(-85.4)]],
     get legs() { return PLANS.classic.legs; }, get grounds() { return PLANS.classic.grounds; },
   },
   compact: {
@@ -65,6 +66,20 @@ function lifted({ line, marks }, raise = []) {
   return { marks, line: line.map((q) => ({ ...q, P: [q.P[0], q.P[1] + up(q.s), q.P[2]] })) };
 }
 
+/** La base en une seule boucle, du bout de la ligne du lift à l'arrière de son bloc. */
+function round(tools, read, plan, items) {
+  const ring = chain(guide(read, items), V(-85.4), plan.stock);
+  return { ring, base: lay(tools, ring), lines: [['loop', ring.types.join('')]] };
+}
+
+/** La base en deux lignes, accrochées de part et d'autre de celle du lift, à l'abscisse `plan.cross`. */
+function across(tools, read, plan, [before, after]) {
+  const hole = { at: V(plan.cross), side: V(0, 0, 1), slots: {} }, into = branch(tools, hole, 1, 'd'), out = branch(tools, hole, -1, 'e');
+  const one = chain(guide(read, [...before, into]), into, plan.stock), left = Object.fromEntries(Object.entries(plan.stock).map(([t, n]) => [t, n - one.types.filter((x) => x === t).length])), two = chain(guide(read, [out, ...after]), V(-85.4), left);
+  const a = lay(tools, one), b = lay(tools, two);
+  return { ring: { types: one.types.concat(two.types), joints: one.joints.concat(two.joints), slack: Math.max(one.slack, two.slack), miss: one.miss.concat(two.miss) }, base: { pieces: a.pieces.concat(b.pieces), holes: a.holes.concat(b.holes) }, lines: [['before', one.types.join('')], ['after', two.types.join('')]] };
+}
+
 function source(kit, plan = PLANS.classic) {
   const old = kit[plan.kit], { line, marks } = lifted(plan.path(old.track.path), plan.raise), points = line.map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 })), L = points[points.length - 1].s;
   const heads = plan.heads(old.steps), lift = plan.lift(old.steps), START = plan.start;
@@ -74,8 +89,8 @@ function source(kit, plan = PLANS.classic) {
   data.steps.push({ parts: [{ model: 'tie', instances: ties }] });
   const dress = (tools) => {
     const n = Math.round((L - START - END) / plan.step), spots = plan.spots ? plan.spots.map((v) => [v, plan.slip]) : Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, 70]);
-    const ring = chain(guide(read, plan.ring(L, marks, read)), V(-85.4), plan.stock), base = lay(tools, ring);
-    return { ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs], grounds: plan.grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join('') };
+    const { ring, base, lines } = plan.cross ? across(tools, read, plan, plan.ring(L, marks, read)) : round(tools, read, plan, plan.ring(L, marks, read));
+    return { ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs], grounds: plan.grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join(''), lines };
   };
   return { data, points, thin, read, L, dress, marks };
 }
@@ -90,7 +105,7 @@ export function circuit(kit, view, plan = PLANS.classic) {
   const tools = rig(kit, { ...set, paint: { ...paint, built: paint.fresh } }), placed = dress(tools);
   // La fiche du circuit : les pièces du lift, reprises du kit, et celles du tour (src/figures.js en déduit ce qui manque au kit).
   const fixed = data.steps.slice(0, 2).flatMap((st) => st.parts).flatMap((l) => Array.from({ length: l.instances ? l.instances.length : 1 }, () => ({ model: l.model })));
-  const sheet = { ...tools.sheet(tools.made.concat(fixed), L, 0, [['loop', placed.types]], placed.plan), kit: plan.kit, heads: data.steps[1].parts.length, tubes: undefined };
+  const sheet = { ...tools.sheet(tools.made.concat(fixed), L, 0, placed.lines, placed.plan), kit: plan.kit, heads: data.steps[1].parts.length, tubes: undefined };
   tools.track(thin, { length: L, at: (u) => read(u * L), tie: paint.fresh, spine: paint.fresh });
   const T = data.track, lift = T.lift.map((q) => ({ P: V(...q.slice(0, 3)), n: V(...q.slice(3, 6)), t: V(1, 0, 0) }));
   for (const side of [-1, 1]) { // les rails du lift
@@ -131,7 +146,7 @@ export function circuit(kit, view, plan = PLANS.classic) {
 
 export const CIRCUIT = {
   classic: (kit) => circuit(kit),
-  hills: (kit) => circuit(kit, null, PLANS.hills),
+  under: (kit) => circuit(kit, null, PLANS.under),
   compact: (kit) => circuit(kit, null, PLANS.compact),
   four: (kit) => circuit(kit, null, PLANS.four),
   ...Object.fromEntries(Object.keys(PLANS).map((id) => [`on-ride-${id}`, (kit) => { const s = source(kit, PLANS[id]); return ride(kit, s.data, 2, s.dress, 420); }])),
