@@ -1,11 +1,9 @@
-/* La tour d'un top hat : quatre jambes autour de la voie, larges au sol et serrées en haut, comme un pylône. Des étages réguliers
-   les relient : à chaque étage, une grande barre de chaque côté, et entre elles deux barres en travers, derrière la montée et
-   derrière la descente. La voie s'y pose par un collier à embout, qui tourne et suit n'importe quelle pente : la tour garde sa
-   forme quand la descente rentre sous elle. Un portique, deux poteaux et une barre, tient le sommet.
+/* Ce qui porte un top hat, comme sur les vrais coasters : un ou deux mâts debout sous la voie, du sol au sommet, des bras courts du mât à
+   la voie, une barre d'un mât à l'autre, et de longues jambes obliques qui s'écartent jusqu'au sol, de part et d'autre du train.
    `gantry` : à la place, ce nombre de portiques au-dessus d'une voie à l'envers. */
 
-import { V, HEAD, frame } from './rig.js';
-import { REACH, SLOT } from './ground.js';
+import { V, HEAD, BOLT, frame } from './rig.js';
+import { FLOOR, REACH, SLOT } from './ground.js';
 
 const JA = 7.5, COLLAR = 14.7, SEAT = 32.6; // du rail au milieu de la barre
 const LENGTH = { a: 23, b: 37, c: 59, d: 96, e: 156 }, JC = 1.6, long = (s) => [...s].reduce((n, l) => n + LENGTH[l], 0) + JC * (s.length - 1);
@@ -72,53 +70,59 @@ export function tower(tools, { read, L, base, options }) {
     return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { heads, info, stretch } };
   }
 
-  // Les deux flancs, là où la voie est droite à quelques degrés près. `rise(y)` : la voie dont la barre passe à la hauteur y.
-  const flank = (way) => {
-    const side = S.filter((q) => (q.s - apex.s) * way > 0), steep = side.reduce((p, q) => (q.t.x < p.t.x ? q : p)).t, ramp = way < 0 ? side.reduce((p, q) => (q.t.y > p.t.y ? q : p)).t : steep;
-    const line = side.filter((q) => (Math.acos(Math.min(1, q.t.dot(ramp))) * 180) / Math.PI < 7);
-    const rise = (y) => { let lo = line[0].s, hi = line[line.length - 1].s; const up = seat(read(lo)).y < seat(read(hi)).y; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (seat(read(m)).y < y === up) lo = m; else hi = m; } return read((lo + hi) / 2); };
-    return { rise, high: Math.max(...line.map((q) => seat(q).y)), low: Math.min(...line.map((q) => seat(q).y)) };
-  };
-  const flanks = [flank(-1), flank(1)], top = options.top || Math.min(...flanks.map((f) => f.high)) - 1, bottom = options.bottom || Math.max(...flanks.map((f) => f.low)) + 2, N = options.floors, floors = Array.from({ length: N }, (_, i) => top - (i * (top - bottom)) / Math.max(1, N - 1));
-  // Quatre jambes autour de la voie, larges en bas, serrées en haut, et la même pente des deux côtés du sommet. Au dernier étage
-  // elles débordent la voie de MARGIN : les barres en travers tombent entre elles.
-  const HALF = 53; // d'une grande barre au milieu : entre elles, un Support-A et un Support-B
-  const crown = seat(apex), X = flanks.map(({ rise }) => seat(rise(top)).x), MARGIN = 26, wide = Math.max(crown.x - X[0], X[1] - crown.x) + MARGIN;
-  const spread = options.spread || 70, pairs = base.holes.flatMap((a) => base.holes.map((b) => [a, b])).filter(([a, b]) => crown.x - a.at.x > wide && b.at.x - crown.x > wide);
-  const cost = ([a, b]) => Math.abs(a.at.x + b.at.x - 2 * crown.x) + 0.5 * Math.abs((b.at.x - a.at.x) / 2 - wide - spread), feet = pairs.reduce((p, q) => (cost(q) < cost(p) ? q : p));
-  const frames = [1, -1].map((z, k) => {
-    mark(`legs${k}`);
-    const sides = feet.map((foot, i) => {
-      const w = i ? 1 : -1, low = ground(foot, z, options.foot), high = V(crown.x + w * wide, top, z * HALF), u = high.clone().sub(low).normalize();
-      tools.hinge(low, V(0, -1, 0), u);
-      tools.hinge(high, u.clone().negate(), V(-w, 0, 0));
-      rod(low.clone().addScaledVector(u, JA), high.clone().addScaledVector(u, -JA));
-      return { at: (y) => [low.clone().lerp(high, (y - low.y) / (high.y - low.y)), u] };
-    });
-    rod(V(crown.x - wide + JA, top, z * HALF), V(crown.x + wide - JA, top, z * HALF));
-    mark('along');
-    for (const y of floors.slice(1)) link(sides[0].at(y), sides[1].at(y));
-    return sides;
+  // Les mâts, debout dans la base, le sommet de la voie posé dessus. `arms` : [mât, côté de la voie, tubes du bras].
+  const Y = V(0, 1, 0), DOWN = V(0, -1, 0), Z = V(0, 0, 1), crest = S.filter((q) => q.n.y > 0.2 && q.P.y > apex.P.y - 120), masts = options.masts.map((x, k) => {
+    mark(`mast${k}`);
+    const hole = nearest(x), m = hole.at.x, q = crest.reduce((p, o) => (Math.abs(o.P.x - o.n.x * BOLT - m) < Math.abs(p.P.x - p.n.x * BOLT - m) ? o : p)), low = hole.at.clone().setY(1.4), high = q.P.clone().addScaledVector(q.n, -BOLT);
+    hole.used = true;
+    high.x = m;
+    tools.base(hole.at.clone().setY(FLOOR));
+    rod(low, high.clone().add(V(0, -JA, 0)));
+    tools.hinge(high, q.n, DOWN, undefined, Z);
+    mark('heads');
+    heads.push(Math.round(q.s));
+    tools.piece('hub-b', frame(q.P.clone().addScaledVector(q.n, -HEAD), q.n, q.t));
+    tools.piece('tie-mount', frame(q.P, q.n, q.t));
+    return { x: m, high, hole };
   });
-  // À chaque étage, une barre en travers derrière la montée, une autre derrière la descente, d'une grande barre à l'autre.
-  mark('across');
-  for (const y of floors) for (const { rise } of flanks) {
-    const q = rise(y), on = (sides) => { const a = sides[0].at(y)[0], b = sides[1].at(y)[0], d = b.clone().sub(a).normalize(); return [a.clone().lerp(b, (seat(q).x - a.x) / (b.x - a.x)), d]; };
-    link(on(frames[0]), on(frames[1]));
-    head(q);
+  /** Un collier sur le mât `x`, à la hauteur y, son œil vers `e` ; rend le boulon. */
+  const collar = (x, y, e) => { tools.piece('joint-b', frame(V(x, y, 0), Y, e)); return V(x, y, 0).addScaledVector(e, COLLAR); };
+  const wrist = (pin, u, axis) => tools.piece('joint-a', frame(pin.clone().addScaledVector(u, JA), u.clone().negate(), axis)); // le joint boulonné au collier, son tube part vers `u`
+  const floors = [], info = [];
+  // Les bras : du mât à la voie, d'équerre avec elle.
+  for (const [k, way, tubes, level] of options.arms) {
+    mark('heads');
+    const x = masts[k].x, T = tubes ? long(tubes) : 0, side = S.filter((q) => (q.s - apex.s) * way > 0 && Math.abs(q.n.y) < 0.45), miss = (q) => q.P.x - q.n.x * (HEAD + T + JA) - Math.sign(q.n.x) * COLLAR - x;
+    let lo = null;
+    for (let i = 1; i < side.length; i++) if (miss(side[i - 1]) * miss(side[i]) <= 0) { lo = side[i]; if (way > 0) break; }
+    let q = lo;
+    if (way < 0) q = side.reduce((p, o) => (Math.abs(seat(o).y - level) < Math.abs(seat(p).y - level) ? o : p)); // la montée est droite : le bras se pose où l'on veut
+    if (!q) { info.push(['manque', k, tubes]); continue; }
+    place(q);
+    function place(q) {
+      const u = q.n.clone(), pin = q.P.clone().addScaledVector(u, -(HEAD + T + JA)), e = V(Math.sign(u.x), 0, 0);
+      collar(x, pin.y, e);
+      wrist(pin, u, Z);
+      if (T) rod(pin.clone().addScaledVector(u, JA), q.P.clone().addScaledVector(u, -HEAD));
+      tools.piece('hub-b', frame(q.P.clone().addScaledVector(u, -HEAD), u, q.t));
+      tools.piece('tie-mount', frame(q.P, u, q.t));
+      heads.push(Math.round(q.s));
+      floors.push(pin.y);
+      info.push([k, way, tubes, Math.round(pin.y), Math.round((pin.x - COLLAR * e.x - x) * 10) / 10]);
+    }
   }
-  // Le sommet : une barre sur deux poteaux, debout sur les deux grandes barres du dernier étage.
-  mark('portal');
-  rod(V(crown.x, crown.y, -BAR / 2), V(crown.x, crown.y, BAR / 2));
-  head(apex);
-  for (const z of [1, -1]) {
-    const K = V(crown.x, top, z * HALF), hang = V(crown.x, crown.y, z * half), u = hang.clone().sub(K).normalize(), pin = K.clone().addScaledVector(u, COLLAR);
-    tools.piece('joint-b', frame(K, V(1, 0, 0), u));
-    tools.piece('joint-a', frame(pin.clone().addScaledVector(u, JA), u.clone().negate(), V(0, 0, 1)));
-    tools.hinge(hang, u.clone().negate(), V(0, 0, -z), undefined, V(1, 0, 0));
-    rod(pin.clone().addScaledVector(u, JA), hang.clone().addScaledVector(u, -JA));
+  // Une barre d'un mât à l'autre, juste sous les bras.
+  mark('links');
+  for (const y of options.links || []) link([V(masts[0].x, y, 0), Y], [V(masts[1].x, y, 0), Y]);
+  // Les grandes jambes obliques : du haut d'un mât jusqu'à un pied écarté, de part et d'autre de la voie.
+  mark('rakes');
+  for (const [k, y, x] of options.rakes) for (const z of [1, -1]) {
+    const low = ground(nearest(x), z, options.foot), h = y + z * 7.5, e = low.clone().sub(V(masts[k].x, low.y, 0)).normalize(), pin = collar(masts[k].x, h, e), u = low.clone().sub(pin).normalize();
+    wrist(pin, u, e.clone().cross(Y));
+    tools.hinge(low, DOWN, u.clone().negate());
+    rod(pin.clone().addScaledVector(u, JA), low.clone().addScaledVector(u, -JA));
   }
   mark('posts');
   heads.sort((a, b) => a - b);
-  return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { feet: feet.map((h) => Math.round(h.at.x - crown.x)), wide: Math.round(wide), range: flanks.map((f) => [f.low, f.high].map(Math.round)), heads, stretch, floors: floors.map(Math.round), crown: Math.round(crown.y) } };
+  return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { masts: masts.map((m) => [m.x, m.high.y].map(Math.round)), info, heads, gaps: heads.slice(1).map((h, i) => h - heads[i]), stretch } };
 }

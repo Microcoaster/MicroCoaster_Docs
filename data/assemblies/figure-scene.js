@@ -5,13 +5,13 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { V, clamp, rig, reader, open } from './rig.js';
-import { guide, chain, lay as ground, branch } from './ground.js';
+import { guide, chain, lay as ground, branch, row } from './ground.js';
 import { stand } from './stand.js';
 import { tower } from './tower.js';
 import { FIGURES, lay } from './figure-paths.mjs';
 
-export const SHIFT = 6.0; // pour qu'un trou tombe sous la tour
-export const TOWER = { floors: 3, foot: 'd', bottom: 262 };
+/** Le top hat de 65 cm : deux mâts sous le sommet, leurs bras, deux barres, quatre jambes obliques. `row` : les plateformes, et le trou du premier mât. */
+export const TALLEST = { masts: [-41, 50.6], arms: [[0, -1, '', 262], [0, -1, '', 455], [1, 1, ''], [1, 1, 'b'], [1, 1, 'c']], links: [240, 436, 560], rakes: [[0, 585, -164.6], [1, 585, 174]], foot: 'd', row: [['c', 'c', 'c', 'a', 'a', 'a', 'c', 'c', 'b'], 3, -41] };
 const G = 9810, SLOW = 0.17;
 
 const WAY = 266.4, DOUBLE = [25, 160, 290, 490, 749, 1008, 1208, 1338, 1473]; // les appuis des deux figures à deux inversions
@@ -19,8 +19,8 @@ const WAY = 266.4, DOUBLE = [25, 160, 290, 490, 749, 1008, 1208, 1338, 1473]; //
 const LOOK = {
   camelback: { view: [-0.45, 0.32, 1] },
   'top-hat': { view: [-0.45, 0.32, 1] },
-  'top-hat-tall': { view: [-0.45, 0.32, 1], tower: { floors: 1, foot: 'c', top: 202 }, ground: (at, L, read) => ({ main: [V(read(0).P.x - 15 - 37, 0, 0), V(read(L).P.x + 15, 0, 0)] }) },
-  'top-hat-launch': { view: [-0.62, 0.24, 1], tower: TOWER, ground: (at, L, read) => ({ main: [V(read(0).P.x - 15 + SHIFT, 0, 0), V(read(L).P.x + 15, 0, 0)] }) },
+  'top-hat-tall': { view: [-0.45, 0.32, 1], tower: { masts: [0], arms: [[0, -1, 'b', 245], [0, 1, 'b']], rakes: [[0, 205, -161], [0, 205, 161]], foot: 'c', row: [['c', 'c', 'b', 'a', 'b', 'c', 'c'], 3, 0] } },
+  'top-hat-launch': { view: [-0.62, 0.24, 1], tower: TALLEST },
   bunny: { every: 150, view: [-0.45, 0.32, 1] },
   'double-down': { view: [-0.4, 0.3, 1] },
   helix: { view: [0.5, 0.62, 1], ground: (at, L) => ({ main: [at(-15, 0), at(522, 0)], ring: { from: 366, to: 150, points: [[395, 745]] } }) },
@@ -46,7 +46,7 @@ function figure(kit, name) {
 
   // La base, sous le tracé, puis les supports, tous les 17 cm environ, là où une tête peut s'appuyer vers le bas ou sur le côté.
   const eye = V(...want.view).normalize(), n = Math.max(2, Math.round((L - 60) / (want.every || 170))), at = (x, z) => V(x - mid.x, 0, z - mid.z);
-  const lines = want.ground ? want.ground(at, L, read) : { main: [[-15, L + 15]] }, main = chain(guide(read, lines.main)), base = ground(tools, main), offs = [Math.max(...main.off)];
+  const lines = want.ground ? want.ground(at, L, read) : { main: [[-15, L + 15]] }, main = want.tower && want.tower.row ? row(...want.tower.row) : chain(guide(read, lines.main)), base = ground(tools, main), offs = [Math.max(...main.off)];
   if (lines.ring) { // une boucle accrochée à la ligne par une Platform-E et une Platform-D
     const slot = (x) => base.holes.reduce((p, q) => (Math.abs(q.at.x - x) < Math.abs(p.at.x - x) ? q : p)), way = (h) => Math.sign(h.side.z), from = slot(at(lines.ring.from, 0).x), to = slot(at(lines.ring.to, 0).x);
     const start = branch(tools, from, way(from), 'e'), end = branch(tools, to, way(to), 'd'), ring = chain(guide(read, [start, ...lines.ring.points, end]), end), more = ground(tools, ring);

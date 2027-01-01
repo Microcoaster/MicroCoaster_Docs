@@ -86,6 +86,13 @@ export function chain(line, end = null) {
   return best;
 }
 
+/** Une ligne droite le long de X, de pièces choisies : le trou de la pièce `k` (une Platform-A) tombe en `x`. */
+export function row(types, k, x) {
+  const before = types.slice(0, k).reduce((v, t) => v + LEN[t], 0), joints = [V(x - LEN.a + HOLES.a[0] - before, 0, 0)];
+  for (const t of types) joints.push(joints[joints.length - 1].clone().add(V(LEN[t], 0, 0)));
+  return { types, joints, off: [0] };
+}
+
 /** Pose une chaîne : le disque de chaque pièce sous l'œil de la précédente. Rend ses pièces et ses places libres. */
 export function lay(tools, { types, joints }) {
   const pieces = [], holes = [];
