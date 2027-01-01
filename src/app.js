@@ -203,7 +203,11 @@ function create() {
     // Les modules à venir : le public voit leur nom et un cadenas, l'équipe a leurs pages.
     if (!req.team) {
       const modules = sections.find((s) => s.id === 'drive');
-      if (modules) modules.pages.push(...SOON.map((m) => ({ slug: `drive/coming-soon#${m.id}`, nav: typo(lang, m.name[lang]), locked: true })));
+      // `before` : la page devant laquelle le module se range ; sans elle, il va à la fin.
+      if (modules) for (const m of SOON) {
+        const at = modules.pages.findIndex((p) => p.slug === m.before);
+        modules.pages.splice(at < 0 ? modules.pages.length : at, 0, { slug: `drive/coming-soon#${m.id}`, nav: typo(lang, m.name[lang]), locked: true });
+      }
     }
     // Le catalogue des pièces n'est pas du Markdown : sa rubrique est ajoutée ici.
     sections.splice(1, 0, {

@@ -1,7 +1,7 @@
 ---
 title: Les modules
 nav: Tous les modules
-description: Un module ajoute une fonction au circuit. Le lift et le frein se montent aujourd'hui. Launch, aiguillage, fumée, son et station arrivent.
+description: Un module ajoute une fonction au circuit. Le lift et le frein se montent aujourd'hui. Station, lift V2, launch, aiguillage, fumée et son arrivent.
 forum: propulsion
 updated: 2027-01-01
 ---
