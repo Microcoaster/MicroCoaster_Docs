@@ -54,7 +54,7 @@ A stall, where the train hangs upside down at low speed, needs more supports on 
 
 The banking is set at the head of the supports, one after the other:
 
-1. Loosen the bolt of the elbow, just enough for the head to tilt.
+1. Loosen the bolt of the elbow with the Allen key, just enough for the head to tilt.
 2. Lean the track towards the inside of the curve.
 3. Tighten the bolt while you hold the track, then move on to the next support.
 

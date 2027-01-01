@@ -21,6 +21,7 @@ To rebuild a Founders Edition you have already built once, allow six to eight ho
 
 In the box:
 
+- an Allen key for the bolts of the joints. It also serves to [guide the chain into the lift](/legacy/chain#the-steps);
 - screwdrivers for the tiny fasteners and the M2 fasteners;
 - a metal tool that also serves as a lever to twist tight supports into place.
 

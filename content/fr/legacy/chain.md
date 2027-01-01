@@ -30,7 +30,7 @@ La chaîne se pose sur un circuit dont la voie est finie. Les étapes ci-dessous
 
 ### Le sens de la chaîne
 
-La chaîne a un sens, le même sur tous les kits. Une fois posée, sur le dessus du lift, la face droite de chaque crochet regarde vers le haut de la pente : c'est elle qui pousse le train. Montée à l'envers, la chaîne tourne, mais les crochets n'attrapent pas le train. Vérifiez le sens avant de la faire entrer dans le lift.
+La chaîne a un sens, le même sur tous les kits. Une fois posée, sur le dessus du lift, la face droite de chaque crochet regarde vers le haut de la pente : c'est elle qui pousse le train. Montée à l'envers, la chaîne tourne, mais ses crochets glissent sous le train : voir [La chaîne à l'envers](/help/troubleshooting#la-chaine-a-l-envers). Vérifiez le sens avant de la faire entrer dans le lift.
 
 ### Les étapes
 

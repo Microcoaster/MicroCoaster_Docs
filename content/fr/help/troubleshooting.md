@@ -46,9 +46,9 @@ Si la voie plie sous le train, le remède est d'ajouter un support : voir [Les s
 
 ### La chaîne à l'envers
 
-La chaîne tourne, mais le train reste au pied du lift. Ses crochets présentent leur côté arrondi et glissent sous le taquet du train. Retirez la chaîne et reposez-la dans [le bon sens](/legacy/chain#le-sens-de-la-chaine).
+Le train accroche, monte un peu, puis glisse et repart en arrière, et cela recommence à chaque crochet. Les crochets poussent le taquet du train avec leur côté arrondi : il ne tient pas dessus. Retirez la chaîne et reposez-la dans [le bon sens](/legacy/chain#le-sens-de-la-chaine).
 
-::assembly fault-chain | Lift vu en transparence : les crochets, en noir, passent sous le train sans l'attraper
+::assembly fault-chain | Lift vu en transparence : le crochet, en noir, touche le taquet et monte un peu le train, puis glisse dessous, et le train redescend
 
 Les détails sont sur [Lift V1](/drive/lift-hill#problemes-courants).
 

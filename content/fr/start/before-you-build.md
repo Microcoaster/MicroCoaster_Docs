@@ -21,6 +21,7 @@ Pour remonter une Founders Edition déjà montée une fois, comptez six à huit 
 
 Dans la boîte :
 
+- une clé Allen pour les boulons des joints. Elle sert aussi à [guider la chaîne dans le lift](/legacy/chain#les-etapes) ;
 - des tournevis pour les toutes petites vis et les vis M2 ;
 - un outil métallique qui sert aussi de levier pour tourner les supports serrés et les mettre en place.
 

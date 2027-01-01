@@ -30,7 +30,7 @@ The chain is fitted on a layout whose track is finished. The steps below are tho
 
 ### Which way round the chain goes
 
-The chain has a direction, the same on every kit. Once fitted, on top of the lift, the straight face of each hook looks up the slope: that face is the one that pushes the train. Fitted the wrong way round, the chain runs, but the hooks do not catch the train. Check the direction before feeding it into the lift.
+The chain has a direction, the same on every kit. Once fitted, on top of the lift, the straight face of each hook looks up the slope: that face is the one that pushes the train. Fitted the wrong way round, the chain runs, but its hooks slip under the train: see [The chain the wrong way round](/help/troubleshooting#the-chain-the-wrong-way-round). Check the direction before feeding it into the lift.
 
 ### The steps
 

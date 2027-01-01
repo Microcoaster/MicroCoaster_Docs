@@ -54,7 +54,7 @@ Un stall, où le train est suspendu la tête en bas à basse vitesse, demande pl
 
 L'inclinaison se règle à la tête des supports, l'une après l'autre :
 
-1. Desserrez le boulon du coude, juste assez pour que la tête bascule.
+1. Desserrez le boulon du coude avec la clé Allen, juste assez pour que la tête bascule.
 2. Penchez la voie vers l'intérieur de la courbe.
 3. Resserrez le boulon en tenant la voie, puis passez au support suivant.
 

@@ -6,7 +6,7 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { V, HEAD, BOLT, clamp, smooth, ramp, rig, frame, reader, open } from './rig.js';
-import { driver } from './train-scene.js';
+import { allenKey } from './chain-scene.js';
 
 const JA = 7.5, A = 45.8, MORE = 8, COUNT = 13 + 2 * MORE, R = 230, HIGH = 1.4 + 59 + JA; // la hauteur des boulons : un Support-C debout dans une plateforme
 const ANGLES = [0, 20, 38, 20, 0].map((a) => (a * Math.PI) / 180), G = 9810, SLOW = 0.24;
@@ -55,12 +55,12 @@ function tilt(kit) {
   };
   const thin = (l) => l.filter((_, i) => i % 7 === 0 || i === l.length - 1), first = lay();
   road.read = reader(first);
-  const voie = tools.track(thin(first), { length, at: (u) => road.read(u * length), spine: paint.fresh }), tool = driver();
-  tool.scale.set(1.5, 1.15, 1.5);
+  const voie = tools.track(thin(first), { length, at: (u) => road.read(u * length), spine: paint.fresh }), tool = allenKey(new THREE.MeshStandardMaterial({ color: kit.INK.fresh, roughness: 0.4, metalness: 0.3 }));
+  tool.matrixAutoUpdate = false;
   scene.add(tool);
 
   // ---------- Le temps : trois supports, le même geste, puis le train ----------
-  const LOOSE = 1.15, LEAN = 1.25, TIGHT = 1.15, GO = 0.75, ROUND = LOOSE + LEAN + TIGHT + GO, T0 = 0.35, END = T0 + 3 * ROUND, DT = 0.004, TURN = Math.PI * 3;
+  const LOOSE = 1.15, LEAN = 1.25, TIGHT = 1.15, GO = 0.75, ROUND = LOOSE + LEAN + TIGHT + GO, T0 = 0.35, END = T0 + 3 * ROUND, DT = 0.004, TURN = Math.PI / 3, REST = 0.16; // un sixième de tour suffit : la voie, juste au-dessus du boulon, empêche la clé d'en faire plus. REST : la clé au repos, un peu au-dessus de l'horizontale
   const start = HIGH + BOLT + 90, table = [];
   for (let x = 118; x < length; x += Math.sqrt(2 * G * (start - (HIGH + BOLT))) * SLOW * DT) table.push(x);
   const go = END + 0.55, total = go + table.length * DT + 0.35;
@@ -78,12 +78,12 @@ function tilt(kit) {
       h.clip.move(frame(h.top.clone().addScaledVector(n, BOLT), n, h.t));
       h.bolt.matrix.copy(frame(out, h.t, n)).multiply(new THREE.Matrix4().makeRotationY(-spin));
       h.bolt.matrixWorldNeedsUpdate = true;
-      for (const x of [r, r - on]) if (x > 0 && x < LOOSE) { // le tournevis arrive, tourne, repart
+      for (const x of [r, r - on]) if (x > 0 && x < LOOSE) { // la clé Allen arrive, le grand bras vers l'extérieur du virage ; il descend pour desserrer, remonte pour serrer
         const away = 1 - smooth(x / 0.3) + smooth((x - 0.87) / 0.28);
         tool.visible = away < 0.995;
-        tool.matrixAutoUpdate = true;
-        tool.position.copy(out).addScaledVector(h.t, 1.4 + 42 * away);
-        tool.quaternion.setFromRotationMatrix(frame(V(), h.t, n)).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -spin));
+        const swing = REST + spin;
+        tool.matrix.copy(frame(out.clone().addScaledVector(h.t, 1.4 + 42 * away), h.t.clone().negate(), h.in.clone().multiplyScalar(-Math.cos(swing)).add(V(0, Math.sin(swing), 0))));
+        tool.matrixWorldNeedsUpdate = true;
       }
     });
     const key = angle.map((a) => a.toFixed(5)).join();

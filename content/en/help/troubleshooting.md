@@ -46,9 +46,9 @@ If the track flexes under the train, the fix is to add a support: see [Supports]
 
 ### The chain the wrong way round
 
-The chain turns, but the train stays at the foot of the lift. The hooks show their rounded side and slide under the chain dog of the train. Take the chain off and fit it again [the right way round](/legacy/chain#which-way-round-the-chain-goes).
+The train catches, climbs a little, then slips and rolls back, and it starts again with every hook. The hooks push the chain dog of the train with their rounded side, which cannot hold it. Take the chain off and fit it again [the right way round](/legacy/chain#which-way-round-the-chain-goes).
 
-::assembly fault-chain | The lift seen through: the hooks, in black, pass under the train without grabbing it
+::assembly fault-chain | The lift seen through: the hook, in black, touches the chain dog and lifts the train a little, then slides under it, and the train rolls back
 
 Details on [Lift V1](/drive/lift-hill#common-problems).
 
