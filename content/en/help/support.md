@@ -47,8 +47,9 @@ The warranty replaces parts, it does not refund them. The Founders Edition was s
 The warranty is activated with a code sent by email. For the codes sent on 19 November 2025, it started that day.
 
 1. Find the activation code you received by email.
-2. Open the [activation page](forum:activate) of the forum and sign in.
-3. Enter the code.
+2. Sign in to the forum, then click your profile, at the top right.
+3. Choose **My warranty**: the [activation page](forum:activate) opens.
+4. Enter the code and click **Activate**.
 
 ::video forum-warranty
 

@@ -47,8 +47,9 @@ La garantie remplace les pièces, elle ne les rembourse pas. La Founders Edition
 La garantie s'active avec un code envoyé par e-mail. Pour les codes envoyés le 19 novembre 2025, elle a commencé ce jour-là.
 
 1. Retrouvez le code d'activation reçu par e-mail.
-2. Ouvrez la [page d'activation](forum:activate) du forum et connectez-vous.
-3. Saisissez le code.
+2. Connectez-vous au forum, puis cliquez sur votre profil, en haut à droite.
+3. Choisissez **Ma garantie** : la [page d'activation](forum:activate) s'ouvre.
+4. Saisissez le code et cliquez sur **Activer**.
 
 ::video forum-warranty
 
