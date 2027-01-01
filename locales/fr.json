@@ -127,6 +127,12 @@
     "lede": "Toutes les pièces, lots, extensions et kits que MicroCoaster a mis en vente, avec leurs images officielles. Retrouvez une pièce à sa forme, puis ouvrez sa fiche.",
     "nav_founders": "Pièces Founders Edition",
     "nav_legacy": "Pièces détachées Legacy",
+    "intro": {
+      "structure": "Des tubes, des joints enfoncés dedans, et des boulons M3 qui tiennent deux joints ensemble. Les supports s'emboîtent dans des trous de 10 mm.",
+      "base": "Les plateformes s'enchaînent sur la table. Les pieds portent un support à l'écart de la ligne, et un Fundament se place sous chaque support qui descend jusqu'au sol.",
+      "track": "Track-A est la traverse. Track-B et Track-C s'enfoncent au sommet d'un support et reçoivent un clip de spine, qui tient la spine, un tube noir de 4 mm.",
+      "lift": "Les segments A, B et C sont vendus avec leurs maillons de chaîne. Le Lift-Segment-E, au bout du lift, est l'endroit où la chaîne fait demi-tour."
+    },
     "nav_expansions": "Extensions",
     "nav_kits": "Kits et trains",
     "name": "Nom",

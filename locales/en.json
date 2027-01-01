@@ -127,6 +127,12 @@
     "lede": "Every part, bundle, expansion and kit MicroCoaster has listed, with its official images. Find a part by its shape, then open its page.",
     "nav_founders": "Founders Edition parts",
     "nav_legacy": "Legacy spare parts",
+    "intro": {
+      "structure": "Tubes, joints pushed into them, and M3 bolts that hold two joints together. The supports plug into holes of 10 mm.",
+      "base": "Platforms chain to one another on the table. Feet carry a support away from the line, and a Fundament sits under every support that reaches the ground.",
+      "track": "Track-A is the crosstie. Track-B and Track-C push into the top of a support and take a spine clip, which holds the spine, a black tube of 4 mm.",
+      "lift": "Segments A, B and C are sold with their chain links. The Lift-Segment-E, at the end of the lift, is where the chain turns back."
+    },
     "nav_expansions": "Expansions",
     "nav_kits": "Kits and trains",
     "name": "Name",

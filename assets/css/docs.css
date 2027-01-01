@@ -2519,43 +2519,57 @@ figure.assembly {
   height: 16px;
 }
 
-/* Les modules à venir (::soon) : un nom, une phrase, un cadenas. */
+/* Les modules à venir (::soon) : un par ligne, ce qu'il fait, et sa page sous cadenas. */
 ul.soon,
 .prose ul.soon {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: var(--sp-3);
   margin: var(--sp-5) 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--line);
 }
 .prose .soon > li,
 .soon > li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: var(--sp-5);
+  align-items: center;
   margin: 0;
-  padding: var(--sp-4);
+  padding: var(--sp-5) 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 110px;
+}
+.soon b {
+  font: 700 var(--fs-h3, 1.2rem) / 1.3 var(--display);
+}
+.prose .soon p {
+  margin: var(--sp-1) 0 0;
+  color: var(--muted);
+}
+.soon-lock {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  scroll-margin-top: 120px;
+  color: var(--muted);
+  font-size: var(--fs-small, 0.875rem);
+  line-height: 1.35;
 }
-.soon > li:target {
-  border-color: var(--line-control);
-}
-.soon .icon {
+.soon-lock .icon {
   flex: none;
   width: 18px;
   height: 18px;
-  margin-top: 3px;
+}
+.soon-lock small {
+  display: block;
   color: var(--faint);
 }
-.soon b,
-.soon span {
-  display: block;
-}
-.soon span {
-  margin-top: 2px;
-  color: var(--muted);
+@media (max-width: 700px) {
+  .prose .soon > li,
+  .soon > li {
+    grid-template-columns: 1fr;
+    gap: var(--sp-3);
+  }
 }

@@ -91,10 +91,13 @@ img[data-tone='cutout'] {
 [data-theme='dark'] .pcard-img img[data-tone] {
   filter: brightness(0.9);
 }
-/* Pièces noires détourées : en sombre, il leur faut un fond clair pour se voir. Les vis M2, claires, gardent la case sombre */
-[data-theme='dark'] .pcard-img:has(img[data-tone='cutout']:not([src*='/parts/m2.'])),
-[data-theme='dark'] .pthumb:has(img[data-tone='cutout']:not([src*='/parts/m2.'])) {
-  background: color-mix(in srgb, var(--text) 86%, var(--bg));
+/* Pièces détourées : en sombre, le même gris clair que les images officielles voisines */
+[data-theme='dark'] :is(.pcard-img, .pthumb, .pview-fig a, .pview-thumbs a):has(img[data-tone='cutout']) {
+  background: #c2c2c2;
+}
+/* Les vis M2 sont presque blanches : on les fonce pour qu'elles se détachent, dans les deux thèmes */
+:root :is(.pcard-img, .pthumb, .pview-fig a, .pview-thumbs a) img[src*='/parts/m2.'] {
+  filter: brightness(0.66) contrast(1.15);
 }
 
 /* Vignette d'une liste ou d'un lien : la même case pour toutes les pièces */
@@ -2268,4 +2271,14 @@ td > .partlink:first-child .pthumb {
   .ccards {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Une phrase sous le titre d'une famille de pièces */
+.pgroup-intro {
+  max-width: 68ch;
+  margin: 0 0 var(--sp-4);
+  color: var(--muted);
+}
+.pgroup-intro[hidden] {
+  display: none;
 }

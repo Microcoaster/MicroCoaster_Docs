@@ -1,4 +1,5 @@
 ---
+retired: /parts
 title: Les pièces de la Legacy Series
 nav: Pièces et pièces détachées
 description: Chaque pièce Legacy avec son image, son rôle, sa place et son prix actuel. Retrouvez la pièce que vous avez en main, puis ouvrez sa fiche.

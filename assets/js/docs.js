@@ -65,33 +65,15 @@
   var toggles = $$('[data-nav-toggle]');
   var narrow = window.matchMedia('(max-width: 900px)');
 
-  /* Rubriques : dépliées et repliées, et le choix est retenu d'une page à l'autre */
-  var KEY = 'rail-open';
-  var remembered = (function () {
-    try {
-      return JSON.parse(localStorage.getItem(KEY)) || {};
-    } catch (e) {
-      return {};
-    }
-  })();
+  /* Rubriques : à l'arrivée, seule celle de la page ouverte est dépliée. Les autres s'ouvrent à la main, le temps de la page. */
   var cats = $$('.cat', rail);
-  function setCat(cat, open, keep) {
+  function setCat(cat, open) {
     cat.classList.toggle('is-open', open);
     $('.cat-head', cat).setAttribute('aria-expanded', String(open));
-    if (!keep) return;
-    remembered[cat.dataset.cat] = open;
-    try {
-      localStorage.setItem(KEY, JSON.stringify(remembered));
-    } catch (e) {
-      /* stockage indisponible : l'état vaut pour cette page seulement */
-    }
   }
   cats.forEach(function (cat) {
-    // La rubrique de la page ouverte reste dépliée à l'arrivée, quel que soit le choix retenu.
-    if (cat.classList.contains('is-current')) setCat(cat, true);
-    else if (cat.dataset.cat in remembered) setCat(cat, remembered[cat.dataset.cat]);
     $('.cat-head', cat).addEventListener('click', function () {
-      setCat(cat, !cat.classList.contains('is-open'), true);
+      setCat(cat, !cat.classList.contains('is-open'));
     });
   });
 
@@ -175,11 +157,11 @@
       else if (event.key === 'Home') go = list[0];
       else if (event.key === 'End') go = list[list.length - 1];
       else if (event.key === 'ArrowRight' && cat && el.classList.contains('cat-head')) {
-        if (!cat.classList.contains('is-open')) setCat(cat, true, true);
+        if (!cat.classList.contains('is-open')) setCat(cat, true);
         else go = $('.pg', cat);
       } else if (event.key === 'ArrowLeft' && cat) {
         if (el.classList.contains('cat-head')) {
-          if (cat.classList.contains('is-open')) setCat(cat, false, true);
+          if (cat.classList.contains('is-open')) setCat(cat, false);
         } else go = $('.cat-head', cat);
       } else return;
       event.preventDefault();

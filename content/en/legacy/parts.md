@@ -1,4 +1,5 @@
 ---
+retired: /parts
 title: Legacy Series parts
 nav: Parts and spare parts
 description: Every Legacy part with its picture, what it does, where it goes and what it costs today. Find the part you hold in your hand, then open its sheet.

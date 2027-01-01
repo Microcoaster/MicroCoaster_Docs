@@ -44,7 +44,7 @@ Activation also gives your forum account the Premium status.
 MicroCoaster's Satisfaction Guarantee covers parts that break or stop working under normal use. Those parts are replaced free of charge. Improper handling may void it.
 
 1. [Open a support ticket](forum:tickets/new) on the forum.
-2. Name the kit and the part. The names are on the [Parts](/legacy/parts) page.
+2. Name the kit and the part. The names are on the [Parts](/parts?edition=legacy&group=part) page.
 3. Add a photo of the part, and of where it sits on the layout if that helps.
 
 ## A part is missing from the box
@@ -56,7 +56,7 @@ MicroCoaster's Satisfaction Guarantee covers parts that break or stop working un
 - [Legacy Series spare parts](https://microcoaster.com/collections/legacy-series-shop)
 - [Founders Edition spare parts](https://microcoaster.com/collections/founders-edition-parts-collection)
 
-The spare parts shops are not open all the time, and some parts go out of stock. What each part is: [Legacy parts](/legacy/parts), [Founders parts](/founders/overview#parts-you-can-order).
+The spare parts shops are not open all the time, and some parts go out of stock. What each part is: [Legacy parts](/parts?edition=legacy&group=part), [Founders parts](/founders/overview#parts-you-can-order).
 
 ## Contact
 

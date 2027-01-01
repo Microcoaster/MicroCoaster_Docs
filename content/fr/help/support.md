@@ -44,7 +44,7 @@ L'activation donne aussi le statut Premium à votre compte du forum.
 La Satisfaction Guarantee de MicroCoaster couvre les pièces qui cassent ou cessent de fonctionner dans le cadre d'une utilisation normale. Ces pièces sont remplacées gratuitement. Une mauvaise manipulation peut l'annuler.
 
 1. [Ouvrez un ticket de support](forum:tickets/new) sur le forum.
-2. Indiquez le kit et la pièce. Les noms sont sur la page [Pièces](/legacy/parts).
+2. Indiquez le kit et la pièce. Les noms sont sur la page [Pièces](/parts?edition=legacy&group=part).
 3. Ajoutez une photo de la pièce, et de son emplacement sur le circuit si cela peut aider.
 
 ## Une pièce manque dans la boîte
@@ -56,7 +56,7 @@ La Satisfaction Guarantee de MicroCoaster couvre les pièces qui cassent ou cess
 - [Pièces détachées Legacy Series](https://microcoaster.com/collections/legacy-series-shop)
 - [Pièces détachées Founders Edition](https://microcoaster.com/collections/founders-edition-parts-collection)
 
-Les boutiques de pièces détachées ne sont pas ouvertes en permanence, et certaines pièces sont parfois en rupture de stock. À quoi correspond chaque pièce : [pièces Legacy](/legacy/parts), [pièces Founders](/founders/overview#pieces-a-commander).
+Les boutiques de pièces détachées ne sont pas ouvertes en permanence, et certaines pièces sont parfois en rupture de stock. À quoi correspond chaque pièce : [pièces Legacy](/parts?edition=legacy&group=part), [pièces Founders](/founders/overview#pieces-a-commander).
 
 ## Contact
 

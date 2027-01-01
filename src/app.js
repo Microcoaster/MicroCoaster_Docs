@@ -394,10 +394,12 @@ function create() {
   app.get(`${langPath}/layout/hills`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/layout/under-lift`));
 
   // Le nom d'une rubrique seul dans l'adresse mène à sa première page publique.
-  const DOORS = { start: 'start/generations', founders: 'founders/overview', legacy: 'legacy/kits', layout: 'layout/circuits', drive: 'drive/lift-hill', zephyr: 'zephyr/overview', help: 'help/troubleshooting' };
+  const DOORS = { start: 'start/generations', founders: 'founders/overview', legacy: 'legacy/kits', layout: 'layout/circuits', drive: 'drive/coming-soon', zephyr: 'zephyr/overview', help: 'help/troubleshooting' };
   app.get(`${langPath}/:door(${Object.keys(DOORS).join('|')})`, (req, res) => res.redirect(302, `${prefix(langOf(req))}/${DOORS[req.params.door]}`));
   app.get('/en', (req, res) => res.redirect(302, '/'));
   // Page dissoute en janvier 2027 : ses conseils sont sur les pages des gestes.
+  // Cette page montrait les mêmes pièces que le catalogue.
+  app.get(`${langPath}/legacy/parts`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/parts?edition=legacy&group=part`));
   app.get(`${langPath}/legacy/tips`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/legacy/track`));
 
   app.get(`${langPath}/:section/:page`, (req, res, next) => {

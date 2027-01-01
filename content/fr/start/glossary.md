@@ -18,7 +18,7 @@ Ces mots servent à désigner les manuels et leurs images. Ils ont le même sens
 |---|---|---|
 | **Chapitre** (chapter) | Une division numérotée d'un manuel, telle que son sommaire la donne. | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
 | **Étape** (step) | Un moment du montage, à l'intérieur d'un chapitre du manuel. | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
-| **Fiche** (sheet) | La page d'une pièce ou d'un kit dans le catalogue de ce site, avec ses images, son rôle et son prix. | [Les pièces de la Legacy Series](/legacy/parts) |
+| **Fiche** (sheet) | La page d'une pièce ou d'un kit dans le catalogue de ce site, avec ses images, son rôle et son prix. | [Pièces détachées Legacy](/parts?edition=legacy&group=part) |
 | **Guide** | « Rollercoaster Physics and Kinematics, A Comprehensive Guide », publié par MicroCoaster en 2025. | [La physique d'un coaster](/layout/physics) |
 | **Liste « Items »** ("Items" list) | La liste dessinée en tête du montage du train. Elle compte des roues, des goupilles, des roulements à billes et des vis. | [Les pièces du train](/legacy/train#les-pieces-du-train) |
 | **Manuel** (manual) | Un des trois manuels de montage : celui du Legacy Kit, du Starter Kit ou du Starter Kit Lite. | [Les quatre documents](/start/manuals#les-quatre-documents) |
@@ -43,7 +43,7 @@ La structure porte la voie. Les manuels la montent en entier avant de poser la v
 | **Œil** (eye) | Le trou d'un joint que traverse le boulon. | [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a) |
 | **Pied** (foot) | La pièce Feet-A, Feet-B, Feet-C ou Feet-D : un bras accroché au côté d'une plateforme. Son bout rond porte un support à l'écart de la ligne de plateformes. Leur longueur les distingue, et le Feet-A est le plus court. | [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a) |
 | **Plateforme** (platform) | Une plaque posée sur la table, avec un anneau à un bout et un disque à l'autre. Le disque d'une plateforme descend dans l'anneau de la suivante. | [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes) |
-| **Platform-D et Platform-E** (Platform-D and Platform-E) | Les deux petites pièces d'extrémité de la base. La Platform-D a un disque fermé et la Platform-E un anneau. La Founders Edition emploie les lettres inverses. | [La base](/legacy/parts#la-base) |
+| **Platform-D et Platform-E** (Platform-D and Platform-E) | Les deux petites pièces d'extrémité de la base. La Platform-D a un disque fermé et la Platform-E un anneau. La Founders Edition emploie les lettres inverses. | [La base](/parts?edition=legacy&group=part#base) |
 | **Structure** | Ce qui porte la voie : la base, les supports avec leurs joints, et le lift. | [Ce qui dépend de quoi](/start/manuals#ce-qui-depend-de-quoi) |
 | **Support** | Un tube rond. Les supports font les jambes et les jambes de force de la structure. Ils existent en cinq longueurs, du Support-A (23 mm) au Support-E (156 mm). | [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports) |
 | **Tenon** (plug) | La partie d'un joint qui entre dans le bout d'un support. | [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a) |
@@ -135,7 +135,7 @@ Les noms de figures restent en anglais. Les manuels montent les figures, et la p
 
 ## Un même objet, plusieurs noms
 
-Votre manuel papier et la boutique n'emploient pas toujours le mot retenu sur ce site. Ce tableau fait la correspondance. La correspondance des noms de pièces entre la boutique Legacy et la Founders Edition est sur la page [Les pièces de la Legacy Series](/legacy/parts#une-piece-trois-noms).
+Votre manuel papier et la boutique n'emploient pas toujours le mot retenu sur ce site. Ce tableau fait la correspondance. La correspondance des noms de pièces entre la boutique Legacy et la Founders Edition est [plus bas](#une-piece-trois-noms).
 
 | Ce que vous lisez | Sur ce site | Où c'est expliqué |
 |---|---|---|
@@ -150,3 +150,9 @@ Votre manuel papier et la boutique n'emploient pas toujours le mot retenu sur ce
 | « Wheel assembly guide », « Chassis assemply guide » et « Coach assemply guide » | le chapitre qui monte le dessous du train | [Montage](/legacy/train#montage) |
 | « Lite-Kit » et Legacy-Lite | Starter Kit Lite | [Starter Kit Lite](/legacy/kits#starter-kit-lite) |
 | « Fundamentals » | les bases, le chapitre 1 des manuels | [Les bases du système](/legacy/basics) |
+
+## Une pièce, trois noms
+
+Certaines pièces portent un autre nom, ou une autre lettre, sur la Founders Edition et dans les fichiers du manuel du Legacy Kit. Ce tableau vous aide à les reconnaître.
+
+::names

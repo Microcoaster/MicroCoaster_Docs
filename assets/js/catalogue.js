@@ -70,6 +70,9 @@
         el.textContent = el.dataset.ptitle;
         el.removeAttribute('data-ptitle');
       });
+      $$('[data-pintro]').forEach(function (el) {
+        el.hidden = true;
+      });
       $$('[data-psolo]').forEach(function (el) {
         el.classList.remove('sr-only');
         el.removeAttribute('data-psolo');

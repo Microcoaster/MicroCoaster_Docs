@@ -26,6 +26,10 @@
     const all = cat.items.filter((i) => types.includes(i.type)).sort((a, b) => types.indexOf(a.type) - types.indexOf(b.type));
     return { id: key.replace(/^.*_/, ''), name: t('parts.' + key), all, count: all.filter(match).length };
   }).filter((f) => f.all.length);
+  // Les pièces d'abord, les lots ensuite, quand on vient pour une pièce.
+  if (filters.group.length === 1 && filters.group[0] === 'part') families.push(...families.splice(families.findIndex((f) => f.id === 'exp'), 1));
+  // Une phrase par famille, dans la vue des pièces Legacy seulement ; elle part si on change les filtres.
+  const INTRO = preset && filters.edition === 'legacy' && filters.group[0] === 'part' ? ['structure', 'base', 'track', 'lift'] : [];
   // Une vue du menu qui n'a qu'une famille : le titre de la page la nomme déjà.
   const solo = Boolean(preset) && families.filter((f) => f.count).length === 1;
   // Sur téléphone, les listes s'ouvrent si un filtre est posé, sauf dans une vue du menu : son titre le dit déjà.
@@ -84,6 +88,7 @@
     <% families.forEach((f) => { %>
       <section class="pgroup" id="<%= f.id %>" data-pgroup<%= f.count ? '' : ' hidden' %>>
         <h2<%- solo && f.count ? ' class="sr-only" data-psolo' : '' %>><span><%= f.name %></span> <i data-pgroup-count><%= f.count %></i></h2>
+        <% if (INTRO.includes(f.id)) { %><p class="pgroup-intro" data-pintro><%= t('parts.intro.' + f.id) %></p><% } %>
         <div class="pgrid">
           <% f.all.forEach((item) => { %><%- include('partials/partcard', { item }).replace('data-part', match(item) ? 'data-part' : 'data-part hidden') %><% }) %>
         </div>

@@ -113,7 +113,8 @@ function checkSources() {
       for (const name of fs.readdirSync(path.join(dir, section.name))) {
         if (!name.endsWith('.md')) continue;
         const slug = `${section.name}/${name.slice(0, -3)}`;
-        if (!seen.has(slug)) fail(`content/${lang}/${slug}.md`, "la page n'est pas inscrite dans content/nav.json");
+        // `retired:` en tête d'un fichier : page retirée du site, son adresse redirige (src/app.js).
+        if (!seen.has(slug) && !/^---\r?\nretired: /.test(fs.readFileSync(path.join(dir, section.name, name), 'utf8'))) fail(`content/${lang}/${slug}.md`, "la page n'est pas inscrite dans content/nav.json");
       }
     }
   }

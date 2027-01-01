@@ -415,10 +415,10 @@ function directive(name, args, labels) {
   }
   // `::soon` : les modules à venir. Leurs pages sont réservées à l'équipe : pour le public, content.js retire le lien et laisse le nom.
   if (name === 'soon') {
-    const cards = SOON.map((m) => {
-      const title = esc(pair(labels, m.name));
-      return `<li id="${m.id}">${icon('lock')}<div><b>${m.page ? `<a href="${labels.prefix}/${m.page}">${title}</a>` : title}</b><span>${esc(pair(labels, m.text))}</span></div></li>`;
-    });
+    const fr = labels.lang === 'fr';
+    const full = fr ? 'Fonctionnement et montage' : 'How it works and how to build it';
+    const shut = fr ? 'Verrouillé' : 'Locked';
+    const cards = SOON.map((m) => `<li id="${m.id}"><div><b>${esc(pair(labels, m.name))}</b><p>${esc(pair(labels, m.text))}</p></div><span class="soon-lock">${icon('lock')}<span>${m.page ? `<a href="${labels.prefix}/${m.page}">${full}</a>` : full}<small>${shut}</small></span></span></li>`);
     return `<ul class="soon">${cards.join('')}</ul>`;
   }
   // `::names` : la même pièce sous ses trois noms (boutique Legacy, Founders, sources du manuel).
@@ -604,8 +604,9 @@ function directive(name, args, labels) {
     // (assets/img/circuits) ou, pour un nom en fig-…, l'image d'une figure (assets/img/assembly). Les lignes qui se suivent forment une grille. La carte entière mène à la page.
     const [file = '', slug = '', title = '', spec = '', text = ''] = args.split('|').map((x) => x.trim());
     const say = (x) => esc(typo(labels.lang, x));
-    const fig = /^fig-[a-z-]+$/.test(file) && fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'assembly', `${file}-840.webp`));
-    const pic = fig ? `<img src="/img/assembly/${file}-840.webp" sizes="(max-width: 640px) 100vw, 362px" alt="" width="840" height="525" loading="lazy" decoding="async">` : `<img src="/img/circuits/${file}-480.webp" srcset="/img/circuits/${file}-480.webp 480w, /img/circuits/${file}-960.webp 960w" sizes="(max-width: 640px) 100vw, 362px" alt="" width="960" height="600" loading="lazy" decoding="async">`;
+    const shot = file.replace(/^img-/, '');
+    const fig = /^(fig|img)-[a-z-]+$/.test(file) && fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'assembly', `${shot}-840.webp`));
+    const pic = fig ? `<img src="/img/assembly/${shot}-840.webp" sizes="(max-width: 640px) 100vw, 362px" alt="" width="840" height="525" loading="lazy" decoding="async">` : `<img src="/img/circuits/${file}-480.webp" srcset="/img/circuits/${file}-480.webp 480w, /img/circuits/${file}-960.webp 960w" sizes="(max-width: 640px) 100vw, 362px" alt="" width="960" height="600" loading="lazy" decoding="async">`;
     if (!fig && (!/^[a-z-]+$/.test(file) || !fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'circuits', `${file}-960.webp`)))) return '';
     return (
       `<div class="ccard"><a href="${labels.prefix}/${slug}">${pic}` +

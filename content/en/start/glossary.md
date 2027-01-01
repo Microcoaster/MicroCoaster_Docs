@@ -20,7 +20,7 @@ These words name the manuals and their images. They mean the same thing on every
 | **Guide** | "Rollercoaster Physics and Kinematics, A Comprehensive Guide", published by MicroCoaster in 2025. | [Coaster physics](/layout/physics) |
 | **"Items" list** (liste « Items ») | The list drawn at the head of the train plates. It counts wheels, pins, ball bearings and screws. | [The parts of the train](/legacy/train#the-parts-of-the-train) |
 | **Manual** (manuel) | One of the three assembly manuals: Legacy Kit, Starter Kit or Starter Kit Lite. | [The four documents](/start/manuals#the-four-documents) |
-| **Sheet** (fiche) | The page of a part or of a kit in the catalogue of this site, with its images, its role and its price. | [Legacy Series parts](/legacy/parts) |
+| **Sheet** (fiche) | The page of a part or of a kit in the catalogue of this site, with its images, its role and its price. | [Legacy spare parts](/parts?edition=legacy&group=part) |
 | **Step** (étape) | One moment of the build, inside a chapter of the manual. | [Reading a manual page](/start/manuals#reading-a-manual-page) |
 
 ## The base and the structure
@@ -42,7 +42,7 @@ The structure carries the track. The manuals build all of it before the track go
 | **Joint-E** | A collar with a plug sticking out sideways. It lets a support branch off another support. | [Joint-E](part:legacy-joint-e) |
 | **M2x4 and M2x5 fasteners** (vis M2x4 et vis M2x5) | The two small screws of the kits. M2x4 hold the lift segments, the three coach chassis of the train and the catwalk links. M2x5 hold the catwalk brackets and the front chassis of the train. They look alike. | [Fasteners](/start/before-you-build#fasteners) |
 | **Platform** (plateforme) | A plate laid on the table, with a ring at one end and a disc at the other. The disc of one platform comes down into the ring of the next. | [The platform connection](/legacy/basics#the-platform-connection) |
-| **Platform-D and Platform-E** (Platform-D et Platform-E) | The two short end pieces of the base. Platform-D has a closed disc and Platform-E a ring. The Founders Edition uses the opposite letters. | [The base](/legacy/parts#the-base) |
+| **Platform-D and Platform-E** (Platform-D et Platform-E) | The two short end pieces of the base. Platform-D has a closed disc and Platform-E a ring. The Founders Edition uses the opposite letters. | [The base](/parts?edition=legacy&group=part#base) |
 | **Plug** (tenon) | The part of a joint that goes into the end of a support. | [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a) |
 | **Socket** (emplacement) | The round recess of a platform or of the end of a foot. A Platform-A has one and a Platform-C three. | [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a) |
 | **Structure** | What carries the track: the base, the supports with their joints, and the lift. | [What depends on what](/start/manuals#what-depends-on-what) |
@@ -135,7 +135,7 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 
 ## One thing, several names
 
-Your paper manual and the shop do not always use the word kept on this site. This table matches them. The match of part names between the Legacy shop and the Founders Edition is on the page [Legacy Series parts](/legacy/parts#one-part-three-names).
+Your paper manual and the shop do not always use the word kept on this site. This table matches them. The match of part names between the Legacy shop and the Founders Edition is [further down](#one-part-three-names).
 
 | What you read | On this site | Where it is explained |
 |---|---|---|
@@ -150,3 +150,9 @@ Your paper manual and the shop do not always use the word kept on this site. Thi
 | "Wheel assembly guide", "Chassis assemply guide" and "Coach assemply guide" | the chapter that builds the underside of the train | [Assembly](/legacy/train#assembly) |
 | "Lite-Kit" and Legacy-Lite | Starter Kit Lite | [Starter Kit Lite](/legacy/kits#starter-kit-lite) |
 | "Fundamentals" | the fundamentals, chapter 1 of the manuals | [System fundamentals](/legacy/basics) |
+
+## One part, three names
+
+Some parts carry another name, or another letter, on the Founders Edition and in the files of the Legacy Kit manual. This table helps you recognise them.
+
+::names

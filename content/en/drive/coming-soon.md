@@ -1,15 +1,22 @@
 ---
-title: Upcoming modules
-nav: Upcoming modules
-description: What comes after the lift and the brake. Launch, Lift V2, switch, smoke, sound, light and station.
+title: Modules
+nav: All modules
+description: A module adds a function to the layout. The lift and the brake can be built today. Launch, switch, smoke, sound, light and station are on their way.
 forum: propulsion
 updated: 2027-01-01
 ---
 
-The lift and the brake are only the beginning. These are the modules the team is working on.
+A module adds a function to the layout: lift the train, brake it, launch it, send it onto another track. Two modules already exist. The others are in preparation.
+
+## Ready to build today
+
+::circuit img-chain-pull | drive/lift-hill | Lift V1 | With a motor or a crank | The chain catches the train at the foot of the slope and carries it up to the crest.
+::circuit img-ext-brake | drive/brake-run | Brake run | Mechanical, set with two screws | A bar rubs under the train and slows it down before it returns to the lift.
+
+## The next modules
+
+Here is what each one will bring. Its full page, with how it works and how to build it, opens when it is released.
 
 ::soon
 
-The padlock opens when a module is released: its full page then appears here, with its assembly and its wiring. Until then, the pages are kept for the team.
-
-The modules already released: [Lift V1](/drive/lift-hill) and [Brake run](/drive/brake-run).
+An idea, or a wish for your layout? Talk about it in the [Lift Hill & Launch Track forum](forum:f/propulsion).

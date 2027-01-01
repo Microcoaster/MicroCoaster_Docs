@@ -28,7 +28,7 @@ Le Legacy Plus Kit est le Legacy Kit avec deux extensions dans la boîte : voir 
 - La vue qui suit montre ces pièces en place. Les noires sont celles que vous ajoutez, les grises sont déjà montées.
 - Le bouton « Voir en 3D » vous laisse tourner autour de la vue. Un clic sur l'image l'agrandit.
 
-Les noms de pièces employés sur ce site sont ceux des fiches du catalogue : voir [Les pièces de la Legacy Series](/legacy/parts).
+Les noms de pièces employés sur ce site sont ceux des fiches du catalogue : voir [Pièces détachées Legacy](/parts?edition=legacy&group=part).
 
 ## Par où commencer selon votre kit
 
@@ -84,7 +84,7 @@ Chaque sujet commun à plusieurs kits est expliqué sur une seule page. Les page
 | Looping | [Construire un looping](/layout/looping) |
 | Camelback, top hat, corkscrew, cobra roll et les autres figures | [Les figures](/layout/elements) |
 | Un circuit de bout en bout | [Les circuits à construire](/layout/circuits) |
-| Rôle, nom et prix d'une pièce | [Les pièces de la Legacy Series](/legacy/parts) |
+| Rôle, nom et prix d'une pièce | [Pièces détachées Legacy](/parts?edition=legacy&group=part) |
 | Conseils de montage | [Poser et former la voie](/legacy/track) |
 | Pannes | [Dépannage](/help/troubleshooting) |
 
