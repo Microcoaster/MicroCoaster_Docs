@@ -51,7 +51,7 @@ The train catches, climbs a little, then slips and rolls back, and it starts aga
 
 ::assembly fault-chain | The lift seen through: the hook, in black, touches the chain dog and lifts the train a little, then slides under it, and the train rolls back
 
-Details on [Lift V1](/drive/lift-hill#common-problems).
+Details in [Common problems of the Lift V1](/drive/lift-hill#common-problems).
 
 ## The train itself
 
@@ -59,11 +59,11 @@ Details on [Lift V1](/drive/lift-hill#common-problems).
 | --- | --- | --- |
 | A coach hangs loose, gap at the joint | Plastic residue on the hook | Open and clean the hook. If needed, a very small drop of super glue, fully dry before coupling |
 | The ball joint is loose | Clip not fully closed, or part strained during assembly | Squeeze the joint connector a little |
-| A piece falls off during assembly | The piece does not seat fully | [Open a ticket](/help/support) before you cut or glue. See [The train](/legacy/train#a-piece-will-not-stay-on) |
+| A piece falls off during assembly | The piece does not seat fully | [Open a ticket](/help/support#a-part-is-broken) before you cut or glue. See [A piece will not stay on](/legacy/train#a-piece-will-not-stay-on) |
 | Top clip stuck after the axle went in wrong | Assembly error | Lever it off with a thin screwdriver |
-| A wheel is missing or damaged | The wheels are not sold singly | [Open a ticket](/help/support) and say which size of wheel, large or small |
+| A wheel is missing or damaged | The wheels are not sold singly | [Open a ticket](/help/support#a-part-is-broken) and say which size of wheel, large or small |
 
-Details on [The train](/legacy/train#when-something-is-wrong).
+Details in [When something is wrong with the train](/legacy/train#when-something-is-wrong).
 
 ## Track and structure
 
@@ -74,7 +74,7 @@ Details on [The train](/legacy/train#when-something-is-wrong).
 | A support is too loose | Tolerances | Electrical tape on the male end |
 | The spine connectors pop off | Spine too stiff or too long | Untwist the spine, adjust its length section by section |
 | Two lengths of spine will not stay joined | The clips alone do not hold the tension | Glue a rod inside both ends: 1.75 mm filament, or a 2 mm copper rod |
-| Crossties loose on a rail that was on the lift or the brake run | The lift and brake crossties have widened the groove of the rail | [Open a ticket](/help/support) if it blocks your build |
+| Crossties loose on a rail that was on the lift or the brake run | The lift and brake crossties have widened the groove of the rail | [Open a ticket](/help/support#a-part-is-broken) if it blocks your build |
 | The whole layout slides on the table | Smooth table | Rubber drawer liner under the platforms |
 
 The moves are shown in [Laying and shaping the track](/legacy/track).

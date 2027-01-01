@@ -1,8 +1,8 @@
 ---
 title: Support et garantie
-description: Où demander de l'aide, comment activer votre garantie, que faire quand une pièce est cassée ou manquante, et comment joindre MicroCoaster.
+description: Où demander de l'aide, ce que couvre la garantie, comment l'activer, que faire quand une pièce est cassée ou manquante, et comment joindre MicroCoaster.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 ## Où aller
@@ -29,9 +29,20 @@ Posez votre question dans le forum qui correspond à votre sujet.
 
 Une bonne question indique le kit que vous avez, ce qui se passe et ce que vous avez déjà essayé, avec une photo ou une courte vidéo.
 
+## La garantie
+
+**Vous cassez une pièce ? Nous vous en renvoyons une, gratuitement.** Pendant un an, toute casse est couverte à 100 %, même si elle vient de vous. Il suffit d'[ouvrir un ticket](#une-piece-est-cassee).
+
+| Ce qui arrive | Durée | Ce que nous faisons |
+| --- | --- | --- |
+| Une pièce casse, quelle que soit la cause | 1 an | Nous renvoyons la pièce |
+| Une panne électrique ou électronique : moteur, carte, bloc du lift | 2 ans | Nous renvoyons ce qui est en panne |
+
+La garantie remplace les pièces, elle ne les rembourse pas. La Founders Edition a été vendue avec une garantie de 2 ans sur toutes ses pièces.
+
 ## Activer votre garantie
 
-Le 19 novembre 2025, l'équipe a annoncé une garantie officielle d'un an, activée par un code envoyé par e-mail. Pour les codes envoyés ce jour-là, la garantie a commencé ce jour-là. La Founders Edition a été vendue avec une garantie de 2 ans sur toutes les pièces.
+La garantie s'active avec un code envoyé par e-mail. Pour les codes envoyés le 19 novembre 2025, elle a commencé ce jour-là.
 
 1. Retrouvez le code d'activation reçu par e-mail.
 2. Ouvrez la [page d'activation](forum:activate) du forum et connectez-vous.
@@ -41,7 +52,7 @@ L'activation donne aussi le statut Premium à votre compte du forum.
 
 ## Une pièce est cassée
 
-La Satisfaction Guarantee de MicroCoaster couvre les pièces qui cassent ou cessent de fonctionner dans le cadre d'une utilisation normale. Ces pièces sont remplacées gratuitement. Une mauvaise manipulation peut l'annuler.
+Le remplacement est gratuit pendant la durée de [la garantie](#la-garantie).
 
 1. [Ouvrez un ticket de support](forum:tickets/new) sur le forum.
 2. Indiquez le kit et la pièce. Les noms sont sur la page [Pièces](/parts?edition=legacy&group=part).

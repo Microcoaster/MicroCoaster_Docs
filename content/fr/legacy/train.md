@@ -177,7 +177,7 @@ C'est un problème bien connu des coasters miniatures. Il a trois causes.
 
 ### Une pièce ne tient pas en place
 
-[Ouvrez un ticket](/help/support) avant de couper ou de coller quoi que ce soit. Sur le dossier qui porte la barre de maintien (lap bar tower), la solution peut être de retirer une tranche très fine, 0,2 mm, du plot avant situé sous ce dossier.
+[Ouvrez un ticket](/help/support#une-piece-est-cassee) avant de couper ou de coller quoi que ce soit. Sur le dossier qui porte la barre de maintien (lap bar tower), la solution peut être de retirer une tranche très fine, 0,2 mm, du plot avant situé sous ce dossier.
 
 ### Un wagon pend, avec un jeu à l'articulation
 
@@ -193,7 +193,7 @@ Faites levier avec un tournevis fin pour retirer le clip du dessus.
 
 ### Une roue manque ou est abîmée
 
-Les roues sont en acier inoxydable usiné CNC et la boutique ne les vend pas au détail. [Ouvrez un ticket](/help/support) en précisant la taille de la roue, grande ou petite.
+Les roues sont en acier inoxydable usiné CNC et la boutique ne les vend pas au détail. [Ouvrez un ticket](/help/support#une-piece-est-cassee) en précisant la taille de la roue, grande ou petite.
 
 D'autres cas sur la page [Dépannage](/help/troubleshooting).
 

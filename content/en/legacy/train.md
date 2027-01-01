@@ -177,7 +177,7 @@ This is a well known problem of model coasters. It has three causes.
 
 ### A piece will not stay on
 
-[Open a ticket](/help/support) before you cut or glue anything. On the backrest that holds the lap bar (lap bar tower), the fix can be to take a very thin slice, 0.2 mm, off the front stud underneath it.
+[Open a ticket](/help/support#a-part-is-broken) before you cut or glue anything. On the backrest that holds the lap bar (lap bar tower), the fix can be to take a very thin slice, 0.2 mm, off the front stud underneath it.
 
 ### A coach hangs loose, with a gap at the joint
 
@@ -193,7 +193,7 @@ Lever the top clip off with a thin screwdriver.
 
 ### A wheel is missing or damaged
 
-The wheels are CNC-machined stainless steel and the shop does not sell them singly. [Open a ticket](/help/support) and say which size of wheel, large or small.
+The wheels are CNC-machined stainless steel and the shop does not sell them singly. [Open a ticket](/help/support#a-part-is-broken) and say which size of wheel, large or small.
 
 More cases on the [Troubleshooting](/help/troubleshooting) page.
 

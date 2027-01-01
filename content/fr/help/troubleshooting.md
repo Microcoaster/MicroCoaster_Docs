@@ -51,7 +51,7 @@ Le train accroche, monte un peu, puis glisse et repart en arrière, et cela reco
 
 ::assembly fault-chain | Lift vu en transparence : le crochet, en noir, touche le taquet et monte un peu le train, puis glisse dessous, et le train redescend
 
-Les détails sont sur [Lift V1](/drive/lift-hill#problemes-courants).
+Les détails sont dans [Problèmes courants du Lift V1](/drive/lift-hill#problemes-courants).
 
 ## Le train lui-même
 
@@ -59,11 +59,11 @@ Les détails sont sur [Lift V1](/drive/lift-hill#problemes-courants).
 | --- | --- | --- |
 | Un wagon pend, jeu à l'articulation | Résidu de plastique sur le crochet | Ouvrez et nettoyez le crochet. Si besoin, une toute petite goutte de colle cyanoacrylate (super glue), bien sèche avant d'atteler |
 | La rotule est desserrée | Clip pas complètement fermé, ou pièce forcée au montage | Pincez un peu le connecteur de l'articulation |
-| Une pièce tombe pendant le montage | La pièce ne s'emboîte pas à fond | [Ouvrez un ticket](/help/support) avant de couper ou de coller. Voir [Le train](/legacy/train#une-piece-ne-tient-pas-en-place) |
+| Une pièce tombe pendant le montage | La pièce ne s'emboîte pas à fond | [Ouvrez un ticket](/help/support#une-piece-est-cassee) avant de couper ou de coller. Voir [Une pièce ne tient pas en place](/legacy/train#une-piece-ne-tient-pas-en-place) |
 | Clip supérieur coincé après un axe entré dans le mauvais sens | Erreur de montage | Faites levier avec un tournevis fin pour l'enlever |
-| Une roue manque ou est abîmée | Les roues ne sont pas vendues au détail | [Ouvrez un ticket](/help/support) en précisant la taille de la roue, grande ou petite |
+| Une roue manque ou est abîmée | Les roues ne sont pas vendues au détail | [Ouvrez un ticket](/help/support#une-piece-est-cassee) en précisant la taille de la roue, grande ou petite |
 
-Les détails sont sur [Le train](/legacy/train#en-cas-de-probleme).
+Les détails sont dans [En cas de problème avec le train](/legacy/train#en-cas-de-probleme).
 
 ## Voie et structure
 
@@ -74,7 +74,7 @@ Les détails sont sur [Le train](/legacy/train#en-cas-de-probleme).
 | Un support est trop lâche | Tolérances | Ruban isolant sur l'embout mâle |
 | Les connecteurs de spine sautent | Spine trop raide ou trop longue | Détordez la spine, ajustez sa longueur tronçon par tronçon |
 | Deux longueurs de spine ne restent pas assemblées | Les clips seuls ne tiennent pas la tension | Collez une tige dans les deux extrémités : du filament de 1,75 mm, ou une tige de cuivre de 2 mm |
-| Traverses lâches sur un rail qui était sur le lift ou la zone de freinage | Les traverses du lift et du frein ont élargi la rainure du rail | [Ouvrez un ticket](/help/support) si cela bloque votre montage |
+| Traverses lâches sur un rail qui était sur le lift ou la zone de freinage | Les traverses du lift et du frein ont élargi la rainure du rail | [Ouvrez un ticket](/help/support#une-piece-est-cassee) si cela bloque votre montage |
 | Tout le circuit glisse sur la table | Table lisse | Tapis de tiroir en caoutchouc sous les plateformes |
 
 Les gestes sont montrés dans [Poser et former la voie](/legacy/track).

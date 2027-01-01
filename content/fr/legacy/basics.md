@@ -57,7 +57,7 @@ La traverse, la pièce [Track-A](part:legacy-track-a), relie la spine aux deux r
 
 L'ordre de pose est le suivant : la spine d'abord, puis les traverses, puis les rails.
 
-Ce sont les chapitres 8, 10 et 12 du [manuel du Legacy Kit](/legacy/manual#8-raccorder-la-spine-de-la-voie), et les chapitres 4, 5 et 6 du [manuel du Starter Kit](/legacy/starter-manual#4-poser-la-spine) et du [manuel du Starter Kit Lite](/legacy/lite-manual#4-poser-la-spine).
+Ce sont les chapitres 8, 10 et 12 du [manuel du Legacy Kit](/legacy/manual), et les chapitres 4, 5 et 6 du [manuel du Starter Kit](/legacy/starter-manual) et du [manuel du Starter Kit Lite](/legacy/lite-manual).
 
 ### Feet-A sur Platform-A
 
@@ -75,7 +75,7 @@ Un Fundament se pose aussi directement sur une plateforme.
 
 **Un joint est trop serré.** Les joints serrent fort, et c'est voulu : les rails mettent toute la structure sous tension. Ils s'assouplissent à l'usage. Servez-vous de l'outil métallique du kit comme d'un levier et tournez le support pour le mettre en place. Un léger coup de papier de verre fonctionne aussi.
 
-**Un joint est trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle. Si un raccord ne tient vraiment pas, [ouvrez un ticket](/help/support).
+**Un joint est trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle. Si un raccord ne tient vraiment pas, [ouvrez un ticket](/help/support#une-piece-est-cassee).
 
 ::assembly joint-tape | Le support a du jeu : un tour de ruban isolant sur l'embout mâle, et il tient
 

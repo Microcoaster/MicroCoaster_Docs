@@ -57,7 +57,7 @@ The crosstie, the part [Track-A](part:legacy-track-a), joins the spine to the tw
 
 The order of work is: the spine first, then the crossties, then the rails.
 
-These are chapters 8, 10 and 12 of the [Legacy Kit manual](/legacy/manual#8-track-spine-connection), and chapters 4, 5 and 6 of the [Starter Kit manual](/legacy/starter-manual#4-track-spine-installation) and of the [Starter Kit Lite manual](/legacy/lite-manual#4-track-spine-installation).
+These are chapters 8, 10 and 12 of the [Legacy Kit manual](/legacy/manual), and chapters 4, 5 and 6 of the [Starter Kit manual](/legacy/starter-manual) and of the [Starter Kit Lite manual](/legacy/lite-manual).
 
 ### Feet-A to Platform-A
 
@@ -75,7 +75,7 @@ A Fundament also goes straight onto a platform.
 
 **A joint is too tight.** The joints grip hard on purpose: the rails put the whole structure under tension. They ease with use. Use the metal tool from the kit as a lever and twist the support into place. A light pass of sandpaper also works.
 
-**A joint is too loose.** Wrap a small piece of electrical tape around the male end. If a connector really does not hold, [open a ticket](/help/support).
+**A joint is too loose.** Wrap a small piece of electrical tape around the male end. If a connector really does not hold, [open a ticket](/help/support#a-part-is-broken).
 
 ::assembly joint-tape | The support has some play: one turn of electrical tape around the male end, and it holds
 

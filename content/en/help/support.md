@@ -1,8 +1,8 @@
 ---
 title: Support and warranty
-description: Where to ask for help, how to activate your warranty, what to do when a part is broken or missing, and how to reach MicroCoaster.
+description: Where to ask for help, what the warranty covers, how to activate it, what to do when a part is broken or missing, and how to reach MicroCoaster.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 ## Which way to go
@@ -29,9 +29,20 @@ Ask in the forum that matches your subject.
 
 A good question says which kit you own, what happens and what you have already tried, with a photo or a short video.
 
+## The warranty
+
+**You break a part? We send you a new one, free of charge.** For one year, any breakage is covered 100%, even if you caused it. Just [open a ticket](#a-part-is-broken).
+
+| What happens | How long | What we do |
+| --- | --- | --- |
+| A part breaks, whatever the cause | 1 year | We send you the part again |
+| An electrical or electronic fault: motor, board, lift unit | 2 years | We send you what has failed |
+
+The warranty replaces parts, it does not refund them. The Founders Edition was sold with a 2-year guarantee on all its parts.
+
 ## Activate your warranty
 
-On 19 November 2025 the team announced an official warranty of one year, activated with a code sent by email. For the codes sent that day, the warranty started that day. The Founders Edition was sold with a guarantee of 2 years on all parts.
+The warranty is activated with a code sent by email. For the codes sent on 19 November 2025, it started that day.
 
 1. Find the activation code you received by email.
 2. Open the [activation page](forum:activate) of the forum and sign in.
@@ -41,7 +52,7 @@ Activation also gives your forum account the Premium status.
 
 ## A part is broken
 
-MicroCoaster's Satisfaction Guarantee covers parts that break or stop working under normal use. Those parts are replaced free of charge. Improper handling may void it.
+The replacement is free for as long as [the warranty](#the-warranty) runs.
 
 1. [Open a support ticket](forum:tickets/new) on the forum.
 2. Name the kit and the part. The names are on the [Parts](/parts?edition=legacy&group=part) page.
