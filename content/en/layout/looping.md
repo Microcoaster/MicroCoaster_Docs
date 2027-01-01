@@ -5,7 +5,7 @@ forum: circuits
 updated: 2027-01-01
 ---
 
-A full vertical turn, shaped like a teardrop. The train goes over the top upside down, then comes out next to its entry. This size needs more drop than a kit lift gives. Three layouts show a smaller one, within reach of a kit: [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions) and [The eye of the needle](/layout/needle).
+A full vertical turn, shaped like a teardrop. The train goes over the top upside down, then comes out next to its entry. This size needs more drop than a kit lift gives. Four layouts show a smaller one: [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions), [The eye of the needle](/layout/needle) and [Eight inversions](/layout/eight-inversions).
 
 ::assembly fig-looping | The train climbs one side, goes over the top upside down and comes out next to its entry
 

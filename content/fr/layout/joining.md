@@ -27,6 +27,10 @@ Une figure qui fait demi-tour change la suite du tracé : la voie repart à côt
 
 ### Raccorder deux longueurs de spine
 
+Mesurez la longueur qui manque, puis coupez un morceau de spine à cette cote.
+
+::assembly measure-cut | Le bout de la spine s'aligne sur le crochet du mètre, et le cutter coupe en face de la cote, ici 20 cm
+
 Glissez une tige souple dans le creux des deux extrémités et collez-la. Un morceau de filament d'imprimante de 1,75 mm fonctionne. Une tige de cuivre de 2 mm est très stable.
 
 ::assembly spine-join | Une goutte sur la tige, de chaque côté, et les deux bouts de spine se rejoignent. La spine est montrée transparente

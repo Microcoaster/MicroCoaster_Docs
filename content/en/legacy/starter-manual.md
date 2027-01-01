@@ -241,7 +241,7 @@ Start at the middle of the Track-Bridge and come back to it. Press each rail int
 
 ::scene starter 28 sans | The two rails fitted on the whole layout
 
-Back at the middle of the Track-Bridge, cut both rails with a blade: the move is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation). More useful moves are in [The rails](/legacy/track#the-rails).
+Back at the middle of the Track-Bridge, cut both rails with a utility knife: the move is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation). More useful moves are in [The rails](/legacy/track#the-rails).
 
 ::scene starter 29 sans | The rails on the Track-Bridge, close up
 

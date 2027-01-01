@@ -1,4 +1,4 @@
-/* Les vues d'ensemble des huit circuits (directive ::circuits, page layout/circuits) :
+/* Les vues d'ensemble des circuits (directive ::circuits, page layout/circuits) :
      view-lite, view-starter, view-legacy, view-plus   les circuits des manuels
      view-under, view-compact, view-classic, view-four             ceux que propose la documentation
    Une image fixe par circuit, toutes prises du même angle, d'assez haut pour lire le tracé. Écrites dans assets/img/circuits par plans.py. */
@@ -68,4 +68,5 @@ export const PLAN = {
   'view-compact': proposed('compact'),
   'view-classic': proposed('classic'),
   'view-four': proposed('four'),
+  'view-eight': proposed('eight'),
 };

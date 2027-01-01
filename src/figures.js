@@ -20,11 +20,23 @@ const PARTS = [
   ['joint-a', { part: 'legacy-joint-a' }],
   ['joint-b', { part: 'legacy-joint-b' }],
   ['joint-c', { part: 'legacy-joint-c' }],
+  ['joint-d', { part: 'legacy-joint-d' }],
   ['joint-f', { part: 'legacy-joint-e' }],
   ['bolts', { part: 'legacy-bolt-nut' }],
   ['hub-b', { part: 'legacy-track-b' }],
   ['hub-c', { part: 'legacy-track-c' }],
   ['tie-mount', { part: 'legacy-spine-clip' }],
+  ['lift-straight', { part: 'legacy-lift-segment-b', label: 'Lift-Segment-B' }],
+];
+// Et celles qu'une vue du montage montre en plus : le haut du lift, les passerelles et le frein.
+const MORE = [
+  ['lift-top', { part: 'legacy-lift-segment-c', label: 'Lift-Segment-C' }],
+  ['lift-end', { part: 'legacy-lift-top' }],
+  ['brake-run', { part: 'legacy-brake-run-segment' }],
+  ['catwalk-bracket', { part: 'legacy-catwalk-bracket' }],
+  ['links', { part: 'legacy-catwalk-link' }],
+  ['screw-m2x4', { part: 'legacy-m2-screws', label: 'M2x4' }],
+  ['screw-m2x5', { part: 'legacy-m2-screws', label: 'M2x5' }],
 ];
 
 let cache = null, stamp = 0;
@@ -42,7 +54,7 @@ function extra(id, cat) {
   if (s.kit === 'plus') for (const x of ['legacy-length-expansion', 'legacy-height-expansion']) add(cat.byId.get(x).includes.filter((l) => l.part && l.qty));
   have['legacy-bolt-nut'] = ((have['legacy-joint-a'] || 0) + (have['legacy-joint-b'] || 0)) / 2;
   const list = PARTS.map(([model, line]) => ({ qty: Math.ceil((model === 'bolts' ? s.bolts : s.parts[model] || 0) - (have[key(line)] || 0)), ...line }));
-  const crossties = Math.round(s.L / KIT_TIE) - s.parts['tie-mount'] - have['legacy-track-a'];
+  const crossties = Math.round((s.L - (s.parts['brake-run'] ? 203 : 0)) / KIT_TIE) - s.parts['tie-mount'] - have['legacy-track-a'];
   return [...list, { qty: crossties, part: 'legacy-track-a' }].filter((l) => l.qty > 0);
 }
 
@@ -176,7 +188,7 @@ const GUIDE = {
     crossties: (n) => `Clipsez les ${n} Track-A entre les clips, à écart régulier : un peu moins de 9 mm de l'une à l'autre.`,
     rails: (cm) => `Coupez-en deux à ${cm} cm. Pressez le premier dans les traverses d'un bout à l'autre, puis le second.`,
     last: (n) => `Inclinez les têtes pour que la voie ne force nulle part, puis serrez les ${n} boulons à la clé Allen. Poussez le train à la main sur toute la figure.`,
-    tools: [['tool-allen', 'Clé Allen'], ['tool-blade', 'Lame'], ['tool-tape', 'Mètre ruban']],
+    tools: [['tool-allen', 'Clé Allen'], ['tool-blade', 'Cutter'], ['tool-tape', 'Mètre ruban']],
     head: 'Posé sur',
     brief: { H: 'Hauteur', L: 'Longueur de voie', box: 'Place au sol', ends: 'Hauteur de la voie', bolts: 'Boulons à serrer', need: 'Descente à prévoir avant', turns: 'Inversions', exit: 'Sortie', track: 'Système de voie' },
     needs: { launch: "Un launch : un lift n'y suffit pas", self: 'Aucune : elle est la descente', flat: "Aucune : elle ne monte pas", high: 'Aucune : elle part de haut' }, exits: { same: 'Dans le même sens', half: 'Demi-tour', back: 'Par où le train est venu' },
@@ -222,7 +234,7 @@ const GUIDE = {
     crossties: (n) => `Clip on the ${n} Track-A between the clips, evenly spaced: a little under 9 mm from one to the next.`,
     rails: (cm) => `Cut two to ${cm} cm. Press the first one into the crossties from end to end, then the second.`,
     last: (n) => `Tilt the heads so that the track is not forced anywhere, then tighten the ${n} bolts with the Allen key. Push the train by hand over the whole element.`,
-    tools: [['tool-allen', 'Allen key'], ['tool-blade', 'Blade'], ['tool-tape', 'Tape measure']],
+    tools: [['tool-allen', 'Allen key'], ['tool-blade', 'Utility knife'], ['tool-tape', 'Tape measure']],
     head: 'Stands on',
     brief: { H: 'Height', L: 'Track length', box: 'Floor space', ends: 'Track height', bolts: 'Bolts to tighten', need: 'Drop needed before it', turns: 'Inversions', exit: 'Exit', track: 'Track system' },
     needs: { launch: 'A launch: a lift is not enough', self: 'None: it is the drop', flat: 'None: it does not climb', high: 'None: it starts high up' }, exits: { same: 'Same way', half: 'Half-turn', back: 'The way the train came in' },
@@ -320,13 +332,14 @@ function placed(scene, n) {
   const count = {};
   for (const l of scene.steps.flatMap((s) => s.parts)) if (l.plate === n) count[l.model] = (count[l.model] || 0) + 1;
   count.bolts = Math.ceil(((count['joint-a'] || 0) + (count['joint-b'] || 0)) / 2);
-  return PARTS.filter(([model]) => count[model]).map(([model, line]) => ({ qty: count[model], ...line }));
+  count.links = (count['catwalk-link'] || 0) + (count['catwalk-link-top'] || 0);
+  return [...PARTS, ...MORE].filter(([model]) => count[model]).map(([model, line]) => ({ qty: count[model], ...line }));
 }
 
 /** { base: { text, views: [{ n, title, alt, parts }] }, supports: { text, views: [{ n, title, alt, lines, parts }] } } */
 function build(id, lang) {
   const s = load()[id], w = WORDS[lang] || WORDS.en, b = BUILD[lang] || BUILD.en, scene = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'scenes', `${id}.json`), 'utf8'));
-  const types = s.lines.map(([, t]) => t.length), N = types.reduce((a, n) => a + n, 0), lite = s.kit === 'lite', kinds = s.lines.map(([kind]) => kind), from = N - types[types.length - 1] + 1, last = kinds[kinds.length - 1];
+  const types = s.lines.map(([, t]) => t.length), N = types.reduce((a, n) => a + n, 0), lite = s.kit === 'lite', F = 3 + (scene.lead || 0), kinds = s.lines.map(([kind]) => kind), from = N - types[types.length - 1] + 1, last = kinds[kinds.length - 1];
   const all = s.lines.map(([, t]) => t).join(''), cm = (mm) => `${Math.round(mm / 10)} cm`;
   const text = lite ? [b.lite(N)] : [b.base(N), ...(last === 'loop' ? [b.loop] : b[last] ? [b[last](from, N)] : [])];
   const where = ([rank, hole]) => b.on(lite ? N - rank : rank + 1, all[rank] === 'c' ? (lite ? 3 - hole : hole + 1) : 0);
@@ -337,8 +350,10 @@ function build(id, lang) {
     return `**${i + 1}.** ${w.kind[p.kind]}${lang === 'fr' ? body : body.replace(/ : /g, ': ')}. ${feet[0].toUpperCase()}${feet.slice(1)}.${braces.length ? ` ${((t) => t[0].toUpperCase() + t.slice(1))(w.brace(braces.length))}${sep}${braces.join(lang === 'fr' ? ' et ' : ' and ')}.` : ''} ${b.high(cm(p.y))}`;
   };
   return {
-    base: { text, views: scene.lays.map(([x, y], k) => ({ n: 3 + k, title: scene.lays.length > 1 ? b.range(x, y) : '', alt: b.alt(x, y), parts: placed(scene, 3 + k) })) },
-    supports: { text: b.supports, views: scene.views.map(([x, y], k) => ({ n: 3 + scene.lays.length + k, title: b.group(x, y), alt: b.view(x, y), lines: s.supports.slice(x - 1, y).map((p, i) => line(p, x - 1 + i)), parts: placed(scene, 3 + scene.lays.length + k) })) },
+    view: (n) => placed(scene, n),
+    last: scene.plates[scene.plates.length - 1].n,
+    base: { text, views: scene.lays.map(([x, y], k) => ({ n: F + k, title: scene.lays.length > 1 ? b.range(x, y) : '', alt: b.alt(x, y), parts: placed(scene, F + k) })) },
+    supports: { text: b.supports, views: scene.views.map(([x, y], k) => ({ n: F + scene.lays.length + k, title: b.group(x, y), alt: b.view(x, y), lines: s.supports.slice(x - 1, y).map((p, i) => line(p, x - 1 + i)), parts: placed(scene, F + scene.lays.length + k) })) },
   };
 }
 

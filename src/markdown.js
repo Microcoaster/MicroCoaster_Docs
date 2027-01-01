@@ -292,7 +292,7 @@ function sceneTools(labels, run, build) {
 /** Arrête une boucle animée, puis la relance (docs.js). Sans script, ou avec moins d'animations : rien. */
 function loopButton(labels) {
   const fr = labels.lang === 'fr';
-  return `<button type="button" class="loop-btn" data-loop hidden aria-label="${fr ? "Arrêter l'animation" : 'Stop the animation'}" data-other="${fr ? "Relancer l'animation" : 'Restart the animation'}">${icon('pause', 'loop-on')}${icon('play', 'loop-off')}</button>`;
+  return `<button type="button" class="loop-btn" data-loop hidden aria-label="${fr ? "Mettre l'animation en pause" : 'Pause the animation'}" data-other="${fr ? "Reprendre l'animation" : 'Resume the animation'}">${icon('pause', 'loop-on')}${icon('play', 'loop-off')}</button>`;
 }
 function sceneBar(labels) {
   const fr = labels.lang === 'fr';
@@ -416,10 +416,8 @@ function directive(name, args, labels) {
   }
   // `::soon` : les modules à venir. Leurs pages sont réservées à l'équipe : pour le public, content.js retire le lien et laisse le nom.
   if (name === 'soon') {
-    const fr = labels.lang === 'fr';
-    const full = fr ? 'Fonctionnement et montage' : 'How it works and how to build it';
-    const shut = fr ? 'Verrouillé' : 'Locked';
-    const cards = SOON.map((m) => `<li id="${m.id}"><div><b>${esc(pair(labels, m.name))}</b><p>${esc(pair(labels, m.text))}</p></div><span class="soon-lock">${icon('lock')}<span>${m.page ? `<a href="${labels.prefix}/${m.page}">${full}</a>` : full}<small>${shut}</small></span></span></li>`);
+    const shut = labels.lang === 'fr' ? 'Verrouillé' : 'Locked';
+    const cards = SOON.map((m) => { const title = esc(pair(labels, m.name)); return `<li id="${m.id}"><b>${m.page ? `<a href="${labels.prefix}/${m.page}">${title}</a>` : title}</b><p>${esc(pair(labels, m.text))}</p><span class="soon-lock" title="${shut}">${icon('lock')}<span class="sr-only">${shut}</span></span></li>`; });
     return `<ul class="soon">${cards.join('')}</ul>`;
   }
   // `::names` : la même pièce sous ses trois noms (boutique Legacy, Founders, sources du manuel).
@@ -643,6 +641,8 @@ function directive(name, args, labels) {
     // `::build compact base` et `::build compact supports` : le montage d'un circuit, vue par vue (src/figures.js, build).
     const [id, part] = args.trim().split(/\s+/), made = figures.build(id, labels.lang);
     const say = (x) => esc(typo(labels.lang, x)), rich = (x) => say(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'), view = (n, alt) => directive(`scene`, `${id} ${n} sans | ${alt}`, labels);
+    // `::build eight 3 | texte` : une seule vue et ses pièces ; `frein` : la dernière, celle du segment de freinage.
+    if (/^(\d+|frein)/.test(part)) { const n = part === 'frein' ? made.last : Number(part); return `${view(n, args.split('|')[1].trim())}${partList(labels, made.view(n))}`; }
     if (part === 'base') return `<p>${made.base.text.map(say).join(' ')}</p>${made.base.views.map((v) => `${v.title ? `<h4>${say(v.title)}</h4>` : ''}${view(v.n, v.alt)}${partList(labels, v.parts)}`).join('')}`;
     return `<p>${say(made.supports.text)}</p>${made.supports.views.map((v) => `<h4>${say(v.title)}</h4>${view(v.n, v.alt)}<ul>${v.lines.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>${partList(labels, v.parts)}`).join('')}`;
   }
@@ -708,9 +708,10 @@ function directive(name, args, labels) {
     const dir = path.join(__dirname, '..', 'assets', 'img', 'assembly');
     if (!/^[a-z0-9-]+$/.test(id) || !fs.existsSync(path.join(dir, `${id}.webp`)) || !fs.existsSync(path.join(dir, `${id}-840.webp`))) return '';
     const base = `/img/assembly/${id}`;
-    const solid = fs.existsSync(path.join(__dirname, '..', 'data', 'scenes', `${id}.json`)); // une vue 3D existe : le bouton, et la scène à la place de l'image
+    const undo = id === 'take-apart', model = undo ? 'compact' : id; // le démontage : la scène du circuit, rejouée à l'envers
+    const solid = fs.existsSync(path.join(__dirname, '..', 'data', 'scenes', `${model}.json`)); // une vue 3D existe : le bouton, et la scène à la place de l'image
     return (
-      `<figure class="figure assembly${solid ? ` scene" data-scene="${id}" data-plate="1" data-src="/scenes/${id}.json" data-run="click"><div class="scene-stage">` : '">'}<picture>` +
+      `<figure class="figure assembly${solid ? ` scene" data-scene="${id}" data-plate="1" data-src="/scenes/${model}.json" data-run="click"${undo ? ' data-undo' : ''}><div class="scene-stage">` : '">'}<picture>` +
       `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 600px) 100vw, 512px">` +
       `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>${loopButton(labels)}${solid ? `${sceneTools(labels, true, true)}</div>${sceneBar(labels)}` : ''}` +
       `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`

@@ -3,11 +3,9 @@
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { GLTFLoader } from '/vendor/three/addons/GLTFLoader.js';
+import { add, mat, steel, dark, black, cutter, tape } from './tools.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-const mat = (color, roughness = 0.5, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-const steel = mat(0xb9bdc4, 0.3, 0.55), dark = mat(0x22242a, 0.5), black = mat(0x17181b, 0.55, 0.05), amber = mat(0xe08a2e, 0.5), pale = mat(0xe6e8ec, 0.5);
-
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -17,11 +15,6 @@ const parts = await new Promise((ok, no) => new GLTFLoader().load('/models/legac
   gltf.scene.traverse((o) => { if (o.isMesh) { let n = o; while (n && !(n.userData && n.userData.name) && n.parent && n.parent !== gltf.scene) n = n.parent; const name = (n.userData && n.userData.name) || n.name; if (!by[name]) { const g = o.geometry.clone(); o.updateWorldMatrix(true, false); g.applyMatrix4(o.matrixWorld).scale(1000, 1000, 1000); by[name] = g; } } });
   return by;
 });
-
-const add = (group, geometry, material, at, turn) => { const m = new THREE.Mesh(geometry, material); if (at) m.position.copy(at); if (turn) m.rotation.set(...turn); m.castShadow = m.receiveShadow = true; group.add(m); return m; };
-/** Un profil extrudé à arêtes adoucies, centré dans son épaisseur. */
-const plate = (shape, depth, soft = 0.3) => new THREE.ExtrudeGeometry(shape, { depth: depth - 2 * soft, bevelThickness: soft, bevelSize: soft, bevelSegments: 4, curveSegments: 32 }).translate(0, 0, soft - depth / 2);
-const round = (w, h, r) => { const s = new THREE.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y).lineTo(x - r, -y).absarc(x - r, -y + r, r, -Math.PI / 2, 0).lineTo(x, y - r).absarc(x - r, y - r, r, 0, Math.PI / 2).lineTo(-x + r, y).absarc(-x + r, y - r, r, Math.PI / 2, Math.PI).lineTo(-x, -y + r).absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s; };
 
 /** Une clé Allen : un six-pans plié à angle droit, chanfreiné aux deux bouts. Le pli à l'origine du grand bras, qui part vers +x. */
 function allen(af = 4.6, long = 56, short = 24, bend = 7) {
@@ -38,43 +31,6 @@ function allen(af = 4.6, long = 56, short = 24, bend = 7) {
   g.computeVertexNormals();
   const m = steel.clone(); m.side = THREE.DoubleSide;
   return new THREE.Mesh(g, m);
-}
-
-/** Un cutter à lame sécable, couché à plat, la pointe vers +x. */
-function cutter() {
-  const g = new THREE.Group(), body = round(78, 15, 5.5);
-  add(g, plate(body, 7, 1.6), dark, V(-20, 0, 0));
-  add(g, plate(round(52, 6.4, 3.2), 1, 0.2), black, V(-12, 0, 3.4));
-  add(g, plate(round(12, 7.4, 2), 3.6, 0.8), amber, V(6, 0, 4.4));
-  for (let i = -2; i <= 2; i++) add(g, new THREE.BoxGeometry(0.7, 6, 1), black, V(6 + i * 1.9, 0, 6));
-  const blade = new THREE.Shape([V(0, -4.5), V(34, -4.5), V(40.5, 4.5), V(0, 4.5)].map((p) => new THREE.Vector2(p.x, p.y)));
-  add(g, plate(blade, 0.7, 0.12), steel, V(17, 0, 0.6));
-  add(g, new THREE.BoxGeometry(0.1, 0.1, 0.1), steel);
-  for (const x of [25, 32.5, 40]) { const m = add(g, new THREE.BoxGeometry(0.22, 10.6, 0.1), mat(0x6f747d, 0.6), V(x + 3, 0, 0.99)); m.rotation.z = -Math.atan2(6.5, 9); }
-  return g;
-}
-
-/** Un mètre ruban debout : un boîtier, son rond, et le ruban gradué qui sort vers +x. */
-function tape() {
-  const g = new THREE.Group(), D = 30, s = new THREE.Shape();
-  s.moveTo(-28, -28).lineTo(30, -28).lineTo(30, 2).absarc(0, 0, 30, 0.07, Math.PI * 0.86, false).lineTo(-32, -20).quadraticCurveTo(-32, -28, -28, -28);
-  add(g, plate(s, D, 3.5), dark);
-  add(g, new THREE.CylinderGeometry(21, 21, D + 1.4, 72), amber, V(0, 0, 0), [Math.PI / 2, 0, 0]);
-  add(g, new THREE.CylinderGeometry(15.5, 15.5, D + 2.2, 72), dark, V(0, 0, 0), [Math.PI / 2, 0, 0]);
-  const c = document.createElement('canvas'), x = c.getContext('2d'), L = 62;
-  c.width = 1860; c.height = 540;
-  x.fillStyle = '#f2c230'; x.fillRect(0, 0, c.width, c.height);
-  x.fillStyle = '#1b1c20'; x.textAlign = 'center'; x.font = '700 190px "Instrument Sans", Arial, sans-serif';
-  const px = c.width / L;
-  for (let i = 0; i < L; i++) { const h = i % 10 === 0 ? 230 : i % 5 === 0 ? 165 : 105; x.fillRect(c.width - i * px - 4, 0, 7, h); x.fillRect(c.width - i * px - 4, c.height - h * 0.45, 7, h * 0.45); }
-  for (let i = 1; i < 6; i++) x.fillText(String(i), c.width - i * 10 * px, 395);
-  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16;
-  const ribbon = new THREE.PlaneGeometry(L, 18, 1, 12); // creux, comme un vrai ruban
-  const p = ribbon.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, (p.getY(i) / 9) ** 2 * 2.2); ribbon.computeVertexNormals();
-  const yellow = new THREE.MeshStandardMaterial({ map, roughness: 0.5, side: THREE.DoubleSide });
-  add(g, ribbon, yellow, V(30 + L / 2 - 3, -25, 0), [-Math.PI / 2, 0, 0]);
-  add(g, new THREE.BoxGeometry(1.2, 9, 20), steel, V(30 + L - 3, -27, 0));
-  return g;
 }
 
 const lie = (m, y = 0) => { const b = new THREE.Box3().setFromObject(m); m.position.y += y - b.min.y; return m; };

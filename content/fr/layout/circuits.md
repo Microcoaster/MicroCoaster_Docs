@@ -1,7 +1,7 @@
 ---
 title: Les circuits à construire
 nav: Circuits à construire
-description: Les circuits de la Legacy Series. Ceux des quatre kits, avec leur manuel, et huit autres à construire avec les mêmes pièces.
+description: Les circuits de la Legacy Series. Ceux des quatre kits, avec leur manuel, et neuf autres à construire avec les mêmes pièces.
 forum: circuits
 updated: 2027-01-01
 ---
@@ -21,7 +21,7 @@ Commencez par celui de votre kit. Ses pièces sont toutes dans la boîte.
 
 ## D'autres circuits à essayer
 
-Votre premier circuit roule ? Démontez-le et reprenez son lift pour l'un de ceux-ci. Ce sont des propositions, dessinées et contrôlées en 3D, mais pas encore montées en vrai. « Sous le lift » se monte avec les seules pièces du Legacy Kit. Les autres en demandent quelques-unes en plus : chaque page dit lesquelles.
+Votre premier circuit roule ? Démontez-le et reprenez son lift pour l'un de ceux-ci. Ce sont des propositions, dessinées et contrôlées en 3D, mais pas encore montées en vrai. « Sous le lift » se monte avec les seules pièces du Legacy Kit. Les autres en demandent quelques-unes en plus, et beaucoup pour le dernier : chaque page dit lesquelles.
 
 ::circuit triangle | layout/triangle | Le triangle | 51 × 44 cm, 1,3 m de voie, 1 inversion | Avec le lift du Starter Kit Lite. Trois côtés, et une vrille sur le deuxième.
 ::circuit under | layout/under-lift | Sous le lift | 107 × 34 cm, 2,4 m de voie, aucune inversion | Avec le Legacy Kit, sans pièce en plus. Un virage en hauteur, une bosse, et la voie traverse sous le lift.
@@ -31,19 +31,20 @@ Votre premier circuit roule ? Démontez-le et reprenez son lift pour l'un de ceu
 ::circuit corner | layout/corner | L'équerre | 119 × 76 cm, 3,5 m de voie, 2 inversions | Avec le lift du Legacy Kit. En L, pour un angle. Un corkscrew d'un côté, une vrille de l'autre.
 ::circuit needle | layout/needle | Le chas de l'aiguille | 161 × 49 cm, 4,3 m de voie, 2 inversions | Avec le lift du Legacy Plus. Looping, et la voie repasse au travers.
 ::circuit four | layout/four-inversions | Quatre inversions | 192 × 50 cm, 5 m de voie, 4 inversions | Avec le lift du Legacy Plus. Un looping, un zero-g roll et deux corkscrews.
+::circuit eight | layout/eight-inversions | Huit inversions | 184 × 64 cm, 8,7 m de voie, 8 inversions | Avec un lift de 83 cm. Loopings, dive loop, zero-g roll, cobra roll et corkscrews, puis un frein.
 
 La longueur de voie ne compte pas celle du lift.
 
 ## De la boîte au premier tour
 
-L'ordre est le même pour ces huit circuits. La page de chacun donne ce qui lui est propre : les étapes du manuel à garder, la place des supports, la longueur à couper et le frein.
+L'ordre est le même pour ces neuf circuits. La page de chacun donne ce qui lui est propre : les étapes du manuel à garder, la place des supports, la longueur à couper et le frein.
 
 1. **Le lift.** Montez-le avec le manuel de votre kit. S'il est déjà monté, démontez seulement le reste : il [garde sa chaîne](/legacy/take-apart#garder-le-lift).
 2. **La base, les supports et les têtes.** Suivez [Monter une figure](/layout/elements#monter-une-figure), avec les images numérotées de la page du circuit : d'abord sa base, puis ses supports.
 3. **La spine.** Elle commence [dans le haut du lift](/legacy/manual#8-raccorder-la-spine-de-la-voie), passe de tête en tête et finit [dans la bague du bloc](/legacy/manual#9-ajuster-la-spine).
 4. **Les traverses.** Clipsez-les sur la spine, puis posez le Track-Bridge [sur la tête la plus proche du bloc](/legacy/manual#10-monter-la-voie).
 5. **Les rails.** Ils partent du Track-Bridge et y reviennent : voir [Installer les rails](/legacy/manual#12-installer-les-rails).
-6. **La chaîne.** Si elle n'est pas déjà dans le lift, [posez-la](/legacy/chain#poser-la-chaine). Le lift est celui de votre kit, avec le même [nombre de maillons](/legacy/chain#combien-de-maillons). Pour le Legacy Plus, voir [son étape 7](/legacy/plus-layout#7-la-chaine).
+6. **La chaîne.** Si elle n'est pas déjà dans le lift, [posez-la](/legacy/chain#poser-la-chaine). Le lift est celui de votre kit, avec le même [nombre de maillons](/legacy/chain#combien-de-maillons). Pour le Legacy Plus, voir [son étape 7](/legacy/plus-layout#7-la-chaine). Seul [Huit inversions](/layout/eight-inversions) a un lift plus haut, et une chaîne plus longue.
 7. **Le premier tour.** [Mettez le train sur la voie](/legacy/first-run) et faites-lui faire un tour à la main. S'il accroche ou ralentit, voir [Un tour à la main](/legacy/first-run#un-tour-a-la-main).
 
 ### La voie
@@ -59,7 +60,7 @@ Un lot plus court que la coupe indiquée prolonge votre voie. Les rails se rejoi
 
 ### Le frein
 
-[Le segment de freinage](/drive/brake-run) prend 16 cm de ligne droite, et se place après la dernière figure. [Le chas de l'aiguille](/layout/needle) a cette place. Sur les autres circuits, le train rentre directement dans le lift, comme sur le Starter Kit : laissez le segment et sa passerelle de côté.
+[Le segment de freinage](/drive/brake-run) prend 16 cm de ligne droite, et se place après la dernière figure. [Le chas de l'aiguille](/layout/needle) et [Huit inversions](/layout/eight-inversions) ont cette place. Sur les autres circuits, le train rentre directement dans le lift, comme sur le Starter Kit : laissez le segment et sa passerelle de côté.
 
 ## Dessiner le vôtre
 

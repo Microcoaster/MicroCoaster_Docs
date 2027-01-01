@@ -14,14 +14,19 @@ import { branch, elbow, FLOOR, guide, chain, lay } from './ground.js';
 import { stand } from './stand.js';
 import { steps } from './steps.js';
 import { drive, ride } from './ride-scene.js';
+import { eight } from './eight-path.mjs';
+import { tall, trestles, turn, catwalk, brake, LEGS, FEET, ARMS } from './eight-lift.js';
 import { classic } from './circuit-paths.mjs';
 import { LAYOUTS } from './layout-paths.mjs';
 
-const END = 150; // le bloc du lift porte la fin de la voie
+const BRAKE = 203, END = 150; // le bloc du lift porte la fin de la voie
 const at = (l) => l.at || [1e9, 0, 0], flat = (l) => /^platform/.test(l.model), mounts = (step) => step.parts.filter((l) => l.model === 'tie-mount');
 
 /* La ligne au sol sous une figure qui se retourne : le tracé vu de dessus, arrondi sur `reach` millimètres de part et d'autre. */
 const under = (read, from, to, reach) => Array.from({ length: Math.floor((to - from) / 20) + 1 }, (_, i) => { const p = V(), N = 20; for (let k = 0; k <= N; k++) p.add(read(from + i * 20 + (k / N - 0.5) * 2 * reach).P); return p.divideScalar(N + 1).setY(0); });
+
+/** La voie lue à rebours, de `a` à `b` < `a`, pour une ligne au sol qui la suit dans l'autre sens. */
+const back = (read, a, b) => Array.from({ length: Math.floor((a - b) / 4) + 1 }, (_, i) => Object.assign(elbow(read(a - i * 4)), { low: true }));
 
 /* Ce qui change d'un circuit à l'autre : le kit dont vient le lift, les pièces gardées autour de lui, les têtes gardées dans la descente, la
    première abscisse à porter, l'écart entre deux supports, la ligne au sol, et les tubes et les Fundament déjà là. */
@@ -72,6 +77,16 @@ export const PLANS = {
     ring: (L, m, read) => { const over = PLANS.needle.pierce(m, read), p = read(over).P.x, z = read(m.exit + 40).P.z; return [[V(861), V(p - 110, 0, 0), V(p - 40, 0, z), [m.exit + 60, m.turn + 60]], [[m.turn + 60, over - 45]], [[over + 45, L - 105], V(-85.4)]]; },
     get legs() { return PLANS.four.legs; }, get grounds() { return PLANS.four.grounds; },
   },
+  eight: {
+    kit: 'plus', grow: (old) => tall(old, PLANS.four.lift(old.steps)), extras: (kit) => catwalk(kit.legacy), turn, dress: trestles, path: eight, brake: 7640, tilt: 60, raise: [[27, 7410, 8090, 170], [6.5, 3390, 3960], [6, 5090, 5480], [2, 5900, 6150], [5, 8220, 8480]], slip: 45,
+    spots: [[1186, 14], [1452, 14], [2196, 14], [2532, 14], [3080, 12], [3242, 20], [4090, 14], [4372, 16], [4740, 14], [5022, 14], [5620, 14], [5842, 14], [7100, 14], [7262, 20], 250, 400, 540, 680, 790, [985, 20], 1540, 1810, 1930, 2030, 2110, 2640, [2720, 60], 2880, 2980, 3340, 3440, 3560, 3690, 3820, 3960, 4480, 4620, [5190, 60], 5400, 5510, [6020, 60], 6180, 6440, 6570, 6700, 6820, 6950, 7050, 7350, 7480, 7590, 7890, 8010, 8130, [8340, 25], 8490],
+    extent: 2300, shade: 1500, still: 9, c: V(700, 300, -300), eye: [0.35, 0.55, 1],
+    lift: (steps) => steps[0].parts, heads: () => [],
+    ring: (L, m, read) => [ // une seule boucle, qui ne se croise pas : le dehors du tracé d'abord, puis la ligne du zero-g roll à rebours, et le demi-tour
+      V(861), V(1560), V(1625, 0, -25), V(1657, 0, -85), [1790, 2110], V(1375, 0, -405), ...back(read, 2830, 2640), V(1130, 0, -585), V(1040, 0, -590), ...back(read, 6150, 5940), V(620, 0, -585), V(550, 0, -631), ...back(read, 5270, 5130), V(310, 0, -625), V(305, 0, -500), V(345, 0, -360),
+      ...back(read, 3950, 3430), V(1060, 0, -315), V(1180, 0, -325), V(1215, 0, -290), [6770, 7060], V(885, 0, -170), [7320, L - 105], V(-85.4)],
+    get legs() { return PLANS.four.legs.slice(0, 6).filter(([a]) => a.x < 440).concat(LEGS); }, get grounds() { return PLANS.four.grounds.filter((g) => g.x < 440).concat(FEET); }, arms: ARMS,
+  },
   compact: {
     raise: [[3, -140, -20]], kit: 'starter', path: LAYOUTS.compact, start: 24, step: 125, extent: 900, shade: 700, still: 5, c: V(250, 80, 95),
     lift: (steps) => steps[0].parts.filter((l) => l.model.startsWith('lift') || (at(l)[0] < 300 && Math.abs(at(l)[2]) < (flat(l) ? 10 : 70))),
@@ -90,10 +105,10 @@ export const PLANS = {
   },
 };
 
-/** Quelques endroits remontés de quelques millimètres, à la hauteur que donnent deux Joint-A dans une plateforme. `raise` : [hauteur, début, fin] le long de la voie ; un début négatif se compte avant le repère `last`, une fin négative avant le lift. */
+/** Quelques endroits remontés de quelques millimètres, à la hauteur que donnent deux Joint-A dans une plateforme. `raise` : [hauteur, début, fin, longueur des raccords] le long de la voie ; un début négatif se compte avant le repère `last`, une fin négative avant le lift. */
 function lifted({ line, marks }, raise = []) {
   const L = line[line.length - 1].s, soft = (x) => { const u = clamp(x); return u * u * (3 - 2 * u); };
-  const up = (s) => raise.reduce((y, [dy, a, b]) => y + dy * soft((s - (a < 0 ? marks.last + a : a)) / 110) * soft(((b < 0 ? L + b : b) - s) / 110), 0);
+  const up = (s) => raise.reduce((y, [dy, a, b, k = 110]) => y + dy * soft((s - (a < 0 ? marks.last + a : a)) / k) * soft(((b < 0 ? L + b : b) - s) / k), 0);
   return { marks, line: line.map((q) => ({ ...q, P: [q.P[0], q.P[1] + up(q.s), q.P[2]] })) };
 }
 
@@ -122,27 +137,32 @@ function across(tools, read, plan, [before, after]) {
 }
 
 export function source(kit, plan = PLANS.classic) {
-  const old = kit[plan.kit], { line, marks } = lifted(plan.path(old.track.path), plan.raise), points = line.map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 })), L = points[points.length - 1].s;
-  const heads = plan.heads(old.steps), lift = plan.lift(old.steps), START = plan.start;
-  const data = { ...old, track: { ...old.track, path: line.map((q) => [...q.P, ...q.n]), spine: [[0, line.length - 1]], length: L }, steps: [{ ...old.steps[0], parts: lift }, { parts: heads }, old.steps.find((s) => s.parts.some((l) => l.model === 'chain-link'))] };
+  const old = plan.grow ? plan.grow(kit[plan.kit]) : kit[plan.kit], { line, marks } = lifted(plan.path(old.track.path), plan.raise), points = line.map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 })), L = points[points.length - 1].s, gap = plan.brake && [plan.brake + 5.5, plan.brake + BRAKE - 5.5];
+  const heads = plan.heads(old.steps), more = plan.extras ? plan.extras(kit) : [], extras = more.length, lift = plan.lift(old.steps).concat(more), START = plan.start;
+  const data = { ...old, track: { ...old.track, path: line.map((q) => [...q.P, ...q.n]), spine: gap ? [[0, points.findIndex((q) => q.s >= gap[0])], [points.findIndex((q) => q.s >= gap[1]), line.length - 1]] : [[0, line.length - 1]], length: L }, steps: [{ ...old.steps[0], parts: lift }, { parts: heads }, old.steps.find((s) => s.parts.some((l) => l.model === 'chain-link'))] };
   const read = reader(points), thin = points.filter((_, i) => i % 3 === 0 || i === points.length - 1);
-  const count = Math.floor(L / 9.4), turn = new THREE.Quaternion(), ties = Array.from({ length: count }, (_, i) => { const q = read(((i + 0.5) * L) / count); turn.setFromRotationMatrix(frame(q.P, q.n, q.t)); return [...q.P.toArray(), ...turn.toArray()]; });
+  const bare = gap ? BRAKE : 0, span = L - bare, skip = (u) => { const s = u * span; return s > plan.brake ? s + bare : s; }; // les traverses sautent le segment de freinage
+  const count = Math.floor(span / 9.4), turn = new THREE.Quaternion(), ties = Array.from({ length: count }, (_, i) => { const q = read(skip((i + 0.5) / count)); turn.setFromRotationMatrix(frame(q.P, q.n, q.t)); return [...q.P.toArray(), ...turn.toArray()]; });
   data.steps.push({ parts: [{ model: 'tie', instances: ties }] });
   const dress = (tools) => {
-    const n = Math.round((L - START - END) / plan.step), spots = plan.spots ? plan.spots.map((v) => [v, plan.slip]) : Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, plan.slip || 70]);
+    if (plan.dress) plan.dress(tools);
+    const fore = tools.made.length; // les chevalets du lift passent avant la base
+    const n = Math.round((L - START - END) / plan.step), spots = plan.spots ? plan.spots.map((v) => (Array.isArray(v) ? v : [v, plan.slip])) : Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, plan.slip || 70]);
     const { ring, base, lines } = plan.cross ? across(tools, read, plan, plan.ring(L, marks, read)) : round(tools, read, plan, plan.ring(L, marks, read), marks);
+    const slow = plan.brake ? brake(kit, tools, read, base, plan.brake) : { legs: [], grounds: [], arms: [] };
+    const aside = [fore, tools.made.length - (fore + base.pieces.length)];
     const hit = []; // deux plateformes qui se touchent sans se suivre
     base.pieces.forEach((a, i) => base.pieces.forEach((b, j) => { if (j > i + 1) { let d = 1e9; for (let u = 0; u <= 8; u++) for (let v = 0; v <= 8; v++) d = Math.min(d, a[0].clone().lerp(a[1], u / 8).distanceTo(b[0].clone().lerp(b[1], v / 8))); if (d < 44) hit.push([i, j, Math.round(d)]); } }));
-    return { hit, pieces: base.pieces, ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs], grounds: plan.grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join(''), lines };
+    return { hit, aside, pieces: base.pieces, ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs, ...slow.legs], grounds: [...plan.grounds, ...slow.grounds], arms: [...(plan.arms || []), ...slow.arms] }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join(''), lines };
   };
-  return { data, points, thin, read, L, dress, marks };
+  return { data, points, thin, read, L, dress, marks, gap, span, skip, extras };
 }
 
 const gaps = (held, L) => { const at = [150, ...held, L]; return Math.round(Math.max(...at.slice(1).map((s, i) => s - at[i]))); };
 
 /** `view` : le même circuit vu de près ({ eye, at, far, from, to, slow, sway }), pour l'ouverture d'une page (open-scene.js). */
 export function circuit(kit, view, plan = PLANS.classic) {
-  const { data, thin, read, L, dress, marks } = source(kit, plan), set = stage({ ...kit, legacy: data }, { fov: 15 }, plan.c, 5000, { models: /^(?!chain|tie$)/, black: /./, shade: plan.shade }), { scene, camera, look, paint } = set;
+  const { data, thin, read, L, dress, marks, gap, span, skip, extras } = source(kit, plan), set = stage({ ...kit, legacy: data }, { fov: 15 }, plan.c, 5000, { models: /^(?!chain|tie$)/, black: /./, shade: plan.shade }), { scene, camera, look, paint } = set;
   camera.far = 15000;
   camera.updateProjectionMatrix();
   const tools = rig(kit, { ...set, paint: { ...paint, built: paint.fresh } }), stops = [];
@@ -151,7 +171,7 @@ export function circuit(kit, view, plan = PLANS.classic) {
   // La fiche du circuit : les pièces du lift, reprises du kit, et celles du tour (src/figures.js en déduit ce qui manque au kit).
   const fixed = data.steps.slice(0, 2).flatMap((st) => st.parts).flatMap((l) => Array.from({ length: l.instances ? l.instances.length : 1 }, () => ({ model: l.model })));
   const sheet = { ...tools.sheet(tools.made.concat(fixed), L, 0, placed.lines, placed.plan), kit: plan.kit, heads: data.steps[1].parts.length, tubes: undefined };
-  const track = tools.track(thin, { length: L, at: (u) => read(u * L), tie: paint.fresh, spine: paint.fresh });
+  const track = tools.track(thin, { length: span, gap, at: (u) => read(skip(u)), tie: paint.fresh, spine: paint.fresh });
   const T = data.track, lift = T.lift.map((q) => ({ P: V(...q.slice(0, 3)), n: V(...q.slice(3, 6)), t: V(1, 0, 0) }));
   const bars = [];
   for (const side of [-1, 1]) { // les rails du lift
@@ -170,8 +190,10 @@ export function circuit(kit, view, plan = PLANS.classic) {
     c.addScaledVector(V().setFromMatrixColumn(camera.matrixWorld, 0), ((x0 + x1) / 2) * tall * 1.6).addScaledVector(V().setFromMatrixColumn(camera.matrixWorld, 1), ((y0 + y1) / 2) * tall);
     far *= Math.max((x1 - x0) / 2 / 0.92, (y1 - y0) / 2 / 0.88) ** 0.9;
   }
+  // Les pièces du tour, et à part : les chevalets du lift, posés avant la base ; le segment de freinage et ses jambes, après les supports.
+  const sorted = () => { const [a, b] = placed.aside, all = tools.made, n = a + placed.pieces.length; return b > 0 && plan.brake ? [all.slice(0, a), [...all.slice(a, n), ...all.slice(n + b)], all.slice(n, n + b)] : [[], all, []]; };
   if (view === 'assemble') { // chaque pièce tombe à sa place, dans l'ordre des numéros de la page, puis la voie s'allonge
-    const list = tools.made.map((o) => ({ o, home: o.holder.matrix.clone() })), flats = list.filter(({ o }) => flat(o)).length, rest = list.length - flats, FALL = 0.45, [T1, T2] = [0.07 * flats + 0.6, Math.min(8, 0.06 * rest)], up = new THREE.Matrix4();
+    const [fore, made, late] = sorted(), list = [...made, ...late].map((o) => ({ o, home: o.holder.matrix.clone() })), flats = list.filter(({ o }) => flat(o)).length, rest = list.length - flats, FALL = 0.45, [T1, T2] = [0.07 * flats + 0.6, Math.min(8, 0.06 * rest)], up = new THREE.Matrix4();
     list.forEach((x, i) => { x.from = i < flats ? 0.5 + 0.07 * (plan.back ? flats - 1 - i : i) : 0.5 + T1 + (T2 * (i - flats)) / rest; });
     const t0 = 0.5 + T1 + T2 + FALL, spine = [t0, t0 + 1.8], ties = [spine[1], spine[1] + 1.5], rails = [[ties[1], ties[1] + 1.5], [ties[1] + 1.5, ties[1] + 3]], end = rails[1][1] + 0.3, count = track.ties[0].count;
     const grow = (m, u) => { const body = m.geometry ? m : m.children[0], g = body.geometry, ring = g.parameters.radialSegments * 6; m.visible = u > 0; if (m !== body) m.children[2].visible = u >= 1; g.setDrawRange(0, Math.floor((g.index.count * clamp(u)) / ring) * ring); };
@@ -181,7 +203,7 @@ export function circuit(kit, view, plan = PLANS.classic) {
       train.show(time >= end);
       for (const { o, home, from } of list) { const u = (time - from) / FALL; o.holder.visible = u > 0; o.holder.matrix.copy(up.makeTranslation(0, 70 * (1 - clamp(u)) ** 2, 0).multiply(home)); o.holder.matrixWorldNeedsUpdate = true; }
       const at = ([a, b]) => (time - a) / (b - a);
-      grow(track.lines[0], at(spine));
+      for (const k of gap ? [0, 3] : [0]) grow(track.lines[k], at(spine));
       for (const m of track.ties) m.count = Math.round(count * clamp(at(ties)));
       rails.forEach((r, k) => { grow(track.lines[k + 1], at(r)); grow(bars[k], at(r)); });
       look(c.clone().addScaledVector(eye, far), c);
@@ -198,15 +220,16 @@ export function circuit(kit, view, plan = PLANS.classic) {
   const three = () => {
     const r2 = (v) => Math.round(v * 100) / 100, r4 = (v) => Math.round(v * 1e4) / 1e4, p = V(), q = new THREE.Quaternion(), k = V(), T0 = data.track, short = (a) => a.map((v, i) => (i < 3 ? r2(v) : r4(v)));
     const clean = ({ model, at, instances, sy, bend }, plate) => ({ model, plate, ...(bend && { bend }), ...(at ? { at: short(at) } : {}), ...(instances ? { instances: instances.map(short) } : {}), ...(sy ? { sy } : {}) }), [lower, heads, links, ties] = data.steps;
-    const low = lower.parts.flatMap((l) => (l.instances || [l.at]).filter(Boolean)).map((a) => V(a[0], a[1], a[2])).concat(lift.map((q) => q.P)), later = (l) => clean(l, 99);
-    const build = steps({ made: tools.made, marks: stops, plan: placed.plan, read, pieces: placed.pieces, lines: placed.lines, back: Boolean(plan.back), fixed: low.flatMap((p) => [V(p.x, 0, p.z + 20), V(p.x, 0, p.z - 20), p]), eye: V(...(plan.eye || [0.45, 0.5, 1])), line: (o) => { o.holder.matrix.decompose(p, q, k); return { model: o.model, at: short([...p.toArray(), ...q.toArray()]), ...(Math.abs(o.sy - 1) > 1e-3 && { sy: r4(o.sy) }) }; } });
+    const low = lower.parts.flatMap((l) => (l.instances || [l.at]).filter(Boolean)).map((a) => V(a[0], a[1], a[2])).concat(lift.map((q) => q.P)), later = (l) => clean(l, 99), [fore, made, late] = sorted(), shift = fore.length + late.length, lead = plan.turn ? 2 : 0;
+    const build = steps({ made, fore, late, lead, marks: stops.map(([n, name]) => [n - shift, name]), plan: placed.plan, read, pieces: placed.pieces, lines: placed.lines, back: Boolean(plan.back), fixed: low.flatMap((p) => [V(p.x, 0, p.z + 20), V(p.x, 0, p.z - 20), p]), eye: V(...(plan.eye || [0.45, 0.5, 1])), line: (o) => { o.holder.matrix.decompose(p, q, k); return { model: o.model, at: short([...p.toArray(), ...q.toArray()]), ...(Math.abs(o.sy - 1) > 1e-3 && { sy: r4(o.sy) }) }; } });
     return {
       units: 'mm', model: data.model, extent: plan.extent, ratio: 1.6, train: data.train, chain: data.chain, ...(data.unit && { unit: data.unit }), // le bloc à manivelle du Lite, dessiné par crankUnit
       plates: [{ n: 1, final: true, fov: 15, camera: c.clone().addScaledVector(eye, far).toArray().map(r2), target: c.toArray().map(r2) }, ...build.plates],
+      ...(lead && { lead, brake: late.length > 0 }), // les vues du lift avant la base, et celle du frein après les supports
       lays: build.lays, // les plateformes de chaque vue de la base
       views: build.views, // les supports de chaque vue du montage, du premier au dernier numéro
       track: { gauge: T0.gauge, railRadius: T0.railRadius, spineOffset: T0.spineOffset, spineRadius: T0.spineRadius, path: T0.path.map((a) => short(a)), lift: T0.lift, spine: T0.spine, length: T0.length, liftLength: T0.liftLength },
-      steps: [{ parts: lower.parts.map((l) => clean(l, 2)) }, { parts: build.base }, { parts: build.supports }, { parts: [...heads.parts.map(later), { model: 'spine', plate: 99 }] }, { parts: ties.parts.map(later) }, { parts: [{ model: 'rail', plate: 99 }] }, { parts: links.parts.map(later) }],
+      steps: [{ parts: lower.parts.map((l, i) => clean(l, plan.turn ? plan.turn(l, i >= lower.parts.length - extras) : 2)).concat(build.fore) }, { parts: build.base }, { parts: build.supports.concat(build.late) }, { parts: [...heads.parts.map(later), { model: 'spine', plate: 99 }] }, { parts: ties.parts.map(later) }, { parts: [{ model: 'rail', plate: 99 }] }, { parts: links.parts.map(later) }],
     };
   };
   return { scene, camera, pose, three, total, done: total, blur: 6, fps: 18, loop: true, info: { sheet, tubes: tools.made.filter((o) => o.stretch !== undefined && o.made !== false).map((o) => [o.model.slice(8), Math.round(o.stretch * 1000) / 10]), free: 0, marks, L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, hit: placed.hit, bare: placed.bare, why: placed.why, off: placed.off, types: placed.types, gap: gaps(placed.held, L), far: Math.round(far) } };
@@ -221,6 +244,7 @@ export const CIRCUIT = {
   triangle: (kit) => circuit(kit, null, PLANS.triangle),
   compact: (kit) => circuit(kit, null, PLANS.compact),
   four: (kit) => circuit(kit, null, PLANS.four),
+  eight: (kit) => circuit(kit, null, PLANS.eight),
   'take-apart': (kit) => { const s = circuit(kit, 'assemble', PLANS.compact); return { ...s, pose: (t) => s.pose(t >= s.total ? s.total * 0.45 : s.total - t) }; }, // le même montage, à l'envers : le lift reste ; l'image fixe en montre le milieu
   ...Object.fromEntries(Object.keys(PLANS).map((id) => [`assemble-${id}`, (kit) => circuit(kit, 'assemble', PLANS[id])])),
   ...Object.fromEntries(Object.keys(PLANS).map((id) => [`on-ride-${id}`, (kit) => { const s = source(kit, PLANS[id]); return ride(kit, s.data, 2, s.dress, 420); }])),

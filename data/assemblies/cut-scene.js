@@ -1,4 +1,5 @@
-/* Les deux boucles de la coupe (directive ::assembly) :
+/* Les trois boucles de la coupe (directive ::assembly) :
+     measure-cut   sur la table, le mètre ruban se déroule, la spine s'aligne sur son crochet et se coupe à la bonne graduation
      cut-spine   la spine, entière, passe à côté du segment de freinage ; elle se coupe à l'entrée, et la longue partie
                  qui reste repart de la sortie
      cut-rail    les deux rails, entiers, font le tour du circuit ; leurs bouts se coupent au milieu du Track-Bridge, puis
@@ -7,35 +8,12 @@
    les autres boucles (render-scene.js). Cotes en millimètres. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
+import { slicer, tape } from './tools.js';
+import { gutter, along, unclip } from './rails.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (u) => Math.min(1, Math.max(0, u));
 const smooth = (u) => { const x = clamp(u); return x * x * x * (x * (x * 6 - 15) + 10); };
-
-/** Une lame de rasoir à dos, le milieu du tranchant à l'origine, la face vers +z : 39 sur 19 millimètres. */
-function razorBlade(THREE) {
-  const steel = new THREE.MeshStandardMaterial({ color: 0xd2d5db, roughness: 0.34, metalness: 0.2 }), back = new THREE.MeshStandardMaterial({ color: 0x8d9199, roughness: 0.4, metalness: 0.35 }), ground = new THREE.MeshStandardMaterial({ color: 0xf6f7f9, roughness: 0.2, metalness: 0.2 });
-  const group = new THREE.Group(), add = (geometry, material, z) => { const mesh = new THREE.Mesh(geometry, material); mesh.position.z = z; mesh.castShadow = true; group.add(mesh); };
-  const W = 19.5, H = 19, body = new THREE.Shape(), slot = new THREE.Path();
-  body.moveTo(-W, 1.8).lineTo(W, 1.8).lineTo(W, 9.2);
-  body.absarc(W, 11, 1.8, -Math.PI / 2, Math.PI / 2, true);
-  body.lineTo(W, H).lineTo(-W, H).lineTo(-W, 12.8);
-  body.absarc(-W, 11, 1.8, Math.PI / 2, -Math.PI / 2, true);
-  body.closePath();
-  slot.absarc(0, 11.6, 1.5, 0, Math.PI, false);
-  slot.absarc(0, 8.4, 1.5, Math.PI, Math.PI * 2, false);
-  slot.closePath();
-  body.holes.push(slot);
-  add(new THREE.ExtrudeGeometry(body, { depth: 0.6, bevelEnabled: false, curveSegments: 20 }), steel, -0.3);
-  // Le tranchant : la lame s'amincit sur ses deux derniers millimètres.
-  const wedge = new THREE.Shape([new THREE.Vector2(-0.3, 1.8), new THREE.Vector2(0, 0), new THREE.Vector2(0.3, 1.8)]);
-  const edge = new THREE.ExtrudeGeometry(wedge, { depth: 2 * W, bevelEnabled: false });
-  edge.rotateY(Math.PI / 2).translate(-W, 0, 0);
-  add(edge, ground, 0);
-  const spine = new THREE.Shape([new THREE.Vector2(-W, 14.6), new THREE.Vector2(W, 14.6), new THREE.Vector2(W, H + 0.5), new THREE.Vector2(-W, H + 0.5)]);
-  add(new THREE.ExtrudeGeometry(spine, { depth: 1.5, bevelThickness: 0.2, bevelSize: 0.2, bevelSegments: 2 }), back, -0.75);
-  return group;
-}
 
 /* ---------- Le décor : les pièces du kit autour de la coupe ---------- */
 
@@ -120,23 +98,22 @@ function around(track, at, end = Infinity) {
 
 /** `spec.points` : un tube par ligne, coupés l'un après l'autre, puis enfoncés ensemble. */
 function cutting(spec) {
-  const { scene, camera, look, seat, points, side, up, over, cut, tube, blade: size } = spec;
+  const { scene, camera, look, seat, points, side, up, over, cut, tube } = spec;
   const wait = 1.5 * (points.length - 1), T = { cut: 4.6, back: 5.5 + wait };
-  T.push = T.back + 0.1; T.home = T.push + 1.3; T.away = T.home + 0.7; T.wide = T.away + 1.7; T.end = T.wide + 1.8;
+  T.push = T.back + 0.1; T.home = T.push + 2.1; T.away = T.home + 0.7; T.wide = T.away + 1.7; T.end = T.wide + 1.8;
   const lines = points.map((point, k) => {
-    const live = hose(tube.radius, tube.material), rest = hose(tube.radius, tube.material), knife = razorBlade(THREE);
-    knife.scale.setScalar(size);
-    scene.add(live, rest, knife);
-    const aside = (s, amp) => { const u = smooth((s + spec.free) / spec.free); return point(s).P.addScaledVector(side, amp.side * u).addScaledVector(up, amp.up * u); };
-    return { live, rest, knife, point, aside, cutAt: T.cut + 1.5 * k };
+    const way = point(0).k, live = gutter(tube.material, way), rest = gutter(tube.material, way), slice = slicer(scene, { side: spec.hand, up: V(0, 1, 0), eye: spec.dir, radius: tube.radius });
+    scene.add(live, rest);
+    // `front` : l'endroit où le rail quitte les traverses ; il file vers la coupe quand on le presse.
+    const aside = (s, front) => { const q = point(s), u = unclip((s - front) / spec.free, over.up); return { P: q.P.addScaledVector(q.b, way * u.out).addScaledVector(up, u.up), n: q.n, open: u.open }; };
+    return { live, rest, slice, point, aside, cutAt: T.cut + 1.5 * k };
   });
-  const full = { side: over.side, up: over.up }, high = 34;
+  const full = -spec.free;
   const pose = (t) => {
-    const push = smooth((t - T.push) / (T.home - T.push));
-    const amp = { side: over.side * (1 - push), up: over.up * (1 - push) };
-    for (const { live, rest, knife, point, aside, cutAt } of lines) {
+    const push = clamp((t - T.push) / (T.home - T.push)), front = full + (spec.free + 4) * push * push * (3 - 2 * push);
+    for (const { live, rest, slice, point, aside, cutAt } of lines) {
       const done = t >= cutAt, f = Math.max(0, t - cutAt);
-      live.trace(range(-spec.shown, done ? cut : over.long).map((s) => aside(s, amp)));
+      live.trace(range(-spec.shown, done ? cut : over.long).map((s) => aside(s, front)));
       // La chute, un bon morceau de rail : tirée dans l'axe de la voie, elle sort du cadre.
       rest.visible = done && f < 1.2;
       if (rest.visible) {
@@ -144,13 +121,7 @@ function cutting(spec) {
         rest.trace(range(cut + 0.25, over.long, 3).map((s) => aside(s, full)));
         rest.position.copy(q.t).multiplyScalar(spec.pull * u).addScaledVector(up, 45 * u);
       }
-      // La lame descend droit sur le tube, le traverse, et remonte.
-      const q = point(cut), y = up.clone().addScaledVector(q.t, -up.dot(q.t)).normalize(), x = y.clone().cross(q.t).normalize();
-      const lift = high * (1 - smooth((t - cutAt + 0.9) / 1.02)) + 3 * high * smooth((t - cutAt - 0.4) / 0.8) + 2.4 * high * (1 - smooth((t - cutAt + 1.65) / 0.75));
-      knife.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, q.t));
-      knife.position.copy(aside(cut, full)).addScaledVector(y, lift - tube.radius - 1.2);
-      if (spec.offset) knife.position.addScaledVector(q.b, spec.offset(point));
-      knife.visible = t > cutAt - 1.65 && t < cutAt + 1.2;
+      slice(t - cutAt, aside(cut, full).P);
     }
     // Le circuit entier, le Track-Bridge de près, puis le circuit entier.
     const near = smooth((t - 1.5) / 1.8) - smooth((t - T.away) / (T.wide - T.away)), from = spec.wide;
@@ -202,9 +173,8 @@ function spine(kit) {
   bore(set.scene, [[q0.P, q0.t], [q1.P, q1.t.clone().negate()]], 2.2, 16);
 
   const IN = 10, SIDE = 21, SHOWN = 1100, LONG = END - EXIT + IN - 6; // la partie coupée couvre toute la courbe finale
-  const live = hose(track.spineRadius, set.paint.fresh), rest = hose(track.spineRadius, set.paint.fresh), knife = razorBlade(THREE);
-  knife.scale.setScalar(0.62);
-  set.scene.add(live, rest, knife);
+  const live = hose(track.spineRadius, set.paint.fresh), rest = hose(track.spineRadius, set.paint.fresh);
+  set.scene.add(live, rest);
   const T = { come: 0.2, there: 1.6, cut: 4.1, back: 4.9, line: 5.9, push: 6.0, home: 7.0, slide: 8.2, slid: 10.4, set: 11.4, in: 11.5, done: 12.5, end: 15.6 };
   // À côté du segment, la tige passe devant lui ; elle rejoint les têtes de support avant l'entrée.
   const aside = (s, amp) => { const q = point(s), u = smooth((s + 150) / 150); return q.P.addScaledVector(q.side, SIDE * amp * u).add(V(0, (3 + 9 * smooth((s - EXIT + 20) / 70)) * amp * u, 0)); };
@@ -222,6 +192,7 @@ function spine(kit) {
     [14.2, mid, from(q0, 0.1, 1, 0.5), 1350],
     [99, mid, from(q0, 0.1, 1, 0.5), 1350],
   ];
+  const slice = slicer(set.scene, { side: point(IN).side, up: V(0, 1, 0), eye: eyes[2][2], radius: track.spineRadius });
   const pose = (t) => {
     const ramp = (a, b) => smooth((t - a) / (b - a));
     const cut = t >= T.cut, come = 1 + 1.6 * (1 - ramp(T.come, T.there));
@@ -233,11 +204,7 @@ function spine(kit) {
       const head = IN + 0.3 + 40 * ramp(T.back, T.line) + (EXIT + 22 - IN - 40) * ramp(T.slide, T.slid) - (22 + IN) * ramp(T.in, T.done);
       rest.trace(range(head, Math.min(END, head + LONG)).map((s) => aside(s, 1 - ramp(T.slid, T.set))));
     }
-    const q = point(IN), y = V(0, 1, 0).addScaledVector(q.t, -q.t.y).normalize(), x = y.clone().cross(q.t).normalize();
-    const f = t - T.cut, lift = 34 * (1 - smooth((f + 0.9) / 1.02)) + 102 * smooth((f - 0.35) / 0.8) + 82 * (1 - smooth((f + 1.65) / 0.75));
-    knife.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, q.t));
-    knife.position.copy(aside(IN, 1)).addScaledVector(y, lift - track.spineRadius - 1.2);
-    knife.visible = f > -1.65 && f < 1.15;
+    slice(t - T.cut, aside(IN, 1));
     let k = 0;
     while (eyes[k + 1][0] <= t) k++;
     const [t0, p0, d0, r0] = eyes[k], [t1, p1, d1, r1] = eyes[k + 1], u = smooth((t - t0) / (t1 - t0));
@@ -257,13 +224,9 @@ function rail(kit) {
   // Ce qui est déjà posé : du milieu du Track-Bridge, par le bloc et le lift, tout le tour jusqu'à FREE millimètres de lui.
   const FREE = 180, i0 = nearest(track, centre), step = track.length / (track.path.length - 1);
   const lap = [...track.path.slice(i0 + 1, -1), ...track.lift.slice(0, -1), ...track.path.slice(0, Math.round(i0 - FREE / step) + 1)].filter((q, i, list) => i % 3 === 0 || i === list.length - 1);
-  const P = lap.map((q) => V(q[0], q[1], q[2]));
   for (const k of [-1, 1]) {
-    const laid = hose(track.railRadius, set.paint.rail), start = on(k)(0.2).P;
-    laid.trace([start, ...P.map((p, i) => {
-      const t = P[Math.min(P.length - 1, i + 1)].clone().sub(P[Math.max(0, i - 1)]).normalize(), n = V(lap[i][3], lap[i][4], lap[i][5]);
-      return p.clone().addScaledVector(t.cross(n).normalize(), k * half);
-    })]);
+    const laid = gutter(set.paint.rail, k), q = on(k)(0.2);
+    laid.trace([{ P: q.P, n: q.n }, ...along(lap, k)]);
     set.scene.add(laid);
   }
   spineLine(set, track);
@@ -271,7 +234,7 @@ function rail(kit) {
   const seat = centre.clone().add(V(0, 5, 0));
   const dir = side.clone().addScaledVector(ahead, AZ.ahead).setY(AZ.up).normalize();
   const wide = { seat: V(...AZ.wide.seat), dir: side.clone().addScaledVector(ahead, AZ.wide.ahead).setY(AZ.wide.up).normalize(), far: AZ.wide.far };
-  return cutting({ ...set, seat, dir, far: AZ.far, wide, points: [on(-near), on(near)], side, up: q0.n.clone(), over: { side: 0, up: 15, long: 110 }, cut: -0.1, pull: 330, offset: (point) => point(0).k * 5, free: 110, shown: FREE, blade: 0.5, tube: { radius: track.railRadius, material: set.paint.rail } });
+  return cutting({ ...set, seat, dir, far: AZ.far, wide, points: [on(-near), on(near)], side, up: q0.n.clone(), over: { up: 15, long: 110 }, cut: -0.1, pull: 330, hand: side, free: 130, shown: FREE, tube: { radius: track.railRadius, material: set.paint.rail } });
 }
 const AZ = { near: 1, ahead: 0.45, up: 0.75, far: 330, wide: { seat: [330, 90, 0], ahead: 0.35, up: 0.62, far: 3150 } }; // d'où l'on regarde le Track-Bridge
 function spineLine(set, track) {
@@ -280,4 +243,28 @@ function spineLine(set, track) {
   set.scene.add(tube);
 }
 
-export const CUT = { 'cut-spine': spine, 'cut-rail': rail };
+/* ---------- Mesurer ---------- */
+
+function measure(kit) {
+  const set = stage(kit, { fov: 15 }, V(-130, 0, 0), 0, { models: /^$/, shade: 480 }), R = kit.legacy.track.spineRadius, CUT_AT = -200, OUT = 262, LONG = 900, Z = 18.5;
+  const ruler = tape(300), piece = hose(R, set.paint.fresh), rest = hose(R, set.paint.fresh), line = (a, b) => range(a, b).map((x) => V(x, R, Z));
+  set.scene.add(ruler, piece, rest);
+  const T = { open: 0.4, opened: 1.9, come: 2.0, there: 3.2, cut: 5.5, part: 6.3, parted: 7.5, shut: 7.9, closed: 9.0, end: 10.6 };
+  const close = V(-0.2, 1.25, 0.8).normalize(), wide = V(-0.12, 0.8, 1).normalize(), slice = slicer(set.scene, { side: V(0, 0, 1), up: V(0, 1, 0), eye: close, radius: R, lean: 0.5 });
+  const pose = (t) => {
+    const ramp = (a, b) => smooth((t - a) / (b - a));
+    const open = 40 + (OUT - 40) * ramp(T.open, T.opened), shut = ramp(T.shut, T.closed), out = open - (OUT - 40) * shut;
+    ruler.reel(out);
+    ruler.position.set(-27 - open, 28, 0); // le crochet reste en place pendant que le boîtier recule, puis le ruban rentre
+    const wait = -330 * (1 - ramp(T.come, T.there)), cut = t >= T.cut;
+    piece.trace(line(cut ? CUT_AT + 0.15 : wait - LONG, wait));
+    rest.visible = cut;
+    if (cut) { const x = -460 * ramp(T.part, T.parted); rest.trace(line(x - LONG + CUT_AT, x + CUT_AT - 0.15)); }
+    slice(t - T.cut, V(CUT_AT, R, Z));
+    const near = ramp(T.there - 0.2, T.there + 1) - ramp(T.part, T.parted), at = V(-150, 12, 6).lerp(V(CUT_AT + 6, 4, 16), near);
+    set.look(at.clone().addScaledVector(wide.clone().lerp(close, near).normalize(), 1030 * (440 / 1030) ** near), at);
+  };
+  return { scene: set.scene, camera: set.camera, pose, total: T.end, done: 7.6, blur: 10, fps: 20 };
+}
+
+export const CUT = { 'cut-spine': spine, 'cut-rail': rail, 'measure-cut': measure };

@@ -27,6 +27,10 @@ An element that turns back changes the rest of the layout: the track leaves besi
 
 ### Joining two lengths of spine
 
+Measure the length that is missing, then cut a piece of spine to that size.
+
+::assembly measure-cut | The end of the spine lines up with the hook of the tape, and the knife cuts level with the mark, here 20 cm
+
 Slide a flexible rod into the hollow of both ends and glue it. A length of 1.75 mm printer filament works. A 2 mm copper rod is very stable.
 
 ::assembly spine-join | A drop on the rod, on each side, and the two ends of spine meet. The spine is shown see-through

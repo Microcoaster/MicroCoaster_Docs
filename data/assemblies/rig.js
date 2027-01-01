@@ -40,7 +40,7 @@ export function rig(kit, set) {
     object.position.set(0, 0, 0);
     object.quaternion.identity();
     object.scale.set(1000, 1000 * sy, 1000);
-    object.traverse((n) => { if (n.isMesh) { n.material = /metal/i.test(n.material.name) ? steel : material; n.castShadow = n.receiveShadow = true; } });
+    object.traverse((n) => { if (n.isMesh) { n.material = /^screw/.test(model) || /metal/i.test(n.material.name) ? steel : material; n.castShadow = n.receiveShadow = true; } });
     holder.add(object);
     holder.matrixAutoUpdate = false;
     holder.move = (q) => { holder.matrix.copy(q); holder.matrixWorldNeedsUpdate = true; return holder; };
@@ -140,17 +140,20 @@ export function rig(kit, set) {
     return [low, pin];
   };
 
-  /** La voie le long de `points` [{ P, t, n }] : les traverses, la spine, les deux rails. `trace` la redessine. */
+  /** La voie le long de `points` [{ P, t, n }] : les traverses, la spine, les deux rails. `trace` la redessine. `gap` : un tronçon [de, à] sans spine, sur un segment de freinage. */
   const track = (points, options = {}) => {
     const pitch = options.pitch || 9.4, tieInk = options.tie || paint.built, n = options.count || Math.floor(options.length / pitch), proto = kit.parts.get('tie'), ties = [];
     proto.updateMatrixWorld(true);
     const local = new THREE.Matrix4().makeScale(1000, 1000, 1000).multiply(new THREE.Matrix4().copy(proto.matrixWorld).invert());
     proto.traverse((m) => { if (!m.isMesh) return; const i = new THREE.InstancedMesh(m.geometry.clone().applyMatrix4(local.clone().multiply(m.matrixWorld)), tieInk, n); i.castShadow = i.receiveShadow = true; i.frustumCulled = false; scene.add(i); ties.push(i); });
     const lines = [hose(SPINE, options.spine || paint.built), hose(RAIL, paint.rail), hose(RAIL, paint.rail)];
+    if (options.gap) lines.push(hose(SPINE, options.spine || paint.built));
     scene.add(...lines);
     const trace = (list, at) => {
       const side = (q, d, e) => q.P.clone().addScaledVector(q.b || (q.b = q.t.clone().cross(q.n).normalize()), d).addScaledVector(q.n, e);
-      lines[0].trace(list.map((q) => side(q, 0, -DROP)));
+      const spine = (part) => part.map((q) => side(q, 0, -DROP));
+      lines[0].trace(spine(options.gap ? list.filter((q) => q.s <= options.gap[0]) : list));
+      if (options.gap) lines[3].trace(spine(list.filter((q) => q.s >= options.gap[1])));
       lines[1].trace(list.map((q) => side(q, -GAUGE / 2, 0)));
       lines[2].trace(list.map((q) => side(q, GAUGE / 2, 0)));
       for (let i = 0; i < n; i++) { const q = at((i + 0.5) / n); for (const m of ties) m.setMatrixAt(i, frame(q.P, q.n, q.t)); }

@@ -749,7 +749,7 @@ function pack(THREE, world, building) {
  */
 function calendar(THREE, data, models) {
   const due = new Map(), size = (l) => (l.instances ? l.instances.length : 1), pace = data.pace || 0.045;
-  let t = 0.5;
+  let t = 0.5, kept = 0; // `kept` : le lift est debout ; un démontage s'arrête là
   const drop = (lines, long) => { // [ligne, rang dans la ligne, clé] : dans l'ordre des clés
     const all = lines.flatMap(({ line, key }) => Array.from({ length: size(line) }, (_, i) => [line, i, key(i)])).sort((a, b) => a[2] - b[2]);
     for (const { line } of lines) due.set(line, []);
@@ -785,12 +785,13 @@ function calendar(THREE, data, models) {
   }
   for (const parts of steps) {
     const has = (re) => parts.some((l) => re.test(l.model)), solid = parts.filter((l) => !soft(l)).sort((a, b) => (a.plate || 0) - (b.plate || 0)), total = solid.reduce((n, l) => n + size(l), 0);
-    if (has(/^catwalk-low/) && !has(/^catwalk-brake/)) continue;
+    if (has(/^catwalk-low/) && !has(/^(catwalk-brake|lift-unit)/)) continue; // sauf si le circuit la pose avec son lift
     let rank = 0;
-    if (total) drop(solid.map((line) => { const first = rank; rank += size(line); return { line, key: (i) => (line.order ? line.order[i] : first + i) }; }), has(/^tie$/) ? (data.pace ? 0.034 * total : 2.6) : has(/^chain/) ? 1.6 : 0.5 + pace * total);
+    if (total) drop(solid.map((line) => { const first = rank; rank += size(line); return { line, key: (i) => (line.order ? line.order[i] : first + i) }; }), has(/^tie$/) ? (data.pace ? 0.034 * total : 2.6) : has(/^chain/) ? 1.6 : 0.5 + Math.min(14, pace * total));
     parts.filter((l) => l.model === 'spine').concat(parts.filter((l) => l.model === 'rail')).forEach(draw);
+    kept = kept || t;
   }
-  return { due, land: t + 0.4, total: t + (data.train ? 1.1 : 0.5), fall: 0.55, high: data.high || 90 }; // `land` : le train se pose
+  return { due, kept, land: t + 0.4, total: t + (data.train ? 1.1 : 0.5), fall: 0.55, high: data.high || 90 }; // `land` : le train se pose
 }
 
 /** Le montage en cours (calendar) : chaque pièce tombe en place à son instant, puis la spine et les rails s'allongent. */
@@ -809,10 +810,11 @@ function erect(THREE, { fall, high }) {
     lift(object, from) { lifts.push({ object, from, y: object.position.y }); }, // une pièce qui garde des morceaux mobiles
     draw(mesh, from, time) { lines.push({ mesh, from, time, rings: mesh.geometry.parameters.tubularSegments, each: mesh.geometry.parameters.radialSegments * 6 }); },
     place() {
+      const now = Math.max(this.time, this.least || 0);
       for (const { mesh, from, was, home } of sets) {
         let moved = false;
         from.forEach((t, i) => {
-          const u = Math.min(1, Math.max(0, (this.time - t) / fall));
+          const u = Math.min(1, Math.max(0, (now - t) / fall));
           if (u === was[i]) return;
           was[i] = u;
           moved = true;
@@ -821,11 +823,11 @@ function erect(THREE, { fall, high }) {
         if (moved) mesh.instanceMatrix.needsUpdate = true;
       }
       for (const { object, from, y } of lifts) {
-        object.visible = this.time > from;
-        object.position.y = y + high * (1 - soft((this.time - from) / fall));
+        object.visible = now > from;
+        object.position.y = y + high * (1 - soft((now - from) / fall));
       }
       for (const { mesh, from, time, rings, each } of lines) {
-        const u = soft((this.time - from) / time);
+        const u = soft((now - from) / time);
         mesh.visible = u > 0;
         mesh.geometry.setDrawRange(0, Math.floor(rings * u) * each);
       }
@@ -966,6 +968,7 @@ export async function view(canvas, options) {
   const half = new THREE.Vector3(...plate.camera).distanceTo(new THREE.Vector3(...plate.target)) * lens;
   // Le montage ne se lance que sur demande (le bouton au marteau) ; sinon la scène est finie et le train roule.
   const plan = options.run && options.build && plate.final ? calendar(THREE, data, parts) : null, building = plan ? erect(THREE, plan) : null;
+  if (options.undo && building) building.least = plan.kept; // rien ne bouge dans le lift
   const pulled = new Set(); // les vis dont les flèches sont déjà dessinées
   const world = new THREE.Group();
   scene.add(world);
@@ -1148,6 +1151,11 @@ export async function view(canvas, options) {
       chain: CHAIN, // la vitesse de la chaîne à cet instant
       time: walk && !building ? walk.still : 0,
       go(dt) {
+        if (options.undo) { // tout repart dans l'ordre inverse, le lift reste ; puis le circuit revient
+          building.time -= dt;
+          if (building.time < plan.kept - 2.4) building.time = plan.total + 1.4;
+          return;
+        }
         if (building && building.time < plan.total) return building.go(dt);
         if (walk) {
           train.time = (train.time + dt) % ((walk.at.length - 1) * walk.step);
@@ -1179,7 +1187,7 @@ export async function view(canvas, options) {
     };
     if (walk) train.go(0);
     if (building) {
-      building.go(0);
+      building.go(options.undo ? plan.total + 1 : 0);
       train.at = walk ? walk.at[0] : 170; // un kit : au pied du lift
     }
     train.place();
@@ -1352,6 +1360,7 @@ function close() {
 }
 
 async function show(figure, build = false) {
+  const undo = 'undo' in figure.dataset && !build; // le démontage se joue dès l'ouverture ; le marteau remonte le circuit
   close();
   const stage = figure.querySelector('.scene-stage');
   const canvas = document.createElement('canvas');
@@ -1364,7 +1373,7 @@ async function show(figure, build = false) {
   figure.classList.add('scene-wait');
   stage.appendChild(canvas);
   try {
-    const current = await view(canvas, { url: figure.dataset.src, plate: Number(figure.dataset.plate), interactive: true, run: 'run' in figure.dataset, build });
+    const current = await view(canvas, { url: figure.dataset.src, plate: Number(figure.dataset.plate), interactive: true, run: 'run' in figure.dataset, build: build || undo, undo });
     if (open !== state) return current.dispose();
     state.current = current;
     // OrbitControls bloque tous les gestes du doigt : on rend à la page son défilement vertical.

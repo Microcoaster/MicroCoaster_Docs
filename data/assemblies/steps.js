@@ -3,6 +3,8 @@
      2           ce qu'on garde du manuel : le bloc, le lift et ses chevalets
      3           la base, chaque plateforme avec son numéro et sa lettre
      4 et plus   les supports, quatre ou cinq par vue, avec leur numéro et la lettre de chaque tube
+   Un lift plus haut que celui du kit ajoute deux vues après la deuxième (`lead`) : ses segments et ses chevalets, puis sa passerelle.
+   Un segment de freinage ajoute la dernière.
    Les vues sont celles de assets/js/scene.js ; leurs images (assets/img/manual/<id>3d) viennent de `render.mjs --plates <id>`. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
@@ -30,7 +32,7 @@ const share = (n, most) => { const k = Math.ceil(n / most); return Array.from({ 
 
 /** `made` : les pièces posées ; `marks` : [rang de la première pièce, nom] de chaque support ; `plan` : leurs fiches ; `read` : la voie ;
     `pieces` : les deux bouts de chaque plateforme ; `lines` : les lignes de la base (une Platform-D finit une ligne accrochée, une Platform-E la commence) ; `line` : met une pièce au format de la vue. Rend { base, supports, plates, later }. */
-export function steps({ made, marks, plan, read, pieces, lines, back, line, fixed, eye }) {
+export function steps({ made, fore = [], late = [], lead = 0, marks, plan, read, pieces, lines, back, line, fixed, eye }) {
   const flat = made.filter((o) => /^platform/.test(o.model)), spot = (o) => V().setFromMatrixPosition(o.holder.matrix), list = flat.filter((o) => !/-[de]$/.test(o.model));
   if (list.length !== pieces.length) throw new Error(`plateformes : ${list.length} pièces, ${pieces.length} numéros`);
 
@@ -52,9 +54,10 @@ export function steps({ made, marks, plan, read, pieces, lines, back, line, fixe
   let order = 0;
   const entry = (o, plate) => { const x = /^support-(.)$/.exec(o.model); return { ...line(o), order: [order++], plate, ...(x && { letter: x[1].toUpperCase(), length: LENGTH[x[1]] }) }; };
   // Les numéros suivent l'ordre de pose. Une longue base se partage entre plusieurs vues, pour que ses numéros se lisent.
-  const N = pieces.length, number = new Map(list.map((o, i) => [o, back ? N - i : i + 1])), lays = share(N, 27),
+  const N = pieces.length, number = new Map(list.map((o, i) => [o, back ? N - i : i + 1])), lays = share(N, 27), F = 3 + lead,
     span = (kinds) => { let n = 0; for (const [kind, types] of lines) { if (kinds.includes(kind)) return [n + 1, n + types.length]; n += types.length; } return [N, N]; },
-    turn = (o) => { const n = number.get(o) || (/-d$/.test(o.model) ? span(['before', 'bend', 'inner'])[1] : span(['after', 'rest', 'inner'])[0]); return 3 + lays.findIndex(([, last]) => n <= last); };
+    turn = (o) => { if (lead && number.get(o) === 1) return 3; // elle porte le chevalet de la crête
+      const n = number.get(o) || (/-d$/.test(o.model) ? span(['before', 'bend', 'inner'])[1] : span(['after', 'rest', 'inner'])[0]); return F + lays.findIndex(([, last]) => n <= last); };
   const base = flat.map((o) => entry(o, turn(o))), supports = [];
   order = 0;
 
@@ -62,15 +65,28 @@ export function steps({ made, marks, plan, read, pieces, lines, back, line, fixe
   const around = (i) => pieces[i].flatMap((p) => [V(p.x - 22, 0, p.z), V(p.x + 22, 0, p.z), V(p.x, 0, p.z - 22), V(p.x, 0, p.z + 22)]), ranks = list.map((_, i) => i);
   const plates = [
     { n: 2, ...fit(fixed, V(eye.x, 0.55, eye.z)) },
-    ...lays.map(([x, y], k) => { const own = ranks.filter((i) => number.get(list[i]) >= x && number.get(list[i]) <= y); return { n: 3 + k, ...fit(own.flatMap(around), V(eye.x * 0.5, 1.5, eye.z * 0.8)), tags: own.map((i) => ({ text: `${number.get(list[i])} ${list[i].model.slice(-1).toUpperCase()}`, at: pieces[i][0].clone().lerp(pieces[i][1], 0.5).setY(12).toArray().map(r1), shift: [0, 0], size: 0.95 })) }; }),
+    ...lays.map(([x, y], k) => { const own = ranks.filter((i) => number.get(list[i]) >= x && number.get(list[i]) <= y); return { n: F + k, ...fit(own.flatMap(around), V(eye.x * 0.5, 1.5, eye.z * 0.8)), tags: own.map((i) => ({ text: `${number.get(list[i])} ${list[i].model.slice(-1).toUpperCase()}`, at: pieces[i][0].clone().lerp(pieces[i][1], 0.5).setY(12).toArray().map(r1), shift: [0, 0], size: 0.95 })) }; }),
   ];
   const views = share(plan.length, 4.6);
   views.forEach(([x, y], rank0) => {
-    const i = x - 1, own = groups.slice(i, y), n = 3 + lays.length + rank0, tops = own.map((_, k) => read(plan[i + k].s)), points = own.flatMap((g, k) => [tops[k].P.clone().add(V(0, 26, 0)), ...feet(g).flatMap((p) => [p.clone().add(V(-20, 0, 0)), p.clone().add(V(20, 0, 0)), p.clone().add(V(0, 0, 20)), p.clone().add(V(0, 0, -20))])]);
+    const i = x - 1, own = groups.slice(i, y), n = F + lays.length + rank0, tops = own.map((_, k) => read(plan[i + k].s)), points = own.flatMap((g, k) => [tops[k].P.clone().add(V(0, 26, 0)), ...feet(g).flatMap((p) => [p.clone().add(V(-20, 0, 0)), p.clone().add(V(20, 0, 0)), p.clone().add(V(0, 0, 20)), p.clone().add(V(0, 0, -20))])]);
     // On regarde du côté où ces supports sont devant tout le reste, et en travers de leur ligne.
     const c = tops.reduce((s, q) => s.add(q.P), V()).divideScalar(tops.length), run = tops[tops.length - 1].P.clone().sub(tops[0].P).setY(0).normalize(), out = c.clone().sub(middle).setY(0), side = V(-run.z, 0, run.x), dir = side.multiplyScalar(Math.sign(side.dot(out)) || 1).addScaledVector(run, 0.35).addScaledVector(out.clone().normalize(), 0.3).normalize().setY(0.5);
     own.forEach((g) => supports.push(...g.map((o) => entry(o, n))));
     plates.push({ n, ...fit(points, dir), tags: own.map((_, k) => ({ text: String(i + k + 1), at: tops[k].P.toArray().map(r1), shift: [0, 1.1], size: 1.5 })) });
   });
-  return { base, supports, plates, lays, views, later: LATER };
+  const aside = (own, plate) => { order = 0; return own.map((o) => entry(o, plate)); };
+  if (lead) {
+    const up = fixed.filter((p) => p.y > 1), high = fore.map(spot);
+    plates[0] = { n: 2, ...fit(up.filter((p) => p.x < 455).flatMap((p) => [p, V(p.x, 0, p.z + 40), V(p.x, 0, p.z - 40)]), V(-0.45, 0.4, 1)) };
+    plates.push({ n: 3, ...fit(high.concat(up), V(0.75, 0.35, 1)) }, { n: 4, ...fit(up, V(-0.35, 0.3, -1)) });
+  }
+  if (late.length) {
+    const own = late.map(spot), run = late.filter((o) => o.model === 'catwalk-bracket').map(spot), dir = run[1].clone().sub(run[0]).setY(0).normalize(), out = spot(late.find((o) => /^railing/.test(o.model))).sub(spot(late.find((o) => o.model === 'brake-run'))).setY(0);
+    const side = V(-dir.z, 0, dir.x);
+    if (side.dot(out) > 0) side.negate();
+    plates.push({ n: F + lays.length + views.length, ...fit(own.flatMap((p) => [p, V(p.x, 0, p.z)]), side.multiplyScalar(1).addScaledVector(dir, 0.35).setY(0.6)) });
+  }
+  plates.sort((a, b) => a.n - b.n);
+  return { fore: aside(fore, 3), late: aside(late, F + lays.length + views.length), base, supports, plates, lays, views, later: LATER };
 }

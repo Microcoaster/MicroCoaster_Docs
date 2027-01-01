@@ -27,7 +27,7 @@ Dans la boîte :
 
 À avoir à portée de main :
 
-- une lame, pour couper la spine et les rails, et un mètre ruban ;
+- un cutter, pour couper la spine et les rails, et un mètre ruban ;
 - un très petit tournevis plat, du type utilisé pour les lunettes, pour ouvrir les maillons ;
 - des brucelles (pince fine de modélisme) pour le train ;
 - de la colle cyanoacrylate (super glue) pour les garde-corps des [passerelles](/legacy/manual#11-installer-la-passerelle-de-freinage). Elle n'est pas dans la boîte ;

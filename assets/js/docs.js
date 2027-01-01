@@ -399,15 +399,95 @@
     else location.href = field.form.action;
   });
 
-  /* Une boucle animée s'arrête sur son image fixe, et repart. */
+  /* Une boucle animée s'arrête sur l'image en cours, et reprend au même endroit. Ses images sont lues une à une (ImageDecoder) et dessinées
+     sur un canevas posé sur l'image. Un navigateur qui ne sait pas le faire garde l'ancien geste : l'image fixe, puis la boucle depuis le début. */
+  function player(img) {
+    var canvas = document.createElement('canvas');
+    var ctx = null;
+    var decoder = null;
+    var timer = 0;
+    var frame = 0;
+    var count = 0;
+    var token = 0;
+    var paused = false;
+    var seen = false;
+    var ready = false;
+    var asked = false;
+    canvas.className = 'loop-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    function next() {
+      clearTimeout(timer);
+      if (!ready || paused || !seen) return;
+      if (img.closest('.scene-live')) { timer = setTimeout(next, 500); return; } // la vue 3D a pris sa place
+      var mine = ++token;
+      var from = performance.now();
+      decoder.decode({ frameIndex: frame }).then(function (result) {
+        var picture = result.image;
+        var wait = (picture.duration || 50000) / 1000;
+        if (mine !== token) return picture.close();
+        if (!ctx) {
+          canvas.width = picture.displayWidth;
+          canvas.height = picture.displayHeight;
+          ctx = canvas.getContext('2d');
+        }
+        ctx.drawImage(picture, 0, 0);
+        picture.close();
+        if (!canvas.parentNode) img.parentNode.appendChild(canvas);
+        frame = (frame + 1) % count;
+        timer = setTimeout(next, Math.max(0, wait - (performance.now() - from)));
+      }).catch(function () {
+        ready = false;
+        if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      });
+    }
+    function load() {
+      if (asked) return;
+      asked = true;
+      fetch(img.currentSrc || img.src).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.arrayBuffer();
+      }).then(function (data) {
+        decoder = new window.ImageDecoder({ data: data, type: 'image/webp' });
+        return Promise.all([decoder.tracks.ready, decoder.completed]);
+      }).then(function () {
+        count = decoder.tracks.selectedTrack.frameCount;
+        ready = count > 1;
+        next();
+      }).catch(function () {});
+    }
+    new IntersectionObserver(function (entries) {
+      seen = entries[entries.length - 1].isIntersecting;
+      if (seen && !asked) {
+        if (img.complete && img.naturalWidth) load();
+        else img.addEventListener('load', load, { once: true });
+      }
+      if (seen) next();
+    }).observe(img);
+    return {
+      able: function () { return ready; },
+      set: function (stop) {
+        paused = stop;
+        token += 1;
+        clearTimeout(timer);
+        if (!stop) next();
+      },
+    };
+  }
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $$('[data-loop]').forEach(function (btn) {
       var img = btn.parentNode.querySelector('picture img');
       var moving = img.getAttribute('src');
+      var reel = window.ImageDecoder && window.IntersectionObserver ? player(img) : null;
+      var stopped = false; // l'ancien geste est en cours
       btn.hidden = false;
       btn.addEventListener('click', function () {
         var stop = btn.classList.toggle('is-off');
-        img.src = stop ? moving.replace(/\.webp/, '-840.webp') : moving;
+        if (reel && reel.able() && !stopped) reel.set(stop);
+        else {
+          stopped = stop;
+          if (reel) reel.set(stop);
+          img.src = stop ? moving.replace(/\.webp/, '-840.webp') : moving;
+        }
         var label = btn.getAttribute('aria-label');
         btn.setAttribute('aria-label', btn.dataset.other);
         btn.dataset.other = label;
