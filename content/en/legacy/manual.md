@@ -287,7 +287,7 @@ The [Track-Bridge](part:legacy-track-bridge) goes above the head nearest to the 
 
 Glue the fence to the deck with super glue, which is not included. How much to put on each post is in [Catwalks](/legacy/tips#catwalks).
 
-::assembly glue-brake | A drop in each slot, then the fence goes down in one go
+::assembly glue-brake | One drop in each slot, the railing goes down in a single move, and the catwalk will sit on its two brackets
 
 ### 11.2 The brackets
 

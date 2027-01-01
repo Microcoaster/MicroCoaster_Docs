@@ -6,7 +6,7 @@
 
 import { stage } from './cut-scene.js';
 import { V, HEAD, BOLT, clamp, rig, frame, reader } from './rig.js';
-import { three } from './three.js';
+import { rise, three } from './three.js';
 import { raise } from './raise.js';
 import { lay } from './ground.js';
 
@@ -157,7 +157,7 @@ function looping(kit) {
     }
     for (let s = -MORE + HIDE - 25; s < L + MORE - HIDE + 125; ) { at.push(s); for (let i = 0; i < 10; i++) s += Math.sqrt(2 * 9810 * (TOP + 60 - read(clamp(s / L) * L).P.y)) * 0.17 * (STEP / 10); }
     const out = [[-1, 0], [1, L]].map(([w, s]) => { const q = read(s + w * (MORE - HIDE)); return { at: q.P, out: q.t.clone().multiplyScalar(w) }; });
-    return three(kit, { tools, read, from: -MORE, to: L + MORE, ties: Math.round((L + 2 * MORE) / 9.4), run: { step: STEP, still: at.findIndex((s) => s > L / 2 + 50) * STEP, at }, fades: out, eye: view.aim.clone().addScaledVector(view.dir, view.far), aim: view.aim, extent: 800 });
+    return rise(kit, three(kit, { tools, read, from: -MORE, to: L + MORE, ties: Math.round((L + 2 * MORE) / 9.4), run: { step: STEP, still: at.findIndex((s) => s > L / 2 + 50) * STEP, at }, fades: out, eye: view.aim.clone().addScaledVector(view.dir, view.far), aim: view.aim, extent: 800 }));
   };
   return film;
 }

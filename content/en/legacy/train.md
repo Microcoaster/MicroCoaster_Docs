@@ -130,14 +130,15 @@ The three chassis are not identical. Sort the parts before you start.
 
 ### Step 7: the seats
 
-::assembly train-seats | The lap bar onto the tower, the tower onto the seat, then the seat into the body
+::assembly train-seats | The lap bar onto the backrest, then the seat leaned forward and the backrest leaned back, clipped back to back
 
-1. Put a lap bar onto its tower.
-2. Put the tower onto a seat.
-3. Press the seat into the coach body. A coach body holds four seats, in two rows of two.
-4. Do the same for the three bodies.
+1. Spread the two arms of a lap bar a little and get their tips into the holes of the backrest, the white part, one side after the other.
+2. Lean the seat, the orange part, forward and get its peg into the front slot of the body. Bring it upright.
+3. Lean the backrest the other way, backwards, and get its peg into the rear slot. Bring it upright against the seat and squeeze the two together until they click. Keep the lap bar raised meanwhile, then lower it. The parts are small and it takes some force: if they catch, wiggle them slightly.
+4. A coach body holds four seats, in two rows of two. Start with the front row.
+5. Do the same for the three bodies.
 
-For more stability, you can put very small drops of super glue on certain connections, used sparingly. Never glue a lap bar to its tower: it must still open.
+For more stability, you can put very small drops of super glue on certain connections, used sparingly. Never glue a lap bar to its backrest: it must still open.
 
 ### Step 8: the front cover and the bodies
 
@@ -191,7 +192,7 @@ This is a well known problem of model coasters. It has three causes.
 
 ### A piece will not stay on
 
-[Open a ticket](/help/support) before you cut or glue anything. On the lap bar tower, the fix can be to take a very thin slice, 0.2 mm, off the front stud underneath the tower.
+[Open a ticket](/help/support) before you cut or glue anything. On the backrest that holds the lap bar (lap bar tower), the fix can be to take a very thin slice, 0.2 mm, off the front stud underneath it.
 
 ### A coach hangs loose, with a gap at the joint
 

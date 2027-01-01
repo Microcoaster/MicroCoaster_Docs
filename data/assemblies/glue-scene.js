@@ -1,11 +1,12 @@
 /* Deux boucles de la colle (directive ::assembly) :
      spine-join   une tige souple collée dans le creux de deux longueurs de spine
-     glue-brake   la passerelle de freinage : une goutte dans chaque logement, puis le garde-corps descend
+     glue-brake   la passerelle de freinage : une goutte dans chaque logement, le garde-corps descend, puis le tout va se poser sur
+                  ses deux consoles, sur la zone de freinage du circuit
    Le tablier et le garde-corps viennent du modèle ; son bord y est plein. Le rebord et ses encoches, une par poteau, sont
    dessinés ici d'après les planches du manuel. Repère du tablier, millimètres : x le long, z < 0 le bord extérieur. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
-import { stage } from './cut-scene.js';
+import { find, stage } from './cut-scene.js';
 import { glueBottle } from '/js/scene.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -40,9 +41,13 @@ function rim(spec, material) {
 }
 
 function glue(kit, spec) {
-  const mid = (spec.x[0] + spec.x[1]) / 2, set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 170 });
-  const world = new THREE.Group();
-  world.position.y = -3.6; // posé à plat
+  const mid = (spec.x[0] + spec.x[1]) / 2, at = find(kit.legacy, spec.deck), home = V(at[0], at[1], at[2]), rest = new THREE.Quaternion(at[3], at[4], at[5], at[6]);
+  const set = stage(kit, { fov: 15 }, V(mid, 0, 0).applyQuaternion(rest).add(home), 330, { models: /^(platform|foot|base|support|joint|hub|tie|bridge|brake-run|lift-unit|catwalk-bracket)/, shade: 420 });
+  // La table : devant la zone de freinage, du côté extérieur de la courbe.
+  const world = new THREE.Group(), ahead = V(1, 0, 0).applyQuaternion(rest).setY(0).normalize(), table = V(0, 0, -1).applyQuaternion(rest).setY(0).normalize().multiplyScalar(300).add(home).setY(-3.6), flat = new THREE.Quaternion().setFromUnitVectors(V(1, 0, 0), ahead);
+  if (ahead.x < -0.999) flat.setFromAxisAngle(V(0, 1, 0), Math.PI);
+  world.position.copy(table);
+  world.quaternion.copy(flat);
   set.scene.add(world);
   const load = (name, material) => {
     const o = kit.parts.get(name).clone(true);
@@ -73,7 +78,7 @@ function glue(kit, spec) {
   // Le calendrier : les trois premières gouttes lentement, les suivantes vite.
   const skip = spec.empty === null ? 0 : 1.5, START = 1.5 + skip, N = spec.at.length, drops = [];
   { let t = START; for (let i = 0; i < N; i++) { drops.push(t); t += i < 2 ? 1.05 : i < 3 ? 0.8 : 0.42; } }
-  const last = drops[N - 1], T = { away: last + 0.45, down: last + 1.3, touch: last + 2.9, home: last + 3.6, wide: last + 4.9, end: last + 6.4 };
+  const last = drops[N - 1], T = { away: last + 0.45, down: last + 1.3, touch: last + 2.9, home: last + 3.6, wide: last + 4.9, fly: last + 5.3, land: last + 7.9, end: last + 10.6 };
   const z = (IN + OUT) / 2, HOVER = 3.4;
   const xAt = (t) => {
     if (t <= drops[0]) return spec.at[0];
@@ -104,11 +109,9 @@ function glue(kit, spec) {
     });
     // Le garde-corps attend au-dessus, puis glisse dans l'axe de ses poteaux.
     const high = 1 - ramp(t, T.down, T.touch), press = 1 - ramp(t, T.touch, T.home);
-    rail.position.copy(slide).multiplyScalar(5.6 * press + 40 * high);
+    rail.position.copy(slide).multiplyScalar(5.6 * press + 150 * high);
     rail.position.z = 0;
-    rail.visible = t > T.down - 0.75;
-    railInk.transparent = t < T.down;
-    railInk.opacity = ramp(t, T.down - 0.75, T.down - 0.2);
+    rail.visible = t > T.down - 0.3;
     deckInk.color.copy(built).lerp(fresh, ramp(t, T.home + 0.1, T.home + 0.6));
     if (spec.empty === null) cross.visible = false;
     else {
@@ -117,6 +120,10 @@ function glue(kit, spec) {
       red.opacity = on;
       cross.scale.setScalar(0.6 + 0.4 * on);
     }
+    // Collée, la passerelle va se poser sur ses deux consoles : elle passe au-dessus, puis descend.
+    const fly = ramp(t, T.fly, T.land - 0.7), drop = ramp(t, T.land - 0.9, T.land);
+    world.position.lerpVectors(table, home, fly).add(V(0, 46 * fly * (1 - drop) + 30 * Math.sin(Math.PI * fly) * (1 - fly), 0));
+    world.quaternion.slerpQuaternions(flat, rest, fly);
     // La caméra : l'ensemble, le bec de près, puis elle recule avec les gouttes et pour le garde-corps.
     const wide = { p: V(mid, 12, -22), far: 560 * (span / 180), d: V(-0.42, 0.72, -1) };
     const near = { p: V(x + 5, 15, -26), far: 235, d: out.clone().setX(-0.45) };
@@ -125,8 +132,11 @@ function glue(kit, spec) {
     const stops = [[0, wide], [0.25, wide], [START - 0.35, near], [drops[2], near], [drops[4], run], [last, run], [T.down + 0.2, land], [T.home + 0.3, land], [T.wide, wide], [99, wide]];
     let k = 0;
     while (stops[k + 1][0] <= t) k++;
-    const [t0, a] = stops[k], [t1, b] = stops[k + 1], u = ramp(t, t0, t1), p = a.p.clone().lerp(b.p, u).add(world.position);
-    set.look(p.clone().addScaledVector(a.d.clone().lerp(b.d, u).normalize(), a.far * (b.far / a.far) ** u), p);
+    const [t0, a] = stops[k], [t1, b] = stops[k + 1], u = ramp(t, t0, t1), p = a.p.clone().lerp(b.p, u).applyQuaternion(flat).add(table), d = a.d.clone().lerp(b.d, u).normalize().applyQuaternion(flat);
+    const v = ramp(t, T.fly - 0.2, T.land - 0.9), far = a.far * (b.far / a.far) ** u;
+    p.lerp(V(mid, -6, -12).applyQuaternion(rest).add(home), v);
+    d.lerp(V(-0.35, 0.62, -1).normalize().applyQuaternion(flat), v).normalize();
+    set.look(p.clone().addScaledVector(d, far * (960 / far) ** v), p);
     cross.quaternion.copy(set.camera.quaternion);
   };
   return { scene: set.scene, camera: set.camera, pose, total: T.end, done: T.end, blur: 10, fps: 20, info: { drops, T } };

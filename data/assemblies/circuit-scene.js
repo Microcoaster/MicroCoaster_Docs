@@ -66,5 +66,5 @@ export function circuit(kit, view) {
 
 export const CIRCUIT = {
   classic: (kit) => circuit(kit),
-  'on-ride-classic': (kit) => { const s = source(kit); return ride(kit, s.data, 6.5, s.dress); },
+  'on-ride-classic': (kit) => { const s = source(kit); return ride(kit, s.data, 2, s.dress, 420); },
 };

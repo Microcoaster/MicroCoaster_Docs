@@ -4,7 +4,8 @@
      train-chassis    un châssis de wagon : la barre d'attelage, l'ensemble de roues, la pièce qui se clipse, quatre vis à moitié
      train-variants   les trois châssis de wagon côte à côte : la tige, la boule, et le dernier sans clip
      train-coupling   les quatre châssis s'attellent
-     train-seats      un siège : la tour, la barre de maintien, puis les trois autres
+     train-seats      un siège : la barre s'écarte autour de la tour, puis l'assise penchée en avant et la tour
+                      penchée en arrière entrent chacune leur ergot, et se clipsent dos à dos ; les trois autres de même
      train-bodies     le capot et les caisses se posent, le train se retourne, les vis se serrent
    Les pièces viennent du modèle du train (data/scenes/legacy.json, `train`) ; celles du châssis, de train-chassis.js.
    Repère d'un véhicule : x devant, y à gauche, z en haut. Cotes en millimètres. */
@@ -270,27 +271,56 @@ function seats(kit) {
   for (const s of screws) s.visible = false;
   world.add(group);
   set.scene.add(world);
-  const T = { bar: [0.7, 1.9], tower: [2.3, 3.6], seat: [4.1, 5.6], next: [6.1, 6.8, 7.5], fall: 1.1, end: 10.4 };
-  const kinds = { siege: /^garniture/, tour: /^coque/, barre: /^harnais/ };
-  const homes = new Map();
+  const T = { bar: [0.5, 1.8], snap: [2.6, 3.2], lift: 4.3, next: [14.1, 16.3, 18.5], end: 23.2 };
+  const kinds = { siege: /^garniture/, barre: /^harnais/ }, homes = new Map();
   for (const k of [0, 1, 2, 3]) for (const m of parts[`seat${k}`].children) homes.set(m, m.position.clone());
-  // Tout se prépare posé sur la table : le siège et la tour côte à côte, devant la caisse.
-  const FLOOR = 5.2, lowest = (test) => Math.min(...parts.seat0.children.filter((m) => test(m.kind)).map(under));
-  const chair = V(12, -44, FLOOR - lowest((k) => kinds.siege.test(k))), stand = V(-13, -46, FLOOR - lowest((k) => !kinds.siege.test(k)));
+  const bar = parts.seat0.children.find((m) => kinds.barre.test(m.kind));
+  { // la barre est souple : chacun de ses deux bras s'écarte pour passer autour de la tour, puis sa pointe se referme dans son trou
+    const g = (bar.geometry = bar.geometry.clone()), p = g.attributes.position;
+    g.morphTargetsRelative = true;
+    g.morphAttributes.position = [-1, 1].map((side) => {
+      const d = new Float32Array(3 * p.count);
+      for (let i = 0; i < p.count; i++) if (p.getY(i) * side > 0) d[3 * i + 1] = side * 1.7 * smooth(1 - (p.getX(i) + 0.6) / 7);
+      return new THREE.BufferAttribute(d, 3);
+    });
+    bar.updateMorphTargets();
+  }
+  // Deux pièces séparées, chacune avec son seul ergot : l'assise (orange) à l'avant, le dossier (blanc, qui porte la barre) à l'arrière.
+  const halves = [0, 1, 2, 3].map((k) => {
+    const whole = parts[`seat${k}`], x = homes.get(whole.children.find((m) => kinds.siege.test(m.kind))).x + 3.06, two = [new THREE.Group(), new THREE.Group()];
+    for (const m of [...whole.children]) two[kinds.siege.test(m.kind) ? 0 : 1].add(m);
+    whole.add(...two);
+    return { whole, bar: two[1].children.find((m) => kinds.barre.test(m.kind)), seat: two[0], back: two[1], toe: V(x + 1.25, 0, 10.15), heel: V(x - 6.75, 0, 10.15) };
+  });
+  // Tout se prépare posé sur la table : l'assise et le dossier côte à côte, devant la caisse.
+  const FLOOR = 5.2, lowest = (test) => Math.min(...[...homes.keys()].filter((m) => test(m.kind)).map(under));
+  const chair = V(12, -44, FLOOR - lowest((k) => kinds.siege.test(k))), stand = V(-13, -46, FLOOR - lowest((k) => /^coque/.test(k)));
   const hop = (a, b, u, up) => a.clone().lerp(b, u).add(V(0, 0, up * Math.sin(Math.PI * u)));
-  const view = travel(set, [[0, V(2, 9, 24), V(0.35, 0.7, 1), 235], [T.tower[1], V(4, 9, 24), V(0.4, 0.7, 1), 225], [T.seat[1], V(0, 10, 0), V(0.7, 0.65, 1), 165], [T.next[2] + 1.2, V(0, 9, 0), V(0.6, 0.6, 1), 180], [T.end, V(0, 9, 0), V(0.42, 0.55, 1), 175]]);
+  const shake = (t, a, b, n) => (t > a && t < b ? Math.sin(((t - a) / (b - a)) * Math.PI * 2 * n) * Math.sin(((t - a) / (b - a)) * Math.PI) : 0);
+  /* Chaque pièce se penche à l'opposé de l'autre (`side` : 1 vers l'avant, -1 vers l'arrière), cherche sa fente, y entre son ergot, puis
+     se redresse. Elles butent dos à dos, encore un peu ouvertes : on les serre l'une vers l'autre, ça résiste, et ça claque au milieu. */
+  const UP = 1.9, DEEP = 1.2, OPEN = 0.13, LEAN = 0.44;
+  const clip = (g, pivot, side, t, squeeze, from) => { // `t` : le temps depuis le départ de la pièce ; `squeeze` : depuis le début du serrage
+    const hover = DEEP + 0.5, fly = smooth(t / 1.3), hunt = shake(t, 1.3, 2.25, 1.5) * 1.1, enter = smooth((t - 2.15) / 0.35), rise = smooth((t - 2.65) / 0.75);
+    const force = shake(squeeze, 0, 1.1, 2), snap = clamp((squeeze - 1.05) / 0.12), after = squeeze - 1.17, ring = after > 0 ? Math.exp(-after * 14) * Math.sin(after * 30) : 0;
+    const lean = side * (LEAN * fly * (1 - rise) + OPEN * rise * (1 - snap) + 0.035 * force + 0.015 * ring);
+    g.rotation.y = lean;
+    g.position.copy(pivot).sub(pivot.clone().applyAxisAngle(V(0, 1, 0), lean)).add(hop(from, V(0, 0, hover), fly, 9)).add(V(hunt * (1 - enter), 0, -hover * enter - 0.12 * Math.max(0, hunt)));
+  };
+  const both = (h, t, slow, a, b) => { const u = t / slow, second = 3.3; clip(h.seat, h.toe, 1, u, u - second - 3.6, a); clip(h.back, h.heel, -1, u - second, u - second - 3.6, b); h.bar.rotation.y = -UP * (1 - smooth((u - second - 5.1) / 0.8)); }; // la barre reste levée, puis se rabat
+  const row = V(1, 13, -6), side = V(0.06, 0.3, 1), view = travel(set, [[0, V(-14, 8.5, 44), V(0.75, 0.42, 1), 105], [T.snap[1] + 0.9, V(-14, 8.5, 44), V(0.75, 0.42, 1), 105], [T.lift + 0.1, V(-4, 11, 34), V(0.3, 0.42, 1), 165], [T.lift + 1.5, row, side, 116], [T.lift + 3.4, row, side, 116], [T.lift + 4.2, V(-3, 11, 8), side, 135], [T.lift + 5, row, side, 116], [T.lift + 9.2, row, side, 116], [T.next[0] + 0.4, V(-4, 13, 0), V(0.35, 0.5, 1), 165], [T.next[2] + 2.6, V(-4, 13, 0), V(0.35, 0.5, 1), 165], [T.end, V(0, 11, 0), V(0.5, 0.6, 1), 175]]);
   const pose = (t) => {
     lay(world, 0, 13.6, 5.2, 22);
     world.position.x = -8;
-    const whole = hop(chair, V(), ramp(t, ...T.seat), 26), tower = hop(stand, chair, ramp(t, ...T.tower), 24), bar = 1 - ramp(t, ...T.bar);
-    for (const m of parts.seat0.children) {
-      m.position.copy(homes.get(m)).add(kinds.siege.test(m.kind) || t > T.tower[1] ? whole : tower);
-      if (kinds.barre.test(m.kind)) { m.position.z += 60 * bar; m.visible = bar < 1; }
-    }
-    T.next.forEach((from, i) => { const g = parts[`seat${[1, 2, 3][i]}`], u = 1 - ramp(t, from, from + T.fall); g.visible = t > from; g.position.z = 60 * u; });
+    const come = 1 - ramp(t, ...T.bar), feel = shake(t, T.bar[1], T.snap[0], 2);
+    bar.position.copy(homes.get(bar)).add(V(-62 * come, 0, 26 * come + 0.5 * feel));
+    T.snap.forEach((at, i) => { bar.morphTargetInfluences[i] = (1 - clamp((t - at) / 0.1)) * (t > T.bar[0] ? 1 : 0); });
+    both(halves[0], t - T.lift, 1, chair, stand);
+    if (t < T.lift + 3.3) bar.rotation.y = 0.1 * feel - UP * ramp(t, T.snap[1] + 0.25, T.snap[1] + 1.0);
+    T.next.forEach((from, i) => { const h = halves[i + 1]; h.whole.visible = t > from; both(h, t - from, 0.36, V(-70, 0, 62), V(-70, 0, 62)); });
     view(t);
   };
-  return { scene: set.scene, camera: set.camera, pose, total: T.end, done: T.end, blur: 10, fps: 20 };
+  return { scene: set.scene, camera: set.camera, pose, total: T.end, done: T.end, blur: 10, fps: 17 };
 }
 
 /* ---------- Les caisses, posées puis vissées ---------- */

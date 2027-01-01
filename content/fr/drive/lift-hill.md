@@ -21,7 +21,7 @@ Le Lift V1 est le lift à chaîne de la Legacy Series. Il existe en deux version
 
 Une chaîne circule dans une rainure au-dessus et au-dessous des segments du lift. Certains maillons portent un crochet. Le crochet attrape le taquet situé sous le train et l'emmène jusqu'en haut, où la crête lâche le train.
 
-::assembly chain-catch | Le train attend au pied du lift. La chaîne démarre, un crochet vient contre le taquet et emmène le train jusqu'en haut. Le lift est montré en transparence
+::assembly chain-catch | Le train attend au pied du lift. La chaîne démarre, un crochet vient contre le taquet et emmène le train jusqu'en haut. Passé la crête, elle le lâche et il fait le tour du circuit. De près, le lift est montré en transparence
 
 ::gallery kit-legacy-kit 16,17 | Le train pris au pied du lift, puis en haut
 

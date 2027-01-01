@@ -819,7 +819,7 @@ function melt(THREE, { renderer, scene, floor, fades, materials, meshes }) {
   cut(dark, (shader) => { shader.fragmentShader = shader.fragmentShader.replace(start, `${start}\nif (past() > -200.0) discard;`); });
   for (const mesh of meshes) mesh.customDepthMaterial = dark;
 
-  const size = new THREE.Vector2(), layer = new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType });
+  const size = new THREE.Vector2(), layer = new THREE.WebGLRenderTarget(1, 1, { samples: matchMedia('(pointer: coarse)').matches ? 2 : 4, type: THREE.HalfFloatType });
   const sheet = new THREE.Scene(), lens = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), page = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     uniforms: { layer: { value: layer.texture } }, transparent: true, depthTest: false, depthWrite: false,
     vertexShader: 'varying vec2 vAt;\nvoid main() { vAt = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
@@ -1161,8 +1161,22 @@ export async function view(canvas, options) {
   };
   // Le train roule : une image après l'autre, tant qu'on ne l'arrête pas.
   let last = 0; // l'heure de l'image précédente ; 0 : à l'arrêt
+  // Un appareil qui peine dessine moins de points, un cran à la fois, jusqu'à suivre : la vue reste nette et le train fluide.
+  let count = 0, spent = 0;
+  const ease = (ms) => {
+    if (ms > 400) return; // l'onglet dormait
+    count += 1;
+    if (count > 6) spent += ms; // les premières images préparent les couleurs et les ombres
+    if (count < 36) return;
+    const ratio = renderer.getPixelRatio(), least = Math.min(ratio, 1);
+    if (spent / 30 > 34 && ratio > least) {
+      renderer.setPixelRatio(Math.max(least, ratio * 0.8));
+    }
+    count = spent = 0;
+  };
   const roll = (now) => {
     if (gone || !last) return;
+    if (!options.pixelRatio) ease(now - last);
     let left = Math.min(0.1, Math.max(0, now - last) / 1000);
     last = now;
     for (; left > 0; left -= 0.008) train.go(Math.min(left, 0.008));
@@ -1315,6 +1329,7 @@ function start() {
       const action = button.dataset.sceneDo;
       if (action === 'close') {
         close();
+        figure.shut = true; // refermée exprès : elle ne repart pas seule
         figure.querySelector('[data-scene-open]').focus();
       } else if (open.current) {
         if (action === 'in') open.current.zoom(0.8);
@@ -1328,15 +1343,16 @@ function start() {
       }
     });
   }
-  // La planche en tête de page démarre seule, quand la page a fini de charger.
+  // La planche en tête de page démarre seule, quand la page a fini de charger, et repart quand on y revient.
   const first = document.querySelector('figure[data-scene][data-run=""]');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
   if (!first || calm) return;
+  const seen = (figure) => { const r = figure.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
   const begin = () => {
     const sight = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      sight.disconnect();
-      if (!open) show(first);
+      if (!entry.isIntersecting || first.shut) return;
+      // Une autre planche a pu prendre sa place : elle repart dès qu'on remonte, sauf si cette autre est encore à l'écran.
+      if (!open || (open.figure !== first && !seen(open.figure))) show(first);
     });
     sight.observe(first);
   };

@@ -287,7 +287,7 @@ Le [Track-Bridge](part:legacy-track-bridge) prend place au-dessus de la tête la
 
 Collez le garde-corps sur le tablier à la colle cyanoacrylate (super glue), qui n'est pas fournie. La dose par poteau est dans [Passerelles](/legacy/tips#passerelles).
 
-::assembly glue-brake | Une goutte dans chaque logement, puis le garde-corps descend d'un seul geste
+::assembly glue-brake | Une goutte dans chaque logement, le garde-corps descend d'un seul geste, et la passerelle ira se poser sur ses deux consoles
 
 ### 11.2 Les consoles
 

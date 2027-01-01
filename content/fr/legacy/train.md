@@ -130,14 +130,15 @@ Les trois châssis ne sont pas identiques. Triez les pièces avant de commencer.
 
 ### Étape 7 : les sièges
 
-::assembly train-seats | La barre de maintien sur la tour, la tour sur le siège, puis le siège dans la caisse
+::assembly train-seats | La barre de maintien sur le dossier, puis l'assise penchée en avant et le dossier penché en arrière, clipsés dos à dos
 
-1. Posez une barre de maintien sur sa tour.
-2. Posez la tour sur un siège.
-3. Emboîtez le siège dans la caisse du wagon. Une caisse porte quatre sièges, en deux rangs de deux.
-4. Faites de même pour les trois caisses.
+1. Écartez un peu les deux bras d'une barre de maintien et faites entrer leurs pointes dans les trous du dossier, la pièce blanche, un côté après l'autre.
+2. Penchez l'assise, la pièce orange, vers l'avant et entrez son ergot dans la fente avant de la caisse. Redressez-la.
+3. Penchez le dossier dans l'autre sens, vers l'arrière, et entrez son ergot dans la fente arrière. Redressez-le contre l'assise et serrez les deux l'un vers l'autre jusqu'au clic. Gardez la barre de maintien levée pendant ce temps, puis rabattez-la. Les pièces sont petites et ça force un peu : si ça bute, bougez-les légèrement.
+4. Une caisse porte quatre sièges, en deux rangs de deux. Commencez par le rang avant.
+5. Faites de même pour les trois caisses.
 
-Pour plus de tenue, vous pouvez mettre de très petites gouttes de super glue sur certaines liaisons, avec parcimonie. Ne collez jamais une barre de maintien sur sa tour : elle doit continuer à s'ouvrir.
+Pour plus de tenue, vous pouvez mettre de très petites gouttes de super glue sur certaines liaisons, avec parcimonie. Ne collez jamais une barre de maintien sur son dossier : elle doit continuer à s'ouvrir.
 
 ### Étape 8 : le capot avant et les caisses
 
@@ -191,7 +192,7 @@ C'est un problème bien connu des coasters miniatures. Il a trois causes.
 
 ### Une pièce ne tient pas en place
 
-[Ouvrez un ticket](/help/support) avant de couper ou de coller quoi que ce soit. Sur la tour de la barre de maintien (lap bar tower), la solution peut être de retirer une tranche très fine, 0,2 mm, du plot avant situé sous la tour.
+[Ouvrez un ticket](/help/support) avant de couper ou de coller quoi que ce soit. Sur le dossier qui porte la barre de maintien (lap bar tower), la solution peut être de retirer une tranche très fine, 0,2 mm, du plot avant situé sous ce dossier.
 
 ### Un wagon pend, avec un jeu à l'articulation
 

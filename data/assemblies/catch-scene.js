@@ -1,6 +1,7 @@
 /* La boucle du train pris par la chaîne (directive ::assembly) :
      chain-catch   le train attend au pied du lift ; la chaîne démarre, un crochet vient contre le taquet, et l'emmène.
-                   Le train ne bouge jamais avant le contact : rien d'autre que la chaîne ne le fait monter
+                   Le train ne bouge jamais avant le contact : rien d'autre que la chaîne ne le fait monter. Passé la
+                   crête, elle le lâche : il fait le tour du circuit et revient s'arrêter au pied du lift, d'où la boucle repart
 Le taquet est celui du modèle du train, moulé dans la base du châssis : un demi-cylindre en travers,
    juste derrière le trou carré (photos 9 et 11 de legacy-python-coach). Sa face arrière est à x = 0,55 et elle descend à
    z = 1,3 : la chaîne, tendue, est relevée de RISE pour que le crochet s'y appuie. Le lift, le rail et les roues de notre côté
@@ -10,21 +11,26 @@ import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { body, clip, merge } from './chain-scene.js';
 import { trim, unitDetail } from './unit-detail.js';
-import { offset } from '/js/scene.js';
+import { offset, pace } from '/js/scene.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (u) => Math.min(1, Math.max(0, u));
 const smooth = (u) => { const x = clamp(u); return x * x * x * (x * (x * 6 - 15) + 10); };
 
-const START = 3.4, HIT = 5.2, SLOW = 15, SPEED = 64, SPOT = 74, TAB = { back: 0.48, x: 1.5, z: 2.33, r: 1.05, half: 2.35 }, RISE = 1.4, FACE = 4.62, T = { near: 1.2, close: 4.2, away: 8.2, wide: 10.4, end: 14.2 };
+const SLOW = 15, SPOT = 74, TAB = { back: 0.48, x: 1.5, z: 2.33, r: 1.05, half: 2.35 }, RISE = 1.4, FACE = 4.62;
+const LAP = { start: 2.5, hit: 4.1, speed: 100, near: 0.5, close: 2.9, away: 6.6, wide: 8.6, end: 40 };
+
+const AFAR = { at: V(302, 92, 0), dir: V(0.3, 0.42, -0.9), reach: 2820 }; // le même recul, pour la vue de l'avant
+const WIDE = { at: V(302, 92, 0), reach: 2820 }; // tout le circuit, le temps que le train en fasse le tour
 
 /** `front` : la même scène sans transparence, vue de l'avant, pour l'ouverture de la page de la chaîne (open-scene.js). */
 export function grab(kit, front = false) {
-  const data = kit.legacy, track = data.track, train = data.train, set = stage(kit, { fov: 15 }, V(0, 0, 0), 5000, { models: front ? /^(?!chain|catwalk|railing|screw)/ : /^(lift|platform|foot|base|support|joint|hub)/, shade: 420 });
+  const T = LAP, { start: START, hit: HIT, speed: SPEED } = T;
+  const data = kit.legacy, track = data.track, train = data.train, set = stage(kit, { fov: 15 }, V(0, 0, 0), 5000, { models: front ? /^(?!chain|catwalk|railing|screw)/ : /^(?!chain|catwalk|railing|screw|rail$|spine)/, shade: 640 });
   const { scene, camera, look } = set, black = new THREE.Color(kit.INK.fresh), grey = new THREE.Color(kit.INK.built), pale = new THREE.Color(kit.INK.chain);
   const see = (color, more) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05, transparent: true, shadowSide: THREE.DoubleSide, ...more });
   const ghost = see(kit.INK.built), box = []; // box : les matières du boîtier, que l'œil traverse en s'approchant
-  scene.traverse((n) => { if (n.isMesh && /^lift/.test(n.userData.model || '')) n.material = ghost; });
+  scene.traverse((n) => { if (n.isMesh && /^(lift|tie)/.test(n.userData.model || '')) n.material = ghost; });
   if (!front) { // les supports plantés entre l'œil et le taquet s'effacent pendant le gros plan
     const leg = see(kit.INK.built), zone = new THREE.Box3(V(20, 12, -200), V(130, 110, -14)), b = new THREE.Box3();
     scene.updateMatrixWorld(true);
@@ -38,12 +44,12 @@ export function grab(kit, front = false) {
     scene.traverse((n) => { if (n.isMesh && n.userData.model === 'lift-unit') units.push(n); });
     units.forEach((n) => trim(THREE, n));
     scene.add(unitDetail(THREE, { ink: shell, smooth: shell, steel: veiled(set.paint.metal), brass: veiled(std(0xb08d4a, 0.4, 0.4)), dark: veiled(std(0x1b1c20, 0.7)), seam: veiled(std(0x6d717a, 0.6)), logo: kit.logo }).group);
-    if (front) for (const [a, b] of track.spine) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(offset(THREE, track.path.slice(a, b + 1).filter((q, i, l) => i % 2 === 0 || i === l.length - 1), 0, track.spineOffset, false), false, 'centripetal'), b - a, track.spineRadius, 12), ink); m.castShadow = true; scene.add(m); }
+    for (const [a, b] of track.spine) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(offset(THREE, track.path.slice(a, b + 1).filter((q, i, l) => i % 2 === 0 || i === l.length - 1), 0, track.spineOffset, false), false, 'centripetal'), b - a, track.spineRadius, 12), ink); m.castShadow = true; scene.add(m); }
   }
   // Les deux rails, le nôtre à part.
-  const thin = (path) => path.filter((q, i) => i % 2 === 0 || i === path.length - 1), loop = front ? thin(track.lift.slice(0, -1)).concat(thin(track.path.slice(0, -1))) : thin(track.path.slice(-220)).concat(thin(track.lift));
+  const thin = (path) => path.filter((q, i) => i % 2 === 0 || i === path.length - 1), loop = thin(track.lift.slice(0, -1)).concat(thin(track.path.slice(0, -1)));
   const rails = [-1, 1].map((side) => {
-    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(offset(THREE, loop, (side * track.gauge) / 2, 0, front), front, 'centripetal'), loop.length * 2, track.railRadius, 14, front), see(kit.INK.rail, { roughness: 0.45, metalness: 0 }));
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(offset(THREE, loop, (side * track.gauge) / 2, 0, true), true, 'centripetal'), loop.length * 2, track.railRadius, 14, true), see(kit.INK.rail, { roughness: 0.45, metalness: 0 }));
     m.castShadow = true;
     scene.add(m);
     return m;
@@ -91,14 +97,38 @@ export function grab(kit, front = false) {
   const DT = 0.005, way = [0];
   for (let t = 0; t < T.end + 1; t += DT) way.push(way[way.length - 1] + DT * (SLOW * smooth((t - START) / 0.5) + (SPEED - SLOW) * smooth((t - HIT - 0.9) / 1.8)));
   const run = (t) => { const k = Math.max(0, t) / DT, i = Math.min(way.length - 2, Math.floor(k)); return way[i] + (way[i + 1] - way[i]) * (k - i); }, zero = run(HIT);
+  // Le tour : accroché, le train suit le crochet ; dès que le crochet plonge derrière la crête, il roule seul, puis s'arrête au pied du lift.
+  const lap = [], free = line.crest - train.vehicles.reduce((n, x) => n + x, 0) / train.vehicles.length, wild = pace(line, train.vehicles), slowest = wild(free - 5), HOME = line.length + SPOT;
+  let off = 0, back0 = 0, END = 0;
   const gone = (t) => begin + (run(t) - zero) / data.chain.pitch;
-  const place = (t) => {
+  const held = (t) => {
     if (t <= HIT) return SPOT;
     const P = face(hook, gone(t));
     let lo = SPOT - 5, hi = SPOT + (run(t) - zero) * 1.3 + 8;
     for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2, q = touch(m); if (q.P.sub(P).dot(q.x) < 0) lo = m; else hi = m; }
     return (lo + hi) / 2;
   };
+
+  {
+    let s = SPOT, t = 0;
+    for (; HOME - s > 0.3 && t < 40; t += DT) {
+      lap.push(s);
+      if (!off) {
+        const next = t + DT <= HIT ? SPOT : held(t + DT);
+        if (s < line.crest - 120 || next - s > SPEED * DT * 0.6) { s = next; continue; }
+        off = t; // le crochet plonge : il ne pousse plus
+      }
+      const q = s % line.length, v = s < line.length ? Math.sqrt(Math.max(wild(q) ** 2 - slowest ** 2, 0) * 0.62 + SPEED ** 2) : SPEED;
+      if (!back0 && s > line.length - 420) back0 = t;
+      s += Math.min(v, Math.max(5, Math.sqrt(2 * 70 * (HOME - s)))) * DT;
+    }
+    END = Math.ceil(t * 10) / 10 + 0.3;
+    // La chaîne s'arrête pendant que le train est loin, sur un compte entier de crochets : elle se retrouve comme au départ.
+    const whole = 5 * data.chain.pitch, stop = way[Math.round((off + 1) / DT)], full = Math.ceil(stop / whole) * whole;
+    let i = Math.round((off + 1) / DT);
+    for (; i < way.length; i++) { const left = full - way[i - 1]; way[i] = way[i - 1] + Math.min(SPEED, Math.max(0, left * 3)) * DT; }
+  }
+  const place = (t) => { const k = clamp(t / DT / (lap.length - 1)) * (lap.length - 1), i = Math.min(lap.length - 2, Math.floor(k)); return lap[i] + (lap[i + 1] - lap[i]) * (k - i); };
 
   const M = new THREE.Matrix4(), scale = V(data.chain.pitch / 6, 1, 1), ink = new THREE.Color();
   const pose = (t) => {
@@ -119,19 +149,23 @@ export function grab(kit, front = false) {
       if (m.userData.dark) { m.userData.own ||= m.color.clone(); m.color.copy(m.userData.own).lerp(grey, m.userData.side ? clear : 0); }
     }
     if (front) { // l'œil, devant le train, recule avec lui
-      const at = V(0, 0, 6).applyMatrix4(frames[1]).add(V(26, 12, 0));
-      look(at.clone().addScaledVector(V(0.62, 0.62, -0.5).normalize(), 700), at);
+      const wide = smooth((t - off + 1.1) / 1.9) * (1 - smooth((t - back0 + 0.5) / 1.9));
+      const at = (t > back0 - 1 ? V(0, 0, 6).applyMatrix4(line.poses(SPOT, train)[1]) : V(0, 0, 6).applyMatrix4(frames[1])).add(V(26, 12, 0)).lerp(AFAR.at, wide);
+      look(at.clone().addScaledVector(V(0.62, 0.62, -0.5).lerp(AFAR.dir, wide).normalize(), 700 * (AFAR.reach / 700) ** wide), at);
       return;
     }
     // L'œil : le train au pied du lift, le taquet de près, puis la montée.
     const tag = V(0, 0, 0.6).applyMatrix4(frames[1]), up = V().setFromMatrixColumn(frames[1], 2), fore = V().setFromMatrixColumn(frames[1], 0);
     const close = smooth((t - T.near) / (T.close - T.near)) * (1 - smooth((t - T.away) / (T.wide - T.away)));
-    const far = t > T.away ? tag.clone().add(V(-10, -22, 0)) : V(105, 92, 0), at = far.lerp(tag.clone().addScaledVector(fore, -3).addScaledVector(up, 1.5), close);
+    const wide = smooth((t - off + 1.1) / 1.9) * (1 - smooth((t - back0 + 0.5) / 1.9)), home = t > back0 - 1;
+    const far = (t > T.away && !home ? tag.clone().add(V(-10, -22, 0)) : V(105, 92, 0)).lerp(WIDE.at, wide), at = far.lerp(tag.clone().addScaledVector(fore, -3).addScaledVector(up, 1.5), close);
     const dir = V(-0.42, 0.34, -0.9).normalize().lerp(V(0, 0, -1).addScaledVector(up, -0.04).addScaledVector(fore, 0.24).normalize(), close).normalize();
-    look(at.clone().addScaledVector(dir, (t > T.away ? 820 : 1000) * ((t > T.away ? 135 / 820 : 135 / 1000)) ** close), at);
+    const D = (t > T.away && !home ? 820 : 1000) + 0;
+    look(at.clone().addScaledVector(dir, D * (135 / D) ** close * (WIDE.reach / D) ** wide), at);
   };
-  if (front) return { scene, camera, pose: (t) => pose(2.9 + t), total: 11, done: 5, blur: 8, fps: 20 };
-  return { scene, camera, pose, total: T.end, done: T.wide, blur: 10, fps: 20, info: { hook, begin, best } };
+  // Vue de l'avant, l'attente au pied du lift est plus courte : la scène n'y bouge pas, la boucle la saute.
+  if (front) return { scene, camera, pose: (t) => pose(2 + t), total: END - 2, done: 4.5, loop: true, blur: 8, fps: 17, info: { off, back0, END } };
+  return { scene, camera, pose, total: END, done: T.hit + 0.6, loop: true, blur: 10, fps: 17, info: { hook, begin, best, off, freed: lap[Math.round(off / DT)], back0, END, free, crest: line.crest, length: line.length } };
 }
 
 export const CATCH = { 'chain-catch': grab };

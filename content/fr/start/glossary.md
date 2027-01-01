@@ -99,7 +99,7 @@ La voie se pose sur la structure dans cet ordre : la spine, les traverses, les r
 |---|---|---|
 | **Attelage** (coupling) | La liaison entre deux véhicules du train : une boule qui entre dans un clip. | [Étape 6 : l'attelage](/legacy/train#etape-6-l-attelage) |
 | **Barre d'attelage** (drawbar) | La pièce d'un châssis de wagon qui finit par une tige ou par une boule. | [Étapes 3 à 5 : les trois châssis de wagon](/legacy/train#etapes-3-a-5-les-trois-chassis-de-wagon) |
-| **Barre de maintien** (lap bar) | La retenue d'un siège. Elle se pose sur sa tour, et la tour sur le siège. | [Étape 7 : les sièges](/legacy/train#etape-7-les-sieges) |
+| **Barre de maintien** (lap bar) | La retenue d'un siège. Elle se monte sur le dossier, la pièce blanche, et s'ouvre et se ferme à la main. | [Étape 7 : les sièges](/legacy/train#etape-7-les-sieges) |
 | **Caisse de wagon** (coach body) | Le dessus d'un wagon. Elle porte quatre sièges et se pose sur un châssis de wagon. | [Étape 8 : le capot avant et les caisses](/legacy/train#etape-8-le-capot-avant-et-les-caisses) |
 | **Capot avant** (front cover) | Le dessus du châssis avant. | [Étape 8 : le capot avant et les caisses](/legacy/train#etape-8-le-capot-avant-et-les-caisses) |
 | **Châssis avant** (front chassis) | Le véhicule de tête du train, avec deux roulements à billes. On l'appelle aussi Zero-Coach. | [Étape 2 : le châssis avant](/legacy/train#etape-2-le-chassis-avant) |

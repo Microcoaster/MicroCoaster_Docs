@@ -6,7 +6,7 @@ forum: legacy
 updated: 2027-01-01
 ---
 
-::assembly chain-pull | Le train pris par la chaîne au pied du lift, jusqu'à la crête
+::assembly chain-pull | Le train pris par la chaîne au pied du lift, hissé jusqu'à la crête, puis lâché dans la descente
 
 La chaîne est la même dans tous les kits. Seuls changent le nombre de maillons et ce qui l'entraîne. Le fonctionnement du lift, son alimentation et ses pannes sont sur la page [Lift V1](/drive/lift-hill).
 

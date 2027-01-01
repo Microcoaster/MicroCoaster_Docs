@@ -105,7 +105,7 @@ The track goes onto the structure in this order: the spine, the crossties, the r
 | **Drawbar** (barre d'attelage) | The part of a coach chassis that ends in a rod or in a ball. | [Steps 3 to 5: the three coach chassis](/legacy/train#steps-3-to-5-the-three-coach-chassis) |
 | **Front chassis** (châssis avant) | The leading vehicle of the train, with two ball bearings. It is also called the Zero-Coach. | [Step 2: the front chassis](/legacy/train#step-2-the-front-chassis) |
 | **Front cover** (capot avant) | The top of the front chassis. | [Step 8: the front cover and the bodies](/legacy/train#step-8-the-front-cover-and-the-bodies) |
-| **Lap bar** (barre de maintien) | The restraint of a seat. It goes onto its tower, and the tower onto the seat. | [Step 7: the seats](/legacy/train#step-7-the-seats) |
+| **Lap bar** (barre de maintien) | The restraint of a seat. It goes on the backrest, the white part, and opens and closes by hand. | [Step 7: the seats](/legacy/train#step-7-the-seats) |
 | **Pin** (goupille) | One of the 16 thin pins of the "Items" list. Four close each wheel assembly. | [Step 1: the four wheel assemblies](/legacy/train#step-1-the-four-wheel-assemblies) |
 | **Python coach** | The train of the Legacy Series, built for the V-Track system. | [What it is](/legacy/train#what-it-is) |
 | **Seat** (siège) | The place of a rider on the train. A coach body holds four, and the three-coach train twelve. | [Step 7: the seats](/legacy/train#step-7-the-seats) |

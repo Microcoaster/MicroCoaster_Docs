@@ -68,7 +68,7 @@ function press(kit) {
   const home = Math.PI + TILT, away = V(0, Math.sin(TILT), Math.cos(TILT));
   far.trace(() => ({ y: 0, z: -GAUGE, roll: -TILT, open: SLOT }));
 
-  const T = { turn: 1.0, turned: 3.0, near: 3.4, touch: 4.4, press: 4.8, home: 9.6, wide: 9.9, still: 11.2, total: 12.6 }, SHY = 3.6, FAR = 13;
+  const T = { turn: 1.0, turned: 3.0, near: 3.4, touch: 4.4, press: 4.8, home: 9.6, wide: 9.9, still: 11.7, total: 13.4 }, SHY = 3.6, FAR = 13;
   const pose = (t) => {
     const roll = home - 2.7 * (1 - smooth((t - T.turn) / (T.turned - T.turn)));
     const gap = SHY + (FAR - SHY) * (1 - smooth((t - T.near) / (T.touch - T.near)));
@@ -81,9 +81,9 @@ function press(kit) {
     });
     // De près sur le bout du rail tant qu'il tourne, puis la caméra suit le geste.
     const back = smooth((t - T.near) / 1.6), end = smooth((t - T.wide) / (T.still - T.wide));
-    const at = V(36, -2, 8).lerp(V(8, -4, 3), back).lerp(V(0, -5, 0), end), dir = V(0.86, 0.36, 0.5).lerp(V(0.8, 0.5, 0.62), back).lerp(V(0.72, 0.5, 0.78), end).normalize();
+    const at = V(36, -2, 8).lerp(V(8, -4, 3), back).lerp(V(-20, -8, 0), end), dir = V(0.86, 0.36, 0.5).lerp(V(0.8, 0.5, 0.62), back).lerp(V(0.72, 0.5, 0.78), end).normalize();
     at.add(home0);
-    look(at.clone().addScaledVector(dir, 165 + 65 * back + 55 * end), at);
+    look(at.clone().addScaledVector(dir, (165 + 65 * back) * (620 / 230) ** end), at);
   };
   return { scene, camera, pose, total: T.total, done: T.home, blur: 10, fps: 20 };
 }
