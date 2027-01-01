@@ -19,8 +19,8 @@ These words name the manuals and their images. They mean the same thing on every
 | **Chapter** (chapitre) | A numbered division of a manual, as its table of contents gives it. | [Reading a manual page](/start/manuals#reading-a-manual-page) |
 | **Guide** | "Rollercoaster Physics and Kinematics, A Comprehensive Guide", published by MicroCoaster in 2025. | [Coaster physics](/layout/physics) |
 | **"Items" list** (liste « Items ») | The list drawn at the head of the train plates. It counts wheels, pins, ball bearings and screws. | [The parts of the train](/legacy/train#the-parts-of-the-train) |
-| **Manual** (manuel) | One of the three assembly manuals: Legacy Kit, Starter Kit or Starter Kit Lite. | [The four documents](/start/manuals#one-manual-per-kit) |
-| **Sheet** (fiche) | The page of a part or of a kit in the catalogue of this site, with its images, its role and its price. | [Legacy spare parts](/parts?edition=legacy&group=part) |
+| **Manual** (manuel) | One of the three assembly manuals: Legacy Kit, Starter Kit or Starter Kit Lite. | [One manual per kit](/start/manuals#one-manual-per-kit) |
+| **Sheet** (fiche) | The page of a part or of a kit in the catalogue of this site, with its images, its role and its price. | [Parts catalogue](/parts?edition=legacy&group=part) |
 | **Step** (étape) | One moment of the build, inside a chapter of the manual. | [Reading a manual page](/start/manuals#reading-a-manual-page) |
 
 ## The base and the structure

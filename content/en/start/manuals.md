@@ -30,7 +30,7 @@ The Legacy Plus Kit is the Legacy Kit with two expansions in the box: see [Legac
 - The view that follows shows these parts in place. The black ones are those you add, the grey ones are already built.
 - The "View in 3D" button lets you turn around the view. Click the image to enlarge it.
 
-The part names used on this site are those of the catalogue sheets: see [Legacy spare parts](/parts?edition=legacy&group=part).
+The part names used on this site are those of the catalogue sheets: see [Parts catalogue](/parts?edition=legacy&group=part).
 
 ## Where to start with your kit
 
@@ -85,7 +85,7 @@ Each subject shared by several kits is explained on a single page. The manual pa
 | Forces, energy, friction, g-forces, the elements, worked figures, the train on the track | [Coaster physics](/layout/physics) |
 | Looping, camelback, top hat, corkscrew and the other elements | [Elements](/layout/elements) |
 | A layout from start to finish | [Layouts to build](/layout/circuits) |
-| Role, name and price of a part | [Legacy spare parts](/parts?edition=legacy&group=part) |
+| Role, name and price of a part | [Parts catalogue](/parts?edition=legacy&group=part) |
 | Assembly advice | [Laying and shaping the track](/legacy/track) |
 | Faults | [Troubleshooting](/help/troubleshooting) |
 

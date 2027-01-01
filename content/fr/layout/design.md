@@ -18,8 +18,7 @@ Un Legacy Kit compte 4000 mm de voie, dont 500 mm vont dans le lift et 160 mm da
 
 ## Quelle place
 
-- Le circuit du manuel occupe 150 × 65 cm pour le Legacy Kit et 80 × 30 cm pour le Starter Kit.
-- Une table de 66 × 122 cm (26 × 48 in) est trop courte pour le circuit du manuel du Legacy Kit.
+- La place que prennent les circuits des kits est dans [Avant de monter](/start/before-you-build#la-place), celle des autres dans [Les circuits à construire](/layout/circuits).
 - Pour un circuit compact avec des éléments imbriqués, une surface de 1 × 0,5 m à 1,5 × 0,5 m suffit avec un peu d'expérience.
 - En hauteur, à l'échelle 1:78, un vrai coaster de 300 ft de haut mesurerait 117 cm.
 

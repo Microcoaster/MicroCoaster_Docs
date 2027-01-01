@@ -12,7 +12,7 @@ La zone de freinage de la Legacy Series est un frein à friction. Une barre cour
 
 Deux vis à six pans creux, sur le côté du segment, règlent sa hauteur. Serrez-les avec la clé Allen : la barre monte. Desserrez-les : elle redescend.
 
-::assembly brake-set | Barre basse, le train passe. La clé Allen serre les deux vis, la barre monte, et le train suivant s'arrête
+::assembly brake-set | Barre basse, le train passe. La clé Allen serre les deux vis, la barre monte, et au tour d'après le train s'arrête
 
 ::gallery legacy-brake-run-expansion 4,5 | Le segment de frein, sans et avec sa passerelle
 

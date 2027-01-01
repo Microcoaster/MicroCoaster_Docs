@@ -59,7 +59,7 @@ Fiche : [Legacy Kit](part:kit-legacy-kit).
 
 ::gallery kit-legacy-kit 1,2,7 | Le circuit entier, le train dans la première descente sous le sommet du lift, et le train sur la zone de freinage avec sa passerelle
 
-Le Legacy Kit compte 4000 mm de voie en tout, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage. Les 3,5 m du tableau sont la voie hors lift.
+Les 3,5 m de voie du tableau ne comptent pas celle du lift : voir [Combien de voie](/layout/design#combien-de-voie).
 
 La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas dans la boîte standard, bien que les photos ci-dessus la montrent. C'est une extension vendue à part, voir [Extensions](/legacy/expansions#passerelle-du-lift). Les premières précommandes, au printemps 2025, venaient avec un bonus gratuit à choisir entre la passerelle du lift, la Length Expansion et la Height Expansion.
 
@@ -71,7 +71,7 @@ Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#
 
 Le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte. Il a été annoncé le 12 avril 2025 sous le nom Legacy+ Kit. Le 17 avril 2025, les premières précommandes européennes du Legacy Kit sont passées à cette version sans supplément. La passerelle du lift n'est pas incluse.
 
-Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit). Un tracé complet, avec son plan coté : [Le circuit Legacy Plus](/legacy/plus-layout).
+Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit). Un tracé complet, avec ses dimensions : [Le circuit Legacy Plus](/legacy/plus-layout).
 
 ::includes kit-legacy-plus-kit
 

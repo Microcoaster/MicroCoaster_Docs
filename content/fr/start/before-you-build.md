@@ -14,7 +14,7 @@ Un premier montage peut prendre une semaine, à raison de quelques heures à la 
 
 - Le circuit du Starter Kit mesure 80 × 30 cm, celui du Legacy Kit 150 × 65 cm.
 - Une table de 66 × 122 cm (26 × 48 in) est trop courte pour le circuit du Legacy Kit. Prévoyez plus long.
-- Pour un circuit compact de votre création avec des éléments imbriqués, 1 m x 0,5 m à 1,5 m x 0,5 m suffisent. Cela dépend de votre expérience : montez d'abord le circuit du manuel.
+- Pour un circuit de votre création, voir [Quelle place](/layout/design#quelle-place). Montez d'abord celui du manuel.
 - Une table que vous pouvez laisser en place vaut la peine. Les remontages usent les rails et la spine.
 
 ## Les outils

@@ -15,7 +15,6 @@ The name of the page is written next to each subject.
 - [101-degree top hat](/layout/top-hat-launch)
 - [18650 cell](/drive/lift-hill#the-cell) Lift V1
 - [Airtime](/layout/physics#g-forces) Coaster physics
-- [Laying and shaping the track](/legacy/track)
 - [Ball bearing](/legacy/train#step-6-the-coupling) The Legacy train
 - [Banked turns](/layout/physics#banked-turns) Coaster physics
 - [Base](/legacy/basics#the-platform-connection) System fundamentals
@@ -48,7 +47,7 @@ The name of the page is written next to each subject.
 - [Coach chassis](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
 - [Cobra roll](/layout/cobra-roll)
 - [Complete layout](/layout/classic)
-- [Corkscrew](/layout/corkscrew) Legacy Series elements
+- [Corkscrew](/layout/corkscrew)
 - [Corkscrew, building it](/legacy/manual#4-corkscrew-inversion-construction) Legacy Kit manual
 - [Corner, layout](/layout/corner)
 - [Coupling](/legacy/train#step-6-the-coupling) The Legacy train
@@ -65,8 +64,8 @@ The name of the page is written next to each subject.
 - [Elements, one page each](/layout/elements)
 - [Energy](/layout/physics#energy) Coaster physics
 - [Expansions](/legacy/expansions) Legacy Series expansions
-- [Eye of the needle, layout](/layout/needle)
 - [Eye](/legacy/basics#joint-a-to-joint-a) System fundamentals
+- [Eye of the needle, layout](/layout/needle)
 - [Fence](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
 - [First run](/legacy/first-run) First run and settings
 - [Flange](/legacy/basics#joint-c) System fundamentals
@@ -90,7 +89,7 @@ The name of the page is written next to each subject.
 - [Heartline](/layout/physics#the-heartline) Coaster physics
 - [Heartline roll](/layout/heartline-roll)
 - [Helixes](/layout/physics#helixes) Coaster physics
-- [Immelmann](/layout/immelmann) Legacy Series elements
+- [Immelmann](/layout/immelmann)
 - [Inertia](/layout/physics#forces) Coaster physics
 - [Inversion](/layout/elements#comparing-the-elements) Elements
 - ["Items" list](/legacy/train#the-parts-of-the-train) The Legacy train
@@ -103,6 +102,7 @@ The name of the page is written next to each subject.
 - [Kinetic energy](/layout/physics#energy) Coaster physics
 - [Kits of the Legacy Series](/legacy/kits#the-kits) Legacy Series kits
 - [Lap bar](/legacy/train#step-7-the-seats) The Legacy train
+- [Laying and shaping the track](/legacy/track)
 - [Layout, how much room](/layout/design#how-much-room) Designing a layout
 - [Layout, how much track](/layout/design#how-much-track) Designing a layout
 - [Legacy Kit manual](/legacy/manual)
@@ -125,13 +125,13 @@ The name of the page is written next to each subject.
 - [Overbanked turn](/layout/overbanked-turn)
 - [Part names across the ranges](/start/glossary#one-part-three-names) Glossary
 - [Parts index, Legacy Kit](/legacy/manual#16-parts-index) Legacy Kit manual
-- [Parts index, Starter Kit Lite](/legacy/lite-manual#9-parts-index) Starter Kit Lite manual
 - [Parts index, Starter Kit](/legacy/starter-manual#9-components-index) Starter Kit manual
-- [Parts, illustrated index](/parts?edition=legacy&group=part) Legacy spare parts
+- [Parts index, Starter Kit Lite](/legacy/lite-manual#9-parts-index) Starter Kit Lite manual
+- [Parts, illustrated index](/parts?edition=legacy&group=part) Parts catalogue
 - [Pin](/legacy/train#step-1-the-four-wheel-assemblies) The Legacy train
 - [Platform](/legacy/basics#the-platform-connection) System fundamentals
 - [Platform connection](/legacy/basics#the-platform-connection) System fundamentals
-- [Platform-D and Platform-E](/parts?edition=legacy&group=part#base) Legacy spare parts
+- [Platform-D and Platform-E](/parts?edition=legacy&group=part#base) Parts catalogue
 - [Plug](/legacy/basics#joint-a-to-joint-a) System fundamentals
 - [Potential energy](/layout/physics#energy) Coaster physics
 - [Power for the lift](/drive/lift-hill#the-cell) Lift V1
@@ -147,7 +147,7 @@ The name of the page is written next to each subject.
 - [Seats and coach bodies](/legacy/train#step-7-the-seats) The Legacy train
 - [Shaping the track, the look](/layout/physics#the-art-of-shaping) Coaster physics
 - [Shaping the track, the handling](/layout/design#shaping-the-track) Designing a layout
-- [Sheet](/parts?edition=legacy&group=part) Legacy spare parts
+- [Sheet](/parts?edition=legacy&group=part) Parts catalogue
 - [Snail, layout](/layout/snail)
 - [Socket](/legacy/basics#feet-a-to-platform-a) System fundamentals
 - [Speed control](/drive/lift-hill#the-speed-control) Lift V1
@@ -198,29 +198,29 @@ Each name opens the sheet of the part. The second link leads to the section that
 - [Catwalk for Lift-Hill](part:legacy-lift-catwalk): [Catwalk for the lift hill](/legacy/expansions#catwalk-for-the-lift-hill), in Legacy Series expansions
 - [Catwalk link](part:legacy-catwalk-link): [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation), in Legacy Kit manual
 - [Feet-A](part:legacy-feet-a): [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a), in System fundamentals
-- [Feet-B](part:legacy-feet-b): [The base](/parts?edition=legacy&group=part#base), in Legacy spare parts
-- [Feet-C](part:legacy-feet-c): [The base](/parts?edition=legacy&group=part#base), in Legacy spare parts
-- [Feet-D](part:legacy-feet-d): [The base](/parts?edition=legacy&group=part#base), in Legacy spare parts
+- [Feet-B](part:legacy-feet-b): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
+- [Feet-C](part:legacy-feet-c): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
+- [Feet-D](part:legacy-feet-d): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
 - [Fundament](part:legacy-fundament): [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a), in System fundamentals
 - [Height-Expansion](part:legacy-height-expansion): [Height Expansion](/legacy/expansions#height-expansion), in Legacy Series expansions
 - [Joint-A](part:legacy-joint-a): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
 - [Joint-B](part:legacy-joint-b): [Joint-A to Joint-B](/legacy/basics#joint-a-to-joint-b), in System fundamentals
 - [Joint-C](part:legacy-joint-c): [Joint-C](/legacy/basics#joint-c), in System fundamentals
 - [Joint-D](part:legacy-joint-d): [2. Lift assembly](/legacy/starter-manual#2-lift-assembly), in Starter Kit manual
-- [Joint-E](part:legacy-joint-e): [The structure](/parts?edition=legacy&group=part#structure), in Legacy spare parts
+- [Joint-E](part:legacy-joint-e): [The structure](/parts?edition=legacy&group=part#structure), in Parts catalogue
 - [Length-Expansion](part:legacy-length-expansion): [Length Expansion](/legacy/expansions#length-expansion), in Legacy Series expansions
 - [Lift-Segment-A](part:legacy-lift-segment-a): [Parts](/drive/lift-hill#parts), in Lift V1
 - [Lift-Segment-B](part:legacy-lift-segment-b): [Parts](/drive/lift-hill#parts), in Lift V1
 - [Lift-Segment-C](part:legacy-lift-segment-c): [Parts](/drive/lift-hill#parts), in Lift V1
 - [Lift-Segment-E](part:legacy-lift-top): [Parts](/drive/lift-hill#parts), in Lift V1
 - [M2x4 and M2x5 screws](part:legacy-m2-screws): [Fasteners](/start/before-you-build#fasteners), in Before you build
-- [Platform-A](part:legacy-platform-a): [The base](/parts?edition=legacy&group=part#base), in Legacy spare parts
-- [Platform-B](part:legacy-platform-b): [The base](/parts?edition=legacy&group=part#base), in Legacy spare parts
-- [Platform-C](part:legacy-platform-c): [The base](/parts?edition=legacy&group=part#base), in Legacy spare parts
-- [Platform-D](part:legacy-platform-d): [The base](/parts?edition=legacy&group=part#base), in Legacy spare parts
-- [Platform-E](part:legacy-platform-e): [The base](/parts?edition=legacy&group=part#base), in Legacy spare parts
+- [Platform-A](part:legacy-platform-a): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
+- [Platform-B](part:legacy-platform-b): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
+- [Platform-C](part:legacy-platform-c): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
+- [Platform-D](part:legacy-platform-d): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
+- [Platform-E](part:legacy-platform-e): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
 - [Python Coach](part:legacy-python-coach): [The Legacy train](/legacy/train)
-- [Rails&Spine Replacement](part:legacy-rails-spine): [The track](/parts?edition=legacy&group=part#track), in Legacy spare parts
+- [Rails&Spine Replacement](part:legacy-rails-spine): [The track](/parts?edition=legacy&group=part#track), in Parts catalogue
 - [Spine clip](part:legacy-spine-clip): [Track-B and Track-C](/legacy/basics#track-b-and-track-c), in System fundamentals
 - [Support-Beams A / B / C / D / E](part:legacy-support-beams): [The five support lengths](/legacy/basics#the-five-support-lengths), in System fundamentals
 - [Track-A](part:legacy-track-a): [The track](/legacy/basics#the-track), in System fundamentals

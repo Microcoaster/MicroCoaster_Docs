@@ -46,7 +46,7 @@ Il leur faut environ 25 cm de descente : elles se placent juste après celle du 
 ## Demi-tours
 
 ::circuit fig-immelmann | layout/immelmann | Immelmann | 16 cm de haut, 25 cm de descente avant | Un demi-looping, puis une demi-vrille au sommet pour revenir à l'endroit.
-::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm de haut, derrière un lift de kit | L'Immelmann pris à l'envers : le train monte, se retourne d'une demi-vrille au sommet, puis plonge dans un demi-looping.
+::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm de haut, 20 cm de descente avant | L'Immelmann pris à l'envers : le train monte, se retourne d'une demi-vrille au sommet, puis plonge dans un demi-looping.
 ::circuit fig-spike | layout/spike | Flèche | 39 cm de haut, avec un launch | Une voie verticale en cul-de-sac.
 
 ## Monter une figure

@@ -46,7 +46,7 @@ They need about 25 cm of drop: place them right after the lift drop.
 ## Half-turns
 
 ::circuit fig-immelmann | layout/immelmann | Immelmann | 16 cm tall, 25 cm of drop before it | Half a looping, then a half roll at the top to come back upright.
-::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm tall, behind a kit lift | The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a looping.
+::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm tall, 20 cm of drop before | The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a looping.
 ::circuit fig-spike | layout/spike | Spike | 39 cm tall, with a launch | A vertical dead-end track.
 
 ## Building an element

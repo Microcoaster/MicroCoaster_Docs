@@ -18,8 +18,7 @@ A Legacy Kit has 4000 mm of track, of which 500 mm go into the lift and 160 mm i
 
 ## How much room
 
-- The layout of the manual takes 150 × 65 cm for the Legacy Kit and 80 × 30 cm for the Starter Kit.
-- A table of 66 × 122 cm (26 × 48 in) is too short for the Legacy Kit layout of the manual.
+- The room the kit layouts take is in [Before you build](/start/before-you-build#space), that of the others in [Layouts to build](/layout/circuits).
 - For a compact layout with interlocking elements, 1 × 0.5 m to 1.5 × 0.5 m is enough with some experience.
 - In height, at 1:78, a real coaster 300 ft high would be 117 cm tall.
 

@@ -12,7 +12,7 @@ The brake run of the Legacy Series is a friction brake. A bar runs down the midd
 
 Two hex socket screws, on the side of the segment, set its height. Tighten them with the Allen key: the bar rises. Loosen them: it goes back down.
 
-::assembly brake-set | Bar down, the train runs through. The Allen key tightens the two screws, the bar rises, and the next train stops
+::assembly brake-set | Bar down, the train runs through. The Allen key tightens the two screws, the bar rises, and on the next lap the train stops
 
 ::gallery legacy-brake-run-expansion 4,5 | The brake segment, without and with its catwalk
 

@@ -18,10 +18,10 @@ Ces mots servent à désigner les manuels et leurs images. Ils ont le même sens
 |---|---|---|
 | **Chapitre** (chapter) | Une division numérotée d'un manuel, telle que son sommaire la donne. | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
 | **Étape** (step) | Un moment du montage, à l'intérieur d'un chapitre du manuel. | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
-| **Fiche** (sheet) | La page d'une pièce ou d'un kit dans le catalogue de ce site, avec ses images, son rôle et son prix. | [Pièces détachées Legacy](/parts?edition=legacy&group=part) |
+| **Fiche** (sheet) | La page d'une pièce ou d'un kit dans le catalogue de ce site, avec ses images, son rôle et son prix. | [Catalogue des pièces](/parts?edition=legacy&group=part) |
 | **Guide** | « Rollercoaster Physics and Kinematics, A Comprehensive Guide », publié par MicroCoaster en 2025. | [La physique d'un coaster](/layout/physics) |
 | **Liste « Items »** ("Items" list) | La liste dessinée en tête du montage du train. Elle compte des roues, des goupilles, des roulements à billes et des vis. | [Les pièces du train](/legacy/train#les-pieces-du-train) |
-| **Manuel** (manual) | Un des trois manuels de montage : celui du Legacy Kit, du Starter Kit ou du Starter Kit Lite. | [Les quatre documents](/start/manuals#un-manuel-par-kit) |
+| **Manuel** (manual) | Un des trois manuels de montage : celui du Legacy Kit, du Starter Kit ou du Starter Kit Lite. | [Un manuel par kit](/start/manuals#un-manuel-par-kit) |
 
 ## La base et la structure
 
