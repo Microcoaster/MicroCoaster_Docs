@@ -606,7 +606,7 @@ function directive(name, args, labels) {
       `<a href="${base}-1680.webp" data-zoom aria-label="${zoomLabel(labels, alt)}">` +
       `<img src="${base}-840.webp" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 700px) 100vw, 640px" ` +
       `alt="${alt}" width="1680" height="945" loading="lazy" decoding="async"><span class="plate-zoom">${icon('maximize-2')}</span></a>` +
-      `<div class="train3d-tools" data-live hidden>${tool('in', 'plus', say.zoom_in)}${tool('out', 'minus', say.zoom_out)}` +
+      `<div class="train3d-tools" data-live hidden>${tool('in', 'plus', say.zoom_in)}${tool('out', 'minus', say.zoom_out)}${kind === 'train' ? tool('build', 'hammer', labels.lang === 'fr' ? 'Monter pièce par pièce' : 'Build it piece by piece') : ''}` +
       `${tool('reset', 'rotate-ccw', say.reset)}${tool('close', 'image', say.close)}</div>` +
       `<button type="button" class="train3d-btn train3d-back" data-train3d-do="back" hidden>${icon('arrow-left')}<span>${esc(say.back)}</span></button></div>` +
       `<div class="train3d-card" aria-live="polite" hidden></div></div>` +

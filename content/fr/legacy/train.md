@@ -55,7 +55,7 @@ Dans les kits, le train venait avec trois wagons en standard, deux de plus en op
 
 ::train3d | Le train de trois wagons sur un tronçon de voie, le châssis avant à gauche
 
-Le bouton « Voir en 3D » remplace l'image par le train, que l'on fait tourner. La vue éclatée sépare toutes ses pièces, et un clic sur une pièce la montre seule, avec son nom et sa quantité.
+Le bouton « Voir en 3D » remplace l'image par le train, que l'on fait tourner. Le bouton au marteau le monte pièce par pièce, des roues aux sièges. La vue éclatée sépare toutes ses pièces, et un clic sur une pièce la montre seule, avec son nom et sa quantité.
 
 ::gallery legacy-python-coach 4,5,11,9,10,12 | Dans l'ordre : un wagon et ses quatre sièges vus de près, le train vu de l'avant au ras de la voie, le train de trois wagons retourné avec ses quatre ensembles de roues, un wagon retourné avec son ensemble de roues et son attelage à côté du châssis avant et de ses deux roulements à billes, la version en pièces détachées telle qu'elle arrive, et les roues
 

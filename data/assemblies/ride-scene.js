@@ -14,24 +14,30 @@ import { V, clamp, smooth, rig } from './rig.js';
 const UNIT = 0x43464e; // le bloc du lift, un peu plus clair que les pièces noires : vu de haut, il se confondrait avec les plateformes
 const HURRY = 0.7, LIFT = 120, HOME = 60, EYE = { back: 24, up: 31, ahead: 95, dip: 0.17, lead: 0.18 }; // l'œil : derrière le nez, au-dessus des rails ; la voie qu'il suit, à quel point il pique et anticipe
 
-/** Le train et la chaîne d'un circuit : la chaîne avance au pas du train tant qu'il monte ; le train part arrêté au pied du lift, fait
-    le tour et s'y arrête. Avec `lead`, il ne s'arrête jamais : la boucle commence `lead` millimètres avant le lift, le train arrive
-    en ralentissant sur le bloc du lift, et la chaîne le prend. Rend `set(t)`, qui pose les deux et rend l'abscisse du train. */
-export function drive(kit, scene, tools, data, lead = 0) {
-  const T = data.track;
+/** La chaîne du lift : rend `pull(chemin, en maillons)`. */
+export function links(kit, scene, data) {
   const parts = data.steps.flatMap((s) => s.parts), of = (model) => parts.find((l) => l.model === model).instances, dogs = of('chain-link-dog'), flats = of('chain-link'), used = [0, 0], N = data.chain.links;
   const rest = Array.from({ length: N }, (_, i) => { const k = i % 5 ? 1 : 0, a = [dogs, flats][k][used[k]++]; return { x: a[0], y: a[1], turn: 2 * Math.atan2(a[5], a[6]) }; });
   const steel = new THREE.MeshStandardMaterial({ color: kit.INK.chain, roughness: 0.5, metalness: 0.05, shadowSide: THREE.DoubleSide });
-  const links = [merge([...body(true), clip()]), merge([...body(false), clip()])].map((s, k) => { const m = new THREE.InstancedMesh(s, steel, k ? N - N / 5 : N / 5); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
+  const set = [merge([...body(true), clip()]), merge([...body(false), clip()])].map((s, k) => { const m = new THREE.InstancedMesh(s, steel, k ? N - N / 5 : N / 5); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
   const M = new THREE.Matrix4(), scale = V(data.chain.pitch / 6, 1, 1);
   const pull = (gone) => {
     const slot = [0, 0], w = Math.floor(gone), f = gone - w;
     for (let i = 0; i < N; i++) {
       const a = rest[(i + w) % N], b = rest[(i + w + 1) % N], d = b.turn - a.turn, l = d - 2 * Math.PI * Math.round(d / (2 * Math.PI)), k = i % 5 ? 1 : 0;
-      links[k].setMatrixAt(slot[k]++, M.makeRotationZ(a.turn + l * f).scale(scale).setPosition(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 0));
+      set[k].setMatrixAt(slot[k]++, M.makeRotationZ(a.turn + l * f).scale(scale).setPosition(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 0));
     }
-    for (const m of links) m.instanceMatrix.needsUpdate = true;
+    for (const m of set) m.instanceMatrix.needsUpdate = true;
   };
+  return pull;
+}
+
+/** Le train et la chaîne d'un circuit : la chaîne avance au pas du train tant qu'il monte ; le train part arrêté au pied du lift, fait
+    le tour et s'y arrête. Avec `lead`, il ne s'arrête jamais : la boucle commence `lead` millimètres avant le lift, le train arrive
+    en ralentissant sur le bloc du lift, et la chaîne le prend. Rend `set(t)`, qui pose les deux et rend l'abscisse du train. */
+export function drive(kit, scene, tools, data, lead = 0) {
+  const T = data.track;
+  const parts = data.steps.flatMap((s) => s.parts), N = data.chain.links, pull = links(kit, scene, data);
   // Le bloc à manivelle du Lite n'est pas dans le modèle : il est dessiné, et sa roue suit la chaîne.
   const wheels = [], crank = parts.find((l) => l.model === 'crank-unit');
   if (crank) {
@@ -110,6 +116,10 @@ export function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filt
     o.P.divideScalar(sum); o.x.normalize(); o.up.normalize();
     return o;
   };
+  // Là où une autre voie passe juste au-dessus du train, le passager baisse la tête : l'œil, plus haut que les sièges, la frôlerait.
+  const under = [];
+  flat.forEach((q, i) => { if (flat.some((o, j) => { const apart = Math.abs(i - j), v = o.P.clone().sub(q.P), h = v.dot(q.up); return Math.min(apart, count - apart) > 40 && h > 20 && h < 46 && v.addScaledVector(q.up, -h).length() < 16; })) under.push((i * line.length) / count); });
+  const duck = (s) => under.reduce((m, at) => { const d = Math.abs(((s - EYE.back - at + 1.5 * line.length) % line.length) - line.length / 2); return Math.max(m, 1 - smooth((d - 20) / 120)); }, 0);
   set.look(V(-400, 900, 900), V(300, 0, -200)); // les lumières, une fois pour toutes
   camera.near = 1.5;
   camera.far = 6000;
@@ -118,17 +128,17 @@ export function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filt
   const pose = (time) => {
     const t = time >= total ? STILL : time, s = go(t);
     const here = frameAt(s), soft = blend(s, 46), far = blend(s + EYE.ahead, 70);
-    const gap = ((s + line.length / 2) % line.length) - line.length / 2, rise = lead ? smooth((gap + 300) / 130) * (1 - smooth((gap + 30) / 130)) : 0; // en arrivant au lift, l'œil monte, se penche du côté des commandes et regarde le bloc
-    const eye = here.P.clone().addScaledVector(here.x, -EYE.back - (data.unit ? 34 : 14) * rise).addScaledVector(soft.up, EYE.up + (data.unit ? 22 : 34) * rise).addScaledVector(V(0, 0, 1), (data.unit ? 74 : -40) * rise);
+    const gap = ((s + line.length / 2) % line.length) - line.length / 2, rise = lead ? smooth((gap + 300) / 130) * (1 - smooth((gap + 135) / 110)) : 0; // en arrivant au lift, le passager se penche du côté des commandes, sans quitter le train (large de 30 mm), et tourne la tête vers le bloc
+    const low = duck(s), eye = here.P.clone().addScaledVector(here.x, -EYE.back).addScaledVector(soft.up, EYE.up + 9 * rise - 5 * low).addScaledVector(V(0, 0, 1), (data.unit ? 13 : -13) * rise);
     camera.position.copy(eye);
     camera.up.copy(soft.up);
     // Le regard tient à la fois au train, pour que son nez reste en bas de l'image, et à la voie qui vient.
-    const ahead = far.P.clone().addScaledVector(far.up, EYE.up).sub(eye).normalize(), gaze = soft.x.clone().lerp(ahead, EYE.lead).normalize().addScaledVector(soft.up, -EYE.dip * (1 - rise)).normalize().lerp(V(-52, 24, data.unit ? 20 : -16).sub(eye).normalize(), 0.62 * rise);
+    const ahead = far.P.clone().addScaledVector(far.up, EYE.up).sub(eye).normalize(), gaze = soft.x.clone().lerp(ahead, EYE.lead).normalize().addScaledVector(soft.up, -EYE.dip * (1 - rise) - 0.05 * low).normalize().lerp(V(-52, 24, data.unit ? 20 : -16).sub(eye).normalize(), 0.5 * rise);
     camera.lookAt(eye.clone().add(gaze));
     dome.position.copy(eye);
   };
   // À encoder avec ASSEMBLY_KEY=all ASSEMBLY_QUALITY=90 : tout le cadre bouge, une image partielle marquerait le ciel. 17 images par seconde pour le poids.
-  return { scene, camera, pose, total, done: total, blur: 14, fps: 17, info: { run, turns, length: line.length, crest: line.crest, STILL } };
+  return { scene, camera, pose, total, done: total, blur: 14, fps: 17, info: { under: under.map(Math.round), run, turns, length: line.length, crest: line.crest, STILL } };
 }
 
 export const RIDE = { 'on-ride': (kit) => ride(kit, undefined, 2, null, 420), 'on-ride-plus': (kit) => ride(kit, kit.plus, 2, null, 420), 'on-ride-starter': (kit) => ride(kit, kit.starter, 2, null, 420), 'on-ride-lite': (kit) => ride(kit, kit.lite, 2.8, null, 420) };

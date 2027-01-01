@@ -288,6 +288,23 @@ function train(geo) {
   return { groupe, vehicules, noeuds, matieres: mat, eclate, ouvre };
 }
 
+/* Le montage pièce par pièce, le train sur ses rails : les roues et leurs porte-roues, les châssis, les roulements, les caisses, les sièges,
+   et les vis à la fin. Rend l'instant où chaque pièce arrive, en secondes, et la durée totale. */
+const ORDRE = [['coquille_arriere'], ['roue_porteuse', 'roue_laterale', 'roue_dessous'], ['coquille_avant'], ['vis_coquille'], ['chariot', 'chassis_avant', 'chassis_milieu', 'chassis_arriere'], ['roulement_timon', 'bague_galet'], ['nez', 'caisse'], ['garniture', 'coque_siege', 'harnais_gauche', 'harnais_droit'], ['vis_nez', 'vis_caisse']];
+const POSE = 0.55; // le temps qu'une pièce met à arriver
+function calendrier(vehicules) {
+  const du = new Map();
+  let t = 0.5;
+  for (const pieces of ORDRE) {
+    const unites = new Map(); // un roulement est fait de deux volumes : ils arrivent ensemble
+    for (const v of vehicules) for (const n of v.userData.noeuds) if (pieces.includes(n.userData.piece)) unites.set(n.userData.unite, [...(unites.get(n.userData.unite) || []), n]);
+    const pas = unites.size > 8 ? 0.09 : 0.4;
+    for (const noeuds of unites.values()) { for (const n of noeuds) du.set(n, t); t += pas; }
+    t += 0.3;
+  }
+  return { du, total: t + POSE };
+}
+
 /* ---------- Les matières ----------
    Elles s'ajoutent aux matières de three.js : un grain très fin dans l'épaisseur du plastique, un voile de poussière
    dans les creux (attribut « usure », premier canal), des arêtes éclaircies par le frottement (second canal), un grain
@@ -580,6 +597,7 @@ export async function view(stage, canvas, options = {}) {
     versEclate: options.eclate ? 1 : 0,
     ouvert: 0,
     versOuvert: 0,
+    monte: null, // le montage en cours : les secondes écoulées
     seule: null, // l'unité isolée : une liste de nœuds
     survol: [],
     detail: etroit.matches ? 'leger' : 'moyen',
@@ -598,6 +616,7 @@ export async function view(stage, canvas, options = {}) {
   const instances = new Instances(T1.noeuds);
   const sous = instances.reperage();
   scene.add(T1.groupe, V1.groupe, instances.groupe);
+  const plan = calendrier(T1.vehicules);
   const unite = (n) => T1.noeuds.filter((m) => m.userData.unite === n.userData.unite);
 
   function pose() {
@@ -605,7 +624,13 @@ export async function view(stage, canvas, options = {}) {
     // une unité isolée se montre assemblée : les deux coquilles d'un porte-roues, refermées
     if (etat.seule) for (const n of etat.seule) n.position.copy(n.userData.repos);
     for (const n of T1.noeuds) if (n.userData.piece.startsWith('harnais')) T1.ouvre(n, doux(etat.ouvert));
-    instances.maj((n) => !etat.seule || etat.seule.includes(n));
+    if (etat.monte !== null)
+      for (const n of T1.noeuds) {
+        const u = Math.min(1, Math.max(0, (etat.monte - plan.du.get(n)) / POSE));
+        const { repos, ecart, racine } = n.userData;
+        n.position.copy(repos).addScaledVector(racine ? camera.up : ecart, (1 - doux(u)) * (racine ? 16 : 1));
+      }
+    instances.maj((n) => (etat.monte === null || etat.monte > plan.du.get(n)) && (!etat.seule || etat.seule.includes(n)));
     fondu.value = etat.seule ? 0 : 1 - doux(etat.eclate * 2.2);
     V1.groupe.visible = sol.visible = fondu.value > 0.002;
     for (const m of V1.groupe.children) m.castShadow = fondu.value > 0.5;
@@ -728,6 +753,7 @@ export async function view(stage, canvas, options = {}) {
   function isolate(n) {
     if (!n) return back();
     etat.survol = [];
+    etat.monte = null;
     etat.seule = unite(n);
     pose();
     instances.niveau((k) => geometrie('moyen', k));
@@ -744,7 +770,20 @@ export async function view(stage, canvas, options = {}) {
     vueTrain(900);
     on.state(api);
   }
+  function build() { // le montage part du train assemblé, ou de la vue éclatée refermée d'un coup
+    etat.seule = null;
+    etat.eclate = etat.versEclate = 0;
+    etat.ouvert = etat.versOuvert = 0;
+    etat.monte = calme.matches ? null : 0;
+    instances.niveau((k) => geometrie(etat.detail, k));
+    eclaire([]);
+    on.hover(null);
+    pose();
+    vueTrain(900);
+    on.state(api);
+  }
   function explode(yes) {
+    etat.monte = null;
     etat.versEclate = yes ? 1 : 0;
     eclaire([]);
     on.hover(null);
@@ -764,8 +803,9 @@ export async function view(stage, canvas, options = {}) {
     reveille();
   }
   function reset() {
-    if (etat.seule) {
+    if (etat.seule || etat.monte !== null) {
       etat.seule = null;
+      etat.monte = null;
       instances.niveau((k) => geometrie(etat.detail, k));
       pose();
       on.state(api);
@@ -918,6 +958,11 @@ export async function view(stage, canvas, options = {}) {
       etat.ouvert = vers(etat.ouvert, etat.versOuvert, (dt / 0.9) * saut);
       bouge = true;
     }
+    if (etat.monte !== null) {
+      etat.monte += Math.min(dt, 0.1);
+      if (etat.monte > plan.total) etat.monte = null;
+      bouge = true;
+    }
     if (bouge) pose();
     if (mouvement) {
       const k = (t - mouvement.t0) / mouvement.duree;
@@ -968,6 +1013,7 @@ export async function view(stage, canvas, options = {}) {
       return etat.seule ? etat.seule[0].userData.lignes : null;
     },
     on,
+    build,
     explode,
     harness,
     isolate,
@@ -1182,6 +1228,7 @@ function start() {
         if (action === 'in') current.zoom(0.8);
         if (action === 'out') current.zoom(1.25);
         if (action === 'reset') current.reset();
+        if (action === 'build') current.build();
         if (action === 'explode') current.explode(!current.exploded);
         if (action === 'harness') current.harness(!current.raised);
         if (action === 'back') {

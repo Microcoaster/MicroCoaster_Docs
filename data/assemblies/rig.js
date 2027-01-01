@@ -40,7 +40,7 @@ export function rig(kit, set) {
     holder.matrixAutoUpdate = false;
     holder.move = (q) => { holder.matrix.copy(q); holder.matrixWorldNeedsUpdate = true; return holder; };
     scene.add(holder);
-    made.push({ model, holder, sy });
+    made.push({ model, holder, sy, fresh: material === paint.fresh });
     return holder.move(m);
   };
   /** Deux coudes boulonnés l'un contre l'autre en `at`. `a` et `b` : les directions des pièces qu'ils tiennent. */

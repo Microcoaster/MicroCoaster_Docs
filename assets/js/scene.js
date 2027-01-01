@@ -50,6 +50,7 @@
      "plate"      numéro de la planche où la pièce est posée : noire sur cette planche, grise sur les suivantes
      "at"         [x, y, z, qx, qy, qz, qw] : position et rotation de la pièce
      "instances"  à la place de "at", pour une pièce répétée (traverses, vis) : une liste de positions
+     "built"      la pièce était là avant : grise, et déjà en place quand le montage commence
      "bend"       segment cintré du lift : { "from": [angle, rayon] du modèle, "to": [angle, rayon] voulus, "ends": longueur gardée à chaque bout } (voir rebend)
      "sy"         étirement le long de l'axe de la pièce : les tubes du modèle prennent leur longueur réelle
      "length"     longueur d'un support, en millimètres : sa lettre est écrite à mi-longueur
@@ -744,7 +745,7 @@ function pack(THREE, world, building) {
 /**
  * Le montage d'une scène entière : pour chaque ligne, l'instant où chacune de ses pièces se pose ; pour la spine et les rails,
  * [instant, durée] de chaque tronçon. Un kit suit les chapitres de son manuel, la passerelle du lift, vendue à part, n'y est pas.
- * Une figure pose ses plateformes, puis tout le reste de bas en haut. `line.order` : le rang de chaque pièce dans son étape.
+ * Une figure pose ses plateformes, puis tout le reste de bas en haut. Une extension (`data.groups`) suit ses étapes, entre des voisines déjà montées (`line.built`). `line.order` : le rang de chaque pièce dans son étape.
  */
 function calendar(THREE, data, models) {
   const due = new Map(), size = (l) => (l.instances ? l.instances.length : 1), pace = data.pace || 0.045;
@@ -766,7 +767,8 @@ function calendar(THREE, data, models) {
     t += long + 0.15;
   };
   const soft = (line) => /^(spine|rail)$/.test(line.model);
-  const steps = data.track.line ? figure() : data.steps.map(({ parts }) => parts);
+  const steps = data.track.line && !data.groups ? figure() : data.steps.map(({ parts }) => parts.filter((l) => !l.built));
+  for (const line of data.steps.flatMap((s) => s.parts)) if (line.built) due.set(line, line.instances ? line.instances.map(() => -9) : [[-9, 1]]); // déjà là quand le montage commence
   function figure() {
     const parts = data.steps.flatMap((s) => s.parts), one = (re) => parts.filter((l) => re.test(l.model)), box = new Map();
     const low = (line, a) => { // le point le plus bas de la pièce, à sa place
@@ -981,7 +983,7 @@ export async function view(canvas, options) {
     const fresh = mine || (plate.also || []).includes(line.plate);
     const colour = plate.final || plate.colour;
     // Sur la vue du circuit fini, tout est monté : structure noire, rails et chaîne clairs, passerelles et visserie grises.
-    const tone = check ? checkTone(line.model) : colour ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : /^(catwalk-(?!bracket|link)|railing)/.test(line.model) ? paint.walk : paint.fresh) : fresh ? (/^screw/.test(line.model) ? paint.metal : paint.fresh) : paint.built;
+    const tone = check ? checkTone(line.model) : colour ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : /^(catwalk-(?!bracket|link)|railing)/.test(line.model) ? paint.walk : line.built ? paint.built : paint.fresh) : fresh ? (/^screw/.test(line.model) ? paint.metal : paint.fresh) : paint.built;
     let object = null;
     if (line.points) object = new THREE.Mesh(tube(THREE, line.points.map((p) => new THREE.Vector3(...p)), line.radius, false));
     else if (data.track.line && line.model === 'spine') object = new THREE.Mesh(tube(THREE, offset(THREE, data.track.line, 0, data.track.spineOffset, false), data.track.spineRadius, false));
@@ -1151,6 +1153,7 @@ export async function view(canvas, options) {
           train.time = (train.time + dt) % ((walk.at.length - 1) * walk.step);
           const i = Math.floor(train.time / walk.step);
           train.at = walk.at[i] + (walk.at[i + 1] - walk.at[i]) * (train.time / walk.step - i);
+          train.moved += (walk.chain || 0) * dt;
           return;
         }
         const step = train.speed(train.at) * dt;

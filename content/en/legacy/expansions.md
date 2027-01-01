@@ -7,7 +7,7 @@ photo: liftwalk
 updated: 2026-12-31
 ---
 
-Every expansion uses the same V-Track parts as the kits. Prices are in euros. Stock varies and several expansions are sold out. Each section below links to the sheet of its product. Extra coaches are on the page of [the train](/legacy/train), which is sold with one, three, four or five coaches. On the three main expansions, "View in 3D" lets you turn around the finished expansion, and the hammer button builds it again piece by piece.
+Every expansion uses the same V-Track parts as the kits. Prices are in euros. Stock varies and several expansions are sold out. Each section below links to the sheet of its product. Extra coaches are on the page of [the train](/legacy/train), which is sold with one, three, four or five coaches. On the three main expansions, "View in 3D" lets you turn around it while the train runs, and the hammer button builds the expansion piece by piece.
 
 ## Which one first?
 
@@ -21,7 +21,7 @@ Adds track, with the platforms and the supports to carry it.
 
 Page: [Length-Expansion](part:legacy-length-expansion).
 
-::assembly length-build | The Length Expansion goes together: the base and its feet, the four supports, the spine, the ties, then the two rails
+::assembly ext-length | The train crosses the Length Expansion, in black, between two tracks already built
 
 ::prices legacy-length-expansion
 
@@ -33,7 +33,7 @@ One more lift segment, a Lift-Segment-B, with its chain of 12 links with hook an
 
 Page: [Height-Expansion](part:legacy-height-expansion).
 
-::assembly height-build | The Height Expansion goes together: two Platform-C and their feet, the two trestles, then the Lift-Segment-B
+::assembly ext-height | The train climbs a lift raised by the Height Expansion, in black
 
 ::prices legacy-height-expansion
 
@@ -45,7 +45,7 @@ A friction brake with adjustable strength, in nylon, for the Starter Kit and the
 
 Page: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-::assembly brake-build | The Brake-Run Expansion goes together: three Platform-B, four Feet-A and their Fundament, the four legs, then the brake segment
+::assembly ext-brake | The train slows down on the Brake-Run Expansion, in black
 
 ::prices legacy-brake-run-expansion
 

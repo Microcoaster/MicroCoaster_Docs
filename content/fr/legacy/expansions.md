@@ -7,7 +7,7 @@ photo: liftwalk
 updated: 2026-12-31
 ---
 
-Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros. Le stock varie et plusieurs extensions sont épuisées. Chaque section ci-dessous renvoie à la fiche de son produit. Les wagons supplémentaires sont sur la page du [train](/legacy/train), vendu avec un, trois, quatre ou cinq wagons. Sur les trois grandes extensions, « Voir en 3D » vous laisse tourner autour de l'extension finie, et le bouton au marteau la remonte pièce par pièce.
+Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros. Le stock varie et plusieurs extensions sont épuisées. Chaque section ci-dessous renvoie à la fiche de son produit. Les wagons supplémentaires sont sur la page du [train](/legacy/train), vendu avec un, trois, quatre ou cinq wagons. Sur les trois grandes extensions, « Voir en 3D » vous laisse tourner autour pendant que le train passe, et le bouton au marteau monte l'extension pièce par pièce.
 
 ## Laquelle en premier ?
 
@@ -21,7 +21,7 @@ Ajoute de la voie, avec les plateformes et les supports pour la porter.
 
 Fiche : [Length-Expansion](part:legacy-length-expansion).
 
-::assembly length-build | La Length Expansion se monte : la base et ses pieds, les quatre supports, la spine, les traverses, puis les deux rails
+::assembly ext-length | Le train traverse la Length Expansion, en noir, entre deux voies déjà montées
 
 ::prices legacy-length-expansion
 
@@ -33,7 +33,7 @@ Un segment de lift de plus, un Lift-Segment-B, avec sa chaîne de 12 maillons à
 
 Fiche : [Height-Expansion](part:legacy-height-expansion).
 
-::assembly height-build | La Height Expansion se monte : deux Platform-C et leurs pieds, les deux chevalets, puis le Lift-Segment-B
+::assembly ext-height | Le train monte un lift rehaussé par la Height Expansion, en noir
 
 ::prices legacy-height-expansion
 
@@ -45,7 +45,7 @@ Un frein à friction de force réglable, en nylon, pour le Starter Kit et le Leg
 
 Fiche : [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
-::assembly brake-build | La Brake-Run Expansion se monte : trois Platform-B, quatre Feet-A et leurs Fundament, les quatre jambes, puis le segment de frein
+::assembly ext-brake | Le train ralentit sur la Brake-Run Expansion, en noir
 
 ::prices legacy-brake-run-expansion
 

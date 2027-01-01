@@ -55,7 +55,7 @@ In the kits, the train came with three coaches as standard, two more as an optio
 
 ::train3d | The three-coach train on a length of track, the front chassis on the left
 
-The "View in 3D" button replaces the picture with the train, which you can turn. The exploded view separates all its parts, and a click on a part shows it alone, with its name and its quantity.
+The "View in 3D" button replaces the picture with the train, which you can turn. The hammer button builds it piece by piece, from the wheels to the seats. The exploded view separates all its parts, and a click on a part shows it alone, with its name and its quantity.
 
 ::gallery legacy-python-coach 4,5,11,9,10,12 | In order: a coach and its four seats seen from close up, the train seen from the front at track level, the three-coach train turned over with its four wheel assemblies, one coach turned over with its wheel assembly and its coupling next to the front chassis and its two ball bearings, the spare parts version as it arrives, and the wheels
 
