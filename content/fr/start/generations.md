@@ -40,7 +40,14 @@ Fiches : [Collectors Edition](part:collector-edition) et [Collectors Edition wit
 
 La deuxième génération, présentée en mars 2025. Elle utilise le système V-Track à environ 1:78, entre H0 et S, avec un écartement de voie de 18,42 mm. Le train est moulé par injection. Si la page de sommaire de votre manuel indique « V-Track-System ~1:78 », vous avez un kit Legacy.
 
-Aller aux [kits Legacy Series](/legacy/kits) ou directement au [manuel de montage](/legacy/manual).
+Aller aux [kits Legacy Series](/legacy/kits), ou directement au manuel du vôtre :
+
+| Ce que vous avez | Votre kit | Son montage |
+| --- | --- | --- |
+| Un lift à manivelle | Starter Kit Lite | [Manuel du Starter Kit Lite](/legacy/lite-manual) |
+| Un lift à moteur, sans zone de freinage | Starter Kit | [Manuel du Starter Kit](/legacy/starter-manual) |
+| Un lift à moteur et une zone de freinage | Legacy Kit | [Manuel du Legacy Kit](/legacy/manual) |
+| Le même, avec deux extensions dans la boîte | Legacy Plus Kit | [Le circuit Legacy Plus](/legacy/plus-layout) |
 
 ::gallery kit-legacy-kit 5,3
 
@@ -58,5 +65,5 @@ Le train Zephyr, cinq wagons menthe et noir : sur un circuit en mini briques, pu
 
 ## Puis-je mélanger les générations ?
 
-- **Founders et Legacy.** Mélanger les deux voies n'est pas recommandé.
+- **Founders et Legacy.** Non. Elles ont la même échelle, mais ce sont deux systèmes différents, qui ne sont pas faits pour être mélangés.
 - **Legacy et Zephyr.** Elles sont construites à des échelles différentes, sur des voies différentes.

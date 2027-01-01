@@ -3214,8 +3214,8 @@
     "fr": "Une zone de freinage à friction avec ses propres supports. La force de freinage est réglable. Elle va sur le Starter Kit comme sur le Legacy Kit, et elle est en nylon."
    },
    "place": {
-    "en": "On a straight stretch before the station or before a final drop.",
-    "fr": "Sur une portion droite avant la gare ou avant une dernière descente."
+    "en": "On a straight stretch, before the lift or before a final drop.",
+    "fr": "Sur une portion droite, avant le lift ou avant une dernière descente."
    },
    "includes": [
     {

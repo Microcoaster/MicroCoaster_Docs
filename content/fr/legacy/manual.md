@@ -4,14 +4,16 @@ nav: Manuel Legacy Kit
 description: Le montage complet du Legacy Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et la passerelle du lift.
 forum: legacy
 updated: 2027-01-01
+prev: legacy/basics
+next: legacy/chain
 toc: 2
 ---
 
 ::scene legacy 1 roule | Le circuit terminé
 
-La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
-
 Le montage du [Legacy Kit](part:kit-legacy-kit) (référence 140325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
+
+La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
 [Télécharger le manuel d'origine (PDF, 27 Mo)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
 
@@ -211,7 +213,7 @@ La spine est le tube noir du milieu de la voie. La vidéo couvre les chapitres 8
 
 ### 8.1 Du lift à la fin de l'Immelmann
 
-Posez la spine de tête en tête et bloquez-la sur chacune avec un [clip de spine](part:legacy-spine-clip).
+Posez la spine de tête en tête et bloquez-la sur chacune avec un [clip de spine](part:legacy-spine-clip). Tournez ensuite chaque tête dans l'axe de la spine, puis [serrez les boulons](/legacy/basics#joint-a-sur-joint-a).
 
 ::kitstep legacy 8 24
 
@@ -307,13 +309,13 @@ Posez la passerelle sur ses consoles et vissez-la par-dessous, avec deux vis M2x
 
 ### 12.1 Les deux rails
 
-Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rail en entier avant l'autre.
+Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rail en entier avant l'autre.
 
 ::kitstep legacy 12 37
 
 ::scene legacy 37 sans | Les deux rails posés sur tout le circuit
 
-Partez du milieu du Track-Bridge et revenez-y. Coupez là les deux rails, le gauche et le droit, avec une lame, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour [mettre le train sur la voie](/legacy/train#premier-tour). D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
+Coupez au milieu du Track-Bridge les deux rails, le gauche et le droit, avec une lame, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour [mettre le train sur la voie](/legacy/train#premier-tour). D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
 ::assembly cut-rail | Les deux rails se coupent au milieu du Track-Bridge, puis leurs bouts se clipsent dessus
 

@@ -43,7 +43,7 @@ Released on a slope, the train therefore climbs a little less high on the other 
 
 ::assembly energy-swing | The height h turns into speed v, then back again. A line marks each height reached, here with 20 % of the energy lost at each crossing. Time is slowed down
 
-Two rules for the designer come from this. No point of the layout can be higher than the top of the lift, and every high point must be lower than the one before it. A train that just comes back to the foot of the lift has spent in losses exactly the height the lift gave it.
+Two rules for the designer come from this. No point of the layout can be higher than the top of the lift. And the height the train can still reach goes down all along the lap: a hill can be taller than the one before it, as long as it stays under that limit. A train that just comes back to the foot of the lift has spent in losses exactly the height the lift gave it.
 
 How much lift a layout needs is in [The lift comes first](/layout/design#the-lift-comes-first) and in [Lift V1](/drive/lift-hill).
 
@@ -232,7 +232,7 @@ The physics sets the order of the elements. The tall ones and the fast ones come
 
 ### Train Design and Weight Distribution
 
-The train has three coaches behind a front chassis. It is 120 mm long and rides on 24 stainless steel wheels.
+The Legacy Series train has three coaches behind a front chassis. It is 120 mm long and rides on 24 stainless steel wheels.
 
 **Mass.** The mass of the train cancels out of every formula of [Calculating Forces](/layout/physics#calculating-forces). A heavier train is not faster. The friction at the wheels grows with the weight, and so does the bending of the track. Adding a coach is not the way to get through an element: see [Speed](/layout/design#speed).
 

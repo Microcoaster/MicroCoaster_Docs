@@ -42,7 +42,7 @@ const FORUMS = {
 };
 
 /* Nom court d'une rubrique, pour la barre étroite du téléphone. Les autres y tiennent en entier. */
-const SHORT = { drive: { en: 'Lift and brakes', fr: 'Lift et freins' } };
+const SHORT = {};
 
 const strings = {};
 for (const lang of LANGS) strings[lang] = deep(lang, JSON.parse(fs.readFileSync(path.join(root, 'locales', `${lang}.json`), 'utf8')));
@@ -217,7 +217,7 @@ function create() {
     // Où aller depuis une page sans résultat : la phrase courte vient des libellés (search.go), comme le titre s'il en a un
     // plus court que celui de la page.
     const SHORTCUTS = [
-      ['legacy/manual', 'coaster', 'manual'],
+      ['start/manuals', 'coaster', 'manual'],
       ['help/troubleshooting', 'wrench', 'troubleshooting'],
       ['help/support', 'shield-check', 'support'],
     ];
@@ -387,6 +387,11 @@ function create() {
   // « Tout en bosses » a laissé sa place à un circuit du même kit, au tracé différent.
   app.get(`${langPath}/layout/hills`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/layout/under-lift`));
 
+  // Le nom d'une rubrique seul dans l'adresse mène à sa première page publique.
+  const DOORS = { start: 'start/generations', founders: 'founders/overview', legacy: 'legacy/kits', layout: 'layout/circuits', drive: 'drive/lift-hill', zephyr: 'zephyr/overview', help: 'help/troubleshooting' };
+  app.get(`${langPath}/:door(${Object.keys(DOORS).join('|')})`, (req, res) => res.redirect(302, `${prefix(langOf(req))}/${DOORS[req.params.door]}`));
+  app.get('/en', (req, res) => res.redirect(302, '/'));
+
   app.get(`${langPath}/:section/:page`, (req, res, next) => {
     const lang = langOf(req);
     const slug = `${req.params.section}/${req.params.page}`;
@@ -401,8 +406,8 @@ function create() {
       title: page.title,
       description: brief(page.description),
       page: req.team || !page.publicHtml ? page : { ...page, html: page.publicHtml },
-      previous: at > 0 ? data.pages.get(order[at - 1]) : null,
-      following: at < order.length - 1 ? data.pages.get(order[at + 1]) : null,
+      previous: page.prev ? data.pages.get(page.prev) : at > 0 ? data.pages.get(order[at - 1]) : null,
+      following: page.next ? data.pages.get(page.next) : at < order.length - 1 ? data.pages.get(order[at + 1]) : null,
     });
   });
 

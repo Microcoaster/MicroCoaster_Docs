@@ -152,11 +152,13 @@ The train is complete.
 ### Assembly tips
 
 - Hobby tweezers help with the small parts.
-- Put all the wheels in, snap the assembly shut, then press on the middle beam while you tighten the screws.
+- Put all the wheels in, snap the assembly shut, then press on the middle beam while you push the pins in.
 
 ## First run
 
-On the Starter Kit and the Legacy Kit, the train goes onto the track at the Track-Bridge, where the rails are cut. Unclip the two rail ends on the lift side and lift them. Slide the train onto them, front towards the lift, then clip the rails back.
+On the Starter Kit, the Legacy Kit and the Legacy Plus Kit, the train goes onto the track at the Track-Bridge, where the rails are cut. Unclip the two rail ends on the lift side and lift them. Slide the train onto them, front towards the lift, then clip the rails back.
+
+The Starter Kit Lite has no Track-Bridge. The move is the same at the entry of the lift unit, where the rails are cut: unclip their ends, slide the train on, then clip them back.
 
 ::assembly train-on | The Track-Bridge, in black: the two rails lift, the train slides onto them and rolls to the foot of the lift, then the rails clip back
 

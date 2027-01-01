@@ -23,6 +23,8 @@ Chaque Joint-A a aussi un tenon, qui entre dans le bout d'un support. Au sommet 
 
 Cet assemblage revient dans tous les chapitres de structure. Chaque support penché part d'une paire de joints boulonnés : le boulon fait l'articulation qui laisse un support prendre son angle. Il faut donc un boulon et un écrou par paire de joints.
 
+Sous une tête de voie, laissez le boulon un peu lâche. Il se serre à fond une fois la spine posée, quand la tête est tournée dans son axe.
+
 ### Joint-A sur Joint-B
 
 ::assembly joint-ab | Joint-A sur Joint-B : le Joint-A contre l'œil du collier, l'écrou, puis le boulon M3
@@ -43,7 +45,7 @@ Il sert à mettre deux supports bout à bout. Le Legacy Kit enfonce un Joint-C a
 
 ::assembly head | Track-C : l'embase dans le bout d'un support, puis le clip de spine descendu dans son logement
 
-Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont deux embases rondes. Le Track-B est la plus basse, le Track-C la plus haute. Sur chacune, une pièce à deux bras descend dans le logement du sommet : c'est le [clip de spine](part:legacy-spine-clip). Il en faut un par embase.
+Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont deux embases rondes, les têtes de voie. Le Track-B est la plus basse, le Track-C la plus haute. Sur chacune, une pièce à deux bras descend dans le logement du sommet : c'est le [clip de spine](part:legacy-spine-clip). Il en faut un par embase.
 
 C'est par ces embases que la voie repose sur la structure. Elles s'enfoncent dans le bout des supports. Les clips de spine se posent ensuite sur ces embases, avec la spine. La spine est la longue pièce qui passe au milieu de la voie. Elle est noire, et se vend avec les rails : [Rails&Spine Replacement](part:legacy-rails-spine).
 
@@ -71,7 +73,7 @@ Un Fundament se pose aussi directement sur une plateforme.
 
 ## Les cinq longueurs de supports
 
-Un support est un tube rond. Les supports font les jambes et les entretoises de la structure, et leurs bouts reçoivent les joints. Le dessin ci-dessous les range par longueur et leur donne une lettre.
+Un support est un tube rond. Les supports font les jambes et les jambes de force de la structure, et leurs bouts reçoivent les joints. Le dessin ci-dessous les range par longueur et leur donne une lettre.
 
 ![Les cinq supports rangés du Support-A au Support-E avec leur longueur ; une plateforme descendue sur l'anneau d'une rangée de trois](manual:legacy/08)
 

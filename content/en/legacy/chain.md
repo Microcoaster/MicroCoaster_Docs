@@ -8,7 +8,7 @@ updated: 2027-01-01
 
 ::assembly chain-pull | The train taken by the chain at the foot of the lift, carried up to the crest, then let go into the drop
 
-The chain is the same in every kit. Only the number of links and what drives it change. How the lift works, how it is powered and what goes wrong with it are on the [Lift V1](/drive/lift-hill) page.
+The chain is the same in every kit of the Legacy Series. Only the number of links and what drives it change. How the lift works, how it is powered and what goes wrong with it are on the [Lift V1](/drive/lift-hill) page.
 
 ## What the chain is made of
 

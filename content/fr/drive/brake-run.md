@@ -8,7 +8,7 @@ updated: 2026-12-31
 
 ## Fonctionnement
 
-La zone de freinage est un frein à friction. Une barre court au milieu du segment et frotte sous le train à son passage. Plus la barre est haute, plus le freinage est fort.
+La zone de freinage de la Legacy Series est un frein à friction. Une barre court au milieu du segment et frotte sous le train à son passage. Plus la barre est haute, plus le freinage est fort.
 
 Deux vis à six pans creux, sur le côté du segment, règlent sa hauteur. Serrez-les avec la clé Allen : la barre monte. Desserrez-les : elle redescend.
 

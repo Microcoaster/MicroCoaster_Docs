@@ -39,7 +39,8 @@
         const pic = name ? photo(name, { sizes: '160px' }) : '';
         if (pic) return `<span class="pager-pic">${pic}</span>`;
         const first = (p.html || '').match(/<img[^>]+src="([^"]+)"/);
-        return first ? `<span class="pager-pic"><img src="${first[1]}" alt="" width="480" height="480" loading="lazy" decoding="async"></span>` : '';
+        // Une boucle animée laisse la place à son image fixe, bien plus légère.
+        return first ? `<span class="pager-pic"><img src="${first[1].replace(/^(\/img\/assembly\/[a-z0-9-]+?)(-840|-1680)?\.webp/, '$1-840.webp')}" alt="" width="480" height="480" loading="lazy" decoding="async"></span>` : '';
       };
     %>
     <nav class="pager" aria-label="<%= t('nav.previous') %> / <%= t('nav.next') %>">

@@ -1,6 +1,6 @@
 ---
 title: Top hat à 101 degrés
-description: Top hat à 101 degrés : la hauteur de descente à prévoir, la liste des pièces, la place de chaque support et le montage étape par étape.
+description: Top hat à 101 degrés : une tour de 65 cm, dont la descente passe la verticale. Les pièces de la Legacy Series, les supports et le montage étape par étape.
 forum: circuits
 updated: 2027-01-01
 ---
@@ -39,4 +39,4 @@ Les gestes sont détaillés dans Les bases du système : [lier deux plateformes]
 
 La voie entre et ressort à 9 cm de la table. En bas de la descente, la voie d'un kit passe à environ 5 cm : faites-la remonter de 4 cm en pente douce avant la figure, sur une vingtaine de centimètres.
 
-La première et la dernière plateforme se lient à celles du circuit. La spine se prolonge bout à bout : voir [Raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine).
+La première et la dernière plateforme se lient à celles du circuit. La spine se prolonge bout à bout : voir [Raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine). Les rails se coupent à chaque bout. Un [pont de voie](/legacy/expansions#track-bridges-bundle) à l'entrée et un à la sortie font un raccord propre ; ils ne sont pas obligatoires.

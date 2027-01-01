@@ -1,11 +1,11 @@
 ---
 title: Dive loop
-description: Dive loop: the drop to plan before it, the parts list, the place of each support and the assembly step by step.
+description: Dive loop: a half roll at the top, then half a looping down. The Legacy Series parts, the supports and the assembly step by step.
 forum: circuits
 updated: 2027-01-01
 ---
 
-The Immelmann taken backwards: the train arrives high up, turns over with a half roll, then dives into half a looping.
+The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a looping.
 
 ::assembly fig-dive-loop | The half roll at the top, then the dive
 
@@ -37,6 +37,6 @@ The gestures are detailed in the basics of the system: [linking two platforms](/
 
 ## Joining and testing
 
-The track enters 11 cm above the table and leaves at 9 cm. It heads back where it came from: the rest of the layout runs alongside the incoming track.
+The track enters 11 cm above the table, climbs to 25 cm and leaves at 9 cm. At the bottom of the drop, the track of a kit passes about 5 cm above the table: bring it up gently by 6 cm before the element. It heads back where it came from: the rest of the layout runs alongside the incoming track.
 
-The first and the last platform link to those of the layout. The spine carries on end to end: see [Joining two lengths of spine](/legacy/tips#joining-two-lengths-of-spine). Then release the train from the top of the lift. If it stalls or comes out too slowly, see [Speed](/layout/design#speed).
+The first and the last platform link to those of the layout. The spine carries on end to end: see [Joining two lengths of spine](/legacy/tips#joining-two-lengths-of-spine). The rails are cut at each end. A [track bridge](/legacy/expansions#track-bridges-bundle) at the entry and one at the exit make a clean joint; they are not required. Then release the train from the top of the lift. If it stalls or comes out too slowly, see [Speed](/layout/design#speed).

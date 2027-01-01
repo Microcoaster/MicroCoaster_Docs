@@ -384,4 +384,20 @@
     if (field.offsetParent) field.focus();
     else location.href = field.form.action;
   });
+
+  /* Une boucle animée s'arrête sur son image fixe, et repart. */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $$('[data-loop]').forEach(function (btn) {
+      var img = btn.parentNode.querySelector('picture img');
+      var moving = img.getAttribute('src');
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var stop = btn.classList.toggle('is-off');
+        img.src = stop ? moving.replace(/\.webp/, '-840.webp') : moving;
+        var label = btn.getAttribute('aria-label');
+        btn.setAttribute('aria-label', btn.dataset.other);
+        btn.dataset.other = label;
+      });
+    });
+  }
 })();

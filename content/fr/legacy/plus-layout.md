@@ -27,8 +27,8 @@ Les numéros suivent le train, du lift au retour de l'Immelmann :
 
 | Support | Pieds | Tubes | Il porte |
 |---|---|---|---|
-| 1. Petit chevalet | Deux Feet-B | Deux jambes D, B, B, traverses B et C | Le lift |
-| 2. Grand chevalet | Deux Feet-C | Deux jambes E, E, traverses B et D | Le lift |
+| 1. Premier chevalet ajouté | Deux Feet-B | Deux jambes D, B, B, traverses B et C | Le lift |
+| 2. Second chevalet ajouté | Deux Feet-C | Deux jambes E, E, traverses B et D | Le lift |
 | 3. Chevalet de la crête | Ceux du Legacy Kit | Deux jambes E, E, D | Le haut du lift |
 | 4. Creux de l'aller | Trou central d'une Platform-C | A | La voie, par un Track-B |
 | 5. Bosse de l'aller | Trou d'une Platform-A et deux Feet-A | A et C, deux jambes de force C | La voie, par un Track-B |
@@ -54,7 +54,7 @@ Une Platform-C s'ajoute à la ligne du lift. Entre cette ligne et l'Immelmann vi
 
 ## 2. Deux chevalets sous le lift
 
-Les Feet-B du petit chevalet entrent dans les premières fentes de la nouvelle Platform-C, les Feet-C du grand dans les troisièmes.
+Les Feet-B du premier chevalet ajouté entrent dans les premières fentes de la nouvelle Platform-C, les Feet-C du second dans les troisièmes.
 
 ::kitstep legacy-plus 3
 

@@ -43,7 +43,7 @@ Lâché sur une pente, le train remonte donc en face un peu moins haut à chaque
 
 ::assembly energy-swing | La hauteur h se change en vitesse v, puis l'inverse. Un trait marque chaque hauteur atteinte, avec ici 20 % d'énergie perdus par traversée. Le temps est ralenti
 
-Deux règles en sortent pour celui qui dessine un circuit. Aucun point du circuit ne peut être plus haut que le sommet du lift, et chaque point haut doit être plus bas que le précédent. Un train qui revient tout juste au pied du lift a dépensé en pertes exactement la hauteur que le lift lui a donnée.
+Deux règles en sortent pour celui qui dessine un circuit. Aucun point du circuit ne peut être plus haut que le sommet du lift. Et la hauteur que le train peut encore atteindre baisse tout au long du tour : une bosse peut dépasser la précédente, tant qu'elle reste sous cette limite. Un train qui revient tout juste au pied du lift a dépensé en pertes exactement la hauteur que le lift lui a donnée.
 
 Ce qu'il faut de lift se lit dans [Le lift d'abord](/layout/design#le-lift-d-abord) et dans [Lift V1](/drive/lift-hill).
 
@@ -232,7 +232,7 @@ La physique fixe l'ordre des éléments. Les plus hauts et les plus rapides vien
 
 ### Conception du train et répartition du poids
 
-Le train compte trois wagons derrière un châssis avant. Il mesure 120 mm de long et roule sur 24 roues en acier inoxydable.
+Le train de la Legacy Series compte trois wagons derrière un châssis avant. Il mesure 120 mm de long et roule sur 24 roues en acier inoxydable.
 
 **La masse.** La masse du train disparaît de toutes les formules de [Calculer les forces](/layout/physics#calculer-les-forces). Un train plus lourd ne va pas plus vite. Le frottement aux roues augmente avec le poids, et la flexion de la voie aussi. Ajouter un wagon n'est pas le moyen de passer un élément : voir [La vitesse](/layout/design#la-vitesse).
 

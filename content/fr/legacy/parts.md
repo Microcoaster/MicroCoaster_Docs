@@ -53,4 +53,4 @@ Certaines pièces portent un autre nom, ou une autre lettre, sur la Founders Edi
 
 - **Pièces.** Commandez sur [la boutique des pièces détachées Legacy](https://microcoaster.com/collections/legacy-series-shop).
 - **Train.** Il a sa propre page : [Le train](/legacy/train).
-- **Vous ne savez pas quelle pièce il vous faut ?** [Demandez sur le forum Legacy Series](/help/support) avec une photo.
+- **Vous ne savez pas quelle pièce il vous faut ?** [Demandez sur le forum Legacy Series](forum:f/legacy) avec une photo.

@@ -14,7 +14,7 @@ Voici le circuit du Legacy Kit, vu de l'avant du train.
 
 ## Combien de voie
 
-Un Legacy Kit compte 4000 mm de voie, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage. Il reste environ 3500 mm à mettre en forme librement.
+Un Legacy Kit compte 4000 mm de voie, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage. Hors lift, il reste environ 3500 mm à mettre en forme, zone de freinage comprise.
 
 ## Quelle place
 
@@ -25,11 +25,11 @@ Un Legacy Kit compte 4000 mm de voie, dont 500 mm vont dans le lift et 160 mm da
 
 ## Le lift d'abord
 
-La longueur compte plus que la hauteur.
+La hauteur du lift donne sa vitesse au train, mais un lift plus long prend aussi de la voie.
 
 - un segment suffit pour beaucoup d'éléments ;
-- deux Lift-Segment-B, comme sur le Legacy Kit, c'est le choix recommandé ;
-- trois segments à 35 degrés, c'est la meilleure utilisation du lift ;
+- deux Lift-Segment-B, comme sur le Legacy Kit, conviennent à la plupart des circuits ;
+- trois segments à 35 degrés donnent le plus de vitesse utile ;
 - avec cinq segments, la vitesse n'est plus entièrement exploitée.
 
 Plus de détails dans [Lift V1](/drive/lift-hill).
@@ -68,7 +68,7 @@ Dix-neuf formes à essayer, du camelback à la flèche, sont animées dans [Les 
 
 ## La vitesse
 
-**Un looping prend trop de vitesse.** Affinez sa forme pour qu'il ressemble plutôt à un très grand corkscrew. Ajouter un wagon n'est pas la solution. Un looping complet est détaillé dans [Construire un looping](/layout/looping).
+**Un looping prend trop de vitesse.** Reprenez sa forme : une goutte, avec une entrée et une sortie progressives. Ajouter un wagon n'est pas la solution. Un looping complet est détaillé dans [Construire un looping](/layout/looping).
 
 **Le train s'arrête dans un corkscrew.** Cherchez une pièce mal clipsée qui accroche le rail. La vrille est peut-être aussi trop serrée : refaites-la.
 

@@ -27,8 +27,8 @@ The numbers follow the train, from the lift to the way back from the Immelmann:
 
 | Support | Feet | Tubes | It carries |
 |---|---|---|---|
-| 1. Small trestle | Two Feet-B | Two legs D, B, B, crosspieces B and C | The lift |
-| 2. Tall trestle | Two Feet-C | Two legs E, E, crosspieces B and D | The lift |
+| 1. First added trestle | Two Feet-B | Two legs D, B, B, crosspieces B and C | The lift |
+| 2. Second added trestle | Two Feet-C | Two legs E, E, crosspieces B and D | The lift |
 | 3. Crest trestle | Those of the Legacy Kit | Two legs E, E, D | The top of the lift |
 | 4. Outbound dip | Centre hole of a Platform-C | A | The track, on a Track-B |
 | 5. Outbound hill | Hole of a Platform-A and two Feet-A | A and C, two braces C | The track, on a Track-B |
@@ -54,7 +54,7 @@ One Platform-C joins the lift line. Between that line and the Immelmann come one
 
 ## 2. Two trestles under the lift
 
-The Feet-B of the small trestle go into the first slots of the new Platform-C, the Feet-C of the tall one into the third slots.
+The Feet-B of the first added trestle go into the first slots of the new Platform-C, the Feet-C of the second into the third slots.
 
 ::kitstep legacy-plus 3
 

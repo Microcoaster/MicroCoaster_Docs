@@ -1,7 +1,7 @@
 {
   "name": "English",
   "site": {
-    "description": "Official MicroCoaster documentation: kit assembly, parts catalogue, lift and brake run.",
+    "description": "Official documentation of MicroCoaster, the miniature roller coaster kits: assembly manuals, parts and troubleshooting.",
     "skip": "Skip to content",
     "theme": "Switch theme",
     "language": "Language",
@@ -39,8 +39,8 @@
     "count_cut": "The best 50 are listed.",
     "go": {
       "parts": "Find a part by its shape.",
-      "manual_title": "Legacy Kit manual",
-      "manual": "The fifteen chapters, step by step.",
+      "manual_title": "The manuals",
+      "manual": "The one for your kit, step by step.",
       "troubleshooting": "Causes and fixes, by symptom.",
       "support": "Broken or missing part, warranty."
     }
@@ -48,8 +48,8 @@
   "home": {
     "kicker": "Official documentation",
     "title": "Build it, tune it, run it.",
-    "lede": "Assembly manuals, the parts catalogue and building tips. Everything MicroCoaster publishes about its products, in one place.",
-    "cta": "Open the Legacy Kit manual",
+    "lede": "MicroCoaster makes miniature roller coaster kits that really run. Here you find the assembly manuals, the parts and the troubleshooting.",
+    "cta": "Find my manual",
     "cta2": "Which generation do I have?",
     "gen_title": "Three generations",
     "gen_lede": "Each generation has its own track. Start from yours.",
@@ -219,7 +219,8 @@
     "noimage": "No image for this sheet. ",
     "then_archive": "Prices of the time, not a current offer.",
     "tier_lite": "Smallest",
-    "period": "On sale",
+    "manual": "Open the assembly",
+    "period": "Sale period",
     "last_price": "Last listed price",
     "launch_price": "First price",
     "v_none": "No image",

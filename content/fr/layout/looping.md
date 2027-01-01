@@ -10,7 +10,7 @@ updated: 2027-01-01
 
 Un tour vertical complet, en forme de goutte, la tête en bas au sommet. Il se monte avec les [assemblages de base](/legacy/basics) du système. Sa physique est expliquée dans [Loopings](/layout/physics#loopings).
 
-**Il est trop haut pour le lift des kits.** Ce looping demande environ 43 cm de descente : aucun kit n'en donne autant, même avec la [Height Expansion](/legacy/expansions#height-expansion). Pour le rouler derrière un lift de kit, réduisez-le : avec des dimensions divisées par deux, la descente l'est aussi. Trois circuits en montrent un plus petit : [Un circuit complet](/layout/classic), [Quatre inversions](/layout/four-inversions) et [Le chas de l'aiguille](/layout/needle).
+**Il est trop haut pour le lift des kits.** Ce looping demande environ 43 cm de descente : aucun kit n'en donne autant, même avec la [Height Expansion](/legacy/expansions#height-expansion). Derrière un lift de kit, montez-en un plus petit. Trois circuits en donnent le tracé et les supports : [Un circuit complet](/layout/classic), [Quatre inversions](/layout/four-inversions) et [Le chas de l'aiguille](/layout/needle).
 
 ## La forme
 
@@ -43,12 +43,12 @@ Chaque moitié compte six ensembles.
 
 - **Une grande jambe penchée** monte d'un pied jusqu'au flanc du looping, à 28 cm de la table. Elle est faite de trois tubes mis bout à bout, un Support-D, un Support-E et un Support-B de bas en haut, avec un [Joint-C](part:legacy-joint-c) à chaque raccord.
 - **Une jambe sous le croisement** : un Support-E qui monte d'un pied jusqu'à la voie, juste à côté du point où les branches se croisent.
-- **Une entretoise** relie les deux jambes. C'est un Support-D, accroché en haut à un [Joint-B](part:legacy-joint-b) enfilé sur le Support-B de la grande jambe, et en bas à un Joint-B enfilé au sommet de la jambe du croisement.
-- **Un étai** part d'un troisième pied et rejoint la jambe du croisement aux deux tiers de sa hauteur. Il est fait d'un Support-D et d'un Support-B réunis par un Joint-C.
-- **Un support bas** tient la courbe près du croisement : un Support-C penché, parti d'un pied court, étayé par un poteau fait de deux Support-A. Le premier est debout dans la plateforme, le second penche vers le Support-C, et deux Joint-A font le coude entre les deux. L'étiquette A du dessin a deux flèches pour cette raison : une par tube.
+- **Une barre** relie les deux jambes. C'est un Support-D, accroché en haut à un [Joint-B](part:legacy-joint-b) enfilé sur le Support-B de la grande jambe, et en bas à un Joint-B enfilé au sommet de la jambe du croisement.
+- **Une jambe de force** part d'un troisième pied et rejoint la jambe du croisement aux deux tiers de sa hauteur. Elle est faite d'un Support-D et d'un Support-B réunis par un Joint-C.
+- **Un support bas** tient la courbe près du croisement : un Support-C penché, parti d'un pied court, calé par un poteau fait de deux Support-A. Le premier est debout dans la plateforme, le second penche vers le Support-C, et deux Joint-A font le coude entre les deux.
 - **Un poteau d'extrémité** tient le bout de la courbe : un Support-B debout dans une plateforme.
 
-Le dessin nomme deux pièces de voie. Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont les embases rondes par lesquelles la voie repose sur un support. La flèche « Track-B » désigne l'embase du flanc droit : elle est portée par un [Joint-A](part:legacy-joint-a), ce qui lui laisse prendre l'angle de la voie. La flèche « Track-C » désigne l'embase du support bas : elle s'enfonce directement dans le bout du Support-C. Le looping repose sur huit embases. Les six Track-B sont sur les deux flancs, de chaque côté du croisement et sur les deux poteaux d'extrémité. Les deux Track-C sont sur les deux supports bas.
+Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont les embases rondes par lesquelles la voie repose sur un support. Le Track-B est porté par un [Joint-A](part:legacy-joint-a), ce qui lui laisse prendre l'angle de la voie. Le Track-C s'enfonce directement dans le bout du Support-C. Le looping repose sur huit embases. Les six Track-B sont sur les deux flancs, de chaque côté du croisement et sur les deux poteaux d'extrémité. Les deux Track-C sont sur les deux supports bas.
 
 Huit embases sur 1,12 m de voie, cela fait un appui tous les 16 cm environ. Le plus grand écart est au sommet, avec 28 cm de voie entre les deux grandes jambes.
 
@@ -99,9 +99,9 @@ Montez dans cet ordre : la base, les supports, les embases, la spine, les traver
 4. **Les poteaux.** Dans le Fundament de chaque Platform-A, plantez un Support-B, avec un Joint-A au sommet. Dans celui de chaque Platform-C, plantez un Support-A et deux Joint-A boulonnés l'un à l'autre, puis un second Support-A et un Joint-A au sommet.
 5. **Les supports bas.** Enfoncez un Joint-A dans le Fundament du Feet-A et un autre dans le bas d'un Support-C, puis boulonnez-les. Enfilez un Joint-B sur le Support-C et boulonnez-le au Joint-A du poteau voisin.
 6. **Les jambes du croisement.** Même départ sur le Feet-D, avec un Support-E. Enfilez-y deux Joint-B, l'un aux deux tiers de la hauteur, l'autre tout en haut, puis fermez le tube par un Joint-A.
-7. **Les étais.** Même départ sur le Feet-C, avec un Support-D, un Joint-C et un Support-B. Un Joint-A au sommet se boulonne au Joint-B placé aux deux tiers de la jambe du croisement.
+7. **Les jambes de force.** Même départ sur le Feet-C, avec un Support-D, un Joint-C et un Support-B. Un Joint-A au sommet se boulonne au Joint-B placé aux deux tiers de la jambe du croisement.
 8. **Les grandes jambes.** Même départ sur le Feet-B, avec un Support-D, un Joint-C, un Support-E, un Joint-C et un Support-B. Enfilez un Joint-B sur le Support-B et fermez le tube par un Joint-A.
-9. **Les entretoises.** Mettez un Joint-A à chaque bout d'un Support-D. Boulonnez-le au Joint-B de la grande jambe et au Joint-B du haut de la jambe du croisement.
+9. **Les barres.** Mettez un Joint-A à chaque bout d'un Support-D. Boulonnez-le au Joint-B de la grande jambe et au Joint-B du haut de la jambe du croisement.
 10. **Les embases.** Enfoncez un Track-C dans chaque Support-C. Enfoncez un Joint-A dans chacun des six Track-B, puis boulonnez-les aux Joint-A des poteaux d'extrémité, des jambes du croisement et des grandes jambes.
 11. **La spine.** Posez-la d'une embase à l'autre, dans cet ordre : poteau d'extrémité, support bas, croisement, flanc, sommet, flanc, croisement, support bas, poteau d'extrémité. Fixez-la sur chaque embase avec un clip de spine.
 12. **Les traverses.** Clipsez les 120 Track-A sur la spine, entre les clips.

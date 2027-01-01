@@ -1,6 +1,6 @@
 ---
 title: Spike
-description: Spike: the drop to plan before it, the parts list, the place of each support and the assembly step by step.
+description: Spike: a vertical dead-end track. The Legacy Series parts, the supports and the assembly step by step.
 forum: circuits
 updated: 2027-01-01
 ---
@@ -59,6 +59,6 @@ The gestures are detailed in the basics of the system: [linking two platforms](/
 
 ## Joining and testing
 
-The track enters 10 cm above the table, and the train leaves the same way. The first platform links to those of the layout. The spine carries on end to end: see [Joining two lengths of spine](/legacy/tips#joining-two-lengths-of-spine).
+The track enters 10 cm above the table, and the train leaves the same way. The first platform links to those of the layout. The spine carries on end to end: see [Joining two lengths of spine](/legacy/tips#joining-two-lengths-of-spine). The rails are cut at the entry. A [track bridge](/legacy/expansions#track-bridges-bundle) makes a clean joint there; it is not required.
 
 First push the train by hand into the curve, then let it roll back down. The top of the track is open: add speed little by little, and keep a hand above it during the first tests.

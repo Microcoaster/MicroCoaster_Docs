@@ -11,7 +11,7 @@
           <%- icon('search') %><input type="search" name="q" placeholder="<%= t('search.placeholder') %>" aria-label="<%= t('nav.search') %>" maxlength="100"><button class="btn"><span><%= t('nav.search') %></span><%- icon('arrow-right') %></button>
         </form>
         <div class="hero-actions">
-          <a class="btn btn-lg" href="<%= url('legacy/manual') %>"><%= t('home.cta') %><%- icon('arrow-right') %></a>
+          <a class="btn btn-lg" href="<%= url('start/manuals') %>"><%= t('home.cta') %><%- icon('arrow-right') %></a>
           <a class="btn btn-ghost btn-lg" href="<%= url('start/generations') %>"><%= t('home.cta2') %></a>
         </div>
       </div>
@@ -51,7 +51,7 @@
     <div class="guides">
       <%
         // Trois colonnes de hauteur voisine, lues de haut en bas. Une rubrique absente de la liste se range à la fin.
-        const ORDER = ['start', 'legacy', 'layout', 'figures', 'parts', 'drive', 'app', 'modules', 'firmware', 'help'];
+        const ORDER = ['start', 'legacy', 'layout', 'figures', 'parts', 'drive', 'app', 'firmware', 'help'];
         const rank = (s) => (ORDER.includes(s.id) ? ORDER.indexOf(s.id) : ORDER.length);
         const guides = sections.filter((s) => !['founders', 'zephyr'].includes(s.id)).sort((a, b) => rank(a) - rank(b));
       %>

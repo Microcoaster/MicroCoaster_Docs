@@ -1,6 +1,6 @@
 ---
 title: Avant de monter
-description: Le temps, la place et les outils à prévoir avant d'ouvrir les sachets. Écrit pour la Legacy Series, l'essentiel vaut aussi pour un kit Founders.
+description: Le temps, la place et les outils à prévoir avant d'ouvrir les sachets. Pour les kits de la Legacy Series.
 forum: entraide
 updated: 2026-12-31
 photo: workshop
@@ -8,7 +8,7 @@ photo: workshop
 
 ## Le temps
 
-Pour remonter une Founders Edition déjà montée une fois, comptez six à huit heures. Un premier montage peut prendre une semaine, à raison de quelques heures à la fois. Comptez environ trente minutes pour assembler un train.
+Un premier montage peut prendre une semaine, à raison de quelques heures à la fois. Comptez environ trente minutes pour assembler un train.
 
 ## La place
 
@@ -27,6 +27,7 @@ Dans la boîte :
 
 À avoir à portée de main :
 
+- une lame, pour couper la spine et les rails, et un mètre ruban ;
 - un très petit tournevis plat, du type utilisé pour les lunettes, pour ouvrir les maillons ;
 - des brucelles (pince fine de modélisme) pour le train ;
 - de la colle cyanoacrylate (super glue) pour les garde-corps des [passerelles](/legacy/tips#passerelles). Elle n'est pas dans la boîte ;

@@ -152,11 +152,13 @@ Le train est terminé.
 ### Astuces de montage
 
 - Des brucelles (pince fine de modélisme) aident avec les petites pièces.
-- Mettez toutes les roues en place, clipsez l'ensemble, puis appuyez sur la poutre centrale pendant que vous serrez les vis.
+- Mettez toutes les roues en place, clipsez l'ensemble, puis appuyez sur la poutre centrale pendant que vous enfoncez les goupilles.
 
 ## Premier tour
 
-Sur le Starter Kit et le Legacy Kit, le train se met sur la voie au Track-Bridge, là où les rails sont coupés. Déclipsez les deux bouts de rail du côté du lift et soulevez-les. Enfilez-y le train, l'avant vers le lift, puis reclipsez les rails.
+Sur le Starter Kit, le Legacy Kit et le Legacy Plus Kit, le train se met sur la voie au Track-Bridge, là où les rails sont coupés. Déclipsez les deux bouts de rail du côté du lift et soulevez-les. Enfilez-y le train, l'avant vers le lift, puis reclipsez les rails.
+
+Le Starter Kit Lite n'a pas de Track-Bridge. Le geste est le même à l'entrée du bloc du lift, là où les rails sont coupés : déclipsez leurs bouts, enfilez le train, puis reclipsez.
 
 ::assembly train-on | Le Track-Bridge, en noir : les deux rails se soulèvent, le train s'enfile dessus et roule au pied du lift, puis les rails se reclipsent
 

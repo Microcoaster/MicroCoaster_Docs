@@ -10,7 +10,7 @@ updated: 2026-12-31
 | Votre situation | Où aller |
 | --- | --- |
 | Une question sur le montage, un circuit qui ne roule pas | [Le forum](#le-forum). Les autres monteurs et l'équipe y répondent |
-| Une pièce cassée ou défectueuse | [Un ticket de support](#une-piece-est-cassee-ou-manquante) |
+| Une pièce cassée ou défectueuse | [Un ticket de support](#une-piece-est-cassee) |
 | Une pièce absente de la boîte, une commande, une livraison, une facture | [E-mail, ou le formulaire de contact de la boutique](#contact) |
 
 ## Le forum
@@ -39,7 +39,7 @@ Le 19 novembre 2025, l'équipe a annoncé une garantie officielle d'un an, activ
 
 L'activation donne aussi le statut Premium à votre compte du forum.
 
-## Une pièce est cassée ou manquante
+## Une pièce est cassée
 
 La Satisfaction Guarantee de MicroCoaster couvre les pièces qui cassent ou cessent de fonctionner dans le cadre d'une utilisation normale. Ces pièces sont remplacées gratuitement. Une mauvaise manipulation peut l'annuler.
 
@@ -47,7 +47,9 @@ La Satisfaction Guarantee de MicroCoaster couvre les pièces qui cassent ou cess
 2. Indiquez le kit et la pièce. Les noms sont sur la page [Pièces](/legacy/parts).
 3. Ajoutez une photo de la pièce, et de son emplacement sur le circuit si cela peut aider.
 
-Si une pièce est absente de la boîte, [contactez l'équipe](#contact) sans attendre.
+## Une pièce manque dans la boîte
+
+[Contactez l'équipe](#contact) sans attendre, avec votre numéro de commande et le nom de la pièce.
 
 ## Pièces détachées
 

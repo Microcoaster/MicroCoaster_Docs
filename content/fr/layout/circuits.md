@@ -34,6 +34,33 @@ Votre premier circuit roule ? Démontez-le et reprenez son lift pour l'un de ceu
 
 La longueur de voie ne compte pas celle du lift.
 
+## De la boîte au premier tour
+
+L'ordre est le même pour ces huit circuits. La page de chacun donne ce qui lui est propre : les étapes du manuel à garder, la place des supports, la longueur à couper et le frein.
+
+1. **Le lift.** Montez-le avec le manuel de votre kit. S'il est déjà monté, démontez seulement le reste : il [garde sa chaîne](/legacy/tips#chaine).
+2. **La base, les supports et les têtes.** Suivez [Monter une figure](/layout/elements#monter-une-figure), avec les plateformes et le tableau du circuit.
+3. **La spine.** Elle commence [dans le haut du lift](/legacy/manual#8-raccorder-la-spine-de-la-voie), passe de tête en tête et finit [dans la bague du bloc](/legacy/manual#9-ajuster-la-spine).
+4. **Les traverses.** Clipsez-les sur la spine, puis posez le Track-Bridge [sur la tête la plus proche du bloc](/legacy/manual#10-monter-la-voie).
+5. **Les rails.** Ils partent du Track-Bridge et y reviennent : voir [Installer les rails](/legacy/manual#12-installer-les-rails).
+6. **La chaîne.** Si elle n'est pas déjà dans le lift, [posez-la](/legacy/chain#poser-la-chaine). Le lift est celui de votre kit, avec le même [nombre de maillons](/legacy/chain#combien-de-maillons). Pour le Legacy Plus, voir [son étape 7](/legacy/plus-layout#7-la-chaine).
+7. **Le premier tour.** [Mettez le train sur la voie](/legacy/train#premier-tour) et faites-lui faire un tour à la main. S'il accroche ou ralentit, voir [Pendant vos essais](/legacy/tips#pendant-vos-essais).
+
+### La voie
+
+Les rails font le tour complet, lift compris. La spine s'arrête au lift : elle est plus courte. Coupez en dernier, une fois tout en place.
+
+Une voie déjà coupée pour le circuit du manuel est trop courte pour ces circuits, sauf pour [Sous le lift](/layout/under-lift). Deux produits en apportent :
+
+- [Rails&Spine Replacement](part:legacy-rails-spine) : deux rails et une spine, sans traverses ;
+- [Track-Bundles](part:legacy-track-bundles) : les rails, la spine et des Track-A. Celles de la liste d'un circuit ne se vendent pas seules : elles viennent avec ce lot.
+
+Un lot plus court que la coupe indiquée prolonge votre voie. Les rails se rejoignent alors sur un [pont de voie](/legacy/expansions#track-bridges-bundle), et la spine se [raccorde](/legacy/tips#raccorder-deux-longueurs-de-spine).
+
+### Le frein
+
+[Le segment de freinage](/drive/brake-run) prend 16 cm de ligne droite, et se place après la dernière figure. [Le chas de l'aiguille](/layout/needle) a cette place. Sur les autres circuits, le train rentre directement dans le lift, comme sur le Starter Kit : laissez le segment et sa passerelle de côté.
+
 ## Dessiner le vôtre
 
 [Concevoir un circuit](/layout/design) donne les règles de place, de voie et de supports. [Les figures](/layout/elements) montre ce que vous pouvez y mettre, et [La physique d'un coaster](/layout/physics) explique pourquoi le train passe ou s'arrête. Montrez le résultat dans le [forum Circuits](forum:f/circuits).

@@ -37,16 +37,25 @@ Tout ce qui n'est pas dans la liste vient de votre Starter Kit Lite, lift compri
 
 ::extra triangle
 
-Les pièces se commandent dans le [catalogue](/parts). Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+Les pièces se commandent dans le [catalogue](/parts).
+
+## Le montage
+
+Toutes les étapes, jusqu'au train qui roule, sont dans [De la boîte au premier tour](/layout/circuits#de-la-boite-au-premier-tour). Voici ce qui est propre à ce circuit.
+
+- **À garder du manuel.** Dans [le chapitre 1](/legacy/lite-manual#1-construire-la-base), à l'étape 1.1, le bloc et les trois premières plateformes : Platform-A, Platform-C, Platform-A. À l'étape 1.5, les deux Feet-A et leurs Fundament. Puis tout [le chapitre 2](/legacy/lite-manual#2-monter-le-lift), le lift.
+- **À sauter.** Le reste du chapitre 1 et le chapitre 3. La voie quitte celle du manuel dès la sortie du lift.
+- **La coupe.** Comptez 1,40 m de spine et deux rails de 1,75 m, marge comprise. C'est environ 45 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
+- **Les rails.** Ce kit n'a pas de Track-Bridge. Les rails commencent et finissent [à l'entrée du bloc](/legacy/lite-manual#6-poser-les-rails).
 
 ::figure triangle
 
-L'ordre de montage est celui des figures : voir [Monter une figure](/layout/elements#monter-une-figure).
+Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
 
 ## Avant de vous lancer
 
-- **La voie.** Il en faut environ 30 cm de plus que dans le Starter Kit Lite : voir [Combien de voie](/layout/design#combien-de-voie).
 - **La base.** Une seule boucle de plateformes, en triangle.
+- **Les supports.** La voie repose sur 8 têtes, contre 7 dans le Starter Kit Lite. Elles sont toutes dans le tableau.
 - **La vrille.** Formez-la bien droite et régulière. Le train du Lite a peu d'élan : le moindre creux dans la voie le ralentit.
 - **Les essais.** Lâchez le train du haut du lift, et non depuis la descente. S'il ne finit pas la vrille, baissez-la un peu.
 

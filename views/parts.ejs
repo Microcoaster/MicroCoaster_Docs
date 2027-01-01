@@ -14,7 +14,7 @@
   const rest = cat.typeOrder.filter((ty) => !known.includes(ty));
   if (rest.length) FAMILIES.push(['g_part', rest]);
   // Même règle que le filtre immédiat de assets/js/catalogue.js : nom, autre nom et type, sans accents ni casse.
-  const fold = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u2019/g, "'").toLowerCase();
+  const fold = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u2019/g, "'").toLowerCase().replace(/[\s\u2010-\u2015-]+/g, ' ');
   const match = (i) =>
     (!filters.edition || i.edition === filters.edition) &&
     (!filters.group.length || filters.group.includes(i.group)) &&

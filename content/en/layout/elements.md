@@ -46,14 +46,14 @@ They need about 25 cm of drop: place them right after the lift drop.
 ## Half-turns
 
 ::circuit fig-immelmann | layout/immelmann | Immelmann | 16 cm tall, 25 cm of drop before it | Half a looping, then a half roll at the top to come back upright.
-::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm tall, the train enters at the top | The Immelmann taken backwards: the train arrives high up, turns over with a half roll, then dives into half a looping.
+::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm tall, behind a kit lift | The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a looping.
 ::circuit fig-spike | layout/spike | Spike | 39 cm tall, with a launch | A vertical dead-end track.
 
 ## Building an element
 
 The order is the same for all of them. The details, with the measurements, are on the page of each one.
 
-1. **The base.** Link the platforms in the order given: see [The platform connection](/legacy/basics#the-platform-connection). In a curve, turn each platform a little further than the one before.
+1. **The base.** Link the platforms in the order given: see [The platform connection](/legacy/basics#the-platform-connection). In a curve, turn each platform the same way, following the track.
 2. **The feet and the Fundaments.** Clip on the Feet where a support does not land in a platform. Then press a Fundament onto each foot and into each platform that carries a support.
 3. **The supports.** Assemble each one flat on the table, with its [Joint-A](/legacy/basics#joint-a-to-joint-a) and [Joint-C](/legacy/basics#joint-c), then plant it. Leave the bolts slightly loose.
 4. **The heads.** Put a Track-C where the table says so and on a straight post, a Track-B everywhere else.
@@ -106,12 +106,12 @@ Pick your kit: the table keeps only the elements its lift allows, placed right a
 | [Cobra roll](/layout/cobra-roll) | 25 cm | 16 cm | 1.50 m | 2 | Half-turn | No |
 | [Sea serpent](/layout/sea-serpent) | 25 cm | 16 cm | 1.50 m | 2 | Same way | No |
 | [Immelmann](/layout/immelmann) | 25 cm | 16 cm | 1.16 m | 1 | Half-turn | Legacy Kit |
-| [Dive loop](/layout/dive-loop) | Entry 16 cm up | 16 cm | 1.16 m | 1 | Half-turn | No |
+| [Dive loop](/layout/dive-loop) | 20 cm | 16 cm | 1.16 m | 1 | Half-turn | No |
 | [Spike](/layout/spike) | Launch | 39 cm | 0.91 m | 0 | The way it came in | No |
 
-The drop needed goes from the highest point down to the bottom of the element. It counts 20% of the energy lost on the way and a margin to get over the top: see [Calculating Forces](/layout/physics#calculating-forces). Only one tall element can follow the lift drop. The others come later, and lower.
+The drop needed goes from the highest point down to the bottom of the element. It counts 20% of the energy lost on the way and a margin to get over the top: see [Calculating Forces](/layout/physics#calculating-forces). Keep the tallest element for the drop of the lift, when the train has all its speed.
 
-The sizes are those of our drawings. An element too tall for your lift can be built smaller: halve its dimensions and the drop it needs is halved too, while the forces stay the same.
+The sizes are those of our drawings. An element too tall for your lift needs a lower shape, and so other tubes: the list on its page cannot simply be scaled down.
 
 A Legacy Kit leaves about 3.5 m of track to shape: see [How much track](/layout/design#how-much-track).
 

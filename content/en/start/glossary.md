@@ -67,7 +67,7 @@ The lift is the climb of the layout. The build of a kit starts from its unit.
 | **Lift unit** (bloc du lift) | The motorised housing that drives the lift chain. It carries the cell, the speed control and the switch. The one in the Starter Kit Lite has no motor: it is turned with a crank. | [The lift unit](/drive/lift-hill#the-electric-version) |
 | **Lift-Segment-E** | The end piece that closes the top of the lift. The chain turns back inside it. | [Lift-Segment-E](part:legacy-lift-top) |
 | **Link with hook** (maillon à crochet) | The link that carries a hook. The hook catches the chain dog under the train. The chain has one every five links. | [The order of the links](/legacy/chain#the-order-of-the-links) |
-| **Speed control** (bouton de vitesse) | The rotary knob of the lift unit. It is marked "Speed-Controll", and the chain plates call it the potentiometer. | [The speed control](/drive/lift-hill#the-speed-control) |
+| **Speed control** (bouton de vitesse) | The rotary knob of the lift unit. It is marked "Speed-Controll". | [The speed control](/drive/lift-hill#the-speed-control) |
 
 ## The track
 
@@ -75,6 +75,7 @@ The track goes onto the structure in this order: the spine, the crossties, the r
 
 | Term | Definition | Reference page |
 |---|---|---|
+| **Brace** (jambe de force) | A slanted support, from a foot to a collar tightened on a post. It keeps the post from leaning. | [The types of supports](/layout/elements#the-types-of-supports) |
 | **Bracket** (console) | The part that carries a catwalk. It is screwed on with M2x5 fasteners. | [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation) |
 | **Brake run** (zone de freinage) | The part of the layout where the brake-run segment slows the train. The Legacy Kit manual builds it in its chapter 6. | [Brake run](/drive/brake-run) |
 | **Brake-run segment** (segment de freinage) | The friction brake of the kit: an adjustable bar rubs under the train and slows it. | [Brake run](/drive/brake-run) |
@@ -82,7 +83,7 @@ The track goes onto the structure in this order: the spine, the crossties, the r
 | **Catwalk link** (lien de passerelle) | The small part that joins two sections of the lift catwalk, with M2x4 fasteners. There are two kinds that look alike. | [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation) |
 | **Crosstie** (traverse) | The part Track-A. It clips onto the spine, and the two rails are pressed into its ends. | [The track](/legacy/basics#the-track) |
 | **Fence** (garde-corps) | The railing of a catwalk. Its posts are glued. | [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation) |
-| **Mount** (embase) | The round part pushed into the top of a support, which takes a spine clip. It is a Track-B or a Track-C. | [Track-B and Track-C](/legacy/basics#track-b-and-track-c) |
+| **Mount** (embase) | The round part pushed into the top of a support, which takes a spine clip. It is a Track-B or a Track-C. The manuals also say head. | [Track-B and Track-C](/legacy/basics#track-b-and-track-c) |
 | **Rail** | The track has two. Each rail is pressed into the ends of the crossties, then cut to length. | [12. Rail installation](/legacy/manual#12-rail-installation) |
 | **Spine** | The long part that runs through the middle of the track. The crossties clip onto it. It is a black ABS tube, 4 mm in outer diameter. | [8. Track spine connection](/legacy/manual#8-track-spine-connection) |
 | **Spine clip** (clip de spine) | The part that holds the spine on a Track-B or a Track-C. | [Track-B and Track-C](/legacy/basics#track-b-and-track-c) |
@@ -115,7 +116,7 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 
 | Term | Definition | Reference page |
 |---|---|---|
-| **Airtime** | The sensation of weightlessness of negative g, where the rider floats for a moment above the seat. | [G-forces](/layout/physics#g-forces) |
+| **Airtime** | The sensation of floating above the seat, when the force drops towards 0 g or below. | [G-forces](/layout/physics#g-forces) |
 | **Centripetal force** (force centripète) | The force that points to the centre of a curve and keeps the train on its path. | [Forces](/layout/physics#forces) |
 | **Corkscrew** | An inversion in which the track winds like a spring laid on its side. It is built in chapter 4 of the Legacy Kit manual and chapter 3 of the Starter Kit manual. | [Corkscrews](/layout/physics#corkscrews) |
 | **Element** (élément) | A named part of a layout, such as the Immelmann, the corkscrew, the flat helix or the looping. | [Elements](/layout/elements) |
@@ -134,16 +135,16 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 
 ## One thing, several names
 
-The plates and the shop do not always use the word kept on this site. This table matches them. The match of part names between the Legacy shop and the Founders Edition is on the page [Legacy Series parts](/legacy/parts#one-part-three-names).
+Your paper manual and the shop do not always use the word kept on this site. This table matches them. The match of part names between the Legacy shop and the Founders Edition is on the page [Legacy Series parts](/legacy/parts#one-part-three-names).
 
 | What you read | On this site | Where it is explained |
 |---|---|---|
 | "Required Components" | the parts to take | [Reading a manual page](/start/manuals#reading-a-manual-page) |
-| "potentiometer", on the chain plates | speed control, the "Speed-Controll" knob of the lift unit | [The speed control](/drive/lift-hill#the-speed-control) |
-| "engine", on the chain plates | the motor of the lift unit | [Fitting the chain](/legacy/chain#fitting-the-chain) |
+| "potentiometer" | speed control, the "Speed-Controll" knob of the lift unit | [The speed control](/drive/lift-hill#the-speed-control) |
+| "engine" | the motor of the lift unit | [Fitting the chain](/legacy/chain#fitting-the-chain) |
 | "LiPo-18650" | 18650 cell | [The lift unit](/drive/lift-hill#the-cell) |
 | "Lift-Unit-2" | lift unit | [The lift unit](/drive/lift-hill#the-electric-version) |
-| T-B and T-C, in the Starter Kit PDF | Track-B and Track-C | [3. Corkscrew construction](/legacy/starter-manual#3-corkscrew-construction) |
+| T-B and T-C | Track-B and Track-C | [3. Corkscrew construction](/legacy/starter-manual#3-corkscrew-construction) |
 | "Chain-Link Flat" and "Chain-Link with Hook", on the shop | flat link and link with hook | [What the chain is made of](/legacy/chain#what-the-chain-is-made-of) |
 | Zero-Coach | front chassis | [What it is](/legacy/train#what-it-is) |
 | "Wheel assembly guide", "Chassis assemply guide" and "Coach assemply guide" | the chapter that builds the underside of the train | [Assembly](/legacy/train#assembly) |

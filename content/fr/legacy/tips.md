@@ -17,7 +17,7 @@ Ces conseils complètent les manuels, présentés dans [Les manuels et le guide]
 
 ::assembly joint-tape | Le support a du jeu : un tour de ruban isolant sur l'embout mâle, et il tient
 
-**Starter Kit : l'entretoise du second chevalet.** Le haut de l'entretoise est un Support-B. Voir [le chapitre 2 du manuel du Starter Kit](/legacy/starter-manual#2-monter-le-lift). Les lettres et les longueurs sont dans [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports).
+**Starter Kit : la jambe de force du second chevalet.** Le haut de la jambe de force est un Support-B. Voir [le chapitre 2 du manuel du Starter Kit](/legacy/starter-manual#2-monter-le-lift). Les lettres et les longueurs sont dans [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports).
 
 ## Rails
 

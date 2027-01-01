@@ -24,7 +24,7 @@
       toggle.setAttribute('aria-expanded', String(more.classList.toggle('is-open')));
     });
     var fold = function (s) {
-      return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u2019/g, "'").toLowerCase();
+      return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u2019/g, "'").toLowerCase().replace(/[\s\u2010-\u2015-]+/g, ' ');
     };
     var apply = function () {
       var f = {

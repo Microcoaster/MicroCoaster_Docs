@@ -11,6 +11,7 @@ const file = path.join(__dirname, '..', 'data', 'catalogue.json');
 const setsDir = path.join(__dirname, '..', 'data', 'sets');
 const kitsDir = path.join(__dirname, '..', 'data', 'kits');
 // Taille réelle des dessins du manuel (assets/img/parts) : le catalogue ne l'écrit pas.
+const NAMES_FR = JSON.parse(fs.readFileSync(path.join(setsDir, 'names-fr.json'), 'utf8')); // les pièces du train, sans fiche à elles
 const PART_SIZES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'img', 'parts', 'manifest.json'), 'utf8'));
 
 const EDITIONS = ['founders', 'collector', 'legacy'];
@@ -54,8 +55,8 @@ const versionName = (name) => (name || '').replace(/\s*\/\/\s*/g, ', ').replace(
 const refs = (name) => esc(name).replace(/[^\s-]+(?:-[^\s-]+)+/g, (ref) => (ref.length > 14 ? ref : `<span class="ref">${ref}</span>`));
 
 /** Ligne d'une composition : la boutique colle « (≈) » au nom de la pièce, mais c'est la quantité qui est approchée. */
-function about(line) {
-  const label = String(line.label || '');
+function about(line, lang) {
+  const label = String((lang === 'fr' && NAMES_FR[line.label]) || line.label || '');
   const near = /\s*\(≈\)$/.test(label);
   return { label: label.replace(/\s*\(≈\)$/, ''), qty: line.qty ? `${near ? '≈' : ''}${line.qty}` : '' };
 }

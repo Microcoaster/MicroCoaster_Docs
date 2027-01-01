@@ -27,6 +27,8 @@ Page: [Length-Expansion](part:legacy-length-expansion).
 
 ::includes legacy-length-expansion
 
+Fitting it: [making the base longer](/legacy/plus-layout#1-extend-the-base), on the Legacy Plus layout.
+
 ## Height Expansion
 
 One more lift segment, a Lift-Segment-B, with its chain of 12 links with hook and 48 flat links, and the supports to raise the lift.
@@ -38,6 +40,8 @@ Page: [Height-Expansion](part:legacy-height-expansion).
 ::prices legacy-height-expansion
 
 ::includes legacy-height-expansion
+
+Fitting it: [one more lift segment](/legacy/plus-layout#3-the-third-lift-segment-and-the-crest), on the Legacy Plus layout.
 
 ## Brake-Run Expansion
 
@@ -51,7 +55,7 @@ Page: [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
 ::includes legacy-brake-run-expansion
 
-Setting it up: [Brake run](/drive/brake-run).
+Fitting it: [chapter 6 of the Legacy Kit manual](/legacy/manual#6-brake-run-construction). Setting it: [Brake run](/drive/brake-run).
 
 ## Catwalk for the lift hill
 

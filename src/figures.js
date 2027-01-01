@@ -67,7 +67,7 @@ const WORDS = {
     thread: (rows) => `La base, première ligne, du bout de celle du lift jusqu'après le looping : ${rows}.`,
     bend: (rows) => `Le demi-tour, de là jusqu'à la Platform-D accrochée sous le looping : ${rows}.`,
     rest: (rows) => `Le retour, de la Platform-E accrochée en face jusqu'à l'arrière du bloc du lift : ${rows}.`,
-    lift: 'Les supports du lift et de la descente restent ceux du kit : ils ne sont pas dans le tableau.',
+    lift: (heads) => `Les supports du lift${heads ? ' et de la descente' : ''} restent ceux du kit : ils ne sont pas dans le tableau.`,
     none: 'Aucun',
     cut: (cm) => `La spine et les deux rails se coupent à ${cm} cm, avec 3 cm de marge.`,
     base: (rows) => `La base, plateforme par plateforme depuis l'entrée : ${rows}.`,
@@ -79,7 +79,7 @@ const WORDS = {
     kind: { post: 'Poteau droit', elbow: 'Poteau droit, coude en haut', lean: 'Poteau penché', tilt: 'Poteau penché, Track-C en haut', stub: 'Deux Joint-A, sans tube', frame: 'Chevalet en A', gantry: 'Portique', crown: 'Barre du sommet', rung: 'Barre entre deux grandes jambes' },
     legs: (t, bar) => `Deux jambes : ${t}. Barre : ${bar}`,
     uneven: (a, b, bar) => `Jambe gauche : ${a}. Jambe droite : ${b}. Barre : ${bar}`,
-    brace: (n) => (n > 1 ? `${n} contrefiches` : 'une contrefiche'),
+    brace: (n) => (n > 1 ? `${n} jambes de force` : 'une jambe de force'),
     hole: 'Plateforme',
     feet: (x, n) => `${n > 1 ? `${n} ` : ''}Feet-${x}`,
     tall: 'Les quatre jambes',
@@ -94,7 +94,7 @@ const WORDS = {
     thread: (rows) => `The base, first line, from the end of the lift line to just past the loop: ${rows}.`,
     bend: (rows) => `The half-turn, from there to the Platform-D clipped under the loop: ${rows}.`,
     rest: (rows) => `The return, from the Platform-E clipped on the other side to the back of the lift block: ${rows}.`,
-    lift: 'The supports of the lift and of the drop stay those of the kit: they are not in the table.',
+    lift: (heads) => `The supports of the lift${heads ? ' and of the drop' : ''} stay those of the kit: they are not in the table.`,
     none: 'None',
     cut: (cm) => `Cut the spine and the two rails to ${cm} cm, which leaves 3 cm to spare.`,
     base: (rows) => `The base, platform by platform from the entry: ${rows}.`,
@@ -122,7 +122,7 @@ function sheet(id, lang) {
   if (!s) return null;
   const w = WORDS[lang] || WORDS.en, cm = (mm) => `${Math.round(mm / 10)} cm`;
   const g = GUIDE[lang] || GUIDE.en, known = s.supports.some((p) => p.at);
-  const notes = s.kit ? [...s.lines.map(([kind, types]) => w[kind](row(s.kit === 'lite' ? [...types].reverse().join('') : types))), w.lift] : [...s.lines.map(([kind, types]) => w[kind === 'main' ? 'base' : kind](row(types))), w.cut(Math.round((s.L + SPARE) / 10))];
+  const notes = s.kit ? [...s.lines.map(([kind, types]) => w[kind](row(s.kit === 'lite' ? [...types].reverse().join('') : types))), w.lift(s.heads)] : [...s.lines.map(([kind, types]) => w[kind === 'main' ? 'base' : kind](row(types))), w.cut(Math.round((s.L + SPARE) / 10))];
   const rows = s.supports.map((p, i) => {
     const pair = p.kind === 'frame' || p.kind === 'gantry' || p.kind === 'rung';
     const braces = (p.braces || []).map(([tubes]) => chain(tubes));
@@ -146,7 +146,7 @@ const GUIDE = {
       base: 'La base', feet: 'Les pieds', hex: 'Les Fundament', supports: 'Les supports', heads: 'Les têtes', spine: 'La spine', crossties: 'Les traverses', rails: 'Les rails', last: 'Le réglage',
     },
     base: (n, rows) => `Liez les ${n} plateformes dans cet ordre : ${rows}.`,
-    bend: 'La ligne tourne : suivez la courbe de la voie, en tournant chaque plateforme un peu plus que la précédente.',
+    bend: 'La ligne tourne : suivez la courbe de la voie, en tournant chaque plateforme dans le même sens.',
     ring: (rows) => `Montez ensuite l'anneau, et accrochez-le à la ligne par une Platform-E et une Platform-D : ${rows}.`,
     second: (rows) => `Montez la seconde ligne dans le même ordre, à côté de la première : ${rows}.`,
     bridge: (rows) => `Reliez les deux par le pont : une Platform-E, puis ${rows}, puis une Platform-D.`,
@@ -160,7 +160,7 @@ const GUIDE = {
     stub: () => 'deux Joint-A boulonnés, sans tube.',
     frame: (t, bar) => `deux jambes (${t}), un coude de deux Joint-A à chaque bout, et une barre (${bar}) entre les deux. Enfilez le Joint-E sur la barre avant de la fermer.`,
     gantry: (t, bar) => `deux jambes (${t}), un coude de deux Joint-A à chaque bout, et une barre (${bar}) en haut. Enfilez le Joint-E sur la barre avant de la fermer. Le train passera entre les jambes.`,
-    brace: (t) => `Ajoutez-lui deux contrefiches (${t}) : un coude en bas, un Joint-A sur un Joint-B enfilé sur le poteau en haut.`,
+    brace: (t) => `Ajoutez-lui deux jambes de force (${t}) : un coude en bas, un Joint-A sur un Joint-B enfilé sur le poteau en haut.`,
     each: (t) => `${t} chacune`,
     uneven: (a, b) => `${a} à gauche, ${b} à droite`,
     joined: 'Deux tubes bout à bout se joignent avec un Joint-C.',
@@ -170,7 +170,7 @@ const GUIDE = {
       (bar) => `**La barre du milieu.** Une barre (${bar}) entre les deux jambes, tenue par leurs Joint-B, avec un Joint-E pour la tête. Tenez l'ensemble : l'autre côté le calera.`,
       (t, bar) => `**L'autre côté.** Les deux jambes de la descente (${t} chacune), puis leur barre (${bar}).`,
     ],
-    c: (list) => `Un Track-C sur ${list}.`, b: (list) => `Un Track-B, avec son Joint-A ou son Joint-E, sur ${list}.`,
+    c: (list) => `Un Track-C sur ${list}.`, b: (list) => `Un Track-B, enfoncé sur le joint déjà en place, sur ${list}.`,
     which: (l) => (l.length > 1 ? `les supports ${l.slice(0, -1).join(', ')} et ${l[l.length - 1]}` : `le support ${l[0]}`),
     spine: (cm, n) => `Coupez-la à ${cm} cm. Posez-la de tête en tête depuis l'entrée, et fixez-la avec ${n} clips de spine : elle se courbe à mesure.`,
     crossties: (n) => `Clipsez les ${n} Track-A entre les clips, à écart régulier : un peu moins de 9 mm de l'une à l'autre.`,
@@ -178,7 +178,7 @@ const GUIDE = {
     last: (n) => `Inclinez les têtes pour que la voie ne force nulle part, puis serrez les ${n} boulons à la clé Allen. Poussez le train à la main sur toute la figure.`,
     tools: [['imbuss', 'Clé Allen'], ['razor', 'Lame'], ['', 'Mètre ruban']],
     head: 'Posé sur',
-    brief: { H: 'Hauteur', L: 'Longueur de voie', box: 'Place au sol', ends: 'Hauteur de la voie', bolts: 'Boulons à serrer', need: 'Descente à prévoir avant', turns: 'Inversions', exit: 'Sortie' },
+    brief: { H: 'Hauteur', L: 'Longueur de voie', box: 'Place au sol', ends: 'Hauteur de la voie', bolts: 'Boulons à serrer', need: 'Descente à prévoir avant', turns: 'Inversions', exit: 'Sortie', track: 'Système de voie' },
     needs: { launch: "Un launch : un lift n'y suffit pas", self: 'Aucune : elle est la descente', flat: "Aucune : elle ne monte pas", high: 'Aucune : elle part de haut' }, exits: { same: 'Dans le même sens', half: 'Demi-tour', back: 'Par où le train est venu' },
     ends: (a, b) => (a === b ? `${a} à l'entrée et à la sortie` : `${a} à l'entrée, ${b} à la sortie`),
   },
@@ -192,7 +192,7 @@ const GUIDE = {
       base: 'The base', feet: 'The feet', hex: 'The Fundaments', supports: 'The supports', heads: 'The heads', spine: 'The spine', crossties: 'The crossties', rails: 'The rails', last: 'The adjustment',
     },
     base: (n, rows) => `Link the ${n} platforms in this order: ${rows}.`,
-    bend: 'The line turns: follow the curve of the track, turning each platform a little further than the one before.',
+    bend: 'The line turns: follow the curve of the track, turning each platform the same way.',
     ring: (rows) => `Then build the ring, and clip it to the line with one Platform-E and one Platform-D: ${rows}.`,
     second: (rows) => `Build the second line in the same order, next to the first: ${rows}.`,
     bridge: (rows) => `Join the two with the bridge: a Platform-E, then ${rows}, then a Platform-D.`,
@@ -216,7 +216,7 @@ const GUIDE = {
       (bar) => `**The middle bar.** A bar (${bar}) between the two legs, held by their Joint-B, with a Joint-E for the head. Hold the whole thing: the other side will brace it.`,
       (t, bar) => `**The other side.** The two legs of the drop (${t} each), then their bar (${bar}).`,
     ],
-    c: (list) => `A Track-C on ${list}.`, b: (list) => `A Track-B, with its Joint-A or its Joint-E, on ${list}.`,
+    c: (list) => `A Track-C on ${list}.`, b: (list) => `A Track-B, pushed onto the joint already in place, on ${list}.`,
     which: (l) => (l.length > 1 ? `supports ${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : `support ${l[0]}`),
     spine: (cm, n) => `Cut it to ${cm} cm. Lay it from head to head, starting at the entry, and hold it with ${n} spine clips: it bends as you go.`,
     crossties: (n) => `Clip on the ${n} Track-A between the clips, evenly spaced: a little under 9 mm from one to the next.`,
@@ -224,7 +224,7 @@ const GUIDE = {
     last: (n) => `Tilt the heads so that the track is not forced anywhere, then tighten the ${n} bolts with the Allen key. Push the train by hand over the whole element.`,
     tools: [['imbuss', 'Allen key'], ['razor', 'Blade'], ['', 'Tape measure']],
     head: 'Stands on',
-    brief: { H: 'Height', L: 'Track length', box: 'Floor space', ends: 'Track height', bolts: 'Bolts to tighten', need: 'Drop needed before it', turns: 'Inversions', exit: 'Exit' },
+    brief: { H: 'Height', L: 'Track length', box: 'Floor space', ends: 'Track height', bolts: 'Bolts to tighten', need: 'Drop needed before it', turns: 'Inversions', exit: 'Exit', track: 'Track system' },
     needs: { launch: 'A launch: a lift is not enough', self: 'None: it is the drop', flat: 'None: it does not climb', high: 'None: it starts high up' }, exits: { same: 'Same way', half: 'Half-turn', back: 'The way the train came in' },
     ends: (a, b) => (a === b ? `${a} at the entry and at the exit` : `${a} at the entry, ${b} at the exit`),
   },
@@ -270,13 +270,13 @@ function guide(id, lang) {
 const FACTS = {
   'fig-camelback': [21, 0, 'same'], 'fig-bunny': [12, 0, 'same'], 'fig-double-down': ['self', 0, 'same'], 'fig-top-hat': [24, 0, 'same'], 'fig-top-hat-tall': [37, 0, 'same'], 'fig-top-hat-launch': ['launch', 0, 'same'],
   'fig-helix': ['high', 0, 'same'], 'fig-s-curve': ['flat', 0, 'same'], 'fig-overbank': [19, 0, 'half'], 'fig-heartline-roll': [6, 1, 'same'], 'fig-corkscrew': [20, 1, 'same'], 'fig-zero-g': [23, 1, 'same'], 'fig-stall': [23, 1, 'same'],
-  'fig-cobra-roll': [25, 2, 'half'], 'fig-sea-serpent': [25, 2, 'same'], 'fig-immelmann': [25, 1, 'half'], 'fig-dive-loop': ['high', 1, 'half'], 'fig-spike': ['launch', 0, 'back'],
+  'fig-cobra-roll': [25, 2, 'half'], 'fig-sea-serpent': [25, 2, 'same'], 'fig-immelmann': [25, 1, 'half'], 'fig-dive-loop': [20, 1, 'half'], 'fig-spike': ['launch', 0, 'back'],
 };
 /** Les mesures d'une figure, lues dans sa scène : [[nom, valeur]]. */
 function brief(id, lang) {
   const s = load()[id], g = GUIDE[lang] || GUIDE.en, cm = (mm) => `${Math.round(mm / 10)} cm`, m = (mm) => `${(mm / 1000).toFixed(2).replace('.', lang === 'fr' ? ',' : '.')} m`;
   const [need, turns, exit] = FACTS[id];
-  return [[g.brief.need, typeof need === 'number' ? `${need} cm` : g.needs[need]], [g.brief.H, cm(s.H)], [g.brief.L, m(s.L)], ...(s.box ? [[g.brief.box, `${Math.round(Math.max(...s.box) / 10)} × ${cm(Math.min(...s.box))}`], [g.brief.ends, g.ends(cm(s.ends[0]), cm(s.ends[1]))]] : []), [g.brief.turns, String(turns)], [g.brief.exit, g.exits[exit]], [g.brief.bolts, String(s.bolts)]];
+  return [[g.brief.need, typeof need === 'number' ? `${need} cm` : g.needs[need]], [g.brief.H, cm(s.H)], [g.brief.L, m(s.L)], ...(s.box ? [[g.brief.box, `${Math.round(Math.max(...s.box) / 10)} × ${cm(Math.min(...s.box))}`], [g.brief.ends, g.ends(cm(s.ends[0]), cm(s.ends[1]))]] : []), [g.brief.turns, String(turns)], [g.brief.exit, g.exits[exit]], [g.brief.bolts, String(s.bolts)], [g.brief.track, 'Legacy Series']];
 }
 const tools = (lang) => (GUIDE[lang] || GUIDE.en).tools;
 

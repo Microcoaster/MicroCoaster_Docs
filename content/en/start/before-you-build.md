@@ -1,6 +1,6 @@
 ---
 title: Before you build
-description: Time, space and tools to plan before you open the bags. Written for the Legacy Series, most of it holds for a Founders kit too.
+description: Time, space and tools to plan before you open the bags. For the kits of the Legacy Series.
 forum: entraide
 updated: 2026-12-31
 photo: workshop
@@ -8,7 +8,7 @@ photo: workshop
 
 ## Time
 
-To rebuild a Founders Edition you have already built once, allow six to eight hours. A first build can take a week, a few hours at a time. Allow about thirty minutes to assemble one train.
+A first build can take a week, a few hours at a time. Allow about thirty minutes to assemble one train.
 
 ## Space
 
@@ -27,6 +27,7 @@ In the box:
 
 Worth having next to you:
 
+- a blade, to cut the spine and the rails, and a tape measure;
 - a very small flat screwdriver, the kind used for glasses, to open chain links;
 - hobby tweezers for the train;
 - super glue for the fences of the [catwalks](/legacy/tips#catwalks). It is not in the box;

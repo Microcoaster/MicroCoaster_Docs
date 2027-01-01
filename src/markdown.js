@@ -258,7 +258,7 @@ const pair = (labels, value) => typo(labels.lang, typeof value === 'string' ? va
 
 function partLine(labels, line) {
   const part = line.part ? labels.cat.byId.get(line.part) : null;
-  const { label, qty: count } = catalogue.about(line);
+  const { label, qty: count } = catalogue.about(line, labels.lang);
   const name = catalogue.refs(label || (part ? part.name : ''));
   const qty = count ? `<b>${esc(count)} ×</b>` : '';
   if (!part) return `<li><span class="plist-plain">${line.thumb && labels.cat.byId.has(line.thumb) ? thumb(labels.cat.byId.get(line.thumb), 56, label) : line.pic ? `<span class="pthumb"><img src="/img/parts/${esc(line.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : '<span class="pthumb pthumb-none"></span>'}${qty}<span>${name}</span></span></li>`;
@@ -285,6 +285,11 @@ function sceneTools(labels, run, build) {
     `<div class="scene-tools" hidden>${run ? tool('pause', 'pause', fr ? 'Mettre en pause' : 'Pause') + tool('play', 'play', fr ? 'Reprendre' : 'Resume') : ''}${tool('in', 'plus', fr ? 'Zoom avant' : 'Zoom in')}${tool('out', 'minus', fr ? 'Zoom arrière' : 'Zoom out')}` +
     `${build ? tool('build', 'hammer', fr ? 'Monter pièce par pièce' : 'Build it piece by piece') : ''}${tool('reset', 'rotate-ccw', fr ? 'Revenir à la vue de départ' : 'Back to the starting view')}${tool('close', 'image', fr ? "Revenir à l'image" : 'Back to the image')}</div>`
   );
+}
+/** Arrête une boucle animée, puis la relance (docs.js). Sans script, ou avec moins d'animations : rien. */
+function loopButton(labels) {
+  const fr = labels.lang === 'fr';
+  return `<button type="button" class="loop-btn" data-loop hidden aria-label="${fr ? "Arrêter l'animation" : 'Stop the animation'}" data-other="${fr ? "Relancer l'animation" : 'Restart the animation'}">${icon('pause', 'loop-on')}${icon('play', 'loop-off')}</button>`;
 }
 function sceneBar(labels) {
   const fr = labels.lang === 'fr';
@@ -485,7 +490,7 @@ function directive(name, args, labels) {
             : '<span class="pthumb pthumb-none"></span>';
     const line = (row, where) => {
       const part = row.part ? cat.byId.get(row.part) : null;
-      const { label } = catalogue.about(row);
+      const { label } = catalogue.about(row, labels.lang);
       const title = catalogue.refs(label || (part ? part.name : ''));
       return `<tr><td class="kindex-pic">${picOf(row, part, label)}</td><td>${part ? `<a href="${labels.prefix}/parts/${part.id}">${title}</a>` : title}</td><td class="kindex-q"><b>${esc(row.qty)}</b></td>${where === null ? '' : `<td class="kindex-w">${where}</td>`}</tr>`;
     };
@@ -648,7 +653,7 @@ function directive(name, args, labels) {
     const alt = esc(caption);
     const tool = (action, name, label) => `<button type="button" data-train3d-do="${action}" aria-label="${esc(label)}" title="${esc(label)}">${icon(name)}</button>`;
     const toggle = (action, off, on) => `<button type="button" class="train3d-btn" data-train3d-do="${action}" data-live data-off="${esc(off)}" data-on="${esc(on)}" aria-pressed="false" hidden><span>${esc(off)}</span></button>`;
-    const lines = cat.sets.train.map((r, i) => `<li data-n="${i + 1}" data-qty="${esc(r.qty)}">${esc(catalogue.about(r).label)}</li>`).join('');
+    const lines = cat.sets.train.map((r, i) => `<li data-n="${i + 1}" data-qty="${esc(r.qty)}">${esc(catalogue.about(r, labels.lang).label)}</li>`).join('');
     return (
       `<figure class="figure plate train3d" data-train3d="${kind}"><div class="train3d-frame"><div class="train3d-stage">` +
       `<a href="${base}-1680.webp" data-zoom aria-label="${zoomLabel(labels, alt)}">` +
@@ -676,7 +681,7 @@ function directive(name, args, labels) {
     return (
       `<figure class="figure assembly${solid ? ` scene" data-scene="${id}" data-plate="1" data-src="/scenes/${id}.json" data-run="click"><div class="scene-stage">` : '">'}<picture>` +
       `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 600px) 100vw, 512px">` +
-      `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>${solid ? `${sceneTools(labels, true, true)}</div>${sceneBar(labels)}` : ''}` +
+      `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>${loopButton(labels)}${solid ? `${sceneTools(labels, true, true)}</div>${sceneBar(labels)}` : ''}` +
       `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
     );
   }

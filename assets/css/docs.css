@@ -2478,3 +2478,43 @@ mark {
     display: none !important;
   }
 }
+
+/* Une boucle animée : son bouton d'arrêt, discret, dans le coin de l'image. */
+figure.assembly {
+  position: relative;
+}
+.loop-btn {
+  position: absolute;
+  z-index: 1;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  display: grid;
+  place-items: center;
+  width: var(--control-s);
+  height: var(--control-s);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: pointer;
+}
+.loop-btn[hidden],
+.loop-btn .loop-off,
+.loop-btn.is-off .loop-on {
+  display: none;
+}
+.loop-btn.is-off .loop-off {
+  display: block;
+}
+.loop-btn:hover,
+.loop-btn:focus-visible,
+.loop-btn.is-off {
+  opacity: 1;
+  color: var(--text);
+}
+.loop-btn .icon {
+  width: 16px;
+  height: 16px;
+}

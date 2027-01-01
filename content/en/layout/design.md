@@ -14,7 +14,7 @@ Here is the Legacy Kit layout, seen from the front of the train.
 
 ## How much track
 
-A Legacy Kit has 4000 mm of track, of which 500 mm go into the lift and 160 mm into the brake run. About 3500 mm are left to shape freely.
+A Legacy Kit has 4000 mm of track, of which 500 mm go into the lift and 160 mm into the brake run. Without the lift, about 3500 mm are left to shape, brake run included.
 
 ## How much room
 
@@ -25,11 +25,11 @@ A Legacy Kit has 4000 mm of track, of which 500 mm go into the lift and 160 mm i
 
 ## The lift comes first
 
-Length matters more than height.
+The height of the lift gives the train its speed, but a longer lift also takes up track.
 
 - one segment is enough for many elements;
-- two Lift-Segment-B, as on the Legacy Kit, is the recommended choice;
-- three segments at 35 degrees is the best use of the lift;
+- two Lift-Segment-B, as on the Legacy Kit, suit most layouts;
+- three segments at 35 degrees give the most useful speed;
 - with five segments, the speed is no longer fully used.
 
 More in [Lift V1](/drive/lift-hill).
@@ -68,7 +68,7 @@ Nineteen shapes to try, from the camelback to the spike, are animated in [Elemen
 
 ## Speed
 
-**A loop takes too much speed.** Refine its shape so that it looks more like a very large corkscrew. Adding a coach is not the answer. A full loop is detailed in [Building a looping](/layout/looping).
+**A loop takes too much speed.** Rework its shape: a teardrop, with a gradual entrance and exit. Adding a coach is not the answer. A full loop is detailed in [Building a looping](/layout/looping).
 
 **The train stops in a corkscrew.** Look for a badly clipped part that catches on the rail. The twist may also be too tight: redo it.
 

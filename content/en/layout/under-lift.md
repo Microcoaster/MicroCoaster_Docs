@@ -38,17 +38,22 @@ Everything is in the Legacy Kit box: lift, track and supports. You will even hav
 
 Two kinds of parts are counted to the last one: the Platform-A, B and C, and the [Track-B](part:legacy-track-b), which are all used. So follow the list below for the base.
 
-::figure under
+## The build
 
-The build order is the same as for the elements: see [Building an element](/layout/elements#building-an-element).
+All the steps, up to a running train, are in [From the box to the first lap](/layout/circuits#from-the-box-to-the-first-lap). Here is what is specific to this layout.
+
+- **Keep from the manual.** All of [chapter 2](/legacy/manual#2-lift-assembly), except two details. The Platform-E (step 2.3) moves: here it holds the second line of the base. And at the foot of the tall trestle, leave out both the Support-A planted in the platform (step 2.4) and its Track-B (step 2.6).
+- **Skip.** Chapters 3 to 7. The track leaves that of the manual at the bottom of the drop: the base, the supports and the heads below replace them.
+- **The cut.** Allow 2.50 m of spine and two rails of 3 m, margin included. About 70 cm of track is left over. Once cut, the rails and the spine are too short to rebuild the layout of the manual: you will then need a [Rails&Spine Replacement](part:legacy-rails-spine) set.
+- **The brake.** This layout has none. After the last element, no straight is long enough for the segment: see [The brake](/layout/circuits#the-brake).
+
+::figure under
 
 ## Before you start
 
-- **Track.** About 70 cm is left over. Cut last. Once cut, the rails and the spine are too short to rebuild the layout from the manual: you will then need a [Rails&Spine Replacement](part:legacy-rails-spine) set.
 - **Base.** Two lines of platforms, clipped face to face to the lift line, where the track crosses it. A Platform-D holds the first, a Platform-E the second.
-- **Supports.** The track rests on 16 heads, against 20 in the layout from the manual.
+- **Supports.** The track rests on 16 heads, against 20 in the layout from the manual: 14 in the table, plus 2 on the tall trestle of the lift.
 - **The pass.** Slide the train through by hand before the first lap. It must not touch the feet of the lift or its tubes.
-- **Braking.** It is not drawn. Plan it on the straight, before the final turn: see [Brake run](/drive/brake-run).
 - **Testing.** Test the drop and the turn before shaping the hill. If the train crosses it too slowly, lower it.
 
 To add inversions, move on to the [complete layout](/layout/classic). Show your version in the [Layouts forum](forum:f/circuits).

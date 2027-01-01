@@ -37,16 +37,25 @@ Everything that is not in the list comes from your Starter Kit Lite, lift includ
 
 ::extra triangle
 
-Order the parts from the [catalogue](/parts). Another run of platforms works too, as long as there is a hole or a foot under each support.
+Order the parts from the [catalogue](/parts).
+
+## The build
+
+All the steps, up to a running train, are in [From the box to the first lap](/layout/circuits#from-the-box-to-the-first-lap). Here is what is specific to this layout.
+
+- **Keep from the manual.** In [chapter 1](/legacy/lite-manual#1-base-construction), at step 1.1, the lift unit and the first three platforms: Platform-A, Platform-C, Platform-A. At step 1.5, the two Feet-A and their Fundament. Then all of [chapter 2](/legacy/lite-manual#2-lift-assembly), the lift.
+- **Skip.** The rest of chapter 1, and chapter 3. The track leaves that of the manual right after the lift.
+- **The cut.** Allow 1.40 m of spine and two rails of 1.75 m, margin included. That is about 45 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
+- **The rails.** This kit has no Track-Bridge. The rails start and finish [at the entry of the lift unit](/legacy/lite-manual#6-rail-installation).
 
 ::figure triangle
 
-The build order is the same as for the elements: see [Building an element](/layout/elements#building-an-element).
+Another run of platforms works too, as long as there is a hole or a foot under each support.
 
 ## Before you start
 
-- **Track.** You need about 30 cm more than in the Starter Kit Lite: see [How much track](/layout/design#how-much-track).
 - **Base.** A single loop of platforms, in a triangle.
+- **Supports.** The track rests on 8 heads, against 7 in the Starter Kit Lite. They are all in the table.
 - **The roll.** Shape it straight and even. The Lite train carries little speed: the smallest dip in the track slows it down.
 - **Testing.** Release the train from the top of the lift, not from the drop. If it does not finish the roll, lower it a little.
 

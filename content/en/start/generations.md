@@ -40,7 +40,14 @@ Pages: [Collectors Edition](part:collector-edition) and [Collectors Edition with
 
 The second generation, presented in March 2025. It uses the V-Track system at about 1:78, between H0 and S, with a track gauge of 18.42 mm. The train is injection moulded. If your manual says "V-Track-System ~1:78" on its contents page, you have a Legacy kit.
 
-Go to [Legacy Series kits](/legacy/kits) or straight to the [assembly manual](/legacy/manual).
+Go to [Legacy Series kits](/legacy/kits), or straight to the manual of yours:
+
+| What you have | Your kit | Its assembly |
+| --- | --- | --- |
+| A hand-cranked lift | Starter Kit Lite | [Starter Kit Lite manual](/legacy/lite-manual) |
+| A motor lift, no brake run | Starter Kit | [Starter Kit manual](/legacy/starter-manual) |
+| A motor lift and a brake run | Legacy Kit | [Legacy Kit manual](/legacy/manual) |
+| The same, with two expansions in the box | Legacy Plus Kit | [The Legacy Plus layout](/legacy/plus-layout) |
 
 ::gallery kit-legacy-kit 5,3
 
@@ -58,5 +65,5 @@ The Zephyr train, five mint and black coaches: on a mini brick layout, then from
 
 ## Can I mix generations?
 
-- **Founders and Legacy.** Mixing the two tracks is not recommended.
+- **Founders and Legacy.** No. They share the same scale, but they are two different systems, not made to be mixed.
 - **Legacy and Zephyr.** They are built at different scales, on different tracks.

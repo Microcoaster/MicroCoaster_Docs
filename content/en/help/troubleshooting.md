@@ -5,7 +5,7 @@ forum: entraide
 updated: 2027-01-01
 ---
 
-Find your symptom, try the fix. If it does not solve it, ask in the [Help forum](forum:f/entraide): say which kit you have and what you have already tried, and add a photo or a short video. For a broken or missing part, go to [Support and warranty](/help/support).
+This page is written for the Legacy Series. Find your symptom, try the fix. If it does not solve it, ask in the [Help forum](forum:f/entraide): say which kit you have and what you have already tried, and add a photo or a short video. For a broken or missing part, go to [Support and warranty](/help/support).
 
 ## The train does not finish the lap
 
@@ -13,9 +13,10 @@ Find your symptom, try the fix. If it does not solve it, ask in the [Help forum]
 | --- | --- | --- |
 | Stalls on the last element | Element too high, crossties out of balance, wrong fasteners in the lift | Check that the lift is screwed with M2x4 and not M2x5. Balance every crosstie and check the banking. Rebuild the element |
 | Slow everywhere | Kinks in the rails, clips out of line, track that flexes | Realign the clips with the rails, smooth the rails, add supports and braces |
-| Does not pass a loop | The shape of the loop drains the speed | Reshape it, closer to a very large corkscrew. Adding a coach does not help |
+| Does not pass a loop | The shape of the loop drains the speed | Rework its shape: a teardrop, with [a gradual entrance and exit](/layout/looping#the-shape). Adding a coach does not help |
 | Stops in a corkscrew | A badly clipped part catches the rail, or the twist is too tight | Push the train through by hand to find the spot. Clip again, even out the crossties, redo the twist |
 | Does not come back onto the lift | Speed lost in a banked section earlier in the layout | Correct the banking of the lower sections, raise the hill before. Loosen the brake |
+| Stops in the brake run, before the lift | Brake too tight | Loosen its two screws a little at a time: see [Brake run](/drive/brake-run#using-it) |
 | Ran well, now gets stuck in a valley | Change of temperature in the room | Reshape the track |
 
 ### A hill that is too high

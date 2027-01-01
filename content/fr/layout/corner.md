@@ -40,18 +40,26 @@ Tout ce qui n'est pas dans la liste vient de votre Legacy Kit, lift compris. La 
 
 ::extra corner
 
-Les pièces se commandent dans le [catalogue](/parts). Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+Les pièces se commandent dans le [catalogue](/parts).
+
+## Le montage
+
+Toutes les étapes, jusqu'au train qui roule, sont dans [De la boîte au premier tour](/layout/circuits#de-la-boite-au-premier-tour). Voici ce qui est propre à ce circuit.
+
+- **À garder du manuel.** Tout [le chapitre 2](/legacy/manual#2-monter-le-lift), sauf deux détails. La Platform-E (étape 2.3) ne sert pas ici. Et au pied du grand chevalet, ne montez ni le Support-A planté dans la plateforme (étape 2.4) ni son Track-B (étape 2.6).
+- **À sauter.** Les chapitres 3 à 7. La voie quitte celle du manuel au bas de la descente : la base, les supports et les têtes ci-dessous les remplacent.
+- **La coupe.** Comptez 3,70 m de spine et deux rails de 4,15 m, marge comprise. C'est environ 40 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
+- **Le frein.** Ce tracé n'en a pas. Après la dernière figure, aucune ligne droite n'est assez longue pour le segment : voir [Le frein](/layout/circuits#le-frein).
 
 ::figure corner
 
-L'ordre de montage est celui des figures : voir [Monter une figure](/layout/elements#monter-une-figure).
+Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
 
 ## Avant de vous lancer
 
-- **La voie.** Il en faut environ 40 cm de plus que dans le Legacy Kit : voir [Combien de voie](/layout/design#combien-de-voie).
 - **La base.** Une seule boucle de plateformes, en L, qui part de la ligne du lift et revient derrière son bloc.
+- **Les supports.** La voie repose sur 27 têtes, contre 20 dans le Legacy Kit : 25 dans le tableau, plus 2 sur le grand chevalet du lift.
 - **La place.** Mesurez votre angle avec les pieds : ils dépassent de quelques centimètres de chaque côté.
-- **Le freinage.** Il n'est pas dessiné. Prévoyez-le sur la ligne droite, avant le virage final : voir [La zone de freinage](/drive/brake-run).
 - **Les essais.** Testez le corkscrew avant de former la vrille. Si le train arrive trop lentement au retour, baissez le demi-tour.
 
 Pour remplacer une figure, choisissez-en une autre dans [Les figures](/layout/elements). Montrez votre version dans le [forum Circuits](forum:f/circuits).

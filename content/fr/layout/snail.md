@@ -38,16 +38,24 @@ Tout ce qui n'est pas dans la liste vient de votre Starter Kit, lift compris. La
 
 ::extra snail
 
-Les pièces se commandent dans le [catalogue](/parts). Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+Les pièces se commandent dans le [catalogue](/parts).
+
+## Le montage
+
+Toutes les étapes, jusqu'au train qui roule, sont dans [De la boîte au premier tour](/layout/circuits#de-la-boite-au-premier-tour). Voici ce qui est propre à ce circuit.
+
+- **À garder du manuel.** Les étapes 2.1 à 2.3 du [chapitre 2](/legacy/starter-manual#2-monter-le-lift) : le bloc, le premier chevalet et le lift.
+- **À sauter.** De l'étape 2.4 à la fin du chapitre 3. La voie quitte celle du manuel dès la sortie du lift. Les supports 1 et 2 du tableau, deux chevalets en A, remplacent le second chevalet.
+- **La coupe.** Comptez 2,55 m de spine et deux rails de 2,95 m, marge comprise. C'est environ 85 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
 
 ::figure snail
 
-L'ordre de montage est celui des figures : voir [Monter une figure](/layout/elements#monter-une-figure).
+Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
 
 ## Avant de vous lancer
 
-- **La voie.** Il en faut environ 80 cm de plus que dans le Starter Kit : voir [Combien de voie](/layout/design#combien-de-voie).
 - **La base.** Une grande boucle, et une petite ligne à l'intérieur pour le cœur de la spirale, accrochée par une Platform-E et une Platform-D.
+- **Les supports.** La voie repose sur 18 têtes, contre 10 dans le Starter Kit. Elles sont toutes dans le tableau.
 - **Le passage.** Faites-y glisser le train à la main avant le premier tour. Il ne doit toucher ni la voie du dessus, ni ses supports.
 - **Les essais.** Testez la spirale avant de former la vrille. Si le train en sort trop lentement, baissez son entrée.
 

@@ -10,7 +10,7 @@ updated: 2026-12-31
 | Your situation | Where to go |
 | --- | --- |
 | A question on assembly, a layout that does not run | [The forum](#the-forum). Other builders and the team answer there |
-| A part broken or defective | [A support ticket](#a-part-is-broken-or-missing) |
+| A part broken or defective | [A support ticket](#a-part-is-broken) |
 | A part missing from the box, an order, a delivery, an invoice | [Email, or the contact form of the shop](#contact) |
 
 ## The forum
@@ -39,7 +39,7 @@ On 19 November 2025 the team announced an official warranty of one year, activat
 
 Activation also gives your forum account the Premium status.
 
-## A part is broken or missing
+## A part is broken
 
 MicroCoaster's Satisfaction Guarantee covers parts that break or stop working under normal use. Those parts are replaced free of charge. Improper handling may void it.
 
@@ -47,7 +47,9 @@ MicroCoaster's Satisfaction Guarantee covers parts that break or stop working un
 2. Name the kit and the part. The names are on the [Parts](/legacy/parts) page.
 3. Add a photo of the part, and of where it sits on the layout if that helps.
 
-If a part is missing from the box, [contact the team](#contact) at once.
+## A part is missing from the box
+
+[Contact the team](#contact) at once, with your order number and the name of the part.
 
 ## Spare parts
 

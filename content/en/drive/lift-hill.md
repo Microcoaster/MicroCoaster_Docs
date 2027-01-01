@@ -39,7 +39,7 @@ The lift unit is the housing that drives the chain. It holds the motor and the c
 
 ### The speed control
 
-The knob that the lift unit labels "Speed-Controll" is the speed control. The chain plates of the manuals call it the potentiometer. Turning it changes little to the eye: the lift stays slow from one end of the knob to the other, and that is normal. A train that does not finish the lap is not a matter of this knob: see [The train does not come back to the lift](/drive/lift-hill#the-train-does-not-come-back-to-the-lift).
+The knob that the lift unit labels "Speed-Controll" is the speed control. Turning it changes little to the eye: the lift stays slow from one end of the knob to the other, and that is normal. A train that does not finish the lap is not a matter of this knob: see [The train does not come back to the lift](/drive/lift-hill#the-train-does-not-come-back-to-the-lift).
 
 ::gallery kit-starter-kit 9 | The lift unit of the Starter Kit, with its knob and its switch
 
@@ -95,11 +95,10 @@ Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/c
 | Setup | Result |
 | --- | --- |
 | 1 segment at a little over 20 degrees | Enough for a small demonstration layout |
-| 2 Lift-Segment-B | The recommended choice, as on the Legacy Kit |
-| 3 segments at 35 degrees | The best setup |
+| 2 Lift-Segment-B | Suits most layouts, as on the Legacy Kit |
+| 3 segments at 35 degrees | The most useful speed |
 | 5 segments | Works, the speed is not fully used |
 
-- Length matters more than height.
 - The block of segments can be tilted as a whole.
 - Each added segment takes a little of the rail of the kit.
 

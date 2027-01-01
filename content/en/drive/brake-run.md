@@ -8,7 +8,7 @@ updated: 2026-12-31
 
 ## How it works
 
-The brake run is a friction brake. A bar runs down the middle of the segment and rubs against the underside of the train as it passes. The higher the bar, the harder it brakes.
+The brake run of the Legacy Series is a friction brake. A bar runs down the middle of the segment and rubs against the underside of the train as it passes. The higher the bar, the harder it brakes.
 
 Two hex socket screws, on the side of the segment, set its height. Tighten them with the Allen key: the bar rises. Loosen them: it goes back down.
 

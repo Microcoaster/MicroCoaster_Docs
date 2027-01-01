@@ -37,17 +37,24 @@ Tout ce qui n'est pas dans la liste vient de votre Starter Kit, lift compris. La
 
 ::extra compact
 
-Les pièces se commandent dans le [catalogue](/parts). Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+Les pièces se commandent dans le [catalogue](/parts).
+
+## Le montage
+
+Toutes les étapes, jusqu'au train qui roule, sont dans [De la boîte au premier tour](/layout/circuits#de-la-boite-au-premier-tour). Voici ce qui est propre à ce circuit.
+
+- **À garder du manuel.** Les étapes 2.1 à 2.3 du [chapitre 2](/legacy/starter-manual#2-monter-le-lift) : le bloc, le premier chevalet et le lift.
+- **À sauter.** De l'étape 2.4 à la fin du chapitre 3. La voie quitte celle du manuel dès la sortie du lift. Les supports 1 et 2 du tableau, deux chevalets en A, remplacent le second chevalet.
+- **La coupe.** Comptez 2,10 m de spine et deux rails de 2,50 m, marge comprise. C'est environ 40 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
 
 ::figure compact
 
-L'ordre de montage est celui des figures : voir [Monter une figure](/layout/elements#monter-une-figure).
+Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
 
 ## Avant de vous lancer
 
-- **La voie.** Il en faut environ 40 cm de plus que dans le Starter Kit : voir [Combien de voie](/layout/design#combien-de-voie).
 - **La base.** Une seule boucle de plateformes, sans branche.
-- **Les supports.** La voie repose sur 16 têtes, contre 10 dans le Starter Kit.
+- **Les supports.** La voie repose sur 16 têtes, contre 10 dans le Starter Kit. Elles sont toutes dans le tableau.
 - **Les essais.** Testez la descente et le virage avant de former les bosses. Si le train les passe trop lentement, baissez la première.
 
 Pour aller plus loin, passez au [circuit complet](/layout/classic), avec un looping et un corkscrew. Montrez votre version dans le [forum Circuits](forum:f/circuits).

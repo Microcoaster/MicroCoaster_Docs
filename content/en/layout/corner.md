@@ -40,18 +40,26 @@ Everything that is not in the list comes from your Legacy Kit, lift included. Th
 
 ::extra corner
 
-Order the parts from the [catalogue](/parts). Another run of platforms works too, as long as there is a hole or a foot under each support.
+Order the parts from the [catalogue](/parts).
+
+## The build
+
+All the steps, up to a running train, are in [From the box to the first lap](/layout/circuits#from-the-box-to-the-first-lap). Here is what is specific to this layout.
+
+- **Keep from the manual.** All of [chapter 2](/legacy/manual#2-lift-assembly), except two details. The Platform-E (step 2.3) is not used here. And at the foot of the tall trestle, leave out both the Support-A planted in the platform (step 2.4) and its Track-B (step 2.6).
+- **Skip.** Chapters 3 to 7. The track leaves that of the manual at the bottom of the drop: the base, the supports and the heads below replace them.
+- **The cut.** Allow 3.70 m of spine and two rails of 4.15 m, margin included. That is about 40 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
+- **The brake.** This layout has none. After the last element, no straight is long enough for the segment: see [The brake](/layout/circuits#the-brake).
 
 ::figure corner
 
-The build order is the same as for the elements: see [Building an element](/layout/elements#building-an-element).
+Another run of platforms works too, as long as there is a hole or a foot under each support.
 
 ## Before you start
 
-- **Track.** You need about 40 cm more than in the Legacy Kit: see [How much track](/layout/design#how-much-track).
 - **Base.** A single loop of platforms, shaped like an L, which starts from the lift line and comes back behind the lift unit.
+- **Supports.** The track rests on 27 heads, against 20 in the Legacy Kit: 25 in the table, plus 2 on the tall trestle of the lift.
 - **Space.** Measure your corner with the feet included: they stick out a few centimetres on each side.
-- **Braking.** It is not drawn. Plan it on the straight, before the final turn: see [Brake run](/drive/brake-run).
 - **Testing.** Test the corkscrew before shaping the roll. If the train comes back too slowly, lower the half-turn.
 
 To swap an element, pick another one in [Elements](/layout/elements). Show your version in the [Layouts forum](forum:f/circuits).

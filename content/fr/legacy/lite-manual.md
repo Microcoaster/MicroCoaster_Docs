@@ -4,14 +4,16 @@ nav: Manuel Starter Kit Lite
 description: Le montage complet du Starter Kit Lite en 3D, étape par étape, avec les pièces de chaque étape et l'index complet.
 forum: legacy
 updated: 2026-12-31
+prev: legacy/basics
+next: legacy/chain
 toc: 2
 ---
 
 ::scene lite 1 roule | Le circuit terminé
 
-La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
-
 Le montage du [Starter Kit Lite](part:kit-starter-kit-lite) (référence 150325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
+
+La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
 ::assembly on-ride-lite | Un tour à bord du Starter Kit Lite, tout petit et très rapide
 
@@ -157,13 +159,13 @@ Dans les courbes, les traverses se penchent vers l'intérieur du virage : c'est 
 
 ### 6.1 Les deux rails
 
-Pressez chaque rail dans les bouts des traverses, sur tout le tour, lift compris. Posez un rail en entier avant l'autre.
+Partez de l'entrée du bloc et revenez-y. Pressez chaque rail dans les bouts des traverses, sur tout le tour, lift compris. Posez un rail en entier avant l'autre.
 
 ::kitstep lite 6 20
 
 ::scene lite 20 sans | Les deux rails posés sur tout le circuit
 
-Partez de l'entrée du bloc, revenez-y, et coupez là le rail à la longueur. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
+De retour à l'entrée du bloc, coupez chaque rail à la longueur. D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
 ::scene lite 21 sans | Les rails à l'entrée du bloc du lift, de près
 

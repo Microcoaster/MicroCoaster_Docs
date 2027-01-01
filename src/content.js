@@ -38,6 +38,9 @@ const plain = (html) =>
     .replace(/<span class="tk-[a-z]+">([\s\S]*?)<\/span>/g, '$1')
     // Les cartes de pièces ont chacune leur entrée dans l'index : leur nom, leur prix et leur stock n'y sont pas répétés.
     .replace(/<div class="pgrid[^"]*">[\s\S]*?<\/div>/g, ' ')
+    // L'aide et les boutons d'une vue 3D ou d'une animation ne sont pas du texte de la page.
+    .replace(/<p class="scene-bar"[\s\S]*?<\/p>/g, ' ')
+    .replace(/<button\b[\s\S]*?<\/button>/g, ' ')
     .replace(/(<p class="callout-title">[\s\S]*?)<\/p>/g, '$1 · ')
     .replace(/<\/(?:td|th|li|figcaption|dt|dd|h3)>/g, ' · ')
     .replace(/<[^>]+>/g, ' ')
@@ -52,6 +55,7 @@ const plain = (html) =>
     .filter((cell, i, all) => cell && cell !== all[i - 1])
     .join(' · ')
     .replace(/([.!?:;,]) · /g, '$1 ')
+    .replace(/ +([,.])(?=\s|$)/g, '$1')
     .trim();
 
 /** Un paragraphe qui finit par deux-points annonce sa liste : elle se range plus près de lui (docs.css, .prose > p.lead). */
@@ -91,8 +95,10 @@ function load(strings) {
           forum: meta.forum || 'entraide',
           status: meta.status || '',
           photo: meta.photo || '',
-          // Page interne : sa rubrique l'est (nav.json, "team"), ou son en-tête le dit (access: team).
-          team: Boolean(section.team) || meta.access === 'team',
+          // Page interne : sa rubrique l'est (nav.json, "team" : toute la rubrique, ou la liste de ses pages), ou son en-tête le dit (access: team).
+          team: section.team === true || [].concat(section.team || []).includes(slug) || meta.access === 'team',
+          next: meta.next || '', // la page « Suivant », quand l'ordre du menu n'est pas celui du lecteur
+          prev: meta.prev || '',
           updated: meta.updated || '',
           html,
           even,
@@ -112,11 +118,11 @@ function load(strings) {
       const sectionTitle = titles[lang];
       // Les listes de pièces repliées ne disent rien dans un extrait : elles restent hors de l'index.
       const parts = page.html.replace(/<details class="pfold"[\s\S]*?<\/details>/g, ' ').split(/(?=<h2 id=")/);
-      index.push({ url, team: page.team, title: page.title, section: sectionTitle, icon, heading: '', text: `${page.description} ${plain(parts[0])}`.slice(0, 1200) });
+      index.push({ url, team: page.team, title: page.title, section: sectionTitle, icon, heading: '', text: `${page.description} ${plain(parts[0])}` });
       for (const part of parts.slice(1)) {
         const head = part.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/);
         if (!head) continue;
-        index.push({ url: `${url}#${head[1]}`, team: page.team, title: page.title, section: sectionTitle, icon, heading: plain(head[2]), text: plain(part.slice(head[0].length)).slice(0, 1600) });
+        index.push({ url: `${url}#${head[1]}`, team: page.team, title: page.title, section: sectionTitle, icon, heading: plain(head[2]), text: plain(part.slice(head[0].length)), heads: [...part.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1])).join(' · ') });
       }
     }
     // Le catalogue : une entrée par fiche de pièce.
@@ -211,23 +217,41 @@ function excerpt(source, words, titled, size = 180) {
   return `${lead}${part(from, mid)}<span class="results-rest" data-open="${open(mid)}"><span>${part(mid, to)}${open(to)}</span></span>`;
 }
 
+/* Une lettre seule n'a de sens qu'avec le nom de sa pièce. */
+const REF = /\b(joint|support|platform|feet|track|tube|crosstie|lift-segment|segment)[\s-]+([a-f])\b/g;
+/* Des mots de tous les jours, et celui que le site emploie. */
+const SAME = { batterie: 'accu', batteries: 'accu', pile: 'accu', piles: 'accu', battery: 'cell', notice: 'manuel', notices: 'manuel', instructions: 'manual' };
+
 /** Recherche côté serveur (page /search, pour qui n'a pas JavaScript). `total` compte tout, `hits` s'arrête à la limite. */
 function search(index, query, limit = 50) {
-  const words = fold(query).split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+  // « joint d », « Joint-D » : une référence se cherche entière, pas mot par mot.
+  const refs = [];
+  const rest = fold(query).replace(REF, (all, name, letter) => (refs.push(`${name}-${letter}`), ' '));
+  const words = [...refs, ...rest.split(/[^a-z0-9]+/).filter((w) => w.length > 1).map((w) => SAME[w] || w)];
+  const whole = fold(query).replace(/[^a-z0-9]+/g, ' ').trim();
+  const has = (text, w) => (refs.includes(w) ? new RegExp(`${w}(?![a-z0-9])`).test(text) : text.includes(w));
   if (!words.length) return { total: 0, hits: [] };
   const hits = [];
   for (const entry of index) {
     const title = fold(`${entry.title} ${entry.heading}`);
     const text = fold(`${entry.text} ${entry.extra || ''}`);
+    const heads = fold(entry.heads || '');
     let score = 0;
     for (const w of words) {
-      const inTitle = title.includes(w);
-      const inText = text.includes(w);
+      const inTitle = has(title, w);
+      const inText = has(text, w) || has(heads, w);
       if (!inTitle && !inText) {
         score = 0;
         break;
       }
       score += (inTitle ? 6 : 0) + (inText ? 1 : 0) + (entry.heading ? 0 : 1);
+    }
+    // La phrase exacte d'abord : dans un titre, puis dans un sous-titre.
+    if (score > 0 && whole.length > 3) {
+      const flat = (x) => x.replace(/[^a-z0-9]+/g, ' ').trim();
+      if (flat(fold(entry.title)) === whole) score += 40;
+      else if (flat(title).includes(whole)) score += 20;
+      else if (flat(heads).includes(whole)) score += 15;
     }
     if (score > 0) hits.push({ entry, score });
   }

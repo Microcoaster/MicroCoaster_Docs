@@ -38,16 +38,24 @@ Everything that is not in the list comes from your Starter Kit, lift included. T
 
 ::extra snail
 
-Order the parts from the [catalogue](/parts). Another run of platforms works too, as long as there is a hole or a foot under each support.
+Order the parts from the [catalogue](/parts).
+
+## The build
+
+All the steps, up to a running train, are in [From the box to the first lap](/layout/circuits#from-the-box-to-the-first-lap). Here is what is specific to this layout.
+
+- **Keep from the manual.** Steps 2.1 to 2.3 of [chapter 2](/legacy/starter-manual#2-lift-assembly): the lift unit, the first trestle and the lift.
+- **Skip.** From step 2.4 to the end of chapter 3. The track leaves that of the manual right after the lift. Supports 1 and 2 of the table, two A-frames, replace the second trestle.
+- **The cut.** Allow 2.55 m of spine and two rails of 2.95 m, margin included. That is about 85 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
 
 ::figure snail
 
-The build order is the same as for the elements: see [Building an element](/layout/elements#building-an-element).
+Another run of platforms works too, as long as there is a hole or a foot under each support.
 
 ## Before you start
 
-- **Track.** You need about 80 cm more than in the Starter Kit: see [How much track](/layout/design#how-much-track).
 - **Base.** One large loop, and a short line inside it for the heart of the spiral, clipped on with a Platform-E and a Platform-D.
+- **Supports.** The track rests on 18 heads, against 10 in the Starter Kit. They are all in the table.
 - **The pass.** Slide the train through by hand before the first lap. It must not touch the track above or its supports.
 - **Testing.** Test the spiral before shaping the roll. If the train comes out too slowly, lower its entry.
 

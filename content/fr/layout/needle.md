@@ -39,18 +39,27 @@ Tout ce qui n'est pas dans la liste vient de votre Legacy Plus Kit, lift compris
 
 ::extra needle
 
-Les pièces se commandent dans le [catalogue](/parts). Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+Les pièces se commandent dans le [catalogue](/parts).
+
+## Le montage
+
+Toutes les étapes, jusqu'au train qui roule, sont dans [De la boîte au premier tour](/layout/circuits#de-la-boite-au-premier-tour). Voici ce qui est propre à ce circuit.
+
+- **À garder des manuels.** [Le chapitre 2 du Legacy Kit](/legacy/manual#2-monter-le-lift), rehaussé avec les étapes [1](/legacy/plus-layout#1-allonger-la-base), [2](/legacy/plus-layout#2-deux-chevalets-sous-le-lift) et [3](/legacy/plus-layout#3-le-troisieme-segment-et-la-crete) du Legacy Plus. De [l'étape 4](/legacy/plus-layout#4-les-quatre-supports-des-bosses), ne gardez que le support 4.
+- **La ligne du lift.** Depuis le bloc, ses plateformes sont : B, B, C, C, C, B, C. Les quatre Platform-A de l'étape 1 servent dans la suite de la base.
+- **À sauter.** La Platform-E de l'étape 2.3, et au pied du chevalet de la crête, le Support-A planté dans la plateforme avec son Track-B. Sautez aussi les chapitres 3 à 7 du Legacy Kit : la voie quitte celle du Legacy Plus au bas de la descente. Le Track-Bridge Up-curved ne sert pas ici.
+- **La coupe.** Comptez 4,55 m de spine et deux rails de 5,15 m, marge comprise. C'est environ 10 cm de plus que le circuit Legacy Plus : voir [La voie](/layout/circuits#la-voie).
+- **Le frein.** Placez le segment sur la ligne droite avant le virage final, entre les supports 21 et 23 du tableau, à la place du 22. Il se monte comme au [chapitre 6 du manuel](/legacy/manual#6-construire-la-zone-de-freinage), mais la voie est ici à 5 cm de la table : il lui faut des jambes plus courtes. La spine se coupe [à son entrée](/legacy/manual#9-ajuster-la-spine).
 
 ::figure needle
 
-L'ordre de montage est celui des figures : voir [Monter une figure](/layout/elements#monter-une-figure).
+Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
 
 ## Avant de vous lancer
 
-- **La voie.** Il en faut environ 15 cm de plus que dans le Legacy Plus : voir [Combien de voie](/layout/design#combien-de-voie).
 - **La base.** Une ligne part du lift et passe sous le looping. Le retour la croise à cet endroit : une Platform-D l'amène d'un côté, une Platform-E repart de l'autre.
+- **Les supports.** La voie repose sur 29 têtes, contre 24 dans le Legacy Plus : 26 dans le tableau, plus 2 sur le chevalet de la crête et 1 sur le support 4 du Legacy Plus.
 - **Le passage.** Faites-y glisser le train à la main avant le premier tour. Il ne doit toucher ni la voie du looping, ni ses supports.
-- **Le freinage.** Il n'est pas dessiné. Prévoyez-le sur la ligne droite, avant le lift : voir [La zone de freinage](/drive/brake-run).
 - **Les essais.** Montez et testez le looping avant la suite. Si le train ralentit trop dans le zero-g roll, baissez la bosse.
 
 Pour remplacer une figure, choisissez-en une autre dans [Les figures](/layout/elements). Montrez votre version dans le [forum Circuits](forum:f/circuits).

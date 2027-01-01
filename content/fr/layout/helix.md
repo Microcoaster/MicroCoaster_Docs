@@ -1,6 +1,6 @@
 ---
 title: Hélice
-description: Hélice : la hauteur de descente à prévoir, la liste des pièces, la place de chaque support et le montage étape par étape.
+description: Hélice : un tour complet en descendant. Les pièces de la Legacy Series, les supports et le montage étape par étape.
 forum: circuits
 updated: 2027-01-01
 ---
@@ -39,4 +39,4 @@ Les gestes sont détaillés dans Les bases du système : [lier deux plateformes]
 
 La voie entre à 18 cm de la table et ressort à 9 cm. Le train y entre en hauteur et descend pendant tout le virage. Il n'a presque pas besoin d'élan.
 
-La première et la dernière plateforme se lient à celles du circuit. La spine se prolonge bout à bout : voir [Raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine). Lâchez ensuite le train du haut du lift. S'il cale ou ressort trop lentement, voir [La vitesse](/layout/design#la-vitesse).
+La première et la dernière plateforme se lient à celles du circuit. La spine se prolonge bout à bout : voir [Raccorder deux longueurs de spine](/legacy/tips#raccorder-deux-longueurs-de-spine). Les rails se coupent à chaque bout. Un [pont de voie](/legacy/expansions#track-bridges-bundle) à l'entrée et un à la sortie font un raccord propre ; ils ne sont pas obligatoires. Lâchez ensuite le train du haut du lift. S'il cale ou ressort trop lentement, voir [La vitesse](/layout/design#la-vitesse).

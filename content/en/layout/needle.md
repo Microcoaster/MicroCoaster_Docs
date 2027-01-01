@@ -39,18 +39,27 @@ Everything that is not in the list comes from your Legacy Plus Kit, lift include
 
 ::extra needle
 
-Order the parts from the [catalogue](/parts). Another run of platforms works too, as long as there is a hole or a foot under each support.
+Order the parts from the [catalogue](/parts).
+
+## The build
+
+All the steps, up to a running train, are in [From the box to the first lap](/layout/circuits#from-the-box-to-the-first-lap). Here is what is specific to this layout.
+
+- **Keep from the manuals.** [Chapter 2 of the Legacy Kit](/legacy/manual#2-lift-assembly), raised with steps [1](/legacy/plus-layout#1-extend-the-base), [2](/legacy/plus-layout#2-two-trestles-under-the-lift) and [3](/legacy/plus-layout#3-the-third-lift-segment-and-the-crest) of the Legacy Plus. From [step 4](/legacy/plus-layout#4-the-four-supports-of-the-hills), keep only support 4.
+- **The lift line.** From the lift unit, its platforms are: B, B, C, C, C, B, C. The four Platform-A of step 1 are used in the rest of the base.
+- **Skip.** The Platform-E of step 2.3, and at the foot of the crest trestle, the Support-A planted in the platform with its Track-B. Also skip chapters 3 to 7 of the Legacy Kit: the track leaves that of the Legacy Plus at the bottom of the drop. The Track-Bridge Up-curved is not used here.
+- **The cut.** Allow 4.55 m of spine and two rails of 5.15 m, margin included. That is about 10 cm more than the Legacy Plus layout: see [The track](/layout/circuits#the-track).
+- **The brake.** Place the segment on the straight before the final turn, between supports 21 and 23 of the table, in place of number 22. It is built as in [chapter 6 of the manual](/legacy/manual#6-brake-run-construction), but here the track is 5 cm above the table: it needs shorter legs. The spine is cut [at its entry](/legacy/manual#9-track-spine-adjustment).
 
 ::figure needle
 
-The build order is the same as for the elements: see [Building an element](/layout/elements#building-an-element).
+Another run of platforms works too, as long as there is a hole or a foot under each support.
 
 ## Before you start
 
-- **Track.** You need about 15 cm more than in the Legacy Plus: see [How much track](/layout/design#how-much-track).
 - **Base.** One line leaves the lift and runs under the loop. The return crosses it there: a Platform-D brings it in on one side, a Platform-E takes it out on the other.
+- **Supports.** The track rests on 29 heads, against 24 in the Legacy Plus: 26 in the table, plus 2 on the crest trestle and 1 on support 4 of the Legacy Plus.
 - **The pass.** Slide the train through by hand before the first lap. It must not touch the track of the loop or its supports.
-- **Braking.** It is not drawn. Plan it on the straight, before the lift: see [Brake run](/drive/brake-run).
 - **Testing.** Build and test the loop before the rest. If the train slows down too much in the zero-g roll, lower the hill.
 
 To swap an element, pick another one in [Elements](/layout/elements). Show your version in the [Layouts forum](forum:f/circuits).

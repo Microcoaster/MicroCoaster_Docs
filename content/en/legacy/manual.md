@@ -4,14 +4,16 @@ nav: Legacy Kit manual
 description: The full Legacy Kit build in 3D, step by step, with the parts of each step, the full index and the lift catwalk.
 forum: legacy
 updated: 2027-01-01
+prev: legacy/basics
+next: legacy/chain
 toc: 2
 ---
 
 ::scene legacy 1 roule | The finished layout
 
-The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
-
 The build of the [Legacy Kit](part:kit-legacy-kit) (reference 140325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
+
+The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
 [Download the original manual (PDF, 27 MB)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
 
@@ -211,7 +213,7 @@ The spine is the black tube in the middle of the track. The video covers chapter
 
 ### 8.1 From the lift to the end of the Immelmann
 
-Lay the spine from head to head and lock it on each one with a [spine clip](part:legacy-spine-clip).
+Lay the spine from head to head and lock it on each one with a [spine clip](part:legacy-spine-clip). Then turn each head in line with the spine and [tighten the bolts](/legacy/basics#joint-a-to-joint-a).
 
 ::kitstep legacy 8 24
 
@@ -307,13 +309,13 @@ Set the catwalk on its brackets and screw it from below, with two M2x5 screws fo
 
 ### 12.1 The two rails
 
-Press each rail into the ends of the crossties, all the way round. Fit one rail completely before the other.
+Start at the middle of the Track-Bridge and come back to it. Press each rail into the ends of the crossties, all the way round. Fit one rail completely before the other.
 
 ::kitstep legacy 12 37
 
 ::scene legacy 37 sans | The two rails fitted on the whole layout
 
-Start at the middle of the Track-Bridge and come back to it. Cut both rails there, left and right, with a blade, then clip their ends onto the piece. The Track-Bridge is a large block: it gives a wide area to clip the rails on top, and the spine underneath. This is where the rails come off, to [put the train on the track](/legacy/train#first-run). More useful moves are in the [Assembly tips](/legacy/tips#rails).
+Cut both rails at the middle of the Track-Bridge, left and right, with a blade, then clip their ends onto the piece. The Track-Bridge is a large block: it gives a wide area to clip the rails on top, and the spine underneath. This is where the rails come off, to [put the train on the track](/legacy/train#first-run). More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
 ::assembly cut-rail | Both rails are cut at the middle of the Track-Bridge, then their ends clip onto it
 

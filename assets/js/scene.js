@@ -1289,6 +1289,18 @@ export async function view(canvas, options) {
     controls.update();
     ask();
   };
+  // Au clavier : les flèches tournent autour du sujet, de 15 degrés.
+  canvas.addEventListener('keydown', (e) => {
+    const turn = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!turn || !controls.enabled) return;
+    e.preventDefault();
+    const at = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    at.theta += turn[0] * Math.PI / 12;
+    at.phi = Math.min(controls.maxPolarAngle, Math.max(0.05, at.phi + turn[1] * Math.PI / 12));
+    camera.position.setFromSpherical(at).add(controls.target);
+    controls.update();
+    ask();
+  });
   controls.addEventListener('change', ask);
   home();
   resize(options.width, options.height);
@@ -1424,7 +1436,8 @@ function start() {
   // La planche en tête de page démarre seule, quand la page a fini de charger, et repart quand on y revient.
   const first = document.querySelector('figure[data-scene][data-run=""]');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
-  if (!first || calm) return;
+  // Sur téléphone, la vue pèse trop pour partir seule : elle attend son bouton.
+  if (!first || calm || matchMedia('(max-width: 900px)').matches) return;
   const seen = (figure) => { const r = figure.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
   const begin = () => {
     const sight = new IntersectionObserver(([entry]) => {

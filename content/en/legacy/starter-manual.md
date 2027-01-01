@@ -4,14 +4,16 @@ nav: Starter Kit manual
 description: The full Starter Kit build in 3D, step by step, with the parts of each step, the full index and the manual as a PDF.
 forum: legacy
 updated: 2027-01-01
+prev: legacy/basics
+next: legacy/chain
 toc: 2
 ---
 
 ::scene starter 1 roule | The finished layout
 
-The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
-
 The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
+
+The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
 [Download the original manual (PDF, 15 MB)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 
@@ -189,7 +191,7 @@ Same move for the last five heads. The structure is then complete.
 
 ### 4.1 From the lift to the corkscrew
 
-The spine is the black tube in the middle of the track, in one piece. Lay it from head to head and lock it on each one with a [spine clip](part:legacy-spine-clip).
+The spine is the black tube in the middle of the track, in one piece. Lay it from head to head and lock it on each one with a [spine clip](part:legacy-spine-clip). Then turn each head in line with the spine and [tighten the bolts](/legacy/basics#joint-a-to-joint-a).
 
 ::kitstep starter 4 22
 
@@ -233,13 +235,13 @@ Carry on to the lift unit. The [Track-Bridge](part:legacy-track-bridge) goes nex
 
 ### 6.1 The two rails
 
-Press each rail into the ends of the crossties, all the way round. Fit one rail completely before the other.
+Start at the middle of the Track-Bridge and come back to it. Press each rail into the ends of the crossties, all the way round. Fit one rail completely before the other.
 
 ::kitstep starter 6 28
 
 ::scene starter 28 sans | The two rails fitted on the whole layout
 
-Start at the middle of the Track-Bridge and come back to it, then cut both rails there with a blade: the move is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation). More useful moves are in the [Assembly tips](/legacy/tips#rails).
+Back at the middle of the Track-Bridge, cut both rails with a blade: the move is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation). More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
 ::scene starter 29 sans | The rails on the Track-Bridge, close up
 

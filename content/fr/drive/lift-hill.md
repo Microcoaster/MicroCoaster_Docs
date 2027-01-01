@@ -39,7 +39,7 @@ Le bloc du lift est le boîtier qui entraîne la chaîne. Il contient le moteur 
 
 ### Le bouton de vitesse
 
-Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitesse. Les planches de la chaîne des manuels l'appellent le potentiomètre. Le tourner ne change pas grand-chose à l'œil : le lift reste lent d'un bout à l'autre de sa course, et c'est normal. Un train qui ne finit pas le tour n'est pas une affaire de bouton : voir [Le train ne revient pas jusqu'au lift](/drive/lift-hill#le-train-ne-revient-pas-jusqu-au-lift).
+Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitesse. Le tourner ne change pas grand-chose à l'œil : le lift reste lent d'un bout à l'autre de sa course, et c'est normal. Un train qui ne finit pas le tour n'est pas une affaire de bouton : voir [Le train ne revient pas jusqu'au lift](/drive/lift-hill#le-train-ne-revient-pas-jusqu-au-lift).
 
 ::gallery kit-starter-kit 9 | Le bloc du lift du Starter Kit, avec son bouton et son interrupteur
 
@@ -95,11 +95,10 @@ La pose de la chaîne a sa page : [Monter et poser la chaîne](/legacy/chain).
 | Configuration | Résultat |
 | --- | --- |
 | 1 segment à un peu plus de 20 degrés | Suffisant pour un petit circuit de démonstration |
-| 2 Lift-Segment-B | Le choix recommandé, comme sur le Legacy Kit |
-| 3 segments à 35 degrés | La meilleure configuration |
+| 2 Lift-Segment-B | Convient à la plupart des circuits, comme sur le Legacy Kit |
+| 3 segments à 35 degrés | Le plus de vitesse utile |
 | 5 segments | Fonctionne, la vitesse n'est pas entièrement exploitée |
 
-- La longueur compte plus que la hauteur.
 - Le bloc de segments peut être incliné d'un seul tenant.
 - Chaque segment ajouté prend un peu du rail du kit.
 

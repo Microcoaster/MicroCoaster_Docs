@@ -1,7 +1,7 @@
 {
   "name": "Français",
   "site": {
-    "description": "Documentation officielle MicroCoaster : montage des kits, catalogue des pièces, lift et zone de freinage.",
+    "description": "Documentation officielle MicroCoaster, les montagnes russes miniatures en kit : manuels de montage, pièces et dépannage.",
     "skip": "Aller au contenu",
     "theme": "Changer de thème",
     "language": "Langue",
@@ -39,8 +39,8 @@
     "count_cut": "Les 50 meilleurs sont affichés.",
     "go": {
       "parts": "Retrouvez une pièce à sa forme.",
-      "manual_title": "Manuel du Legacy Kit",
-      "manual": "Les quinze chapitres, étape par étape.",
+      "manual_title": "Les manuels",
+      "manual": "Celui de votre kit, étape par étape.",
       "troubleshooting": "Causes et solutions, par symptôme.",
       "support": "Casse, pièce manquante, garantie."
     }
@@ -48,8 +48,8 @@
   "home": {
     "kicker": "Documentation officielle",
     "title": "Monter, régler, faire rouler.",
-    "lede": "Manuels de montage, catalogue des pièces et astuces de construction. Tout ce que MicroCoaster publie sur ses produits, au même endroit.",
-    "cta": "Ouvrir le manuel du Legacy Kit",
+    "lede": "MicroCoaster fabrique des montagnes russes miniatures en kit, qui roulent vraiment. Ici : les manuels de montage, les pièces et le dépannage.",
+    "cta": "Trouver mon manuel",
     "cta2": "Quelle génération ai-je ?",
     "gen_title": "Trois générations",
     "gen_lede": "Chaque génération a sa propre voie. Partez de la vôtre.",
@@ -219,7 +219,8 @@
     "noimage": "Pas d'image pour cette fiche. ",
     "then_archive": "Prix d'époque, pas une offre actuelle.",
     "tier_lite": "Le plus petit",
-    "period": "En vente",
+    "manual": "Ouvrir le montage",
+    "period": "Période de vente",
     "last_price": "Dernier prix affiché",
     "launch_price": "Premier prix",
     "v_none": "Aucune image",

@@ -53,4 +53,4 @@ Some parts carry another name, or another letter, on the Founders Edition and in
 
 - **Parts.** Order on [the Legacy spare parts shop](https://microcoaster.com/collections/legacy-series-shop).
 - **Train.** It has its own page: [The train](/legacy/train).
-- **Not sure which part you need?** [Ask in the Legacy Series forum](/help/support) with a photo.
+- **Not sure which part you need?** [Ask in the Legacy Series forum](forum:f/legacy) with a photo.

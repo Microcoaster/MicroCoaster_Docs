@@ -4,14 +4,16 @@ nav: Starter Kit Lite manual
 description: The full Starter Kit Lite build in 3D, step by step, with the parts of each step and the full index.
 forum: legacy
 updated: 2026-12-31
+prev: legacy/basics
+next: legacy/chain
 toc: 2
 ---
 
 ::scene lite 1 roule | The finished layout
 
-The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
-
 The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (reference 150325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
+
+The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
 ::assembly on-ride-lite | One lap on board the Starter Kit Lite, tiny and very quick
 
@@ -157,13 +159,13 @@ In the curves, the crossties lean to the inside of the turn: this is the banking
 
 ### 6.1 The two rails
 
-Press each rail into the ends of the crossties, all the way round, lift included. Fit one rail completely before the other.
+Start at the entry of the unit and come back to it. Press each rail into the ends of the crossties, all the way round, lift included. Fit one rail completely before the other.
 
 ::kitstep lite 6 20
 
 ::scene lite 20 sans | The two rails fitted on the whole layout
 
-Start at the entry of the unit, come back to it, and cut the rail to length there. More useful moves are in the [Assembly tips](/legacy/tips#rails).
+Back at the entry of the unit, cut each rail to length. More useful moves are in the [Assembly tips](/legacy/tips#rails).
 
 ::scene lite 21 sans | The rails at the entry of the lift unit, close up
 

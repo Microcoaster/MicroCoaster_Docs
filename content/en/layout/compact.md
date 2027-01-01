@@ -37,17 +37,24 @@ Everything that is not in the list comes from your Starter Kit, lift included. T
 
 ::extra compact
 
-Order the parts from the [catalogue](/parts). Another run of platforms works too, as long as there is a hole or a foot under each support.
+Order the parts from the [catalogue](/parts).
+
+## The build
+
+All the steps, up to a running train, are in [From the box to the first lap](/layout/circuits#from-the-box-to-the-first-lap). Here is what is specific to this layout.
+
+- **Keep from the manual.** Steps 2.1 to 2.3 of [chapter 2](/legacy/starter-manual#2-lift-assembly): the lift unit, the first trestle and the lift.
+- **Skip.** From step 2.4 to the end of chapter 3. The track leaves that of the manual right after the lift. Supports 1 and 2 of the table, two A-frames, replace the second trestle.
+- **The cut.** Allow 2.10 m of spine and two rails of 2.50 m, margin included. That is about 40 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
 
 ::figure compact
 
-The build order is the same as for the elements: see [Building an element](/layout/elements#building-an-element).
+Another run of platforms works too, as long as there is a hole or a foot under each support.
 
 ## Before you start
 
-- **Track.** You need about 40 cm more than in the Starter Kit: see [How much track](/layout/design#how-much-track).
 - **Base.** A single loop of platforms, with no branch.
-- **Supports.** The track rests on 16 heads, against 10 in the Starter Kit.
+- **Supports.** The track rests on 16 heads, against 10 in the Starter Kit. They are all in the table.
 - **Testing.** Test the drop and the turn before shaping the hills. If the train crosses them too slowly, lower the first one.
 
 To go further, try the [complete layout](/layout/classic), with a loop and a corkscrew. Show your version in the [Layouts forum](forum:f/circuits).

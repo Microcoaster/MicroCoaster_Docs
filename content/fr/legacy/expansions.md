@@ -27,6 +27,8 @@ Fiche : [Length-Expansion](part:legacy-length-expansion).
 
 ::includes legacy-length-expansion
 
+Le montage : [allonger la base](/legacy/plus-layout#1-allonger-la-base), sur le circuit Legacy Plus.
+
 ## Height Expansion
 
 Un segment de lift de plus, un Lift-Segment-B, avec sa chaîne de 12 maillons à crochet et 48 maillons plats, et les supports pour rehausser le lift.
@@ -38,6 +40,8 @@ Fiche : [Height-Expansion](part:legacy-height-expansion).
 ::prices legacy-height-expansion
 
 ::includes legacy-height-expansion
+
+Le montage : [un segment de lift de plus](/legacy/plus-layout#3-le-troisieme-segment-et-la-crete), sur le circuit Legacy Plus.
 
 ## Brake-Run Expansion
 
@@ -51,7 +55,7 @@ Fiche : [Brake-Run Expansion](part:legacy-brake-run-expansion).
 
 ::includes legacy-brake-run-expansion
 
-Le réglage : [Zone de freinage](/drive/brake-run).
+Le montage : [le chapitre 6 du manuel du Legacy Kit](/legacy/manual#6-construire-la-zone-de-freinage). Le réglage : [Zone de freinage](/drive/brake-run).
 
 ## Passerelle du lift
 

@@ -2,7 +2,7 @@
   const retired = item.availability === 'retired';
   const line = (l) => {
     const p = l.part ? cat.byId.get(l.part) : null;
-    const { label, qty } = cat.about(l);
+    const { label, qty } = cat.about(l, lang);
     return { p, name: label || (p ? p.name : ''), qty, label, pic: l.pic };
   };
   const views = [...new Set(item.images.map((i) => i.view))];
@@ -73,6 +73,7 @@
             <div><dt><%= t('parts.edition') %></dt><dd><%= t('parts.' + item.edition) %></dd></div>
             <div><dt><%= t('parts.type') %></dt><dd><%= tr(cat.types[item.type]) %></dd></div>
           </dl>
+          <% const manual = { 'kit-starter-kit-lite': 'legacy/lite-manual', 'kit-starter-kit': 'legacy/starter-manual', 'kit-legacy-kit': 'legacy/manual', 'kit-legacy-plus-kit': 'legacy/plus-layout' }[item.id]; if (manual) { %><a class="btn" href="<%= url(manual) %>"><%= t('parts.manual') %><%- icon('arrow-right') %></a><% } %>
           <% if (item.url) { %><a class="btn<%= retired ? ' btn-ghost' : '' %>" href="<%= item.url %>" rel="noopener"><%= t('parts.official') %><%- icon('arrow-up-right') %></a><% } %>
           <% if (item.variants && !priceTable) { %><p class="pnote" id="price"><%= t('parts.priced') %> <time datetime="<%= cat.meta.priced %>"><%= day(cat.meta.priced) %></time>, <%= t('parts.priced2') %></p><% } %>
         </div>
@@ -147,7 +148,7 @@
           <h2 id="used-in"><%= t('parts.usedin') %></h2>
           <ul class="pused">
             <% item.usedIn.forEach((u) => { const host = cat.byId.get(u.id); if (!host) return; %>
-              <li><a href="<%= url('parts/' + host.id) %><%= u.step ? '#step-' + u.step : '' %>"><b><%= cat.about(u).qty %> ×</b><span><% if (u.step) { %><%= host.name %>, <%= t('parts.usedin_chapter') %> <%= u.step %><%= colon %><%= tr(cat.kitOf(host.id).steps.find((s) => s.n === u.step).title) %><% } else { %><%= host.name %><% } %><% if (cat.about(u).label) { %> <small>(<%= cat.about(u).label %>)</small><% } %></span><%- icon('arrow-right') %></a></li>
+              <li><a href="<%= url('parts/' + host.id) %><%= u.step ? '#step-' + u.step : '' %>"><b><%= cat.about(u, lang).qty %> ×</b><span><% if (u.step) { %><%= host.name %>, <%= t('parts.usedin_chapter') %> <%= u.step %><%= colon %><%= tr(cat.kitOf(host.id).steps.find((s) => s.n === u.step).title) %><% } else { %><%= host.name %><% } %><% if (cat.about(u, lang).label) { %> <small>(<%= cat.about(u, lang).label %>)</small><% } %></span><%- icon('arrow-right') %></a></li>
             <% }) %>
           </ul>
         <% } %>

@@ -10,7 +10,7 @@ updated: 2027-01-01
 
 A full vertical turn, shaped like a teardrop, upside down at the top. It is built with the [basic assemblies](/legacy/basics) of the system. Its physics is explained in [Loops](/layout/physics#loops).
 
-**It is too tall for the lift of the kits.** This looping needs about 43 cm of drop: no kit gives that much, even with the [Height Expansion](/legacy/expansions#height-expansion). To run it behind a kit lift, build it smaller: halve its dimensions and the drop it needs is halved too. Three layouts show a smaller one: [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions) and [The eye of the needle](/layout/needle).
+**It is too tall for the lift of the kits.** This looping needs about 43 cm of drop: no kit gives that much, even with the [Height Expansion](/legacy/expansions#height-expansion). Behind a kit lift, build a smaller one. Three layouts give its shape and its supports: [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions) and [The eye of the needle](/layout/needle).
 
 ## The shape
 
@@ -43,12 +43,12 @@ Each half has six assemblies.
 
 - **A tall leaning leg** rises from a foot to the side of the loop, 28 cm above the table. It is made of three tubes set end to end, a Support-D, a Support-E and a Support-B from bottom to top, with a [Joint-C](part:legacy-joint-c) at each coupling.
 - **A leg under the crossing**: a Support-E that rises from a foot to the track, right next to the point where the branches cross.
-- **A strut** links the two legs. It is a Support-D, hung at the top from a [Joint-B](part:legacy-joint-b) slid over the Support-B of the tall leg, and at the bottom from a Joint-B slid over the top of the leg under the crossing.
+- **A bar** links the two legs. It is a Support-D, hung at the top from a [Joint-B](part:legacy-joint-b) slid over the Support-B of the tall leg, and at the bottom from a Joint-B slid over the top of the leg under the crossing.
 - **A brace** starts from a third foot and meets the leg under the crossing two thirds of the way up. It is made of a Support-D and a Support-B joined by a Joint-C.
-- **A low support** holds the curve near the crossing: a leaning Support-C, started from a short foot, propped by a post made of two Support-A. The first one stands in the platform, the second one leans towards the Support-C, and two Joint-A make the bend between them. This is why the A label of the drawing has two arrows: one for each tube.
+- **A low support** holds the curve near the crossing: a leaning Support-C, started from a short foot, propped by a post made of two Support-A. The first one stands in the platform, the second one leans towards the Support-C, and two Joint-A make the bend between them.
 - **An end post** holds the end of the curve: a Support-B standing in a platform.
 
-The drawing names two track pieces. The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are the round mounts through which the track rests on a support. The "Track-B" arrow points to the mount of the right-hand side: it is carried by a [Joint-A](part:legacy-joint-a), which lets it take the angle of the track. The "Track-C" arrow points to the mount of the low support: it is pushed straight into the end of the Support-C. The loop rests on eight mounts. The six Track-B are on the two sides, on each side of the crossing and on the two end posts. The two Track-C are on the two low supports.
+The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are the round mounts through which the track rests on a support. The Track-B is carried by a [Joint-A](part:legacy-joint-a), which lets it take the angle of the track. The Track-C is pushed straight into the end of the Support-C. The loop rests on eight mounts. The six Track-B are on the two sides, on each side of the crossing and on the two end posts. The two Track-C are on the two low supports.
 
 Eight mounts on 1.12 m of track make one rest about every 16 cm. The largest gap is at the top, with 28 cm of track between the two large legs.
 
@@ -101,7 +101,7 @@ Build in this order: the base, the supports, the mounts, the spine, the crosstie
 6. **The legs under the crossing.** Same start on the Feet-D, with a Support-E. Slide two Joint-B over it, one two thirds of the way up, the other at the very top, then close the tube with a Joint-A.
 7. **The braces.** Same start on the Feet-C, with a Support-D, a Joint-C and a Support-B. A Joint-A at the top is bolted to the Joint-B set two thirds of the way up the leg under the crossing.
 8. **The tall legs.** Same start on the Feet-B, with a Support-D, a Joint-C, a Support-E, a Joint-C and a Support-B. Slide a Joint-B over the Support-B and close the tube with a Joint-A.
-9. **The struts.** Put a Joint-A at each end of a Support-D. Bolt it to the Joint-B of the tall leg and to the Joint-B at the top of the leg under the crossing.
+9. **The bars.** Put a Joint-A at each end of a Support-D. Bolt it to the Joint-B of the tall leg and to the Joint-B at the top of the leg under the crossing.
 10. **The mounts.** Push a Track-C into each Support-C. Push a Joint-A into each of the six Track-B, then bolt them to the Joint-A of the end posts, of the legs under the crossing and of the tall legs.
 11. **The spine.** Lay it from one mount to the next, in this order: end post, low support, crossing, side, top, side, crossing, low support, end post. Fix it on each mount with a spine clip.
 12. **The crossties.** Clip the 120 Track-A onto the spine, between the clips.

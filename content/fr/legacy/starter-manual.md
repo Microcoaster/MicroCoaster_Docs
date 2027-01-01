@@ -4,14 +4,16 @@ nav: Manuel Starter Kit
 description: Le montage complet du Starter Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et le manuel en PDF.
 forum: legacy
 updated: 2027-01-01
+prev: legacy/basics
+next: legacy/chain
 toc: 2
 ---
 
 ::scene starter 1 roule | Le circuit terminé
 
-La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
-
 Le montage du [Starter Kit](part:kit-starter-kit) (référence 130325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
+
+La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
 [Télécharger le manuel d'origine (PDF, 15 Mo)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 
@@ -63,11 +65,11 @@ Chaque jonction se visse avec quatre vis M2x4, deux de chaque côté.
 
 ### 2.4 Second chevalet
 
-Ajoutez une Platform-B et une Platform-A, deux Feet-B et leurs Fundament. La jambe est faite d'un Support-D, d'un Joint-C et d'un Support-C. Un Joint-B serré dessus retient l'entretoise : un Support-B, un Joint-C et un Support-D.
+Ajoutez une Platform-B et une Platform-A, deux Feet-B et leurs Fundament. La jambe est faite d'un Support-D, d'un Joint-C et d'un Support-C. Un Joint-B serré dessus retient la jambe de force : un Support-B, un Joint-C et un Support-D.
 
 ::kitstep starter 2 7
 
-::scene starter 7 sans | Le second chevalet, sa jambe marquée D et C, son entretoise marquée B et D
+::scene starter 7 sans | Le second chevalet, sa jambe marquée D et C, sa jambe de force marquée B et D
 
 ### 2.5 La courbe
 
@@ -189,7 +191,7 @@ Même geste pour les cinq dernières têtes. La structure est alors complète.
 
 ### 4.1 Du lift au corkscrew
 
-La spine est le tube noir du milieu de la voie, d'un seul tenant. Posez-la de tête en tête et bloquez-la sur chacune avec un [clip de spine](part:legacy-spine-clip).
+La spine est le tube noir du milieu de la voie, d'un seul tenant. Posez-la de tête en tête et bloquez-la sur chacune avec un [clip de spine](part:legacy-spine-clip). Tournez ensuite chaque tête dans l'axe de la spine, puis [serrez les boulons](/legacy/basics#joint-a-sur-joint-a).
 
 ::kitstep starter 4 22
 
@@ -233,13 +235,13 @@ Continuez jusqu'au bloc du lift. Le [Track-Bridge](part:legacy-track-bridge) pre
 
 ### 6.1 Les deux rails
 
-Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rail en entier avant l'autre.
+Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rail en entier avant l'autre.
 
 ::kitstep starter 6 28
 
 ::scene starter 28 sans | Les deux rails posés sur tout le circuit
 
-Partez du milieu du Track-Bridge et revenez-y, puis coupez là les deux rails avec une lame : le geste est animé dans [le manuel du Legacy Kit](/legacy/manual#12-installer-les-rails). D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
+De retour au milieu du Track-Bridge, coupez les deux rails avec une lame : le geste est animé dans [le manuel du Legacy Kit](/legacy/manual#12-installer-les-rails). D'autres gestes utiles sont dans les [Conseils de montage](/legacy/tips#rails).
 
 ::scene starter 29 sans | Les rails sur le Track-Bridge, de près
 
