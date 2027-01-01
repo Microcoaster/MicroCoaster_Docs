@@ -335,7 +335,7 @@ Cette passerelle est une extension vendue à part, la [Catwalk for Lift-Hill](pa
 
 La passerelle a cinq sections, chacune avec son garde-corps, collé comme au chapitre 11. Collez chaque garde-corps sur sa section avant de la poser sur le lift.
 
-::assembly glue-lift | Une goutte par logement, section après section, puis les deux sections droites s'emboîtent. Croix : logement à laisser vide et sans colle
+::assembly glue-lift | Une goutte par logement, le garde-corps par-dessus, puis les cinq sections sur le lift. Croix : logement à laisser vide et sans colle
 
 Trois logements restent sans colle : le premier, en bas, de la section du pied et des deux sections droites. En haut de la section du dessous, le dernier poteau du garde-corps dépasse. Il vient se loger dans la case vide de la section droite quand les deux se rejoignent. Au pied du lift, la case reste vide.
 

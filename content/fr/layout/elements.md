@@ -56,6 +56,8 @@ Un collier s'enfile sur son tube : passez-le avant de fermer l'autre bout.
 
 ::assembly tower-build | La structure pièce par pièce, puis la spine, les traverses et les rails
 
+En 3D, la tour se monte sous vos yeux, puis le train part.
+
 Le top hat de 28 cm tient sur les mêmes quatre jambes, sans les petits chevalets.
 
 ## Virages

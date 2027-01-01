@@ -304,7 +304,7 @@ function bodies(kit) {
   T.done = clock; T.back = clock + 0.5; T.home = T.back + 1.6; T.end = T.home + 1.8;
   const all = V(0, 11, 0), side = V(0.5, 0.55, 1), above = V(0.35, 0.95, 1), one = T.over + 0.9 + 2.1, two = one + 4.2;
   const near = (i, dx) => V(cars[i].x + dx, 21, 0);
-  const view = travel(set, [[0, all.clone().add(V(0, 6, 0)), side, 460], [T.turn, all, side, 440], [T.over, all.clone().add(V(0, 4, 0)), above, 440], [T.over + 0.9, near(0, -4), above, 210], [one, near(0, -10), above, 210], [one + 0.6, near(1, 8), above, 210], [two, near(1, 6), above, 210], [two + 0.9, near(2, -8), above, 330], [T.done, near(3, 16), above, 330], [T.back + 0.2, all.clone().add(V(0, 4, 0)), above, 440], [T.home, all, side, 440], [T.end, all, V(0.7, 0.5, 1), 440]]);
+  const view = travel(set, [[0, all.clone().add(V(0, 3, 0)), side, 450], [T.turn, all.clone().add(V(0, 3, 0)), side, 450], [T.over, all.clone().add(V(0, 4, 0)), above, 440], [T.over + 0.9, near(0, -7), above, 210], [one, near(0, -7), above, 210], [one + 0.6, near(1, 7), above, 210], [two, near(1, 7), above, 210], [two + 0.9, near(2, -8), above, 330], [T.done, near(3, 16), above, 330], [T.back + 0.2, all.clone().add(V(0, 4, 0)), above, 440], [T.home, all.clone().add(V(0, 3, 0)), side, 450], [T.end, all.clone().add(V(0, 3, 0)), side, 450]]);
   const pose = (t) => {
     const a = Math.PI * (ramp(t, T.turn, T.over) - ramp(t, T.back, T.home));
     lay(world, a, 13.6, -6.65, 21.8);

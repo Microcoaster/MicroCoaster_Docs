@@ -1,5 +1,6 @@
 /* La boucle de la tour (directive ::assembly, page layout/elements) :
-     tower-build   la tour du top hat de 65 cm se monte pièce par pièce, dans l'ordre de la page, puis le train la passe
+     tower-build   la tour du top hat de 65 cm se monte pièce par pièce, dans l'ordre de la page. Sa vue 3D la monte aussi, de bas en haut,
+                   puis le train part
    Même voie, même base et mêmes supports que la figure top-hat-launch (figure-scene.js) : les pièces viennent des mêmes fonctions,
    seul l'ordre d'arrivée est ajouté ici. */
 
@@ -11,7 +12,8 @@ import { stand } from './stand.js';
 import { tower } from './tower.js';
 import { raise } from './raise.js';
 import { FIGURES, lay } from './figure-paths.mjs';
-import { TALLEST, TALLEST_SPOTS } from './figure-scene.js';
+import { TALLEST, TALLEST_SPOTS, FIGURE } from './figure-scene.js';
+import { rise } from './three.js';
 
 const ORDER = ['base', 'feet', 'legs0', 'crown', 'bar0', 'legs1', 'bar1', 'posts', 'heads'];
 
@@ -29,7 +31,9 @@ function build(kit) {
   const { held } = stand(tools, { read, thin, spots: TALLEST_SPOTS, base, legs: mast.legs, grounds: mast.grounds, arms: mast.arms });
   scene.add = add;
   const pieces = scene.children.slice(from), groups = ORDER.map((name) => pieces.filter((o) => tags.get(o) === name)), mounts = [...mast.heads, ...held].map((s) => read(s).P);
-  return raise(kit, set, tools, { list, groups, mounts, view: { aim: V(0, 372, 0), dir: V(-0.62, 0.24, 1).normalize(), far: 3560 }, start: box.max.y + 104, slow: 2, pace: 0.06, info: { held, stretch: mast.info.stretch } });
+  const film = raise(kit, set, tools, { list, groups, mounts, view: { aim: V(0, 372, 0), dir: V(-0.62, 0.24, 1).normalize(), far: 3560 }, start: box.max.y + 104, slow: 2, pace: 0.06, info: { held, stretch: mast.info.stretch } });
+  film.three = () => rise(kit, FIGURE['fig-top-hat-launch'](kit).three());
+  return film;
 }
 
 export const TOWER_BUILD = { 'tower-build': build };

@@ -56,6 +56,8 @@ A collar slides onto its tube: put it on before you close the other end.
 
 ::assembly tower-build | The structure piece by piece, then the spine, the ties and the rails
 
+In 3D, the tower goes up in front of you, then the train sets off.
+
 The 28 cm top hat stands on the same four legs, without the small A-frames.
 
 ## Turns

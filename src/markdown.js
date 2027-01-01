@@ -281,7 +281,7 @@ function sceneTools(labels, run) {
   const fr = labels.lang === 'fr';
   const tool = (action, name, label) => `<button type="button" data-scene-do="${action}" aria-label="${label}" title="${label}">${icon(name)}</button>`;
   return (
-    `<div class="scene-tools" hidden>${run ? tool('pause', 'pause', fr ? 'Arrêter le train' : 'Stop the train') + tool('play', 'play', fr ? 'Faire rouler le train' : 'Run the train') : ''}${tool('in', 'plus', fr ? 'Zoom avant' : 'Zoom in')}${tool('out', 'minus', fr ? 'Zoom arrière' : 'Zoom out')}` +
+    `<div class="scene-tools" hidden>${run ? tool('pause', 'pause', fr ? 'Mettre en pause' : 'Pause') + tool('play', 'play', fr ? 'Reprendre' : 'Resume') : ''}${tool('in', 'plus', fr ? 'Zoom avant' : 'Zoom in')}${tool('out', 'minus', fr ? 'Zoom arrière' : 'Zoom out')}` +
     `${tool('reset', 'rotate-ccw', fr ? 'Revenir à la vue de départ' : 'Back to the starting view')}${tool('close', 'image', fr ? "Revenir à l'image" : 'Back to the image')}</div>`
   );
 }

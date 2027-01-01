@@ -27,3 +27,24 @@ export function three(kit, { tools, read, from, to, ties, run, fades, eye, aim, 
     steps: [{ n: 1, parts: [...by].map(([name, instances]) => ({ model: name, plate: 1, instances })).concat([{ model: 'tie', plate: 1, instances: tie }, { model: 'spine', plate: 1 }, { model: 'rail', plate: 1 }]) }],
   };
 }
+
+/** Le montage d'une figure dans la vue 3D : chaque pièce reçoit l'instant où elle se pose (`from`). Les plateformes du milieu vers les
+    bouts, puis tout le reste de bas en haut, la spine, les traverses et les rails ; `build` : { total, fall, high } pour scene.js. */
+export function rise(kit, data, { ground = 2.6, posts = 11 } = {}) {
+  const parts = data.steps[0].parts, box = new Map(), low = (model, a) => {
+    if (!box.has(model)) { const o = kit.parts.get(model).clone(true); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.setScalar(1000); box.set(model, new THREE.Box3().setFromObject(o)); }
+    const b = box.get(model).clone();
+    b.min.y *= a[7] || 1; b.max.y *= a[7] || 1;
+    return b.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...a), new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, 1, 1))).min.y;
+  };
+  const all = parts.filter((p) => p.instances && p.model !== 'tie').flatMap((p) => { p.from = []; return p.instances.map((a, i) => ({ p, i, flat: /^platform/.test(p.model), key: /^platform/.test(p.model) ? Math.hypot(a[0], a[2]) : low(p.model, a) })); });
+  const put = (list, from, time) => list.sort((a, b) => a.key - b.key).forEach(({ p, i }, n) => { p.from[i] = r2(from + (time * n) / list.length); });
+  put(all.filter((q) => q.flat), 0.4, ground);
+  put(all.filter((q) => !q.flat), 0.4 + ground + 0.3, posts);
+  let t = 0.4 + ground + 0.3 + posts + 0.8;
+  const one = (model) => parts.find((p) => p.model === model), tie = one('tie');
+  one('spine').from = [r2(t)]; t += 1.9;
+  tie.from = tie.instances.map((_, i) => r2(t + (2.2 * i) / tie.instances.length)); t += 2.6;
+  one('rail').from = [r2(t)]; t += 2.4;
+  return { ...data, build: { total: r2(t), fall: 0.55, high: 60, draw: 1.8 } };
+}

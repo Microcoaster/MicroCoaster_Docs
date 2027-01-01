@@ -49,6 +49,7 @@
                   manivelle, absent du modèle), "spine", "rail" (tubes tirés le long du tracé)
      "plate"      numéro de la planche où la pièce est posée : noire sur cette planche, grise sur les suivantes
      "at"         [x, y, z, qx, qy, qz, qw] : position et rotation de la pièce
+     "from"       dans un montage ("build" : { total, fall, high, draw }) : l'instant où chaque pièce de la ligne se pose
      "instances"  à la place de "at", pour une pièce répétée (traverses, vis) : une liste de positions
      "bend"       segment cintré du lift : { "from": [angle, rayon] du modèle, "to": [angle, rayon] voulus, "ends": longueur gardée à chaque bout } (voir rebend)
      "sy"         étirement le long de l'axe de la pièce : les tubes du modèle prennent leur longueur réelle
@@ -740,6 +741,41 @@ function pack(THREE, world) {
   }
 }
 
+/** Le montage d'une figure (data.build) : chaque pièce tombe en place à son instant, puis la spine et les rails s'allongent. */
+function erect(THREE, { fall, high, draw }) {
+  const sets = [], lines = [], soft = (x) => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
+  const m = new THREE.Matrix4(), up = new THREE.Matrix4(), none = new THREE.Matrix4().makeScale(0, 0, 0);
+  return {
+    time: 0,
+    go(dt) { this.time += dt; },
+    set(meshes, from) {
+      for (const mesh of meshes) {
+        mesh.frustumCulled = false; // les pièces arrivent : l'encombrement de départ ne vaut rien
+        sets.push({ mesh, from, was: from.map(() => -1), home: from.map((_, i) => { const h = new THREE.Matrix4(); mesh.getMatrixAt(i, h); return h; }) });
+      }
+    },
+    draw(mesh, from) { lines.push({ mesh, from, rings: mesh.geometry.parameters.tubularSegments, each: mesh.geometry.parameters.radialSegments * 6 }); },
+    place() {
+      for (const { mesh, from, was, home } of sets) {
+        let moved = false;
+        from.forEach((t, i) => {
+          const u = Math.min(1, Math.max(0, (this.time - t) / fall));
+          if (u === was[i]) return;
+          was[i] = u;
+          moved = true;
+          mesh.setMatrixAt(i, u ? m.multiplyMatrices(up.makeTranslation(0, high * (1 - soft(u)), 0), home[i]) : none);
+        });
+        if (moved) mesh.instanceMatrix.needsUpdate = true;
+      }
+      for (const { mesh, from, rings, each } of lines) {
+        const u = soft((this.time - from) / draw);
+        mesh.visible = u > 0;
+        mesh.geometry.setDrawRange(0, Math.floor(rings * u) * each);
+      }
+    },
+  };
+}
+
 /* ---------- La scène ---------- */
 
 // Couleurs de la superposition de contrôle (option `overlay`, utilisée seulement pour caler la scène sur une photo).
@@ -825,6 +861,7 @@ export async function view(canvas, options) {
   // La demi-hauteur de la vue, en millimètres : les flèches gardent la même épaisseur d'une vue à l'autre.
   const lens = Math.tan(((plate.fov || 30) * Math.PI) / 360);
   const half = new THREE.Vector3(...plate.camera).distanceTo(new THREE.Vector3(...plate.target)) * lens;
+  const building = options.run && data.build ? erect(THREE, data.build) : null;
   const pulled = new Set(); // les vis dont les flèches sont déjà dessinées
   const world = new THREE.Group();
   scene.add(world);
@@ -862,6 +899,7 @@ export async function view(canvas, options) {
       if (!proto) continue;
       if (line.instances) {
         object = new THREE.Group();
+        const own = [];
         proto.updateMatrixWorld(true);
         const rootInverse = new THREE.Matrix4().copy(proto.matrixWorld).invert();
         proto.traverse((node) => {
@@ -887,11 +925,13 @@ export async function view(canvas, options) {
             const m = new THREE.Matrix4().compose(at, new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, a[7] || 1, 1));
             mesh.setMatrixAt(i, m.multiply(local));
           });
+          if (building && line.from) own.push(mesh);
           mesh.userData.painted = true;
           mesh.userData.local = local;
           object.add(mesh);
           if (line.pull) pulled.add(line.pull);
         });
+        if (own.length) building.set(own, line.from);
       } else if (line.bend) {
         object = new THREE.Group();
         proto.updateMatrixWorld(true);
@@ -933,6 +973,7 @@ export async function view(canvas, options) {
     if (plate.under && /^(platform|foot)/.test(line.model)) object.traverse((node) => { if (node.isMesh && !node.userData.sole) { const under = sole(THREE, node.geometry); if (under) { const mesh = new THREE.Mesh(under, node.material); mesh.userData.sole = true; node.add(mesh); } } });
     object.name = line.model;
     world.add(object);
+    if (building && line.from && !line.instances) object.traverse((node) => node.isMesh && building.draw(node, line.from[0]));
     if (options.run) {
       object.traverse((node) => {
         if ((node.userData.name || node.name) === 'sprocket') node.userData.turn = -1; // le pignon du bloc motorisé
@@ -988,8 +1029,9 @@ export async function view(canvas, options) {
       speed: options.run ? walk || pace(line, data.train.vehicles) : null,
       pull: options.run && chain[0] && chain[1] ? drive(THREE, data.chain, chain, turning) : null,
       chain: CHAIN, // la vitesse de la chaîne à cet instant
-      time: walk ? walk.still : 0,
+      time: walk && !building ? walk.still : 0,
       go(dt) {
+        if (building && building.time < data.build.total) return building.go(dt);
         if (walk) {
           train.time = (train.time + dt) % ((walk.at.length - 1) * walk.step);
           const i = Math.floor(train.time / walk.step);
@@ -1013,6 +1055,10 @@ export async function view(canvas, options) {
       },
     };
     if (walk) train.go(0);
+    if (building) {
+      building.go(0);
+      train.at = walk.at[0];
+    }
     train.place();
     if (data.fades) melt(THREE, data.fades, [...Object.values(paint), ...Object.values(tones), floor.material]);
     if (options.run) pack(THREE, world);
@@ -1069,6 +1115,7 @@ export async function view(canvas, options) {
     last = now;
     for (; left > 0; left -= 0.008) train.go(Math.min(left, 0.008));
     train.place();
+    if (building) building.place();
     if (train.pull && train.moved) train.pull(train.moved);
     train.moved = 0;
     render();
@@ -1109,6 +1156,12 @@ export async function view(canvas, options) {
     run,
     reset() {
       home();
+      if (building && train) { // le montage repart du début
+        building.time = train.time = 0;
+        train.at = data.run.at[0];
+        train.place();
+        building.place();
+      }
       ask();
     },
     dispose() {
