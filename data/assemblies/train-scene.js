@@ -121,6 +121,7 @@ export function driver() {
   const wave = new THREE.Shape();
   for (let i = 0; i <= 144; i++) { const a = (i / 144) * Math.PI * 2, r = 4.3 + 0.28 * Math.cos(a * 8); wave[i ? 'lineTo' : 'moveTo'](r * Math.cos(a), r * Math.sin(a)); }
   add(new THREE.ExtrudeGeometry(wave, { depth: 34, bevelSize: 0.6, bevelThickness: 0.8, bevelSegments: 3 }).rotateX(-Math.PI / 2), 34, grip);
+  g.name = 'driver';
   return g;
 }
 

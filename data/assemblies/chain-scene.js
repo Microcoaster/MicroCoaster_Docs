@@ -156,6 +156,7 @@ export function allenKey(material) {
   key.children[0].geometry.computeVertexNormals(); // six pans francs
   for (const [p, a] of [[V(0, 0, 0), V(0, 1, 0)], [V(long, -short, 0), V(1, 0, 0)]]) { const cap = new THREE.Mesh(new THREE.CircleGeometry(r, 6), material); cap.position.copy(p); cap.quaternion.setFromUnitVectors(V(0, 0, 1), a); key.add(cap); }
   key.traverse((n) => { n.castShadow = true; });
+  key.name = 'allen';
   return key;
 }
 

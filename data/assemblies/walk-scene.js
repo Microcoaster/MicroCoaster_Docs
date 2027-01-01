@@ -7,6 +7,7 @@ import * as THREE from '/vendor/three/three.module.min.js';
 import { stage, find } from './cut-scene.js';
 import { allenKey } from './chain-scene.js';
 import { catwalk, slope } from './lift-glue-scene.js';
+import { room, slow, strokes } from './wrench.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (u) => Math.min(1, Math.max(0, u));
@@ -48,7 +49,15 @@ function walk(kit) {
   const lookDeck = (k) => ({ p: brackets[k].home.clone().addScaledVector(side[k], 15).add(V(0, 5, 0)), d: along(0.5, -0.5, -1), far: 250 });
   const wide = { p: here(98, 2, -12), d: along(0.35, 0.75, -1), far: 1000 };
   const stops = [[0, wide], [0.15, wide], [1.5, lookWall(0)], [4.9, lookWall(0)], [5.9, lookWall(1)], [8.0, lookWall(1)], [9.0, wide], [9.6, wide], [10.6, lookDeck(0)], [13.4, lookDeck(0)], [14.2, lookDeck(1)], [15.8, lookDeck(1)], [T.wide, wide], [99, wide]];
-  const pose = (t) => {
+  // La clé dans la tête d'une vis : `angle` autour de son axe, `off` : l'écart à la tête.
+  const rooms = new Map(), hold = (s, angle, off) => {
+    const y = s.up.clone().negate(), ref = Math.abs(y.y) < 0.8 ? V(0, 1, 0) : along(1, 0, 0), x = ref.clone().addScaledVector(y, -ref.dot(y)).normalize().applyAxisAngle(s.up, angle);
+    key.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)));
+    key.position.copy(s.o.position).addScaledVector(s.up, size - 1 + off);
+  };
+  const clock = slow([[1.7, 4.9, 1.7], [10.5, 13.7, 1.7]]);
+  const pose = (real) => {
+    const t = clock.at(real);
     brackets.forEach(({ o, home }, k) => {
       const u = ramp(t, T.slide[k], T.slide[k] + 0.9);
       o.visible = t > T.slide[k];
@@ -57,16 +66,14 @@ function walk(kit) {
     });
     key.visible = false;
     for (const [s, from, keyed] of jobs) {
-      const u = (t - from) / SCREW, near = smooth(u / 0.35), drive = smooth((u - 0.35) / 0.55), out = 5 * (1 - drive) + 26 * (1 - near);
+      const u = (t - from) / SCREW, near = smooth(u / 0.35), drive = smooth((u - 0.35) / 0.55);
+      const go = keyed ? strokes((u - 0.35) / 0.55, rooms.get(s) || [0, 2]) : null, sunk = go ? go.turn / go.full : drive, far = 5 * (1 - sunk) + 26 * (1 - near);
       s.o.visible = u > 0;
-      s.o.position.copy(s.home).addScaledVector(s.up, out);
-      s.o.quaternion.copy(s.rest).multiply(q.setFromAxisAngle(V(0, 1, 0), -Math.PI * 1.25 * drive));
-      if (keyed && u > 0 && u < 1.25) { // la clé, dans la tête de la vis, tourne avec elle puis se retire
-        const y = s.up.clone().negate(), ref = V(0, 1, 0).addScaledVector(y, -y.y), flat = (ref.lengthSq() < 0.2 ? along(1, 0, 0) : ref).normalize();
-        const x = flat.addScaledVector(y, -flat.dot(y)).normalize().applyAxisAngle(s.up, 0.9 - Math.PI * 1.25 * drive), leave = smooth((u - 0.95) / 0.3);
+      s.o.position.copy(s.home).addScaledVector(s.up, far);
+      s.o.quaternion.copy(s.rest).multiply(q.setFromAxisAngle(V(0, 1, 0), go ? -go.turn : -Math.PI * 1.25 * drive));
+      if (keyed && u > 0 && u < 1.25) { // la clé, dans la tête de la vis, la tourne par petits coups, puis se retire
         key.visible = true;
-        key.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)));
-        key.position.copy(s.o.position).addScaledVector(s.up, size - 1 + 24 * leave);
+        hold(s, go.angle, go.off + 24 * smooth((u - 0.95) / 0.3));
       }
     }
     const fall = ramp(t, T.deck, T.set);
@@ -76,7 +83,12 @@ function walk(kit) {
     const [t0, a] = stops[k], [t1, b] = stops[k + 1], u = ramp(t, t0, t1), p = a.p.clone().lerp(b.p, u);
     set.look(p.clone().addScaledVector(a.d.clone().lerp(b.d, u).normalize(), a.far * (b.far / a.far) ** u), p);
   };
-  return { scene: set.scene, camera: set.camera, pose, total: T.end, done: T.end, blur: 10, fps: 20, info: { wall: wall.length, deck: deck.length, size } };
+  // La place de chaque vis se mesure une fois, toutes les pièces posées comme au moment où on la serre : enfoncée, puis à moitié sortie.
+  for (const [s, from, keyed] of jobs) if (keyed) {
+    pose(clock.to(from + SCREW * 0.9));
+    rooms.set(s, room(set.scene, key, (a, out) => hold(s, a, out), [s.o], { depths: [0, 2.5, 5] }));
+  }
+  return { scene: set.scene, camera: set.camera, pose, total: T.end + clock.more, done: T.end + clock.more, blur: 10, fps: 20, info: { rooms: [...rooms.values()].map((a) => a.map((x) => Math.round(x * 57.3))) } };
 }
 
 /* ---------- La passerelle du lift ---------- */
@@ -121,8 +133,15 @@ function liftWalk(kit) {
   const lookDeck = { p: brackets[B].home.clone().add(V(0, 5, -16)), d: V(-0.35, -0.3, -1), far: 230 };
   const lookLink = { p: links[L].home.clone(), d: V(0.75, -0.5, -1), far: 165 };
   const stops = [[0, wide], [0.3, wide], [1.7, lookWall], [4.9, lookWall], [6.1, wide], [T.deck, wide], [T.deck + 1.3, lookSet], [10.0, lookSet], [11.3, lookDeck], [14.4, lookDeck], [15.9, lookLink], [20.3, lookLink], [21.3, wide], [99, wide]];
-  const pose = (t) => {
-    const done = ramp(t, T.wide - 0.4, T.wide + 0.2);
+  // La clé dans la tête d'une vis : `angle` autour de son axe, `off` : l'écart à la tête.
+  const rooms = new Map(), hold = (s, angle, off) => {
+    const y = s.up.clone().negate(), ref = Math.abs(y.z) > 0.8 ? V(0, 1, 0) : V(0, 0, 1), x = ref.clone().addScaledVector(y, -ref.dot(y)).normalize().applyAxisAngle(s.up, angle);
+    key.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)));
+    key.position.copy(s.o.position).addScaledVector(s.up, size - 1 + off);
+  };
+  const clock = slow([[1.9, 4.9, 1.7], [11.4, 14.4, 1.7]]);
+  const pose = (real) => {
+    const t = clock.at(real), done = ramp(t, T.wide - 0.4, T.wide + 0.2);
     brackets.forEach(({ o, home }, k) => {
       const u = ramp(t, slide[k], slide[k] + 0.8);
       o.visible = t > slide[k];
@@ -143,15 +162,13 @@ function liftWalk(kit) {
     });
     key.visible = false;
     for (const [s, from, keyed, time, below] of jobs) { // `below` : le rebord barre l'axe de la vis, elle arrive par-dessous
-      const u = (t - from) / time, close = smooth(u / 0.35), drive = smooth((u - 0.35) / 0.55), out = (below ? 4 : 5) * (1 - drive) + (below ? 0 : 20 * (1 - close));
+      const u = (t - from) / time, close = smooth(u / 0.35), drive = smooth((u - 0.35) / 0.55), go = keyed ? strokes((u - 0.35) / 0.55, rooms.get(s) || [0, 2]) : null, sunk = go ? go.turn / go.full : drive, out = (below ? 4 : 5) * (1 - sunk) + (below ? 0 : 20 * (1 - close));
       s.o.visible = u > 0;
       s.o.position.copy(s.home).addScaledVector(s.up, out).addScaledVector(normal, below ? -24 * (1 - close) : 0);
-      s.o.quaternion.copy(s.rest).multiply(q.setFromAxisAngle(V(0, 1, 0), -spin * (below ? 3 : 1) * drive));
+      s.o.quaternion.copy(s.rest).multiply(q.setFromAxisAngle(V(0, 1, 0), go ? -go.turn : -spin * (below ? 3 : 1) * drive));
       if (keyed && u > 0 && u < 1.25) {
-        const y = s.up.clone().negate(), ref = Math.abs(y.z) > 0.8 ? V(0, 1, 0) : V(0, 0, 1), x = ref.addScaledVector(y, -ref.dot(y)).normalize().applyAxisAngle(s.up, 0.9 - spin * drive), leave = smooth((u - 0.95) / 0.3);
         key.visible = true;
-        key.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)));
-        key.position.copy(s.o.position).addScaledVector(s.up, size - 1 + 24 * leave);
+        hold(s, go.angle, go.off + 24 * smooth((u - 0.95) / 0.3));
       }
     }
     let k = 0;
@@ -159,7 +176,12 @@ function liftWalk(kit) {
     const [t0, a] = stops[k], [t1, b] = stops[k + 1], u = ramp(t, t0, t1), p = a.p.clone().lerp(b.p, u);
     set.look(p.clone().addScaledVector(a.d.clone().lerp(b.d, u).normalize(), a.far * (b.far / a.far) ** u), p);
   };
-  return { scene: set.scene, camera: set.camera, pose, total: T.end, done: T.end, blur: 10, fps: 20 };
+  // La place de chaque vis se mesure une fois, toutes les pièces posées comme au moment où on la serre : enfoncée, puis à moitié sortie.
+  for (const [s, from, keyed, time] of jobs) if (keyed) {
+    pose(clock.to(from + time * 0.9));
+    rooms.set(s, room(set.scene, key, (a, out) => hold(s, a, out), [s.o], { depths: [0, 2.5, 5] }));
+  }
+  return { scene: set.scene, camera: set.camera, pose, total: T.end + clock.more, done: T.end + clock.more, blur: 10, fps: 20, info: { rooms: [...rooms.values()].map((a) => a.map((x) => Math.round(x * 57.3))) } };
 }
 
 export const WALK = { 'walk-set': walk, 'walk-lift': liftWalk };
