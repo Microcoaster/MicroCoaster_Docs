@@ -24,11 +24,11 @@ The train reaches the foot of the hill without enough speed: it slows down, stop
 
 ::assembly fault-hill | The train stalls on the hill and rolls back. It is brought back, a shorter tube lowers the top, and the train gets through
 
-### A badly clipped crosstie
+### A badly clipped rail
 
-The train stops dead, always in the same place. Push it by hand to find the part that sticks out, move it back, then clip that part onto the rail again.
+The train stops dead, always in the same place. Look at the track from above: where the rail is not pushed all the way into the clips of the crossties, it makes a small bump outwards. Move the train back, then press the rail with your thumb, crosstie after crosstie, until it sits at the bottom of the clips. The full technique is in [Rails](/legacy/tips#rails).
 
-::assembly fault-tie | The black crosstie has come off the rail and stops the wheels. The train is moved back, the crosstie is clipped on again, and the train gets through
+::assembly fault-rail | The rail makes a small bump and the train gets stuck on it. The train is moved back, the rail is pressed to the bottom of the clips, and the train gets through
 
 If the track flexes under the train, the fix is to add a support: see [Supports](/layout/design#supports).
 

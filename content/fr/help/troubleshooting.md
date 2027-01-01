@@ -24,11 +24,11 @@ Le train arrive au pied de la bosse sans assez d'élan : il ralentit, s'arrête 
 
 ::assembly fault-hill | Le train cale sur la bosse et redescend. On le ramène, un tube plus court abaisse le sommet, et le train passe
 
-### Une traverse mal clipsée
+### Un rail mal clipsé
 
-Le train s'arrête d'un coup, toujours au même endroit. Poussez-le à la main pour trouver la pièce qui dépasse, reculez-le, puis reclipsez-la sur le rail.
+Le train s'arrête d'un coup, toujours au même endroit. Regardez la voie de dessus : là où le rail n'est pas enfoncé à fond dans les clips des traverses, il fait une petite bosse vers l'extérieur. Reculez le train, puis pressez le rail avec le pouce, traverse après traverse, jusqu'au fond des clips. Le geste complet est dans [Rails](/legacy/tips#rails).
 
-::assembly fault-tie | La traverse noire est sortie du rail et arrête les roues. On recule le train, elle se reclipse, et le train passe
+::assembly fault-rail | Le rail fait une petite bosse et le train s'y coince. On le recule, on presse le rail jusqu'au fond des clips, et le train passe
 
 Si la voie plie sous le train, le remède est d'ajouter un support : voir [Les supports](/layout/design#les-supports).
 

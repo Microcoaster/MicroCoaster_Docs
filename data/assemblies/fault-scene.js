@@ -1,7 +1,8 @@
 /* Les pannes montrées en mouvement, avec le geste qui répare (directive ::assembly, page help/troubleshooting) :
      fault-hill   le train cale sur une bosse trop haute et redescend dans le creux. On le ramène, un tube plus court remplace celui du sommet,
                   et le train passe
-     fault-tie    une traverse est sortie du rail : le train bute dessus. On le recule, la traverse se reclipse, et le train passe
+     fault-rail   un rail n'est pas enfoncé à fond dans ses traverses : vu de dessus, il fait une petite bosse vers l'extérieur, et les roues
+                  s'y coincent. On recule le train, on presse le rail jusqu'au fond des clips, et le train passe
    Le train entre et sort par les bords du cadre : la boucle se referme seule. Le mouvement suit la pente, avec une perte par millimètre. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
@@ -80,28 +81,28 @@ function hill(kit) {
   return { scene: set.scene, camera, pose, total, done: total, blur: 6, fps: 18, info: { A, D, total, stuck, top: near(0), held, last: second[second.length - 1], passed: second[second.length - 1] > L - 20 } };
 }
 
-/** De près : la traverse sortie du rail le plus proche pend sous la voie, sur le passage des roues du dessous. */
-function tie(kit) {
+/** De dessus : sur quelques traverses, le rail le plus proche est resté au bord des clips. */
+function rail(kit) {
   const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 420 }), { camera, look, paint } = set, tools = rig(kit, set);
-  const Y = 74, L = 1400, FROM = -700, PITCH = 9.4, N = Math.floor(L / PITCH), BAD = Math.round((700 + 62) / PITCH), list = profile(() => Y, FROM, L), read = reader(list), thin = list.filter((_, i) => i % 10 === 0 || i === L);
-  const track = tools.track(thin, { length: L, at: (u) => read(u * L), count: N, spine: paint.fresh }), at = read(((BAD + 0.5) * L) / N), rest = frame(at.P, at.n, at.t), none = new THREE.Matrix4().makeScale(0, 0, 0);
-  for (const m of track.ties) { m.setMatrixAt(BAD, none); m.instanceMatrix.needsUpdate = true; }
-  const loose = tools.piece('tie', rest, paint.fresh), pivot = at.P.clone().add(V(0, 0, -9)); // elle tourne autour du rail du fond, où elle tient encore
+  const Y = 74, L = 1400, FROM = -700, PITCH = 9.4, N = Math.floor(L / PITCH), list = profile(() => Y, FROM, L), read = reader(list), fine = list.filter((_, i) => i % 4 === 0 || i === L);
+  const AT = 30, HALF = 30, OUT = 2.5; // le milieu de la bosse, sa demi-longueur (six traverses), et de combien le rail dépasse : le bout rond de la traverse est encore à l'entrée de la fente
+  const track = tools.track(fine, { length: L, at: (u) => read(u * L), count: N, spine: paint.fresh });
   const base = lay(tools, row(['c', 'c', 'c', 'c', 'c', 'a', 'c', 'c', 'c', 'c', 'c'], 5, -78));
   for (const x of [-540, -385, -232, -78, 75, 230, 380, 540]) { const h = base.holes.reduce((p, q) => (Math.abs(q.at.x - x) < Math.abs(p.at.x - x) ? q : p)); tools.support({ P: V(h.at.x, Y, 0), t: V(1, 0, 0), n: V(0, 1, 0) }, h.at.clone().setY(FLOOR)); }
-  const train = tools.train(), line = open(kit, list), NOSE = 9.5, HIT = at.P.x + 700 - NOSE, START = 250, END = 1250, T = { hit: 1.5, hold: 3.6, back: 4.6, turn: 4.9, set: 6.1, go: 6.7, out: 8.6 };
-  const M = new THREE.Matrix4(), swing = (a) => loose.move(new THREE.Matrix4().makeTranslation(pivot.x, pivot.y, pivot.z).multiply(M.makeRotationX(a)).multiply(new THREE.Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z)).multiply(rest));
+  // Le pouce suit la bosse d'un bout à l'autre : derrière lui, le rail est au fond des clips.
+  const bulge = (x, front) => { const d = Math.abs(x - AT); return d >= HALF ? 0 : (OUT * (1 + Math.cos((Math.PI * d) / HALF)) * (1 - smooth((front - x + 9) / 18))) / 2; };
+  const press = (front) => track.lines[2].trace(fine.map((q) => V(q.P.x, q.P.y, 9 + bulge(q.P.x, front))));
+  const train = tools.train(), line = open(kit, list), HIT = AT + 700 - 20, START = 250, END = 1250, T = { hit: 1.5, hold: 3.6, back: 4.6, push: 4.9, set: 6.7, go: 7.3, out: 9.2 };
   const pose = (time) => {
-    const t = time >= T.out ? T.hit + 0.5 : time;
-    const near = clamp(t / T.hit), jolt = t > T.hit && t < T.hold ? -3 * Math.sin((t - T.hit) * 22) * Math.exp(-(t - T.hit) * 7) : 0;
-    const s = t < T.hit ? START + (HIT - START) * near : t < T.hold ? HIT + Math.min(0, jolt) : t < T.go ? HIT - 105 * ramp(t, T.hold, T.back) : HIT - 105 + (END - HIT + 105) * clamp((t - T.go) / (T.out - T.go)) ** 1.5;
+    const t = time >= T.out ? T.hit + 1.4 : time;
+    const jolt = t > T.hit && t < T.hold ? -3 * Math.sin((t - T.hit) * 22) * Math.exp(-(t - T.hit) * 7) : 0;
+    const s = t < T.hit ? START + (HIT - START) * clamp(t / T.hit) : t < T.hold ? HIT + Math.min(0, jolt) : t < T.go ? HIT - 105 * ramp(t, T.hold, T.back) : HIT - 105 + (END - HIT + 105) * clamp((t - T.go) / (T.out - T.go)) ** 1.5;
     train.place(line.poses(s, kit.legacy.train));
-    const done = ramp(t, T.turn, T.set), knock = t > T.hit && t < T.hold ? 0.03 * Math.sin((t - T.hit) * 30) * Math.exp(-(t - T.hit) * 7) : 0;
-    swing((0.34 + knock) * (1 - done) - 0.035 * Math.sin(Math.PI * clamp((t - T.set + 0.05) / 0.3)));
-    const close = ramp(t, T.hit - 0.1, T.hit + 1.3) * (1 - ramp(t, T.set + 0.2, T.go + 0.9)), c = V(0, Y - 4, 0).lerp(at.P.clone().add(V(0, -4, 6)), close);
-    look(c.clone().addScaledVector(V(0.34, 0.3, 1).normalize().lerp(V(0.42, 0.12, 1).normalize(), close), 1020 * (330 / 1020) ** close), c);
+    press(AT - HALF - 10 + (2 * HALF + 20) * clamp((t - T.push) / (T.set - T.push)));
+    const close = ramp(t, T.hit - 0.1, T.hit + 1.3) * (1 - ramp(t, T.set + 0.3, T.go + 0.9)), c = V(0, Y - 4, 0).lerp(V(AT - 4, Y, 3), close);
+    look(c.clone().addScaledVector(V(0.34, 0.5, 1).normalize().lerp(V(0.75, 1, 0.5).normalize(), close), 1020 * (330 / 1020) ** close), c);
   };
-  return { scene: set.scene, camera, pose, total: T.out, done: T.out, blur: 8, fps: 20, info: { N, BAD, x: at.P.x, HIT } };
+  return { scene: set.scene, camera, pose, total: T.out, done: T.out, blur: 8, fps: 20, loop: true };
 }
 
-export const FAULT = { 'fault-hill': hill, 'fault-tie': tie };
+export const FAULT = { 'fault-hill': hill, 'fault-rail': rail };

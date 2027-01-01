@@ -80,7 +80,7 @@ export function circuit(kit, view, plan = PLANS.classic) {
     m.castShadow = m.receiveShadow = true;
     scene.add(m);
   }
-  const { line, total, run, set: go } = drive(kit, scene, tools, data);
+  const { line, total, run, set: go } = drive(kit, scene, tools, data, 420, 18); // le train ne s'arrête jamais : la boucle se referme en plein mouvement
   const eye = V(0.45, 0.5, 1).normalize(), c = plan.c.clone(), points = thin.map((q) => q.P).concat(placed.seats, placed.joints, lift.map((q) => q.P.clone().add(V(0, 28, 0))), [V(-20, 0, 60), V(-20, 0, -60)]);
   let far = 4000;
   for (let k = 0; k < 14; k++) {
@@ -108,7 +108,7 @@ export function circuit(kit, view, plan = PLANS.classic) {
       steps: [{ parts: lower.parts.map(clean) }, group(tools.made.filter(flat)), group(tools.made.filter((o) => !flat(o))), { parts: [...heads.parts.map(clean), { model: 'spine' }] }, { parts: ties.parts.map(clean) }, { parts: [{ model: 'rail' }] }, { parts: links.parts.map(clean) }],
     };
   };
-  return { scene, camera, pose, three, total, done: total, blur: 6, fps: 18, info: { marks, L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, bare: placed.bare, why: placed.why, off: placed.off, types: placed.types, gap: gaps(placed.held, L), far: Math.round(far) } };
+  return { scene, camera, pose, three, total, done: total, blur: 6, fps: 18, loop: true, info: { marks, L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, bare: placed.bare, why: placed.why, off: placed.off, types: placed.types, gap: gaps(placed.held, L), far: Math.round(far) } };
 }
 
 export const CIRCUIT = {
