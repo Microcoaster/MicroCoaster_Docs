@@ -43,12 +43,14 @@ Les plus grands top hats lancés montent à la verticale, et leur descente passe
 
 ::assembly fig-top-hat-launch | Une montée à 90 degrés, une descente à 101 degrés
 
-La voie repose sur une tour à quatre jambes, montée dans cet ordre :
+La voie repose sur une tour à quatre jambes, large au sol et plus étroite en haut. La descente rentre vers l'intérieur : les jambes ne la suivent pas, elles gardent la même pente du bas jusqu'en haut. La tour se monte dans cet ordre :
 
-1. Deux jambes derrière la montée, deux derrière la descente, sur des pieds écartés.
-2. Trois étages, à intervalles réguliers. À chaque étage, une barre en travers de chaque côté, et la voie se clipse dessus.
-3. Juste sous ces barres, deux autres relient l'avant et l'arrière de la tour.
+1. Quatre pieds écartés, puis un grand cadre de chaque côté de la voie : deux jambes et une barre au sommet.
+2. Deux autres barres sur chaque cadre, à intervalles réguliers. La tour a trois étages.
+3. À chaque étage, deux barres en travers relient les cadres : une derrière la montée, une derrière la descente. La voie se clipse dessus.
 4. Un portique au dernier étage, deux poteaux et une barre, pour tenir le sommet.
+
+::assembly tower-build | La tour pièce par pièce, puis la spine, les traverses et les rails
 
 Le grand top hat de 28 cm tient sur la même tour, avec un seul étage.
 

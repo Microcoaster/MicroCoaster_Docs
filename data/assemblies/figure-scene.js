@@ -10,7 +10,8 @@ import { stand } from './stand.js';
 import { tower } from './tower.js';
 import { FIGURES, lay } from './figure-paths.mjs';
 
-const SHIFT = 6.0; // pour qu'un trou tombe sous la tour
+export const SHIFT = 6.0; // pour qu'un trou tombe sous la tour
+export const TOWER = { floors: 3, foot: 'd', bottom: 262 };
 const G = 9810, SLOW = 0.17;
 
 const WAY = 266.4, DOUBLE = [25, 160, 290, 490, 749, 1008, 1208, 1338, 1473]; // les appuis des deux figures à deux inversions
@@ -18,8 +19,8 @@ const WAY = 266.4, DOUBLE = [25, 160, 290, 490, 749, 1008, 1208, 1338, 1473]; //
 const LOOK = {
   camelback: { view: [-0.45, 0.32, 1] },
   'top-hat': { view: [-0.45, 0.32, 1] },
-  'top-hat-tall': { view: [-0.45, 0.32, 1], tower: { floors: 1, foot: 'c', top: 205 }, ground: (at, L, read) => ({ main: [V(read(0).P.x - 15 - 37, 0, 0), V(read(L).P.x + 15, 0, 0)] }) },
-  'top-hat-launch': { view: [-0.62, 0.24, 1], tower: { floors: 3, foot: 'd', bottom: 262 }, ground: (at, L, read) => ({ main: [V(read(0).P.x - 15 + SHIFT, 0, 0), V(read(L).P.x + 15, 0, 0)] }) },
+  'top-hat-tall': { view: [-0.45, 0.32, 1], tower: { floors: 1, foot: 'c', top: 202 }, ground: (at, L, read) => ({ main: [V(read(0).P.x - 15 - 37, 0, 0), V(read(L).P.x + 15, 0, 0)] }) },
+  'top-hat-launch': { view: [-0.62, 0.24, 1], tower: TOWER, ground: (at, L, read) => ({ main: [V(read(0).P.x - 15 + SHIFT, 0, 0), V(read(L).P.x + 15, 0, 0)] }) },
   bunny: { every: 150, view: [-0.45, 0.32, 1] },
   'double-down': { view: [-0.4, 0.3, 1] },
   helix: { view: [0.5, 0.62, 1], ground: (at, L) => ({ main: [at(-15, 0), at(522, 0)], ring: { from: 366, to: 150, points: [[395, 745]] } }) },

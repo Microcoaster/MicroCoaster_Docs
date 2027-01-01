@@ -25,7 +25,9 @@ import { PLUS } from './plus-scene.js';
 import { CELL_IN } from './cell-scene.js';
 import { ENERGY } from './energy-scene.js';
 import { BANK } from './bank-scene.js';
+import { TILT } from './tilt-scene.js';
 import { LOOP } from './loop-scene.js';
+import { TOWER_BUILD } from './tower-scene.js';
 import { CURVE } from './curve-scene.js';
 import { ROLL_AXIS } from './roll-scene.js';
 import { ORDER } from './order-scene.js';
@@ -281,8 +283,10 @@ const logo = new Image();
 logo.src = '/img/logo.svg';
 await logo.decode();
 const kit = { INK, parts, backdrop, rebend, crankUnit, course, logo, lite: await (await fetch('/scenes/lite.json')).json(), starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json(), expansions: await (await fetch('/scenes/expansions.json')).json(), plus: await (await fetch('/scenes/legacy-plus.json')).json(), moves: await (await fetch('/scenes/legacy-plus-moves.json')).json(), spike: await (await fetch('/scenes/spike.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
+const JOINT = data.assemblies['joint-aa'].parts, fastener = (kind) => JOINT.find((p) => p.shape && p.shape.kind === kind).shape;
+kit.eye = { carve, pocket, pocketA: JOINT.find((p) => p.pocket).pocket, bolt: () => bolt(fastener('bolt')), nut: () => nut(fastener('nut')) }; // le boulon M3 et son logement, pour tilt-scene.js
 kit.train = await trainPieces(kit.legacy.train, THREE);
-const OWN = { ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...BUILD, ...RAIL, ...TAPE, ...CATCH, ...ENTER, ...EXPAND, ...PLUS, ...CELL_IN, ...ENERGY, ...BANK, ...LOOP, ...CURVE, ...ROLL_AXIS, ...ORDER, ...LOOPING, ...RIDE, ...BRIDGE, ...SORT, ...GRIP, ...SAG, ...FIGURE, ...SPIKE, ...CIRCUIT };
+const OWN = { ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...BUILD, ...RAIL, ...TAPE, ...CATCH, ...ENTER, ...EXPAND, ...PLUS, ...CELL_IN, ...ENERGY, ...BANK, ...TILT, ...LOOP, ...TOWER_BUILD, ...CURVE, ...ROLL_AXIS, ...ORDER, ...LOOPING, ...RIDE, ...BRIDGE, ...SORT, ...GRIP, ...SAG, ...FIGURE, ...SPIKE, ...CIRCUIT };
 const get = (id) => {
   if (!made.has(id)) made.set(id, OWN[id] ? OWN[id](kit) : build(data.assemblies[id]));
   return made.get(id);

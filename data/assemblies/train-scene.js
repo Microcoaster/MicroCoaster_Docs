@@ -111,7 +111,7 @@ function vehicle(kit, i, tones) {
 }
 
 /** Un tournevis à six pans, la pointe à l'origine, le manche vers +y. */
-function driver() {
+export function driver() {
   const g = new THREE.Group(), steel = new THREE.MeshStandardMaterial({ color: 0xb9bcc3, roughness: 0.3, metalness: 0.5 }), grip = new THREE.MeshStandardMaterial({ color: 0x232529, roughness: 0.6 });
   const add = (geometry, y, material) => { const m = new THREE.Mesh(geometry, material); m.position.y = y; m.castShadow = true; g.add(m); };
   add(new THREE.CylinderGeometry(0.86, 0.86, 6, 6), 3, steel);
