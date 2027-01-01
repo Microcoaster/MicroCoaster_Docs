@@ -6,7 +6,7 @@ photo: cover-blue
 updated: 2027-01-01
 ---
 
-Here are elements to place in your layouts. Each one is drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion. The "View in 3D" button under each image lets you turn around the element while the train runs.
+Here are elements to place in your layouts. Each one is drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion. The "View in 3D" button under each image lets you turn around the element while the train runs. In the 3D view, the hammer button builds the element piece by piece, then the train sets off again.
 
 Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the kits can do, except the spike and the 101-degree top hat, which need a launch. The Immelmann, the corkscrew and the helix already run in a kit. The other shapes are proposals, drawn in 3D and not tested yet.
 

@@ -6,7 +6,7 @@ photo: cover-blue
 updated: 2027-01-01
 ---
 
-Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti. Le bouton « Voir en 3D », sous chaque image, permet de tourner autour de la figure pendant que le train roule.
+Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti. Le bouton « Voir en 3D », sous chaque image, permet de tourner autour de la figure pendant que le train roule. Dans la vue 3D, le bouton au marteau monte la figure pièce par pièce, puis le train repart.
 
 Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire, sauf la flèche et le top hat à 101 degrés, qui demandent un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les autres tracés sont des propositions, dessinées en 3D et pas encore testées.
 

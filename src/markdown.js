@@ -277,12 +277,12 @@ function viewParts(kit, step, view) {
 }
 
 /** Les boutons d'une vue 3D, et la barre qui l'ouvre : pour les planches des manuels comme pour les figures. */
-function sceneTools(labels, run) {
+function sceneTools(labels, run, build) {
   const fr = labels.lang === 'fr';
   const tool = (action, name, label) => `<button type="button" data-scene-do="${action}" aria-label="${label}" title="${label}">${icon(name)}</button>`;
   return (
     `<div class="scene-tools" hidden>${run ? tool('pause', 'pause', fr ? 'Mettre en pause' : 'Pause') + tool('play', 'play', fr ? 'Reprendre' : 'Resume') : ''}${tool('in', 'plus', fr ? 'Zoom avant' : 'Zoom in')}${tool('out', 'minus', fr ? 'Zoom arrière' : 'Zoom out')}` +
-    `${tool('reset', 'rotate-ccw', fr ? 'Revenir à la vue de départ' : 'Back to the starting view')}${tool('close', 'image', fr ? "Revenir à l'image" : 'Back to the image')}</div>`
+    `${build ? tool('build', 'hammer', fr ? 'Monter pièce par pièce' : 'Build it piece by piece') : ''}${tool('reset', 'rotate-ccw', fr ? 'Revenir à la vue de départ' : 'Back to the starting view')}${tool('close', 'image', fr ? "Revenir à l'image" : 'Back to the image')}</div>`
   );
 }
 function sceneBar(labels) {
@@ -624,12 +624,12 @@ function directive(name, args, labels) {
     const dir = path.join(__dirname, '..', 'assets', 'img', 'assembly');
     if (!/^[a-z0-9-]+$/.test(id) || !fs.existsSync(path.join(dir, `${id}.webp`)) || !fs.existsSync(path.join(dir, `${id}-840.webp`))) return '';
     const base = `/img/assembly/${id}`;
-    const kit = (id.match(/^(legacy|starter|lite)-build$/) || [])[1]; // le film d'un kit entier : sa vue 3D monte la scène du manuel
+    const kit = id === 'plus-grow' ? 'legacy-plus' : (id.match(/^(legacy|starter|lite)-build$/) || [])[1]; // le film d'un kit entier : sa vue 3D monte la scène du manuel
     const solid = Boolean(kit) || fs.existsSync(path.join(__dirname, '..', 'data', 'scenes', `${id}.json`)); // une vue 3D existe : le bouton, et la scène à la place de l'image
     return (
       `<figure class="figure assembly${solid ? ` scene" data-scene="${id}" data-plate="1" data-src="/scenes/${kit || id}.json" data-run="click"${kit ? ' data-build' : ''}><div class="scene-stage">` : '">'}<picture>` +
       `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 600px) 100vw, 512px">` +
-      `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>${solid ? `${sceneTools(labels, true)}</div>${sceneBar(labels)}` : ''}` +
+      `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>${solid ? `${sceneTools(labels, true, id.startsWith('fig-'))}</div>${sceneBar(labels)}` : ''}` +
       `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
     );
   }

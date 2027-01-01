@@ -144,3 +144,21 @@
     width: 40px;
   }
 }
+
+/* Sur un téléphone, les boutons passent sous la vue : posés dessus, ils cacheraient le haut du circuit. */
+@media (max-width: 600px) {
+  .scene-live .scene-stage {
+    overflow: visible;
+    margin-bottom: 58px;
+  }
+  .scene-tools {
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    justify-content: center;
+  }
+  .scene-live .scene-hint {
+    width: 100%;
+    text-align: center;
+  }
+}

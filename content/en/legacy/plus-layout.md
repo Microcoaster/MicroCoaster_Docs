@@ -11,7 +11,7 @@ toc: 2
 
 A layout that uses everything in the [Legacy Plus Kit](part:kit-legacy-plus-kit): a taller lift and, before the [Immelmann](/layout/elements#immelmann), two runs of [hills](/layout/elements#hills-and-drops), one on the way out and one on the way back. It is a proposed layout, drawn and checked in 3D. It has not been built for real yet.
 
-::assembly plus-grow | The Legacy Kit opens up, takes the Height Expansion, then the Length Expansion, and the train sets off again
+::assembly plus-grow | The Legacy Kit opens up, takes the Height Expansion, then the Length Expansion, and the train sets off again. In 3D, the whole layout builds itself, piece by piece
 
 ## The plan
 

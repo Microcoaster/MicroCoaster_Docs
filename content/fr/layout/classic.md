@@ -6,7 +6,7 @@ updated: 2027-01-01
 toc: 2
 ---
 
-::assembly classic | Un tour complet : looping, virage, corkscrew, bosse et retour au lift
+::assembly classic | Un tour complet : looping, virage, corkscrew, bosse et retour au lift. En 3D, le circuit se monte sous vos yeux
 
 Le lift et la descente du [Legacy Kit](part:kit-legacy-kit), puis les figures qu'on croise le plus dans les parcs : un looping et un corkscrew, reliés par un grand virage. C'est une proposition de circuit, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
 

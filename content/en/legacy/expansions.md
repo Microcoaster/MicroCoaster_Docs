@@ -7,7 +7,7 @@ photo: liftwalk
 updated: 2026-12-31
 ---
 
-Every expansion uses the same V-Track parts as the kits. Prices are in euros. Stock varies and several expansions are sold out. Each section below links to the sheet of its product. Extra coaches are on the page of [the train](/legacy/train), which is sold with one, three, four or five coaches.
+Every expansion uses the same V-Track parts as the kits. Prices are in euros. Stock varies and several expansions are sold out. Each section below links to the sheet of its product. Extra coaches are on the page of [the train](/legacy/train), which is sold with one, three, four or five coaches. On the three main expansions, "View in 3D" replays the build and lets you turn around it.
 
 ## Which one first?
 

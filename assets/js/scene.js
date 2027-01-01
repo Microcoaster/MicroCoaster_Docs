@@ -724,7 +724,7 @@ function pack(THREE, world, building) {
   const groups = new Map();
   world.updateMatrixWorld(true);
   world.traverse((node) => {
-    if (!node.isMesh || node.isInstancedMesh || node.userData.turns) return;
+    if (!node.isMesh || node.isInstancedMesh || node.userData.turns || (building && node.userData.due === undefined)) return;
     const id = `${node.geometry.uuid} ${node.material.uuid}`;
     if (!groups.has(id)) groups.set(id, []);
     groups.get(id).push(node);
@@ -738,33 +738,58 @@ function pack(THREE, world, building) {
     });
     mesh.castShadow = true;
     world.add(mesh);
-    if (building) building.set([mesh], nodes.map((node) => node.userData.due || 0));
+    if (building) building.set([mesh], nodes.map((node) => node.userData.due));
   }
 }
 
 /**
- * Le montage d'un kit entier, dans l'ordre des chapitres de son manuel : pour chaque ligne de la scène, l'instant où chacune de ses
- * pièces se pose ; pour la spine et les rails, [instant, durée] de chaque tronçon. La passerelle du lift, vendue à part, n'y est pas.
+ * Le montage d'une scène entière : pour chaque ligne, l'instant où chacune de ses pièces se pose ; pour la spine et les rails,
+ * [instant, durée] de chaque tronçon. Un kit suit les chapitres de son manuel, la passerelle du lift, vendue à part, n'y est pas.
+ * Une figure pose ses plateformes, puis tout le reste de bas en haut. `line.order` : le rang de chaque pièce dans son étape.
  */
-function calendar(data) {
-  const due = new Map();
+function calendar(THREE, data, models) {
+  const due = new Map(), size = (l) => (l.instances ? l.instances.length : 1), pace = data.pace || 0.045;
   let t = 0.5;
-  for (const { parts } of data.steps) {
-    const has = (re) => parts.some((l) => re.test(l.model)), size = (l) => (l.instances ? l.instances.length : 1), total = parts.reduce((n, l) => n + size(l), 0);
-    if (!total || has(/^catwalk-low/)) continue;
-    const long = has(/^(spine|tie$|rail$)/) ? 2.6 : has(/^chain/) ? 1.6 : 0.5 + 0.045 * total;
-    let rank = 0;
-    for (const line of [...parts].sort((a, b) => (a.plate || 0) - (b.plate || 0))) {
-      if (line.model === 'rail') due.set(line, [0, 1].map((k) => [t + (k * long) / 2, long / 2 - 0.05])); // un rail en entier avant l'autre
-      else if (line.model === 'spine') {
-        const ends = data.track.spine || [[0, 1]], all = ends.reduce((n, [a, b]) => n + b - a, 0);
-        let from = t;
-        due.set(line, ends.map(([a, b]) => { const time = (long * (b - a)) / all, mine = [from, time]; from += time; return mine; }));
-      } else due.set(line, Array.from({ length: size(line) }, () => t + (long * rank++) / total));
+  const drop = (lines, long) => { // [ligne, rang dans la ligne, clé] : dans l'ordre des clés
+    const all = lines.flatMap(({ line, key }) => Array.from({ length: size(line) }, (_, i) => [line, i, key(i)])).sort((a, b) => a[2] - b[2]);
+    for (const { line } of lines) due.set(line, []);
+    all.forEach(([line, i], n) => (due.get(line)[i] = t + (long * n) / all.length));
+    t += long + 0.15;
+  };
+  const draw = (line) => {
+    const long = line.points ? 1.3 : 2.6;
+    if (line.model === 'rail' && !line.points) due.set(line, [0, 1].map((k) => [t + (k * long) / 2, long / 2 - 0.05])); // un rail en entier avant l'autre
+    else {
+      const ends = (!line.points && data.track.spine) || [[0, 1]], all = ends.reduce((n, [a, b]) => n + b - a, 0);
+      let from = t;
+      due.set(line, ends.map(([a, b]) => { const time = (long * (b - a)) / all, mine = [from, time]; from += time; return mine; }));
     }
     t += long + 0.15;
+  };
+  const soft = (line) => /^(spine|rail)$/.test(line.model);
+  const steps = data.track.line ? figure() : data.steps.map(({ parts }) => parts);
+  function figure() {
+    const parts = data.steps.flatMap((s) => s.parts), one = (re) => parts.filter((l) => re.test(l.model)), box = new Map();
+    const low = (line, a) => { // le point le plus bas de la pièce, à sa place
+      if (!box.has(line.model)) { const o = models.get(line.model).clone(true); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.setScalar(1000); box.set(line.model, new THREE.Box3().setFromObject(o)); }
+      const b = box.get(line.model).clone();
+      b.min.y *= a[7] || 1;
+      b.max.y *= a[7] || 1;
+      return b.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion(a[3], a[4], a[5], a[6]))).min.y + a[1];
+    };
+    const flat = one(/^platform/).filter((l) => l.instances), rest = parts.filter((l) => l.instances && !/^(platform|tie$)/.test(l.model)), count = (list) => list.reduce((n, l) => n + size(l), 0);
+    if (flat.length) drop(flat.map((line) => ({ line, key: (i) => Math.hypot(line.instances[i][0], line.instances[i][2]) })), 2.6);
+    if (rest.length) drop(rest.map((line) => ({ line, key: (i) => low(line, line.instances[i]) })), Math.min(11, 1.5 + 0.07 * count(rest)));
+    return [one(/^spine$/), one(/^tie$/), one(/^rail$/)];
   }
-  return { due, land: t + 0.4, total: t + 1.1, fall: 0.55, high: 90 }; // `land` : le train se pose
+  for (const parts of steps) {
+    const has = (re) => parts.some((l) => re.test(l.model)), solid = parts.filter((l) => !soft(l)).sort((a, b) => (a.plate || 0) - (b.plate || 0)), total = solid.reduce((n, l) => n + size(l), 0);
+    if (has(/^catwalk-low/) && !has(/^catwalk-brake/)) continue;
+    let rank = 0;
+    if (total) drop(solid.map((line) => { const first = rank; rank += size(line); return { line, key: (i) => (line.order ? line.order[i] : first + i) }; }), has(/^tie$/) ? (data.pace ? 0.034 * total : 2.6) : has(/^chain/) ? 1.6 : 0.5 + pace * total);
+    parts.filter((l) => l.model === 'spine').concat(parts.filter((l) => l.model === 'rail')).forEach(draw);
+  }
+  return { due, land: t + 0.4, total: t + (data.train ? 1.1 : 0.5), fall: 0.55, high: data.high || 90 }; // `land` : le train se pose
 }
 
 /** Le montage d'une figure (data.build) : chaque pièce tombe en place à son instant, puis la spine et les rails s'allongent. */
@@ -938,7 +963,7 @@ export async function view(canvas, options) {
   // La demi-hauteur de la vue, en millimètres : les flèches gardent la même épaisseur d'une vue à l'autre.
   const lens = Math.tan(((plate.fov || 30) * Math.PI) / 360);
   const half = new THREE.Vector3(...plate.camera).distanceTo(new THREE.Vector3(...plate.target)) * lens;
-  const plan = options.run && options.build && plate.final ? calendar(data) : null; // le montage d'un kit entier
+  const plan = options.run && (options.build || data.montage) && plate.final ? calendar(THREE, data, parts) : null; // le montage d'une scène entière
   const stages = plan || data.build, building = options.run && stages ? erect(THREE, stages) : null;
   const pulled = new Set(); // les vis dont les flèches sont déjà dessinées
   const world = new THREE.Group();
@@ -959,7 +984,8 @@ export async function view(canvas, options) {
     // Sur la vue du circuit fini, tout est monté : structure noire, rails et chaîne clairs, passerelles et visserie grises.
     const tone = check ? checkTone(line.model) : colour ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : /^(catwalk-(?!bracket|link)|railing)/.test(line.model) ? paint.walk : paint.fresh) : fresh ? (/^screw/.test(line.model) ? paint.metal : paint.fresh) : paint.built;
     let object = null;
-    if (data.track.line && line.model === 'spine') object = new THREE.Mesh(tube(THREE, offset(THREE, data.track.line, 0, data.track.spineOffset, false), data.track.spineRadius, false));
+    if (line.points) object = new THREE.Mesh(tube(THREE, line.points.map((p) => new THREE.Vector3(...p)), line.radius, false));
+    else if (data.track.line && line.model === 'spine') object = new THREE.Mesh(tube(THREE, offset(THREE, data.track.line, 0, data.track.spineOffset, false), data.track.spineRadius, false));
     else if (data.track.line && line.model === 'rail') {
       object = new THREE.Group();
       for (const side of [-1, 1]) object.add(new THREE.Mesh(tube(THREE, offset(THREE, data.track.line, (side * data.track.gauge) / 2, 0, false), data.track.railRadius, false)));
@@ -1139,7 +1165,7 @@ export async function view(canvas, options) {
       moved: 0, // ce que la chaîne a avancé depuis la dernière image
       place() {
         const frames = line.poses(train.at, data.train);
-        if (plan) { // le train n'arrive qu'à la fin, et se pose sur les rails
+        if (plan && !walk) { // le train n'arrive qu'à la fin, et se pose sur les rails
           const u = Math.min(1, Math.max(0, (building.time - plan.land) / plan.fall));
           for (const { mesh } of cars) mesh.visible = u > 0;
           if (u < 1) for (const frame of frames) frame.premultiply(m.makeTranslation(0, plan.high * (1 - u * u * (3 - 2 * u)), 0));
@@ -1163,6 +1189,11 @@ export async function view(canvas, options) {
       world.traverse((node) => node.isMesh && meshes.push(node));
       misty = melt(THREE, { renderer, scene, floor, fades: data.fades, materials: [...Object.values(paint), ...Object.values(tones)], meshes });
     }
+  }
+
+  if (!train && building) { // un montage sans train : la vue s'arrête une fois la dernière pièce posée
+    train = { at: 0, speed: true, moved: 0, go(dt) { if (building.time < stages.total) building.go(dt); }, place() {}, done: () => building.time >= stages.total };
+    pack(THREE, world, building);
   }
 
   const camera = new THREE.PerspectiveCamera(plate.fov || 30, data.ratio || RATIO, 20, 8000);
@@ -1234,7 +1265,8 @@ export async function view(canvas, options) {
     if (train.pull && train.moved) train.pull(train.moved);
     train.moved = 0;
     render();
-    requestAnimationFrame(roll);
+    if (train.done && train.done()) last = 0;
+    else requestAnimationFrame(roll);
   };
   const run = (on) => {
     if (!train || !train.speed || on === !!last) return;
@@ -1276,6 +1308,7 @@ export async function view(canvas, options) {
         train.at = data.run ? data.run.at[0] : 170;
         train.place();
         building.place();
+        if (train.done) run(true);
       }
       ask();
     },
@@ -1311,7 +1344,7 @@ function close() {
   figure.querySelector('.scene-hint').hidden = true;
 }
 
-async function show(figure) {
+async function show(figure, build = false) {
   close();
   const stage = figure.querySelector('.scene-stage');
   const canvas = document.createElement('canvas');
@@ -1324,7 +1357,7 @@ async function show(figure) {
   figure.classList.add('scene-wait');
   stage.appendChild(canvas);
   try {
-    const current = await view(canvas, { url: figure.dataset.src, plate: Number(figure.dataset.plate), interactive: true, run: 'run' in figure.dataset, build: 'build' in figure.dataset });
+    const current = await view(canvas, { url: figure.dataset.src, plate: Number(figure.dataset.plate), interactive: true, run: 'run' in figure.dataset, build: build || 'build' in figure.dataset });
     if (open !== state) return current.dispose();
     state.current = current;
     // OrbitControls bloque tous les gestes du doigt : on rend à la page son défilement vertical.
@@ -1384,6 +1417,7 @@ function start() {
         if (action === 'in') open.current.zoom(0.8);
         if (action === 'out') open.current.zoom(1.25);
         if (action === 'reset') open.current.reset();
+        if (action === 'build') show(figure, true);
         if (action === 'pause' || action === 'play') {
           open.playing = action === 'play';
           open.roll();
