@@ -2518,3 +2518,44 @@ figure.assembly {
   width: 16px;
   height: 16px;
 }
+
+/* Les modules à venir (::soon) : un nom, une phrase, un cadenas. */
+ul.soon,
+.prose ul.soon {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--sp-3);
+  margin: var(--sp-5) 0;
+  padding: 0;
+  list-style: none;
+}
+.prose .soon > li,
+.soon > li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  scroll-margin-top: 120px;
+}
+.soon > li:target {
+  border-color: var(--line-control);
+}
+.soon .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: var(--faint);
+}
+.soon b,
+.soon span {
+  display: block;
+}
+.soon span {
+  margin-top: 2px;
+  color: var(--muted);
+}

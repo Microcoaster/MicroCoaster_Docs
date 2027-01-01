@@ -1,0 +1,9 @@
+[
+  { "id": "launch", "page": "drive/launch-track", "name": { "en": "Launch Track", "fr": "Launch Track" }, "text": { "en": "Shoots the train forward, with no lift and no chain.", "fr": "Propulse le train, sans lift ni chaîne." } },
+  { "id": "lift-v2", "page": "drive/smart-lift-hill", "name": { "en": "Lift V2", "fr": "Lift V2" }, "text": { "en": "The next version of the chain lift.", "fr": "La prochaine version du lift à chaîne." } },
+  { "id": "switch", "page": "modules/switch-track", "name": { "en": "Switch Track", "fr": "Switch Track" }, "text": { "en": "Sends the train from one track to another.", "fr": "Fait passer le train d'une voie à l'autre." } },
+  { "id": "smoke", "page": "modules/smoke-machine", "name": { "en": "Smoke Machine", "fr": "Smoke Machine" }, "text": { "en": "Smoke as the train goes by.", "fr": "De la fumée au passage du train." } },
+  { "id": "audio", "page": "modules/audio-module", "name": { "en": "Audio Module", "fr": "Audio Module" }, "text": { "en": "Sound, in time with the ride.", "fr": "Du son, calé sur le parcours." } },
+  { "id": "light", "page": "modules/led", "name": { "en": "Light", "fr": "Lumière" }, "text": { "en": "Lighting for the layout.", "fr": "L'éclairage du circuit." } },
+  { "id": "station", "page": "", "name": { "en": "Station", "fr": "Station" }, "text": { "en": "Where the train leaves from and comes back to.", "fr": "Le point de départ et d'arrivée du train." } }
+]

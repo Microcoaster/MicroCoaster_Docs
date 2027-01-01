@@ -34,14 +34,14 @@ test('une page interne répond 404 au public', async () => {
 
 test('le public ne voit aucune page interne dans le sommaire, le plan du site, la recherche ni les liens', async () => {
   const marks = /href="(\/fr)?\/(modules|firmware|app)\/|href="(\/fr)?\/drive\/(launch-track|smart-lift-hill)/;
-  for (const path of ['/', '/fr', '/legacy/kits', '/drive/lift-hill', '/drive/brake-run', '/help/troubleshooting', '/legacy/expansions', '/parts', '/search?q=switch', '/search?q=firmware']) {
+  for (const path of ['/', '/fr', '/legacy/kits', '/drive/lift-hill', '/drive/brake-run', '/drive/coming-soon', '/fr/drive/coming-soon', '/help/troubleshooting', '/legacy/expansions', '/parts', '/search?q=switch', '/search?q=firmware']) {
     const html = await (await get(path)).text();
     assert.ok(!marks.test(html), `${path} mène à une page interne`);
   }
   const sitemap = await (await get('/sitemap.xml')).text();
   assert.ok(!/\/(modules|firmware|app)\/|launch-track|smart-lift-hill/.test(sitemap), 'plan du site');
   const index = await (await get('/search-index.en.json')).json();
-  assert.ok(!index.some((entry) => /^\/(modules|firmware|app)\/|launch-track|smart-lift-hill/.test(entry.url)), 'index de recherche');
+  assert.ok(!index.some((entry) => /^(\/fr)?\/((modules|firmware|app)\/|drive\/(launch-track|smart-lift-hill))/.test(entry.url)), 'index de recherche');
   assert.ok(index.every((entry) => !('team' in entry)), "l'index public ne dit pas qu'il existe des pages réservées");
 });
 

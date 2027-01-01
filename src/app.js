@@ -43,6 +43,7 @@ const FORUMS = {
 
 /* Nom court d'une rubrique, pour la barre étroite du téléphone. Les autres y tiennent en entier. */
 const SHORT = {};
+const SOON = require('../data/modules-soon.json');
 
 const strings = {};
 for (const lang of LANGS) strings[lang] = deep(lang, JSON.parse(fs.readFileSync(path.join(root, 'locales', `${lang}.json`), 'utf8')));
@@ -199,6 +200,11 @@ function create() {
       short: (SHORT[section.id] || section.title)[lang],
       pages: section.pages.filter((s) => data.pages.has(s)).map((s) => data.pages.get(s)).filter((p) => req.team || !p.team),
     })).filter((section) => section.pages.length);
+    // Les modules à venir : le public voit leur nom et un cadenas, l'équipe a leurs pages.
+    if (!req.team) {
+      const modules = sections.find((s) => s.id === 'drive');
+      if (modules) modules.pages.push(...SOON.map((m) => ({ slug: `drive/coming-soon#${m.id}`, nav: typo(lang, m.name[lang]), locked: true })));
+    }
     // Le catalogue des pièces n'est pas du Markdown : sa rubrique est ajoutée ici.
     sections.splice(1, 0, {
       id: 'parts',

@@ -12,6 +12,8 @@ const { typo } = require('./typo');
 // Dimensions des planches du manuel, relevées à la conversion.
 const PLATES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'img', 'manual', 'manifest.json'), 'utf8'));
 
+const SOON = require('../data/modules-soon.json');
+
 /* Le contenu est écrit par l'équipe, pas par les visiteurs : le HTML y est
    permis. Trois ajouts au Markdown courant :
 
@@ -410,6 +412,14 @@ function directive(name, args, labels) {
     const items = cat.items.filter((i) => i.edition === edition && (i.kind !== 'kit' || wanted.includes('kit')) && (!wanted.length || wanted.includes(i.type)));
     items.sort((a, b) => wanted.indexOf(a.type) - wanted.indexOf(b.type) || a.name.localeCompare(b.name));
     return `<div class="pgrid">${items.map((i) => partCard(labels, i, true)).join('')}</div>`;
+  }
+  // `::soon` : les modules à venir. Leurs pages sont réservées à l'équipe : pour le public, content.js retire le lien et laisse le nom.
+  if (name === 'soon') {
+    const cards = SOON.map((m) => {
+      const title = esc(pair(labels, m.name));
+      return `<li id="${m.id}">${icon('lock')}<div><b>${m.page ? `<a href="${labels.prefix}/${m.page}">${title}</a>` : title}</b><span>${esc(pair(labels, m.text))}</span></div></li>`;
+    });
+    return `<ul class="soon">${cards.join('')}</ul>`;
   }
   // `::names` : la même pièce sous ses trois noms (boutique Legacy, Founders, sources du manuel).
   if (name === 'names') {
