@@ -202,14 +202,20 @@ Ouvrez « Pièces et supports » sous la figure choisie. Les distances se mesure
 2. **Les pieds et les Fundament.** Accrochez les Feet là où un support ne tombe pas dans une plateforme. Pressez ensuite un Fundament sur chaque pied, et dans chaque plateforme qui porte un support.
 3. **Les supports.** Assemblez chacun à plat sur la table, avec ses [Joint-A](/legacy/basics#joint-a-sur-joint-a) et ses [Joint-C](/legacy/basics#joint-c), puis plantez-le. Laissez les boulons un peu lâches.
 4. **Les têtes.** Posez un Track-C sur un poteau droit, un Track-B partout ailleurs.
-5. **La voie.** Fixez la spine de tête en tête, en partant de l'entrée. Clipsez les traverses, puis pressez les rails.
+5. **La voie.** Fixez la spine de tête en tête, en partant de l'entrée : elle se courbe à mesure. Clipsez les traverses, puis pressez les rails, l'un après l'autre.
 6. **Le réglage.** Inclinez les têtes, serrez les boulons, puis passez le train à la main.
+
+::assembly make-corkscrew | La voie d'un corkscrew : la spine de tête en tête, les traverses, puis un rail après l'autre, et le train passe
 
 Un support peut se décaler d'un centimètre ou deux pour suivre la voie.
 
 ## Comparer les figures
 
 La hauteur est mesurée du point le plus bas au point le plus haut de la voie. La longueur compte les bouts droits de l'entrée et de la sortie.
+
+Choisissez votre kit : le tableau ne garde que les figures que son lift permet, placées juste après la descente. Pour une figure plus loin dans le circuit, réglez le curseur sur la hauteur que votre train atteint encore à cet endroit.
+
+::fit 21 12 25 24 37 - 12 2 19 43 20 6 23 23 25 25 25 20 -
 
 | Figure | Descente à prévoir avant | Hauteur | Longueur de voie | Inversions | Sortie | Déjà dans un kit |
 |---|---|---|---|---|---|---|
@@ -233,7 +239,9 @@ La hauteur est mesurée du point le plus bas au point le plus haut de la voie. L
 | [Dive loop](#dive-loop) | Entrée à 16 cm de haut | 16 cm | 1,16 m | 1 | Demi-tour | Non |
 | [Flèche](#fleche-spike) | Launch | 39 cm | 0,91 m | 0 | Par où il est venu | Non |
 
-La descente à prévoir part du point le plus haut et arrive au bas de la figure. Elle compte 20 % d'énergie perdue en route et une marge pour passer le sommet : voir [Calculer les forces](/layout/physics#calculer-les-forces). Celle du Legacy Kit fait environ 26 cm. Une seule des figures hautes peut donc la suivre. Les autres viennent plus tard, plus basses.
+La descente à prévoir part du point le plus haut et arrive au bas de la figure. Elle compte 20 % d'énergie perdue en route et une marge pour passer le sommet : voir [Calculer les forces](/layout/physics#calculer-les-forces). Une seule figure haute peut suivre la descente du lift. Les autres viennent plus tard, plus basses.
+
+Les tailles sont celles de nos dessins. Une figure trop haute pour votre lift se construit en plus petit : avec des dimensions divisées par deux, la descente l'est aussi, et les forces restent les mêmes.
 
 Un Legacy Kit laisse environ 3,5 m de voie à mettre en forme : voir [Combien de voie](/layout/design#combien-de-voie).
 

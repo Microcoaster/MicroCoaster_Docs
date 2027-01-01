@@ -564,6 +564,18 @@ function directive(name, args, labels) {
       : '';
     return `<details class="pfold pfigure"><summary>${say(sheet.title)}</summary>${sheet.kit ? '' : partList(labels, figures.parts(id))}<div class="pfigure-text">${sheet.notes.map((n) => `<p>${say(n)}</p>`).join('')}</div>${table}</details>`;
   }
+  if (name === 'fit') {
+    // `::fit 21 12 - 24` : le filtre du tableau des figures qui suit. Une valeur par ligne du tableau : la descente qu'il faut avant la
+    // figure, en centimètres ; un tiret pour celles qui partent d'un launch. Les hauteurs des kits vont de la crête du lift au point le
+    // plus bas de leur voie (data/scenes). Sans script, rien ne s'affiche et le tableau reste entier.
+    const fr = labels.lang === 'fr', kits = [['Starter Kit Lite', 10], ['Starter Kit', 20], ['Legacy Kit', 29], ['Legacy Plus', 41]];
+    const needs = args.trim().split(/\s+/).map((v) => (/^\d+$/.test(v) ? v : '')).join(',');
+    return (
+      `<div class="pfit" data-fit="${needs}" data-one="${fr ? '1 figure passe' : '1 element gets through'}" data-many="${fr ? '# figures passent' : '# elements get through'}" data-all="${fr ? 'Toutes les figures' : 'All the elements'}" hidden>` +
+      `<div class="pview-tabs" role="group" aria-label="${fr ? 'Votre kit' : 'Your kit'}"><button type="button" aria-pressed="true">${fr ? 'Toutes' : 'All'}</button>${kits.map(([kit, cm]) => `<button type="button" data-drop="${cm}" aria-pressed="false">${kit}</button>`).join('')}</div>` +
+      `<label class="pfit-drop"><span>${fr ? 'Descente disponible' : 'Drop available'}</span><input type="range" min="5" max="45" value="45"><output></output></label><p class="pfit-count" aria-live="polite"></p></div>`
+    );
+  }
   if (name === 'circuit') {
     // `::circuit classic | layout/classic | nom | précision | description` : un circuit à construire, avec sa vue d'ensemble
     // (assets/img/circuits). Les lignes qui se suivent forment une grille. La carte entière mène à la page.

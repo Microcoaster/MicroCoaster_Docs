@@ -339,6 +339,41 @@
     mark();
   }
 
+  /* Les figures que le train peut passer : le tableau ne garde que celles dont la descente est assez haute */
+  $$('.pfit').forEach(function (box) {
+    var wrap = box.nextElementSibling;
+    var rows = wrap ? $$('tbody tr', wrap) : [];
+    var needs = box.dataset.fit.split(',');
+    if (!rows.length || rows.length !== needs.length) return;
+    var range = $('input', box);
+    var buttons = $$('button', box);
+    var show = function (drop) {
+      var count = 0;
+      rows.forEach(function (row, i) {
+        var ok = drop === null || (needs[i] !== '' && Number(needs[i]) <= drop);
+        row.hidden = !ok;
+        if (ok) count += 1;
+      });
+      if (drop !== null) range.value = drop;
+      $('output', box).textContent = drop === null ? '' : drop + '\u00a0cm';
+      $('.pfit-count', box).textContent = drop === null ? box.dataset.all : count === 1 ? box.dataset.one : box.dataset.many.replace('#', count);
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.drop ? Number(b.dataset.drop) === drop : drop === null));
+      });
+    };
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!b.dataset.drop) range.value = range.max;
+        show(b.dataset.drop ? Number(b.dataset.drop) : null);
+      });
+    });
+    range.addEventListener('input', function () {
+      show(Number(range.value));
+    });
+    box.hidden = false;
+    show(null);
+  });
+
   /* Comme sur le forum : « / » place le curseur dans la recherche de la barre */
   document.addEventListener('keydown', function (event) {
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) || event.target.isContentEditable;

@@ -78,6 +78,12 @@ function checkSources() {
       const source = fs.readFileSync(file, 'utf8');
       for (const m of source.matchAll(/\]\(part:([^)\s#]+)/g)) if (!cat.byId.has(m[1])) fail(where, `part:${m[1]} ne désigne aucune fiche`);
       for (const m of source.matchAll(/\]\(manual:([^)\s]+)\)/g)) if (!plates[m[1]]) fail(where, `manual:${m[1]} n'est pas dans le manifeste des planches`);
+      // Le filtre ::fit suit le tableau ligne à ligne : autant de valeurs que de lignes, et les mêmes centimètres.
+      for (const m of source.matchAll(/^::fit[ \t]+(.+?)\r?\n\s*((?:\|.*(?:\r?\n|$))+)/gm)) {
+        const needs = m[1].trim().split(/\s+/), rows = m[2].trim().split(/\r?\n/).slice(2).map((r) => r.split('|')[2].trim());
+        if (needs.length !== rows.length) fail(where, `::fit donne ${needs.length} valeurs pour ${rows.length} lignes`);
+        else rows.forEach((cell, i) => { if (/^\d+ cm$/.test(cell) && cell !== `${needs[i]} cm`) fail(where, `::fit, ligne ${i + 1} : ${needs[i]} au lieu de ${cell}`); });
+      }
       // Un circuit sans liste ::extra se monte avec les seules pièces de son kit : on le recompte.
       for (const m of source.matchAll(/^::figure[ \t]+(\S+)$/gm)) if (figures[m[1]] && figures[m[1]].kit && !source.includes(`::extra ${m[1]}`)) for (const l of require('../src/figures').extra(m[1], cat)) fail(where, `${m[1]} demande ${l.qty} ${l.label || l.part} de plus que son kit`);
       for (const m of source.matchAll(/^::(figure|extra)[ \t]+(\S+)$/gm)) if (!figures[m[2]]) fail(where, `::${m[1]} ${m[2]} n'a pas de fiche dans data/figures.json`);

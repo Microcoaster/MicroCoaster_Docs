@@ -202,14 +202,20 @@ Open "Parts and supports" under the element you picked. Distances are measured a
 2. **The feet and the Fundaments.** Clip on the Feet where a support does not land in a platform. Then press a Fundament onto each foot and into each platform that carries a support.
 3. **The supports.** Assemble each one flat on the table, with its [Joint-A](/legacy/basics#joint-a-to-joint-a) and [Joint-C](/legacy/basics#joint-c), then plant it. Leave the bolts slightly loose.
 4. **The heads.** Put a Track-C on a straight post, a Track-B everywhere else.
-5. **The track.** Fix the spine from head to head, starting at the entry. Clip on the ties, then press in the rails.
+5. **The track.** Fix the spine from head to head, starting at the entry: it bends as you go. Clip on the ties, then press in the rails, one after the other.
 6. **The adjustment.** Tilt the heads, tighten the bolts, then run the train through by hand.
+
+::assembly make-corkscrew | The track of a corkscrew: the spine from head to head, the ties, then one rail after the other, and the train runs through
 
 A support can move by a centimetre or two to follow the track.
 
 ## Comparing the elements
 
 The height goes from the lowest to the highest point of the track. The length includes the straight parts at the entry and at the exit.
+
+Pick your kit: the table keeps only the elements its lift allows, placed right after the drop. For an element further along the layout, set the slider to the height your train still reaches at that point.
+
+::fit 21 12 25 24 37 - 12 2 19 43 20 6 23 23 25 25 25 20 -
 
 | Element | Drop needed before it | Height | Track length | Inversions | Exit | Already in a kit |
 |---|---|---|---|---|---|---|
@@ -233,7 +239,9 @@ The height goes from the lowest to the highest point of the track. The length in
 | [Dive loop](#dive-loop) | Entry 16 cm up | 16 cm | 1.16 m | 1 | Half-turn | No |
 | [Spike](#spike) | Launch | 39 cm | 0.91 m | 0 | The way it came in | No |
 
-The drop needed goes from the highest point down to the bottom of the element. It counts 20% of the energy lost on the way and a margin to get over the top: see [Calculating Forces](/layout/physics#calculating-forces). The drop of the Legacy Kit is about 26 cm. Only one of the tall elements can follow it. The others come later, and lower.
+The drop needed goes from the highest point down to the bottom of the element. It counts 20% of the energy lost on the way and a margin to get over the top: see [Calculating Forces](/layout/physics#calculating-forces). Only one tall element can follow the lift drop. The others come later, and lower.
+
+The sizes are those of our drawings. An element too tall for your lift can be built smaller: halve its dimensions and the drop it needs is halved too, while the forces stay the same.
 
 A Legacy Kit leaves about 3.5 m of track to shape: see [How much track](/layout/design#how-much-track).
 

@@ -773,6 +773,43 @@ img[data-tone='cutout'] {
   background: var(--btn);
   color: var(--btn-ink);
 }
+/* Le filtre du tableau des figures */
+.pfit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0;
+}
+.pfit[hidden] {
+  display: none;
+}
+.pfit .pview-tabs {
+  grid-area: auto;
+  flex-wrap: wrap;
+  border-radius: 20px;
+}
+.pfit-drop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-small);
+}
+.pfit-drop input {
+  width: min(100%, 260px);
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent-graphic);
+}
+.pfit-drop output {
+  min-width: 5ch;
+  font-variant-numeric: tabular-nums;
+}
+.pfit .pfit-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
 .pview-thumbs {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
