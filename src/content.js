@@ -84,6 +84,7 @@ function load(strings) {
           lang,
           fallback,
           section: section.id,
+          sub: (section.sub || []).includes(slug), // une sous-page : en retrait sous la page qui la précède dans le menu
           title: typo(lang, meta.title || slug),
           nav: typo(lang, meta.nav || meta.title || slug),
           description: typo(lang, meta.description || ''),

@@ -218,6 +218,10 @@
   line-height: 1.4;
   transition: color 0.15s, background 0.15s;
 }
+/* Une sous-page, en retrait sous la page qui la présente */
+.pg-sub {
+  padding-left: 64px;
+}
 .pg:hover {
   background: var(--sunken);
   color: var(--text);

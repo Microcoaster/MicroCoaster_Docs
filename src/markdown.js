@@ -549,6 +549,17 @@ function directive(name, args, labels) {
       `${text ? `<p>${say(text)}</p>` : ''}${size ? `<small>${say(size)}</small>` : ''}</div></div>`
     );
   }
+  if (name === 'circuit') {
+    // `::circuit classic | layout/classic | nom | précision | description` : un circuit à construire, avec sa vue d'ensemble
+    // (assets/img/circuits). Les lignes qui se suivent forment une grille. La carte entière mène à la page.
+    const [file = '', slug = '', title = '', spec = '', text = ''] = args.split('|').map((x) => x.trim());
+    const say = (x) => esc(typo(labels.lang, x));
+    if (!/^[a-z-]+$/.test(file) || !fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'circuits', `${file}-960.webp`))) return '';
+    return (
+      `<div class="ccard"><a href="${labels.prefix}/${slug}"><img src="/img/circuits/${file}-480.webp" srcset="/img/circuits/${file}-480.webp 480w, /img/circuits/${file}-960.webp 960w" sizes="(max-width: 640px) 100vw, 362px" alt="" width="960" height="600" loading="lazy" decoding="async">` +
+      `<span class="ccard-body"><strong>${say(title)}</strong><span class="ccard-spec">${say(spec)}</span><span class="ccard-text">${say(text)}</span></span></a></div>`
+    );
+  }
   if (name === 'video') {
     // `::video nom` lit assets/video/nom.mp4, nom.jpg comme image d'attente, et sa légende dans data/videos.json.
     // Sans fichier, rien ne s'affiche.
@@ -725,7 +736,7 @@ function renderer(labels) {
   const md = build(labels);
   return (source) => {
     const env = {};
-    const html = md.render(containers(source, labels, env), env);
+    const html = md.render(containers(source, labels, env), env).replace(/(?:<div class="ccard">[\s\S]*?<\/a><\/div>\s*)+/g, (run) => `<div class="ccards">${run}</div>\n`);
     return { html, toc: env.toc || [], todos: env.todos || [] };
   };
 }

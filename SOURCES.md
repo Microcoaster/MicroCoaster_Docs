@@ -36,6 +36,7 @@ Photos of the home page and of the page headers are in `assets/img/photos/`. The
 | `workshop` | Workshop photo of the microcoaster.com home page |
 | `founders`, `founders-crest` | Photos of the Founders Edition from the home page of 2023, found through web.archive.org |
 | `legacy-loop`, `legacy-curve`, `coaster-orange`, `cover-blue`, `launch-dark`, `launch-close` | Studio photos and renders supplied by the owner on 26 December 2026 |
+| `figures` | Our own 3D render, `view-figures` in data/assemblies/plan-scene.js, 1 January 2027 |
 | `switch`, `switch-b` | Renders of the Switch Track, added on 26 December 2026 |
 | `w-overview` | Render of the printable model, Zephyr 3D print page of microcoaster.com |
 | `t-pcb`, `t-tracks`, `t-launch` | Team visuals from the internal Discord channel, supplied by the owner |

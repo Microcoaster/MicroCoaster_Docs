@@ -83,7 +83,7 @@ Each subject shared by several kits is explained on a single page. The manual pa
 | Forces, energy, friction, g-forces, the elements, worked figures, the train on the track | [Coaster physics](/layout/physics) |
 | Looping | [Building a looping](/layout/looping) |
 | Camelback, top hat, corkscrew, cobra roll and the other elements | [Elements](/layout/elements) |
-| A layout from start to finish | [Desktop](/layout/compact), [complete](/layout/classic) or [with four inversions](/layout/four-inversions) |
+| A layout from start to finish | [Layouts to build](/layout/circuits) |
 | Role, name and price of a part | [Legacy Series parts](/legacy/parts) |
 | Assembly advice | [Assembly tips](/legacy/tips) |
 | Faults | [Troubleshooting](/help/troubleshooting) |

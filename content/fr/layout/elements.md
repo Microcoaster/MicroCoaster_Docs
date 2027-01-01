@@ -2,7 +2,7 @@
 title: Les figures
 description: Dix-sept figures de roller coaster en animation, avec leurs supports : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
 forum: circuits
-photo: cover-blue
+photo: figures
 updated: 2027-01-01
 ---
 

@@ -6,7 +6,7 @@ photo: cat:kit-legacy-kit-photo-1
 updated: 2027-01-01
 ---
 
-Build the layout of the manual first. It teaches how the rails take a shape and how much speed each element costs. Then take it apart and draw your own. The manuals are presented in [The manuals and the guide](/start/manuals). The notions behind these tips, forces, energy and friction, are in [Coaster physics](/layout/physics).
+This page is written for the Legacy Series. Build the layout of the manual first. It teaches how the rails take a shape and how much speed each element costs. Then take it apart and draw your own. The manuals are presented in [The manuals and the guide](/start/manuals). The notions behind these tips, forces, energy and friction, are in [Coaster physics](/layout/physics).
 
 Here is the Legacy Kit layout, seen from the front of the train.
 
@@ -64,7 +64,7 @@ Leave the supports before and after the curve level. Lean those at the entry and
 
 ### Shapes to try
 
-Seventeen shapes to try, from the camelback to the spike, are animated in [Elements](/layout/elements). Three full layouts link several of them: [a desktop layout](/layout/compact), [a complete layout](/layout/classic) and [a layout with four inversions](/layout/four-inversions).
+Seventeen shapes to try, from the camelback to the spike, are animated in [Elements](/layout/elements). Full layouts that link several of them are in [Layouts to build](/layout/circuits).
 
 ## Speed
 

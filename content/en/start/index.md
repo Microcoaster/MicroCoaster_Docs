@@ -240,6 +240,6 @@ The pages of the documentation, in the order of the table of contents.
 - **Legacy Series**: [Legacy Series kits](/legacy/kits), [System fundamentals](/legacy/basics), [Legacy Kit manual](/legacy/manual), [Starter Kit manual](/legacy/starter-manual), [Starter Kit Lite manual](/legacy/lite-manual), [The Legacy Plus layout](/legacy/plus-layout), [Assembling and fitting the chain](/legacy/chain), [The Legacy train](/legacy/train), [Legacy Series parts](/legacy/parts), [Legacy Series expansions](/legacy/expansions), [Assembly tips for the Legacy Series](/legacy/tips)
 - [Founders Edition](/founders/overview)
 - **Zephyr**: [Zephyr](/zephyr/overview), [Printable all-in-one model](/zephyr/printable-model)
-- **Layouts**: [Designing a layout](/layout/design), [Coaster physics](/layout/physics), [Building a looping](/layout/looping), [Elements](/layout/elements), [A desktop layout](/layout/compact), [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions)
+- **Legacy Series layouts**: [Layouts to build](/layout/circuits), [Designing a layout](/layout/design), [Coaster physics](/layout/physics), [Building a looping](/layout/looping), [Elements](/layout/elements), [A desktop layout](/layout/compact), [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions)
 - **Lift, brakes and launch**: [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run)
 - **Help**: [Troubleshooting](/help/troubleshooting), [Support and warranty](/help/support)

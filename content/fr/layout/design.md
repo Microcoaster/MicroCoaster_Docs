@@ -6,7 +6,7 @@ photo: cat:kit-legacy-kit-photo-1
 updated: 2027-01-01
 ---
 
-Montez d'abord le circuit du manuel. Il vous apprend comment les rails prennent forme et combien de vitesse coûte chaque élément. Puis démontez-le et dessinez le vôtre. Les manuels sont présentés dans [Les manuels et le guide](/start/manuals). Les notions derrière ces conseils, forces, énergie et frottement, sont dans [La physique d'un coaster](/layout/physics).
+Cette page est écrite pour la Legacy Series. Montez d'abord le circuit du manuel. Il vous apprend comment les rails prennent forme et combien de vitesse coûte chaque élément. Puis démontez-le et dessinez le vôtre. Les manuels sont présentés dans [Les manuels et le guide](/start/manuals). Les notions derrière ces conseils, forces, énergie et frottement, sont dans [La physique d'un coaster](/layout/physics).
 
 Voici le circuit du Legacy Kit, vu de l'avant du train.
 
@@ -64,7 +64,7 @@ Laissez à plat les supports avant et après la courbe. Penchez un peu ceux de l
 
 ### Des formes à essayer
 
-Dix-sept formes à essayer, du camelback à la flèche, sont animées dans [Les figures](/layout/elements). Trois circuits entiers en enchaînent plusieurs : [un circuit de bureau](/layout/compact), [un circuit complet](/layout/classic) et [un circuit à quatre inversions](/layout/four-inversions).
+Dix-sept formes à essayer, du camelback à la flèche, sont animées dans [Les figures](/layout/elements). Des circuits entiers, qui en enchaînent plusieurs, sont dans [Les circuits à construire](/layout/circuits).
 
 ## La vitesse
 

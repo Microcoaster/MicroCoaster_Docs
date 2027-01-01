@@ -38,7 +38,7 @@ const LOOK = {
   'heartline-roll': { view: [-0.55, 0.34, 1], ground: (at) => ({ main: [at(-15, 0), at(900, 0)] }) },
 };
 
-function figure(kit, name) {
+export function figure(kit, name) {
   const want = LOOK[name], raw = lay(FIGURES[name]).map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 }));
   const box = new THREE.Box3().setFromPoints(raw.map((q) => q.P)), mid = box.getCenter(V()), size = box.getSize(V());
   for (const q of raw) { q.P.x -= mid.x; q.P.z -= mid.z; }

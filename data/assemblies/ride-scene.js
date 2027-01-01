@@ -71,8 +71,25 @@ export function drive(kit, scene, tools, data, lead = 0, fps = 20) {
   return { line, run, turns, total, set };
 }
 
+/** Ce que stage() ne pose pas : les rails, la spine, et le bloc motorisé dans ses détails. */
+export function dressed(kit, set, data) {
+  const { scene } = set, T = data.track;
+  const thin = (path) => path.filter((q, i) => i % 2 === 0 || i === path.length - 1), loop = thin(T.lift.slice(0, -1)).concat(thin(T.path.slice(0, -1)));
+  const tube = (points, radius, closed, material) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, closed, 'centripetal'), points.length * 2, radius, 18, closed), material); m.castShadow = m.receiveShadow = true; scene.add(m); };
+  for (const side of [-1, 1]) tube(offset(THREE, loop, (side * T.gauge) / 2, 0, true), T.railRadius, true, set.paint.rail);
+  for (const [a, b] of T.spine || [[0, T.path.length - 1]]) tube(offset(THREE, thin(T.path.slice(a, b + 1)), 0, T.spineOffset, false), T.spineRadius, false, set.paint.fresh);
+
+  { // le bloc motorisé, dans ses détails
+    const units = [], std = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+    scene.updateMatrixWorld(true);
+    scene.traverse((n) => { if (n.isMesh && n.userData.model === 'lift-unit') units.push(n); });
+    units.forEach((n) => trim(THREE, n));
+    if (units.length) scene.add(unitDetail(THREE, { ink: std(UNIT, 0.55, 0.05), smooth: std(0x1b1c1f, 0.45), steel: std(0xd4d5d8, 0.3, 0.35), brass: std(0xc9b083, 0.35, 0.4), dark: std(0x0a0a0b, 0.7), seam: std(0x0a0a0b, 0.7), logo: kit.logo }).group);
+  }
+}
+
 export function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filter((s) => !s.parts.some((l) => /^catwalk-low/.test(l.model))) }, STILL = 8.4, dress = null, lead = 0) { // `STILL` : l'instant de l'image fixe
-  const data = source, T = data.track;
+  const data = source;
   const set = stage({ ...kit, legacy: data }, { fov: 68 }, V(300, 0, -200), 5000, { models: /^(?!chain|spine|rail$)/, black: /./, shade: source === kit.plus ? 950 : 620 }), { scene, camera } = set, tools = rig(kit, set);
   // Le ciel et la table, d'une seule teinte à l'horizon.
   const c = document.createElement('canvas');
@@ -89,18 +106,7 @@ export function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filt
   scene.add(dome);
   scene.background = null;
 
-  const thin = (path) => path.filter((q, i) => i % 2 === 0 || i === path.length - 1), loop = thin(T.lift.slice(0, -1)).concat(thin(T.path.slice(0, -1)));
-  const tube = (points, radius, closed, material) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, closed, 'centripetal'), points.length * 2, radius, 18, closed), material); m.castShadow = m.receiveShadow = true; scene.add(m); };
-  for (const side of [-1, 1]) tube(offset(THREE, loop, (side * T.gauge) / 2, 0, true), T.railRadius, true, set.paint.rail);
-  for (const [a, b] of T.spine || [[0, T.path.length - 1]]) tube(offset(THREE, thin(T.path.slice(a, b + 1)), 0, T.spineOffset, false), T.spineRadius, false, set.paint.fresh);
-
-  { // le bloc motorisé, dans ses détails
-    const units = [], std = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-    scene.updateMatrixWorld(true);
-    scene.traverse((n) => { if (n.isMesh && n.userData.model === 'lift-unit') units.push(n); });
-    units.forEach((n) => trim(THREE, n));
-    if (units.length) scene.add(unitDetail(THREE, { ink: std(UNIT, 0.55, 0.05), smooth: std(0x1b1c1f, 0.45), steel: std(0xd4d5d8, 0.3, 0.35), brass: std(0xc9b083, 0.35, 0.4), dark: std(0x0a0a0b, 0.7), seam: std(0x0a0a0b, 0.7), logo: kit.logo }).group);
-  }
+  dressed(kit, set, data);
 
   const { line, run, turns, total, set: go } = drive(kit, scene, tools, data, lead, 17);
 

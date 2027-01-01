@@ -22,7 +22,7 @@ const under = (read, from, to, reach) => Array.from({ length: Math.floor((to - f
 
 /* Ce qui change d'un circuit à l'autre : le kit dont vient le lift, les pièces gardées autour de lui, les têtes gardées dans la descente, la
    première abscisse à porter, l'écart entre deux supports, la ligne au sol, et les tubes et les Fundament déjà là. */
-const PLANS = {
+export const PLANS = {
   classic: {
     kit: 'legacy', path: classic, start: 345, step: 122, extent: 1150, shade: 820, still: 6.2, c: V(400, 90, 170),
     lift: (steps) => steps[0].parts.filter((l) => !(l.at && Math.abs(l.at[0] - 472) < 1 && Math.abs(l.at[2]) < 5)), // la tête du pied de chevalet portait la voie du kit, qui ne passe plus là
@@ -81,7 +81,7 @@ export function circuit(kit, view, plan = PLANS.classic) {
     scene.add(m);
   }
   const { line, total, run, set: go } = drive(kit, scene, tools, data, 420, 18); // le train ne s'arrête jamais : la boucle se referme en plein mouvement
-  const eye = V(0.45, 0.5, 1).normalize(), c = plan.c.clone(), points = thin.map((q) => q.P).concat(placed.seats, placed.joints, lift.map((q) => q.P.clone().add(V(0, 28, 0))), [V(-20, 0, 60), V(-20, 0, -60)]);
+  const eye = V(...(plan.eye || [0.45, 0.5, 1])).normalize(), c = plan.c.clone(), points = thin.map((q) => q.P).concat(placed.seats, placed.joints, lift.map((q) => q.P.clone().add(V(0, 28, 0))), [V(-20, 0, 60), V(-20, 0, -60)]);
   let far = 4000;
   for (let k = 0; k < 14; k++) {
     look(c.clone().addScaledVector(eye, far), c);

@@ -2,7 +2,7 @@
 title: Elements
 description: Seventeen roller coaster elements as animations, with their supports: the drop each one needs before it, its height and its track length.
 forum: circuits
-photo: cover-blue
+photo: figures
 updated: 2027-01-01
 ---
 

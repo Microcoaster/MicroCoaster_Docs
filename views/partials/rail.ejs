@@ -26,7 +26,7 @@
           <ul class="cat-pages">
             <% section.pages.forEach((p) => { const on = railHere(p); %>
               <li data-rail-page>
-                <a class="pg<%= on ? ' on' : '' %>" href="<%= url(p.slug) %>"<%- on ? ' aria-current="page"' : '' %> data-rail-item><span><%= p.nav %></span><% if (p.team) { %><i class="pg-team" title="<%= t('team.internal') %>"><%- icon('lock') %><span class="sr-only"><%= t('team.internal') %></span></i><% } else if (STATES.includes(p.status)) { %><i class="pg-state pg-<%= p.status %>"><%= t('status.' + p.status) %></i><% } %></a>
+                <a class="pg<%= on ? ' on' : '' %><%= p.sub ? ' pg-sub' : '' %>" href="<%= url(p.slug) %>"<%- on ? ' aria-current="page"' : '' %> data-rail-item><span><%= p.nav %></span><% if (p.team) { %><i class="pg-team" title="<%= t('team.internal') %>"><%- icon('lock') %><span class="sr-only"><%= t('team.internal') %></span></i><% } else if (STATES.includes(p.status)) { %><i class="pg-state pg-<%= p.status %>"><%= t('status.' + p.status) %></i><% } %></a>
                 <% if (on && railHeads.length > 1) { %>
                   <ul class="pg-toc" data-toc aria-label="<%= t('nav.on_this_page') %>">
                     <% railHeads.forEach((h) => { %><li class="toc-<%= h.level || 2 %>"><a href="#<%= h.id %>" data-rail-item><%= h.text %></a></li><% }) %>
