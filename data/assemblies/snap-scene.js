@@ -11,18 +11,26 @@ import { V, HEAD, clamp, smooth, ramp, frame, rig, reader } from './rig.js';
 import { FLOOR, row, lay } from './ground.js';
 import { studio, plastic, slab, arc, clip, body } from './chain-scene.js';
 
-/** Ne dessine qu'un côté d'une cassure : `side` 1 le bout du bras, -1 le reste. La tranche se voit, mate. */
-function broken(ink, side, at, teeth = 0.28) {
-  const m = ink.clone();
-  m.side = THREE.DoubleSide;
-  m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position * 1000.0;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-      float edge = ${at.toFixed(2)} + ${teeth.toFixed(2)} * (abs(fract(vAt.y * 0.42 + vAt.x * 0.3) - 0.5) * 4.0 - 1.0) + 0.06 * sin(vAt.x * 5.0 + vAt.y * 7.0);
-      if ((vAt.y < -7.0 ? -1.0 : vAt.z - edge) * ${side.toFixed(1)} < 0.0) discard; // le pied, plus bas, reste entier`).replace('#include <opaque_fragment>', 'if (!gl_FrontFacing) outgoingLight = vec3(0.10, 0.10, 0.11);\n#include <opaque_fragment>');
+/** Le clip de spine cassé, en deux solides : ce qui reste sur le support, et le bout du bras. Contour (z, y) du modèle, avec ses vraies
+    courbes ; la cassure est du même noir que la pièce. */
+function halves() {
+  const ring = (cx, cy, r, from, to, n) => Array.from({ length: n + 1 }, (_, i) => { const a = ((from + ((to - from) * i) / n) * Math.PI) / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+  const curve = (list, n) => new THREE.CatmullRomCurve3(list.map(([x, y]) => V(x, y, 0)), false, 'centripetal').getPoints(n).map((p) => [p.x, p.y]);
+  const flip = (list) => list.map(([x, y]) => [-x, y]).reverse(), path = (list) => list.map(([x, y]) => new THREE.Vector2(x, y)), BEVEL = 0.13;
+  const solid = (list, half, hole) => {
+    const s = new THREE.Shape(path(list));
+    if (hole) s.holes.push(new THREE.Path(path(hole)));
+    const g = new THREE.ExtrudeGeometry(s, { depth: 2 * (half - BEVEL), bevelEnabled: true, bevelSize: BEVEL, bevelOffset: -BEVEL, bevelThickness: BEVEL, bevelSegments: 2 });
+    return g.translate(0, 0, BEVEL - half).rotateY(-Math.PI / 2);
   };
-  m.customProgramCacheKey = () => `snap ${side} ${at} ${teeth}`;
-  return m;
+  const top = curve([[0, -2.4], [1.4, -2.4], [2.3, -2.3], [3.6, -1.6], [4.8, -0.75], [6, 0], [7.3, 0.42], [8.3, 0.6]], 60), under = curve([[8.5, -0.86], [7.4, -1.35], [6.7, -1.65], [6.1, -2.4], [5.55, -3.5]], 40), tip = ring(9, 0, 1, 140, -120, 30);
+  const crack = [[4.95, -0.66], [4.97, -0.95], [4.96, -1.2], [5.05, -1.5], [5.13, -1.95], [5.12, -2.25], [5.22, -2.7], [5.33, -3.1], [5.36, -3.5], [5.45, -3.77]];
+  const foot = [[3.35, -9.4], [5.3, -13.9], [5.3, -16.5], [2.4, -16.5], [2.4, -13.1], [2.02, -13.5], [2, -10.8]];
+  const rest = [...top.filter((p) => p[0] < 4.93), ...crack, ...foot, ...ring(0, -10.8, 2, 0, 180, 48).slice(1, -1), ...flip(foot), ...flip(under), ...flip(tip), ...flip(top).slice(0, -1)];
+  const end = [...top.filter((p) => p[0] > 5.05), ...tip, ...under.filter((p) => p[1] > -3.45), [5.52, -3.6], ...crack.slice(0, -1).reverse().map(([x, y]) => [x + 0.06, y])];
+  const hole = [[-2.85, -4.5], [2.85, -4.5], ...curve([[2.95, -4.62], [2.2, -6.2], [1.55, -7.75]], 6), ...ring(0, -10.8, 3.3, 62, 118, 16)];
+  const sleeve = [...ring(0, -10.8, 3.3, -51, 231, 80), [-2, -13.45], ...ring(0, -10.8, 2, 180, 0, 48), [2, -13.45]];
+  return [[solid(rest, 1.5, hole), solid(sleeve, 2.7)], [solid(end, 1.5)]];
 }
 
 function snapClip(kit) {
@@ -40,7 +48,7 @@ function snapClip(kit) {
   const M = new THREE.Matrix4();
   for (const m of track.ties) { for (let i = 0; i < N; i++) { m.getMatrixAt(i, M); const x = M.elements[12]; if (heads.some((h) => Math.abs(h.x - x) < 4.6)) m.setMatrixAt(i, M.clone().scale(V(1e-4, 1e-4, 1e-4))); } m.instanceMatrix.needsUpdate = true; }
   const [A, B] = [heads[3], heads[4]], CUT = 4.9, home = A.clip.matrix.clone();
-  const stub = tools.piece('tie-mount', home, broken(paint.fresh, -1, CUT)), arm = tools.piece('tie-mount', home, broken(paint.fresh, 1, CUT));
+  const [stub, arm] = halves().map((list) => { const o = new THREE.Group(); for (const g of list) { const m = new THREE.Mesh(g, paint.fresh); m.castShadow = m.receiveShadow = true; o.add(m); } o.matrixAutoUpdate = false; o.matrix.copy(home); set.scene.add(o); return o; });
   A.clip.visible = false;
   B.clip.traverse((n) => { if (n.isMesh) n.material = paint.fresh; });
   const T = { press: 1.5, snap: 2.4, up: 3.1, pan: 4.6, there: 6.2, face: 7.1, in: 7.9, out: 10 }, HINGE = V(0, -2.7, CUT), G = 110;
@@ -50,11 +58,11 @@ function snapClip(kit) {
     const t = time >= T.out ? T.snap + 0.55 : time;
     // Le rail du devant : au-dessus des bras, puis appuyé de travers ; ensuite en face, puis poussé dans l'axe.
     const down = ramp(t, 0.5, T.press), push = clamp((t - T.press) / (T.snap - T.press)) ** 1.4, back = ramp(t, T.snap + 0.05, T.up + 0.5), face = ramp(t, T.pan, T.face), into = ramp(t, T.face + 0.25, T.in);
-    const SINK = 3.1 * push * (1 - ramp(t, T.snap, T.snap + 0.12) * -0.5) * (1 - back);
+    const SINK = 2.1 * push * (1 - ramp(t, T.snap, T.snap + 0.12) * -0.5) * (1 - back);
     const high = (11 - 7.9 * down) * (1 - back) + 11 * back, dy = high * (1 - face), dz = 0.6 * (1 - face) + 5.2 * face * (1 - into);
     track.lines[2].trace(fine.map((q) => V(q.P.x, q.P.y + dy - SINK * bump(q.P.x, A.x, 70), 9 + dz)));
-    const bend = 0.42 * push, fall = Math.max(0, t - T.snap), ground = Y - 6 - FLOOR, drop = Math.min(ground, 0.5 * G * fall * fall), slide = Math.min(1, drop / ground);
-    arm.move(home.clone().multiply(turn(t < T.snap ? bend : 0.42 + 2.1 * slide, V(5 * slide, -drop, 24 * slide), 0.9 * slide)));
+    const bend = 0.26 * push, fall = Math.max(0, t - T.snap), ground = Y - 6 - FLOOR, drop = Math.min(ground, 0.5 * G * fall * fall), slide = Math.min(1, drop / ground);
+    arm.matrix.copy(home.clone().multiply(turn(t < T.snap ? bend : 0.26 + 1.3 * slide, V(2 * slide, -drop, 13 * slide), 0.5 * slide)));
     const wide = ramp(t, T.in + 0.3, T.out - 0.2), at = V(A.x, Y - 2, 4).lerp(V(B.x, Y - 2, 4), ramp(t, T.pan, T.there)).add(V(95 * wide, -12 * wide, 0));
     look(at.clone().addScaledVector(V(1.15, 0.62, 1).normalize(), 165 + 250 * wide), at);
   };

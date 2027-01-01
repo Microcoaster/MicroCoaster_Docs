@@ -72,8 +72,8 @@ function asset(file) {
   stamps.set(file, { url, mark });
   return url;
 }
-/* La même empreinte sur les images et les PDF cités dans une page : une image refaite sous le même nom s'affiche tout de suite. */
-const stampPage = (html) => html.replace(/\/((?:img|manuals)\/[\w./-]+\.(?:webp|avif|png|jpe?g|svg|pdf))(?![\w?])/g, (all, file) => asset(file));
+/* La même empreinte sur les images, les films et les PDF cités dans une page : une image refaite sous le même nom s'affiche tout de suite. */
+const stampPage = (html) => html.replace(/\/((?:img|manuals|video)\/[\w./-]+\.(?:webp|avif|png|jpe?g|svg|pdf|mp4))(?![\w?])/g, (all, file) => asset(file));
 
 /* Fichiers statiques réservés à l'équipe : schémas des pages internes (script et feuille de style), photos et vignettes
    des rubriques internes, et fichiers de travail que seul le serveur lit. */
