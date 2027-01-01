@@ -448,11 +448,11 @@ function directive(name, args, labels) {
     const h = labels.parts;
     // Un seul prix, sans nom de version : une ligne, pas un tableau qui répète le titre de la section.
     if (item.variants.length === 1 && !item.variants[0].name) {
-      const state = item.variants[0].available ? 'available' : item.availability === 'retired' ? 'retired' : 'soldout';
+      const state = item.availability === 'retired' ? 'retired' : item.variants[0].state;
       return `<p class="pprice"><b>${catalogue.money(labels.lang, item.variants[0].price, cat.meta.currency)}</b><span class="stock stock-${state}">${esc(h[`a_${state}`])}</span>${sheet ? sheetLink(labels, id) : ''}</p>`;
     }
     const rows = item.variants.map(
-      (v) => `<tr><td>${esc(!v.name || v.name === 'Default Title' ? item.name : typo(labels.lang, v.label))}</td><td class="num">${catalogue.money(labels.lang, v.price, cat.meta.currency)}</td><td><span class="stock stock-${v.available ? 'available' : item.availability === 'retired' ? 'retired' : 'soldout'}">${esc(v.available ? h.a_available : item.availability === 'retired' ? h.a_retired : h.a_soldout)}</span></td></tr>`
+      (v) => `<tr><td>${esc(!v.name || v.name === 'Default Title' ? item.name : typo(labels.lang, v.label))}</td><td class="num">${catalogue.money(labels.lang, v.price, cat.meta.currency)}</td><td><span class="stock stock-${item.availability === 'retired' ? 'retired' : v.state}">${esc(h[`a_${item.availability === 'retired' ? 'retired' : v.state}`])}</span></td></tr>`
     );
     return `<div class="table-wrap"><table class="ptable pprices"><thead><tr><th scope="col">${esc(h.variant)}</th><th scope="col" class="num">${esc(h.price)}</th><th scope="col">${esc(h.avail)}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${sheet ? `<p class="pgo-line">${sheetLink(labels, id)}</p>` : ''}`;
   }

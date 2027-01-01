@@ -1,11 +1,12 @@
 'use strict';
 
 /* Catalogue des pièces : tout vient de data/catalogue.json.
-   Un prix, un nom ou une image se corrige là, nulle part ailleurs. */
+   Un prix, un nom ou une image se corrige là, nulle part ailleurs. Le stock, lui, vient de la boutique (stock.js). */
 
 const fs = require('fs');
 const path = require('path');
 const { esc } = require('./view');
+const stock = require('./stock');
 
 const file = path.join(__dirname, '..', 'data', 'catalogue.json');
 const setsDir = path.join(__dirname, '..', 'data', 'sets');
@@ -31,7 +32,7 @@ function availability(item) {
   if (item.kind === 'kit' || item.kind === 'collector') return 'retired';
   if (item.kind === 'kitpart') return 'kitonly';
   const v = item.variants || [];
-  if (!v.length) return 'unknown';
+  if (!v.length || v.some((x) => x.available === null)) return 'unknown';
   if (v.every((x) => x.available)) return 'available';
   if (v.some((x) => x.available)) return 'partial';
   return 'soldout';
@@ -85,6 +86,8 @@ function load() {
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   const byId = new Map();
   for (const item of data.items) {
+    for (const v of item.variants || []) v.available = stock.of(item.handle, v.name);
+    for (const v of item.variants || []) v.state = v.available === null ? 'unknown' : v.available ? 'available' : 'soldout';
     item.availability = availability(item);
     item.group = item.kind === 'kit' ? 'kit' : item.kind === 'train' || item.kind === 'collector' ? 'train' : item.kind === 'expansion' ? 'expansion' : 'part';
     const prices = (item.variants || []).map((v) => v.price);

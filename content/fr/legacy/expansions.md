@@ -7,7 +7,7 @@ photo: liftwalk
 updated: 2026-12-31
 ---
 
-Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros. Le stock varie et plusieurs extensions sont épuisées. Chaque section ci-dessous renvoie à la fiche de son produit. Les wagons supplémentaires sont sur la page du [train](/legacy/train), vendu avec un, trois, quatre ou cinq wagons. Sur les trois grandes extensions, « Voir en 3D » vous laisse tourner autour pendant que le train passe, et le bouton au marteau monte l'extension pièce par pièce.
+Chaque extension utilise les mêmes pièces V-Track que les kits. Les prix sont en euros. Le stock affiché vient de la boutique. Chaque section ci-dessous renvoie à la fiche de son produit. Les wagons supplémentaires sont sur la page du [train](/legacy/train), vendu avec un, trois, quatre ou cinq wagons. Sur les trois grandes extensions, « Voir en 3D » vous laisse tourner autour pendant que le train passe, et le bouton au marteau monte l'extension pièce par pièce.
 
 ## Laquelle en premier ?
 

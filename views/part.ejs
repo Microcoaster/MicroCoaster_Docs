@@ -101,7 +101,7 @@
             <thead><tr><th scope="col"><%= t('parts.variant') %></th><th scope="col" class="num"><%= t('parts.price') %></th><% if (!retired) { %><th scope="col"><%= t('parts.stock') %></th><% } %></tr></thead>
             <tbody>
               <% item.variants.forEach((v) => { %>
-                <tr><td><%= v.label ? tr(v.label) : item.name %></td><td class="num"><% if (v.was) { %><s><%= money(v.was) %></s> <% } %><%= money(v.price) %></td><% if (!retired) { %><td><span class="stock stock-<%= v.available ? 'available' : 'soldout' %>"><%= t('parts.a_' + (v.available ? 'available' : 'soldout')) %></span></td><% } %></tr>
+                <tr><td><%= v.label ? tr(v.label) : item.name %></td><td class="num"><% if (v.was) { %><s><%= money(v.was) %></s> <% } %><%= money(v.price) %></td><% if (!retired) { %><td><span class="stock stock-<%= v.state %>"><%= t('parts.a_' + v.state) %></span></td><% } %></tr>
               <% }) %>
             </tbody>
           </table></div>

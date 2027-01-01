@@ -71,7 +71,7 @@
       <label><span><%= t('parts.avail') %></span>
         <select name="avail">
           <option value=""><%= t('parts.any') %></option>
-          <% ['available', 'soldout', 'retired', 'kitonly'].forEach((a) => { %><option value="<%= a %>"<%= filters.avail === a ? ' selected' : '' %>><%= t('parts.a_' + a) %></option><% }) %>
+          <% ['available', 'soldout', 'retired', 'kitonly'].filter((a) => filters.avail === a || cat.items.some((i) => (i.availability === 'partial' ? 'available' : i.availability) === a)).forEach((a) => { %><option value="<%= a %>"<%= filters.avail === a ? ' selected' : '' %>><%= t('parts.a_' + a) %></option><% }) %>
         </select>
       </label>
       </div>

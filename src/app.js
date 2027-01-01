@@ -9,6 +9,7 @@ const compression = require('compression');
 const content = require('./content');
 const view = require('./view');
 const catalogue = require('./catalogue');
+const stock = require('./stock');
 const team = require('./team');
 const { typo, deep } = require('./typo');
 
@@ -120,12 +121,14 @@ function create() {
   if (production && !process.env.PUBLIC_URL) console.warn("PUBLIC_URL manque : l'adresse du site est déduite de l'en-tête Host de chaque requête.");
   if (production && team.enabled() && !process.env.TEAM_SECRET) console.warn('TEAM_SECRET manque : la clé du cookie d\'équipe est dérivée du mot de passe.');
 
-  // Hors production, le contenu est relu au plus toutes les deux secondes : on écrit, on recharge.
+  // Hors production, le contenu est relu au plus toutes les deux secondes : on écrit, on recharge. Partout, il l'est quand le stock de la boutique change.
   const reread = (load) => {
     let value = load();
     let read = Date.now();
+    let shop = stock.version();
     return () => {
-      if (!production && Date.now() - read > 2000) {
+      if (shop !== stock.version() || (!production && Date.now() - read > 2000)) {
+        shop = stock.version();
         value = load();
         read = Date.now();
       }
