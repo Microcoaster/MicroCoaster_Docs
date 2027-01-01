@@ -16,6 +16,8 @@ Every element goes into a layout the same way. Its measurements, and the height 
 
 ## Fitting the element
 
+::assembly join-figure | The layout opens, the camelback comes down with its base and its supports, and the layout closes again. A glued rod joins the spine, then come the crossties, the rails and the train
+
 1. Link its first and last platform to those of the layout: see [The platform connection](/legacy/basics#the-platform-connection).
 2. Bring the track to the height of the entry, on a gentle slope.
 3. Carry the spine on end to end, then add the missing crossties.

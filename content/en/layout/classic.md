@@ -45,19 +45,36 @@ Order the parts from the [catalogue](/parts).
 
 All the steps, up to a running train, are in [From the box to the first lap](/layout/circuits#from-the-box-to-the-first-lap). Here is what is specific to this layout.
 
-- **Keep from the manual.** All of [chapter 2](/legacy/manual#2-lift-assembly), except two details. The Platform-E (step 2.3) is not used here. And at the foot of the tall trestle, leave out both the Support-A planted in the platform (step 2.4) and its Track-B (step 2.6).
-- **Skip.** Chapters 3 to 7. The track leaves that of the manual at the bottom of the drop: the base, the supports and the heads below replace them.
-- **The cut.** Allow 3.60 m of spine and two rails of 4.05 m, margin included. That is about 30 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
-- **The brake.** This layout has none. After the last element, no straight is long enough for the segment: see [The brake](/layout/circuits#the-brake).
+::assembly assemble-classic | The whole build: the base, the supports in the order of their numbers, the spine, the crossties, the rails
 
-::figure classic
+### 1. What comes from the manual
+
+- **Keep from the manual.** All of [chapter 2](/legacy/manual#2-lift-assembly), except two details. The Platform-E (step 2.3) is not used here. And at the foot of the tall trestle, leave out both the Support-A planted in the platform (step 2.4) and its Track-B (step 2.6).
+- **Skip.** Chapters 3 to 7. The track leaves that of the manual at the bottom of the drop: the base and the supports of steps 2 and 3 replace them.
+
+::scene classic 2 sans | The lift and its supports, as the manual builds them, before you start the base
+
+### 2. The base
+
+::build classic base
 
 Another run of platforms works too, as long as there is a hole or a foot under each support.
+
+### 3. The supports
+
+::build classic supports
+
+### 4. The track
+
+Lay the spine on the heads in the order of the numbers, from support 1 to the lift unit. Then come the crossties, and the rails.
+
+- **The cut.** Allow 3.60 m of spine and two rails of 4.05 m, margin included. That is about 30 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
+- **The brake.** This layout has none. After the last element, no straight is long enough for the segment: see [The brake](/layout/circuits#the-brake).
 
 ## Before you start
 
 - **Base.** The platforms make a single loop: it starts from the lift line and comes back behind the lift unit.
-- **Supports.** The track rests on 25 heads, against 20 in the Legacy Kit: 23 in the table, plus 2 on the tall trestle of the lift.
+- **Supports.** The track rests on 25 heads, against 20 in the Legacy Kit: 23 in step 3, plus 2 on the tall trestle of the lift.
 - **Testing.** Run the train after each element, before shaping the next one.
 
 To swap an element, pick another one in [Elements](/layout/elements). Show your version in the [Layouts forum](forum:f/circuits).

@@ -7,6 +7,8 @@
 
    node data/assemblies/render.mjs --scene <id> [<id>…]   la vue 3D de la page (data/scenes/<id>.json)
 
+   node data/assemblies/render.mjs --plates <id> [<id>…]   les images du montage d'un circuit (assets/img/manual/<id>3d), depuis sa vue 3D
+
    Le rendu se fait dans Chrome sans fenêtre (render.html, render-scene.js), piloté par son port de débogage ; l'encodage,
    par Pillow (data/assemblies/encode.py). Rien n'est installé : il faut Chrome et Python avec Pillow sur la machine. */
 
@@ -81,6 +83,17 @@ try {
     fs.writeFileSync(file, `{\n${Object.keys(all).sort().map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(all[id])}`).join(',\n')}\n}\n`);
   } else if (args[0] === '--scene') {
     for (const id of args.slice(1)) { const json = await evaluate(`window.dump(${JSON.stringify(id)})`); if (!json) throw new Error(`${id} : pas de vue 3D`); fs.writeFileSync(path.join(root, 'data', 'scenes', `${id}.json`), json); console.log(id, `${Math.round(json.length / 1024)} Ko`); }
+  } else if (args[0] === '--plates') { // les vues que dessine assets/js/scene.js, deux fois trop grandes puis réduites
+    for (const id of args.slice(1)) {
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `plates-${id}-`)), list = JSON.parse(fs.readFileSync(path.join(root, 'data', 'scenes', `${id}.json`), 'utf8')).plates.map((p) => p.n);
+      for (const n of list) {
+        const url = await evaluate(`import('/js/scene.js').then(async ({ view }) => { const c = document.createElement('canvas'), v = await view(c, { url: '/scenes/${id}.json', plate: ${n}, width: 3360, height: 2100, pixelRatio: 1 }); v.render(); const out = c.toDataURL('image/png'); v.dispose(); return out; })`);
+        fs.writeFileSync(path.join(tmp, `${String(n).padStart(2, '0')}.png`), Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
+      }
+      const r = spawnSync('python', ['-I', '-X', 'utf8', path.join(here, 'plates.py'), tmp, path.join(root, 'assets', 'img', 'manual'), `${id}3d`], { stdio: 'inherit' });
+      if (r.status) throw new Error(`images de ${id} : ${r.status}`);
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   } else {
     const ids = args.length ? args : ready;
     const outDir = path.join(root, 'assets', 'img', 'assembly');

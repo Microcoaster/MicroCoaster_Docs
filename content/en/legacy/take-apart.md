@@ -10,6 +10,8 @@ Every part of a kit can be used again. Take them off in the reverse order of the
 
 ## The order
 
+::assembly take-apart | The train, the rails, the crossties, the spine, the supports, then the base: everything comes off in reverse order, and the lift stays assembled
+
 1. **The train and the cell.** Take the train off where you [put it on the track](/legacy/first-run#putting-the-train-on-the-track). Switch the lift unit off and take its cell out.
 2. **The rails.** Start where they are cut. Free them one crosstie at a time while you hold the crosstie: a rail pulled off in one go creases, and a crease slows the train.
 3. **The crossties, then the spine.** Unclip the crossties, take the spine clips off, then lift the spine.

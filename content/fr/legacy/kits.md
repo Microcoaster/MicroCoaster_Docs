@@ -61,7 +61,7 @@ Fiche : [Legacy Kit](part:kit-legacy-kit).
 
 Les 3,5 m de voie du tableau ne comptent pas celle du lift : voir [Combien de voie](/layout/design#combien-de-voie).
 
-La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas dans la boîte standard, bien que les photos ci-dessus la montrent. C'est une extension vendue à part, voir [Extensions](/legacy/expansions#passerelle-du-lift). Les premières précommandes, au printemps 2025, venaient avec un bonus gratuit à choisir entre la passerelle du lift, la Length Expansion et la Height Expansion.
+La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas dans la boîte standard, bien que les photos ci-dessus la montrent. C'est une extension vendue à part, voir [Passerelle du lift](/legacy/expansions#passerelle-du-lift). Les premières précommandes, au printemps 2025, venaient avec un bonus gratuit à choisir entre la passerelle du lift, la Length Expansion et la Height Expansion.
 
 ::video legacy-unboxing
 
@@ -83,7 +83,7 @@ Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de tr
 
 ## D'autres circuits avec votre kit
 
-Chaque kit suit un circuit officiel. Huit autres se montent autour du même lift. L'un d'eux, [Sous le lift](/layout/under-lift), ne demande que les pièces du Legacy Kit. Pour les autres, voir [Les circuits à construire](/layout/circuits#d-autres-circuits-a-essayer).
+Chaque kit suit un circuit officiel. Huit autres se montent autour du même lift. L'un d'eux, [Sous le lift](/layout/under-lift), ne demande que les pièces du Legacy Kit. Pour les autres, voir [D'autres circuits à essayer](/layout/circuits#d-autres-circuits-a-essayer).
 
 ## Ce qui n'est pas dans la boîte
 

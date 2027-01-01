@@ -44,18 +44,35 @@ Order the parts from the [catalogue](/parts).
 
 All the steps, up to a running train, are in [From the box to the first lap](/layout/circuits#from-the-box-to-the-first-lap). Here is what is specific to this layout.
 
-- **Keep from the manual.** Steps 2.1 to 2.3 of [chapter 2](/legacy/starter-manual#2-lift-assembly): the lift unit, the first trestle and the lift.
-- **Skip.** From step 2.4 to the end of chapter 3. The track leaves that of the manual right after the lift. Supports 1 and 2 of the table, two A-frames, replace the second trestle.
-- **The cut.** Allow 2.55 m of spine and two rails of 2.95 m, margin included. That is about 85 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
+::assembly assemble-snail | The whole build: the base, the supports in the order of their numbers, the spine, the crossties, the rails
 
-::figure snail
+### 1. What comes from the manual
+
+- **Keep from the manual.** Steps 2.1 to 2.3 of [chapter 2](/legacy/starter-manual#2-lift-assembly): the lift unit, the first trestle and the lift.
+- **Skip.** From step 2.4 to the end of chapter 3. The track leaves that of the manual right after the lift. Supports 1 and 2, two A-frames, replace the second trestle.
+
+::scene snail 2 sans | The lift and its supports, as the manual builds them, before you start the base
+
+### 2. The base
+
+::build snail base
 
 Another run of platforms works too, as long as there is a hole or a foot under each support.
+
+### 3. The supports
+
+::build snail supports
+
+### 4. The track
+
+Lay the spine on the heads in the order of the numbers, from support 1 to the lift unit. Then come the crossties, and the rails.
+
+- **The cut.** Allow 2.55 m of spine and two rails of 2.95 m, margin included. That is about 85 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
 
 ## Before you start
 
 - **Base.** One large loop, and a short line inside it for the heart of the spiral, clipped on with a Platform-E and a Platform-D.
-- **Supports.** The track rests on 18 heads, against 10 in the Starter Kit. They are all in the table.
+- **Supports.** The track rests on 18 heads, against 10 in the Starter Kit. They are all built in step 3.
 - **The pass.** Slide the train through by hand before the first lap. It must not touch the track above or its supports.
 - **Testing.** Test the spiral before shaping the roll. If the train comes out too slowly, lower its entry.
 

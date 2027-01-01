@@ -112,7 +112,7 @@ La voie se pose sur la structure dans cet ordre : la spine, les traverses, les r
 
 ## Les figures et les notions du guide
 
-Les noms de figures restent en anglais. Les manuels montent les figures, et la page [La physique d'un coaster](/layout/physics#les-elements) explique comment chacune fonctionne.
+Les noms de figures restent en anglais. Les manuels montent les figures, et la page [La physique d'un coaster](/layout/physics) explique comment chacune fonctionne.
 
 | Terme | Définition | Page de référence |
 |---|---|---|

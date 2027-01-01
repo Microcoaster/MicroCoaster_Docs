@@ -21,7 +21,7 @@ Le guide de physique, lui, vaut pour tous les kits : voir [La physique d'un coas
 
 Les pièces de chaque kit sont comptées dans l'index de la page de son manuel : l'[index des pièces](/legacy/manual#16-index-des-pieces) du Legacy Kit, l'[index des pièces](/legacy/starter-manual#9-index-des-pieces) du Starter Kit et l'[index des pièces](/legacy/lite-manual#9-index-des-pieces) du Starter Kit Lite.
 
-Le Legacy Plus Kit est le Legacy Kit avec deux extensions dans la boîte : voir [Les kits Legacy Series](/legacy/kits#legacy-plus-kit). Pour la Founders Edition et le Zephyr, voir [Quelle génération ai-je ?](/start/generations).
+Le Legacy Plus Kit est le Legacy Kit avec deux extensions dans la boîte : voir [Legacy Plus Kit](/legacy/kits#legacy-plus-kit). Pour la Founders Edition et le Zephyr, voir [Quelle génération ai-je ?](/start/generations).
 
 ## Lire une page de manuel
 

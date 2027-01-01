@@ -10,6 +10,8 @@ Toutes les pièces d'un kit resservent. Il suffit de les sortir dans l'ordre inv
 
 ## L'ordre
 
+::assembly take-apart | Le train, les rails, les traverses, la spine, les supports puis la base : tout repart dans l'ordre inverse, et le lift reste assemblé
+
 1. **Le train et l'accu.** Retirez le train au même endroit que pour [le mettre sur la voie](/legacy/first-run#mettre-le-train-sur-la-voie). Éteignez le bloc du lift et sortez son accu.
 2. **Les rails.** Partez de l'endroit où ils sont coupés. Sortez-les d'une traverse à la fois, en tenant la traverse : un rail tiré d'un coup se plie, et une pliure freine le train.
 3. **Les traverses, puis la spine.** Déclipsez les traverses, retirez les clips de spine, puis soulevez la spine.

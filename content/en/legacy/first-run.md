@@ -34,4 +34,4 @@ On the Legacy Kit, watch this first run from the side of the brake run and set i
 
 **Room temperature.** A layout can run slower when the room gets much warmer or colder. Keep a margin of speed in your design.
 
-Each symptom has its fix in [Troubleshooting](/help/troubleshooting#the-train-does-not-finish-the-lap).
+Each symptom has its fix in [Troubleshooting](/help/troubleshooting).

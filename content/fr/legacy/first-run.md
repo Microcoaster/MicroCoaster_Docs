@@ -34,4 +34,4 @@ Sur le Legacy Kit, regardez ce premier tour depuis le côté de la zone de frein
 
 **La température de la pièce.** Un circuit peut rouler plus lentement quand la pièce devient beaucoup plus chaude ou plus froide. Gardez une marge de vitesse dans votre conception.
 
-Chaque symptôme a sa solution dans [Dépannage](/help/troubleshooting#le-train-ne-finit-pas-le-tour).
+Chaque symptôme a sa solution dans [Dépannage](/help/troubleshooting).

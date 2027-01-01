@@ -44,18 +44,35 @@ Les pièces se commandent dans le [catalogue](/parts).
 
 Toutes les étapes, jusqu'au train qui roule, sont dans [De la boîte au premier tour](/layout/circuits#de-la-boite-au-premier-tour). Voici ce qui est propre à ce circuit.
 
-- **À garder du manuel.** Les étapes 2.1 à 2.3 du [chapitre 2](/legacy/starter-manual#2-monter-le-lift) : le bloc, le premier chevalet et le lift.
-- **À sauter.** De l'étape 2.4 à la fin du chapitre 3. La voie quitte celle du manuel dès la sortie du lift. Les supports 1 et 2 du tableau, deux chevalets en A, remplacent le second chevalet.
-- **La coupe.** Comptez 2,55 m de spine et deux rails de 2,95 m, marge comprise. C'est environ 85 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
+::assembly assemble-snail | Le montage en entier : la base, les supports dans l'ordre de leurs numéros, la spine, les traverses, les rails
 
-::figure snail
+### 1. Ce qui vient du manuel
+
+- **À garder du manuel.** Les étapes 2.1 à 2.3 du [chapitre 2](/legacy/starter-manual#2-monter-le-lift) : le bloc, le premier chevalet et le lift.
+- **À sauter.** De l'étape 2.4 à la fin du chapitre 3. La voie quitte celle du manuel dès la sortie du lift. Les supports 1 et 2, deux chevalets en A, remplacent le second chevalet.
+
+::scene snail 2 sans | Le lift et ses supports, tels que le manuel les monte, avant de commencer la base
+
+### 2. La base
+
+::build snail base
 
 Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+
+### 3. Les supports
+
+::build snail supports
+
+### 4. La voie
+
+Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au bloc du lift. Viennent ensuite les traverses, puis les rails.
+
+- **La coupe.** Comptez 2,55 m de spine et deux rails de 2,95 m, marge comprise. C'est environ 85 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
 
 ## Avant de vous lancer
 
 - **La base.** Une grande boucle, et une petite ligne à l'intérieur pour le cœur de la spirale, accrochée par une Platform-E et une Platform-D.
-- **Les supports.** La voie repose sur 18 têtes, contre 10 dans le Starter Kit. Elles sont toutes dans le tableau.
+- **Les supports.** La voie repose sur 18 têtes, contre 10 dans le Starter Kit. Elles sont toutes montées à l'étape 3.
 - **Le passage.** Faites-y glisser le train à la main avant le premier tour. Il ne doit toucher ni la voie du dessus, ni ses supports.
 - **Les essais.** Testez la spirale avant de former la vrille. Si le train en sort trop lentement, baissez son entrée.
 

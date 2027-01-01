@@ -45,19 +45,36 @@ Les pièces se commandent dans le [catalogue](/parts).
 
 Toutes les étapes, jusqu'au train qui roule, sont dans [De la boîte au premier tour](/layout/circuits#de-la-boite-au-premier-tour). Voici ce qui est propre à ce circuit.
 
-- **À garder du manuel.** Tout [le chapitre 2](/legacy/manual#2-monter-le-lift), sauf deux détails. La Platform-E (étape 2.3) ne sert pas ici. Et au pied du grand chevalet, ne montez ni le Support-A planté dans la plateforme (étape 2.4) ni son Track-B (étape 2.6).
-- **À sauter.** Les chapitres 3 à 7. La voie quitte celle du manuel au bas de la descente : la base, les supports et les têtes ci-dessous les remplacent.
-- **La coupe.** Comptez 3,60 m de spine et deux rails de 4,05 m, marge comprise. C'est environ 30 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
-- **Le frein.** Ce tracé n'en a pas. Après la dernière figure, aucune ligne droite n'est assez longue pour le segment : voir [Le frein](/layout/circuits#le-frein).
+::assembly assemble-classic | Le montage en entier : la base, les supports dans l'ordre de leurs numéros, la spine, les traverses, les rails
 
-::figure classic
+### 1. Ce qui vient du manuel
+
+- **À garder du manuel.** Tout [le chapitre 2](/legacy/manual#2-monter-le-lift), sauf deux détails. La Platform-E (étape 2.3) ne sert pas ici. Et au pied du grand chevalet, ne montez ni le Support-A planté dans la plateforme (étape 2.4) ni son Track-B (étape 2.6).
+- **À sauter.** Les chapitres 3 à 7. La voie quitte celle du manuel au bas de la descente : la base et les supports des étapes 2 et 3 les remplacent.
+
+::scene classic 2 sans | Le lift et ses supports, tels que le manuel les monte, avant de commencer la base
+
+### 2. La base
+
+::build classic base
 
 Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+
+### 3. Les supports
+
+::build classic supports
+
+### 4. La voie
+
+Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au bloc du lift. Viennent ensuite les traverses, puis les rails.
+
+- **La coupe.** Comptez 3,60 m de spine et deux rails de 4,05 m, marge comprise. C'est environ 30 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
+- **Le frein.** Ce tracé n'en a pas. Après la dernière figure, aucune ligne droite n'est assez longue pour le segment : voir [Le frein](/layout/circuits#le-frein).
 
 ## Avant de vous lancer
 
 - **La base.** Les plateformes forment une seule boucle : elle part de la ligne du lift et revient derrière son bloc.
-- **Les supports.** La voie repose sur 25 têtes, contre 20 dans le Legacy Kit : 23 dans le tableau, plus 2 sur le grand chevalet du lift.
+- **Les supports.** La voie repose sur 25 têtes, contre 20 dans le Legacy Kit : 23 à l'étape 3, plus 2 sur le grand chevalet du lift.
 - **Les essais.** Testez le train après chaque figure, avant de former la suivante.
 
 Pour remplacer une figure, choisissez-en une autre dans [Les figures](/layout/elements). Montrez votre version dans le [forum Circuits](forum:f/circuits).

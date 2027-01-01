@@ -315,7 +315,7 @@ Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bout
 
 ::scene legacy 37 sans | Les deux rails posés sur tout le circuit
 
-Coupez au milieu du Track-Bridge les deux rails, le gauche et le droit, avec une lame, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour [mettre le train sur la voie](/legacy/first-run). D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#les-rails).
+Coupez au milieu du Track-Bridge les deux rails, le gauche et le droit, avec une lame, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour [mettre le train sur la voie](/legacy/first-run). D'autres gestes utiles sont dans [Les rails](/legacy/track#les-rails).
 
 ::assembly cut-rail | Les deux rails se coupent au milieu du Track-Bridge, puis leurs bouts se clipsent dessus
 
@@ -329,7 +329,7 @@ L'ordre des maillons et la pose, étape par étape, sont sur la page [Monter et 
 
 ## 14. Installer la passerelle du lift
 
-Cette passerelle est une extension vendue à part, la [Catwalk for Lift-Hill](part:legacy-lift-catwalk), décrite dans [Extensions](/legacy/expansions#passerelle-du-lift). Sans elle, le circuit est complet : passez au chapitre 15.
+Cette passerelle est une extension vendue à part, la [Catwalk for Lift-Hill](part:legacy-lift-catwalk), décrite dans [Passerelle du lift](/legacy/expansions#passerelle-du-lift). Sans elle, le circuit est complet : passez au chapitre 15.
 
 ### 14.1 Les garde-corps
 

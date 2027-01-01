@@ -209,7 +209,7 @@ Continuez jusqu'au bloc du lift, avec les cinq derniers clips.
 
 ::scene starter 24 sans | La spine sur la seconde boucle, avec cinq clips
 
-Elle finit dans la bague du bloc du lift. D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#la-spine).
+Elle finit dans la bague du bloc du lift. D'autres gestes utiles sont dans [La spine](/legacy/track#la-spine).
 
 ::scene starter 25 sans | La spine engagée dans la bague du bloc du lift
 
@@ -241,7 +241,7 @@ Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bout
 
 ::scene starter 28 sans | Les deux rails posés sur tout le circuit
 
-De retour au milieu du Track-Bridge, coupez les deux rails avec une lame : le geste est animé dans [le manuel du Legacy Kit](/legacy/manual#12-installer-les-rails). D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#les-rails).
+De retour au milieu du Track-Bridge, coupez les deux rails avec une lame : le geste est animé dans [le manuel du Legacy Kit](/legacy/manual#12-installer-les-rails). D'autres gestes utiles sont dans [Les rails](/legacy/track#les-rails).
 
 ::scene starter 29 sans | Les rails sur le Track-Bridge, de près
 

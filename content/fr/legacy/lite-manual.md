@@ -137,7 +137,7 @@ La spine est le tube noir du milieu de la voie. Elle part du haut du lift, passe
 
 ::scene lite 16 sans | La spine sur les sept têtes, un clip au-dessus de chacune
 
-Tournez chaque tête dans l'axe de la spine, puis serrez les boulons. D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#la-spine).
+Tournez chaque tête dans l'axe de la spine, puis serrez les boulons. D'autres gestes utiles sont dans [La spine](/legacy/track#la-spine).
 
 ::scene lite 17 sans | Un clip de spine en place sur sa tête
 
@@ -165,13 +165,13 @@ Partez de l'entrée du bloc et revenez-y. Pressez chaque rail dans les bouts des
 
 ::scene lite 20 sans | Les deux rails posés sur tout le circuit
 
-De retour à l'entrée du bloc, coupez chaque rail à la longueur. D'autres gestes utiles sont dans [Poser et former la voie](/legacy/track#les-rails).
+De retour à l'entrée du bloc, coupez chaque rail à la longueur. D'autres gestes utiles sont dans [Les rails](/legacy/track#les-rails).
 
 ::scene lite 21 sans | Les rails à l'entrée du bloc du lift, de près
 
 ## 7. Monter et poser la chaîne
 
-L'ordre des maillons est sur la page [Monter et poser la chaîne](/legacy/chain#l-ordre-des-maillons), et la pose à la manivelle dans [Sur le Starter Kit Lite, une manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle). La boîte contient des maillons de rechange : voyez [Combien de maillons](/legacy/chain#combien-de-maillons).
+Le montage de la chaîne est dans [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons), et la pose à la manivelle dans [Sur le Starter Kit Lite, une manivelle](/legacy/chain#sur-le-starter-kit-lite-une-manivelle). La boîte contient des maillons de rechange : voyez [Combien de maillons](/legacy/chain#combien-de-maillons).
 
 ::kitstep lite 7
 

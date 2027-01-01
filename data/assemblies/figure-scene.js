@@ -98,11 +98,11 @@ export function figure(kit, name, make) {
   // sort donc par le bord. Dans la vue 3D, où l'on peut reculer, les bouts se fondent dans le décor (MIST, puis HIDE invisible).
   const MIST = 200, HIDE = 160, seats2 = seats.slice(), spots2 = [], roots = new Map();
   camera.updateMatrixWorld(true);
-  const away = (dir) => {
-    for (let d = 20; d < 1500; d += 10) { const q = read((dir < 0 ? 0 : L) + dir * d), v = [q.P, q.P.clone().addScaledVector(q.n, 26), elbow(q)].map((p) => p.clone().project(camera)); if (v.every((p) => Math.max(Math.abs(p.x), Math.abs(p.y)) > 1.03)) return d; }
+  const edge = (make && make.edge) || 1.03, away = (dir) => {
+    for (let d = 20; d < 1500; d += 10) { const q = read((dir < 0 ? 0 : L) + dir * d), v = [q.P, q.P.clone().addScaledVector(q.n, 26), elbow(q)].map((p) => p.clone().project(camera)); if (v.every((p) => Math.max(Math.abs(p.x), Math.abs(p.y)) > edge)) return d; }
     return 1500;
   };
-  const out = [away(-1), away(1)], from = -out[0] - MIST - HIDE, to = L + out[1] + MIST + HIDE;
+  const out = [away(-1), away(1)], from = -out[0] - MIST - HIDE, to = L + out[1] + MIST + HIDE + ((make && make.more) || 0);
   for (const [edge, dir, far2] of [[0, -1, from], [L, 1, to]]) {
     const foot = elbow(read(edge + dir * 40)), goal = elbow(read(far2)), tips = ends.flatMap((g) => [g.joints[0], g.joints[g.joints.length - 1]]), tip = tips.reduce((p, q) => (q.distanceTo(foot) < p.distanceTo(foot) ? q : p));
     if (!roots.has(tip) || roots.get(tip).goal.distanceTo(tip) < goal.distanceTo(tip)) roots.set(tip, { goal, u: goal.clone().sub(foot).normalize(), first: ends.some((g) => g.joints[0] === tip) });
@@ -115,7 +115,7 @@ export function figure(kit, name, make) {
   }
   const wide = (k) => Array.from({ length: Math.floor((to - from) / k) + 1 }, (_, i) => { const s = from + i * k, q = read(s); q.s = s; return q; }), long = wide(4), COUNT = Math.round((to - from) / 9.4);
   const added = stand(tools, { fit: true, read, thin: wide(8), spots: spots2, base, legs: posts, grounds: seats2, arms });
-  const made = make && make({ tools, paint, read, from, to, L, own, marks });
+  const made = make && make({ tools: { ...tools, scene }, paint, read, from, to, L, own, marks, tips: [main.joints[0], main.joints[main.joints.length - 1]] });
   if (!made) tools.track(long, { count: COUNT, at: (u) => read(from + u * (to - from)), spine: paint.fresh });
 
   // Le train : v² = 2·g·(départ − hauteur).
@@ -130,8 +130,8 @@ export function figure(kit, name, make) {
     look(c.clone().addScaledVector(eye, far), c);
   };
   if (made) {
-    const { start: go } = made;
-    return { scene, camera, pose: (time) => { made.pose(time); pose(clamp((time - go) / total) * total * 0.9999); }, total: go + total, done: go + still, blur: 6, fps: 18 };
+    const { start: go, shot } = made;
+    return { scene, camera, pose: (time) => { made.pose(time); pose(clamp((time - go) / total) * total * 0.9999); if (shot) train.show(time >= go), shot(time, { look, c, eye, far }); }, total: go + total, done: go + still, blur: 6, fps: 18 };
   }
   const views = () => {
     const walk = march(-out[0] - MIST - 25, L + out[1] + MIST + TAIL), STEP = 10;

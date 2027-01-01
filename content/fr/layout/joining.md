@@ -16,6 +16,8 @@ Chaque figure se pose de la même façon dans un circuit. Ses mesures, et la hau
 
 ## Poser la figure
 
+::assembly join-figure | Le circuit s'ouvre, le camelback descend avec sa base et ses supports, puis le circuit se referme. Une tige collée raccorde la spine, et viennent les traverses, les rails et le train
+
 1. Liez sa première et sa dernière plateforme à celles du circuit : voir [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes).
 2. Amenez la voie à la hauteur de l'entrée, en pente douce.
 3. Prolongez la spine bout à bout, puis ajoutez les traverses qui manquent.

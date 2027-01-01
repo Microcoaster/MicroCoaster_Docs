@@ -61,7 +61,7 @@ Page: [Legacy Kit](part:kit-legacy-kit).
 
 The 3.5 m of track in the table do not count that of the lift: see [How much track](/layout/design#how-much-track).
 
-The brake run catwalk is in the box. The catwalk of the lift hill is not in the standard box, although the photos above show it. It is an expansion sold separately, see [Expansions](/legacy/expansions#catwalk-for-the-lift-hill). The first pre-orders, in spring 2025, came with a free bonus to choose among the lift catwalk, the Length Expansion and the Height Expansion.
+The brake run catwalk is in the box. The catwalk of the lift hill is not in the standard box, although the photos above show it. It is an expansion sold separately, see [Catwalk for the lift hill](/legacy/expansions#catwalk-for-the-lift-hill). The first pre-orders, in spring 2025, came with a free bonus to choose among the lift catwalk, the Length Expansion and the Height Expansion.
 
 ::video legacy-unboxing
 
@@ -83,7 +83,7 @@ The Starter Kit, the Legacy Kit and the Legacy Plus Kit came with a three-coach 
 
 ## Other layouts with your kit
 
-Each kit follows an official layout. Eight more can be built around the same lift. One of them, [Under the lift](/layout/under-lift), needs nothing but the parts of the Legacy Kit. For the others, see [Layouts to build](/layout/circuits#more-layouts-to-try).
+Each kit follows an official layout. Eight more can be built around the same lift. One of them, [Under the lift](/layout/under-lift), needs nothing but the parts of the Legacy Kit. For the others, see [More layouts to try](/layout/circuits#more-layouts-to-try).
 
 ## What is not in the box
 

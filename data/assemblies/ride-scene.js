@@ -68,7 +68,7 @@ export function drive(kit, scene, tools, data, lead = 0, fps = 20) {
     for (const [n, z] of wheels) n.rotation.z = z + (t / total) * 2 * Math.PI * Math.round((n.userData.turn * turns) / 7); // des tours entiers : la boucle se referme
     return s;
   };
-  return { line, run, turns, total, set };
+  return { line, run, turns, total, set, train };
 }
 
 /** Ce que stage() ne pose pas : les rails, la spine, et le bloc motorisé dans ses détails. */

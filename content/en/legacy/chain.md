@@ -102,4 +102,4 @@ Here is the whole operation, in order:
 
 Open a link with a very small flat screwdriver. If you are only changing layout, there is no need to reopen the chain: keep the lift assembled, see [Keeping the lift](/legacy/take-apart#keeping-the-lift).
 
-A chain that jams or does not grab the train is dealt with on the [Lift V1](/drive/lift-hill#common-problems) page. Once the chain is closed, the layout is waiting for its train: see [The Legacy train](/legacy/train).
+The chain jams or does not grab the train? See [Common problems of the Lift V1](/drive/lift-hill#common-problems). Once the chain is closed, the layout is waiting for its train: see [The Legacy train](/legacy/train).

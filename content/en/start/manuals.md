@@ -21,7 +21,7 @@ The physics guide applies to every kit: see [Coaster physics](/layout/physics). 
 
 The parts of each kit are counted in the index of its manual page: the [parts index](/legacy/manual#16-parts-index) of the Legacy Kit, the [components index](/legacy/starter-manual#9-components-index) of the Starter Kit and the [parts index](/legacy/lite-manual#9-parts-index) of the Starter Kit Lite.
 
-The Legacy Plus Kit is the Legacy Kit with two expansions in the box: see [Legacy Series kits](/legacy/kits#legacy-plus-kit). For the Founders Edition and the Zephyr, see [Which generation do I have?](/start/generations).
+The Legacy Plus Kit is the Legacy Kit with two expansions in the box: see [Legacy Plus Kit](/legacy/kits#legacy-plus-kit). For the Founders Edition and the Zephyr, see [Which generation do I have?](/start/generations).
 
 ## Reading a manual page
 

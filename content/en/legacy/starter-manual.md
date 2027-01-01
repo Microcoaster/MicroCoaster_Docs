@@ -209,7 +209,7 @@ Carry on to the lift unit, with the last five clips.
 
 ::scene starter 24 sans | The spine on the second loop, with five clips
 
-It ends in the collar of the lift unit. More useful moves are in [Laying and shaping the track](/legacy/track#the-spine).
+It ends in the collar of the lift unit. More useful moves are in [The spine](/legacy/track#the-spine).
 
 ::scene starter 25 sans | The spine pushed into the collar of the lift unit
 
@@ -241,7 +241,7 @@ Start at the middle of the Track-Bridge and come back to it. Press each rail int
 
 ::scene starter 28 sans | The two rails fitted on the whole layout
 
-Back at the middle of the Track-Bridge, cut both rails with a blade: the move is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation). More useful moves are in [Laying and shaping the track](/legacy/track#the-rails).
+Back at the middle of the Track-Bridge, cut both rails with a blade: the move is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation). More useful moves are in [The rails](/legacy/track#the-rails).
 
 ::scene starter 29 sans | The rails on the Track-Bridge, close up
 

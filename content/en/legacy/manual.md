@@ -315,7 +315,7 @@ Start at the middle of the Track-Bridge and come back to it. Press each rail int
 
 ::scene legacy 37 sans | The two rails fitted on the whole layout
 
-Cut both rails at the middle of the Track-Bridge, left and right, with a blade, then clip their ends onto the piece. The Track-Bridge is a large block: it gives a wide area to clip the rails on top, and the spine underneath. This is where the rails come off, to [put the train on the track](/legacy/first-run). More useful moves are in [Laying and shaping the track](/legacy/track#the-rails).
+Cut both rails at the middle of the Track-Bridge, left and right, with a blade, then clip their ends onto the piece. The Track-Bridge is a large block: it gives a wide area to clip the rails on top, and the spine underneath. This is where the rails come off, to [put the train on the track](/legacy/first-run). More useful moves are in [The rails](/legacy/track#the-rails).
 
 ::assembly cut-rail | Both rails are cut at the middle of the Track-Bridge, then their ends clip onto it
 
@@ -329,7 +329,7 @@ The order of the links and the fitting, step by step, are on the page [Assemblin
 
 ## 14. Lift hill catwalk installation
 
-This catwalk is an expansion sold separately, the [Catwalk for Lift-Hill](part:legacy-lift-catwalk), described in [Expansions](/legacy/expansions#catwalk-for-the-lift-hill). The layout is complete without it: go on to chapter 15.
+This catwalk is an expansion sold separately, the [Catwalk for Lift-Hill](part:legacy-lift-catwalk), described in [Catwalk for the lift hill](/legacy/expansions#catwalk-for-the-lift-hill). The layout is complete without it: go on to chapter 15.
 
 ### 14.1 The fences
 

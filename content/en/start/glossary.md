@@ -112,7 +112,7 @@ The track goes onto the structure in this order: the spine, the crossties, the r
 
 ## Elements and notions of the guide
 
-Element names stay in English. The manuals build the elements, and the page [Coaster physics](/layout/physics#elements) explains how each one works.
+Element names stay in English. The manuals build the elements, and the page [Coaster physics](/layout/physics) explains how each one works.
 
 | Term | Definition | Reference page |
 |---|---|---|

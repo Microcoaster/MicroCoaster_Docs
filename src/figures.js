@@ -280,4 +280,66 @@ function brief(id, lang) {
 }
 const tools = (lang) => (GUIDE[lang] || GUIDE.en).tools;
 
-module.exports = { load, parts, extra, sheet, guide, brief, tools };
+/* Le montage d'un circuit, vue par vue (directive ::build) : les vues et leurs pièces viennent de sa scène (data/scenes/<id>.json), écrite
+   par data/assemblies/steps.js. Les plateformes et les supports portent le même numéro sur les images et dans le texte. */
+const BUILD = {
+  fr: {
+    base: (n) => `Liez les ${n} plateformes dans l'ordre de leurs numéros, de 1 à ${n}, en partant du bout de la ligne du lift. La lettre est le modèle de la plateforme : 1 C, c'est une Platform-C.`,
+    loop: 'La dernière se referme sur le bloc du lift.',
+    lite: (n) => `Liez les ${n} plateformes dans l'ordre de leurs numéros, de 1 à ${n}. La lettre est le modèle de la plateforme : 1 C, c'est une Platform-C. La boucle se referme sur la ligne du lift.`,
+    inner: (a, b) => `La petite ligne, de ${a} à ${b}, passe à l'intérieur : une Platform-E l'accroche à la grande au départ, une Platform-D à l'arrivée.`,
+    after: (a, b) => `La première ligne s'accroche à celle du lift par une Platform-D. La seconde, de ${a} à ${b}, repart en face, d'une Platform-E, et se referme sur le bloc du lift.`,
+    rest: (a, b) => `Une Platform-D accroche la fin du demi-tour à la première ligne. Le retour, de ${a} à ${b}, repart en face, d'une Platform-E, et se referme sur le bloc du lift.`,
+    range: (a, b) => `Plateformes ${a} à ${b}`,
+    alt: (a, b) => `La base vue de dessus : les plateformes ${a} à ${b}, chacune avec son numéro et sa lettre`,
+    supports: "Chaque support a son numéro, au-dessus de sa tête, et la lettre de chaque tube. Montez-les dans l'ordre, puis tournez chaque tête dans l'axe de la voie.",
+    group: (a, b) => (a === b ? `Support ${a}` : `Supports ${a} à ${b}`),
+    view: (a, b) => (a === b ? `Le support ${a} en place` : `Les supports ${a} à ${b} en place sur la base, avec la lettre de leurs tubes`),
+    on: (n, hole) => `plateforme ${n}${hole ? `, ${hole === 1 ? '1er' : `${hole}e`} trou` : ''}`,
+    high: (cm) => `Voie à ${cm}.`,
+  },
+  en: {
+    base: (n) => `Link the ${n} platforms in the order of their numbers, from 1 to ${n}, starting at the end of the lift line. The letter is the type of platform: 1 C is a Platform-C.`,
+    loop: 'The last one closes the loop on the lift unit.',
+    lite: (n) => `Link the ${n} platforms in the order of their numbers, from 1 to ${n}. The letter is the type of platform: 1 C is a Platform-C. The loop closes on the lift line.`,
+    inner: (a, b) => `The short line, from ${a} to ${b}, runs inside: a Platform-E clips it to the large one at the start, a Platform-D at the end.`,
+    after: (a, b) => `The first line clips to that of the lift with a Platform-D. The second, from ${a} to ${b}, leaves from the other side, from a Platform-E, and closes on the lift unit.`,
+    rest: (a, b) => `A Platform-D clips the end of the half-turn to the first line. The return, from ${a} to ${b}, leaves from the other side, from a Platform-E, and closes on the lift unit.`,
+    range: (a, b) => `Platforms ${a} to ${b}`,
+    alt: (a, b) => `The base seen from above: platforms ${a} to ${b}, each with its number and its letter`,
+    supports: 'Each support has its number, above its head, and the letter of each tube. Build them in order, then turn each head in line with the track.',
+    group: (a, b) => (a === b ? `Support ${a}` : `Supports ${a} to ${b}`),
+    view: (a, b) => (a === b ? `Support ${a} in place` : `Supports ${a} to ${b} in place on the base, with the letter of their tubes`),
+    on: (n, hole) => `platform ${n}${hole ? `, ${hole === 1 ? '1st' : hole === 2 ? '2nd' : '3rd'} hole` : ''}`,
+    high: (cm) => `Track at ${cm}.`,
+  },
+};
+
+/** Les pièces que pose une vue, au format des grilles du catalogue. */
+function placed(scene, n) {
+  const count = {};
+  for (const l of scene.steps.flatMap((s) => s.parts)) if (l.plate === n) count[l.model] = (count[l.model] || 0) + 1;
+  count.bolts = Math.ceil(((count['joint-a'] || 0) + (count['joint-b'] || 0)) / 2);
+  return PARTS.filter(([model]) => count[model]).map(([model, line]) => ({ qty: count[model], ...line }));
+}
+
+/** { base: { text, views: [{ n, title, alt, parts }] }, supports: { text, views: [{ n, title, alt, lines, parts }] } } */
+function build(id, lang) {
+  const s = load()[id], w = WORDS[lang] || WORDS.en, b = BUILD[lang] || BUILD.en, scene = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'scenes', `${id}.json`), 'utf8'));
+  const types = s.lines.map(([, t]) => t.length), N = types.reduce((a, n) => a + n, 0), lite = s.kit === 'lite', kinds = s.lines.map(([kind]) => kind), from = N - types[types.length - 1] + 1, last = kinds[kinds.length - 1];
+  const all = s.lines.map(([, t]) => t).join(''), cm = (mm) => `${Math.round(mm / 10)} cm`;
+  const text = lite ? [b.lite(N)] : [b.base(N), ...(last === 'loop' ? [b.loop] : b[last] ? [b[last](from, N)] : [])];
+  const where = ([rank, hole]) => b.on(lite ? N - rank : rank + 1, all[rank] === 'c' ? (lite ? 3 - hole : hole + 1) : 0);
+  const line = (p, i) => {
+    const pair = PAIR(p), feet = p.foot ? `${w.feet(p.foot.toUpperCase(), pair ? 2 : 1)}, ${where(p.at)}` : where(p.at), sep = lang === 'fr' ? ' : ' : ': ';
+    const braces = (p.braces || []).map(([t, foot, at]) => `${chain(t)} (${foot ? `${w.feet(foot.toUpperCase(), 1)}, ` : ''}${where(at)})`);
+    const body = pair ? `. ${p.other ? w.uneven(...sides(p).map(chain), chain(p.bar)) : w.legs(chain(p.tubes), chain(p.bar))}` : p.tubes ? `${sep}${chain(p.tubes)}` : '';
+    return `**${i + 1}.** ${w.kind[p.kind]}${lang === 'fr' ? body : body.replace(/ : /g, ': ')}. ${feet[0].toUpperCase()}${feet.slice(1)}.${braces.length ? ` ${((t) => t[0].toUpperCase() + t.slice(1))(w.brace(braces.length))}${sep}${braces.join(lang === 'fr' ? ' et ' : ' and ')}.` : ''} ${b.high(cm(p.y))}`;
+  };
+  return {
+    base: { text, views: scene.lays.map(([x, y], k) => ({ n: 3 + k, title: scene.lays.length > 1 ? b.range(x, y) : '', alt: b.alt(x, y), parts: placed(scene, 3 + k) })) },
+    supports: { text: b.supports, views: scene.views.map(([x, y], k) => ({ n: 3 + scene.lays.length + k, title: b.group(x, y), alt: b.view(x, y), lines: s.supports.slice(x - 1, y).map((p, i) => line(p, x - 1 + i)), parts: placed(scene, 3 + scene.lays.length + k) })) },
+  };
+}
+
+module.exports = { build, load, parts, extra, sheet, guide, brief, tools };

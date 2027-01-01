@@ -1,6 +1,7 @@
 /* Les circuits complets proposés par la documentation (directive ::assembly, pages layout/classic, layout/under-lift, layout/compact et layout/four-inversions) :
      classic           le train monte le lift du Legacy Kit, puis enchaîne looping, virage incliné, corkscrew, bosse et virage final
      on-ride-classic   le même tour, vu depuis l'avant du train
+     assemble-classic  le montage : la base, les supports un par un, la spine, les traverses et les rails
      under             la voie passe sous le lift, avec les seules pièces du Legacy Kit (`stock` limite la base à ses plateformes)
      compact, four     les deux autres, et leurs tours embarqués
    Tracés : circuit-paths.mjs et layout-paths.mjs. Le lift, son chevalet et les deux premières têtes viennent de data/scenes/legacy.json ; les autres
@@ -11,6 +12,7 @@ import { stage } from './cut-scene.js';
 import { V, clamp, rig, reader, frame } from './rig.js';
 import { branch, elbow, FLOOR, guide, chain, lay } from './ground.js';
 import { stand } from './stand.js';
+import { steps } from './steps.js';
 import { drive, ride } from './ride-scene.js';
 import { classic } from './circuit-paths.mjs';
 import { LAYOUTS } from './layout-paths.mjs';
@@ -131,7 +133,7 @@ export function source(kit, plan = PLANS.classic) {
     const { ring, base, lines } = plan.cross ? across(tools, read, plan, plan.ring(L, marks, read)) : round(tools, read, plan, plan.ring(L, marks, read), marks);
     const hit = []; // deux plateformes qui se touchent sans se suivre
     base.pieces.forEach((a, i) => base.pieces.forEach((b, j) => { if (j > i + 1) { let d = 1e9; for (let u = 0; u <= 8; u++) for (let v = 0; v <= 8; v++) d = Math.min(d, a[0].clone().lerp(a[1], u / 8).distanceTo(b[0].clone().lerp(b[1], v / 8))); if (d < 44) hit.push([i, j, Math.round(d)]); } }));
-    return { hit, ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs], grounds: plan.grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join(''), lines };
+    return { hit, pieces: base.pieces, ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs], grounds: plan.grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join(''), lines };
   };
   return { data, points, thin, read, L, dress, marks };
 }
@@ -143,18 +145,22 @@ export function circuit(kit, view, plan = PLANS.classic) {
   const { data, thin, read, L, dress, marks } = source(kit, plan), set = stage({ ...kit, legacy: data }, { fov: 15 }, plan.c, 5000, { models: /^(?!chain|tie$)/, black: /./, shade: plan.shade }), { scene, camera, look, paint } = set;
   camera.far = 15000;
   camera.updateProjectionMatrix();
-  const tools = rig(kit, { ...set, paint: { ...paint, built: paint.fresh } }), placed = dress(tools);
+  const tools = rig(kit, { ...set, paint: { ...paint, built: paint.fresh } }), stops = [];
+  tools.mark = (name) => stops.push([tools.made.length, name]); // où commence chaque support, pour les vues du montage
+  const placed = dress(tools);
   // La fiche du circuit : les pièces du lift, reprises du kit, et celles du tour (src/figures.js en déduit ce qui manque au kit).
   const fixed = data.steps.slice(0, 2).flatMap((st) => st.parts).flatMap((l) => Array.from({ length: l.instances ? l.instances.length : 1 }, () => ({ model: l.model })));
   const sheet = { ...tools.sheet(tools.made.concat(fixed), L, 0, placed.lines, placed.plan), kit: plan.kit, heads: data.steps[1].parts.length, tubes: undefined };
-  tools.track(thin, { length: L, at: (u) => read(u * L), tie: paint.fresh, spine: paint.fresh });
+  const track = tools.track(thin, { length: L, at: (u) => read(u * L), tie: paint.fresh, spine: paint.fresh });
   const T = data.track, lift = T.lift.map((q) => ({ P: V(...q.slice(0, 3)), n: V(...q.slice(3, 6)), t: V(1, 0, 0) }));
+  const bars = [];
   for (const side of [-1, 1]) { // les rails du lift
     const curve = new THREE.CatmullRomCurve3(lift.map((q) => q.P.clone().add(V(0, 0, (side * T.gauge) / 2))), false, 'centripetal'), m = new THREE.Mesh(new THREE.TubeGeometry(curve, lift.length, T.railRadius, 14), paint.rail);
     m.castShadow = m.receiveShadow = true;
+    bars.push(m);
     scene.add(m);
   }
-  const { line, total, run, set: go } = drive(kit, scene, tools, data, 420, 18); // le train ne s'arrête jamais : la boucle se referme en plein mouvement
+  const { line, total, run, set: go, train } = drive(kit, scene, tools, data, 420, 18); // le train ne s'arrête jamais : la boucle se referme en plein mouvement
   const eye = V(...(plan.eye || [0.45, 0.5, 1])).normalize(), c = plan.c.clone(), points = thin.map((q) => q.P).concat(placed.seats, placed.joints, lift.map((q) => q.P.clone().add(V(0, 28, 0))), [V(-20, 0, 60), V(-20, 0, -60)]);
   let far = 4000;
   for (let k = 0; k < 14; k++) {
@@ -163,6 +169,24 @@ export function circuit(kit, view, plan = PLANS.classic) {
     const seen = points.map((p) => p.clone().project(camera)), side = (i) => { const v = seen.map((p) => p.getComponent(i)); return [Math.min(...v), Math.max(...v)]; }, [x0, x1] = side(0), [y0, y1] = side(1), tall = far * Math.tan((15 * Math.PI) / 360);
     c.addScaledVector(V().setFromMatrixColumn(camera.matrixWorld, 0), ((x0 + x1) / 2) * tall * 1.6).addScaledVector(V().setFromMatrixColumn(camera.matrixWorld, 1), ((y0 + y1) / 2) * tall);
     far *= Math.max((x1 - x0) / 2 / 0.92, (y1 - y0) / 2 / 0.88) ** 0.9;
+  }
+  if (view === 'assemble') { // chaque pièce tombe à sa place, dans l'ordre des numéros de la page, puis la voie s'allonge
+    const list = tools.made.map((o) => ({ o, home: o.holder.matrix.clone() })), flats = list.filter(({ o }) => flat(o)).length, rest = list.length - flats, FALL = 0.45, [T1, T2] = [0.07 * flats + 0.6, Math.min(8, 0.06 * rest)], up = new THREE.Matrix4();
+    list.forEach((x, i) => { x.from = i < flats ? 0.5 + 0.07 * (plan.back ? flats - 1 - i : i) : 0.5 + T1 + (T2 * (i - flats)) / rest; });
+    const t0 = 0.5 + T1 + T2 + FALL, spine = [t0, t0 + 1.8], ties = [spine[1], spine[1] + 1.5], rails = [[ties[1], ties[1] + 1.5], [ties[1] + 1.5, ties[1] + 3]], end = rails[1][1] + 0.3, count = track.ties[0].count;
+    const grow = (m, u) => { const body = m.geometry ? m : m.children[0], g = body.geometry, ring = g.parameters.radialSegments * 6; m.visible = u > 0; if (m !== body) m.children[2].visible = u >= 1; g.setDrawRange(0, Math.floor((g.index.count * clamp(u)) / ring) * ring); };
+    const pose = (t) => {
+      const time = t < 0 || t > end ? end : t;
+      go(plan.still);
+      train.show(time >= end);
+      for (const { o, home, from } of list) { const u = (time - from) / FALL; o.holder.visible = u > 0; o.holder.matrix.copy(up.makeTranslation(0, 70 * (1 - clamp(u)) ** 2, 0).multiply(home)); o.holder.matrixWorldNeedsUpdate = true; }
+      const at = ([a, b]) => (time - a) / (b - a);
+      grow(track.lines[0], at(spine));
+      for (const m of track.ties) m.count = Math.round(count * clamp(at(ties)));
+      rails.forEach((r, k) => { grow(track.lines[k + 1], at(r)); grow(bars[k], at(r)); });
+      look(c.clone().addScaledVector(eye, far), c);
+    };
+    return { scene, camera, pose, total: end + 1.6, done: end + 1, blur: 6, fps: 16 };
   }
   if (view) { // l'œil revient à sa place à la fin, et le train est hors du cadre au début comme à la fin : la boucle ne se voit pas
     const at = V(...view.at), dir = V(...view.eye).normalize(), span = (view.to - view.from) * view.slow, axis = V(0, 1, 0);
@@ -173,13 +197,16 @@ export function circuit(kit, view, plan = PLANS.classic) {
   // La vue 3D. Le bouton au marteau la monte dans l'ordre de ses étapes : le lift d'abord, puis la base, les supports dans l'ordre de la voie, la spine, les traverses et les rails.
   const three = () => {
     const r2 = (v) => Math.round(v * 100) / 100, r4 = (v) => Math.round(v * 1e4) / 1e4, p = V(), q = new THREE.Quaternion(), k = V(), T0 = data.track, short = (a) => a.map((v, i) => (i < 3 ? r2(v) : r4(v)));
-    const group = (list) => { const by = new Map(); list.forEach(({ model, holder, sy }, n) => { holder.matrix.decompose(p, q, k); const a = short([...p.toArray(), ...q.toArray()]); if (Math.abs(sy - 1) > 1e-3) a.push(r4(sy)); if (!by.has(model)) by.set(model, { model, instances: [], order: [] }); by.get(model).instances.push(a); by.get(model).order.push(n); }); return { parts: [...by.values()] }; };
-    const clean = ({ model, at, instances, sy }) => ({ model, ...(at ? { at: short(at) } : {}), ...(instances ? { instances: instances.map(short) } : {}), ...(sy ? { sy } : {}) }), [lower, heads, links, ties] = data.steps;
+    const clean = ({ model, at, instances, sy, bend }, plate) => ({ model, plate, ...(bend && { bend }), ...(at ? { at: short(at) } : {}), ...(instances ? { instances: instances.map(short) } : {}), ...(sy ? { sy } : {}) }), [lower, heads, links, ties] = data.steps;
+    const low = lower.parts.flatMap((l) => (l.instances || [l.at]).filter(Boolean)).map((a) => V(a[0], a[1], a[2])).concat(lift.map((q) => q.P)), later = (l) => clean(l, 99);
+    const build = steps({ made: tools.made, marks: stops, plan: placed.plan, read, pieces: placed.pieces, lines: placed.lines, back: Boolean(plan.back), fixed: low.flatMap((p) => [V(p.x, 0, p.z + 20), V(p.x, 0, p.z - 20), p]), eye: V(...(plan.eye || [0.45, 0.5, 1])), line: (o) => { o.holder.matrix.decompose(p, q, k); return { model: o.model, at: short([...p.toArray(), ...q.toArray()]), ...(Math.abs(o.sy - 1) > 1e-3 && { sy: r4(o.sy) }) }; } });
     return {
-      units: 'mm', model: data.model, extent: plan.extent, ratio: 1.6, train: data.train, chain: data.chain,
-      plates: [{ n: 1, final: true, fov: 15, camera: c.clone().addScaledVector(eye, far).toArray().map(r2), target: c.toArray().map(r2) }],
+      units: 'mm', model: data.model, extent: plan.extent, ratio: 1.6, train: data.train, chain: data.chain, ...(data.unit && { unit: data.unit }), // le bloc à manivelle du Lite, dessiné par crankUnit
+      plates: [{ n: 1, final: true, fov: 15, camera: c.clone().addScaledVector(eye, far).toArray().map(r2), target: c.toArray().map(r2) }, ...build.plates],
+      lays: build.lays, // les plateformes de chaque vue de la base
+      views: build.views, // les supports de chaque vue du montage, du premier au dernier numéro
       track: { gauge: T0.gauge, railRadius: T0.railRadius, spineOffset: T0.spineOffset, spineRadius: T0.spineRadius, path: T0.path.map((a) => short(a)), lift: T0.lift, spine: T0.spine, length: T0.length, liftLength: T0.liftLength },
-      steps: [{ parts: lower.parts.map(clean) }, group(tools.made.filter(flat)), group(tools.made.filter((o) => !flat(o))), { parts: [...heads.parts.map(clean), { model: 'spine' }] }, { parts: ties.parts.map(clean) }, { parts: [{ model: 'rail' }] }, { parts: links.parts.map(clean) }],
+      steps: [{ parts: lower.parts.map((l) => clean(l, 2)) }, { parts: build.base }, { parts: build.supports }, { parts: [...heads.parts.map(later), { model: 'spine', plate: 99 }] }, { parts: ties.parts.map(later) }, { parts: [{ model: 'rail', plate: 99 }] }, { parts: links.parts.map(later) }],
     };
   };
   return { scene, camera, pose, three, total, done: total, blur: 6, fps: 18, loop: true, info: { sheet, tubes: tools.made.filter((o) => o.stretch !== undefined && o.made !== false).map((o) => [o.model.slice(8), Math.round(o.stretch * 1000) / 10]), free: 0, marks, L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, hit: placed.hit, bare: placed.bare, why: placed.why, off: placed.off, types: placed.types, gap: gaps(placed.held, L), far: Math.round(far) } };
@@ -194,5 +221,7 @@ export const CIRCUIT = {
   triangle: (kit) => circuit(kit, null, PLANS.triangle),
   compact: (kit) => circuit(kit, null, PLANS.compact),
   four: (kit) => circuit(kit, null, PLANS.four),
+  'take-apart': (kit) => { const s = circuit(kit, 'assemble', PLANS.compact); return { ...s, done: s.total * 0.42, pose: (t) => s.pose(t < 0 ? s.total * 0.45 : Math.max(0, s.total - t)) }; }, // le même montage, à l'envers : le lift reste
+  ...Object.fromEntries(Object.keys(PLANS).map((id) => [`assemble-${id}`, (kit) => circuit(kit, 'assemble', PLANS[id])])),
   ...Object.fromEntries(Object.keys(PLANS).map((id) => [`on-ride-${id}`, (kit) => { const s = source(kit, PLANS[id]); return ride(kit, s.data, 2, s.dress, 420); }])),
 };

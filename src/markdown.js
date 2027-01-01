@@ -637,6 +637,13 @@ function directive(name, args, labels) {
       : '';
     return `<figure class="pvideo"><video controls playsinline preload="metadata"${poster}${meta ? ` aria-label="${esc(pair(labels, meta.title))}"` : ''}><source src="/video/${file}.mp4" type="video/mp4"></video>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
   }
+  if (name === 'build') {
+    // `::build compact base` et `::build compact supports` : le montage d'un circuit, vue par vue (src/figures.js, build).
+    const [id, part] = args.trim().split(/\s+/), made = figures.build(id, labels.lang);
+    const say = (x) => esc(typo(labels.lang, x)), rich = (x) => say(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'), view = (n, alt) => directive(`scene`, `${id} ${n} sans | ${alt}`, labels);
+    if (part === 'base') return `<p>${made.base.text.map(say).join(' ')}</p>${made.base.views.map((v) => `${v.title ? `<h4>${say(v.title)}</h4>` : ''}${view(v.n, v.alt)}${partList(labels, v.parts)}`).join('')}`;
+    return `<p>${say(made.supports.text)}</p>${made.supports.views.map((v) => `<h4>${say(v.title)}</h4>${view(v.n, v.alt)}<ul>${v.lines.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>${partList(labels, v.parts)}`).join('')}`;
+  }
   if (name === 'scene') {
     // `::scene lite 3 | légende` : une planche de montage faite en 3D. L'image fixe (assets/img/manual/lite3d/03) s'agrandit
     // au clic comme une planche du manuel ; le bouton, que assets/js/scene.js fait apparaître, la remplace par la scène.

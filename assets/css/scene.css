@@ -7,6 +7,11 @@
   border-radius: var(--radius);
   overflow: hidden;
 }
+/* Les vues du montage d'un circuit, plus larges que celles des manuels. */
+.scene-stage:has(img[height="1050"]) {
+  aspect-ratio: 1680 / 1050;
+}
+
 .scene-stage > a {
   height: 100%;
 }

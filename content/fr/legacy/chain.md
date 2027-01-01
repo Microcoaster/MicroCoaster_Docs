@@ -102,4 +102,4 @@ Voici toute l'opération, dans l'ordre :
 
 Ouvrez un maillon avec un très petit tournevis plat. Si vous changez seulement de circuit, il n'est pas nécessaire de rouvrir la chaîne : gardez le lift assemblé, voir [Garder le lift](/legacy/take-apart#garder-le-lift).
 
-Une chaîne qui se bloque ou qui n'accroche pas le train se traite sur la page [Lift V1](/drive/lift-hill#problemes-courants). Une fois la chaîne fermée, le circuit attend son train : voir [Le train Legacy](/legacy/train).
+La chaîne se bloque ou n'accroche pas le train ? Voir [Problèmes courants du Lift V1](/drive/lift-hill#problemes-courants). Une fois la chaîne fermée, le circuit attend son train : voir [Le train Legacy](/legacy/train).

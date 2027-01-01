@@ -137,7 +137,7 @@ The spine is the black tube in the middle of the track. It starts at the top of 
 
 ::scene lite 16 sans | The spine over the seven heads, with a clip above each one
 
-Turn each head in line with the spine, then tighten the bolts. More useful moves are in [Laying and shaping the track](/legacy/track#the-spine).
+Turn each head in line with the spine, then tighten the bolts. More useful moves are in [The spine](/legacy/track#the-spine).
 
 ::scene lite 17 sans | A spine clip in place on its head
 
@@ -165,13 +165,13 @@ Start at the entry of the unit and come back to it. Press each rail into the end
 
 ::scene lite 20 sans | The two rails fitted on the whole layout
 
-Back at the entry of the unit, cut each rail to length. More useful moves are in [Laying and shaping the track](/legacy/track#the-rails).
+Back at the entry of the unit, cut each rail to length. More useful moves are in [The rails](/legacy/track#the-rails).
 
 ::scene lite 21 sans | The rails at the entry of the lift unit, close up
 
 ## 7. Chain assembly & installation
 
-The order of the links is on the page [Assembling and fitting the chain](/legacy/chain#the-order-of-the-links), and the fitting with the crank in [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank). The box holds spare links: see [How many links](/legacy/chain#how-many-links).
+How to assemble the chain is in [The order of the links](/legacy/chain#the-order-of-the-links), and the fitting with the crank in [On the Starter Kit Lite, a hand crank](/legacy/chain#on-the-starter-kit-lite-a-hand-crank). The box holds spare links: see [How many links](/legacy/chain#how-many-links).
 
 ::kitstep lite 7
 
