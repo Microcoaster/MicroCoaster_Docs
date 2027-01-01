@@ -51,7 +51,7 @@ test('les liens internes et leurs ancres existent', () => {
           dest = site[lang].pages.get(target.slice(prefix.length + 1));
           if (!dest) { broken.push(`${lang}/${slug} : ${href} (page inconnue)`); continue; }
         }
-        if (anchor && !dest.toc.some((entry) => entry.id === anchor)) broken.push(`${lang}/${slug} : ${href} (ancre inconnue)`);
+        if (anchor && !dest.toc.some((entry) => entry.id === anchor) && !dest.html.includes(`<li id="${anchor}">`)) broken.push(`${lang}/${slug} : ${href} (ancre inconnue)`);
       }
     }
   }

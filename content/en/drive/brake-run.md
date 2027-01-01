@@ -1,6 +1,6 @@
 ---
-title: Brake run
-description: How the friction brake works, how to set it with its two screws, which kits it fits, and what version 2 will add.
+title: Brake Run V1
+description: How the friction brake works, how to set it with its two screws, and which kits it fits.
 forum: propulsion
 photo: brakerun
 updated: 2026-12-31
@@ -39,7 +39,7 @@ The spine does not pass through the brake run. It is cut at its entrance: see [c
 
 The Brake-Run Expansion fits the Starter Kit and the Legacy Kit. It is sold with or without its catwalk. See [Expansions](/legacy/expansions).
 
-A second version is planned. It will hold the train and release it after a time you program.
+An electronic version is planned: see the [Brake Run V2](/drive/coming-soon#brake-v2).
 
 ## Using it
 
