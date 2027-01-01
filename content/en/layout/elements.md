@@ -43,18 +43,19 @@ The biggest launched top hats climb straight up, and their drop goes past vertic
 
 ::assembly fig-top-hat-launch | A 90-degree climb, a 101-degree drop
 
-The structure is the one real top hats use: masts under the track, and long legs to brace them. It goes together in this order:
+Four long straight legs start at the top and spread out to the ground, on both sides of the train. They go together in this order:
 
-1. Two masts, planted side by side in the base. They reach up to just below the top.
-2. Three bars, from one mast to the other.
-3. Four feet, then four long raking legs. They start near the top of the masts and spread out to the ground, on both sides of the track.
-4. The arms, from the masts to the track. The further away the drop is, the longer the arm.
+1. Four feet set wide apart, hooked to the base.
+2. The two legs on the climb side, the bar at the top, then a bar between the two. Hold them: the other side will brace them.
+3. The two legs on the drop side, and their bar.
+4. Two small A-frames, under the foot of the climb and of the drop.
+5. The heads that carry the track: one at the top, one on each bar.
 
-A collar slides onto its tube: put them on the masts as you build them up.
+A collar slides onto its tube: put it on before you close the other end.
 
 ::assembly tower-build | The structure piece by piece, then the spine, the ties and the rails
 
-The 28 cm top hat stands on a single mast, with two arms and four legs.
+The 28 cm top hat stands on the same four legs, without the small A-frames.
 
 ## Turns
 

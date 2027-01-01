@@ -11,9 +11,9 @@ import { stand } from './stand.js';
 import { tower } from './tower.js';
 import { raise } from './raise.js';
 import { FIGURES, lay } from './figure-paths.mjs';
-import { TALLEST } from './figure-scene.js';
+import { TALLEST, TALLEST_SPOTS } from './figure-scene.js';
 
-const ORDER = ['base', 'mast0', 'mast1', 'links', 'feet', 'rakes', 'posts', 'heads'];
+const ORDER = ['base', 'feet', 'legs0', 'crown', 'bar0', 'legs1', 'bar1', 'posts', 'heads'];
 
 function build(kit) {
   const list = lay(FIGURES['top-hat-launch']).map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 })), box = new THREE.Box3().setFromPoints(list.map((q) => q.P)), mid = box.getCenter(V());
@@ -25,9 +25,8 @@ function build(kit) {
   tools.mark = (name) => { const old = step; step = name; return old; };
   scene.add = (...all) => { for (const o of all) tags.set(o, step); return add(...all); };
   const base = ground(tools, row(...TALLEST.row)), mast = tower(tools, { read, L, base, options: TALLEST });
-  const n = Math.max(2, Math.round((L - 60) / 170)), spots = Array.from({ length: n + 1 }, (_, i) => [30 + (i * (L - 60)) / n, 60]).filter(([s]) => s < mast.from - 90 || s > mast.to + 90);
   tools.mark('posts');
-  const { held } = stand(tools, { read, thin, spots, base, legs: mast.legs, grounds: mast.grounds, arms: mast.arms });
+  const { held } = stand(tools, { read, thin, spots: TALLEST_SPOTS, base, legs: mast.legs, grounds: mast.grounds, arms: mast.arms });
   scene.add = add;
   const pieces = scene.children.slice(from), groups = ORDER.map((name) => pieces.filter((o) => tags.get(o) === name)), mounts = [...mast.heads, ...held].map((s) => read(s).P);
   return raise(kit, set, tools, { list, groups, mounts, view: { aim: V(0, 372, 0), dir: V(-0.62, 0.24, 1).normalize(), far: 3560 }, start: box.max.y + 104, slow: 2, pace: 0.06, info: { held, stretch: mast.info.stretch } });

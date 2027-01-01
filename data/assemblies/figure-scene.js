@@ -10,8 +10,9 @@ import { stand } from './stand.js';
 import { tower } from './tower.js';
 import { FIGURES, lay } from './figure-paths.mjs';
 
-/** Le top hat de 65 cm : deux mâts sous le sommet, leurs bras, deux barres, quatre jambes obliques. `row` : les plateformes, et le trou du premier mât. */
-export const TALLEST = { masts: [-41, 50.6], arms: [[0, -1, '', 262], [0, -1, '', 455], [1, 1, ''], [1, 1, 'b'], [1, 1, 'c']], links: [240, 436, 560], rakes: [[0, 585, -164.6], [1, 585, 174]], foot: 'd', row: [['c', 'c', 'c', 'a', 'a', 'a', 'c', 'c', 'b'], 3, -41] };
+/** Le top hat de 65 cm : quatre jambes du sommet au sol, deux barres, et deux chevalets bas. `row` : les plateformes, et le trou de la pièce `k`. */
+export const TALLEST = { quad: [[-302.8, 500], [312.2, 500]], tips: [40, 25.5], foot: 'd', row: [['c', 'c', 'c', 'a', 'a', 'a', 'c', 'c', 'b'], 3, -41] };
+export const TALLEST_SPOTS = [[29, 30], [170, 30], [452, 30], [1522, 40], [1795, 30], [1947, 20]];
 const G = 9810, SLOW = 0.17;
 
 const WAY = 266.4, DOUBLE = [25, 160, 290, 490, 749, 1008, 1208, 1338, 1473]; // les appuis des deux figures à deux inversions
@@ -19,8 +20,8 @@ const WAY = 266.4, DOUBLE = [25, 160, 290, 490, 749, 1008, 1208, 1338, 1473]; //
 const LOOK = {
   camelback: { view: [-0.45, 0.32, 1] },
   'top-hat': { view: [-0.45, 0.32, 1] },
-  'top-hat-tall': { view: [-0.45, 0.32, 1], tower: { masts: [0], arms: [[0, -1, 'b', 245], [0, 1, 'b']], rakes: [[0, 205, -161], [0, 205, 161]], foot: 'c', row: [['c', 'c', 'b', 'a', 'b', 'c', 'c'], 3, 0] } },
-  'top-hat-launch': { view: [-0.62, 0.24, 1], tower: TALLEST },
+  'top-hat-tall': { view: [-0.45, 0.32, 1], tower: { quad: [[-161, 205], [161, 205]], tips: [43, 25], foot: 'c', row: [['c', 'c', 'b', 'a', 'b', 'c', 'c'], 3, 0] } },
+  'top-hat-launch': { view: [-0.62, 0.24, 1], tower: TALLEST, spots: TALLEST_SPOTS },
   bunny: { every: 150, view: [-0.45, 0.32, 1] },
   'double-down': { view: [-0.4, 0.3, 1] },
   helix: { view: [0.5, 0.62, 1], ground: (at, L) => ({ main: [at(-15, 0), at(522, 0)], ring: { from: 366, to: 150, points: [[395, 745]] } }) },
@@ -63,7 +64,7 @@ function figure(kit, name) {
   }
   const mast = want.tower ? tower(tools, { read, L, base, options: want.tower }) : null;
   const posts = mast ? mast.legs : [];
-  const spots = (want.spots ? want.spots.map((s) => [s, 45]) : Array.from({ length: n + 1 }, (_, i) => [30 + (i * (L - 60)) / n, 60])).filter(([s]) => !mast || s < mast.from - 90 || s > mast.to + 90), { held, skipped, bare, seats } = stand(tools, { read, thin, spots, base, legs: posts, ...(mast && { grounds: mast.grounds, arms: mast.arms }) });
+  const spots = (want.spots ? want.spots.map((s) => (Array.isArray(s) ? s : [s, 45])) : Array.from({ length: n + 1 }, (_, i) => [30 + (i * (L - 60)) / n, 60])).filter(([s]) => !mast || s < mast.from - 90 || s > mast.to + 90), { held, skipped, bare, seats } = stand(tools, { read, thin, spots, base, legs: posts, ...(mast && { grounds: mast.grounds, arms: mast.arms }) });
 
   // Le passage du train : la distance entre l'axe d'une jambe et le gabarit du train, 15 mm de chaque côté et 24 mm au-dessus des rails.
   const gauge = thin.flatMap((q) => { const b = q.t.clone().cross(q.n); return [-15, 15].flatMap((d) => [0, 12, 24].map((h) => q.P.clone().addScaledVector(b, d).addScaledVector(q.n, h))); });

@@ -1,9 +1,10 @@
-/* Ce qui porte un top hat, comme sur les vrais coasters : un ou deux mâts debout sous la voie, du sol au sommet, des bras courts du mât à
-   la voie, une barre d'un mât à l'autre, et de longues jambes obliques qui s'écartent jusqu'au sol, de part et d'autre du train.
+/* Ce qui porte un grand top hat : quatre jambes droites qui partent d'une barre sous le sommet et s'ouvrent jusqu'au sol, de part et
+   d'autre du train. De chaque côté, une barre entre deux jambes tient la voie, là où la jambe passe derrière elle.
+   `quad` : [le pied, la hauteur visée de la barre], côté montée puis côté descente ; `tips` : où les jambes prennent la barre du haut.
    `gantry` : à la place, ce nombre de portiques au-dessus d'une voie à l'envers. */
 
-import { V, HEAD, BOLT, frame } from './rig.js';
-import { FLOOR, REACH, SLOT } from './ground.js';
+import { V, HEAD, frame } from './rig.js';
+import { REACH, SLOT } from './ground.js';
 
 const JA = 7.5, COLLAR = 14.7, SEAT = 32.6; // du rail au milieu de la barre
 const LENGTH = { a: 23, b: 37, c: 59, d: 96, e: 156 }, JC = 1.6, long = (s) => [...s].reduce((n, l) => n + LENGTH[l], 0) + JC * (s.length - 1);
@@ -70,59 +71,30 @@ export function tower(tools, { read, L, base, options }) {
     return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { heads, info, stretch } };
   }
 
-  // Les mâts, debout dans la base, le sommet de la voie posé dessus. `arms` : [mât, côté de la voie, tubes du bras].
-  const Y = V(0, 1, 0), DOWN = V(0, -1, 0), Z = V(0, 0, 1), crest = S.filter((q) => q.n.y > 0.2 && q.P.y > apex.P.y - 120), masts = options.masts.map((x, k) => {
-    mark(`mast${k}`);
-    const hole = nearest(x), m = hole.at.x, q = crest.reduce((p, o) => (Math.abs(o.P.x - o.n.x * BOLT - m) < Math.abs(p.P.x - p.n.x * BOLT - m) ? o : p)), low = hole.at.clone().setY(1.4), high = q.P.clone().addScaledVector(q.n, -BOLT);
-    hole.used = true;
-    high.x = m;
-    tools.base(hole.at.clone().setY(FLOOR));
-    rod(low, high.clone().add(V(0, -JA, 0)));
-    tools.hinge(high, q.n, DOWN, undefined, Z);
-    mark('heads');
-    heads.push(Math.round(q.s));
-    tools.piece('hub-b', frame(q.P.clone().addScaledVector(q.n, -HEAD), q.n, q.t));
-    tools.piece('tie-mount', frame(q.P, q.n, q.t));
-    return { x: m, high, hole };
+  // La pyramide : quatre jambes droites, du sommet jusqu'au sol, et de chaque côté une barre qui porte la voie.
+  const top = seat(apex), info = [];
+  mark('crown');
+  rod(V(top.x, top.y, -BAR / 2), V(top.x, top.y, BAR / 2));
+  const sides = options.quad.map(([x, level], k) => {
+    const way = k ? 1 : -1;
+    const pair = [1, -1].map((z) => {
+      mark(`legs${k}`);
+      const low = ground(nearest(x), z, options.foot), K = V(top.x, top.y, z * (options.tips || [40.5, 27])[k]), e = low.clone().sub(K).setZ(0).normalize(), pin = K.clone().addScaledVector(e, COLLAR), u = low.clone().sub(pin).normalize();
+      tools.piece('joint-b', frame(K, V(0, 0, 1), e));
+      tools.piece('joint-a', frame(pin.clone().addScaledVector(u, JA), u.clone().negate(), e.clone().cross(V(0, 0, 1)).normalize()));
+      tools.hinge(low, V(0, -1, 0), u.clone().negate());
+      rod(low.clone().addScaledVector(u, -JA), pin.clone().addScaledVector(u, JA));
+      return { at: (y) => [low.clone().lerp(pin, (y - low.y) / (pin.y - low.y)), u.clone().negate()] };
+    });
+    mark(`bar${k}`);
+    const gap = (q) => seat(q).x - pair[0].at(seat(q).y)[0].x, near = S.filter((q) => (q.s - apex.s) * way > 30 && Math.abs(seat(q).y - level) < 90), q = near.reduce((p, o) => (Math.abs(gap(o)) < Math.abs(gap(p)) ? o : p)), y = seat(q).y;
+    link(pair[0].at(y), pair[1].at(y));
+    head(q);
+    info.push([Math.round(nearest(x).at.x), Math.round(y), Math.round(gap(q) * 10) / 10]);
+    return pair;
   });
-  /** Un collier sur le mât `x`, à la hauteur y, son œil vers `e` ; rend le boulon. */
-  const collar = (x, y, e) => { tools.piece('joint-b', frame(V(x, y, 0), Y, e)); return V(x, y, 0).addScaledVector(e, COLLAR); };
-  const wrist = (pin, u, axis) => tools.piece('joint-a', frame(pin.clone().addScaledVector(u, JA), u.clone().negate(), axis)); // le joint boulonné au collier, son tube part vers `u`
-  const floors = [], info = [];
-  // Les bras : du mât à la voie, d'équerre avec elle.
-  for (const [k, way, tubes, level] of options.arms) {
-    mark('heads');
-    const x = masts[k].x, T = tubes ? long(tubes) : 0, side = S.filter((q) => (q.s - apex.s) * way > 0 && Math.abs(q.n.y) < 0.45), miss = (q) => q.P.x - q.n.x * (HEAD + T + JA) - Math.sign(q.n.x) * COLLAR - x;
-    let lo = null;
-    for (let i = 1; i < side.length; i++) if (miss(side[i - 1]) * miss(side[i]) <= 0) { lo = side[i]; if (way > 0) break; }
-    let q = lo;
-    if (way < 0) q = side.reduce((p, o) => (Math.abs(seat(o).y - level) < Math.abs(seat(p).y - level) ? o : p)); // la montée est droite : le bras se pose où l'on veut
-    if (!q) { info.push(['manque', k, tubes]); continue; }
-    place(q);
-    function place(q) {
-      const u = q.n.clone(), pin = q.P.clone().addScaledVector(u, -(HEAD + T + JA)), e = V(Math.sign(u.x), 0, 0);
-      collar(x, pin.y, e);
-      wrist(pin, u, Z);
-      if (T) rod(pin.clone().addScaledVector(u, JA), q.P.clone().addScaledVector(u, -HEAD));
-      tools.piece('hub-b', frame(q.P.clone().addScaledVector(u, -HEAD), u, q.t));
-      tools.piece('tie-mount', frame(q.P, u, q.t));
-      heads.push(Math.round(q.s));
-      floors.push(pin.y);
-      info.push([k, way, tubes, Math.round(pin.y), Math.round((pin.x - COLLAR * e.x - x) * 10) / 10]);
-    }
-  }
-  // Une barre d'un mât à l'autre, juste sous les bras.
-  mark('links');
-  for (const y of options.links || []) link([V(masts[0].x, y, 0), Y], [V(masts[1].x, y, 0), Y]);
-  // Les grandes jambes obliques : du haut d'un mât jusqu'à un pied écarté, de part et d'autre de la voie.
-  mark('rakes');
-  for (const [k, y, x] of options.rakes) for (const z of [1, -1]) {
-    const low = ground(nearest(x), z, options.foot), h = y + z * 7.5, e = low.clone().sub(V(masts[k].x, low.y, 0)).normalize(), pin = collar(masts[k].x, h, e), u = low.clone().sub(pin).normalize();
-    wrist(pin, u, e.clone().cross(Y));
-    tools.hinge(low, DOWN, u.clone().negate());
-    rod(pin.clone().addScaledVector(u, JA), low.clone().addScaledVector(u, -JA));
-  }
+  head(apex);
   mark('posts');
   heads.sort((a, b) => a - b);
-  return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { masts: masts.map((m) => [m.x, m.high.y].map(Math.round)), info, heads, gaps: heads.slice(1).map((h, i) => h - heads[i]), stretch } };
+  return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { info, heads, stretch } };
 }
