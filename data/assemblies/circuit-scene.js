@@ -9,7 +9,7 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { V, clamp, rig, reader, frame } from './rig.js';
-import { branch, FLOOR, guide, chain, lay } from './ground.js';
+import { branch, elbow, FLOOR, guide, chain, lay } from './ground.js';
 import { stand } from './stand.js';
 import { drive, ride } from './ride-scene.js';
 import { classic } from './circuit-paths.mjs';
@@ -41,6 +41,35 @@ export const PLANS = {
     ring: (L, m) => [[V(509.4), [265, m.under - 40]], [[m.under + 40, L - 105], V(-85.4)]],
     get legs() { return PLANS.classic.legs; }, get grounds() { return PLANS.classic.grounds; },
   },
+  corner: {
+    tilt: 60, slip: 61.9, kit: 'legacy', path: LAYOUTS.corner, start: 296.88, step: 125.81, extent: 1300, shade: 950, still: 6.2, c: V(330, 90, 260),
+    lift: (steps) => PLANS.classic.lift(steps).filter((l) => l.model !== 'platform-e'), heads: (steps) => PLANS.classic.heads(steps),
+    ring: (L) => [V(509.4), [265, L - 105], V(-85.4)],
+    get legs() { return PLANS.classic.legs; }, get grounds() { return PLANS.classic.grounds; },
+  },
+  snail: {
+    tilt: 60, kit: 'starter', path: LAYOUTS.snail, start: 60, step: 130.77, extent: 1000, shade: 800, still: 5, c: V(270, 80, 150),
+    lift: (steps) => PLANS.compact.lift(steps), heads: () => [],
+    ring: (L) => [V(296, 0, 2.6), V(420), [170, 751], [1251, L - 105], V(-85.4)],
+    inner: { from: 1295, to: 551, along: [865, 1050], c: [620, 0, 235] },
+    get legs() { return PLANS.compact.legs; }, get grounds() { return PLANS.compact.grounds; },
+  },
+  triangle: {
+    tilt: 60, slip: 40, spots: [75, 195, 310, 430, 580, 740, 860, 1045], kit: 'lite', path: LAYOUTS.triangle, extent: 700, shade: 600, still: 5, c: V(80, 60, 170),
+    lift: (steps) => steps[0].parts.filter((l) => l.model === 'crank-unit' || (Math.abs(at(l)[2]) < (flat(l) ? 5 : 55) && at(l)[0] > -5 && at(l)[0] < 220 && Math.abs(at(l)[0] - 3.8) > 1 && !(at(l)[0] === 103.3))).concat(steps[1].parts),
+    heads: () => [],
+    back: V(229.8), // dans le Lite, les plateformes se suivent dans l'autre sens
+    ring: (L) => [V(229.8), [40, L - 90], V(-138.6)],
+    legs: [1, -1].map((z) => [V(206.8, 23, 51.2 * z), V(196.9, 123, 11.5 * z)]),
+    grounds: [V(206.8, FLOOR, 51.2), V(206.8, FLOOR, -51.2)],
+  },
+  needle: {
+    tilt: 60, slip: 68.8, step: 143.47, kit: 'plus', path: LAYOUTS.needle, start: 401.03, extent: 2300, shade: 1300, still: 6.5, c: V(500, 150, 0),
+    lift: (steps) => PLANS.four.lift(steps), heads: (steps) => PLANS.four.heads(steps),
+    pierce: (m, read) => { const z = read(m.exit + 40).P.z; let s = m.in + 120; while (s < m.out && Math.sign(read(s).P.z - z) === Math.sign(read(m.in + 120).P.z - z)) s += 2; return s; }, // où le retour passe au-dessus de cette ligne
+    ring: (L, m, read) => { const over = PLANS.needle.pierce(m, read), p = read(over).P.x, z = read(m.exit + 40).P.z; return [[V(861), V(p - 110, 0, 0), V(p - 40, 0, z), [m.exit + 60, m.turn + 60]], [[m.turn + 60, over - 45]], [[over + 45, L - 105], V(-85.4)]]; },
+    get legs() { return PLANS.four.legs; }, get grounds() { return PLANS.four.grounds; },
+  },
   compact: {
     raise: [[3, -140, -20]], kit: 'starter', path: LAYOUTS.compact, start: 24, step: 125, extent: 900, shade: 700, still: 5, c: V(250, 80, 95),
     lift: (steps) => steps[0].parts.filter((l) => l.model.startsWith('lift') || (at(l)[0] < 300 && Math.abs(at(l)[2]) < (flat(l) ? 10 : 70))),
@@ -67,8 +96,18 @@ function lifted({ line, marks }, raise = []) {
 }
 
 /** La base en une seule boucle, du bout de la ligne du lift à l'arrière de son bloc. */
-function round(tools, read, plan, items) {
-  const ring = chain(guide(read, items), V(-85.4), plan.stock);
+function round(tools, read, plan, items, marks) {
+  if (plan.inner) { // le grand tour d'abord ; la petite boucle, à l'intérieur, s'y accroche par ses deux bouts
+    const ring = chain(guide(read, items), V(-85.4), plan.stock), base = lay(tools, ring), { from, to, along } = plan.inner, c = V(...plan.inner.c), slot = (s) => base.holes.reduce((p, q) => (q.at.distanceTo(elbow(read(s))) < p.at.distanceTo(elbow(read(s))) ? q : p)), way = (h) => Math.sign(h.side.dot(c.clone().sub(h.at)));
+    const a = slot(from), b = slot(to), start = branch(tools, a, way(a), 'e'), end = branch(tools, b, way(b), 'd'), loop = chain(guide(read, [start, along, end]), end), more = lay(tools, loop);
+    return { ring: { ...ring, types: ring.types.concat(loop.types), joints: ring.joints.concat(loop.joints), miss: ring.miss.concat(loop.miss) }, base: { pieces: base.pieces.concat(more.pieces), holes: base.holes.concat(more.holes) }, lines: [['loop', ring.types.join('')], ['inner', loop.types.join('')]] };
+  }
+  if (plan.pierce) { // la ligne qui porte le looping ; le retour la traverse, accroché de part et d'autre du même trou
+    const first = chain(guide(read, items[0])), a = lay(tools, first), over = plan.pierce(marks, read), x = read(over).P, hole = a.holes.reduce((p, q) => (q.at.distanceTo(V(x.x, 0, q.at.z)) < p.at.distanceTo(V(x.x, 0, p.at.z)) ? q : p)), way = Math.sign(hole.side.dot(elbow(read(over - 60)).sub(hole.at)));
+    const into = branch(tools, hole, way, 'd'), out = branch(tools, hole, -way, 'e'), two = chain(guide(read, [first.joints[first.joints.length - 1], ...items[1], into]), into), three = chain(guide(read, [out, ...items[2]]), V(-85.4)), b = lay(tools, two), c = lay(tools, three);
+    return { ring: { types: [...first.types, ...two.types, ...three.types], joints: [...first.joints, ...two.joints, ...three.joints], slack: Math.max(two.slack, three.slack), miss: [...first.miss, ...two.miss, ...three.miss] }, base: { pieces: [...a.pieces, ...b.pieces, ...c.pieces], holes: [...a.holes, ...b.holes, ...c.holes] }, lines: [['thread', first.types.join('')], ['bend', two.types.join('')], ['rest', three.types.join('')]] };
+  }
+  const line = guide(read, items), ring = plan.back ? chain(line.reverse(), plan.back) : chain(line, V(-85.4), plan.stock);
   return { ring, base: lay(tools, ring), lines: [['loop', ring.types.join('')]] };
 }
 
@@ -80,7 +119,7 @@ function across(tools, read, plan, [before, after]) {
   return { ring: { types: one.types.concat(two.types), joints: one.joints.concat(two.joints), slack: Math.max(one.slack, two.slack), miss: one.miss.concat(two.miss) }, base: { pieces: a.pieces.concat(b.pieces), holes: a.holes.concat(b.holes) }, lines: [['before', one.types.join('')], ['after', two.types.join('')]] };
 }
 
-function source(kit, plan = PLANS.classic) {
+export function source(kit, plan = PLANS.classic) {
   const old = kit[plan.kit], { line, marks } = lifted(plan.path(old.track.path), plan.raise), points = line.map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 })), L = points[points.length - 1].s;
   const heads = plan.heads(old.steps), lift = plan.lift(old.steps), START = plan.start;
   const data = { ...old, track: { ...old.track, path: line.map((q) => [...q.P, ...q.n]), spine: [[0, line.length - 1]], length: L }, steps: [{ ...old.steps[0], parts: lift }, { parts: heads }, old.steps.find((s) => s.parts.some((l) => l.model === 'chain-link'))] };
@@ -88,9 +127,11 @@ function source(kit, plan = PLANS.classic) {
   const count = Math.floor(L / 9.4), turn = new THREE.Quaternion(), ties = Array.from({ length: count }, (_, i) => { const q = read(((i + 0.5) * L) / count); turn.setFromRotationMatrix(frame(q.P, q.n, q.t)); return [...q.P.toArray(), ...turn.toArray()]; });
   data.steps.push({ parts: [{ model: 'tie', instances: ties }] });
   const dress = (tools) => {
-    const n = Math.round((L - START - END) / plan.step), spots = plan.spots ? plan.spots.map((v) => [v, plan.slip]) : Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, 70]);
-    const { ring, base, lines } = plan.cross ? across(tools, read, plan, plan.ring(L, marks, read)) : round(tools, read, plan, plan.ring(L, marks, read));
-    return { ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs], grounds: plan.grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join(''), lines };
+    const n = Math.round((L - START - END) / plan.step), spots = plan.spots ? plan.spots.map((v) => [v, plan.slip]) : Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, plan.slip || 70]);
+    const { ring, base, lines } = plan.cross ? across(tools, read, plan, plan.ring(L, marks, read)) : round(tools, read, plan, plan.ring(L, marks, read), marks);
+    const hit = []; // deux plateformes qui se touchent sans se suivre
+    base.pieces.forEach((a, i) => base.pieces.forEach((b, j) => { if (j > i + 1) { let d = 1e9; for (let u = 0; u <= 8; u++) for (let v = 0; v <= 8; v++) d = Math.min(d, a[0].clone().lerp(a[1], u / 8).distanceTo(b[0].clone().lerp(b[1], v / 8))); if (d < 44) hit.push([i, j, Math.round(d)]); } }));
+    return { hit, ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs], grounds: plan.grounds }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join(''), lines };
   };
   return { data, points, thin, read, L, dress, marks };
 }
@@ -141,12 +182,16 @@ export function circuit(kit, view, plan = PLANS.classic) {
       steps: [{ parts: lower.parts.map(clean) }, group(tools.made.filter(flat)), group(tools.made.filter((o) => !flat(o))), { parts: [...heads.parts.map(clean), { model: 'spine' }] }, { parts: ties.parts.map(clean) }, { parts: [{ model: 'rail' }] }, { parts: links.parts.map(clean) }],
     };
   };
-  return { scene, camera, pose, three, total, done: total, blur: 6, fps: 18, loop: true, info: { sheet, tubes: tools.made.filter((o) => o.stretch !== undefined && o.made !== false).map((o) => [o.model.slice(8), Math.round(o.stretch * 1000) / 10]), free: 0, marks, L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, bare: placed.bare, why: placed.why, off: placed.off, types: placed.types, gap: gaps(placed.held, L), far: Math.round(far) } };
+  return { scene, camera, pose, three, total, done: total, blur: 6, fps: 18, loop: true, info: { sheet, tubes: tools.made.filter((o) => o.stretch !== undefined && o.made !== false).map((o) => [o.model.slice(8), Math.round(o.stretch * 1000) / 10]), free: 0, marks, L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, hit: placed.hit, bare: placed.bare, why: placed.why, off: placed.off, types: placed.types, gap: gaps(placed.held, L), far: Math.round(far) } };
 }
 
 export const CIRCUIT = {
   classic: (kit) => circuit(kit),
   under: (kit) => circuit(kit, null, PLANS.under),
+  corner: (kit) => circuit(kit, null, PLANS.corner),
+  needle: (kit) => circuit(kit, null, PLANS.needle),
+  snail: (kit) => circuit(kit, null, PLANS.snail),
+  triangle: (kit) => circuit(kit, null, PLANS.triangle),
   compact: (kit) => circuit(kit, null, PLANS.compact),
   four: (kit) => circuit(kit, null, PLANS.four),
   ...Object.fromEntries(Object.keys(PLANS).map((id) => [`on-ride-${id}`, (kit) => { const s = source(kit, PLANS[id]); return ride(kit, s.data, 2, s.dress, 420); }])),

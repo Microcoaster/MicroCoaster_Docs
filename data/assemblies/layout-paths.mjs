@@ -50,6 +50,74 @@ const under = (back) => (slope, [cross, rise, leg]) => {
   return w.end();
 };
 
+/** Une équerre : virage au bout du lift, corkscrew le long du second côté, demi-tour, puis une vrille sur le long retour. */
+function corner(slope, [back, rise, leg]) {
+  const w = writer(), { run, mark, put } = w;
+  run(44.28); mark('turn');
+  put('turn', 0, 220, 90, 0.3); put('roll', -50, 90, 44); put('roll', 130, 260, -44); run(220);
+  run(71.99); mark('screw');
+  put('pitch', 0, 450, 2 * SCREW); put('roll', 0, 450, -2 * SCREW); run(450);
+  run(65.91); mark('end');
+  { const L = 480.62; put('turn', 0, L, 180, 0.25); put('roll', -40, 110, 44); put('roll', L - 110, L + 40, -44); put('hill', -70, 40, 9.44); put('hill', L - 120, L + 20, -14.63); run(L); }
+  run(back); mark('inner');
+  put('turn', 0, 210, -90, 0.3); put('roll', -40, 90, -36); put('roll', 120, 240, 36); put('hill', 20, 160, 4); run(210);
+  run(73.99); mark('roll');
+  put('roll', 0, 480, 360); run(480); mark('hop');
+  put('hill', 0, 80, 18); put('hill', 80, 220, -36); put('hill', 220, 300, 18 + rise); run(300);
+  run(leg); mark('last');
+  put('turn', 0, 340, 180, 0.26); put('roll', -50, 100, 42); put('roll', 240, 390, -42); run(340);
+  run(90);
+  return w.end();
+}
+
+/** Un triangle : une vrille sur le premier côté, la pointe en face du lift, et le retour. */
+function triangle(slope, [side, rise, leg]) {
+  const w = writer(), { run, mark, put } = w, bend = (L, deg, r) => { put('turn', 0, L, deg, 0.2); put('roll', -20, 70, r); put('roll', L - 70, L + 20, -r); run(L); };
+  run(4); mark('turn');
+  put('hill', 0, 80, -(22 + slope)); put('hill', 130, 250, 22); bend(216.71, 140, 30);
+  run(20); mark('roll');
+  put('roll', 0, 385, 360); run(385); run(5); mark('tip');
+  bend(217.99, 130.82, 34);
+  run(240 + side); mark('last');
+  put('hill', -200, -40, rise);
+  bend(188.61, 360 - 140 - 130.82, 30);
+  run(30 + leg);
+  return w.end();
+}
+
+/** Un escargot : la voie s'enroule sur un tour et demi en se resserrant, ressort par-dessous, puis part en vrille. */
+function snail(slope, [wide, rise, leg]) {
+  const w = writer(), { run, mark, put } = w, L = 1180 + wide, A = 308.42, B = 552 - A;
+  put('hill', 0, 60, -(40 + slope)); run(60);
+  put('hill', 0, 130, 38); run(140); mark('coil');
+  put('turn', 0, L, A, 0.1); put('turn', L * 0.43, L, B, 0.2); put('roll', -60, 100, 40); put('roll', L * 0.4, L * 0.55, 12); put('roll', L - 120, L + 40, -52);
+  put('hill', L * 0.44, L * 0.54, -7); put('hill', L - 50, L + 90, 9); run(L); mark('out');
+  put('hill', 60, 200, rise); run(67.9 + leg); mark('roll');
+  put('roll', 0, 440, 360); run(440); run(44.6); mark('last');
+  put('turn', 0, 300, 168, 0.26); put('roll', -50, 100, 42); put('roll', 200, 350, -42); run(300);
+  run(90);
+  return w.end();
+}
+
+/** Le chas de l'aiguille : un looping, et la voie revient passer au travers. `back` : la ligne droite du retour, réglée pour viser le centre. */
+const needle = (back) => (slope, [cross, rise, leg]) => {
+  const w = writer(), { run, mark, put } = w, e = 8 * rad, L = 660;
+  run(232.31); mark('loop');
+  put('pitch', 0, L, 360 * Math.cos(e), 0.12); put('roll', 0, L, 360 * Math.sin(e), 0.12); run(L); mark('exit');
+  run(125.11); mark('turn');
+  put('hill', -20, 120, 17); put('turn', 0, 420, 180, 0.25); put('roll', -40, 120, 48); put('roll', 300, 460, -48); put('hill', 330, 470, -17); run(420);
+  run(back); mark('in');
+  put('turn', 0, 210, 90, 0.3); put('roll', -40, 80, 34); put('roll', 130, 250, -34); run(210);
+  run(cross / 2); mark('under'); put('hill', 60, 180, -13); run(cross / 2); mark('out');
+  put('hill', 200, 320, 10); put('turn', 0, 210, -90, 0.3); put('roll', -40, 80, -34); put('roll', 130, 250, 34); run(210);
+  run(40); mark('zero');
+  put('hill', 0, 140, 22); put('hill', 140, 420, -50); put('hill', 440, 580, 28 + rise); put('roll', 60, 540, 360); run(580);
+  run(leg); mark('last');
+  put('turn', 0, 400, -180, 0.26); put('roll', -50, 100, -42); put('roll', 300, 450, 42); run(400);
+  run(100);
+  return w.end();
+};
+
 /** Looping, bosse, grand virage, zero-g roll, deux corkscrews à la suite, virage final. */
 function four(slope, [turn1, rise, leg]) {
   const w = writer(), { run, mark, put } = w, e = 9 * rad;
@@ -92,6 +160,14 @@ export function close(path, make, x, keep) {
   return { line, marks: Object.fromEntries(Object.entries(make(-slope, x).marks).map(([k, v]) => [k, v + start])), found: x, miss: end, slope };
 }
 
+/** Le looping traversé en son centre. */
+function threaded(path) {
+  const at = (back) => { const q = close(path, needle(back), [20, 0, 200], true), loop = q.line.filter((v) => v.s > q.marks.loop && v.s < q.marks.exit).map((v) => v.P[0]), mid = (Math.min(...loop) + Math.max(...loop)) / 2; return { ...q, gap: q.line.find((v) => v.s >= q.marks.under).P[0] - mid }; };
+  let a = 0, b = 60, fa = at(a).gap, got = null;
+  for (let n = 0; n < 12; n++) { got = at(b); if (Math.abs(got.gap) < 0.1) break; const c = b - (got.gap * (b - a)) / (got.gap - fa); a = b; fa = got.gap; b = c; }
+  return got;
+}
+
 /** Le même, avec le passage sous le lift à l'abscisse `x`, là où la ligne du lift a une fente libre de chaque côté. */
 function crossing(path, x) {
   const at = (back) => { const r = close(path, under(back), [20, 0, 200], true); return { ...r, x: r.line.find((q) => q.s >= r.marks.under).P[0] }; };
@@ -100,4 +176,4 @@ function crossing(path, x) {
   return { ...got, back: b };
 }
 
-export const LAYOUTS = { under: (path) => crossing(path, 270.6), compact: (path) => close(path, compact, [480, 0, 60], false), four: (path) => close(path, four, [980, 0, 60], true) };
+export const LAYOUTS = { under: (path) => crossing(path, 270.6), compact: (path) => close(path, compact, [480, 0, 60], false), corner: (path) => close(path, corner, [420, 0, 40], true), triangle: (path) => close(path, triangle, [0, 0, 0], false), needle: threaded, snail: (path) => close(path, snail, [-170, 0, 100], false), four: (path) => close(path, four, [980, 0, 60], true) };

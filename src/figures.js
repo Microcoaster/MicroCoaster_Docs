@@ -63,6 +63,10 @@ const WORDS = {
     loop: (rows) => `La base, plateforme par plateforme, du bout de la ligne du lift jusqu'à l'arrière de son bloc : ${rows}.`,
     before: (rows) => `La base, première ligne, du bout de celle du lift jusqu'à la Platform-D qui s'y accroche : ${rows}.`,
     after: (rows) => `Seconde ligne, de la Platform-E accrochée en face jusqu'à l'arrière du bloc du lift : ${rows}.`,
+    inner: (rows) => `La petite ligne, à l'intérieur, de la Platform-E à la Platform-D : ${rows}.`,
+    thread: (rows) => `La base, première ligne, du bout de celle du lift jusqu'après le looping : ${rows}.`,
+    bend: (rows) => `Le demi-tour, de là jusqu'à la Platform-D accrochée sous le looping : ${rows}.`,
+    rest: (rows) => `Le retour, de la Platform-E accrochée en face jusqu'à l'arrière du bloc du lift : ${rows}.`,
     lift: 'Les supports du lift et de la descente restent ceux du kit : ils ne sont pas dans le tableau.',
     none: 'Aucun',
     cut: (cm) => `La spine et les deux rails se coupent à ${cm} cm, avec 3 cm de marge.`,
@@ -85,6 +89,10 @@ const WORDS = {
     loop: (rows) => `The base, platform by platform, from the end of the lift line to the back of its block: ${rows}.`,
     before: (rows) => `The base, first line, from the end of the lift line to the Platform-D that clips to it: ${rows}.`,
     after: (rows) => `Second line, from the Platform-E clipped on the other side to the back of the lift block: ${rows}.`,
+    inner: (rows) => `The short line inside, from the Platform-E to the Platform-D: ${rows}.`,
+    thread: (rows) => `The base, first line, from the end of the lift line to just past the loop: ${rows}.`,
+    bend: (rows) => `The half-turn, from there to the Platform-D clipped under the loop: ${rows}.`,
+    rest: (rows) => `The return, from the Platform-E clipped on the other side to the back of the lift block: ${rows}.`,
     lift: 'The supports of the lift and of the drop stay those of the kit: they are not in the table.',
     none: 'None',
     cut: (cm) => `Cut the spine and the two rails to ${cm} cm, which leaves 3 cm to spare.`,
@@ -111,7 +119,7 @@ function sheet(id, lang) {
   const s = load()[id];
   if (!s) return null;
   const w = WORDS[lang] || WORDS.en, cm = (mm) => `${Math.round(mm / 10)} cm`;
-  const notes = s.kit ? [...s.lines.map(([kind, types]) => w[kind](row(types))), w.lift] : [...s.lines.map(([kind, types]) => w[kind === 'main' ? 'base' : kind](row(types))), w.cut(Math.round((s.L + SPARE) / 10))];
+  const notes = s.kit ? [...s.lines.map(([kind, types]) => w[kind](row(s.kit === 'lite' ? [...types].reverse().join('') : types))), w.lift] : [...s.lines.map(([kind, types]) => w[kind === 'main' ? 'base' : kind](row(types))), w.cut(Math.round((s.L + SPARE) / 10))];
   const rows = s.supports.map((p, i) => {
     const pair = p.kind === 'frame' || p.kind === 'gantry' || p.kind === 'rung';
     const braces = (p.braces || []).map(([tubes]) => chain(tubes));
