@@ -19,8 +19,8 @@ Les modules sont en développement. Cette section les documente tels qu'ils sont
 | --- | --- | --- | --- |
 | [Switch Track](/modules/switch-track) | Déplace un tronçon de voie à gauche ou à droite | Firmware 2.0.0 écrit, mais il ne répond pas au ping de la Web App 0.1.0. Partie mécanique prête. Projet en pause | Interactif |
 | [Carte Switch Track](/modules/switch-track-board) | La carte de commande dédiée de l'aiguillage | Version 1.0 conçue et relue, non fabriquée | Alimentation, plan de la carte |
-| [Launch Track](/drive/launch-track) | Accélère le train avec une courroie crantée | Prototype fonctionnel. Squelette de firmware 0.1.0 | Interactif |
-| [Lift V2](/drive/smart-lift-hill) | Pilote le moteur de la chaîne et détecte la crête | Squelette de firmware 0.1.0 | Interactif |
+| [Launch Track](/drive/launch-track) | Accélère le train avec une chaîne | Prototype fonctionnel. Squelette de firmware 0.1.0 | Interactif |
+| [Lift V2](/drive/smart-lift-hill) | Fait tourner la chaîne à la vitesse et pendant la durée réglées | Squelette de firmware 0.1.0 | Interactif |
 | [Smoke Machine](/modules/smoke-machine) | Déclenche un effet de fumée pendant une durée réglée | Prototype fonctionnel. Spécification 0.1.0-alpha, firmware à écrire | Interactif |
 | [Audio Module](/modules/audio-module) | Joue des sons depuis une carte microSD | Firmware 0.0.0. La lecture et la liaison fonctionnent | Câblage |
 | [LED](/modules/led) | Éclairage | Pas encore de spécification | Aucun |

@@ -58,7 +58,7 @@ Nineteen shapes to try, from the camelback to the spike, are animated in [Elemen
 
 ## Speed
 
-**A loop takes too much speed.** Rework its shape: a teardrop, with a gradual entrance and exit. Adding a coach is not the answer. A full loop is detailed in [Building a looping](/layout/looping).
+**A loop takes too much speed.** Rework its shape: a teardrop, with a gradual entrance and exit. Adding a coach is not the answer. A full loop is detailed in [Looping](/layout/looping).
 
 **The train stops in a corkscrew.** Look for a badly clipped part that catches on the rail. The twist may also be too tight: redo it.
 

@@ -127,9 +127,9 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 | **Heartline** | An imaginary line that stands for the average position of the heart or body of the rider along the ride. | [The heartline](/layout/physics#the-heartline) |
 | **Immelmann** | The first element after the drop of the lift in the Legacy Kit layout. It is built in chapter 3 of the manual. | [3. Immelmann construction](/legacy/manual#3-immelmann-construction) |
 | **Inertia** (inertie) | The property of an object to resist a change in its motion. | [Forces](/layout/physics#forces) |
-| **Inversion** | An element in which the train goes upside down, such as the corkscrew and the looping. | [The shape](/layout/looping#the-shape) |
+| **Inversion** | An element in which the train goes upside down, such as the corkscrew and the looping. | [Comparing the elements](/layout/elements#comparing-the-elements) |
 | **Kinetic energy** (énergie cinétique) | The energy of motion, proportional to the mass and to the square of the speed. | [Energy](/layout/physics#energy) |
-| **Looping** | A vertical loop shaped like a teardrop. The page Building a looping details one. Also written loop on these pages. | [Looping](/layout/looping) |
+| **Looping** | A vertical loop shaped like a teardrop. Its page details one. Also written loop on these pages. | [Looping](/layout/looping) |
 | **Potential energy** (énergie potentielle) | The energy due to the height of the train, proportional to its mass and its height. | [Energy](/layout/physics#energy) |
 | **Stall** | A passage where the train hangs upside down at low speed. | [Stall](/layout/stall) |
 

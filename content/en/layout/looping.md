@@ -1,97 +1,50 @@
 ---
-title: Building a looping
-nav: Looping
-description: A vertical loop built with Legacy Series parts. Its shape, its dimensions, the complete list of parts and the order of assembly.
+title: Looping
+description: Looping: a full vertical turn, shaped like a teardrop. The Legacy Series parts, the supports and the assembly step by step.
 forum: circuits
 updated: 2027-01-01
 ---
 
-::assembly fig-looping | The train climbs the side, goes over the top upside down and comes out next to its entry
+A full vertical turn, shaped like a teardrop. The train goes over the top upside down, then comes out next to its entry. This size needs more drop than a kit lift gives. Three layouts show a smaller one, within reach of a kit: [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions) and [The eye of the needle](/layout/needle).
 
-A full vertical turn, shaped like a teardrop, upside down at the top. It is built with the [basic assemblies](/legacy/basics) of the system. Its physics is explained in [Loops](/layout/physics#loops).
+::assembly fig-looping | The train climbs one side, goes over the top upside down and comes out next to its entry
 
-**It is too tall for the lift of the kits.** This looping needs about 43 cm of drop: no kit gives that much, even with the [Height Expansion](/legacy/expansions#height-expansion). Behind a kit lift, build a smaller one. Three layouts give its shape and its supports: [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions) and [The eye of the needle](/layout/needle).
+## In short
 
-## The shape
-
-The shape comes down to three points.
-
-- **A gradual entrance and exit.** They are designed so that the train enters and leaves the loop smoothly.
-- **A teardrop or egg shape.** The loop looks like a teardrop, or an egg turned upside down. The entrance and the exit are rounded, in a half circle. The top is a more elongated curve.
-- **Curved track before and after.** The track that leads into the loop and the track that leaves it are curved. They guide the train into the inversion, then back onto the regular track. Their curvature is shaped to keep a constant force.
-
-![The loop seen from the side, its supports marked with the letters A to E, a Track-B on the side and a Track-C on a low support](manual:guide/12)
-
-The track comes in from one side, 8 cm above the table. It rises, crosses the other branch, climbs one side, goes over the top, comes down the other side, crosses the first branch again and leaves on the far side at the same height. The two branches do not touch: they pass side by side, as the end view further down shows. The loop is therefore slightly twisted, and its base shifts about 11 cm sideways between the entrance and the exit.
-
-| | |
-|---|---|
-| Total height above the table | about 40 cm |
-| Height of the loop, from the lowest rail to the rail at the top | about 31 cm |
-| Inner width of the teardrop | about 13 cm |
-| Radius at the top | about 6 cm |
-| Height of the crossing of the two branches | about 17 cm |
-| Height of the track at the entrance and at the exit | about 8 cm |
-| Footprint of the base, feet included | about 51 × 24 cm |
-| Length of track | about 1.12 m |
-
-## The supports
-
-On the side view, a circled letter set on a tube gives its length. These are the letters of the [supports](part:legacy-support-beams), from Support-A to Support-E: see [The five support lengths](/legacy/basics#the-five-support-lengths). The drawing marks the left half and the low supports on the right. The right half is the same, turned half a turn: what is in front on the left is behind on the right.
-
-Each half has six assemblies.
-
-- **A tall leaning leg** rises from a foot to the side of the loop, 28 cm above the table. It is made of three tubes set end to end, a Support-D, a Support-E and a Support-B from bottom to top, with a [Joint-C](part:legacy-joint-c) at each coupling.
-- **A leg under the crossing**: a Support-E that rises from a foot to the track, right next to the point where the branches cross.
-- **A bar** links the two legs. It is a Support-D, hung at the top from a [Joint-B](part:legacy-joint-b) slid over the Support-B of the tall leg, and at the bottom from a Joint-B slid over the top of the leg under the crossing.
-- **A brace** starts from a third foot and meets the leg under the crossing two thirds of the way up. It is made of a Support-D and a Support-B joined by a Joint-C.
-- **A low support** holds the curve near the crossing: a leaning Support-C, started from a short foot, propped by a post made of two Support-A. The first one stands in the platform, the second one leans towards the Support-C, and two Joint-A make the bend between them.
-- **An end post** holds the end of the curve: a Support-B standing in a platform.
-
-The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are the round mounts through which the track rests on a support. The Track-B is carried by a [Joint-A](part:legacy-joint-a), which lets it take the angle of the track. The Track-C is pushed straight into the end of the Support-C. The loop rests on eight mounts. The six Track-B are on the two sides, on each side of the crossing and on the two end posts. The two Track-C are on the two low supports.
-
-Eight mounts on 1.12 m of track make one rest about every 16 cm. The largest gap is at the top, with 28 cm of track between the two large legs.
-
-Here is where each mount holds the track. The distance is measured along the track, from the entry, and the height from the table.
-
-| No. | Distance from the entry | Height of the track | Support | Mount |
-|---|---|---|---|---|
-| 1 | 0 cm | 8 cm | End post | Track-B |
-| 2 | 13 cm | 10 cm | Low support | Track-C |
-| 3 | 28 cm | 19 cm | Leg under the crossing | Track-B |
-| 4 | 40 cm | 30 cm | Large leaning leg | Track-B |
-| 5 | 68 cm | 30 cm | Large leaning leg | Track-B |
-| 6 | 80 cm | 19 cm | Leg under the crossing | Track-B |
-| 7 | 95 cm | 10 cm | Low support | Track-C |
-| 8 | 108 cm | 8 cm | End post | Track-B |
+::figure fig-looping brief
 
 ## The parts
 
-The list below is complete, fasteners and track included.
+::figure fig-looping parts
 
-::kitstep looping 1
+## The tools
 
-This makes 265 parts. A bolt counts as one part with its nut.
+::figure fig-looping tools
 
-The spine and each rail are 1.15 m long, which leaves a 3 cm margin to trim. They come from the [Rails&Spine Replacement](part:legacy-rails-spine) set, sold in lengths of 2 m and more. The 120 [Track-A](part:legacy-track-a) and the eight [spine clips](part:legacy-spine-clip) make 128 crossties, that is one every 8.7 mm.
+## The place of each support
 
-## The base and the end view
+Distances are measured along the track, from its entry. The height goes from the table to the middle of the rails. Left and right are those of the train. For the tubes, A stands for Support-A, B for Support-B, and so on.
 
-![The list of parts, the base seen from above with seven arms, and the loop seen from the end on its base](manual:guide/13)
+| No. | Distance from the entry | Track height | Support | Tubes, bottom to top | Stands on |
+|---|---|---|---|---|---|
+| 1 | 0 cm | 8 cm | Upright post, elbow at the top | B | Platform 1 |
+| 2 | 13 cm | 10 cm | Low support, Track-C at the top | C, propped by A + A | Feet-A, platform 3, left. The prop: platform 3, 1st hole |
+| 3 | 28 cm | 19 cm | Leg under the crossing | E, and a brace D + B | Feet-D, platform 4, left. The brace: Feet-C, platform 5, left |
+| 4 | 40 cm | 30 cm | Tall leaning leg | D + E + B | Feet-B, platform 6, left |
+| 5 | 68 cm | 30 cm | Tall leaning leg | D + E + B | Feet-B, platform 1, right |
+| 6 | 80 cm | 19 cm | Leg under the crossing | E, and a brace D + B | Feet-D, platform 3, right. The brace: Feet-C, platform 2, right |
+| 7 | 95 cm | 10 cm | Low support, Track-C at the top | C, propped by A + A | Feet-A, platform 4, right. The prop: platform 4, 3rd hole |
+| 8 | 108 cm | 8 cm | Upright post, elbow at the top | B | Platform 6 |
 
-The middle drawing shows the base alone, seen from above. It is a line of six platforms set end to end: a [Platform-A](part:legacy-platform-a), a [Platform-B](part:legacy-platform-b), two [Platform-C](part:legacy-platform-c), a Platform-B and a Platform-A. The two Platform-C are turned one notch from the others, which shifts the line sideways. The way platforms link is described in [The platform connection](/legacy/basics#the-platform-connection).
+A bar, one Support-D, joins the tall leg and the leg under the crossing on each side: supports 3 and 4, then supports 5 and 6.
 
-The arms that leave the sides are feet, with a [Fundament](part:legacy-fundament) at the end of each. A foot carries a support away from the line of platforms: see [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a). Their length tells which they are: a [Feet-B](part:legacy-feet-b) on each Platform-A, a [Feet-C](part:legacy-feet-c) on each Platform-B, a [Feet-D](part:legacy-feet-d) and a [Feet-A](part:legacy-feet-a) on each Platform-C. The view from above draws seven feet. The eighth, the second Feet-A, is under the right-hand Support-C and shows on the side view.
+## The assembly
 
-The twelve Fundament are placed as follows: eight on the feet and four in the platforms, under the two end posts and under the two posts made of Support-A.
+::assembly looping-build | The whole build, from the first platform to the first run of the train
 
-The right-hand drawing shows the loop seen from the end. The two branches pass side by side there, and the legs spread out on both sides of the track down to the feet.
+The gestures are detailed in the basics of the system: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
 
-## Assembly
-
-::assembly looping-build | The looping is built in the order of the steps below. In the 3D view, the train runs through, and the hammer button replays the build
-
-Build in this order: the base, the supports, the mounts, the spine, the crossties, then the rails. The two halves are identical. Build the first one, then the second one turned half a turn. Each bolt takes its nut.
+The two halves are identical. Build the first one, then the second one turned half a turn. Each bolt takes its nut.
 
 1. **The base.** Link the six platforms in the order A, B, C, C, B, A. Turn the connection between each Platform-B and the Platform-C next to it by one notch, in the same direction at both ends.
 2. **The feet.** On one half, fit on the same side a Feet-B on the Platform-A, a Feet-C in the notch of the Platform-B nearest the Platform-A, and a Feet-D in the notch of the Platform-C nearest the middle of the base. Fit the Feet-A on the other side, in the notch of the Platform-C nearest the Platform-B. On the other half, swap the sides.
@@ -106,7 +59,10 @@ Build in this order: the base, the supports, the mounts, the spine, the crosstie
 11. **The spine.** Lay it from one mount to the next, in this order: end post, low support, crossing, side, top, side, crossing, low support, end post. Fix it on each mount with a spine clip.
 12. **The crossties.** Clip the 120 Track-A onto the spine, between the clips.
 13. **The rails.** Press the two rails into the ends of the crossties, from one end to the other.
+14. **The adjustment.** Tilt the heads so that the track is not forced anywhere, then tighten the 24 bolts with the Allen key. Push the train by hand through the whole element.
 
-The handling of the track is detailed in the [Legacy Kit manual](/legacy/manual), in chapters 8 to 12.
+## Joining and testing
 
-A loop costs speed. If yours takes too much, see [Designing a layout](/layout/design#speed).
+The track enters and leaves 8 cm above the table, and the exit shifts sideways by 11 cm. At the bottom of the drop, the track of a kit passes about 5 cm above the table: bring it up gently by 3 cm before the element, over about twenty centimetres.
+
+The joint at both ends is the same for every element: see [Joining an element](/layout/joining). Then release the train from the top of the lift. If it stalls or comes out too slowly, see [Speed](/layout/design#speed).

@@ -13,7 +13,7 @@ Le lift et la descente du [Legacy Kit](part:kit-legacy-kit), puis les figures qu
 ## Le parcours
 
 1. **La descente.** C'est celle du Legacy Kit, sans changement.
-2. **Le looping.** 15 cm de haut, juste après la descente, quand le train va le plus vite. La sortie se décale de 6 cm pour passer à côté de l'entrée. Il a la forme de [celui de la page Construire un looping](/layout/looping), en plus petit.
+2. **Le looping.** 15 cm de haut, juste après la descente, quand le train va le plus vite. La sortie se décale de 6 cm pour passer à côté de l'entrée. Il a la forme de [celui de la page Looping](/layout/looping), en plus petit.
 3. **Le grand virage incliné.** Un demi-tour presque à plat, qui ramène le train vers le lift.
 4. **Le corkscrew.** 11 cm de haut.
 5. **La bosse.** 5 cm, pour un peu d'[airtime](/layout/elements#bosses-et-descentes) avant la fin.

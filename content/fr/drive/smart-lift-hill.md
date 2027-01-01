@@ -7,7 +7,9 @@ status: prototype
 updated: 2026-12-31
 ---
 
-Le Lift V2 est la version connectée du lift, construite autour de sa propre carte électronique (PCB) et pilotée depuis la Web App. Il est en cours de développement. Le [Lift V1](/drive/lift-hill) est celui déjà sorti avec la Legacy Series. Elle pilote le moteur de la chaîne, surveille la vitesse réelle et détecte l'arrivée au sommet.
+Le Lift V2 est la version connectée du lift, construite autour de sa propre carte électronique (PCB) et pilotée depuis la Web App. Il est en cours de développement. Le [Lift V1](/drive/lift-hill) est celui déjà sorti avec la Legacy Series. Elle pilote le moteur de la chaîne. La vitesse et la durée de la montée se règlent : sur 20 secondes, la chaîne tourne pendant 20 secondes, puis s'arrête.
+
+Le module ne sait pas quand le train arrive en haut : c'est la durée qui compte. Le squelette de firmware ci-dessous prévoit encore un capteur de crête. Il reste à l'aligner sur ce principe. Un capteur en bas, pour détecter l'arrivée du train, est à l'étude.
 
 ::diagram lift
 

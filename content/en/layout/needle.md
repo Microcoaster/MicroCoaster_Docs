@@ -13,7 +13,7 @@ The lift and drop of the [Legacy Plus](/legacy/plus-layout), and a 20 cm loop th
 ## The ride
 
 1. **The drop.** The one from the Legacy Plus, unchanged.
-2. **The loop.** 20 cm high. It is wide enough for the train to pass between its two sides. It has the shape of [the one on the Building a looping page](/layout/looping), only smaller.
+2. **The loop.** 20 cm high. It is wide enough for the train to pass between its two sides. It has the shape of [the one on the Looping page](/layout/looping), only smaller.
 3. **The half-turn.** Wide and banked, it climbs back to 13 cm above the table.
 4. **The eye.** A quarter-turn, and the train crosses the loop through the middle, 17 cm above the table.
 5. **[The zero-g roll](/layout/zero-g-roll).** A hill during which the train makes a full turn on itself.

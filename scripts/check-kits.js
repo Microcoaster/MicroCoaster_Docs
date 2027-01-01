@@ -92,6 +92,11 @@ for (const kit of Object.values(cat.kits)) {
         if (has) fail(where, `grille ::kitstep ${step.n} : le train se montre sur sa page, /legacy/train`);
         continue;
       }
+      if (step.parts.length && !has && text.includes(`::figure fig-${kit.id} parts`)) { // une figure : sa liste vient de data/figures.json, et les deux doivent dire la même chose
+        const sum = (list) => list.reduce((n, l) => n + Number(l.qty), 0), figure = require('../src/figures').parts(`fig-${kit.id}`);
+        if (sum(figure) !== sum(step.parts)) fail(where, `${sum(figure)} pièces dans data/figures.json, ${sum(step.parts)} dans data/kits/${kit.id}.json`);
+        continue;
+      }
       if (step.parts.length && !has) fail(where, `pas de grille ::kitstep pour l'étape ${step.n}`);
       if (!step.parts.length && has) fail(where, `grille ::kitstep pour l'étape ${step.n}, qui n'a pas de pièce`);
       if (kit.item && !new RegExp(`^##+ .*${String(step.title[lang]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm').test(text)) {

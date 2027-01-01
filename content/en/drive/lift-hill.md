@@ -47,11 +47,14 @@ The knob that the lift unit labels "Speed-Controll" is the speed control. Turnin
 
 ::gallery kit-legacy-kit 10 | The 18650 cell in the lift unit, cover removed
 
-::assembly cell-in | The cover comes off, the cell goes into its slot, the cover goes back on
+::assembly cell-in | The cover slides up, the cell goes into its slot, its + on the side the train comes from, then the cover slides back down
+
+The cover comes off by sliding straight up. Do not pull it towards you. It goes back the same way, from top to bottom.
 
 | | |
 | --- | --- |
 | Cell | One 18650 lithium cell, 3.7 V |
+| Direction | The − on the lift side, where the track climbs. The + on the other side, where the train comes in |
 | Capacity | 2000 mAh at least. The ideal is 3000 to 3500 mAh |
 | Included | No. The cell is bought separately |
 | Charging | Separately, in an 18650 charger. The lift unit does not charge the cell |

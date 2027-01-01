@@ -1,6 +1,6 @@
 /* La boucle de l'accu du lift (directive ::assembly) :
-     cell-in         le capot s'enlève, l'accu 18650 entre dans son logement, le capot revient
-   Le sens de l'accu n'est pas confirmé : ses deux bouts sont pareils, sans + ni -. Passer 1 (le + du côté de l'anneau) ou -1 (du côté du disque) à `cell` pour le montrer.
+     cell-in         le capot glisse vers le haut, l'accu 18650 entre dans son logement, le capot redescend
+   Sens de l'accu, donné par MicroCoaster : le - du côté où la voie monte (l'anneau), le + du côté où le train arrive (le disque), donc -1 passé à `cell`.
    Le logement et le capot, absents du modèle du bloc, sont dessinés d'après la photo de la boutique. Cotes en millimètres, repère du bloc. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
@@ -97,12 +97,13 @@ function cell(kit, plus) {
   lid.add(panel);
   scene.add(lid);
   const black = new THREE.Color(kit.INK.fresh), grey = new THREE.Color(kit.INK.built);
-  const X = { off: 0.7, laid: 2.3, come: 2.5, tilt: 4.2, seat: 5.4, lift: 6.0, shut: 7.6, total: 9.6 };
+  const X = { off: 0.7, laid: 3.1, come: 3.3, tilt: 5.0, seat: 6.2, lift: 6.8, shut: 9.2, total: 11.2 };
+  const RISE = 30, SLIDE = 1.1; // la course du capot, et le temps qu'il met à la parcourir
   const pose = (t) => {
-    const out = smooth((t - X.off) / 0.6) - smooth((t - X.shut + 0.6) / 0.6), away = smooth((t - X.off - 0.4) / (X.laid - X.off - 0.4)) - smooth((t - X.lift) / (X.shut - X.lift - 0.4));
-    // Le capot sort droit, puis se couche devant, face visible vers le haut.
+    // Le capot glisse droit vers le haut dans ses rainures. Dégagé, il passe devant et se couche, face visible vers le haut. Au retour, l'inverse.
+    const up = smooth((t - X.off) / SLIDE) - smooth((t - X.shut + SLIDE) / SLIDE), away = smooth((t - X.off - SLIDE) / (X.laid - X.off - SLIDE)) - smooth((t - X.lift) / (X.shut - SLIDE - X.lift));
     lid.rotation.set((-Math.PI / 2) * away, 0, 0);
-    lid.position.set(6 * away, -10.35 * away + 16 * Math.sin(Math.PI * away), 14 * out + 66 * away);
+    lid.position.set(6 * away, RISE * up * (1 - away) - 10.35 * away + 12 * Math.sin(Math.PI * away), 80 * away);
     fresh.color.copy(grey).lerp(black, smooth((t - 0.3) / 0.4) * (1 - smooth((t - X.shut - 0.2) / 0.5)));
     // L'accu arrive de biais, un bout d'abord contre son contact, puis l'autre bout se couche.
     const come = smooth((t - X.come) / (X.tilt - X.come)), seat = smooth((t - X.tilt) / (X.seat - X.tilt)), swing = 0.42 * (1 - seat);
@@ -116,4 +117,4 @@ function cell(kit, plus) {
   return { scene, camera, pose, total: X.total, done: X.shut, blur: 10, fps: 20 };
 }
 
-export const CELL_IN = { 'cell-in': (kit) => cell(kit, 0) };
+export const CELL_IN = { 'cell-in': (kit) => cell(kit, -1) };

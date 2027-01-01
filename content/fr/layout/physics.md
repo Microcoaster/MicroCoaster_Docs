@@ -115,7 +115,7 @@ Un sommet atteint presque sans vitesse est l'endroit où un train s'arrête et r
 
 ### Loopings
 
-Un looping est un tour vertical complet, avec le train la tête en bas au sommet. Il a la forme d'une goutte plutôt que d'un cercle : voir [La forme](/layout/looping#la-forme).
+Un looping est un tour vertical complet, avec le train la tête en bas au sommet. Il a la forme d'une goutte plutôt que d'un cercle : l'entrée et la sortie sont larges et progressives, le sommet est serré. Un looping rond ferait passer le train d'un coup du plat à la courbe.
 
 Au sommet, la gravité pointe vers le centre de la courbe. Elle peut faire tout le virage seule si le train passe à v = √(g·r), où r est le rayon au sommet. C'est la vitesse minimale. Plus vite, le train appuie sur les rails. Moins vite, il est suspendu aux roues qui passent sous les rails. C'est un stall, qui demande plus aux supports : voir [Les supports](/layout/design#les-supports).
 
@@ -123,7 +123,7 @@ Cela explique la goutte. Un petit rayon au sommet demande peu de vitesse à cet 
 
 ::assembly loop-shapes | Un looping rond, puis une goutte de même hauteur, pris du même élan et sans pertes. Plus le trait est long, plus la force ressentie est grande. Le temps est ralenti
 
-Le looping de la page [Construire un looping](/layout/looping) fait environ 31 cm de haut, du point le plus bas de la voie au sommet. Son rayon est d'environ 6 cm au sommet et d'environ 30 cm dans les creux de chaque côté.
+Le looping de la page [Looping](/layout/looping) fait environ 31 cm de haut, du point le plus bas de la voie au sommet. Son rayon est d'environ 6 cm au sommet et d'environ 30 cm dans les creux de chaque côté.
 
 ### Corkscrews
 
@@ -187,7 +187,7 @@ Les formules sont celles des sections précédentes.
 - Hauteur de départ pour un looping de hauteur H et de rayon r au sommet : H + r/2 sans pertes, (H + r/2)/(1 − p) avec des pertes.
 - Force latérale dans une courbe à plat : v²/(r·g). Inclinaison qui l'annule : tan(angle) = v²/(r·g).
 
-Les hauteurs de l'exemple viennent des kits. Le circuit du Legacy Kit fait 35 cm de haut et celui du Starter Kit 24 cm : les descentes sont donc prises à 30 cm et à 20 cm. Le looping est celui de [Construire un looping](/layout/looping), aux dimensions données dans [Loopings](/layout/physics#loopings).
+Les hauteurs de l'exemple viennent des kits. Le circuit du Legacy Kit fait 35 cm de haut et celui du Starter Kit 24 cm : les descentes sont donc prises à 30 cm et à 20 cm. Le looping est celui de [Looping](/layout/looping), aux dimensions données dans [Loopings](/layout/physics#loopings).
 
 | Question | Données | Résultat |
 |---|---|---|

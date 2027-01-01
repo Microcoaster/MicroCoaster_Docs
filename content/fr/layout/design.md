@@ -58,7 +58,7 @@ Dix-neuf formes à essayer, du camelback à la flèche, sont animées dans [Les 
 
 ## La vitesse
 
-**Un looping prend trop de vitesse.** Reprenez sa forme : une goutte, avec une entrée et une sortie progressives. Ajouter un wagon n'est pas la solution. Un looping complet est détaillé dans [Construire un looping](/layout/looping).
+**Un looping prend trop de vitesse.** Reprenez sa forme : une goutte, avec une entrée et une sortie progressives. Ajouter un wagon n'est pas la solution. Un looping complet est détaillé dans [Looping](/layout/looping).
 
 **Le train s'arrête dans un corkscrew.** Cherchez une pièce mal clipsée qui accroche le rail. La vrille est peut-être aussi trop serrée : refaites-la.
 

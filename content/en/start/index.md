@@ -92,7 +92,7 @@ The name of the page is written next to each subject.
 - [Helixes](/layout/physics#helixes) Coaster physics
 - [Immelmann](/layout/immelmann) Legacy Series elements
 - [Inertia](/layout/physics#forces) Coaster physics
-- [Inversion](/layout/looping#the-shape) Building a looping
+- [Inversion](/layout/elements#comparing-the-elements) Elements
 - ["Items" list](/legacy/train#the-parts-of-the-train) The Legacy train
 - [Joint too tight or too loose](/legacy/basics#a-joint-too-tight-or-too-loose) System fundamentals
 - [Joint-A](/legacy/basics#joint-a-to-joint-a) System fundamentals
@@ -115,9 +115,7 @@ The name of the page is written next to each subject.
 - [Lift-Segment-E](part:legacy-lift-top) Lift-Segment-E
 - [Link with hook](/legacy/chain#the-order-of-the-links) Assembling and fitting the chain
 - [Looping](/layout/looping)
-- [Looping, shape and dimensions](/layout/looping#the-shape) Building a looping
-- [Looping, parts list](/layout/looping#the-parts) Building a looping
-- [Looping, supports](/layout/looping#the-supports) Building a looping
+- [Looping, shape and dimensions](/layout/physics#loops) Coaster physics
 - [Loops, the physics](/layout/physics#loops) Coaster physics
 - [M2x4 and M2x5 fasteners](/start/before-you-build#fasteners) Before you build
 - [Manual](/start/manuals#one-manual-per-kit) The manuals and the guide
@@ -249,7 +247,7 @@ The pages of the documentation, in the order of the table of contents.
 - [Founders Edition](/founders/overview)
 - **Legacy Series**: [Legacy Series kits](/legacy/kits), [System fundamentals](/legacy/basics), [Laying and shaping the track](/legacy/track), [Starter Kit Lite manual](/legacy/lite-manual), [Starter Kit manual](/legacy/starter-manual), [Legacy Kit manual](/legacy/manual), [Assembling and fitting the chain](/legacy/chain), [The Legacy train](/legacy/train), [First run and settings](/legacy/first-run), [Legacy Series expansions](/legacy/expansions), [Taking apart, reusing, storing](/legacy/take-apart)
 - **Legacy Series layouts**: [Layouts to build](/layout/circuits), [The Legacy Plus layout](/legacy/plus-layout), [The triangle](/layout/triangle), [Under the lift](/layout/under-lift), [A desktop layout](/layout/compact), [The snail](/layout/snail), [A complete layout](/layout/classic), [The corner](/layout/corner), [The eye of the needle](/layout/needle), [Four inversions](/layout/four-inversions), [Designing a layout](/layout/design), [Coaster physics](/layout/physics)
-- **Legacy Series elements**: [Elements](/layout/elements), [Joining an element](/layout/joining), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Tall top hat](/layout/top-hat-tall), [101-degree top hat](/layout/top-hat-launch), [Helix](/layout/helix), [S-curve](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Building a looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Spike](/layout/spike)
+- **Legacy Series elements**: [Elements](/layout/elements), [Joining an element](/layout/joining), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Tall top hat](/layout/top-hat-tall), [101-degree top hat](/layout/top-hat-launch), [Helix](/layout/helix), [S-curve](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Spike](/layout/spike)
 - **Legacy Series modules**: [Modules](/drive/coming-soon), [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run)
 - **Zephyr**: [Zephyr](/zephyr/overview), [Printable all-in-one model](/zephyr/printable-model)
 - **Help**: [Troubleshooting](/help/troubleshooting), [Support and warranty](/help/support)

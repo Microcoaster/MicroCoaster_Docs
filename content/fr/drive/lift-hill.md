@@ -47,11 +47,14 @@ Le bouton que le bloc du lift nomme « Speed-Controll » est le bouton de vitess
 
 ::gallery kit-legacy-kit 10 | L'accu 18650 dans le bloc du lift, capot retiré
 
-::assembly cell-in | Le capot s'enlève, l'accu entre dans son logement, le capot revient
+::assembly cell-in | Le capot glisse vers le haut, l'accu entre dans son logement, le + du côté où le train arrive, puis le capot redescend
+
+Le capot se retire en glissant droit vers le haut. Ne tirez pas dessus vers vous. Il se remet par le même chemin, de haut en bas.
 
 | | |
 | --- | --- |
 | Accu | Un accu lithium 18650, 3,7 V |
+| Sens | Le − du côté du lift, là où la voie monte. Le + de l'autre côté, là où le train arrive |
 | Capacité | 2000 mAh au minimum. L'idéal est de 3000 à 3500 mAh |
 | Fourni | Non. L'accu s'achète séparément |
 | Charge | À part, dans un chargeur pour accus 18650. Le bloc du lift ne charge pas l'accu |

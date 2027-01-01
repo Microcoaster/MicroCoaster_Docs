@@ -13,7 +13,7 @@ This page is written for the Legacy Series. Find your symptom, try the fix. If i
 | --- | --- | --- |
 | Stalls on the last element | Element too high, crossties out of balance, wrong fasteners in the lift | Check that the lift is screwed with M2x4 and not M2x5. Balance every crosstie and check the banking. Rebuild the element |
 | Slow everywhere | Kinks in the rails, clips out of line, track that flexes | Realign the clips with the rails, smooth the rails, add supports and braces |
-| Does not pass a loop | The shape of the loop drains the speed | Rework its shape: a teardrop, with [a gradual entrance and exit](/layout/looping#the-shape). Adding a coach does not help |
+| Does not pass a loop | The shape of the loop drains the speed | Rework its shape: a teardrop, with [a gradual entrance and exit](/layout/physics#loops). Adding a coach does not help |
 | Stops in a corkscrew | A badly clipped part catches the rail, or the twist is too tight | Push the train through by hand to find the spot. Clip again, even out the crossties, redo the twist |
 | Does not come back onto the lift | Speed lost in a banked section earlier in the layout | Correct the banking of the lower sections, raise the hill before. Loosen the brake |
 | Stops in the brake run, before the lift | Brake too tight | Loosen its two screws a little at a time: see [Brake run](/drive/brake-run#using-it) |
@@ -43,7 +43,7 @@ If the track flexes under the train, the fix is to add a support: see [Supports]
 | The train stalls at the foot of the lift | Not enough speed to jump onto the straight segment. Known on every kit | Help it with a finger |
 | Coaches come apart on the lift | Wrong fasteners in the lift segments | Use M2x4 |
 | The lift stays slow whatever the knob | The speed control changes the speed of the chain very little | Nothing to fix: this is normal |
-| The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, then charge it separately, in a charger. See [The lift's cell](/drive/lift-hill#the-cell) |
+| The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, the − on the side where the track climbs, then charge it separately, in a charger. See [The lift's cell](/drive/lift-hill#the-cell) |
 
 ### The chain the wrong way round
 

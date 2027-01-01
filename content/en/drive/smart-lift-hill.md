@@ -7,7 +7,9 @@ status: prototype
 updated: 2026-12-31
 ---
 
-The Lift V2 is the connected version of the lift, built around its own circuit board (PCB) and driven from the Web App. It is being developed. The [Lift V1](/drive/lift-hill) is the one already released with the Legacy Series. It drives the chain motor, watches the real speed and detects the arrival at the top.
+The Lift V2 is the connected version of the lift, built around its own circuit board (PCB) and driven from the Web App. It is being developed. The [Lift V1](/drive/lift-hill) is the one already released with the Legacy Series. It drives the chain motor. The speed and the time of the climb can be set: at 20 seconds, the chain runs for 20 seconds, then stops.
+
+The module does not know when the train reaches the top: the time is what counts. The firmware skeleton below still plans a crest sensor. It has yet to be brought in line with this principle. A sensor at the foot, to detect the train, is being considered.
 
 ::diagram lift
 

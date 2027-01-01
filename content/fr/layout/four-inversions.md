@@ -13,7 +13,7 @@ Le lift et la descente du [Legacy Plus](/legacy/plus-layout), puis quatre passag
 ## Le parcours
 
 1. **La descente.** C'est celle du Legacy Plus, sans changement.
-2. **Le looping.** 17 cm de haut. Il commence un peu après la descente, pour laisser passer un support entre les deux. Il a la forme de [celui de la page Construire un looping](/layout/looping), en plus petit.
+2. **Le looping.** 17 cm de haut. Il commence un peu après la descente, pour laisser passer un support entre les deux. Il a la forme de [celui de la page Looping](/layout/looping), en plus petit.
 3. **La bosse.** 5 cm.
 4. **Le grand virage incliné.** Un demi-tour presque à plat, qui ramène le train vers le lift.
 5. **[Le zero-g roll](/layout/zero-g-roll).** Une bosse de 17 cm pendant laquelle le train fait un tour complet sur lui-même.

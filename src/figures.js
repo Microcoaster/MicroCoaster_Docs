@@ -176,7 +176,7 @@ const GUIDE = {
     crossties: (n) => `Clipsez les ${n} Track-A entre les clips, à écart régulier : un peu moins de 9 mm de l'une à l'autre.`,
     rails: (cm) => `Coupez-en deux à ${cm} cm. Pressez le premier dans les traverses d'un bout à l'autre, puis le second.`,
     last: (n) => `Inclinez les têtes pour que la voie ne force nulle part, puis serrez les ${n} boulons à la clé Allen. Poussez le train à la main sur toute la figure.`,
-    tools: [['imbuss', 'Clé Allen'], ['razor', 'Lame'], ['', 'Mètre ruban']],
+    tools: [['tool-allen', 'Clé Allen'], ['tool-blade', 'Lame'], ['tool-tape', 'Mètre ruban']],
     head: 'Posé sur',
     brief: { H: 'Hauteur', L: 'Longueur de voie', box: 'Place au sol', ends: 'Hauteur de la voie', bolts: 'Boulons à serrer', need: 'Descente à prévoir avant', turns: 'Inversions', exit: 'Sortie', track: 'Système de voie' },
     needs: { launch: "Un launch : un lift n'y suffit pas", self: 'Aucune : elle est la descente', flat: "Aucune : elle ne monte pas", high: 'Aucune : elle part de haut' }, exits: { same: 'Dans le même sens', half: 'Demi-tour', back: 'Par où le train est venu' },
@@ -222,7 +222,7 @@ const GUIDE = {
     crossties: (n) => `Clip on the ${n} Track-A between the clips, evenly spaced: a little under 9 mm from one to the next.`,
     rails: (cm) => `Cut two to ${cm} cm. Press the first one into the crossties from end to end, then the second.`,
     last: (n) => `Tilt the heads so that the track is not forced anywhere, then tighten the ${n} bolts with the Allen key. Push the train by hand over the whole element.`,
-    tools: [['imbuss', 'Allen key'], ['razor', 'Blade'], ['', 'Tape measure']],
+    tools: [['tool-allen', 'Allen key'], ['tool-blade', 'Blade'], ['tool-tape', 'Tape measure']],
     head: 'Stands on',
     brief: { H: 'Height', L: 'Track length', box: 'Floor space', ends: 'Track height', bolts: 'Bolts to tighten', need: 'Drop needed before it', turns: 'Inversions', exit: 'Exit', track: 'Track system' },
     needs: { launch: 'A launch: a lift is not enough', self: 'None: it is the drop', flat: 'None: it does not climb', high: 'None: it starts high up' }, exits: { same: 'Same way', half: 'Half-turn', back: 'The way the train came in' },
@@ -269,7 +269,7 @@ function guide(id, lang) {
    `high` : elle part de haut), le nombre d'inversions, et par où le train ressort. Le tableau de layout/elements donne les mêmes valeurs. */
 const FACTS = {
   'fig-camelback': [21, 0, 'same'], 'fig-bunny': [12, 0, 'same'], 'fig-double-down': ['self', 0, 'same'], 'fig-top-hat': [24, 0, 'same'], 'fig-top-hat-tall': [37, 0, 'same'], 'fig-top-hat-launch': ['launch', 0, 'same'],
-  'fig-helix': ['high', 0, 'same'], 'fig-s-curve': ['flat', 0, 'same'], 'fig-overbank': [19, 0, 'half'], 'fig-heartline-roll': [6, 1, 'same'], 'fig-corkscrew': [20, 1, 'same'], 'fig-zero-g': [23, 1, 'same'], 'fig-stall': [23, 1, 'same'],
+  'fig-helix': ['high', 0, 'same'], 'fig-s-curve': ['flat', 0, 'same'], 'fig-overbank': [19, 0, 'half'], 'fig-looping': [43, 1, 'same'], 'fig-heartline-roll': [6, 1, 'same'], 'fig-corkscrew': [20, 1, 'same'], 'fig-zero-g': [23, 1, 'same'], 'fig-stall': [23, 1, 'same'],
   'fig-cobra-roll': [25, 2, 'half'], 'fig-sea-serpent': [25, 2, 'same'], 'fig-immelmann': [25, 1, 'half'], 'fig-dive-loop': [20, 1, 'half'], 'fig-spike': ['launch', 0, 'back'],
 };
 /** Les mesures d'une figure, lues dans sa scène : [[nom, valeur]]. */

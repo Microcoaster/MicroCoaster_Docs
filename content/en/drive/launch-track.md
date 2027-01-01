@@ -1,6 +1,6 @@
 ---
 title: Launch Track
-description: The launch module of MicroCoaster, driven by a toothed belt. How it works, the pins and settings of its firmware skeleton, its planned speed profile and where the project stands.
+description: The launch module of MicroCoaster, driven by a chain. How it works, the pins and settings of its firmware skeleton, its planned speed profile and where the project stands.
 forum: propulsion
 status: prototype
 access: team
@@ -14,23 +14,23 @@ The Launch Track is not on sale and has no release date. A first prototype works
 
 ## How it works
 
-A launch accelerates the train over a short length of track, in place of hauling it to the top of a lift. A motor drives a pulley, the pulley turns a toothed belt, and a catch car fixed to the belt takes hold of the train, carries it while accelerating, then lets it go.
+A launch accelerates the train over a short length of track, in place of hauling it to the top of a lift. A motor drives a sprocket, the sprocket turns a chain, and a catch car fixed to the chain takes hold of the train, carries it while accelerating, then lets it go.
 
 ::diagram launch
 
-Everything rests on one question: is the catch car where the module thinks it is, and is it really carrying the train? An encoder on the pulley shaft answers both. It gives the speed of the belt, which lets the module follow the acceleration ramp, and the position of the catch car, which lets it be brought back home after each launch.
+Everything rests on one question: is the catch car where the module thinks it is, and is it really carrying the train? An encoder on the sprocket shaft answers both. It gives the speed of the chain, which lets the module follow the acceleration ramp, and the position of the catch car, which lets it be brought back home after each launch.
 
 Three rules apply:
 
 - no launch is decided by the module. It carries out an order of the server, which alone knows whether the track ahead is clear;
 - the catch car must be at home before a train is accepted. Otherwise it latches in the wrong place, or not at all;
-- a lasting gap between the speed asked and the speed measured means the catch car is slipping. Everything is cut, because pushing on wears the belt and ends up damaging the latch under the train.
+- a lasting gap between the speed asked and the speed measured means the catch car is slipping. Everything is cut, because pushing on wears the chain and ends up damaging the latch under the train.
 
 ## Specifications
 
 | | |
 | --- | --- |
-| Drive | GT2 toothed belt driven by a brushless motor, chosen for a smooth acceleration |
+| Drive | Chain driven by a brushless motor, chosen for a smooth acceleration |
 | Directions | Both |
 | Swing launch | Planned: the train goes back and forth to gain speed |
 | Lengths | 500 mm, 1000 mm and 2500 mm planned |
@@ -43,7 +43,7 @@ Three rules apply:
 | --- | --- | --- |
 | `LAUNCH_SPEED_PERCENT` | 85 | Speed at the end of the ramp |
 | `RAMP_UP_MS` | 700 | Character of the launch: short and brutal, or long and gradual |
-| `RAMP_DOWN_MS` | 900 | Slowdown of the belt after the release |
+| `RAMP_DOWN_MS` | 900 | Slowdown of the chain after the release |
 | `RETURN_SPEED_PERCENT` | 30 | Speed of the catch car on its way home |
 | `SLIP_TOLERANCE_PERCENT` | 15 | Gap tolerated before slip is declared |
 | `LAUNCH_TIMEOUT_MS` | 4000 | An exit never seen becomes a fault |
@@ -57,7 +57,7 @@ Pins of the firmware skeleton. The hardware is not final.
 
 | Function | ESP32 pin |
 | --- | --- |
-| Motor PWM, belt speed | GPIO 25 |
+| Motor PWM, chain speed | GPIO 25 |
 | Motor direction | GPIO 26 |
 | Motor enable | GPIO 27 |
 | Encoder channel A, speed and position | GPIO 34 |
@@ -86,7 +86,7 @@ The module will detect the following faults.
 
 | Fault | What the module will do |
 | --- | --- |
-| The belt slips by more than 15 % for a lasting time | Cut everything and go to `FAULT` |
+| The chain slips by more than 15 % for a lasting time | Cut everything and go to `FAULT` |
 | The exit sensor sees no train within 4 s | Go to `FAULT` |
 | The catch car does not find its home within 6 s | Go to `FAULT` |
 | The launch lacks bite, or the catch car slips | Lengthen `RAMP_UP_MS`. It is the first setting to revisit |

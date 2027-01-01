@@ -115,7 +115,7 @@ A crest reached with almost no speed is where a train stops and rolls back. Keep
 
 ### Loops
 
-A loop is a full vertical turn, with the train upside down at the top. It is shaped like a teardrop rather than a circle: see [The shape](/layout/looping#the-shape).
+A loop is a full vertical turn, with the train upside down at the top. It is shaped like a teardrop rather than a circle: the entrance and the exit are wide and gradual, the top is tight. A round loop would take the train from flat to curved all at once.
 
 At the top, gravity points to the centre of the curve. It can do all the turning alone if the train goes at v = √(g·r), where r is the radius at the top. This is the minimum speed. Faster, the train presses on the rails. Slower, it hangs from the wheels under the rails. This is a stall, which asks more of the supports: see [Supports](/layout/design#supports).
 
@@ -123,7 +123,7 @@ This explains the teardrop. A small radius at the top asks for little speed ther
 
 ::assembly loop-shapes | A round loop, then a teardrop of the same height, taken in one run without losses. The longer the line, the greater the force felt. Time is slowed down
 
-The loop of the page [Building a looping](/layout/looping) is about 31 cm high from the lowest point of the track to the top. Its radius is about 6 cm at the top and about 30 cm in the valleys on each side.
+The loop of the page [Looping](/layout/looping) is about 31 cm high from the lowest point of the track to the top. Its radius is about 6 cm at the top and about 30 cm in the valleys on each side.
 
 ### Corkscrews
 
@@ -187,7 +187,7 @@ The formulas are those of the sections above.
 - Starting height for a loop of height H and top radius r: H + r/2 without losses, (H + r/2)/(1 − p) with losses.
 - Side force in a flat curve: v²/(r·g). Banking that cancels it: tan(angle) = v²/(r·g).
 
-The heights of the example come from the kits. The layout of the Legacy Kit is 35 cm high and the one of the Starter Kit is 24 cm high, so the drops are taken at 30 cm and 20 cm. The loop is the one of [Building a looping](/layout/looping), with the dimensions given in [Loops](/layout/physics#loops).
+The heights of the example come from the kits. The layout of the Legacy Kit is 35 cm high and the one of the Starter Kit is 24 cm high, so the drops are taken at 30 cm and 20 cm. The loop is the one of [Looping](/layout/looping), with the dimensions given in [Loops](/layout/physics#loops).
 
 | Question | Data | Result |
 |---|---|---|

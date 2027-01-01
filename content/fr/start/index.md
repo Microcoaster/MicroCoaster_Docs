@@ -98,7 +98,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Index des pièces, Starter Kit](/legacy/starter-manual#9-index-des-pieces) Manuel du Starter Kit
 - [Index des pièces, Starter Kit Lite](/legacy/lite-manual#9-index-des-pieces) Manuel du Starter Kit Lite
 - [Inertie](/layout/physics#les-forces) La physique d'un coaster
-- [Inversion](/layout/looping#la-forme) Construire un looping
+- [Inversion](/layout/elements#comparer-les-figures) Les figures
 - [Joint trop serré ou trop lâche](/legacy/basics#un-joint-trop-serre-ou-trop-lache) Les bases du système
 - [Joint-A](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Joint-B](/legacy/basics#joint-a-sur-joint-b) Les bases du système
@@ -115,9 +115,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Liste « Items »](/legacy/train#les-pieces-du-train) Le train Legacy
 - [Longueurs des supports](/legacy/basics#les-cinq-longueurs-de-supports) Les bases du système
 - [Looping](/layout/looping)
-- [Looping, forme et dimensions](/layout/looping#la-forme) Construire un looping
-- [Looping, liste des pièces](/layout/looping#les-pieces) Construire un looping
-- [Looping, supports](/layout/looping#les-supports) Construire un looping
+- [Looping, forme et dimensions](/layout/physics#loopings) La physique d'un coaster
 - [Loopings, la physique](/layout/physics#loopings) La physique d'un coaster
 - [Maillon à crochet](/legacy/chain#l-ordre-des-maillons) Monter et poser la chaîne
 - [Maillon plat](/legacy/chain#de-quoi-la-chaine-est-faite) Monter et poser la chaîne
@@ -249,7 +247,7 @@ Les pages de la documentation, dans l'ordre du sommaire.
 - [Founders Edition](/founders/overview)
 - **Legacy Series** : [Les kits Legacy Series](/legacy/kits), [Les bases du système](/legacy/basics), [Poser et former la voie](/legacy/track), [Manuel du Starter Kit Lite](/legacy/lite-manual), [Manuel du Starter Kit](/legacy/starter-manual), [Manuel du Legacy Kit](/legacy/manual), [Monter et poser la chaîne](/legacy/chain), [Le train Legacy](/legacy/train), [Premier tour et réglages](/legacy/first-run), [Les extensions Legacy Series](/legacy/expansions), [Démonter, réutiliser, ranger](/legacy/take-apart)
 - **Circuits Legacy Series** : [Les circuits à construire](/layout/circuits), [Le circuit Legacy Plus](/legacy/plus-layout), [Le triangle](/layout/triangle), [Sous le lift](/layout/under-lift), [Un circuit de bureau](/layout/compact), [L'escargot](/layout/snail), [Un circuit complet](/layout/classic), [L'équerre](/layout/corner), [Le chas de l'aiguille](/layout/needle), [Quatre inversions](/layout/four-inversions), [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics)
-- **Figures Legacy Series** : [Les figures](/layout/elements), [Raccorder une figure](/layout/joining), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Grand top hat](/layout/top-hat-tall), [Top hat à 101 degrés](/layout/top-hat-launch), [Hélice](/layout/helix), [Virages en S](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Construire un looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Flèche](/layout/spike)
+- **Figures Legacy Series** : [Les figures](/layout/elements), [Raccorder une figure](/layout/joining), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Grand top hat](/layout/top-hat-tall), [Top hat à 101 degrés](/layout/top-hat-launch), [Hélice](/layout/helix), [Virages en S](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Flèche](/layout/spike)
 - **Modules Legacy Series** : [Les modules](/drive/coming-soon), [Lift V1](/drive/lift-hill), [Zone de freinage](/drive/brake-run)
 - **Zephyr** : [Zephyr](/zephyr/overview), [Modèle tout-en-un à imprimer](/zephyr/printable-model)
 - **Aide** : [Dépannage](/help/troubleshooting), [Support et garantie](/help/support)

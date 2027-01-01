@@ -290,7 +290,7 @@ ${lab(318, 25, [['dg-s', t('Crest sensor', 'Capteur de crête')], [PIN, 'GPIO 32
 
 DIAGRAMS.launch = (lang) => {
   const t = (en, fr) => pick(lang, en, fr);
-  const drawing = svg(400, 264, t('Side view of the launch: a belt between two pulleys carries a catch car that takes the train', 'Vue de côté du launch : une courroie entre deux poulies porte un taquet qui emmène le train'), `
+  const drawing = svg(400, 264, t('Side view of the launch: a chain between two sprockets carries a catch car that takes the train', 'Vue de côté du launch : une chaîne entre deux pignons porte un taquet qui emmène le train'), `
 <path class="dg-track" d="M8 92H392"/>
 <rect class="dg-belt" x="76" y="112" width="248" height="32" rx="16"/>
 <circle class="dg-pivot" cx="92" cy="128" r="11"/>
@@ -304,12 +304,12 @@ ${lab(334, 41, [['dg-s', t('Exit sensor', 'Capteur de sortie')], [PIN, 'GPIO 36'
 <circle class="dg-sensor" cx="110" cy="164" r="5" data-on="1 2 6"/>
 <text class="dg-t dg-s" x="124" y="164" dy="0.35em">${t('Catch car home', 'Taquet au repos')} <tspan class="dg-mono dg-m" dx="0.12em">GPIO 32</tspan></text>
 ${lab(8, 200, [
-    ['dg-b', t('Motor and pulley', 'Moteur et poulie')],
+    ['dg-b', t('Motor and sprocket', 'Moteur et pignon')],
     [PIN, 'PWM 25 · DIR 26 · EN 27'],
     ['dg-s', t('Encoder on the shaft', 'Codeur sur l\'arbre')],
     [PIN, 'A 34 · B 35'],
   ])}
-<text class="dg-t dg-s dg-m" x="200" y="128" dy="0.35em" text-anchor="middle">${t('Toothed belt', 'Courroie crantée')}</text>
+<text class="dg-t dg-s dg-m" x="200" y="128" dy="0.35em" text-anchor="middle">${t('Chain', 'Chaîne')}</text>
 <g class="dg-leds"><circle class="dg-led dg-led-run" cx="386" cy="210" r="6" data-on="2"/>
 <text class="dg-t dg-s" x="374" y="210" dy="0.35em" text-anchor="end">${t('Ready LED', 'LED prêt')} <tspan class="dg-mono dg-m" dx="0.12em">GPIO 2</tspan></text>
 <circle class="dg-led dg-led-fault" cx="386" cy="233" r="6" data-on="f"/>
@@ -318,8 +318,8 @@ ${lab(8, 200, [
     ['0', 'HOMING', t('At start-up the catch car looks for its home sensor.', 'Au démarrage, le taquet cherche son capteur de repos.')],
     ['1', 'IDLE', t('Catch car at home, zone clear.', 'Taquet au repos, zone libre.')],
     ['2', 'LOADED', t('A train is latched. The module waits for the order of the server.', 'Un train est accroché. Le module attend l\'ordre du serveur.')],
-    ['3', 'LAUNCHING', t('Ramp from 0 to 85% in 700 ms. The encoder checks that the belt follows.', 'Rampe de 0 à 85 % en 700 ms. Le codeur vérifie que la courroie suit.')],
-    ['4', 'RELEASED', t('The exit sensor sees the train. The belt slows down over 900 ms.', 'Le capteur de sortie voit le train. La courroie ralentit en 900 ms.')],
+    ['3', 'LAUNCHING', t('Ramp from 0 to 85% in 700 ms. The encoder checks that the chain follows.', 'Rampe de 0 à 85 % en 700 ms. Le codeur vérifie que la chaîne suit.')],
+    ['4', 'RELEASED', t('The exit sensor sees the train. The chain slows down over 900 ms.', 'Le capteur de sortie voit le train. La chaîne ralentit en 900 ms.')],
     ['5', 'RETURNING', t('The catch car creeps back at 30% to its home sensor.', 'Le taquet revient à 30 % jusqu\'à son capteur de repos.')],
     ['6', 'IDLE', t('Ready for the next train.', 'Prêt pour le train suivant.')],
     ['f', 'FAULT', t('Slip above 15%, no exit after 4 s, or no home after 6 s: everything is cut.', 'Glissement de plus de 15 %, pas de sortie après 4 s, ou pas de repos après 6 s : tout est coupé.')],
@@ -344,7 +344,7 @@ ${lab(8, 200, [
 /* Launch Track : profil de vitesse prévu. */
 DIAGRAMS['launch-profile'] = (lang) => {
   const t = (en, fr) => pick(lang, en, fr);
-  const drawing = svg(400, 208, t('Planned belt speed during one launch: up to 85 percent in 700 milliseconds, down in 900 milliseconds, then back at 30 percent', 'Vitesse de courroie prévue pendant un lancement : montée à 85 pour cent en 700 millisecondes, descente en 900 millisecondes, puis retour à 30 pour cent'), `
+  const drawing = svg(400, 208, t('Planned chain speed during one launch: up to 85 percent in 700 milliseconds, down in 900 milliseconds, then back at 30 percent', 'Vitesse de chaîne prévue pendant un lancement : montée à 85 pour cent en 700 millisecondes, descente en 900 millisecondes, puis retour à 30 pour cent'), `
 <path class="dg-axis" d="M44 14V176"/>
 <path class="dg-axis" d="M44 110H392"/>
 <path class="dg-grid" d="M44 34H392M44 137H392"/>
@@ -362,7 +362,7 @@ DIAGRAMS['launch-profile'] = (lang) => {
 <text class="dg-t dg-s dg-m" x="142" y="26" text-anchor="middle">${t('until the exit', 'jusqu\'à la sortie')}</text>
 <text class="dg-t dg-s dg-m" x="312" y="156" text-anchor="middle">${t('back to home', 'retour au repos')}</text>`);
   return frame('launch-profile', {
-    title: t('Planned belt speed', 'Vitesse de courroie prévue'),
+    title: t('Planned chain speed', 'Vitesse de chaîne prévue'),
     badge: t('Design values from the firmware skeleton', 'Valeurs de conception du squelette de firmware'),
     body: drawing,
     note: t(

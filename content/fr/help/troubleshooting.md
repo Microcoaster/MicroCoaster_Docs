@@ -13,7 +13,7 @@ Cette page est écrite pour la Legacy Series. Trouvez votre symptôme, essayez l
 | --- | --- | --- |
 | Cale sur le dernier élément | Élément trop haut, traverses mal équilibrées, mauvaises vis dans le lift | Vérifiez que le lift est vissé avec des M2x4 et non des M2x5. Équilibrez chaque traverse et vérifiez l'inclinaison. Refaites l'élément |
 | Lent partout | Pliures dans les rails, clips mal alignés, voie qui fléchit | Réalignez les clips avec les rails, lissez les rails, ajoutez des supports et des renforts |
-| Ne passe pas un looping | La forme du looping fait perdre la vitesse | Reprenez sa forme : une goutte, avec [une entrée et une sortie progressives](/layout/looping#la-forme). Ajouter un wagon n'aide pas |
+| Ne passe pas un looping | La forme du looping fait perdre la vitesse | Reprenez sa forme : une goutte, avec [une entrée et une sortie progressives](/layout/physics#loopings). Ajouter un wagon n'aide pas |
 | S'arrête dans un corkscrew | Une pièce mal clipsée accroche le rail, ou la vrille est trop serrée | Poussez le train à la main pour trouver l'endroit. Reclipsez, régularisez les traverses, refaites la vrille |
 | Ne revient pas sur le lift | Vitesse perdue dans une section inclinée plus tôt dans le circuit | Corrigez l'inclinaison des sections basses, rehaussez la colline qui précède. Desserrez le frein |
 | S'arrête dans la zone de freinage, avant le lift | Frein trop serré | Desserrez ses deux vis petit à petit : voir [Zone de freinage](/drive/brake-run#utilisation) |
@@ -43,7 +43,7 @@ Si la voie plie sous le train, le remède est d'ajouter un support : voir [Les s
 | Le train cale au pied du lift | Pas assez de vitesse pour sauter sur le segment droit. Connu sur tous les kits | Aidez-le avec un doigt |
 | Les wagons se détachent sur le lift | Mauvaises vis dans les segments du lift | Utilisez des M2x4 |
 | Le lift reste lent quel que soit le réglage du bouton | Le bouton de vitesse change très peu la vitesse de la chaîne | Rien à corriger : c'est normal |
-| Le lift ne tourne pas | Accu vide ou placé à l'envers | Vérifiez le sens de l'accu, puis chargez-le à part, dans un chargeur. Voir [L'accu du lift](/drive/lift-hill#l-accu) |
+| Le lift ne tourne pas | Accu vide ou placé à l'envers | Vérifiez le sens de l'accu, le − du côté où la voie monte, puis chargez-le à part, dans un chargeur. Voir [L'accu du lift](/drive/lift-hill#l-accu) |
 
 ### La chaîne à l'envers
 

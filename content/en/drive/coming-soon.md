@@ -1,7 +1,7 @@
 ---
 title: Modules
 nav: All modules
-description: A module adds a function to the layout. The lift and the brake can be built today. Launch, switch, smoke, sound, light and station are on their way.
+description: A module adds a function to the layout. The lift and the brake can be built today. Launch, switch, smoke, sound and station are on their way.
 forum: propulsion
 updated: 2027-01-01
 ---
