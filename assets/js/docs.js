@@ -329,10 +329,20 @@
     if (!rows.length || rows.length !== needs.length) return;
     var range = $('input', box);
     var buttons = $$('button', box);
+    var before = rows.map(function (row) {
+      return row.cells[1].textContent;
+    });
     var show = function (drop) {
       var count = 0;
+      // Une figure montée dans le kit choisi passe toujours : elle y est plus petite que celle de sa page.
+      var kit = buttons.filter(function (b) {
+        return b.dataset.drop && Number(b.dataset.drop) === drop;
+      })[0];
       rows.forEach(function (row, i) {
         var ok = drop === null || (needs[i] !== '' && Number(needs[i]) <= drop);
+        var own = !ok && !!kit && row.cells[row.cells.length - 1].textContent.replace(/\u00a0/g, ' ').indexOf(kit.textContent) > -1;
+        row.cells[1].textContent = own ? box.dataset.own : before[i];
+        ok = ok || own;
         row.hidden = !ok;
         if (ok) count += 1;
       });

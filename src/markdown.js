@@ -594,7 +594,7 @@ function directive(name, args, labels) {
     const fr = labels.lang === 'fr', kits = [['Starter Kit Lite', 6], ['Starter Kit', 16], ['Legacy Kit', 25], ['Legacy Plus', 37]];
     const needs = args.trim().split(/\s+/).map((v) => (/^\d+$/.test(v) ? v : '')).join(',');
     return (
-      `<div class="pfit" data-fit="${needs}" data-one="${fr ? '1 figure passe' : '1 element gets through'}" data-many="${fr ? '# figures passent' : '# elements get through'}" data-all="${fr ? 'Toutes les figures' : 'All the elements'}" hidden>` +
+      `<div class="pfit" data-fit="${needs}" data-one="${fr ? '1 figure passe' : '1 element gets through'}" data-many="${fr ? '# figures passent' : '# elements get through'}" data-all="${fr ? 'Toutes les figures' : 'All the elements'}" data-own="${fr ? 'Dans votre kit, en plus petit' : 'In your kit, smaller'}" hidden>` +
       `<div class="pview-tabs" role="group" aria-label="${fr ? 'Votre kit' : 'Your kit'}"><button type="button" aria-pressed="true">${fr ? 'Toutes' : 'All'}</button>${kits.map(([kit, cm]) => `<button type="button" data-drop="${cm}" aria-pressed="false">${kit}</button>`).join('')}</div>` +
       `<label class="pfit-drop"><span>${fr ? 'Descente disponible' : 'Drop available'}</span><input type="range" min="5" max="45" value="45"><output></output></label><p class="pfit-count" aria-live="polite"></p></div>`
     );
