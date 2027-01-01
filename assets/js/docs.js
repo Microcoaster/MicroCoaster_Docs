@@ -336,6 +336,9 @@
       return row.cells[row.cells.length - 1].textContent;
     });
     var see = JSON.parse(box.dataset.see);
+    // Les figures d'abord, les circuits du kit sous le tableau.
+    var groups = $$('.pfit-kit', box);
+    wrap.after.apply(wrap, groups);
     var head = $('thead tr', wrap).lastElementChild;
     var title = head.textContent;
     var show = function (drop) {
@@ -362,7 +365,7 @@
         if (ok) count += 1;
       });
       head.textContent = kit ? box.dataset.where : title;
-      $$('.pfit-kit', box).forEach(function (group) {
+      groups.forEach(function (group) {
         group.hidden = !kit || group.dataset.kit !== kit.textContent;
       });
       if (drop !== null) range.value = drop;

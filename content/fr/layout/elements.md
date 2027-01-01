@@ -83,7 +83,7 @@ Les tableaux des pages emploient ces noms.
 
 La hauteur est mesurée du point le plus bas au point le plus haut de la voie. La longueur compte les bouts droits de l'entrée et de la sortie.
 
-Choisissez votre kit : ses circuits s'affichent, chacun avec ses figures, et le tableau ne garde que celles que son lift permet, placées juste après la descente. « En plus petit » veut dire que la figure passe dans un circuit de ce kit, mais pas à la taille de sa page. Pour une figure plus loin dans le circuit, réglez le curseur sur la hauteur que votre train atteint encore à cet endroit.
+Choisissez votre kit : le tableau ne garde que les figures que son lift permet, placées juste après la descente, et dit dans quel circuit les voir. « En plus petit » veut dire que la figure passe dans un circuit de ce kit, mais pas à la taille de sa page. Pour une figure plus loin dans le circuit, réglez le curseur sur la hauteur que votre train atteint encore à cet endroit.
 
 ::fit 21 12 25 24 37 - 12 2 19 43 20 6 23 23 25 25 25 20 -
 
