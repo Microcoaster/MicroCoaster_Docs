@@ -3,7 +3,7 @@ title: Glossaire
 nav: Glossaire
 description: Les mots des manuels et de la documentation MicroCoaster, chacun avec une définition courte et la page où il est expliqué.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Un mot désigne la même chose sur toutes les pages.
@@ -132,7 +132,7 @@ Les noms de figures restent en anglais. Les manuels montent les figures, et la p
 | **Inertie** (inertia) | La propriété d'un objet de résister à un changement de son mouvement. | [Les forces](/layout/physics#les-forces) |
 | **Inversion** | Une figure où le train passe la tête en bas, comme le corkscrew et le looping. | [La forme](/layout/looping#la-forme) |
 | **Looping** | Une boucle verticale en forme de goutte. La page Construire un looping en détaille un. | [La forme](/layout/looping#la-forme) |
-| **Stall** | Un passage où le train est suspendu la tête en bas à basse vitesse. | [Les supports](/layout/design#les-supports) |
+| **Stall** | Un passage où le train est suspendu la tête en bas à basse vitesse. | [Stall](/layout/elements#stall) |
 
 ## Un même objet, plusieurs noms
 

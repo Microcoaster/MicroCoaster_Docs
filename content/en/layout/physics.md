@@ -127,7 +127,7 @@ The loop of the page [Building a looping](/layout/looping) is about 31 cm high f
 
 ### Corkscrews
 
-A corkscrew turns the train upside down while it keeps moving forward. The track winds like a spring laid on its side.
+A [corkscrew](/layout/elements#corkscrew) turns the train upside down while it keeps moving forward. The track winds like a spring laid on its side.
 
 A corkscrew climbs only by its own diameter, so it costs little height. A train that enters at 2.0 m/s a corkscrew 8 cm in diameter still has about 1.6 m/s at the top, before losses. The same train would not reach the top of the 31 cm loop.
 
@@ -141,7 +141,7 @@ A train that stops in a corkscrew points to a twist that is too tight: see [Spee
 
 ### Helixes
 
-A helix is a curve that keeps turning for a full circle or more, flat or while descending or climbing.
+A [helix](/layout/elements#helix) is a curve that keeps turning for a full circle or more, flat or while descending or climbing.
 
 It behaves like a banked turn that lasts. The side force v²/(r·g) is there the whole way round, and the track is long: one turn of 15 cm radius is 94 cm of track. A helix therefore takes more speed than its size suggests.
 

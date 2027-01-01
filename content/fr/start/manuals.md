@@ -3,7 +3,7 @@ title: Les manuels et le guide
 nav: Les manuels
 description: Quel manuel suivre selon votre kit de la Legacy Series, par où commencer et dans quel ordre lire les pages.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 La Legacy Series a trois manuels de montage et un guide de physique. Les mots employés sont définis dans le [Glossaire](/start/glossary), et chaque sujet se retrouve par son nom dans l'[Index général](/start/index).
@@ -82,6 +82,8 @@ Chaque sujet commun à plusieurs kits est expliqué sur une seule page. Les page
 | Train | [Le train Legacy](/legacy/train) |
 | Forces, énergie, frottement, forces g, figures, calculs chiffrés, train sur la voie | [La physique d'un coaster](/layout/physics) |
 | Looping | [Construire un looping](/layout/looping) |
+| Camelback, top hat, corkscrew, cobra roll et les autres figures | [Les figures](/layout/elements) |
+| Un circuit de bout en bout | [Un circuit complet](/layout/classic) |
 | Rôle, nom et prix d'une pièce | [Les pièces de la Legacy Series](/legacy/parts) |
 | Conseils de montage | [Conseils de montage](/legacy/tips) |
 | Pannes | [Dépannage](/help/troubleshooting) |

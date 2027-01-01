@@ -38,7 +38,7 @@ More in [Lift V1](/drive/lift-hill).
 
 Put as many supports as you can. A track that flexes or moves takes kinetic energy from the train. The lengths available are in [The five support lengths](/legacy/basics#the-five-support-lengths).
 
-::assembly track-sag | In front, a support about every 15 cm. Behind, three supports instead of eight: the track bends under the train, which slows down. The bending is exaggerated
+::assembly track-sag | In front, a support about every 15 cm. Behind, one every 50 cm: the track bends under the train, which slows down. The bending is exaggerated
 
 A stall, where the train hangs upside down at low speed, needs more supports on both sides: see [Stall](/layout/elements#stall).
 

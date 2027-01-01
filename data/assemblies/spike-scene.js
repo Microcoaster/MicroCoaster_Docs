@@ -8,12 +8,15 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { V, HEAD, clamp, rig, reader, open, frame } from './rig.js';
+import { lay as ground } from './ground.js';
+import { stand } from './stand.js';
+import { three } from './three.js';
 
 const G = 9810, SLOW = 0.2, CLIMB = 290; // jusqu'où monte le milieu du train, au-dessus de la voie à plat
 const TUBE = { A: [22.65, 22.6], B: [36.65, 36.2], C: [59.38, 58.1], D: [96, 94.3], E: [156, 152.8] };
 
 function spike(kit) {
-  const { track: T, parts } = kit.spike, RUN = 360, MID = -45; // la voie à plat, et le milieu du cadre
+  const { track: T, parts } = kit.spike, RUN = 360 + 138.2 * 6, MID = -45; // la voie à plat, et le milieu du cadre
   const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 780 }), { scene, camera, look, paint } = set, tools = rig(kit, { ...set, paint: { ...paint, built: paint.fresh } });
   // Du haut de la flèche vers la voie à plat : le train descend vers +X, le nez en avant.
   const ARC = (T.RS * Math.PI) / 2, points = [], STEP = 2, L = T.HAUT + RUN;
@@ -28,6 +31,9 @@ function spike(kit) {
 
   // Les plateformes, bout à bout : leurs trous sont tous les 31,5 mm, un support dans chacun de ceux du tracé.
   for (let i = -4; i <= 2; i++) tools.piece('platform-c', frame(V(i * 138.2 - 37.6, 0, 0), V(0, 1, 0), V(1, 0, 0)));
+
+  // Au-delà, la voie continue tout droit jusque derrière le bord de l'image.
+  const near = 2 * 138.2 - 37.6 + 138.2, base = ground(tools, { types: Array(6).fill('c'), joints: Array.from({ length: 7 }, (_, i) => V(near + (6 - i) * 138.2, 0, 0)) });
 
   // Les pièces de la structure.
   const JA = 7.5, v = (a) => V(...a);
@@ -44,19 +50,26 @@ function spike(kit) {
     else if (kind === 'tête') { tools.piece('tie-mount', frame(O, Z, X)); tools.piece('hub-b', frame(O.clone().addScaledVector(Z, -HEAD), Z, X)); }
   }
 
+  const flat = (x) => T.HAUT + x - T.XS, more = stand(tools, { read, thin: points.filter((_, i) => i % 4 === 0), spots: [0, 1, 2, 3, 4].map((i) => [flat(near + 69 + i * 138.2), 40]), base });
+
   // Le train entre en marche arrière, monte, s'arrête, redescend. L'élan est celui du launch ; v vient de la pente sous son milieu.
-  const DT = 0.004, table = [], train = tools.train(), line = open(kit, points), mid = (s) => at(s - 55);
-  let s = L - 6, w = -Math.sqrt(2 * G * CLIMB), top = 0, best = 1e9;
-  while (s < L - 5.9 && table.length < 6000) { table.push(s); if (s < best) { best = s; top = table.length * DT; } w -= G * mid(s).t.y * SLOW * DT; s += w * SLOW * DT; }
-  const total = Math.round((table.length * DT + 0.3) * 20) / 20, still = top - 0.75;
-  const c = V(MID + 12, 236, 0), eye = V(0.62, 0.2, 1).normalize();
+  const DT = 0.004, TAIL = 125, train = tools.train(), line = open(kit, points), mid = (s) => at(s - 55);
+  const c = V(MID + 12, 236, 0), eye = V(0.62, 0.2, 1).normalize(), MIST = 200, far = 2560;
+  look(c.clone().addScaledVector(eye, far), c);
+  camera.updateMatrixWorld(true);
+  let edge = flat(300);
+  while ([0, -60].some((y) => { const p = read(edge).P.add(V(0, y, 0)).project(camera); return p.x < 1.03 && p.y > -1.03; })) edge += 10;
+  const march = (from) => { const list = []; let s = from, w = -Math.sqrt(2 * G * CLIMB); while (s <= from && list.length < 9000) { list.push(s); w -= G * mid(s).t.y * SLOW * DT; s += w * SLOW * DT; } return list; };
+  const table = march(edge + TAIL), best = Math.min(...table), top = table.indexOf(best) * DT, total = Math.round((table.length * DT + 0.2) * 20) / 20, still = top - 0.75;
   const pose = (time) => {
-    const x = table[Math.min(table.length - 1, Math.floor((time >= total ? still : time) / DT))], out = time < total && time / DT >= table.length;
-    train.show(!out);
-    if (!out) train.place(line.poses(x, kit.legacy.train));
-    look(c.clone().addScaledVector(eye, 2560), c);
+    train.place(line.poses(table[Math.min(table.length - 1, Math.floor((time >= total ? still : time) / DT))], kit.legacy.train));
+    look(c.clone().addScaledVector(eye, far), c);
   };
-  return { scene, camera, pose, total, done: total, blur: 6, fps: 18, info: { top, total, best } };
+  const views = () => {
+    const walk = march(edge + MIST + TAIL), STEP = 10, q = read(edge + MIST);
+    return three(kit, { tools, read, from: 0, to: L, ties: Math.floor(L / 9.4), run: { step: DT * STEP, still: walk.indexOf(Math.min(...walk)) * DT - 0.75, at: walk.filter((_, i) => i % STEP === 0) }, fades: [{ at: q.P, out: q.t }], eye: c.clone().addScaledVector(eye, far), aim: c, extent: 620 });
+  };
+  return { scene, camera, pose, three: views, total, done: total, blur: 6, fps: 18, info: { top, total, best, L, edge, held: more.held, skipped: more.skipped } };
 }
 
 export const SPIKE = { 'fig-spike': spike };

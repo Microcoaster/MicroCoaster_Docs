@@ -4,7 +4,7 @@ nav: Kits and contents
 description: What each Legacy Series kit contains, how much track you get, the scale, and what is still on sale today.
 forum: legacy
 photo: kit
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 :::note Availability
@@ -53,7 +53,7 @@ Page: [Starter Kit](part:kit-starter-kit). Manual: [Starter Kit manual](/legacy/
 
 ### Legacy Kit
 
-Reference 140325, age 8 and up. The layout has a lift, an Immelmann, a corkscrew, a flat helix, a brake run and a final curve.
+Reference 140325, age 8 and up. The layout has a lift, an [Immelmann](/layout/elements#immelmann), a [corkscrew](/layout/elements#corkscrew), a [flat helix](/layout/elements#helix), a [brake run](/drive/brake-run) and a final curve.
 
 Page: [Legacy Kit](part:kit-legacy-kit).
 

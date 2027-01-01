@@ -4,7 +4,7 @@ nav: Kits et contenu
 description: Ce que contient chaque kit Legacy Series, la longueur de voie, l'échelle, et ce qui est encore en vente aujourd'hui.
 forum: legacy
 photo: kit
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 :::note Disponibilité
@@ -53,7 +53,7 @@ Fiche : [Starter Kit](part:kit-starter-kit). Manuel : [manuel du Starter Kit](/l
 
 ### Legacy Kit
 
-Référence 140325, à partir de 8 ans. Le circuit comprend un lift, un Immelmann, un corkscrew, une hélice à plat, une zone de freinage et une courbe finale.
+Référence 140325, à partir de 8 ans. Le circuit comprend un lift, un [Immelmann](/layout/elements#immelmann), un [corkscrew](/layout/elements#corkscrew), une [hélice à plat](/layout/elements#helice), une [zone de freinage](/drive/brake-run) et une courbe finale.
 
 Fiche : [Legacy Kit](part:kit-legacy-kit).
 

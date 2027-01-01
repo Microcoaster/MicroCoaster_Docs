@@ -3,7 +3,7 @@ title: The manuals and the guide
 nav: The manuals
 description: Which manual to follow with your Legacy Series kit, where to start and in what order to read the pages.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 The Legacy Series has three assembly manuals and one physics guide. The words used are defined in the [Glossary](/start/glossary), and each subject can be found by name in the [General index](/start/index).
@@ -82,6 +82,8 @@ Each subject shared by several kits is explained on a single page. The manual pa
 | Train | [The Legacy train](/legacy/train) |
 | Forces, energy, friction, g-forces, the elements, worked figures, the train on the track | [Coaster physics](/layout/physics) |
 | Looping | [Building a looping](/layout/looping) |
+| Camelback, top hat, corkscrew, cobra roll and the other elements | [Elements](/layout/elements) |
+| A layout from start to finish | [A complete layout](/layout/classic) |
 | Role, name and price of a part | [Legacy Series parts](/legacy/parts) |
 | Assembly advice | [Assembly tips](/legacy/tips) |
 | Faults | [Troubleshooting](/help/troubleshooting) |

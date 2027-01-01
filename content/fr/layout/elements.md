@@ -6,7 +6,7 @@ photo: cover-blue
 updated: 2027-01-01
 ---
 
-Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti.
+Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti. Le bouton « Voir en 3D », sous chaque image, permet de tourner autour de la figure pendant que le train roule.
 
 Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire, sauf la flèche et le top hat à 101 degrés, qui demandent un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les autres tracés sont des propositions, dessinées en 3D et pas encore testées.
 
@@ -156,24 +156,24 @@ La hauteur est mesurée du point le plus bas au point le plus haut de la voie. L
 
 | Figure | Descente à prévoir avant | Hauteur | Longueur de voie | Inversions | Sortie | Déjà dans un kit |
 |---|---|---|---|---|---|---|
-| Camelback | 21 cm | 15 cm | 1,00 m | 0 | Même sens | Non |
-| Bunny hops | 12 cm | 7 cm | 1,26 m | 0 | Même sens | Non |
-| Double down | Elle est la descente | 25 cm | 0,90 m | 0 | Même sens | Non |
-| Top hat | 24 cm | 17 cm | 0,78 m | 0 | Même sens | Non |
-| Grand top hat | 37 cm | 28 cm | 1,07 m | 0 | Même sens | Non |
-| Top hat à 101 degrés | Launch | 65 cm | 1,98 m | 0 | Même sens | Non |
-| Hélice | Pas de montée | 10 cm | 1,11 m | 0 | Même sens | Legacy Kit |
-| Virages en S | Pas de montée | 1 cm | 1,08 m | 0 | Même sens | Non |
-| Overbanked turn | 19 cm | 13 cm | 0,88 m | 0 | Demi-tour | Non |
-| Corkscrew | 20 cm | 12 cm | 0,89 m | 1 | Même sens | Legacy Kit et Starter Kit |
-| Heartline roll | 6 cm | 3 cm | 0,89 m | 1 | Même sens | Non |
-| Zero-g roll | 23 cm | 17 cm | 1,01 m | 1 | Même sens | Non |
-| Stall | 23 cm | 18 cm | 1,14 m | 1 | Même sens | Non |
-| Cobra roll | 25 cm | 16 cm | 1,50 m | 2 | Demi-tour | Non |
-| Sea serpent | 25 cm | 16 cm | 1,50 m | 2 | Même sens | Non |
-| Immelmann | 25 cm | 16 cm | 1,16 m | 1 | Demi-tour | Legacy Kit |
-| Dive loop | Entrée à 16 cm de haut | 16 cm | 1,16 m | 1 | Demi-tour | Non |
-| Flèche | Launch | 39 cm | 0,89 m | 0 | Par où il est venu | Non |
+| [Camelback](#camelback) | 21 cm | 15 cm | 1,00 m | 0 | Même sens | Non |
+| [Bunny hops](#bunny-hops) | 12 cm | 7 cm | 1,26 m | 0 | Même sens | Non |
+| [Double down](#double-down) | Elle est la descente | 25 cm | 0,90 m | 0 | Même sens | Non |
+| [Top hat](#top-hat) | 24 cm | 17 cm | 0,78 m | 0 | Même sens | Non |
+| [Grand top hat](#top-hat) | 37 cm | 28 cm | 1,07 m | 0 | Même sens | Non |
+| [Top hat à 101 degrés](#top-hat) | Launch | 65 cm | 1,98 m | 0 | Même sens | Non |
+| [Hélice](#helice) | Pas de montée | 10 cm | 1,11 m | 0 | Même sens | Legacy Kit |
+| [Virages en S](#virages-en-s) | Pas de montée | 1 cm | 1,08 m | 0 | Même sens | Non |
+| [Overbanked turn](#overbanked-turn) | 19 cm | 13 cm | 0,88 m | 0 | Demi-tour | Non |
+| [Corkscrew](#corkscrew) | 20 cm | 12 cm | 0,89 m | 1 | Même sens | Legacy Kit et Starter Kit |
+| [Heartline roll](#heartline-roll) | 6 cm | 3 cm | 0,89 m | 1 | Même sens | Non |
+| [Zero-g roll](#zero-g-roll) | 23 cm | 17 cm | 1,01 m | 1 | Même sens | Non |
+| [Stall](#stall) | 23 cm | 18 cm | 1,14 m | 1 | Même sens | Non |
+| [Cobra roll](#cobra-roll) | 25 cm | 16 cm | 1,50 m | 2 | Demi-tour | Non |
+| [Sea serpent](#sea-serpent) | 25 cm | 16 cm | 1,50 m | 2 | Même sens | Non |
+| [Immelmann](#immelmann) | 25 cm | 16 cm | 1,16 m | 1 | Demi-tour | Legacy Kit |
+| [Dive loop](#dive-loop) | Entrée à 16 cm de haut | 16 cm | 1,16 m | 1 | Demi-tour | Non |
+| [Flèche](#fleche-spike) | Launch | 39 cm | 0,89 m | 0 | Par où il est venu | Non |
 
 La descente à prévoir part du point le plus haut et arrive au bas de la figure. Elle compte 20 % d'énergie perdue en route et une marge pour passer le sommet : voir [Calculer les forces](/layout/physics#calculer-les-forces). Celle du Legacy Kit fait environ 26 cm. Une seule des figures hautes peut donc la suivre. Les autres viennent plus tard, plus basses.
 

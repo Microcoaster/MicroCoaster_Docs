@@ -5,6 +5,8 @@
    node data/assemblies/render.mjs <id> [<id>…]    certains assemblages
    node data/assemblies/render.mjs --shots <dossier> <id> <t,t,…> [az,el,recul]   images de contrôle (PNG)
 
+   node data/assemblies/render.mjs --scene <id> [<id>…]   la vue 3D de la page (data/scenes/<id>.json)
+
    Le rendu se fait dans Chrome sans fenêtre (render.html, render-scene.js), piloté par son port de débogage ; l'encodage,
    par Pillow (data/assemblies/encode.py). Rien n'est installé : il faut Chrome et Python avec Pillow sur la machine. */
 
@@ -73,6 +75,8 @@ try {
       const time = t === 'end' ? -1 : t.endsWith('%') ? (parseFloat(t) / 100) * info.done : Number(t);
       await save(path.join(dir, `${id}-${t.replace('%', 'p')}${view ? `-v${view.replace(/,/g, '_')}` : ''}.png`), id, time, Number(process.env.SHOT_WIDTH) || 1120, view ? view.split(',').map(Number) : null);
     }
+  } else if (args[0] === '--scene') {
+    for (const id of args.slice(1)) { const json = await evaluate(`window.dump(${JSON.stringify(id)})`); if (!json) throw new Error(`${id} : pas de vue 3D`); fs.writeFileSync(path.join(root, 'data', 'scenes', `${id}.json`), json); console.log(id, `${Math.round(json.length / 1024)} Ko`); }
   } else {
     const ids = args.length ? args : ready;
     const outDir = path.join(root, 'assets', 'img', 'assembly');

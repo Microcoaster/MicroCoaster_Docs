@@ -5,7 +5,7 @@ description: The first generation of MicroCoaster. What makes it different from 
 forum: founders
 status: legacy
 photo: cat:founders-kit-photo-1
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 The Founders Edition is the first MicroCoaster, sold to the first customers. It is no longer produced. Its owners are still supported with spare parts.
@@ -27,7 +27,7 @@ Mixing the two tracks is not recommended. There is no adapter.
 ## Assembly
 
 - The layout becomes much more stable once the rails are clipped in.
-- Support the track as much as you can. A track that flexes takes energy from the train. With more braces, the same train reaches the brake run much faster.
+- Support the track as much as you can. A track that flexes takes energy from the train. With more braces, the same train reaches the [brake run](/drive/brake-run) much faster.
 - A piece of rubber drawer liner under parts of the track stops the layout from sliding on the table.
 - The centre spine does not slide through the brake run. You may have to cut a section of it between the end of the brake run and the base of the lift. Move the brake run close to the base of the lift to cut less.
 

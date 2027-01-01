@@ -7,7 +7,7 @@ import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { V, HEAD, clamp, smooth, rig, reader, open } from './rig.js';
 
-const LONG = 1130, H = 9.42, HIGH = 118, FLEX = 17, NEAR = 115, FAR = -115;
+const LONG = 1862.8, H = 9.42, HIGH = 118, FLEX = 17, NEAR = 115, FAR = -115;
 
 /** La flèche de chaque point pour une charge en chaque point : l'inverse de la raideur, les têtes bloquées. */
 function supple(n, held) {
@@ -27,10 +27,10 @@ function supple(n, held) {
 }
 
 function sag(kit) {
-  const set = stage(kit, { fov: 14 }, V(), 0, { models: /^$/, shade: 720 }), { scene, camera, look, paint } = set, tools = rig(kit, set);
+  const set = stage(kit, { fov: 14 }, V(), 0, { models: /^$/, shade: 1050 }), { scene, camera, look, paint } = set, tools = rig(kit, set);
   const n = Math.round(LONG / H) + 1, step = LONG / (n - 1), cars = kit.legacy.train.vehicles, x0 = -LONG / 2;
   const make = (z, seats) => {
-    const names = Array(24).fill('a'), row = tools.line(-24 * 22.9, names, z), held = [];
+    const names = Array(40).fill('a'), row = tools.line(-40 * 22.9, names, z), held = [];
     // Les trous des plateformes sont au pas de 45,8 mm : huit supports tous les trois trous, ou trois seulement.
     // Les deux voies ont un support à chaque bout : sans lui, le bout libre plie comme un plongeoir.
     row.seats.forEach((seat, i) => { if (!seats.includes(i)) return; const k = Math.round((seat.x - x0) / step); held.push(k); tools.support({ P: V(seat.x, HIGH, z), t: V(1, 0, 0), n: V(0, 1, 0) }, seat, seats.length < 8 ? paint.fresh : paint.built); });
@@ -43,7 +43,7 @@ function sag(kit) {
     };
     return { z, held, points, line, train, bend, at };
   };
-  const good = make(NEAR, [1, 4, 7, 10, 13, 16, 19, 22]), poor = make(FAR, [1, 12, 22]), first = poor.held[0] * step, last = poor.held[poor.held.length - 1] * step;
+  const good = make(NEAR, [0, 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 39]), poor = make(FAR, [0, 9, 20, 31, 39]), first = poor.held[0] * step, last = poor.held[poor.held.length - 1] * step;
   // L'échelle : la plus grande flèche de la voie mal tenue, entre ses têtes.
   let worst = 0;
   for (let s = first; s <= last; s += 12) worst = Math.max(worst, poor.bend(s));
@@ -58,7 +58,7 @@ function sag(kit) {
     if (seen) way.train.place(open(kit, way.points).poses(s + 55, kit.legacy.train));
   };
   // L'allure : la même au départ ; la voie qui plie en prend un peu à chaque portée.
-  const V0 = 330, IN = -140, OUT = LONG + 140, DT = 0.01, tables = [good, poor].map((way) => {
+  const V0 = 330, IN = 150, OUT = LONG - 150, DT = 0.01, tables = [good, poor].map((way) => {
     const t = [IN];
     let v = V0;
     while (t[t.length - 1] < OUT && t.length < 3000) { const s = t[t.length - 1]; if (way === poor && s > first && s < last) v = Math.max(120, v - (75 * (way.bend(s) / worst)) * DT * 1.5); t.push(s + v * DT); }
@@ -67,7 +67,7 @@ function sag(kit) {
   const total = Math.round((tables[1].length * DT + 0.25) * 10) / 10, STILL = 2.05, c = V(-16, 60, 0);
   const pose = (time) => {
     const t = time >= total ? STILL : time;
-    [good, poor].forEach((way, k) => { const s = tables[k][Math.min(tables[k].length - 1, Math.round(t / DT))]; draw(way, s, s > 58 && s < LONG - 58); });
+    [good, poor].forEach((way, k) => { const s = tables[k][Math.min(tables[k].length - 1, Math.round(t / DT))]; draw(way, s, s > 58 && s < LONG - 75); });
     look(c.clone().addScaledVector(V(-0.42, 0.62, 1).normalize(), 3150), c);
   };
   return { scene, camera, pose, total, done: total, blur: 4, fps: 20, info: { held: [good.held, poor.held], ratio: worst, end: tables.map((t) => t.length * DT) } };

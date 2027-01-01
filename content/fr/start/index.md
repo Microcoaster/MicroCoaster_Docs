@@ -25,8 +25,10 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Bloc du lift](/drive/lift-hill#la-version-electrique) Lift V1
 - [Boulon et écrou](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) Lift V1
+- [Bunny hops](/layout/elements#bunny-hops) Les figures
 - [Caisse de wagon](/legacy/train#etape-8-le-capot-avant-et-les-caisses) Le train Legacy
 - [Calcul des forces, exemples chiffrés](/layout/physics#calculer-les-forces) La physique d'un coaster
+- [Camelback](/layout/elements#camelback) Les figures
 - [Capot avant](/legacy/train#etape-8-le-capot-avant-et-les-caisses) Le train Legacy
 - [Chaîne](/legacy/chain) Monter et poser la chaîne
 - [Chaîne qui se bloque](/drive/lift-hill#la-chaine-se-bloque) Lift V1
@@ -42,6 +44,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Circuit, combien de voie](/layout/design#combien-de-voie) Concevoir un circuit
 - [Circuit, quelle place](/layout/design#quelle-place) Concevoir un circuit
 - [Clip de spine](/legacy/basics#track-b-et-track-c) Les bases du système
+- [Cobra roll](/layout/elements#cobra-roll) Les figures
 - [Colle des garde-corps](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
 - [Collerette](/legacy/basics#joint-c) Les bases du système
 - [Commander une pièce](/legacy/parts#commander) Les pièces de la Legacy Series
@@ -53,6 +56,8 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Dépannage](/help/troubleshooting)
 - [Dépendances entre les sujets](/start/manuals#ce-qui-depend-de-quoi) Les manuels et le guide
 - [Descentes et bosses](/layout/physics#descentes-et-bosses) La physique d'un coaster
+- [Dive loop](/layout/elements#dive-loop) Les figures
+- [Double down](/layout/elements#double-down) Les figures
 - [Élément](/layout/physics#l-art-de-la-mise-en-forme) La physique d'un coaster
 - [Embase](/legacy/basics#track-b-et-track-c) Les bases du système
 - [Emplacement](/legacy/basics#feet-a-sur-platform-a) Les bases du système
@@ -64,6 +69,8 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Étape](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
 - [Extensions](/legacy/expansions) Les extensions Legacy Series
 - [Fiche](/legacy/parts) Les pièces de la Legacy Series
+- [Figures, les seize en animation](/layout/elements) Les figures
+- [Flèche (spike)](/layout/elements#fleche-spike) Les figures
 - [Force centripète](/layout/physics#les-forces) La physique d'un coaster
 - [Forces](/layout/physics#les-forces) La physique d'un coaster
 - [Forces g](/layout/physics#les-forces-g) La physique d'un coaster
@@ -76,6 +83,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Gravité](/layout/physics#les-forces) La physique d'un coaster
 - [Guide](/layout/physics) La physique d'un coaster
 - [Heartline](/layout/physics#la-heartline) La physique d'un coaster
+- [Heartline roll](/layout/elements#heartline-roll) Les figures
 - [Hélice à plat](/layout/physics#helices) La physique d'un coaster
 - [Hélice à plat, la monter](/legacy/manual#5-construire-l-helice-a-plat) Manuel du Legacy Kit
 - [Hélices](/layout/physics#helices) La physique d'un coaster
@@ -117,6 +125,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Œil](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Ordre de lecture selon le kit](/start/manuals#par-ou-commencer-selon-votre-kit) Les manuels et le guide
 - [Outils](/start/before-you-build#les-outils) Avant de monter
+- [Overbanked turn](/layout/elements#overbanked-turn) Les figures
 - [Passerelle](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
 - [Passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
 - [Passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift) Manuel du Legacy Kit
@@ -134,6 +143,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Rails, les poser](/legacy/manual#12-installer-les-rails) Manuel du Legacy Kit
 - [Roues](/legacy/train#les-roues) Le train Legacy
 - [Roulement à billes](/legacy/train#etape-6-l-attelage) Le train Legacy
+- [Sea serpent](/layout/elements#sea-serpent) Les figures
 - [Segment de freinage](/drive/brake-run) Zone de freinage
 - [Segment du lift](/drive/lift-hill#pieces) Lift V1
 - [Siège](/legacy/train#etape-7-les-sieges) Le train Legacy
@@ -142,12 +152,13 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Spine, la couper](/legacy/manual#9-ajuster-la-spine) Manuel du Legacy Kit
 - [Spine, la raccorder](/legacy/manual#8-raccorder-la-spine-de-la-voie) Manuel du Legacy Kit
 - [Spine, raccorder deux longueurs](/legacy/tips#raccorder-deux-longueurs-de-spine) Conseils de montage pour la Legacy Series
-- [Stall](/layout/design#les-supports) Concevoir un circuit
+- [Stall](/layout/elements#stall) Les figures
 - [Structure](/start/manuals#ce-qui-depend-de-quoi) Les manuels et le guide
 - [Support](/legacy/basics#les-cinq-longueurs-de-supports) Les bases du système
 - [Support et garantie](/help/support)
 - [Taquet](/drive/lift-hill#fonctionnement) Lift V1
 - [Tenon](/legacy/basics#joint-a-sur-joint-a) Les bases du système
+- [Top hat](/layout/elements#top-hat) Les figures
 - [Track-B et Track-C](/legacy/basics#track-b-et-track-c) Les bases du système
 - [Track-Bridge](/legacy/manual#10-monter-la-voie) Manuel du Legacy Kit
 - [Train qui ne finit pas le tour](/help/troubleshooting#le-train-ne-finit-pas-le-tour) Dépannage
@@ -159,11 +170,13 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Traverses, les poser](/legacy/manual#10-monter-la-voie) Manuel du Legacy Kit
 - [V-Track](/legacy/kits#le-systeme) Les kits Legacy Series
 - [Vignette](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
+- [Virages en S](/layout/elements#virages-en-s) Les figures
 - [Virages inclinés](/layout/physics#virages-inclines) La physique d'un coaster
 - [Vis M2x4 et vis M2x5](/start/before-you-build#les-vis) Avant de monter
 - [Vitesse du circuit](/layout/design#la-vitesse) Concevoir un circuit
 - [Voie](/legacy/basics#la-voie) Les bases du système
 - [Wagon](/legacy/train#ce-que-c-est) Le train Legacy
+- [Zero-g roll](/layout/elements#zero-g-roll) Les figures
 - [Zone de freinage](/drive/brake-run)
 
 ## Pièces
@@ -223,9 +236,9 @@ Pour chaque kit : sa fiche, la page de son manuel et sa présentation.
 Les pages de la documentation, dans l'ordre du sommaire.
 
 - **Pour commencer** : [Les manuels et le guide](/start/manuals), [Quelle génération ai-je ?](/start/generations), [Avant de monter](/start/before-you-build), [Glossaire](/start/glossary)
-- **Legacy Series** : [Les kits Legacy Series](/legacy/kits), [Les bases du système](/legacy/basics), [Manuel du Legacy Kit](/legacy/manual), [Manuel du Starter Kit](/legacy/starter-manual), [Manuel du Starter Kit Lite](/legacy/lite-manual), [Monter et poser la chaîne](/legacy/chain), [Le train Legacy](/legacy/train), [Les pièces de la Legacy Series](/legacy/parts), [Les extensions Legacy Series](/legacy/expansions), [Conseils de montage pour la Legacy Series](/legacy/tips)
+- **Legacy Series** : [Les kits Legacy Series](/legacy/kits), [Les bases du système](/legacy/basics), [Manuel du Legacy Kit](/legacy/manual), [Manuel du Starter Kit](/legacy/starter-manual), [Manuel du Starter Kit Lite](/legacy/lite-manual), [Le circuit Legacy Plus](/legacy/plus-layout), [Monter et poser la chaîne](/legacy/chain), [Le train Legacy](/legacy/train), [Les pièces de la Legacy Series](/legacy/parts), [Les extensions Legacy Series](/legacy/expansions), [Conseils de montage pour la Legacy Series](/legacy/tips)
 - [Founders Edition](/founders/overview)
 - **Zephyr** : [Zephyr](/zephyr/overview), [Modèle tout-en-un à imprimer](/zephyr/printable-model)
-- **Circuits** : [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics), [Construire un looping](/layout/looping)
+- **Circuits** : [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics), [Construire un looping](/layout/looping), [Les figures](/layout/elements), [Un circuit complet](/layout/classic)
 - **Lift, freins et launch** : [Lift V1](/drive/lift-hill), [Zone de freinage](/drive/brake-run)
 - **Aide** : [Dépannage](/help/troubleshooting), [Support et garantie](/help/support)

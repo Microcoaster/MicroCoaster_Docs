@@ -5,11 +5,12 @@
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage, hose } from './cut-scene.js';
-import { V, DROP, ACCENT, clamp, smooth, rig, reader, open } from './rig.js';
+import { V, DROP, ACCENT, clamp, smooth, rig, reader, open, leaves } from './rig.js';
 import { guide, chain, lay } from './ground.js';
 import { stand } from './stand.js';
 
-const HEART = 17, LOW = 112, IN = 140, ROLL = 700, OUT = 140, APART = 125, SPEED = 170, MID = 55; // MID : du nez au milieu du train
+const HEART = 17, LOW = 112, IN = 140 + 393, ROLL = 700, OUT = 140 + 393, // trois supports de plus de chaque côté : la voie sort de l'image
+   APART = 125, SPEED = 170, MID = 55; // MID : du nez au milieu du train
 
 /** La voie qui se retourne autour d'un axe à `off` mm au-dessus des rails (en dessous s'il est négatif). */
 function rolled(off, z) {
@@ -30,21 +31,22 @@ function axis(kit) {
     const list = rolled(off, z), read = reader(list), L = list[list.length - 1].s, thin = list.filter((_, i) => i % 3 === 0 || i === list.length - 1);
     tools.track(thin, { length: L, at: (u) => read(u * L), spine: paint.fresh });
     const line = [V(-(IN + ROLL + OUT) / 2 - 15, 0, z), V((IN + ROLL + OUT) / 2 + 15, 0, z)], base = lay(tools, chain(guide(read, line))), n = 7;
-    const held = stand(tools, { read, thin, base, spots: Array.from({ length: n + 1 }, (_, i) => [30 + (i * (L - 60)) / n, 60]) });
+    const held = stand(tools, { read, thin, base, spots: Array.from({ length: n + 7 }, (_, i) => [423 + ((i - 3) * (L - 846)) / n, 60]) });
     const mark = hose(1.7, new THREE.MeshBasicMaterial({ color: ACCENT })), dots = Array.from({ length: Math.floor((L - 60) / 7) + 1 }, (_, i) => { const q = read(30 + i * 7); return q.P.clone().addScaledVector(q.n, HEART); });
     scene.add(mark);
     info.push({ L: Math.round(L), held: held.held, skipped: held.skipped, bare: held.bare });
-    return { L, train: tools.train(), course: open(kit, list), mark, dots };
+    return { L, read, train: tools.train(), course: open(kit, list), mark, dots };
   });
-  const box = new THREE.Box3(), go = (Math.max(...runs.map((r) => r.L)) + MID) / SPEED, total = go + 1.8, c = V(-4, 62, 10), eye = V(-0.3, 0.5, 1).normalize();
+  const box = new THREE.Box3(), c = V(-4, 62, 10), eye = V(-0.3, 0.5, 1).normalize();
+  look(c.clone().addScaledVector(eye, 2620), c);
+  const from = Math.min(...runs.map((r) => leaves(camera, r.read, r.L / 2, -1))) - 25, to = Math.max(...runs.map((r) => leaves(camera, r.read, r.L / 2, 1))) + 125, go = (to - from) / SPEED, total = go + 1.2;
   const pose = (time) => {
-    const t = time >= total ? go + 1 : time;
+    const t = time >= total ? go * 0.62 : time;
     for (const r of runs) {
-      const s = 128 + ((r.L - 128) * t) / go, out = s > r.L - 4, m = clamp((s - MID - 30) / (r.L - 60)) * (r.dots.length - 1);
-      r.train.show(!out);
-      if (!out) r.train.place(r.course.poses(s, kit.legacy.train));
+      const s = from + (to - from) * Math.min(1, t / go), m = clamp((s - MID - 30) / (r.L - 60)) * (r.dots.length - 1);
+      r.train.place(r.course.poses(s, kit.legacy.train));
       r.mark.visible = m > 2;
-      if (m > 2) r.mark.trace(r.dots.slice(0, Math.floor(out ? r.dots.length : m) + 1));
+      if (m > 2) r.mark.trace(r.dots.slice(0, Math.floor(m) + 1));
     }
     look(c.clone().addScaledVector(eye, 2620), c);
   };

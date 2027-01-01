@@ -3,13 +3,13 @@ title: The Legacy Plus layout
 nav: Legacy Plus layout
 description: A complete layout for the Legacy Plus Kit, with the Length Expansion, the Height Expansion and the catwalks. Dimensioned plan, 3D views and the parts for each step.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 toc: 2
 ---
 
 ::scene legacy-plus 1 roule | The finished Legacy Plus layout, with its train
 
-A layout that uses everything in the [Legacy Plus Kit](part:kit-legacy-plus-kit): a taller lift and, before the Immelmann, two runs of hills, one on the way out and one on the way back. It is a proposed layout, drawn and checked in 3D. It has not been built for real yet.
+A layout that uses everything in the [Legacy Plus Kit](part:kit-legacy-plus-kit): a taller lift and, before the [Immelmann](/layout/elements#immelmann), two runs of [hills](/layout/elements#hills-and-drops), one on the way out and one on the way back. It is a proposed layout, drawn and checked in 3D. It has not been built for real yet.
 
 ::assembly plus-grow | The Legacy Kit opens up, takes the Height Expansion, then the Length Expansion, and the train sets off again
 

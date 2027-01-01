@@ -3,7 +3,7 @@ title: Glossary
 nav: Glossary
 description: The words of the MicroCoaster manuals and documentation, each with a short definition and the page where it is explained.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 A word means the same thing on every page.
@@ -132,7 +132,7 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 | **Kinetic energy** (énergie cinétique) | The energy of motion, proportional to the mass and to the square of the speed. | [Energy](/layout/physics#energy) |
 | **Looping** | A vertical loop shaped like a teardrop. The page Building a looping details one. Also written loop on these pages. | [The shape](/layout/looping#the-shape) |
 | **Potential energy** (énergie potentielle) | The energy due to the height of the train, proportional to its mass and its height. | [Energy](/layout/physics#energy) |
-| **Stall** | A passage where the train hangs upside down at low speed. | [Supports](/layout/design#supports) |
+| **Stall** | A passage where the train hangs upside down at low speed. | [Stall](/layout/elements#stall) |
 
 ## One thing, several names
 

@@ -5,7 +5,7 @@ description: La première génération de MicroCoaster. Ce qui la distingue de l
 forum: founders
 status: legacy
 photo: cat:founders-kit-photo-1
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 La Founders Edition est le premier MicroCoaster, vendu aux premiers acheteurs. Elle n'est plus produite. Ses propriétaires sont toujours dépannés en pièces détachées.
@@ -27,7 +27,7 @@ Il n'est pas recommandé de mélanger les deux voies. Il n'existe pas d'adaptate
 ## Montage
 
 - Le circuit devient bien plus stable une fois les rails clipsés.
-- Soutenez la voie autant que possible. Une voie qui fléchit prend de l'énergie au train. Avec plus de renforts, le même train atteint la zone de freinage bien plus vite.
+- Soutenez la voie autant que possible. Une voie qui fléchit prend de l'énergie au train. Avec plus de renforts, le même train atteint la [zone de freinage](/drive/brake-run) bien plus vite.
 - Un morceau de tapis de tiroir en caoutchouc sous des parties de la voie empêche le circuit de glisser sur la table.
 - La spine centrale ne coulisse pas à travers la zone de freinage. Il faudra peut-être en couper un tronçon entre la fin de la zone de freinage et la base du lift. Rapprochez la zone de freinage de la base du lift pour couper moins.
 

@@ -3,7 +3,7 @@ title: Legacy Kit manual
 nav: Legacy Kit manual
 description: The full Legacy Kit build in 3D, step by step, with the parts of each step, the full index and the lift catwalk.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 toc: 2
 ---
 
@@ -91,7 +91,7 @@ Screw on the two [Lift-Segment-B](part:legacy-lift-segment-b), the two [Lift-Seg
 
 ::video legacy-chapter-2
 
-The Immelmann is the first element after the drop of the lift. The video covers chapters 3 to 7.
+The [Immelmann](/layout/elements#immelmann) is the first element after the drop of the lift. The video covers chapters 3 to 7.
 
 ### 3.1 The base
 
@@ -125,7 +125,7 @@ Check the whole from the other side.
 
 ### 4.1 The base
 
-Six platforms start from the Platform-E fitted in chapter 2 and wind towards you. Two Feet-C slide into them, one on each side.
+Six platforms start from the Platform-E fitted in chapter 2 and wind towards you. They will carry the [corkscrew](/layout/elements#corkscrew). Two Feet-C slide into them, one on each side.
 
 ::kitstep legacy 4 14
 
@@ -143,7 +143,7 @@ Four Fundament go on the platforms, with a Support-A in each. The [Joint-E](part
 
 ### 5.1 The ring
 
-One Platform-B, twelve Platform-A, a [Platform-D](part:legacy-platform-d) and a Platform-E form an almost closed ring. Four Feet-A point outwards.
+One Platform-B, twelve Platform-A, a [Platform-D](part:legacy-platform-d) and a Platform-E form an almost closed ring, under the [helix](/layout/elements#helix). Four Feet-A point outwards.
 
 ::kitstep legacy 5 16
 

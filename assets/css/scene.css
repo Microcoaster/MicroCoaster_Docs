@@ -16,6 +16,14 @@
   object-fit: cover;
 }
 
+/* Une figure animée : son image est plus allongée que les planches. */
+.assembly .scene-stage {
+  aspect-ratio: 840 / 525;
+}
+.assembly .scene-bar {
+  justify-content: center;
+}
+
 /* La scène recouvre l'image, qui reste dessous : la page ne bouge pas quand on passe de l'une à l'autre. */
 .scene-canvas {
   position: absolute;
@@ -35,7 +43,8 @@
 .scene-wait .scene-canvas {
   opacity: 0;
 }
-.scene-live .scene-stage > a {
+.scene-live .scene-stage > a,
+.scene-live .scene-stage > picture {
   visibility: hidden;
 }
 .scene-live .scene-stage {

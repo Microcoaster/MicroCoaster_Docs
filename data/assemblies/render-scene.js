@@ -328,4 +328,6 @@ window.frame = (id, t, width, view = null) => {
   renderer.render(s.scene, cam);
   return canvas.toDataURL('image/png');
 };
+/** La vue 3D d'une boucle, en JSON, ou rien si elle n'en a pas. */
+window.dump = (id) => (get(id).three ? JSON.stringify(get(id).three()) : null);
 window.ready = Object.keys(data.assemblies).concat(Object.keys(OWN));

@@ -3,7 +3,7 @@ title: Manuel du Starter Kit
 nav: Manuel Starter Kit
 description: Le montage complet du Starter Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et le manuel en PDF.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 toc: 2
 ---
 
@@ -104,6 +104,8 @@ Emboîtez la [Platform-D](part:legacy-platform-d) dans le côté de la Platform-
 ::scene starter 11 sans | Une Platform-D, une Platform-C et une Platform-B ferment la boucle
 
 ## 3. Construire le corkscrew
+
+Le [corkscrew](/layout/elements#corkscrew) retourne le train pendant qu'il continue d'avancer.
 
 ### 3.1 Pieds de la branche
 

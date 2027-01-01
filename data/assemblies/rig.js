@@ -27,6 +27,7 @@ export function frame(at, up, x) {
 }
 
 export function rig(kit, set) {
+  const made = []; // les pièces posées, pour la vue 3D de la page (three.js)
   const { scene, paint } = set, legs = []; // `legs` : le bas et le haut de chaque support, pour les contrôles
   /** Une pièce du kit : `move(repère)` la replace. */
   const piece = (model, m, material = paint.built, sy = 1) => {
@@ -39,6 +40,7 @@ export function rig(kit, set) {
     holder.matrixAutoUpdate = false;
     holder.move = (q) => { holder.matrix.copy(q); holder.matrixWorldNeedsUpdate = true; return holder; };
     scene.add(holder);
+    made.push({ model, holder, sy });
     return holder.move(m);
   };
   /** Deux coudes boulonnés l'un contre l'autre en `at`. `a` et `b` : les directions des pièces qu'ils tiennent. */
@@ -183,7 +185,7 @@ export function rig(kit, set) {
     };
     return group;
   };
-  return { piece, hinge, tube, line, foot, base, support, brace, track, train, arrow, legs };
+  return { piece, hinge, tube, line, foot, base, support, brace, track, train, arrow, legs, made };
 }
 
 /** Une voie dans le plan de la vue, tirée de sa courbure : `bends` [[longueur, courbure au début, courbure à la fin], …], en partant de `at` sous l'angle `turn`. */
@@ -216,6 +218,13 @@ export function reader(list) {
     if (s !== x) q.P.addScaledVector(q.t, s - x);
     return q;
   };
+}
+
+/** La voie `read` sort de l'image : la première abscisse hors du cadre, en partant de `s` dans le sens `dir`. La caméra est déjà placée. */
+export function leaves(camera, read, s, dir, limit = 2000) {
+  camera.updateMatrixWorld(true);
+  for (let d = 0; d < limit; d += 10) { const q = read(s + dir * d); if ([0, 26].every((h) => { const p = q.P.clone().addScaledVector(q.n, h).project(camera); return Math.max(Math.abs(p.x), Math.abs(p.y)) > 1.03; })) return s + dir * d; }
+  return s + dir * limit;
 }
 
 /** Le parcours du train sur une voie ouverte, pour course() de scene.js : il se referme loin du cadre. */

@@ -1,11 +1,12 @@
 /* La boucle du looping (directive ::assembly, page layout/looping) :
-     looping-build   le looping se monte pièce par pièce, dans l'ordre de la page, puis le train le passe
+     looping-build   le looping se monte pièce par pièce, dans l'ordre de la page ; sa vue 3D le montre fini, entre deux lignes droites, avec le train
    La courbe, les places des pieds et les longueurs de tubes sont relevées sur les deux planches du guide (vue de côté et base
    vue de dessus) ; les pièces sont celles de data/kits/looping.json. Les deux moitiés se déduisent l'une de l'autre par un
    demi-tour autour de la verticale. Cotes en millimètres. */
 
 import { stage } from './cut-scene.js';
-import { V, HEAD, BOLT, rig, frame } from './rig.js';
+import { V, HEAD, BOLT, clamp, rig, frame, reader } from './rig.js';
+import { three } from './three.js';
 import { raise } from './raise.js';
 import { lay } from './ground.js';
 
@@ -146,7 +147,19 @@ function looping(kit) {
   // ---------- La voie, penchée pour tomber droit sur ses supports bas ----------
   const lean = (s) => tilt * Math.exp(-(((s - sl.i) / 45) ** 2));
   const list = one.slice(1).reverse().map((q) => ({ P: turn(q.P), n: turn(roll(q, lean(q.s))), k: 0 })).concat(one.map((q) => ({ P: q.P.clone(), n: roll(q, lean(q.s)), k: 0 })));
-  return raise(kit, set, tools, { list, groups, mounts, view: { aim: V(0, 203, 0), dir: V(0.42, 0.26, 1).normalize(), far: 2080 }, info: { checks } });
+  const view = { aim: V(0, 203, 0), dir: V(0.42, 0.26, 1).normalize(), far: 2080 }, film = raise(kit, set, tools, { list, groups, mounts, view, info: { checks } });
+  // La vue 3D : la voie et la base continuent tout droit des deux côtés, et le train passe à la vitesse que lui donne sa hauteur.
+  film.three = () => {
+    const MORE = 620, HIDE = 160, L = list[list.length - 1].s, read = reader(list), STEP = 0.04, at = [];
+    for (const [tip, w] of [[joints[0], 1], [joints[joints.length - 1], -1]]) {
+      const line = Array.from({ length: 6 }, (_, i) => tip.clone().add(V(w * i * 138.2, 0, 0))), { holes } = lay(tools, { types: Array(5).fill('c'), joints: w > 0 ? line.reverse() : line }), edge = read(0).P.x * w > 0 ? 0 : L;
+      for (const h of holes) if (Math.round((Math.abs(h.at.x - tip.x) - 37.6) / 31.5) % 4 === 1) { const q = read(edge + (edge ? 1 : -1) * Math.abs(h.at.x - read(edge).P.x)); tools.support({ ...q, P: V(h.at.x, q.P.y, h.at.z), t: V(Math.sign(q.t.x), 0, 0), n: V(0, 1, 0) }, h.at.clone().setY(FLOOR)); }
+    }
+    for (let s = -MORE + HIDE - 25; s < L + MORE - HIDE + 125; ) { at.push(s); for (let i = 0; i < 10; i++) s += Math.sqrt(2 * 9810 * (TOP + 60 - read(clamp(s / L) * L).P.y)) * 0.17 * (STEP / 10); }
+    const out = [[-1, 0], [1, L]].map(([w, s]) => { const q = read(s + w * (MORE - HIDE)); return { at: q.P, out: q.t.clone().multiplyScalar(w) }; });
+    return three(kit, { tools, read, from: -MORE, to: L + MORE, ties: Math.round((L + 2 * MORE) / 9.4), run: { step: STEP, still: at.findIndex((s) => s > L / 2 + 50) * STEP, at }, fades: out, eye: view.aim.clone().addScaledVector(view.dir, view.far), aim: view.aim, extent: 800 });
+  };
+  return film;
 }
 
 export const LOOPING = { 'looping-build': looping };

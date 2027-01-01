@@ -3,13 +3,13 @@ title: Le circuit Legacy Plus
 nav: Circuit Legacy Plus
 description: Un tracé complet pour le Legacy Plus Kit, avec la Length Expansion, la Height Expansion et les passerelles. Plan coté, vues 3D et pièces de chaque étape.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 toc: 2
 ---
 
 ::scene legacy-plus 1 roule | Le circuit Legacy Plus terminé, avec son train
 
-Un tracé qui utilise tout ce que contient le [Legacy Plus Kit](part:kit-legacy-plus-kit) : un lift plus haut et, avant l'Immelmann, deux passages de bosses, un à l'aller et un au retour. C'est une proposition de circuit, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
+Un tracé qui utilise tout ce que contient le [Legacy Plus Kit](part:kit-legacy-plus-kit) : un lift plus haut et, avant l'[Immelmann](/layout/elements#immelmann), deux passages de [bosses](/layout/elements#bosses-et-descentes), un à l'aller et un au retour. C'est une proposition de circuit, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
 
 ::assembly plus-grow | Le Legacy Kit s'ouvre, reçoit la Height Expansion puis la Length Expansion, et le train repart
 

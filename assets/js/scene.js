@@ -748,6 +748,29 @@ const CHECK = [
   [/^hub|^tie-mount/, 0xff2020], [/^lift|^screw/, 0x40e000], [/^tie$/, 0xffe000], [/^rail/, 0xff3030], [/^spine/, 0x00b050],
 ];
 
+/** Le parcours d'une figure isolée (data.track.line) : il se referme loin au-dessus, là où le train ne va jamais. */
+function strip(THREE, line) {
+  const [a, b] = [line[0], line[line.length - 1]];
+  return course(THREE, { lift: line, path: [b, [b[0], b[1] + 4000, b[2], 0, 1, 0], [a[0], a[1] + 4000, a[2], 0, 1, 0], a] });
+}
+
+/** Les bouts d'une figure se fondent dans le décor : au-delà du plan `at`, normal à `out`, plus rien ; 200 mm avant, tout. */
+function melt(THREE, fades, materials) {
+  const planes = fades.map(({ at, out }) => new THREE.Vector4(...out, -(at[0] * out[0] + at[1] * out[1] + at[2] * out[2])));
+  for (const material of materials) {
+    material.transparent = true;
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.melt = { value: planes };
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', `#include <common>\nuniform vec4 melt[${planes.length}];\nvarying float vMelt;`)
+        .replace('#include <project_vertex>', `#include <project_vertex>\nvec4 meltAt = inverse(viewMatrix) * mvPosition;\nvMelt = -1e6;\nfor (int i = 0; i < ${planes.length}; i++) vMelt = max(vMelt, dot(melt[i], meltAt));`);
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying float vMelt;')
+        .replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif (vMelt > 0.0) discard;\ngl_FragColor.a *= 1.0 - smoothstep(-200.0, 0.0, vMelt);');
+    };
+  }
+}
+
 /**
  * Construit la vue d'une planche dans `canvas`. `options` : { url, plate, interactive, run, width, height, pixelRatio }.
  * Rend un objet { camera, controls, render(), resize(), reset(), zoom(k), run(on), dispose() } ; `run` fait rouler le train.
@@ -820,7 +843,11 @@ export async function view(canvas, options) {
     // Sur la vue du circuit fini, tout est monté : structure noire, rails et chaîne clairs, passerelles et visserie grises.
     const tone = check ? checkTone(line.model) : colour ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : /^(catwalk-(?!bracket|link)|railing)/.test(line.model) ? paint.walk : paint.fresh) : fresh ? (/^screw/.test(line.model) ? paint.metal : paint.fresh) : paint.built;
     let object = null;
-    if (line.model === 'crank-unit') object = crankUnit(THREE, data.unit);
+    if (data.track.line && line.model === 'spine') object = new THREE.Mesh(tube(THREE, offset(THREE, data.track.line, 0, data.track.spineOffset, false), data.track.spineRadius, false));
+    else if (data.track.line && line.model === 'rail') {
+      object = new THREE.Group();
+      for (const side of [-1, 1]) object.add(new THREE.Mesh(tube(THREE, offset(THREE, data.track.line, (side * data.track.gauge) / 2, 0, false), data.track.railRadius, false)));
+    } else if (line.model === 'crank-unit') object = crankUnit(THREE, data.unit);
     else if (line.model === 'spine' && data.track.spine) {
       object = new THREE.Group();
       for (const [a, b] of data.track.spine) object.add(new THREE.Mesh(tube(THREE, offset(THREE, thin(data.track.path.slice(a, b + 1)), 0, data.track.spineOffset, false), data.track.spineRadius, false)));
@@ -857,7 +884,7 @@ export async function view(canvas, options) {
                 world.add(hole);
               }
             }
-            const m = new THREE.Matrix4().compose(at, new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, 1, 1));
+            const m = new THREE.Matrix4().compose(at, new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, a[7] || 1, 1));
             mesh.setMatrixAt(i, m.multiply(local));
           });
           mesh.userData.painted = true;
@@ -945,7 +972,8 @@ export async function view(canvas, options) {
     const geometry = await trainPieces(data.train, THREE);
     const tones = {};
     for (const [name, t] of Object.entries(data.train.tones)) tones[name] = new THREE.MeshStandardMaterial({ color: t.color, roughness: t.metal ? 0.38 : t.roughness + 0.1, metalness: t.metal ? 0.5 : 0 });
-    const line = course(THREE, data.track);
+    const line = data.track.line ? strip(THREE, data.track.line) : course(THREE, data.track);
+    const walk = data.run; // la marche d'une figure, pas à pas : { step, still, at }
     const cars = data.train.parts.map((part) => {
       const mesh = new THREE.InstancedMesh(geometry(part.key), tones[part.tone], part.instances.length);
       mesh.castShadow = true;
@@ -957,10 +985,17 @@ export async function view(canvas, options) {
     const m = new THREE.Matrix4();
     train = {
       at: line.crest - data.train.head,
-      speed: options.run ? pace(line, data.train.vehicles) : null,
+      speed: options.run ? walk || pace(line, data.train.vehicles) : null,
       pull: options.run && chain[0] && chain[1] ? drive(THREE, data.chain, chain, turning) : null,
       chain: CHAIN, // la vitesse de la chaîne à cet instant
+      time: walk ? walk.still : 0,
       go(dt) {
+        if (walk) {
+          train.time = (train.time + dt) % ((walk.at.length - 1) * walk.step);
+          const i = Math.floor(train.time / walk.step);
+          train.at = walk.at[i] + (walk.at[i + 1] - walk.at[i]) * (train.time / walk.step - i);
+          return;
+        }
         const step = train.speed(train.at) * dt;
         train.at = (train.at + step) % line.length;
         // La chaîne démarre quand le train arrive au pied du lift, et s'arrête quand le dernier wagon a passé la crête.
@@ -977,12 +1012,14 @@ export async function view(canvas, options) {
         }
       },
     };
+    if (walk) train.go(0);
     train.place();
+    if (data.fades) melt(THREE, data.fades, [...Object.values(paint), ...Object.values(tones), floor.material]);
     if (options.run) pack(THREE, world);
     for (const { mesh } of cars) world.add(mesh);
   }
 
-  const camera = new THREE.PerspectiveCamera(plate.fov || 30, RATIO, 20, 8000);
+  const camera = new THREE.PerspectiveCamera(plate.fov || 30, data.ratio || RATIO, 20, 8000);
   const home = () => {
     camera.position.set(...plate.camera);
     controls.target.set(...plate.target);
@@ -1044,7 +1081,7 @@ export async function view(canvas, options) {
   };
   const resize = (w, h) => {
     const width = w || canvas.clientWidth || 840;
-    const height = h || Math.round(width / RATIO);
+    const height = h || Math.round(width / (data.ratio || RATIO));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -1186,7 +1223,7 @@ function start() {
     });
   }
   // La planche en tête de page démarre seule, quand la page a fini de charger.
-  const first = document.querySelector('figure[data-scene][data-run]');
+  const first = document.querySelector('figure[data-scene][data-run=""]');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
   if (!first || calm) return;
   const begin = () => {

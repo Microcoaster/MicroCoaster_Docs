@@ -3,7 +3,7 @@ title: Starter Kit manual
 nav: Starter Kit manual
 description: The full Starter Kit build in 3D, step by step, with the parts of each step, the full index and the manual as a PDF.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 toc: 2
 ---
 
@@ -104,6 +104,8 @@ Fit the [Platform-D](part:legacy-platform-d) into the side of the first Platform
 ::scene starter 11 sans | A Platform-D, a Platform-C and a Platform-B close the loop
 
 ## 3. Corkscrew construction
+
+The [corkscrew](/layout/elements#corkscrew) turns the train upside down while it keeps moving forward.
 
 ### 3.1 Feet of the branch
 

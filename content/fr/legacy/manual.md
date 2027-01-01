@@ -3,7 +3,7 @@ title: Manuel du Legacy Kit
 nav: Manuel Legacy Kit
 description: Le montage complet du Legacy Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et la passerelle du lift.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-01
 toc: 2
 ---
 
@@ -91,7 +91,7 @@ Vissez les deux [Lift-Segment-B](part:legacy-lift-segment-b), les deux [Lift-Seg
 
 ::video legacy-chapter-2
 
-L'Immelmann est la première figure après la descente du lift. La vidéo couvre les chapitres 3 à 7.
+L'[Immelmann](/layout/elements#immelmann) est la première figure après la descente du lift. La vidéo couvre les chapitres 3 à 7.
 
 ### 3.1 La base
 
@@ -125,7 +125,7 @@ Vérifiez l'ensemble depuis l'autre côté.
 
 ### 4.1 La base
 
-Six plateformes partent de la Platform-E posée au chapitre 2 et serpentent vers vous. Deux Feet-C s'y glissent, de part et d'autre.
+Six plateformes partent de la Platform-E posée au chapitre 2 et serpentent vers vous. Elles porteront le [corkscrew](/layout/elements#corkscrew). Deux Feet-C s'y glissent, de part et d'autre.
 
 ::kitstep legacy 4 14
 
@@ -143,7 +143,7 @@ Quatre Fundament se posent sur les plateformes, un Support-A dans chacun. Les [J
 
 ### 5.1 L'anneau
 
-Une Platform-B, douze Platform-A, une [Platform-D](part:legacy-platform-d) et une Platform-E forment un anneau presque fermé. Quatre Feet-A pointent vers l'extérieur.
+Une Platform-B, douze Platform-A, une [Platform-D](part:legacy-platform-d) et une Platform-E forment un anneau presque fermé, sous l'[hélice](/layout/elements#helice). Quatre Feet-A pointent vers l'extérieur.
 
 ::kitstep legacy 5 16
 

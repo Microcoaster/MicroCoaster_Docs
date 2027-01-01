@@ -6,7 +6,7 @@ photo: cover-blue
 updated: 2027-01-01
 ---
 
-Here are elements to place in your layouts. Each one is drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion.
+Here are elements to place in your layouts. Each one is drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion. The "View in 3D" button under each image lets you turn around the element while the train runs.
 
 Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the kits can do, except the spike and the 101-degree top hat, which need a launch. The Immelmann, the corkscrew and the helix already run in a kit. The other shapes are proposals, drawn in 3D and not tested yet.
 
@@ -156,24 +156,24 @@ The height goes from the lowest to the highest point of the track. The length in
 
 | Element | Drop needed before it | Height | Track length | Inversions | Exit | Already in a kit |
 |---|---|---|---|---|---|---|
-| Camelback | 21 cm | 15 cm | 1.00 m | 0 | Same way | No |
-| Bunny hops | 12 cm | 7 cm | 1.26 m | 0 | Same way | No |
-| Double down | It is the drop | 25 cm | 0.90 m | 0 | Same way | No |
-| Top hat | 24 cm | 17 cm | 0.78 m | 0 | Same way | No |
-| Tall top hat | 37 cm | 28 cm | 1.07 m | 0 | Same way | No |
-| 101-degree top hat | Launch | 65 cm | 1.98 m | 0 | Same way | No |
-| Helix | No climb | 10 cm | 1.11 m | 0 | Same way | Legacy Kit |
-| S-curve | No climb | 1 cm | 1.08 m | 0 | Same way | No |
-| Overbanked turn | 19 cm | 13 cm | 0.88 m | 0 | Half-turn | No |
-| Corkscrew | 20 cm | 12 cm | 0.89 m | 1 | Same way | Legacy Kit and Starter Kit |
-| Heartline roll | 6 cm | 3 cm | 0.89 m | 1 | Same way | No |
-| Zero-g roll | 23 cm | 17 cm | 1.01 m | 1 | Same way | No |
-| Stall | 23 cm | 18 cm | 1.14 m | 1 | Same way | No |
-| Cobra roll | 25 cm | 16 cm | 1.50 m | 2 | Half-turn | No |
-| Sea serpent | 25 cm | 16 cm | 1.50 m | 2 | Same way | No |
-| Immelmann | 25 cm | 16 cm | 1.16 m | 1 | Half-turn | Legacy Kit |
-| Dive loop | Entry 16 cm up | 16 cm | 1.16 m | 1 | Half-turn | No |
-| Spike | Launch | 39 cm | 0.89 m | 0 | The way it came in | No |
+| [Camelback](#camelback) | 21 cm | 15 cm | 1.00 m | 0 | Same way | No |
+| [Bunny hops](#bunny-hops) | 12 cm | 7 cm | 1.26 m | 0 | Same way | No |
+| [Double down](#double-down) | It is the drop | 25 cm | 0.90 m | 0 | Same way | No |
+| [Top hat](#top-hat) | 24 cm | 17 cm | 0.78 m | 0 | Same way | No |
+| [Tall top hat](#top-hat) | 37 cm | 28 cm | 1.07 m | 0 | Same way | No |
+| [101-degree top hat](#top-hat) | Launch | 65 cm | 1.98 m | 0 | Same way | No |
+| [Helix](#helix) | No climb | 10 cm | 1.11 m | 0 | Same way | Legacy Kit |
+| [S-curve](#s-curve) | No climb | 1 cm | 1.08 m | 0 | Same way | No |
+| [Overbanked turn](#overbanked-turn) | 19 cm | 13 cm | 0.88 m | 0 | Half-turn | No |
+| [Corkscrew](#corkscrew) | 20 cm | 12 cm | 0.89 m | 1 | Same way | Legacy Kit and Starter Kit |
+| [Heartline roll](#heartline-roll) | 6 cm | 3 cm | 0.89 m | 1 | Same way | No |
+| [Zero-g roll](#zero-g-roll) | 23 cm | 17 cm | 1.01 m | 1 | Same way | No |
+| [Stall](#stall) | 23 cm | 18 cm | 1.14 m | 1 | Same way | No |
+| [Cobra roll](#cobra-roll) | 25 cm | 16 cm | 1.50 m | 2 | Half-turn | No |
+| [Sea serpent](#sea-serpent) | 25 cm | 16 cm | 1.50 m | 2 | Same way | No |
+| [Immelmann](#immelmann) | 25 cm | 16 cm | 1.16 m | 1 | Half-turn | Legacy Kit |
+| [Dive loop](#dive-loop) | Entry 16 cm up | 16 cm | 1.16 m | 1 | Half-turn | No |
+| [Spike](#spike) | Launch | 39 cm | 0.89 m | 0 | The way it came in | No |
 
 The drop needed goes from the highest point down to the bottom of the element. It counts 20% of the energy lost on the way and a margin to get over the top: see [Calculating Forces](/layout/physics#calculating-forces). The drop of the Legacy Kit is about 26 cm. Only one of the tall elements can follow it. The others come later, and lower.
 
