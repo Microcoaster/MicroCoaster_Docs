@@ -11,12 +11,12 @@ import { FIGURES } from './figure-paths.mjs';
 const FALL = 0.5, HIGH = 46, FAST = 1.75; // la durée et la hauteur d'une pose ; la voie se pose plus vite que dans make-corkscrew
 const TOWER = ['legs0', 'crown', 'bar0', 'legs1', 'bar1', 'heads', 'posts']; // un grand top hat : un côté, le sommet, puis l'autre côté
 
-function builder(ctx) {
-  const { own, marks } = ctx, track = maker(ctx), tag = (i) => marks.reduce((name, [at, n]) => (at <= i ? n : name), 'base');
+export function builder(ctx) {
+  const { own, marks, order } = ctx, track = maker(ctx), tag = (i) => marks.reduce((name, [at, n]) => (at <= i ? n : name), 'base');
   const rank = (name) => (TOWER.includes(name) ? TOWER.indexOf(name) : /^s/.test(name) ? 10 + Number(name.slice(1)) : /^b/.test(name) ? 60 + Number(name.slice(1)) : 99);
   const list = own.filter((o) => o.model !== 'tie-mount').map((o) => {
     const i = own.indexOf(o), y = new THREE.Vector3().setFromMatrixPosition(o.holder.matrix).y, m = o.model;
-    return { o, home: o.holder.matrix.clone(), phase: /^platform/.test(m) ? 0 : /^foot/.test(m) ? 1 : m === 'base-hex' ? 2 : /^hub/.test(m) ? 4 : 3, i, y, rank: rank(tag(i)) };
+    return { o, home: o.holder.matrix.clone(), phase: /^platform/.test(m) ? 0 : /^foot/.test(m) ? 1 : m === 'base-hex' ? 2 : /^hub/.test(m) ? 4 : 3, i, y, rank: order ? order(o) : rank(tag(i)) };
   }).sort((a, b) => a.phase - b.phase || (a.phase === 3 && (a.rank - b.rank || a.y - b.y)) || a.i - b.i);
   const count = [0, 1, 2, 3, 4].map((p) => list.filter((x) => x.phase === p).length), pace = [0.24, 0.16, 0.1, Math.min(0.13, 6 / count[3]), 0.14];
   let clock = 0.4, last = 0;
