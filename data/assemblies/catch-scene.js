@@ -20,12 +20,13 @@ const smooth = (u) => { const x = clamp(u); return x * x * x * (x * (x * 6 - 15)
 const SLOW = 15, SPOT = 74, TAB = { back: 0.48, x: 1.5, z: 2.33, r: 1.05, half: 2.35 }, RISE = 1.4, FACE = 4.62;
 const LAP = { start: 2.5, hit: 4.1, speed: 100, near: 0.5, close: 2.9, away: 6.6, wide: 8.6, end: 40 };
 
+const AMISS = { near: 0.4, close: 2.2, away: 7.4, wide: 9.4, hooks: 5, dip: 1.5 }; // cinq crochets passent ; la chaîne cède sous le taquet de `dip` millimètres
 const AFAR = { at: V(302, 92, 0), dir: V(0.3, 0.42, -0.9), reach: 2820 }; // le même recul, pour la vue de l'avant
 const WIDE = { at: V(302, 92, 0), reach: 2820 }; // tout le circuit, le temps que le train en fasse le tour
 
 /** `front` : la même scène sans transparence, vue de l'avant, pour l'ouverture de la page de la chaîne (open-scene.js). */
-export function grab(kit, front = false) {
-  const T = LAP, { start: START, hit: HIT, speed: SPEED } = T;
+export function grab(kit, front = false, wrong = false) { // `wrong` : la chaîne montée à l'envers, qui tourne sous le train sans l'attraper
+  const T = wrong ? { ...LAP, ...AMISS } : LAP, { start: START, hit: HIT, speed: SPEED } = T;
   const data = kit.legacy, track = data.track, train = data.train, set = stage(kit, { fov: 15 }, V(0, 0, 0), 5000, { models: front ? /^(?!chain|catwalk|railing|screw)/ : /^(?!chain|catwalk|railing|screw|rail$|spine)/, shade: 640 });
   const { scene, camera, look } = set, black = new THREE.Color(kit.INK.fresh), grey = new THREE.Color(kit.INK.built), pale = new THREE.Color(kit.INK.chain);
   const see = (color, more) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05, transparent: true, shadowSide: THREE.DoubleSide, ...more });
@@ -61,10 +62,11 @@ export function grab(kit, front = false) {
   const rest = Array.from({ length: N }, (_, i) => { const k = i % 5 ? 1 : 0, a = [dogs, flats][k][used[k]++]; return { x: a[0], y: a[1], turn: 2 * Math.atan2(a[5], a[6]) }; });
   const shape = [merge([...body(true), clip()]), merge([...body(false), clip()])], one = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.05, shadowSide: THREE.DoubleSide });
   const mesh = shape.map((g, k) => { const m = new THREE.InstancedMesh(g, one, k ? N - N / 5 : N / 5); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
+  let tab = 1e9; // où se trouve le taquet du premier wagon
   const link = (i, gone) => { // la place du maillon i quand la chaîne a avancé de `gone` maillons
     const w = Math.floor(gone), f = gone - w, a = rest[(((i + w) % N) + N) % N], b = rest[(((i + w + 1) % N) + N) % N], d = b.turn - a.turn, l = d - 2 * Math.PI * Math.round(d / (2 * Math.PI));
-    const turn = a.turn + l * f, up = RISE * smooth(3 * Math.cos(turn));
-    return { P: V(a.x + (b.x - a.x) * f - up * Math.sin(turn), a.y + (b.y - a.y) * f + up * Math.cos(turn), 0), turn };
+    const turn = a.turn + l * f, x0 = a.x + (b.x - a.x) * f, up = (wrong ? -T.dip * Math.exp(-(((x0 - tab) / 9) ** 2)) : RISE) * smooth(3 * Math.cos(turn));
+    return { P: V(x0 - up * Math.sin(turn), a.y + (b.y - a.y) * f + up * Math.cos(turn), 0), turn };
   };
   const face = (i, gone) => { const q = link(i, gone); return q.P.add(V(FACE, 3.4, 0).applyAxisAngle(V(0, 0, 1), q.turn)); };
 
@@ -100,7 +102,7 @@ export function grab(kit, front = false) {
   // Le tour : accroché, le train suit le crochet ; dès que le crochet plonge derrière la crête, il roule seul, puis s'arrête au pied du lift.
   const lap = [], free = line.crest - train.vehicles.reduce((n, x) => n + x, 0) / train.vehicles.length, wild = pace(line, train.vehicles), slowest = wild(free - 5), HOME = line.length + SPOT;
   let off = 0, back0 = 0, END = 0;
-  const gone = (t) => begin + (run(t) - zero) / data.chain.pitch;
+  const SPAN = (T.hooks * 5 * data.chain.pitch) / SLOW, gone = (t) => begin + (wrong ? SLOW * t : run(t) - zero) / data.chain.pitch;
   const held = (t) => {
     if (t <= HIT) return SPOT;
     const P = face(hook, gone(t));
@@ -130,13 +132,13 @@ export function grab(kit, front = false) {
   }
   const place = (t) => { const k = clamp(t / DT / (lap.length - 1)) * (lap.length - 1), i = Math.min(lap.length - 2, Math.floor(k)); return lap[i] + (lap[i + 1] - lap[i]) * (k - i); };
 
-  const M = new THREE.Matrix4(), scale = V(data.chain.pitch / 6, 1, 1), ink = new THREE.Color();
+  const M = new THREE.Matrix4(), scale = V(data.chain.pitch / 6, 1, 1), flip = V(-data.chain.pitch / 6, 1, 1), ink = new THREE.Color();
   const pose = (t) => {
-    const g = gone(t), s = place(t), slot = [0, 0], clear = front ? 0 : smooth((t - T.near) / 1.8) * (1 - smooth((t - T.away) / 1.6));
+    const g = gone(t), s = wrong ? SPOT : place(t), slot = [0, 0], clear = front ? 0 : smooth((t - T.near) / 1.8) * (1 - smooth((t - T.away) / 1.6));
     for (let i = 0; i < N; i++) {
       const q = link(i, g), k = i % 5 ? 1 : 0;
-      mesh[k].setMatrixAt(slot[k], M.makeRotationZ(q.turn).scale(scale).setPosition(q.P));
-      mesh[k].setColorAt(slot[k]++, ink.copy(pale).lerp(black, i === hook ? clear : 0));
+      mesh[k].setMatrixAt(slot[k], M.makeRotationZ(q.turn).scale(wrong ? flip : scale).setPosition(q.P));
+      mesh[k].setColorAt(slot[k]++, ink.copy(pale).lerp(black, (wrong ? k === 0 : i === hook) ? clear : 0));
     }
     for (const m of mesh) { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; }
     const frames = line.poses(s, train);
@@ -157,7 +159,7 @@ export function grab(kit, front = false) {
     // L'œil : le train au pied du lift, le taquet de près, puis la montée.
     const tag = V(0, 0, 0.6).applyMatrix4(frames[1]), up = V().setFromMatrixColumn(frames[1], 2), fore = V().setFromMatrixColumn(frames[1], 0);
     const close = smooth((t - T.near) / (T.close - T.near)) * (1 - smooth((t - T.away) / (T.wide - T.away)));
-    const wide = smooth((t - off + 1.1) / 1.9) * (1 - smooth((t - back0 + 0.5) / 1.9)), home = t > back0 - 1;
+    const wide = wrong ? 0 : smooth((t - off + 1.1) / 1.9) * (1 - smooth((t - back0 + 0.5) / 1.9)), home = wrong || t > back0 - 1;
     const far = (t > T.away && !home ? tag.clone().add(V(-10, -22, 0)) : V(105, 92, 0)).lerp(WIDE.at, wide), at = far.lerp(tag.clone().addScaledVector(fore, -3).addScaledVector(up, 1.5), close);
     const dir = V(-0.42, 0.34, -0.9).normalize().lerp(V(0, 0, -1).addScaledVector(up, -0.04).addScaledVector(fore, 0.24).normalize(), close).normalize();
     const D = (t > T.away && !home ? 820 : 1000) + 0;
@@ -165,7 +167,8 @@ export function grab(kit, front = false) {
   };
   // Vue de l'avant, l'attente au pied du lift est plus courte : la scène n'y bouge pas, la boucle la saute.
   if (front) return { scene, camera, pose: (t) => pose(2 + t), total: END - 2, done: 4.5, loop: true, blur: 8, fps: 17, info: { off, back0, END } };
+  if (wrong) { tab = home.P.x; return { scene, camera, pose, total: SPAN, done: 4, loop: true, blur: 8, fps: 17, info: { SPAN, tab, pitch: data.chain.pitch } }; }
   return { scene, camera, pose, total: END, done: T.hit + 0.6, loop: true, blur: 10, fps: 17, info: { hook, begin, best, off, freed: lap[Math.round(off / DT)], back0, END, free, crest: line.crest, length: line.length } };
 }
 
-export const CATCH = { 'chain-catch': grab };
+export const CATCH = { 'chain-catch': (kit) => grab(kit), 'fault-chain': (kit) => grab(kit, false, true) };

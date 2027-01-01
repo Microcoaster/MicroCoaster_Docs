@@ -239,6 +239,6 @@ Les pages de la documentation, dans l'ordre du sommaire.
 - **Legacy Series** : [Les kits Legacy Series](/legacy/kits), [Les bases du système](/legacy/basics), [Manuel du Legacy Kit](/legacy/manual), [Manuel du Starter Kit](/legacy/starter-manual), [Manuel du Starter Kit Lite](/legacy/lite-manual), [Le circuit Legacy Plus](/legacy/plus-layout), [Monter et poser la chaîne](/legacy/chain), [Le train Legacy](/legacy/train), [Les pièces de la Legacy Series](/legacy/parts), [Les extensions Legacy Series](/legacy/expansions), [Conseils de montage pour la Legacy Series](/legacy/tips)
 - [Founders Edition](/founders/overview)
 - **Zephyr** : [Zephyr](/zephyr/overview), [Modèle tout-en-un à imprimer](/zephyr/printable-model)
-- **Circuits** : [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics), [Construire un looping](/layout/looping), [Les figures](/layout/elements), [Un circuit complet](/layout/classic)
+- **Circuits** : [Concevoir un circuit](/layout/design), [La physique d'un coaster](/layout/physics), [Construire un looping](/layout/looping), [Les figures](/layout/elements), [Un circuit de bureau](/layout/compact), [Un circuit complet](/layout/classic), [Quatre inversions](/layout/four-inversions)
 - **Lift, freins et launch** : [Lift V1](/drive/lift-hill), [Zone de freinage](/drive/brake-run)
 - **Aide** : [Dépannage](/help/troubleshooting), [Support et garantie](/help/support)

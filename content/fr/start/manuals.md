@@ -83,7 +83,7 @@ Chaque sujet commun à plusieurs kits est expliqué sur une seule page. Les page
 | Forces, énergie, frottement, forces g, figures, calculs chiffrés, train sur la voie | [La physique d'un coaster](/layout/physics) |
 | Looping | [Construire un looping](/layout/looping) |
 | Camelback, top hat, corkscrew, cobra roll et les autres figures | [Les figures](/layout/elements) |
-| Un circuit de bout en bout | [Un circuit complet](/layout/classic) |
+| Un circuit de bout en bout | [De bureau](/layout/compact), [complet](/layout/classic) ou [à quatre inversions](/layout/four-inversions) |
 | Rôle, nom et prix d'une pièce | [Les pièces de la Legacy Series](/legacy/parts) |
 | Conseils de montage | [Conseils de montage](/legacy/tips) |
 | Pannes | [Dépannage](/help/troubleshooting) |

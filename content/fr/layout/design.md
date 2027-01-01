@@ -64,7 +64,7 @@ Laissez à plat les supports avant et après la courbe. Penchez un peu ceux de l
 
 ### Des formes à essayer
 
-Seize formes à essayer, du camelback à la flèche, sont animées dans [Les figures](/layout/elements). [Un circuit complet](/layout/classic) en enchaîne plusieurs.
+Seize formes à essayer, du camelback à la flèche, sont animées dans [Les figures](/layout/elements). Trois circuits entiers en enchaînent plusieurs : [un circuit de bureau](/layout/compact), [un circuit complet](/layout/classic) et [un circuit à quatre inversions](/layout/four-inversions).
 
 ## La vitesse
 

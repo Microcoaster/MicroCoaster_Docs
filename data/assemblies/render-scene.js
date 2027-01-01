@@ -39,6 +39,7 @@ import { SAG } from './sag-scene.js';
 import { FIGURE } from './figure-scene.js';
 import { SPIKE } from './spike-scene.js';
 import { CIRCUIT } from './circuit-scene.js';
+import { FAULT } from './fault-scene.js';
 import { OPEN } from './open-scene.js';
 import { PLACES, place } from './place-scene.js';
 
@@ -287,7 +288,7 @@ const kit = { INK, parts, backdrop, rebend, crankUnit, course, logo, lite: await
 const JOINT = data.assemblies['joint-aa'].parts, fastener = (kind) => JOINT.find((p) => p.shape && p.shape.kind === kind).shape;
 kit.eye = { carve, pocket, pocketA: JOINT.find((p) => p.pocket).pocket, bolt: () => bolt(fastener('bolt')), nut: () => nut(fastener('nut')) }; // le boulon M3 et son logement, pour tilt-scene.js
 kit.train = await trainPieces(kit.legacy.train, THREE);
-const OWN = { ...OPEN, ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...RAIL, ...TAPE, ...CATCH, ...ENTER, ...EXPAND, ...EXTENSION, ...PLUS, ...CELL_IN, ...ENERGY, ...BANK, ...TILT, ...LOOP, ...CURVE, ...ROLL_AXIS, ...ORDER, ...LOOPING, ...RIDE, ...BRIDGE, ...SORT, ...GRIP, ...SAG, ...FIGURE, ...SPIKE, ...CIRCUIT };
+const OWN = { ...FAULT, ...OPEN, ...CHAIN, ...CUT, ...BRAKE, ...GLUE, ...TRAIN, ...WALK, ...LIFT, ...RAIL, ...TAPE, ...CATCH, ...ENTER, ...EXPAND, ...EXTENSION, ...PLUS, ...CELL_IN, ...ENERGY, ...BANK, ...TILT, ...LOOP, ...CURVE, ...ROLL_AXIS, ...ORDER, ...LOOPING, ...RIDE, ...BRIDGE, ...SORT, ...GRIP, ...SAG, ...FIGURE, ...SPIKE, ...CIRCUIT };
 const get = (id) => {
   if (!made.has(id)) made.set(id, OWN[id] ? OWN[id](kit) : PLACES[id] ? place(kit, data.assemblies[id], PLACES[id], shapeOf) : build(data.assemblies[id]));
   return made.get(id);
