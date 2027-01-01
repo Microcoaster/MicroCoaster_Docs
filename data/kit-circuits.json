@@ -1,0 +1,6 @@
+{
+  "Starter Kit Lite": { "lite": [], "triangle": ["heartline-roll"] },
+  "Starter Kit": { "starter": ["corkscrew"], "compact": ["bunny-hops"], "snail": ["helix", "heartline-roll"] },
+  "Legacy Kit": { "legacy": ["immelmann", "corkscrew", "helix"], "under": [], "classic": ["looping", "corkscrew"], "corner": ["corkscrew", "heartline-roll"] },
+  "Legacy Plus": { "plus": ["immelmann", "corkscrew", "helix"], "needle": ["looping", "zero-g-roll"], "four": ["looping", "zero-g-roll", "corkscrew"] }
+}

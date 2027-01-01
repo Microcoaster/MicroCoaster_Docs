@@ -84,6 +84,10 @@ function checkSources() {
         if (needs.length !== rows.length) fail(where, `::fit donne ${needs.length} valeurs pour ${rows.length} lignes`);
         else rows.forEach((cell, i) => { if (/^\d+ cm$/.test(cell) && cell !== `${needs[i]} cm`) fail(where, `::fit, ligne ${i + 1} : ${needs[i]} au lieu de ${cell}`); });
       }
+      if (/^::fit /m.test(source)) for (const [id, figures] of Object.values(require('../data/kit-circuits.json')).flatMap((x) => Object.entries(x))) {
+        if (!fs.readFileSync(path.join(path.dirname(file), 'circuits.md'), 'utf8').includes(`::circuit ${id} |`)) fail(where, `kit-circuits.json : ${id} n'est pas dans la page des circuits`);
+        for (const f of figures) if (!source.includes(`](/layout/${f}) |`)) fail(where, `kit-circuits.json : ${f} n'est pas dans le tableau`);
+      }
       // Un circuit sans liste ::extra se monte avec les seules pièces de son kit : on le recompte.
       for (const m of source.matchAll(/^::figure[ \t]+(\S+)$/gm)) if (figures[m[1]] && figures[m[1]].kit && !source.includes(`::extra ${m[1]}`)) for (const l of require('../src/figures').extra(m[1], cat)) fail(where, `${m[1]} demande ${l.qty} ${l.label || l.part} de plus que son kit`);
       for (const m of source.matchAll(/^::(figure|extra)[ \t]+(\S+)$/gm)) if (!figures[m[2]]) fail(where, `::${m[1]} ${m[2]} n'a pas de fiche dans data/figures.json`);

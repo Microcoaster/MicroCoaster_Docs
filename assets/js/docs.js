@@ -332,19 +332,38 @@
     var before = rows.map(function (row) {
       return row.cells[1].textContent;
     });
+    var after = rows.map(function (row) {
+      return row.cells[row.cells.length - 1].textContent;
+    });
+    var see = JSON.parse(box.dataset.see);
+    var head = $('thead tr', wrap).lastElementChild;
+    var title = head.textContent;
     var show = function (drop) {
       var count = 0;
-      // Une figure montée dans le kit choisi passe toujours : elle y est plus petite que celle de sa page.
+      // Une figure déjà dans un circuit de ce kit passe toujours : elle y est plus petite que celle de sa page.
       var kit = buttons.filter(function (b) {
         return b.dataset.drop && Number(b.dataset.drop) === drop;
       })[0];
       rows.forEach(function (row, i) {
         var ok = drop === null || (needs[i] !== '' && Number(needs[i]) <= drop);
-        var own = !ok && !!kit && row.cells[row.cells.length - 1].textContent.replace(/\u00a0/g, ' ').indexOf(kit.textContent) > -1;
+        var last = row.cells[row.cells.length - 1];
+        var where = kit ? (see[kit.textContent] || {})[row.cells[0].firstElementChild.getAttribute('href').split('/').pop()] : null;
+        var own = !ok && !!where;
+        last.textContent = kit ? (where ? '' : box.dataset.none) : after[i];
+        (where || []).forEach(function (w, n) {
+          var link = document.createElement('a');
+          link.href = w[1];
+          link.textContent = w[0];
+          last.append(n ? ', ' : '', link);
+        });
         row.cells[1].textContent = own ? box.dataset.own : before[i];
         ok = ok || own;
         row.hidden = !ok;
         if (ok) count += 1;
+      });
+      head.textContent = kit ? box.dataset.where : title;
+      $$('.pfit-kit', box).forEach(function (group) {
+        group.hidden = !kit || group.dataset.kit !== kit.textContent;
       });
       if (drop !== null) range.value = drop;
       $('output', box).textContent = drop === null ? '' : drop + '\u00a0cm';

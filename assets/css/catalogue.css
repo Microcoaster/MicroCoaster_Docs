@@ -787,6 +787,9 @@ img[data-tone='cutout'] {
 .pfit[hidden] {
   display: none;
 }
+.pfit-kit .ccards {
+  margin: 0;
+}
 .pfit .pview-tabs {
   grid-area: auto;
   flex-wrap: wrap;

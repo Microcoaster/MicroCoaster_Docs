@@ -83,7 +83,7 @@ The tables of the pages use these names.
 
 The height goes from the lowest to the highest point of the track. The length includes the straight parts at the entry and at the exit.
 
-Pick your kit: the table keeps only the elements its lift allows, placed right after the drop. For an element further along the layout, set the slider to the height your train still reaches at that point.
+Pick your kit: its layouts appear, each with its elements, and the table keeps only those its lift allows, placed right after the drop. “Smaller” means the element gets through in a layout of this kit, but not at the size of its page. For an element further along the layout, set the slider to the height your train still reaches at that point.
 
 ::fit 21 12 25 24 37 - 12 2 19 43 20 6 23 23 25 25 25 20 -
 

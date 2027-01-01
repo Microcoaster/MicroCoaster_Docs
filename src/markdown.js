@@ -10,6 +10,7 @@ const figures = require('./figures');
 const { typo } = require('./typo');
 
 // Dimensions des planches du manuel, relevées à la conversion.
+const KIT_CIRCUITS = require('../data/kit-circuits.json'); // pour chaque kit, les circuits montés sur son lift et leurs figures
 const PLATES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'img', 'manual', 'manifest.json'), 'utf8'));
 
 const SOON = require('../data/modules-soon.json');
@@ -588,15 +589,25 @@ function directive(name, args, labels) {
     return `<div class="pfigure">${sheet.notes.map((n) => `<p>${say(n)}</p>`).join('')}${table}</div>`;
   }
   if (name === 'fit') {
+    // Le kit choisi montre aussi ses circuits (data/kit-circuits.json ; noms et mesures : la page layout/circuits), et chaque ligne du tableau dit dans lequel voir la figure.
     // `::fit 21 12 - 24` : le filtre du tableau des figures qui suit. Une valeur par ligne du tableau : la descente qu'il faut avant la
     // figure, en centimètres ; un tiret pour celles qui partent d'un launch. Les hauteurs des kits vont de la crête du lift au point le
     // plus bas de leur voie (data/scenes), moins 4 cm : une figure entre à 9 cm de la table, la descente d'un kit finit à 5. Sans script, rien ne s'affiche et le tableau reste entier.
     const fr = labels.lang === 'fr', kits = [['Starter Kit Lite', 6], ['Starter Kit', 16], ['Legacy Kit', 25], ['Legacy Plus', 37]];
     const needs = args.trim().split(/\s+/).map((v) => (/^\d+$/.test(v) ? v : '')).join(',');
+    const read = (page) => fs.readFileSync(path.join(__dirname, '..', 'content', labels.lang, 'layout', `${page}.md`), 'utf8');
+    const lines = Object.fromEntries([...read('circuits').matchAll(/^::circuit ([a-z]+) \| (\S+) \| ([^|]+) \| ([^|]+) \|/gm)].map(([, id, slug, title, spec]) => [id, { slug, title: title.trim(), spec: spec.trim() }]));
+    const names = Object.fromEntries([...read('elements').matchAll(/^\| \[([^\]]+)\]\(\/layout\/([a-z0-9-]+)\)/gm)].map(([, title, slug]) => [slug, title]));
+    const say = (x) => esc(typo(labels.lang, x)), see = {};
+    const shown = kits.map(([kit]) => `<div class="pfit-kit" data-kit="${kit}" hidden>${Object.entries(KIT_CIRCUITS[kit]).map(([id, figures]) => {
+      const c = lines[id];
+      figures.forEach((f) => ((see[kit] ||= {})[f] ||= []).push([c.title, `${labels.prefix}/${c.slug}`]));
+      return `<div class="ccard"><a href="${labels.prefix}/${c.slug}"><img src="/img/circuits/${id}-480.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="ccard-body"><strong>${say(c.title)}</strong><span class="ccard-spec">${say(figures.map((f) => names[f]).join(', ') || (fr ? 'Virages et bosses' : 'Turns and hills'))}</span><span class="ccard-text">${say(c.spec)}</span></span></a></div>`;
+    }).join('')}</div>`).join('');
     return (
-      `<div class="pfit" data-fit="${needs}" data-one="${fr ? '1 figure passe' : '1 element gets through'}" data-many="${fr ? '# figures passent' : '# elements get through'}" data-all="${fr ? 'Toutes les figures' : 'All the elements'}" data-own="${fr ? 'Dans votre kit, en plus petit' : 'In your kit, smaller'}" hidden>` +
+      `<div class="pfit" data-see="${esc(JSON.stringify(see))}" data-where="${fr ? 'À voir dans' : 'See it in'}" data-none="${fr ? 'Aucun circuit' : 'No layout'}" data-fit="${needs}" data-one="${fr ? '1 figure passe' : '1 element gets through'}" data-many="${fr ? '# figures passent' : '# elements get through'}" data-all="${fr ? 'Toutes les figures' : 'All the elements'}" data-own="${fr ? 'En plus petit' : 'Smaller'}" hidden>` +
       `<div class="pview-tabs" role="group" aria-label="${fr ? 'Votre kit' : 'Your kit'}"><button type="button" aria-pressed="true">${fr ? 'Toutes' : 'All'}</button>${kits.map(([kit, cm]) => `<button type="button" data-drop="${cm}" aria-pressed="false">${kit}</button>`).join('')}</div>` +
-      `<label class="pfit-drop"><span>${fr ? 'Descente disponible' : 'Drop available'}</span><input type="range" min="5" max="45" value="45"><output></output></label><p class="pfit-count" aria-live="polite"></p></div>`
+      `<label class="pfit-drop"><span>${fr ? 'Descente disponible' : 'Drop available'}</span><input type="range" min="5" max="45" value="45"><output></output></label><p class="pfit-count" aria-live="polite"></p>${shown}</div>`
     );
   }
   if (name === 'circuit') {
