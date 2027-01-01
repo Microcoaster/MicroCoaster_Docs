@@ -131,7 +131,7 @@ Les noms de figures restent en anglais. Les manuels montent les figures, et la p
 | **Immelmann** | La première figure après la descente du lift sur le circuit du Legacy Kit. Elle est montée au chapitre 3 du manuel. | [3. Construire l'Immelmann](/legacy/manual#3-construire-l-immelmann) |
 | **Inertie** (inertia) | La propriété d'un objet de résister à un changement de son mouvement. | [Les forces](/layout/physics#les-forces) |
 | **Inversion** | Une figure où le train passe la tête en bas, comme le corkscrew et le looping. | [La forme](/layout/looping#la-forme) |
-| **Looping** | Une boucle verticale en forme de goutte. La page Construire un looping en détaille un. | [La forme](/layout/looping#la-forme) |
+| **Looping** | Une boucle verticale en forme de goutte. La page Construire un looping en détaille un. | [Looping](/layout/elements#looping) |
 | **Stall** | Un passage où le train est suspendu la tête en bas à basse vitesse. | [Stall](/layout/elements#stall) |
 
 ## Un même objet, plusieurs noms

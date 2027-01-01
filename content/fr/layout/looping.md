@@ -1,6 +1,6 @@
 ---
 title: Construire un looping
-nav: Looping
+nav: Construire un looping
 description: Un looping vertical monté avec des pièces de la Legacy Series. Sa forme, ses dimensions, la liste complète des pièces et l'ordre de montage.
 forum: circuits
 updated: 2027-01-01
@@ -8,7 +8,7 @@ updated: 2027-01-01
 
 ::assembly loop-ride | Un looping dans un circuit complet : le train descend du lift, passe la boucle et continue
 
-Il se monte avec les [assemblages de base](/legacy/basics) du système. Sa physique est expliquée dans [Loopings](/layout/physics#loopings).
+La figure seule, avec le train, est dans [Les figures](/layout/elements#looping). Elle se monte avec les [assemblages de base](/legacy/basics) du système. Sa physique est expliquée dans [Loopings](/layout/physics#loopings).
 
 ## La forme
 

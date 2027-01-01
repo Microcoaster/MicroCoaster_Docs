@@ -13,7 +13,7 @@ The lift and drop of the [Legacy Plus](/legacy/plus-layout), then four moments u
 ## The ride
 
 1. **The drop.** The one from the Legacy Plus, unchanged.
-2. **[The loop](/layout/looping).** 17 cm high. It starts a little after the drop, to leave room for a support between the two.
+2. **[The loop](/layout/elements#looping).** 17 cm high. It starts a little after the drop, to leave room for a support between the two.
 3. **The hill.** 5 cm.
 4. **The wide banked turn.** An almost level half-turn that brings the train back towards the lift.
 5. **[The zero-g roll](/layout/elements#zero-g-roll).** A 17 cm hill during which the train makes a full turn on itself.

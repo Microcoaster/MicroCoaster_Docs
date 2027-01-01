@@ -1,6 +1,6 @@
 ---
 title: Building a looping
-nav: Looping
+nav: Building a looping
 description: A vertical loop built with Legacy Series parts. Its shape, its dimensions, the complete list of parts and the order of assembly.
 forum: circuits
 updated: 2027-01-01
@@ -8,7 +8,7 @@ updated: 2027-01-01
 
 ::assembly loop-ride | A loop in a complete layout: the train comes down from the lift, goes round and carries on
 
-It is built with the [basic assemblies](/legacy/basics) of the system. Its physics is explained in [Loops](/layout/physics#loops).
+The element on its own, with the train, is in [Elements](/layout/elements#looping). It is built with the [basic assemblies](/legacy/basics) of the system. Its physics is explained in [Loops](/layout/physics#loops).
 
 ## The shape
 

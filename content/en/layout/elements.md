@@ -1,6 +1,6 @@
 ---
 title: Elements
-description: Sixteen roller coaster elements as animations, with their supports: the drop each one needs before it, its height and its track length.
+description: Seventeen roller coaster elements as animations, with their supports: the drop each one needs before it, its height and its track length.
 forum: circuits
 photo: cover-blue
 updated: 2027-01-01
@@ -75,6 +75,16 @@ A right turn, a left turn, and the track tilts from one side to the other betwee
 A climbing half-turn, banked past the vertical. At the top the train leans further than on its side, without being fully upside down.
 
 ::assembly fig-overbank | The half-turn, banked past 90 degrees at the top
+
+## Loop
+
+### Looping
+
+A full vertical turn, shaped like a teardrop, upside down at the top. The exit passes next to the entry.
+
+::assembly fig-looping | The train climbs the side, goes over the top upside down and comes out next to its entry
+
+Its parts and its assembly, step by step, are in [Building a looping](/layout/looping). This one is too tall for the lift of the Legacy Kit. A smaller one works there, as in [the complete layout](/layout/classic).
 
 ## Rolls
 
@@ -163,6 +173,7 @@ The height goes from the lowest to the highest point of the track. The length in
 | [Helix](#helix) | No climb | 10 cm | 1.11 m | 0 | Same way | Legacy Kit |
 | [S-curve](#s-curve) | No climb | 1 cm | 1.08 m | 0 | Same way | No |
 | [Overbanked turn](#overbanked-turn) | 19 cm | 13 cm | 0.88 m | 0 | Half-turn | No |
+| [Looping](#looping) | 43 cm | 31 cm | 1.12 m | 1 | Same way | No |
 | [Corkscrew](#corkscrew) | 20 cm | 12 cm | 0.89 m | 1 | Same way | Legacy Kit and Starter Kit |
 | [Heartline roll](#heartline-roll) | 6 cm | 3 cm | 0.89 m | 1 | Same way | No |
 | [Zero-g roll](#zero-g-roll) | 23 cm | 17 cm | 1.01 m | 1 | Same way | No |
@@ -177,9 +188,8 @@ The drop needed goes from the highest point down to the bottom of the element. I
 
 A Legacy Kit leaves about 3.5 m of track to shape: see [How much track](/layout/design#how-much-track).
 
-## The two elements detailed elsewhere
+## Going further
 
-- The vertical looping: its shape and physics in [Loopings](/layout/physics#loops), its assembly in [Building a looping](/layout/looping).
-- The banked turn: [Banked turns](/layout/physics#banked-turns).
+The physics of each family of elements is in [Coaster physics](/layout/physics): [loops](/layout/physics#loops), corkscrews, helices and [banked turns](/layout/physics#banked-turns).
 
 Tips for shaping the track are in [Shaping the track](/layout/design#shaping-the-track). Show your elements in the [Layouts forum](forum:f/circuits).

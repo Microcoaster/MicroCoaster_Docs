@@ -130,7 +130,7 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 | **Inertia** (inertie) | The property of an object to resist a change in its motion. | [Forces](/layout/physics#forces) |
 | **Inversion** | An element in which the train goes upside down, such as the corkscrew and the looping. | [The shape](/layout/looping#the-shape) |
 | **Kinetic energy** (énergie cinétique) | The energy of motion, proportional to the mass and to the square of the speed. | [Energy](/layout/physics#energy) |
-| **Looping** | A vertical loop shaped like a teardrop. The page Building a looping details one. Also written loop on these pages. | [The shape](/layout/looping#the-shape) |
+| **Looping** | A vertical loop shaped like a teardrop. The page Building a looping details one. Also written loop on these pages. | [Looping](/layout/elements#looping) |
 | **Potential energy** (énergie potentielle) | The energy due to the height of the train, proportional to its mass and its height. | [Energy](/layout/physics#energy) |
 | **Stall** | A passage where the train hangs upside down at low speed. | [Stall](/layout/elements#stall) |
 

@@ -58,7 +58,7 @@ The name of the page is written next to each subject.
 - [Drawbar](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
 - [Drops and hills](/layout/physics#drops-and-hills) Coaster physics
 - [Element](/layout/physics#the-art-of-shaping) Coaster physics
-- [Elements, all sixteen animated](/layout/elements) Elements
+- [Elements, all seventeen animated](/layout/elements) Elements
 - [Energy](/layout/physics#energy) Coaster physics
 - [Expansions](/legacy/expansions) Legacy Series expansions
 - [Eye](/legacy/basics#joint-a-to-joint-a) System fundamentals
@@ -109,7 +109,8 @@ The name of the page is written next to each subject.
 - [Lift, speed control](/drive/lift-hill#the-speed-control) Lift V1
 - [Lift-Segment-E](part:legacy-lift-top) Lift-Segment-E
 - [Link with hook](/legacy/chain#the-order-of-the-links) Assembling and fitting the chain
-- [Looping](/layout/looping#the-shape) Building a looping
+- [Looping](/layout/elements#looping) Elements
+- [Looping, shape and dimensions](/layout/looping#the-shape) Building a looping
 - [Looping, parts list](/layout/looping#the-parts) Building a looping
 - [Looping, supports](/layout/looping#the-supports) Building a looping
 - [Loops, the physics](/layout/physics#loops) Coaster physics

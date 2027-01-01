@@ -1,6 +1,6 @@
 ---
 title: Les figures
-description: Seize figures de roller coaster en animation, avec leurs supports : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
+description: Dix-sept figures de roller coaster en animation, avec leurs supports : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
 forum: circuits
 photo: cover-blue
 updated: 2027-01-01
@@ -75,6 +75,16 @@ Un virage à droite, un virage à gauche, et la voie bascule d'un côté à l'au
 Un demi-tour en montée, incliné au-delà de la verticale. Au sommet, le train penche plus que couché, sans être tout à fait à l'envers.
 
 ::assembly fig-overbank | Le demi-tour, incliné à plus de 90 degrés au sommet
+
+## Boucle
+
+### Looping
+
+Un tour vertical complet, en forme de goutte, la tête en bas au sommet. La sortie passe à côté de l'entrée.
+
+::assembly fig-looping | Le train monte le flanc, passe le sommet la tête en bas et ressort à côté de son entrée
+
+Ses pièces et son montage, étape par étape, sont dans [Construire un looping](/layout/looping). Celui-ci est trop haut pour le lift du Legacy Kit. Un plus petit y passe, comme dans [le circuit complet](/layout/classic).
 
 ## Vrilles
 
@@ -163,6 +173,7 @@ La hauteur est mesurée du point le plus bas au point le plus haut de la voie. L
 | [Hélice](#helice) | Pas de montée | 10 cm | 1,11 m | 0 | Même sens | Legacy Kit |
 | [Virages en S](#virages-en-s) | Pas de montée | 1 cm | 1,08 m | 0 | Même sens | Non |
 | [Overbanked turn](#overbanked-turn) | 19 cm | 13 cm | 0,88 m | 0 | Demi-tour | Non |
+| [Looping](#looping) | 43 cm | 31 cm | 1,12 m | 1 | Même sens | Non |
 | [Corkscrew](#corkscrew) | 20 cm | 12 cm | 0,89 m | 1 | Même sens | Legacy Kit et Starter Kit |
 | [Heartline roll](#heartline-roll) | 6 cm | 3 cm | 0,89 m | 1 | Même sens | Non |
 | [Zero-g roll](#zero-g-roll) | 23 cm | 17 cm | 1,01 m | 1 | Même sens | Non |
@@ -177,9 +188,8 @@ La descente à prévoir part du point le plus haut et arrive au bas de la figure
 
 Un Legacy Kit laisse environ 3,5 m de voie à mettre en forme : voir [Combien de voie](/layout/design#combien-de-voie).
 
-## Les deux figures détaillées ailleurs
+## Pour aller plus loin
 
-- Le looping vertical : sa forme et sa physique dans [Loopings](/layout/physics#loopings), son montage dans [Construire un looping](/layout/looping).
-- Le virage incliné : [Virages inclinés](/layout/physics#virages-inclines).
+La physique de chaque famille de figures est dans [La physique d'un coaster](/layout/physics) : les [loopings](/layout/physics#loopings), les corkscrews, les hélices et les [virages inclinés](/layout/physics#virages-inclines).
 
 Les conseils pour former la voie sont dans [Mettre la voie en forme](/layout/design#mettre-la-voie-en-forme). Montrez vos figures dans le [forum Circuits](forum:f/circuits).

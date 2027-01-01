@@ -64,7 +64,7 @@ Leave the supports before and after the curve level. Lean those at the entry and
 
 ### Shapes to try
 
-Sixteen shapes to try, from the camelback to the spike, are animated in [Elements](/layout/elements). Three full layouts link several of them: [a desktop layout](/layout/compact), [a complete layout](/layout/classic) and [a layout with four inversions](/layout/four-inversions).
+Seventeen shapes to try, from the camelback to the spike, are animated in [Elements](/layout/elements). Three full layouts link several of them: [a desktop layout](/layout/compact), [a complete layout](/layout/classic) and [a layout with four inversions](/layout/four-inversions).
 
 ## Speed
 

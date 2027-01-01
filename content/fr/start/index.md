@@ -69,7 +69,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Étape](/start/manuals#lire-une-page-de-manuel) Les manuels et le guide
 - [Extensions](/legacy/expansions) Les extensions Legacy Series
 - [Fiche](/legacy/parts) Les pièces de la Legacy Series
-- [Figures, les seize en animation](/layout/elements) Les figures
+- [Figures, les dix-sept en animation](/layout/elements) Les figures
 - [Flèche (spike)](/layout/elements#fleche-spike) Les figures
 - [Force centripète](/layout/physics#les-forces) La physique d'un coaster
 - [Forces](/layout/physics#les-forces) La physique d'un coaster
@@ -107,7 +107,8 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Lift-Segment-E](part:legacy-lift-top) Lift-Segment-E
 - [Liste « Items »](/legacy/train#les-pieces-du-train) Le train Legacy
 - [Longueurs des supports](/legacy/basics#les-cinq-longueurs-de-supports) Les bases du système
-- [Looping](/layout/looping#la-forme) Construire un looping
+- [Looping](/layout/elements#looping) Les figures
+- [Looping, forme et dimensions](/layout/looping#la-forme) Construire un looping
 - [Looping, liste des pièces](/layout/looping#les-pieces) Construire un looping
 - [Looping, supports](/layout/looping#les-supports) Construire un looping
 - [Loopings, la physique](/layout/physics#loopings) La physique d'un coaster

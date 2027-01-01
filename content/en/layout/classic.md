@@ -13,7 +13,7 @@ The lift and drop of the [Legacy Kit](part:kit-legacy-kit), then the elements yo
 ## The ride
 
 1. **The drop.** The one from the Legacy Kit, unchanged.
-2. **[The loop](/layout/looping).** 15 cm high, right after the drop, when the train is at its fastest. The exit shifts sideways by 6 cm to pass next to the entry.
+2. **[The loop](/layout/elements#looping).** 15 cm high, right after the drop, when the train is at its fastest. The exit shifts sideways by 6 cm to pass next to the entry.
 3. **The wide banked turn.** An almost level half-turn that brings the train back towards the lift.
 4. **The corkscrew.** 11 cm high.
 5. **The hill.** 5 cm, for a little [airtime](/layout/elements#hills-and-drops) before the end.
