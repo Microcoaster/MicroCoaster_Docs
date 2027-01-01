@@ -1,5 +1,5 @@
 /* Les boucles des extensions et de la spine (directive ::assembly) :
-     length-build, height-build, brake-build   l'extension se monte pièce par pièce, comme les circuits des kits (build-scene.js)
+     length-build, height-build, brake-build   l'extension se monte pièce par pièce, groupe après groupe
      spine-untwist                une spine encore enroulée se pose et pousse les raccords de travers ; elle se détord, tout se remet droit
    Pièces et places : data/scenes/expansions.json. Cotes en millimètres. */
 
@@ -74,12 +74,12 @@ function build(kit, name, view, data = kit.expansions[name]) {
     const at = V(...view.target);
     set.look(at.clone().addScaledVector(V(...view.dir).normalize(), view.far), at);
   };
-  // La vue 3D : les mêmes groupes, dans le même ordre ; le lecteur les monte (calendar, dans assets/js/scene.js).
+  // La vue 3D : les mêmes groupes, dans le même ordre ; le bouton au marteau les monte (calendar, dans assets/js/scene.js).
   const r2 = (v) => Math.round(v * 100) / 100, r4 = (v) => Math.round(v * 1e4) / 1e4, place = (a, sy) => a.slice(0, 7).map((v, i) => (i < 3 ? r2(v) : r4(v))).concat(sy ? [r4(sy)] : []);
   const three = () => {
     const at = V(...view.target), eye = at.clone().addScaledVector(V(...view.dir).normalize(), view.far), tubesOf = (name) => data.tubes.filter((q) => q.name === name).map((q) => ({ parts: [{ model: name, points: q.pts.map((a) => a.map(r2)), radius: q.r }] }));
     const steps = data.groups.flatMap((group) => [...(group[0].model === 'tie' ? tubesOf('spine') : []), { parts: group.map((l) => ({ model: l.model, instances: (l.instances || [l.at]).map((a) => place(a, l.sy)) })) }]).concat(tubesOf('rail'));
-    return { units: 'mm', model: kit.legacy.model, extent: 420, ratio: 1.6, montage: true, pace: view.pace, high: view.high, plates: [{ n: 1, final: true, fov: 15, camera: eye.toArray().map(r2), target: view.target }], track: {}, steps };
+    return { units: 'mm', model: kit.legacy.model, extent: 420, ratio: 1.6, pace: view.pace, high: view.high, plates: [{ n: 1, final: true, fov: 15, camera: eye.toArray().map(r2), target: view.target }], track: {}, steps };
   };
   return { scene: set.scene, camera: set.camera, three, pose, total: DONE + 2.4, done: DONE + 0.6, blur: 8, fps: 20, info: { pieces: flights.length } };
 }

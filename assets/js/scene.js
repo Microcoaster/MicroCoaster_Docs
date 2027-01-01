@@ -49,7 +49,6 @@
                   manivelle, absent du modèle), "spine", "rail" (tubes tirés le long du tracé)
      "plate"      numéro de la planche où la pièce est posée : noire sur cette planche, grise sur les suivantes
      "at"         [x, y, z, qx, qy, qz, qw] : position et rotation de la pièce
-     "from"       dans un montage ("build" : { total, fall, high, draw }) : l'instant où chaque pièce de la ligne se pose
      "instances"  à la place de "at", pour une pièce répétée (traverses, vis) : une liste de positions
      "bend"       segment cintré du lift : { "from": [angle, rayon] du modèle, "to": [angle, rayon] voulus, "ends": longueur gardée à chaque bout } (voir rebend)
      "sy"         étirement le long de l'axe de la pièce : les tubes du modèle prennent leur longueur réelle
@@ -792,8 +791,8 @@ function calendar(THREE, data, models) {
   return { due, land: t + 0.4, total: t + (data.train ? 1.1 : 0.5), fall: 0.55, high: data.high || 90 }; // `land` : le train se pose
 }
 
-/** Le montage d'une figure (data.build) : chaque pièce tombe en place à son instant, puis la spine et les rails s'allongent. */
-function erect(THREE, { fall, high, draw }) {
+/** Le montage en cours (calendar) : chaque pièce tombe en place à son instant, puis la spine et les rails s'allongent. */
+function erect(THREE, { fall, high }) {
   const sets = [], lines = [], lifts = [], soft = (x) => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
   const m = new THREE.Matrix4(), up = new THREE.Matrix4(), none = new THREE.Matrix4().makeScale(0, 0, 0);
   return {
@@ -806,7 +805,7 @@ function erect(THREE, { fall, high, draw }) {
       }
     },
     lift(object, from) { lifts.push({ object, from, y: object.position.y }); }, // une pièce qui garde des morceaux mobiles
-    draw(mesh, from, time = draw) { lines.push({ mesh, from, time, rings: mesh.geometry.parameters.tubularSegments, each: mesh.geometry.parameters.radialSegments * 6 }); },
+    draw(mesh, from, time) { lines.push({ mesh, from, time, rings: mesh.geometry.parameters.tubularSegments, each: mesh.geometry.parameters.radialSegments * 6 }); },
     place() {
       for (const { mesh, from, was, home } of sets) {
         let moved = false;
@@ -963,8 +962,8 @@ export async function view(canvas, options) {
   // La demi-hauteur de la vue, en millimètres : les flèches gardent la même épaisseur d'une vue à l'autre.
   const lens = Math.tan(((plate.fov || 30) * Math.PI) / 360);
   const half = new THREE.Vector3(...plate.camera).distanceTo(new THREE.Vector3(...plate.target)) * lens;
-  const plan = options.run && (options.build || data.montage) && plate.final ? calendar(THREE, data, parts) : null; // le montage d'une scène entière
-  const stages = plan || data.build, building = options.run && stages ? erect(THREE, stages) : null;
+  // Le montage ne se lance que sur demande (le bouton au marteau) ; sinon la scène est finie et le train roule.
+  const plan = options.run && options.build && plate.final ? calendar(THREE, data, parts) : null, building = plan ? erect(THREE, plan) : null;
   const pulled = new Set(); // les vis dont les flèches sont déjà dessinées
   const world = new THREE.Group();
   scene.add(world);
@@ -1030,13 +1029,13 @@ export async function view(canvas, options) {
             const m = new THREE.Matrix4().compose(at, new THREE.Quaternion(a[3], a[4], a[5], a[6]), new THREE.Vector3(1, a[7] || 1, 1));
             mesh.setMatrixAt(i, m.multiply(local));
           });
-          if (building && (plan || line.from)) own.push(mesh);
+          if (building) own.push(mesh);
           mesh.userData.painted = true;
           mesh.userData.local = local;
           object.add(mesh);
           if (line.pull) pulled.add(line.pull);
         });
-        if (own.length) building.set(own, plan ? plan.due.get(line) : line.from);
+        if (own.length) building.set(own, plan.due.get(line));
       } else if (line.bend) {
         object = new THREE.Group();
         proto.updateMatrixWorld(true);
@@ -1078,7 +1077,6 @@ export async function view(canvas, options) {
     if (plate.under && /^(platform|foot)/.test(line.model)) object.traverse((node) => { if (node.isMesh && !node.userData.sole) { const under = sole(THREE, node.geometry); if (under) { const mesh = new THREE.Mesh(under, node.material); mesh.userData.sole = true; node.add(mesh); } } });
     object.name = line.model;
     world.add(object);
-    if (building && line.from && !line.instances) object.traverse((node) => node.isMesh && building.draw(node, line.from[0]));
     if (plan && !line.instances) {
       const due = plan.due.get(line);
       if (Array.isArray(due[0])) {
@@ -1148,7 +1146,7 @@ export async function view(canvas, options) {
       chain: CHAIN, // la vitesse de la chaîne à cet instant
       time: walk && !building ? walk.still : 0,
       go(dt) {
-        if (building && building.time < stages.total) return building.go(dt);
+        if (building && building.time < plan.total) return building.go(dt);
         if (walk) {
           train.time = (train.time + dt) % ((walk.at.length - 1) * walk.step);
           const i = Math.floor(train.time / walk.step);
@@ -1182,7 +1180,7 @@ export async function view(canvas, options) {
       train.at = walk ? walk.at[0] : 170; // un kit : au pied du lift
     }
     train.place();
-    if (options.run) pack(THREE, world, plan && building);
+    if (options.run) pack(THREE, world, building);
     for (const { mesh } of cars) world.add(mesh);
     if (data.fades) {
       const meshes = [];
@@ -1192,7 +1190,7 @@ export async function view(canvas, options) {
   }
 
   if (!train && building) { // un montage sans train : la vue s'arrête une fois la dernière pièce posée
-    train = { at: 0, speed: true, moved: 0, go(dt) { if (building.time < stages.total) building.go(dt); }, place() {}, done: () => building.time >= stages.total };
+    train = { at: 0, speed: true, moved: 0, go(dt) { if (building.time < plan.total) building.go(dt); }, place() {}, done: () => building.time >= plan.total };
     pack(THREE, world, building);
   }
 
@@ -1297,19 +1295,13 @@ export async function view(canvas, options) {
     scene,
     camera,
     controls,
+    moves: Boolean(train && train.speed), // quelque chose bouge : le train, ou un montage
     render,
     resize,
     zoom,
     run,
     reset() {
       home();
-      if (building && train) { // le montage repart du début
-        building.time = train.time = 0;
-        train.at = data.run ? data.run.at[0] : 170;
-        train.place();
-        building.place();
-        if (train.done) run(true);
-      }
       ask();
     },
     dispose() {
@@ -1352,12 +1344,12 @@ async function show(figure, build = false) {
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', figure.querySelector('img').alt);
   canvas.tabIndex = 0;
-  const state = { figure, canvas, current: null };
+  const state = { figure, canvas, current: null, build };
   open = state;
   figure.classList.add('scene-wait');
   stage.appendChild(canvas);
   try {
-    const current = await view(canvas, { url: figure.dataset.src, plate: Number(figure.dataset.plate), interactive: true, run: 'run' in figure.dataset, build: build || 'build' in figure.dataset });
+    const current = await view(canvas, { url: figure.dataset.src, plate: Number(figure.dataset.plate), interactive: true, run: 'run' in figure.dataset, build });
     if (open !== state) return current.dispose();
     state.current = current;
     // OrbitControls bloque tous les gestes du doigt : on rend à la page son défilement vertical.
@@ -1382,7 +1374,7 @@ async function show(figure, build = false) {
       state.seen = true;
       state.roll = () => {
         current.run(state.playing && state.seen);
-        for (const action of ['pause', 'play']) figure.querySelector(`[data-scene-do="${action}"]`).hidden = (action === 'pause') !== state.playing;
+        for (const action of ['pause', 'play']) figure.querySelector(`[data-scene-do="${action}"]`).hidden = !current.moves || (action === 'pause') !== state.playing;
       };
       state.sight = new IntersectionObserver(([entry]) => {
         state.seen = entry.isIntersecting;
@@ -1416,7 +1408,7 @@ function start() {
       } else if (open.current) {
         if (action === 'in') open.current.zoom(0.8);
         if (action === 'out') open.current.zoom(1.25);
-        if (action === 'reset') open.current.reset();
+        if (action === 'reset') open.build ? show(figure) : open.current.reset(); // après un montage, la vue de départ est celle où le train roule
         if (action === 'build') show(figure, true);
         if (action === 'pause' || action === 'play') {
           open.playing = action === 'play';

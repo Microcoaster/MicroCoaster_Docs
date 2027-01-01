@@ -11,11 +11,9 @@ toc: 2
 
 La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
-Le montage du [Starter Kit](part:kit-starter-kit) (référence 130325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
+Le montage du [Starter Kit](part:kit-starter-kit) (référence 130325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
 
 [Télécharger le manuel d'origine (PDF, 15 Mo)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
-
-::assembly starter-build | Tout le montage du Starter Kit, dans l'ordre des chapitres, puis un tour de train. En 3D, il se monte sous vos yeux
 
 ::assembly on-ride-starter | Un tour à bord du Starter Kit : le lift, la courbe, le corkscrew et la seconde boucle
 

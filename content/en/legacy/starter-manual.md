@@ -11,11 +11,9 @@ toc: 2
 
 The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
-The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it.
+The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
 
 [Download the original manual (PDF, 15 MB)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
-
-::assembly starter-build | The whole build of the Starter Kit, in the order of the chapters, then a lap of the train. In 3D, it builds itself before your eyes
 
 ::assembly on-ride-starter | One lap on board the Starter Kit: the lift, the curve, the corkscrew and the second loop
 

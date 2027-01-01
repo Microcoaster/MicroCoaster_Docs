@@ -15,7 +15,7 @@ const suite = (L) => SUITES.reduce((p, q) => { const a = Math.abs(long(q) - L) /
 export function tower(tools, { read, L, base, options }) {
   const legs = [], grounds = [], arms = [], heads = [], stretch = [], S = Array.from({ length: Math.floor(L / 2) }, (_, i) => read(i * 2)), apex = S.reduce((p, q) => (q.P.y > p.P.y ? q : p));
   const rod = (a, b) => { const l = a.distanceTo(b), s = suite(l); stretch.push(Math.round((l / long(s) - 1) * 1000) / 10); tools.tube(a, b, undefined, s); legs.push([a, b]); };
-  const mark = tools.mark || (() => {}); // le nom de l'étape en cours, pour le montage animé (tower-scene.js)
+  const mark = tools.mark || (() => {}); // le nom de l'étape en cours, pour un montage animé (raise.js)
   const seat = (q) => q.P.clone().addScaledVector(q.n, -SEAT);
   const head = (q) => { // la tête, et son collier sur une barre le long de Z
     heads.push(Math.round(q.s));

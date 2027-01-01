@@ -1,4 +1,4 @@
-/* Ce que partagent les montages animés d'une figure entière (looping-scene.js, tower-scene.js) : les pièces descendent en place
+/* Ce que partagent les montages animés d'une figure entière (looping-scene.js) : les pièces descendent en place
    groupe par groupe, noires puis grises, la spine se déroule, les traverses se clipsent, les rails glissent. Pas de train : sur un tronçon
    isolé, il surgirait et disparaîtrait au bout des rails. */
 

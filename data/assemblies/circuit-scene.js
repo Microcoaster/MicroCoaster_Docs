@@ -61,13 +61,13 @@ export function circuit(kit, view) {
     return { scene, camera, pose, total: span, done: span * 0.5, blur: 6, fps: 20 };
   }
   const STILL = 6.2, pose = (time) => { go(time >= total ? STILL : time); look(c.clone().addScaledVector(eye, far), c); };
-  // La vue 3D : le circuit se monte, le lift d'abord, puis la base, les supports dans l'ordre de la voie, la spine, les traverses et les rails.
+  // La vue 3D. Le bouton au marteau la monte dans l'ordre de ses étapes : le lift d'abord, puis la base, les supports dans l'ordre de la voie, la spine, les traverses et les rails.
   const three = () => {
     const r2 = (v) => Math.round(v * 100) / 100, r4 = (v) => Math.round(v * 1e4) / 1e4, p = V(), q = new THREE.Quaternion(), k = V(), T0 = data.track, short = (a) => a.map((v, i) => (i < 3 ? r2(v) : r4(v)));
     const group = (list) => { const by = new Map(); list.forEach(({ model, holder, sy }, n) => { holder.matrix.decompose(p, q, k); const a = short([...p.toArray(), ...q.toArray()]); if (Math.abs(sy - 1) > 1e-3) a.push(r4(sy)); if (!by.has(model)) by.set(model, { model, instances: [], order: [] }); by.get(model).instances.push(a); by.get(model).order.push(n); }); return { parts: [...by.values()] }; };
     const clean = ({ model, at, instances, sy }) => ({ model, ...(at ? { at: short(at) } : {}), ...(instances ? { instances: instances.map(short) } : {}), ...(sy ? { sy } : {}) }), [lower, heads, links, ties] = data.steps, flat = (o) => /^platform/.test(o.model);
     return {
-      units: 'mm', model: data.model, extent: 1150, ratio: 1.6, montage: true, train: data.train, chain: data.chain,
+      units: 'mm', model: data.model, extent: 1150, ratio: 1.6, train: data.train, chain: data.chain,
       plates: [{ n: 1, final: true, fov: 15, camera: c.clone().addScaledVector(eye, far).toArray().map(r2), target: c.toArray().map(r2) }],
       track: { gauge: T0.gauge, railRadius: T0.railRadius, spineOffset: T0.spineOffset, spineRadius: T0.spineRadius, path: T0.path.map((a) => short(a)), lift: T0.lift, spine: T0.spine, length: T0.length, liftLength: T0.liftLength },
       steps: [{ parts: lower.parts.map(clean) }, group(tools.made.filter(flat)), group(tools.made.filter((o) => !flat(o))), { parts: [...heads.parts.map(clean), { model: 'spine' }] }, { parts: ties.parts.map(clean) }, { parts: [{ model: 'rail' }] }, { parts: links.parts.map(clean) }],

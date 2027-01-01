@@ -74,7 +74,7 @@ Le dessin de droite montre le looping vu en bout. Les deux branches y passent c�
 
 ## Le montage
 
-::assembly looping-build | Le looping se monte dans l'ordre des étapes ci-dessous. En 3D, il se monte sous vos yeux, puis le train passe
+::assembly looping-build | Le looping se monte dans l'ordre des étapes ci-dessous. Dans la vue 3D, le train passe, et le bouton au marteau relance le montage
 
 L'ordre de montage est celui des manuels : la base, les supports, les embases, la spine, les traverses, puis les rails. Les deux moitiés sont identiques. Montez la première, puis la seconde tournée d'un demi-tour. Chaque boulon reçoit son écrou.
 

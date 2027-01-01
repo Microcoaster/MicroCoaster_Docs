@@ -11,11 +11,9 @@ toc: 2
 
 La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
-Le montage du [Legacy Kit](part:kit-legacy-kit) (référence 140325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour.
+Le montage du [Legacy Kit](part:kit-legacy-kit) (référence 140325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
 
 [Télécharger le manuel d'origine (PDF, 27 Mo)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
-
-::assembly legacy-build | Tout le montage du Legacy Kit, dans l'ordre des chapitres, puis un tour de train. En 3D, il se monte sous vos yeux
 
 :::note Avant de commencer
 Comptez vos pièces avec l'[index](/legacy/manual#16-index-des-pieces) et lisez [Avant de monter](/start/before-you-build).

@@ -74,7 +74,7 @@ The right-hand drawing shows the loop seen from the end. The two branches pass s
 
 ## Assembly
 
-::assembly looping-build | The looping is built in the order of the steps below. In 3D, it builds itself before your eyes, then the train runs through
+::assembly looping-build | The looping is built in the order of the steps below. In the 3D view, the train runs through, and the hammer button replays the build
 
 The order of assembly is the one of the manuals: the base, the supports, the mounts, the spine, the crossties, then the rails. The two halves are identical. Build the first one, then the second one turned half a turn. Each bolt takes its nut.
 
