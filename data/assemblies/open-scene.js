@@ -6,6 +6,6 @@
 import { circuit } from './circuit-scene.js';
 import { grab } from './catch-scene.js';
 
-const LOOP = { eye: [0.42, 0.5, -1], at: [715, 92, 15], far: 1120, from: 5.45, to: 8.75, slow: 1.9, sway: 0 };
+const LOOP = { eye: [0.42, 0.5, -1], at: [715, 92, 15], far: 1120, from: 8.3, to: 11.1, slow: 1.9, sway: 0 };
 
 export const OPEN = { 'chain-pull': (kit) => grab(kit, true), 'loop-ride': (kit) => circuit(kit, LOOP) };
