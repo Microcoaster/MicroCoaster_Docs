@@ -1,0 +1,112 @@
+/* Les deux pièces qui cassent le plus souvent, et le geste qui les ménage (directive ::assembly, page help/troubleshooting) :
+     snap-clip    le rail appuie par le dessus sur le bout d'un clip de spine : le bras plie et casse. Au support suivant, le rail arrive
+                  dans l'axe du bras, sa fente en face, et s'enfonce
+     snap-link    un maillon présenté de travers force la pince du précédent, qui casse. Le maillon cassé sort, un neuf le remplace, bien droit,
+                  et la chaîne continue
+   Cotes en millimètres. */
+
+import * as THREE from '/vendor/three/three.module.min.js';
+import { stage } from './cut-scene.js';
+import { V, HEAD, clamp, smooth, ramp, frame, rig, reader } from './rig.js';
+import { FLOOR, row, lay } from './ground.js';
+import { studio, plastic, slab, arc, clip, body } from './chain-scene.js';
+
+/** Ne dessine qu'un côté d'une cassure : `side` 1 le bout du bras, -1 le reste. La tranche se voit, mate. */
+function broken(ink, side, at, teeth = 0.28) {
+  const m = ink.clone();
+  m.side = THREE.DoubleSide;
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position * 1000.0;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      float edge = ${at.toFixed(2)} + ${teeth.toFixed(2)} * (abs(fract(vAt.y * 0.42 + vAt.x * 0.3) - 0.5) * 4.0 - 1.0) + 0.06 * sin(vAt.x * 5.0 + vAt.y * 7.0);
+      if ((vAt.y < -7.0 ? -1.0 : vAt.z - edge) * ${side.toFixed(1)} < 0.0) discard; // le pied, plus bas, reste entier`).replace('#include <opaque_fragment>', 'if (!gl_FrontFacing) outgoingLight = vec3(0.10, 0.10, 0.11);\n#include <opaque_fragment>');
+  };
+  m.customProgramCacheKey = () => `snap ${side} ${at} ${teeth}`;
+  return m;
+}
+
+function snapClip(kit) {
+  const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 260 }), { camera, look, paint } = set, tools = rig(kit, set);
+  const Y = 74, L = 1400, FROM = -700, PITCH = 9.4, N = Math.floor(L / PITCH);
+  const list = Array.from({ length: L + 1 }, (_, s) => ({ P: V(FROM + s, Y, 0), t: V(1, 0, 0), n: V(0, 1, 0), s })), read = reader(list), fine = list.filter((_, i) => i % 4 === 0 || i === L);
+  const track = tools.track(fine, { length: L, at: (u) => read(u * L), count: N });
+  const base = lay(tools, row(['c', 'c', 'c', 'c', 'c', 'a', 'c', 'c', 'c', 'c', 'c'], 5, -78)), heads = [];
+  for (const x of [-540, -385, -232, -78, 75, 230, 380, 540]) {
+    const h = base.holes.reduce((p, q) => (Math.abs(q.at.x - x) < Math.abs(p.at.x - x) ? q : p)), from = tools.made.length;
+    tools.support({ P: V(h.at.x, Y, 0), t: V(1, 0, 0), n: V(0, 1, 0) }, h.at.clone().setY(FLOOR));
+    heads.push({ x: h.at.x, clip: tools.made.slice(from).find((o) => o.model === 'tie-mount').holder });
+  }
+  // Le clip prend la place d'une traverse : celles qui tomberaient dessus s'effacent.
+  const M = new THREE.Matrix4();
+  for (const m of track.ties) { for (let i = 0; i < N; i++) { m.getMatrixAt(i, M); const x = M.elements[12]; if (heads.some((h) => Math.abs(h.x - x) < 4.6)) m.setMatrixAt(i, M.clone().scale(V(1e-4, 1e-4, 1e-4))); } m.instanceMatrix.needsUpdate = true; }
+  const [A, B] = [heads[3], heads[4]], CUT = 4.9, home = A.clip.matrix.clone();
+  const stub = tools.piece('tie-mount', home, broken(paint.fresh, -1, CUT)), arm = tools.piece('tie-mount', home, broken(paint.fresh, 1, CUT));
+  A.clip.visible = false;
+  B.clip.traverse((n) => { if (n.isMesh) n.material = paint.fresh; });
+  const T = { press: 1.5, snap: 2.4, up: 3.1, pan: 4.6, there: 6.2, face: 7.1, in: 7.9, out: 10 }, HINGE = V(0, -2.7, CUT), G = 110;
+  const bump = (x, at, half) => { const d = Math.abs(x - at); return d >= half ? 0 : (1 + Math.cos((Math.PI * d) / half)) / 2; };
+  const turn = (a, drop, spin) => new THREE.Matrix4().makeTranslation(drop.x, drop.y, drop.z).multiply(new THREE.Matrix4().makeTranslation(HINGE.x, HINGE.y, HINGE.z)).multiply(new THREE.Matrix4().makeRotationX(a)).multiply(new THREE.Matrix4().makeRotationZ(spin)).multiply(new THREE.Matrix4().makeTranslation(-HINGE.x, -HINGE.y, -HINGE.z));
+  const pose = (time) => {
+    const t = time >= T.out ? T.snap + 0.55 : time;
+    // Le rail du devant : au-dessus des bras, puis appuyé de travers ; ensuite en face, puis poussé dans l'axe.
+    const down = ramp(t, 0.5, T.press), push = clamp((t - T.press) / (T.snap - T.press)) ** 1.4, back = ramp(t, T.snap + 0.05, T.up + 0.5), face = ramp(t, T.pan, T.face), into = ramp(t, T.face + 0.25, T.in);
+    const SINK = 3.1 * push * (1 - ramp(t, T.snap, T.snap + 0.12) * -0.5) * (1 - back);
+    const high = (11 - 7.9 * down) * (1 - back) + 11 * back, dy = high * (1 - face), dz = 0.6 * (1 - face) + 5.2 * face * (1 - into);
+    track.lines[2].trace(fine.map((q) => V(q.P.x, q.P.y + dy - SINK * bump(q.P.x, A.x, 70), 9 + dz)));
+    const bend = 0.42 * push, fall = Math.max(0, t - T.snap), ground = Y - 6 - FLOOR, drop = Math.min(ground, 0.5 * G * fall * fall), slide = Math.min(1, drop / ground);
+    arm.move(home.clone().multiply(turn(t < T.snap ? bend : 0.42 + 2.1 * slide, V(5 * slide, -drop, 24 * slide), 0.9 * slide)));
+    const wide = ramp(t, T.in + 0.3, T.out - 0.2), at = V(A.x, Y - 2, 4).lerp(V(B.x, Y - 2, 4), ramp(t, T.pan, T.there)).add(V(95 * wide, -12 * wide, 0));
+    look(at.clone().addScaledVector(V(1.15, 0.62, 1).normalize(), 165 + 250 * wide), at);
+  };
+  return { scene: set.scene, camera, pose, total: T.out, done: T.out, blur: 6, fps: 20 };
+}
+
+/** La pince en deux morceaux : ce qui reste sur le maillon, et le bras arraché. */
+function snapped() {
+  const P = 6, lip = [...arc(P, 0, 1.1, 54, -58, 20), [P + 0.95, -1.15], [P + 0.75, -1.32], [P + 1.15, -1.5], ...arc(P, 0, 1.9, -47, 52, 18)];
+  const rest = [...arc(P, 0, 1.1, -62, -180, 20), [4.97, 0.35], [4.97, 1.45], [3.5, 1.45], [3.5, -1.45], [2.42, -1.45], [2.95, -1.98], [6.6, -1.98], [P + 1.02, -1.62], [P + 0.66, -1.36], [P + 0.84, -1.18]];
+  return [slab(rest, 1.14, [], 0.05), slab(lip, 1.14, [], 0.05)];
+}
+
+function snapLink(kit) {
+  const { scene, camera, look } = studio(kit, { reach: 40, floor: -2 }), PITCH = 6, BACK = 8;
+  const link = (hook, ink) => { const material = plastic(ink), group = new THREE.Group(); for (const g of body(hook)) group.add(new THREE.Mesh(g, material)); const jaw = new THREE.Mesh(clip(), material); group.add(jaw); group.traverse((n) => { n.castShadow = true; }); scene.add(group); return { group, jaw, material, flex: 0 }; };
+  const chain = Array.from({ length: BACK }, (_, i) => { const l = link((i - BACK + 3) % 5 === 0, kit.INK.built); l.group.position.x = PITCH * (i - BACK); return l; });
+  const old = link(false, kit.INK.built), next = link(false, kit.INK.fresh), spare = link(false, kit.INK.fresh);
+  const [rest, lip] = snapped().map((g) => { const m = new THREE.Mesh(g, old.material); m.castShadow = true; return m; }), piece = new THREE.Group();
+  old.group.add(rest); rest.visible = false; lip.geometry.translate(-7.4, 0, 0); piece.add(lip); scene.add(piece);
+  const T = { near: 1.3, press: 1.7, snap: 2.35, away: 3.4, pull: 4.2, gone: 5.4, spare: 5.5, set: 7.0, again: 7.1, done: 8.6, total: 9.8 };
+  const jaw = (l, flex) => { if (Math.abs(l.flex - flex) > 1e-4) { l.jaw.geometry.dispose(); l.jaw.geometry = clip(flex); l.flex = flex; } };
+  // Le bon geste : par le dessus, bien droit, puis un coup sec.
+  const press = (l, holder, x, t, a, b) => {
+    const u = clamp((t - a) / (b - a)), near = smooth(u / 0.62), push = smooth((u - 0.72) / 0.14), y = 26 * (1 - near) + 2.05 * (1 - push);
+    l.group.visible = t > a; l.group.position.set(x + 4 * (1 - near), y, 0); l.group.rotation.set(0, 0, 0.3 * (1 - near));
+    jaw(holder, u > 0 && u < 1 ? 0.17 * Math.max(0, 1 - Math.abs((y - 1.05) / 0.95)) : 0);
+  };
+  const pose = (time) => {
+    const t = time >= T.total ? T.snap + 0.5 : time, cut = t >= T.snap;
+    // De travers : l'axe du maillon penche, un seul bout entre dans la pince, et le bras s'ouvre trop.
+    const near = smooth((t - 0.2) / (T.near - 0.2)), force = clamp((t - T.press) / (T.snap - T.press)) ** 1.3, away = smooth((t - T.snap - 0.35) / (T.away - T.snap - 0.35));
+    if (t < T.again) {
+      next.group.visible = t > 0.2 && away < 0.999;
+      next.group.position.set(PITCH + 4 * (1 - near) + 9 * away, 24 * (1 - near) + 2.9 - 1.5 * force + 27 * away, 0);
+      next.group.rotation.set(0.5, 0.34, 0.5 * (1 - near) + 0.24);
+    }
+    const gone = smooth((t - T.pull) / (T.gone - T.pull));
+    old.group.visible = gone < 0.999; old.group.position.set(5 * gone, 28 * gone, 10 * gone); old.group.rotation.set(0, 0, 0.35 * smooth(gone * 4));
+    old.jaw.visible = !cut; rest.visible = cut; piece.visible = cut;
+    if (!cut) jaw(old, 0.36 * force);
+    const f = Math.max(0, t - T.snap), x = Math.min(1, f / 0.55), hop = f < 0.55 ? 9 * f - 0.5 * 42 * f * f : 0;
+    piece.position.set(7.4 - 2.5 * x, Math.max(0, hop) - 1.45 * x, 9 * x); piece.rotation.set(0, 0.7 * x, -1.57 * x);
+    if (t >= T.pull) jaw(chain[BACK - 1], 0.17 * Math.max(0, 1 - Math.abs((28 * gone - 1.05) / 0.95)));
+    spare.group.visible = false;
+    if (t > T.spare) press(spare, chain[BACK - 1], 0, t, T.spare, T.set);
+    if (t > T.again) press(next, spare, PITCH, t, T.again, T.done);
+    piece.visible = cut && t < T.total;
+    const a = 0.62, wide = smooth((t - T.done) / 0.9), target = V(3.5 - 6 * wide, 1.2, 1);
+    look(target.clone().add(V(Math.sin(a), 0.62, Math.cos(a)).multiplyScalar(62 + 26 * wide)), target);
+  };
+  return { scene, camera, pose, total: T.total, done: T.total, blur: 8, fps: 20 };
+}
+
+export const SNAP = { 'snap-clip': snapClip, 'snap-link': snapLink };

@@ -45,7 +45,7 @@ Leave the supports before and after the curve level. Lean those at the entry and
 
 ::assembly rail-press | The rail turns until its slit faces the ties, then it is pressed on, tie after tie
 
-**Twist rather than force.** Turn the rail so that it follows the direction of the track by itself. A rail forced sideways slides off the crossties.
+**Twist rather than force.** Turn the rail so that it follows the direction of the track by itself. A rail forced sideways slides off the crossties, and a rail pushed from above can break [a spine clip](/help/troubleshooting#a-spine-clip).
 
 **Trimming.** Expect to trim: in a roll or a loop one rail is shorter than the other. Keep the offcuts. The cut at the Track-Bridge is animated in [the Legacy Kit manual](/legacy/manual#12-rail-installation).
 

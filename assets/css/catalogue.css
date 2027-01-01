@@ -2099,6 +2099,13 @@ td > .partlink:first-child .pthumb {
   background: var(--ink);
   box-shadow: var(--shadow-2);
 }
+/* Les films d'écran : en largeur, à la taille des animations. */
+.pvideo.is-wide {
+  width: min(100%, 40rem);
+}
+.pvideo.is-wide video {
+  aspect-ratio: 1280 / 800;
+}
 .pvideo figcaption {
   display: grid;
   justify-items: center;
@@ -2113,6 +2120,11 @@ td > .partlink:first-child .pthumb {
   font: 700 var(--fs-h3) / var(--lh-snug) var(--display);
   letter-spacing: -0.02em;
   color: var(--text);
+}
+.pvideo.is-wide figcaption strong {
+  font: inherit;
+  letter-spacing: 0;
+  color: inherit;
 }
 .prose .pvideo figcaption a {
   display: inline-flex;

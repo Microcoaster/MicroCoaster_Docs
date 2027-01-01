@@ -627,15 +627,17 @@ function directive(name, args, labels) {
   if (name === 'video') {
     // `::video nom` lit assets/video/nom.mp4, nom.jpg comme image d'attente, et sa légende dans data/videos.json.
     // Sans fichier, rien ne s'affiche.
-    const file = args.trim().replace(/[^a-z0-9-]/gi, '');
+    // Un film tourné dans chaque langue porte son code : nom-fr.mp4, nom-en.mp4.
+    const film = args.trim().replace(/[^a-z0-9-]/gi, '');
     const dir = path.join(__dirname, '..', 'assets', 'video');
+    const file = film && fs.existsSync(path.join(dir, `${film}-${labels.lang}.mp4`)) ? `${film}-${labels.lang}` : film;
     if (!file || !fs.existsSync(path.join(dir, `${file}.mp4`))) return '';
     const poster = fs.existsSync(path.join(dir, `${file}.jpg`)) ? ` poster="/video/${file}.jpg"` : '';
-    const meta = videos()[file];
+    const meta = videos()[film];
     const caption = meta
       ? `<strong>${esc(pair(labels, meta.title))}</strong>`
       : '';
-    return `<figure class="pvideo"><video controls playsinline preload="metadata"${poster}${meta ? ` aria-label="${esc(pair(labels, meta.title))}"` : ''}><source src="/video/${file}.mp4" type="video/mp4"></video>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+    return `<figure class="pvideo${meta && meta.wide ? ' is-wide' : ''}"><video controls playsinline preload="metadata"${poster}${meta ? ` aria-label="${esc(pair(labels, meta.title))}"` : ''}><source src="/video/${file}.mp4" type="video/mp4"></video>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
   }
   if (name === 'build') {
     // `::build compact base` et `::build compact supports` : le montage d'un circuit, vue par vue (src/figures.js, build).

@@ -20,14 +20,14 @@ const ease = (u) => { const x = clamp(u); return x * x * (3 - 2 * x); };
 
 /* ---------- Le maillon ---------- */
 
-function slab(points, half, holes = [], bevel = 0.09) {
+export function slab(points, half, holes = [], bevel = 0.09) {
   const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
   shape.holes.push(...holes);
   const g = new THREE.ExtrudeGeometry(shape, { depth: 2 * half - 2 * bevel, bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 20 });
   g.translate(0, 0, -half + bevel);
   return g;
 }
-const arc = (cx, cy, r, from, to, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (from + ((to - from) * i) / n) * RAD; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+export const arc = (cx, cy, r, from, to, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (from + ((to - from) * i) / n) * RAD; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
 
 /** La pince. `flex` : ce que son bras s'écarte quand un axe passe, en radians. */
 export function clip(flex = 0) {
@@ -65,7 +65,7 @@ export function merge(list) {
 
 /* ---------- Le studio des autres boucles ---------- */
 
-function studio(kit, { reach, near = 10, far = 1600, floor = null }) {
+export function studio(kit, { reach, near = 10, far = 1600, floor = null }) {
   const scene = new THREE.Scene();
   scene.background = kit.backdrop();
   const key = new THREE.DirectionalLight(0xffffff, 2.1);
@@ -96,7 +96,7 @@ function studio(kit, { reach, near = 10, far = 1600, floor = null }) {
   };
   return { scene, camera, look };
 }
-const plastic = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05, shadowSide: THREE.DoubleSide });
+export const plastic = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05, shadowSide: THREE.DoubleSide });
 
 /* ---------- Première boucle : les maillons ---------- */
 

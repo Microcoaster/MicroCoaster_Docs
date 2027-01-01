@@ -65,6 +65,22 @@ Les détails sont dans [Problèmes courants du Lift V1](/drive/lift-hill#problem
 
 Les détails sont dans [En cas de problème avec le train](/legacy/train#en-cas-de-probleme).
 
+## Ce qui casse le plus souvent
+
+Deux pièces sont fines et cassent surtout au moment de les clipser. Si cela vous arrive, [ouvrez un ticket](/help/support#une-piece-est-cassee).
+
+### Un clip de spine
+
+C'est la pièce à deux bras, en haut de chaque support. Ses bras tiennent les rails. Si vous appuyez sur un rail par le dessus, le bras plie et casse. Mettez d'abord la fente du rail en face du bout du bras, puis poussez le rail vers le milieu de la voie : il s'enfonce sans plier le bras.
+
+::assembly snap-clip | Le rail appuie sur le bras par le dessus, et le bras casse. Au support suivant, le rail arrive en face du bras et s'enfonce
+
+### Un maillon de chaîne
+
+La pince d'un maillon est très fine. Présenté de travers, l'axe du maillon suivant la force d'un seul côté, et elle casse. Posez la chaîne à plat, présentez l'axe bien droit au-dessus de la pince, puis appuyez : il s'enfonce d'un coup. Votre kit contient [des maillons de rechange](/legacy/chain#combien-de-maillons).
+
+::assembly snap-link | Un maillon arrive de travers, et la pince casse. Le maillon cassé sort, un neuf le remplace, bien droit, et la chaîne continue
+
 ## Voie et structure
 
 | Symptôme | Cause probable | Solution |

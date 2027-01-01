@@ -65,6 +65,22 @@ Details in [Common problems of the Lift V1](/drive/lift-hill#common-problems).
 
 Details in [When something is wrong with the train](/legacy/train#when-something-is-wrong).
 
+## What breaks most often
+
+Two parts are thin and mostly break while you clip them. If it happens to you, [open a ticket](/help/support#a-part-is-broken).
+
+### A spine clip
+
+This is the part with two arms, at the top of each support. Its arms hold the rails. If you press on a rail from above, the arm bends and breaks. First bring the slot of the rail in front of the tip of the arm, then push the rail towards the middle of the track: it goes in without bending the arm.
+
+::assembly snap-clip | The rail presses on the arm from above, and the arm breaks. At the next support, the rail comes in front of the arm and goes in
+
+### A chain link
+
+The clip of a link is very thin. If the pin of the next link comes in crooked, it forces one side only, and the clip breaks. Lay the chain flat, hold the pin straight above the clip, then press: it goes in with a click. Your kit contains [spare links](/legacy/chain#how-many-links).
+
+::assembly snap-link | A link comes in crooked, and the clip breaks. The broken link comes out, a new one replaces it, straight this time, and the chain goes on
+
 ## Track and structure
 
 | Symptom | Likely cause | Fix |

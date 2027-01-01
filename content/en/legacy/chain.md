@@ -18,7 +18,7 @@ In the Legacy Series, the links come with the lift segments: [Lift-Segment-A](pa
 
 ## The order of the links
 
-Arrange all chain pieces in this order: one link with hook, then four flat links, and the pattern starts again. To join two links, hold the pin of the new link above the open clip of the previous one, then press: it goes in and stays.
+Arrange all chain pieces in this order: one link with hook, then four flat links, and the pattern starts again. To join two links, hold the pin of the new link above the open clip of the previous one, then press: it goes in and stays. Keep it straight, the clip is thin: see [A chain link](/help/troubleshooting#a-chain-link).
 
 ::assembly chain-links | One link with hook, four flat links, then the next hook: each pin goes into the clip of the link before it
 

@@ -29,6 +29,8 @@ Posez votre question dans le forum qui correspond à votre sujet.
 
 Une bonne question indique le kit que vous avez, ce qui se passe et ce que vous avez déjà essayé, avec une photo ou une courte vidéo.
 
+::video forum-ask
+
 ## La garantie
 
 **Vous cassez une pièce ? Nous vous en renvoyons une, gratuitement.** Pendant un an, toute casse est couverte à 100 %, même si elle vient de vous. Il suffit d'[ouvrir un ticket](#une-piece-est-cassee).
@@ -48,6 +50,8 @@ La garantie s'active avec un code envoyé par e-mail. Pour les codes envoyés le
 2. Ouvrez la [page d'activation](forum:activate) du forum et connectez-vous.
 3. Saisissez le code.
 
+::video forum-warranty
+
 L'activation donne aussi le statut Premium à votre compte du forum.
 
 ## Une pièce est cassée
@@ -57,6 +61,10 @@ Le remplacement est gratuit pendant la durée de [la garantie](#la-garantie).
 1. [Ouvrez un ticket de support](forum:tickets/new) sur le forum.
 2. Indiquez le kit et la pièce. Les noms sont sur la page [Pièces](/parts?edition=legacy&group=part).
 3. Ajoutez une photo de la pièce, et de son emplacement sur le circuit si cela peut aider.
+
+::video forum-ticket
+
+Les deux pièces qui cassent le plus souvent, et comment les ménager : voir [Ce qui casse le plus souvent](/help/troubleshooting#ce-qui-casse-le-plus-souvent).
 
 ## Une pièce manque dans la boîte
 

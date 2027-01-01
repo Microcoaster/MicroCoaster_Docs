@@ -29,6 +29,8 @@ Ask in the forum that matches your subject.
 
 A good question says which kit you own, what happens and what you have already tried, with a photo or a short video.
 
+::video forum-ask
+
 ## The warranty
 
 **You break a part? We send you a new one, free of charge.** For one year, any breakage is covered 100%, even if you caused it. Just [open a ticket](#a-part-is-broken).
@@ -48,6 +50,8 @@ The warranty is activated with a code sent by email. For the codes sent on 19 No
 2. Open the [activation page](forum:activate) of the forum and sign in.
 3. Enter the code.
 
+::video forum-warranty
+
 Activation also gives your forum account the Premium status.
 
 ## A part is broken
@@ -57,6 +61,10 @@ The replacement is free for as long as [the warranty](#the-warranty) runs.
 1. [Open a support ticket](forum:tickets/new) on the forum.
 2. Name the kit and the part. The names are on the [Parts](/parts?edition=legacy&group=part) page.
 3. Add a photo of the part, and of where it sits on the layout if that helps.
+
+::video forum-ticket
+
+The two parts that break most often, and how to spare them: see [What breaks most often](/help/troubleshooting#what-breaks-most-often).
 
 ## A part is missing from the box
 

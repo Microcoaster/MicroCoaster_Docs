@@ -18,7 +18,7 @@ Dans la Legacy Series, les maillons sont livrés avec les segments du lift : [Li
 
 ## L'ordre des maillons
 
-Disposez les maillons dans cet ordre : un maillon à crochet, puis quatre maillons plats, et le motif recommence. Pour relier deux maillons, présentez l'axe du nouveau maillon au-dessus de la pince ouverte du précédent, puis appuyez : il s'enfonce et tient.
+Disposez les maillons dans cet ordre : un maillon à crochet, puis quatre maillons plats, et le motif recommence. Pour relier deux maillons, présentez l'axe du nouveau maillon au-dessus de la pince ouverte du précédent, puis appuyez : il s'enfonce et tient. Gardez-le bien droit, la pince est fine : voir [Un maillon de chaîne](/help/troubleshooting#un-maillon-de-chaine).
 
 ::assembly chain-links | Un maillon à crochet, quatre maillons plats, puis le crochet suivant : chaque axe s'enfonce dans la pince du maillon d'avant
 

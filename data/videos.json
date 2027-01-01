@@ -46,5 +46,26 @@
    "en": "The Starter Kit Lite running",
    "fr": "Le Starter Kit Lite en fonctionnement"
   }
+ },
+ "forum-ask": {
+  "wide": true,
+  "title": {
+   "en": "Create an account, choose the forum, ask your question",
+   "fr": "Créer un compte, choisir le forum, poser sa question"
+  }
+ },
+ "forum-ticket": {
+  "wide": true,
+  "title": {
+   "en": "Open a ticket and add a photo of the broken part",
+   "fr": "Ouvrir un ticket et joindre une photo de la pièce cassée"
+  }
+ },
+ "forum-warranty": {
+  "wide": true,
+  "title": {
+   "en": "Enter the warranty code",
+   "fr": "Saisir le code de garantie"
+  }
  }
 }

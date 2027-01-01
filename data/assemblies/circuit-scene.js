@@ -221,7 +221,7 @@ export const CIRCUIT = {
   triangle: (kit) => circuit(kit, null, PLANS.triangle),
   compact: (kit) => circuit(kit, null, PLANS.compact),
   four: (kit) => circuit(kit, null, PLANS.four),
-  'take-apart': (kit) => { const s = circuit(kit, 'assemble', PLANS.compact); return { ...s, done: s.total * 0.42, pose: (t) => s.pose(t < 0 ? s.total * 0.45 : Math.max(0, s.total - t)) }; }, // le même montage, à l'envers : le lift reste
+  'take-apart': (kit) => { const s = circuit(kit, 'assemble', PLANS.compact); return { ...s, pose: (t) => s.pose(t >= s.total ? s.total * 0.45 : s.total - t) }; }, // le même montage, à l'envers : le lift reste ; l'image fixe en montre le milieu
   ...Object.fromEntries(Object.keys(PLANS).map((id) => [`assemble-${id}`, (kit) => circuit(kit, 'assemble', PLANS[id])])),
   ...Object.fromEntries(Object.keys(PLANS).map((id) => [`on-ride-${id}`, (kit) => { const s = source(kit, PLANS[id]); return ride(kit, s.data, 2, s.dress, 420); }])),
 };
