@@ -790,21 +790,67 @@ function strip(THREE, line) {
   return course(THREE, { lift: line, path: [b, [b[0], b[1] + 4000, b[2], 0, 1, 0], [a[0], a[1] + 4000, a[2], 0, 1, 0], a] });
 }
 
-/** Les bouts d'une figure se fondent dans le décor : au-delà du plan `at`, normal à `out`, plus rien ; 200 mm avant, tout. */
-function melt(THREE, fades, materials) {
-  const planes = fades.map(({ at, out }) => new THREE.Vector4(...out, -(at[0] * out[0] + at[1] * out[1] + at[2] * out[2])));
-  for (const material of materials) {
-    material.transparent = true;
+/**
+ * Les bouts d'une figure se perdent dans la brume : 200 mm avant le plan `at`, normal à `out`, tout est net ; 90 mm plus loin,
+ * plus rien. Deux dessins, sinon les pièces se voient l'une à travers l'autre : d'abord le net, avec le décor et les ombres ; puis la
+ * figure entière à part, où seule la pièce de devant compte, posée par-dessus avec sa transparence. Dans la brume, pas d'ombre.
+ * Rend la fonction qui dessine l'image.
+ */
+function melt(THREE, { renderer, scene, floor, fades, materials, meshes }) {
+  const planes = { value: fades.map(({ at, out }) => new THREE.Vector4(...out, -(at[0] * out[0] + at[1] * out[1] + at[2] * out[2]))) }, mist = { value: 0 }, n = fades.length;
+  const cut = (material, main) => {
     material.onBeforeCompile = (shader) => {
-      shader.uniforms.melt = { value: planes };
+      Object.assign(shader.uniforms, { melt: planes, mist });
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', `#include <common>\nuniform vec4 melt[${planes.length}];\nvarying float vMelt;`)
-        .replace('#include <project_vertex>', `#include <project_vertex>\nvec4 meltAt = inverse(viewMatrix) * mvPosition;\nvMelt = -1e6;\nfor (int i = 0; i < ${planes.length}; i++) vMelt = max(vMelt, dot(melt[i], meltAt));`);
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying float vMelt;')
-        .replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif (vMelt > 0.0) discard;\ngl_FragColor.a *= 1.0 - smoothstep(-200.0, 0.0, vMelt);');
+        .replace('#include <common>', '#include <common>\nvarying vec3 vMelt;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvMelt = (inverse(viewMatrix) * mvPosition).xyz;');
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nuniform float mist;\nuniform vec4 melt[${n}];\nvarying vec3 vMelt;\nfloat past() { float d = -1e6; for (int i = 0; i < ${n}; i++) d = max(d, dot(melt[i], vec4(vMelt, 1.0))); return d; }`);
+      main(shader);
     };
-  }
+  };
+  const start = 'void main() {';
+  for (const material of materials) cut(material, (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace(start, `${start}\nif (past() > (mist > 0.5 ? -110.0 : -200.0)) discard;`)
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif (mist > 0.5) { float clear = 1.0 - smoothstep(-200.0, -110.0, past()); gl_FragColor = vec4(gl_FragColor.rgb * clear, clear); }');
+  });
+  cut(floor.material, (shader) => { shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', '#include <fog_fragment>\ngl_FragColor.a *= 1.0 - smoothstep(-480.0, -220.0, past());'); });
+  const dark = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  cut(dark, (shader) => { shader.fragmentShader = shader.fragmentShader.replace(start, `${start}\nif (past() > -200.0) discard;`); });
+  for (const mesh of meshes) mesh.customDepthMaterial = dark;
+
+  const size = new THREE.Vector2(), layer = new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType });
+  const sheet = new THREE.Scene(), lens = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), page = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: { layer: { value: layer.texture } }, transparent: true, depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 vAt;\nvoid main() { vAt = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: 'uniform sampler2D layer;\nvarying vec2 vAt;\nvoid main() {\n  vec4 c = texture2D(layer, vAt);\n  if (c.a < 0.004) discard;\n  gl_FragColor = vec4(c.rgb / c.a, c.a);\n  #include <colorspace_fragment>\n}',
+  }));
+  page.frustumCulled = false;
+  sheet.add(page);
+  const draw = (camera) => {
+    renderer.getDrawingBufferSize(size);
+    if (layer.width !== size.x || layer.height !== size.y) layer.setSize(size.x, size.y);
+    renderer.render(scene, camera);
+    const sky = scene.background, alpha = renderer.getClearAlpha();
+    scene.background = null;
+    floor.visible = false;
+    mist.value = 1;
+    renderer.shadowMap.autoUpdate = false; // les ombres viennent d'être calculées
+    renderer.setRenderTarget(layer);
+    renderer.setClearAlpha(0);
+    renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
+    renderer.setClearAlpha(alpha);
+    renderer.shadowMap.autoUpdate = true;
+    mist.value = 0;
+    floor.visible = true;
+    scene.background = sky;
+    renderer.autoClear = false;
+    renderer.render(sheet, lens);
+    renderer.autoClear = true;
+  };
+  draw.dispose = () => { layer.dispose(); page.geometry.dispose(); page.material.dispose(); dark.dispose(); };
+  return draw;
 }
 
 /**
@@ -1009,6 +1055,7 @@ export async function view(canvas, options) {
 
   // Le train, sur les vues du circuit fini : les volumes de la page du train, aux teintes de leurs matières.
   let train = null;
+  let misty = null; // le dessin d'une figure dont les bouts se perdent dans la brume
   if (plate.final && data.train && !check) {
     const geometry = await trainPieces(data.train, THREE);
     const tones = {};
@@ -1060,9 +1107,13 @@ export async function view(canvas, options) {
       train.at = walk.at[0];
     }
     train.place();
-    if (data.fades) melt(THREE, data.fades, [...Object.values(paint), ...Object.values(tones), floor.material]);
     if (options.run) pack(THREE, world);
     for (const { mesh } of cars) world.add(mesh);
+    if (data.fades) {
+      const meshes = [];
+      world.traverse((node) => node.isMesh && meshes.push(node));
+      misty = melt(THREE, { renderer, scene, floor, fades: data.fades, materials: [...Object.values(paint), ...Object.values(tones)], meshes });
+    }
   }
 
   const camera = new THREE.PerspectiveCamera(plate.fov || 30, data.ratio || RATIO, 20, 8000);
@@ -1099,7 +1150,8 @@ export async function view(canvas, options) {
     for (const sprite of letters) sprite.scale.set(size * (sprite.userData.wide || 1), size * (sprite.userData.tall || 1), 1);
     // Une flèche vue dans son axe n'est qu'un point : elle s'efface tant qu'on ne la voit pas de côté.
     for (const p of pointers) p.visible = Math.abs(eye.subVectors(camera.position, controls.target).normalize().dot(p.userData.along)) < 0.88;
-    renderer.render(scene, camera);
+    if (misty) misty(camera);
+    else renderer.render(scene, camera);
   };
   const ask = () => {
     if (!queued) {
@@ -1170,6 +1222,7 @@ export async function view(canvas, options) {
       scene.traverse((node) => {
         if (node.geometry && !node.userData.shared) node.geometry.dispose();
       });
+      if (misty) misty.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },
