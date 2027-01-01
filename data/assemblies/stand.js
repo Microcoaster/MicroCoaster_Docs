@@ -2,7 +2,7 @@
    accroché dans une fente. Une voie basse tient sur un simple poteau, une voie haute sur un chevalet en A. Sa place est cherchée pour que
    ses tubes passent au large de la voie et des autres supports. */
 
-import { V, BOLT, HEAD, clamp, frame } from './rig.js';
+import { V, BOLT, HEAD, clamp, frame, suite } from './rig.js';
 import { FLOOR, REACH, SLOT, elbow } from './ground.js';
 
 const TALL = 120, BRACED = 135; // à partir d'où un poteau devient un chevalet, et où un poteau seul prend deux contrefiches
@@ -13,7 +13,8 @@ const low = (p) => V(p.x, 0, p.z);
 
 /** `read(s)` : la voie ; `thin` : ses points ; `spots` : [[abscisse, glissement permis], …] ; `base` : { pieces, holes } de ground.js ;
     `legs`, `grounds`, `arms` : les tubes, les Fundament et les pieds déjà là, à contourner. */
-export function stand(tools, { read, thin, spots, base, legs = [], grounds = [], arms = [] }) {
+export function stand(tools, { read, thin, spots, base, legs = [], grounds = [], arms = [], fit = false }) {
+  const JUST = 2, off = (L) => (fit ? Math.max(0, suite(L).miss - JUST) * 9 * fit + (suite(L).s.length - 1) * 3 : 0); // `fit` : des places où un tube du kit tombe juste ; un nombre plus grand le demande plus fort
   const skipped = [], held = [], placed = [], braces = [], bare = [], why = [], seats = grounds.map(low);
   const soft = thin.map((q) => ({ s: q.s, P: q.P.clone().addScaledVector(q.n, 4) }));
   // Toutes les places : les trous, et le bout des quatre pieds de part et d'autre.
@@ -25,6 +26,7 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     seats.push(p.at);
     return p.at.clone().setY(p.y);
   };
+  const plan = []; // la fiche de chaque support : { s, y, kind, tubes, foot, braces }, pour data/figures.json
   const clearOf = (a, b, s, skip) => { let m = 1e9; for (const q of soft) if (Math.abs(q.s - s) > skip) m = Math.min(m, near(a, b, q.P)); return m; };
 
   /** Un chevalet : deux jambes symétriques, une barre entre elles, et la tête sur un collier qui tourne avec la pente. */
@@ -39,13 +41,15 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
       for (const hole of base.holes) {
         const lean = low(hole.at).distanceTo(low(top));
         if (lean > 17 || Math.abs(hole.side.dot(b)) < 0.995) continue;
-        const foot = Object.keys(REACH).reduce((p, m) => (Math.abs(REACH[m] + SLOT - top.y * 0.36) < Math.abs(REACH[p] + SLOT - top.y * 0.36) ? m : p));
+        const good = Object.keys(REACH).reduce((p, m) => (Math.abs(REACH[m] + SLOT - top.y * 0.36) < Math.abs(REACH[p] + SLOT - top.y * 0.36) ? m : p));
+        for (const foot of fit ? Object.keys(REACH).filter((m) => (REACH[m] + SLOT) / top.y > 0.25 && (REACH[m] + SLOT) / top.y < 0.56) : [good]) {
         const pair = [1, -1].map((side) => places.find((p) => p.hole === hole && p.s === side && p.foot === foot));
         if (!pair.every(free)) continue;
         const ways = pair.map((p) => { const w = hole.side.clone().multiplyScalar(p.s); return { p, w, leg: [p.at.clone().setY(17.1), top.clone().addScaledVector(w, wide)] }; });
         if (ways.some(({ leg }) => clearOf(leg[0], leg[1], q.s, 40) < 24 || legs.some((l) => apart(l, leg) < 15))) continue;
-        const cost = lean + Math.abs(x - s) * 0.5;
+        const cost = lean + Math.abs(x - s) * 0.5 + off(ways[0].leg[0].distanceTo(ways[0].leg[1]) - 15) + (foot === good ? 0 : 12);
         if (!best || cost < best.cost) best = { cost, q, top, ways, wide };
+        }
       }
     }
     if (!best) return false;
@@ -55,7 +59,7 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
       tools.base(take(p));
       tools.hinge(leg[0], V(0, -1, 0), u);
       tools.hinge(leg[1], u.clone().negate(), w.clone().negate());
-      tools.tube(leg[0].clone().addScaledVector(u, 7.5), leg[1].clone().addScaledVector(u, -7.5));
+      tools.tube(leg[0].clone().addScaledVector(u, 7.5), leg[1].clone().addScaledVector(u, -7.5), undefined, fit && suite(leg[0].distanceTo(leg[1]) - 15).s);
       legs.push(leg);
     }
     const [a, b] = ways.map(({ w }) => top.clone().addScaledVector(w, best.wide - 7.5));
@@ -64,15 +68,25 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     tools.piece('tie-mount', frame(q.P, q.n, q.t));
     tools.piece('hub-b', frame(q.P.clone().addScaledVector(q.n, -HEAD), q.n, q.t));
     held.push(Math.round(q.s));
+    plan.push({ s: q.s, y: q.P.y, kind: 'frame', tubes: suite(ways[0].leg[0].distanceTo(ways[0].leg[1]) - 15).s, bar: best.wide > 19 ? 'b' : 'a', foot: ways[0].p.foot });
     return true;
   };
 
+  /** La forme du support et la longueur de son tube : droit dans un Track-C, debout sous un coude, penché entre deux coudes, ou sans tube. */
+  const shape = (q, p, top, tall, r) => {
+    const sole = p.y > 5 ? 1.4 : p.y + 1.4, hub = q.P.clone().addScaledVector(q.n, -HEAD), list = [];
+    if (q.n.y > 0.999 && Math.hypot(hub.x - p.at.x, hub.z - p.at.z) < 1.5) list.push(['post', hub.y - sole]);
+    if (r < 1.5) list.push(['elbow', top.y - 7.5 - sole]); else list.push(['lean', tall - 15]);
+    if (!fit) return { kind: list[0][0], L: list[0][1], extra: 0 };
+    const best = list.map(([kind, L]) => ({ kind, L, extra: off(L) })).reduce((a, b) => (b.extra < a.extra ? b : a)), gap = Math.abs(top.y - p.y - 13.1);
+    return r < 1.5 && gap < 2.5 && gap * 4 < best.extra ? { kind: 'stub', L: 0, extra: gap * 4 } : best;
+  };
   const place = (s, slip) => {
     let best = null;
     const test = (q, p, plumb) => {
       const top = q.P.clone().addScaledVector(q.n, -BOLT), foot = p.at.clone().setY(p.y + 13), u = top.clone().sub(foot), tall = u.length(), r = Math.hypot(u.x, u.z);
       if (!plumb) { if (tall < 34 || r > 190) return; u.normalize(); if (u.y < 0.72 || (r > 2 && u.dot(q.n) < -0.2)) return; }
-      const rough = r * 1.1 + p.cost + tall * 0.25 + Math.abs(q.s - s) * 0.8 + (1 - q.n.y) * 60;
+      const rough = r * 1.1 + p.cost + tall * 0.25 + Math.abs(q.s - s) * 0.8 + (1 - q.n.y) * 60 + shape(q, p, top, tall, r).extra;
       if (best && rough >= best.cost) return;
       if (!free(p)) return;
       const clear = clearOf(foot, top, q.s, 46);
@@ -89,40 +103,49 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
       const at = read(q);
       if (d < 1.45 && at.n.y > 0.3) test(at, p, true);
     }
-    for (let d = 0; d <= slip; d += 10) for (const x of d ? [s - d, s + d] : [s]) { const q = read(x); if (q.n.y >= -0.35) for (const p of places) test(q, p, false); }
+    for (let d = 0; d <= slip; d += fit ? 4 : 10) for (const x of d ? [s - d, s + d] : [s]) { const q = read(x); if (q.n.y >= -0.35) for (const p of places) test(q, p, false); }
     if (!best) { const e = read(s); skipped.push(Math.round(s)); why.push(places.filter((p) => p.at.distanceTo(elbow(e)) < 75 && !p.foot).map((p) => [p.at.x, p.at.z, elbow(e).distanceTo(p.at), clearOf(p.at.clone().setY(23), e.P.clone().addScaledVector(e.n, -BOLT), s, 46), free(p)].map((v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v)).join('/'))); return; }
     held.push(Math.round(best.q.s));
     best.g = take(best.p);
     legs.push([best.foot, best.top]);
     placed.push(best);
-    tools.support({ ...best.q, n: best.q.n.clone() }, best.g);
+    const form = shape(best.q, best.p, best.top, best.top.distanceTo(best.foot), Math.hypot(best.top.x - best.p.at.x, best.top.z - best.p.at.z));
+    best.sheet = { s: best.q.s, y: best.q.P.y, kind: form.kind, tubes: form.L ? suite(form.L).s : '', foot: best.p.foot, braces: [] };
+    plan.push(best.sheet);
+    tools.support({ ...best.q, n: best.q.n.clone() }, best.g, undefined, fit && form.kind);
   };
   for (const [s, slip] of spots) if (!trestle(s, slip)) place(s, slip);
 
+  const strut = ([foot, top], [low, K]) => { const a = top.clone().sub(foot).normalize(), e = low.clone().sub(K); e.addScaledVector(a, -e.dot(a)).normalize(); return K.clone().addScaledVector(e, 14.7).distanceTo(low) - 15; };
   // Les contrefiches des poteaux hauts : deux jambes, de part et d'autre, chacune d'une place libre à un collier sous la tête.
   for (const p of placed) {
     const post = [p.foot, p.top], tall = p.top.distanceTo(p.foot), own = legs.find((l) => l[0] === p.foot), want = Math.min(125, 25 + tall * 0.32), put = [];
     if (tall <= BRACED) continue;
-    for (const drop of [26, 40]) {
+    for (const drop0 of [26, 40]) {
+      const drops = fit ? Array.from({ length: 13 }, (_, i) => drop0 + i * 2.5) : [drop0];
       let best = null;
       for (const c of places) {
         const out = low(c.at).sub(low(p.foot)), r = out.length();
         if (r < 28 || r > 165) continue;
         const angle = put.length ? out.angleTo(put[0]) : Math.PI, cost = Math.abs(r - want) * 0.5 + (Math.PI - angle) * 26 + c.cost * 0.4;
         if (angle < 1.3 || (best && cost >= best.cost) || !free(c)) continue;
+        for (const drop of drops) {
         const leg = [c.at.clone().setY(c.y + 13), p.foot.clone().lerp(p.top, 1 - drop / tall)];
         if (leg[1].clone().sub(leg[0]).normalize().y < 0.6) continue; // jamais presque à plat
         if (clearOf(leg[0], leg[1], p.q.s, 40) < 25 || legs.some((l) => l !== own && apart(l, leg) < 14)) continue;
         if (braces.some((l) => apart(l, leg) < 13 && !(l.post === own && l[1].distanceTo(leg[1]) < 20 && l[0].distanceTo(leg[0]) > 50))) continue;
-        best = { cost, c, out, leg };
+        const all = cost + (fit ? off(strut(post, leg)) : 0);
+        if (!best || all < best.cost) best = { cost: all, c, out, leg, drop };
+        }
       }
       if (!best) continue;
       put.push(best.out);
-      tools.brace(post, take(best.c), tall - drop);
+      tools.brace(post, take(best.c), tall - best.drop, undefined, fit);
+      p.sheet.braces.push([suite(strut(post, best.leg)).s, best.c.foot]);
       best.leg.post = own;
       braces.push(best.leg);
     }
     if (put.length < 2) bare.push([Math.round(p.q.s), Math.round(tall), put.length]);
   }
-  return { held, skipped, bare, why, seats };
+  return { held, skipped, bare, why, seats, plan: plan.sort((a, b) => a.s - b.s) };
 }

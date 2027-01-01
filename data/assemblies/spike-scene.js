@@ -33,7 +33,10 @@ function spike(kit) {
   for (let i = -4; i <= 2; i++) tools.piece('platform-c', frame(V(i * 138.2 - 37.6, 0, 0), V(0, 1, 0), V(1, 0, 0)));
 
   // Au-delà, la voie continue tout droit jusque derrière le bord de l'image.
+  const n0 = tools.made.length;
   const near = 2 * 138.2 - 37.6 + 138.2, base = ground(tools, { types: Array(6).fill('c'), joints: Array.from({ length: 7 }, (_, i) => V(near + (6 - i) * 138.2, 0, 0)) });
+
+  const n1 = tools.made.length; // les plateformes de l'approche ne comptent pas dans la fiche
 
   // Les pièces de la structure.
   const JA = 7.5, v = (a) => V(...a);
@@ -50,7 +53,8 @@ function spike(kit) {
     else if (kind === 'tête') { tools.piece('tie-mount', frame(O, Z, X)); tools.piece('hub-b', frame(O.clone().addScaledVector(Z, -HEAD), Z, X)); }
   }
 
-  const flat = (x) => T.HAUT + x - T.XS, more = stand(tools, { read, thin: points.filter((_, i) => i % 4 === 0), spots: [0, 1, 2, 3, 4].map((i) => [flat(near + 69 + i * 138.2), 40]), base });
+  const own = tools.made.filter((_, i) => i < n0 || i >= n1), sheet = tools.sheet(own, T.HAUT + 300 - T.XS, points[0].P.y - points[points.length - 1].P.y, [['main', 'ccccccc']], []);
+  const flat = (x) => T.HAUT + x - T.XS, more = stand(tools, { fit: true, read, thin: points.filter((_, i) => i % 4 === 0), spots: [0, 1, 2, 3, 4].map((i) => [flat(near + 69 + i * 138.2), 40]), base });
 
   // Le train entre en marche arrière, monte, s'arrête, redescend. L'élan est celui du launch ; v vient de la pente sous son milieu.
   const DT = 0.004, TAIL = 125, train = tools.train(), line = open(kit, points), mid = (s) => at(s - 55);
@@ -69,7 +73,7 @@ function spike(kit) {
     const walk = march(edge + MIST + TAIL), STEP = 10, q = read(edge + MIST);
     return three(kit, { tools, read, from: 0, to: L, ties: Math.floor(L / 9.4), run: { step: DT * STEP, still: walk.indexOf(Math.min(...walk)) * DT - 0.75, at: walk.filter((_, i) => i % STEP === 0) }, fades: [{ at: q.P, out: q.t }], eye: c.clone().addScaledVector(eye, far), aim: c, extent: 620 });
   };
-  return { scene, camera, pose, three: views, total, done: total, blur: 6, fps: 18, info: { top, total, best, L, edge, held: more.held, skipped: more.skipped } };
+  return { scene, camera, pose, three: views, total, done: total, blur: 6, fps: 18, info: { sheet, tubes: tools.made.filter((o) => o.stretch !== undefined).map((o) => [o.model.slice(8), Math.round(o.stretch * 1000) / 10]), free: 0, bare: more.bare, top, total, best, L, edge, held: more.held, skipped: more.skipped } };
 }
 
 export const SPIKE = { 'fig-spike': spike };

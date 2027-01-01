@@ -81,6 +81,10 @@ The Starter Kit, the Legacy Kit and the Legacy Plus Kit came with a three-coach 
 
 ::gallery kit-legacy-kit 13,14 | The options for train size and assembly
 
+## Other layouts with your kit
+
+Each kit follows an official layout. Three more can be built around the same lift, with a few extra parts: see [Layouts to build](/layout/circuits#more-layouts-to-try).
+
 ## What is not in the box
 
 - The 18650 cell for the lift, and its charger. The lift unit does not charge the cell.

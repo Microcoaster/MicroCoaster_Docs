@@ -1,6 +1,6 @@
 ---
 title: Four inversions
-description: A large layout to build around the lift of the Legacy Plus: loop, hill, wide turn, zero-g roll and double corkscrew. Dimensions, track length and on-board view.
+description: A large layout to build around the lift of the Legacy Plus: loop, hill, wide turn, zero-g roll and double corkscrew. Dimensions, parts to add and on-board view.
 forum: circuits
 updated: 2027-01-01
 toc: 2
@@ -34,11 +34,23 @@ The lift and drop of the [Legacy Plus](/legacy/plus-layout), then four moments u
 
 Length and depth are those of the track. The feet stick out a few centimetres on each side.
 
+## The parts to add
+
+Everything that is not in the list comes from your Legacy Plus Kit, lift included. The extra track is counted apart, further down.
+
+::extra four
+
+Order the parts from the [catalogue](/parts). Another run of platforms works too, as long as there is a hole or a foot under each support.
+
+::figure four
+
+The build order is the same as for the elements: see [Building an element](/layout/elements#building-an-element).
+
 ## Before you start
 
 - **Track.** You need about 80 cm more than in the Legacy Plus: see [How much track](/layout/design#how-much-track).
 - **Base.** The platforms make a single loop, which starts from the lift line and comes back behind the lift unit.
-- **Supports.** The track rests on 27 heads, against 24 in the Legacy Plus, so you need extra parts.
+- **Supports.** The track rests on 27 heads, against 24 in the Legacy Plus.
 - **Brakes.** They are not drawn. Plan them after the second corkscrew: see [Expansions](/legacy/expansions#brake-run-expansion).
 - **Testing.** Build and test one element at a time. The tightest spot is the second corkscrew: if the train gets there too slowly, keep only one.
 

@@ -1,6 +1,6 @@
 ---
 title: Quatre inversions
-description: Un grand circuit à construire autour du lift du Legacy Plus : looping, bosse, grand virage, zero-g roll et double corkscrew. Dimensions, longueur de voie et vue à bord.
+description: Un grand circuit à construire autour du lift du Legacy Plus : looping, bosse, grand virage, zero-g roll et double corkscrew. Dimensions, pièces à ajouter et vue à bord.
 forum: circuits
 updated: 2027-01-01
 toc: 2
@@ -34,11 +34,23 @@ Le lift et la descente du [Legacy Plus](/legacy/plus-layout), puis quatre passag
 
 La longueur et la profondeur sont celles de la voie. Les pieds dépassent de quelques centimètres de chaque côté.
 
+## Les pièces à ajouter
+
+Tout ce qui n'est pas dans la liste vient de votre Legacy Plus Kit, lift compris. La voie en plus se compte à part, plus bas.
+
+::extra four
+
+Les pièces se commandent dans le [catalogue](/parts). Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+
+::figure four
+
+L'ordre de montage est celui des figures : voir [Monter une figure](/layout/elements#monter-une-figure).
+
 ## Avant de vous lancer
 
 - **La voie.** Il en faut environ 80 cm de plus que dans le Legacy Plus : voir [Combien de voie](/layout/design#combien-de-voie).
 - **La base.** Les plateformes forment une seule boucle, qui part de la ligne du lift et revient derrière son bloc.
-- **Les supports.** La voie repose sur 27 têtes, contre 24 dans le Legacy Plus. Il faut donc des pièces en plus.
+- **Les supports.** La voie repose sur 27 têtes, contre 24 dans le Legacy Plus.
 - **Le freinage.** Il n'est pas dessiné. Prévoyez-le après le second corkscrew : voir [Extensions](/legacy/expansions#brake-run-expansion).
 - **Les essais.** Montez et testez une figure à la fois. Le passage le plus juste est le second corkscrew : si le train y arrive trop lentement, n'en gardez qu'un.
 

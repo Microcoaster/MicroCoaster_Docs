@@ -15,6 +15,7 @@ const turnBy = (v, axis, a) => { const c = Math.cos(a), s = Math.sin(a), x = cro
 const smooth = (x) => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
 const EASE = 0.36, wave = (u, ease = EASE) => (u <= 0 || u >= 1 ? 0 : (smooth(u / ease) * smooth((1 - u) / ease)) / (1 - ease)); // une rotation vient et s'en va en douceur
 export const HEART = 15, STEP = 2;
+const LOW = 85; // la voie à plat : juste ce que porte un Support-C debout dans une plateforme
 
 export function follow({ pitch = [], roll = [], hill = [], turn = [], length, from }) {
   let { P, t, n } = from || { P: [0, 0, 0], t: [1, 0, 0], n: [0, 1, 0] };
@@ -70,7 +71,7 @@ export function lay(def) {
   list = list.map((q) => ({ ...q, P: add(q.P, q.n, -HEART) }));
   const low = Math.min(...list.map((q) => q.P[1]));
   let s = 0;
-  list = list.map((q, i) => { if (i) s += Math.hypot(...add(q.P, list[i - 1].P, -1)); return { P: add(q.P, [0, (def.low || 72) - low, 0]), n: q.n, s }; });
+  list = list.map((q, i) => { if (i) s += Math.hypot(...add(q.P, list[i - 1].P, -1)); return { P: add(q.P, [0, (def.low || LOW) - low, 0]), n: q.n, s }; });
   return list.map((q, i) => { const t = unit(add(list[Math.min(list.length - 1, i + 1)].P, list[Math.max(0, i - 1)].P, -1)); return { ...q, t, n: unit(add(q.n, t, -dot(q.n, t))) }; });
 }
 

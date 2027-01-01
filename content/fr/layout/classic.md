@@ -1,6 +1,6 @@
 ---
 title: Un circuit complet
-description: Un tracé à construire autour du lift du Legacy Kit : looping, grand virage incliné, corkscrew, bosse et virage final. Dimensions, longueur de voie et vue à bord.
+description: Un tracé à construire autour du lift du Legacy Kit : looping, grand virage incliné, corkscrew, bosse et virage final. Dimensions, pièces à ajouter et vue à bord.
 forum: circuits
 updated: 2027-01-01
 toc: 2
@@ -33,11 +33,23 @@ Le lift et la descente du [Legacy Kit](part:kit-legacy-kit), puis les figures qu
 
 La longueur et la profondeur sont celles de la voie. Les pieds dépassent de quelques centimètres de chaque côté.
 
+## Les pièces à ajouter
+
+Tout ce qui n'est pas dans la liste vient de votre Legacy Kit, lift compris. Ses rails et sa spine suffisent.
+
+::extra classic
+
+Les pièces se commandent dans le [catalogue](/parts). Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+
+::figure classic
+
+L'ordre de montage est celui des figures : voir [Monter une figure](/layout/elements#monter-une-figure).
+
 ## Avant de vous lancer
 
 - **La voie.** Le tracé prend presque toute celle d'un Legacy Kit : voir [Combien de voie](/layout/design#combien-de-voie). Coupez en dernier.
 - **La base.** Les plateformes forment une seule boucle : elle part de la ligne du lift et revient derrière son bloc.
-- **Les supports.** La voie repose sur 25 têtes, contre 20 dans le Legacy Kit. Il faut donc des pièces en plus.
+- **Les supports.** La voie repose sur 25 têtes, contre 20 dans le Legacy Kit.
 - **Le freinage.** Il n'est pas dessiné. Prévoyez-le sur la ligne droite, avant le virage final : voir [Extensions](/legacy/expansions#brake-run-expansion).
 - **Les essais.** Testez le train après chaque figure, avant de former la suivante.
 

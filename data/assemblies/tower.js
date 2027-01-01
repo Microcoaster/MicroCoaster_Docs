@@ -13,8 +13,8 @@ for (const grow = (s, from) => { if (s) SUITES.push(s); if (s.length < 5) for (l
 const suite = (L) => SUITES.reduce((p, q) => { const a = Math.abs(long(q) - L) / L + q.length * 0.004, b = Math.abs(long(p) - L) / L + p.length * 0.004; return a < b ? q : p; });
 
 export function tower(tools, { read, L, base, options }) {
-  const legs = [], grounds = [], arms = [], heads = [], stretch = [], S = Array.from({ length: Math.floor(L / 2) }, (_, i) => read(i * 2)), apex = S.reduce((p, q) => (q.P.y > p.P.y ? q : p));
-  const rod = (a, b) => { const l = a.distanceTo(b), s = suite(l); stretch.push(Math.round((l / long(s) - 1) * 1000) / 10); tools.tube(a, b, undefined, s); legs.push([a, b]); };
+  const legs = [], grounds = [], arms = [], heads = [], stretch = [], plan = [], S = Array.from({ length: Math.floor(L / 2) }, (_, i) => read(i * 2)), apex = S.reduce((p, q) => (q.P.y > p.P.y ? q : p));
+  const rod = (a, b) => { const l = a.distanceTo(b), s = suite(l); stretch.push(Math.round((l / long(s) - 1) * 1000) / 10); tools.tube(a, b, undefined, s); legs.push([a, b]); return s; };
   const mark = tools.mark || (() => {}); // le nom de l'étape en cours, pour un montage animé (raise.js)
   const seat = (q) => q.P.clone().addScaledVector(q.n, -SEAT);
   const head = (q) => { // la tête, et son collier sur une barre le long de Z
@@ -36,7 +36,7 @@ export function tower(tools, { read, L, base, options }) {
       tools.piece('joint-b', frame(at, axis, e));
       tools.piece('joint-a', frame(pin.clone().addScaledVector(w, -JA), w, e.clone().cross(axis).normalize()));
     }
-    rod(p.clone().addScaledVector(u, JA), q.clone().addScaledVector(u, -JA));
+    return rod(p.clone().addScaledVector(u, JA), q.clone().addScaledVector(u, -JA));
   };
   const nearest = (x) => base.holes.reduce((p, q) => (Math.abs(q.at.x - x) < Math.abs(p.at.x - x) ? q : p));
   /** Un pied et son Fundament, au bout de la fente du trou `hole` ; rend le boulon du coude. */
@@ -58,23 +58,24 @@ export function tower(tools, { read, L, base, options }) {
     const upside = S.filter((q) => q.n.y < -0.93), x0 = upside[0].P.x, x1 = upside[upside.length - 1].P.x, info = [];
     for (let i = 0; i < options.gantry; i++) {
       const hole = nearest(x0 + ((x1 - x0) * i) / (options.gantry - 1)), q = upside.reduce((p, o) => (Math.abs(seat(o).x - hole.at.x) < Math.abs(seat(p).x - hole.at.x) ? o : p)), c = seat(q);
+      let tubes = '';
       for (const z of [1, -1]) {
         const low = ground(hole, z, options.foot), high = V(c.x, c.y, z * half), u = high.clone().sub(low).normalize();
         tools.hinge(low, V(0, -1, 0), u);
         tools.hinge(high, u.clone().negate(), V(0, 0, -z), undefined, V(1, 0, 0));
-        rod(low.clone().addScaledVector(u, JA), high.clone().addScaledVector(u, -JA));
+        tubes = rod(low.clone().addScaledVector(u, JA), high.clone().addScaledVector(u, -JA));
       }
-      rod(V(c.x, c.y, -BAR / 2), V(c.x, c.y, BAR / 2));
+      plan.push({ s: q.s, y: q.P.y, kind: 'gantry', tubes, bar: rod(V(c.x, c.y, -BAR / 2), V(c.x, c.y, BAR / 2)), foot: options.foot });
       head(q);
       info.push([Math.round(c.x - hole.at.x), Math.round(c.y)]);
     }
-    return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { heads, info, stretch } };
+    return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { heads, info, stretch }, plan };
   }
 
   // La pyramide : quatre jambes droites, du sommet jusqu'au sol, et de chaque côté une barre qui porte la voie.
   const top = seat(apex), info = [];
   mark('crown');
-  rod(V(top.x, top.y, -BAR / 2), V(top.x, top.y, BAR / 2));
+  plan.push({ s: apex.s, y: apex.P.y, kind: 'crown', tubes: rod(V(top.x, top.y, -BAR / 2), V(top.x, top.y, BAR / 2)) });
   const sides = options.quad.map(([x, level], k) => {
     const way = k ? 1 : -1;
     const pair = [1, -1].map((z) => {
@@ -83,12 +84,12 @@ export function tower(tools, { read, L, base, options }) {
       tools.piece('joint-b', frame(K, V(0, 0, 1), e));
       tools.piece('joint-a', frame(pin.clone().addScaledVector(u, JA), u.clone().negate(), e.clone().cross(V(0, 0, 1)).normalize()));
       tools.hinge(low, V(0, -1, 0), u.clone().negate());
-      rod(low.clone().addScaledVector(u, -JA), pin.clone().addScaledVector(u, JA));
-      return { at: (y) => [low.clone().lerp(pin, (y - low.y) / (pin.y - low.y)), u.clone().negate()] };
+      const tubes = rod(low.clone().addScaledVector(u, -JA), pin.clone().addScaledVector(u, JA));
+      return { tubes, at: (y) => [low.clone().lerp(pin, (y - low.y) / (pin.y - low.y)), u.clone().negate()] };
     });
     mark(`bar${k}`);
     const gap = (q) => seat(q).x - pair[0].at(seat(q).y)[0].x, near = S.filter((q) => (q.s - apex.s) * way > 30 && Math.abs(seat(q).y - level) < 90), q = near.reduce((p, o) => (Math.abs(gap(o)) < Math.abs(gap(p)) ? o : p)), y = seat(q).y;
-    link(pair[0].at(y), pair[1].at(y));
+    plan.push({ s: q.s, y: q.P.y, kind: 'rung', bar: link(pair[0].at(y), pair[1].at(y)), tubes: pair[0].tubes, foot: options.foot });
     head(q);
     info.push([Math.round(nearest(x).at.x), Math.round(y), Math.round(gap(q) * 10) / 10]);
     return pair;
@@ -96,5 +97,5 @@ export function tower(tools, { read, L, base, options }) {
   head(apex);
   mark('posts');
   heads.sort((a, b) => a - b);
-  return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { info, heads, stretch } };
+  return { legs, grounds, arms, heads, from: heads[0], to: heads[heads.length - 1], info: { info, heads, stretch }, plan };
 }

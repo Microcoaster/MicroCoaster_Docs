@@ -6,6 +6,7 @@ const path = require('path');
 const { icon, photo, esc } = require('./view');
 const catalogue = require('./catalogue');
 const diagrams = require('./diagrams');
+const figures = require('./figures');
 const { typo } = require('./typo');
 
 // Dimensions des planches du manuel, relevées à la conversion.
@@ -548,6 +549,20 @@ function directive(name, args, labels) {
       `<div class="pmodel-body"><strong>${say(title)}</strong>${spec ? `<span class="pmodel-spec">${say(spec)}</span>` : ''}` +
       `${text ? `<p>${say(text)}</p>` : ''}${size ? `<small>${say(size)}</small>` : ''}</div></div>`
     );
+  }
+  if (name === 'extra') {
+    // `::extra classic` : les pièces qu'un circuit demande en plus de son kit, comptées dans sa scène 3D (src/figures.js).
+    return figures.sheet(args.trim(), labels.lang) ? partList(labels, figures.extra(args.trim(), cat)) : '';
+  }
+  if (name === 'figure') {
+    // `::figure fig-camelback` : les pièces et les supports d'une figure, repliés sous son animation (src/figures.js).
+    const id = args.trim(), sheet = figures.sheet(id, labels.lang);
+    if (!sheet) return '';
+    const say = (x) => esc(typo(labels.lang, x));
+    const table = sheet.rows.length
+      ? `<div class="table-wrap"><table class="${stackClass(sheet.heads)}"><thead><tr>${sheet.heads.map((h) => `<th scope="col">${say(h)}</th>`).join('')}</tr></thead><tbody>${sheet.rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ` data-label="${say(sheet.heads[i])}"` : ''}>${say(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      : '';
+    return `<details class="pfold pfigure"><summary>${say(sheet.title)}</summary>${sheet.kit ? '' : partList(labels, figures.parts(id))}<div class="pfigure-text">${sheet.notes.map((n) => `<p>${say(n)}</p>`).join('')}</div>${table}</details>`;
   }
   if (name === 'circuit') {
     // `::circuit classic | layout/classic | nom | précision | description` : un circuit à construire, avec sa vue d'ensemble

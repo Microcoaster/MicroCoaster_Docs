@@ -1,6 +1,6 @@
 ---
 title: Un circuit de bureau
-description: Un petit circuit à construire autour du lift du Starter Kit : descente droite, virage incliné, deux bosses et virage final. Dimensions, longueur de voie et vue à bord.
+description: Un petit circuit à construire autour du lift du Starter Kit : descente droite, virage incliné, deux bosses et virage final. Dimensions, pièces à ajouter et vue à bord.
 forum: circuits
 updated: 2027-01-01
 toc: 2
@@ -31,11 +31,23 @@ Le lift du [Starter Kit](part:kit-starter-kit), et un tracé tout en longueur qu
 
 La longueur et la profondeur sont celles de la voie. Avec les pieds, comptez environ 31 cm de profondeur.
 
+## Les pièces à ajouter
+
+Tout ce qui n'est pas dans la liste vient de votre Starter Kit, lift compris. La voie en plus se compte à part, plus bas.
+
+::extra compact
+
+Les pièces se commandent dans le [catalogue](/parts). Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pied sous chaque support.
+
+::figure compact
+
+L'ordre de montage est celui des figures : voir [Monter une figure](/layout/elements#monter-une-figure).
+
 ## Avant de vous lancer
 
 - **La voie.** Il en faut environ 40 cm de plus que dans le Starter Kit : voir [Combien de voie](/layout/design#combien-de-voie).
 - **La base.** Une seule boucle de plateformes, sans branche.
-- **Les supports.** La voie repose sur 16 têtes, contre 10 dans le Starter Kit. Il faut donc des pièces en plus.
+- **Les supports.** La voie repose sur 16 têtes, contre 10 dans le Starter Kit.
 - **Les essais.** Testez la descente et le virage avant de former les bosses. Si le train les passe trop lentement, baissez la première.
 
 Pour aller plus loin, passez au [circuit complet](/layout/classic), avec un looping et un corkscrew. Montrez votre version dans le [forum Circuits](forum:f/circuits).

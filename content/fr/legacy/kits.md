@@ -81,6 +81,10 @@ Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de tr
 
 ::gallery kit-legacy-kit 13,14 | Les options de taille du train et de montage
 
+## D'autres circuits avec votre kit
+
+Chaque kit suit un circuit officiel. Trois autres se montent autour du même lift, avec quelques pièces en plus : voir [Les circuits à construire](/layout/circuits#d-autres-circuits-a-essayer).
+
 ## Ce qui n'est pas dans la boîte
 
 - L'accu 18650 pour le lift, et son chargeur. Le bloc du lift ne charge pas l'accu.

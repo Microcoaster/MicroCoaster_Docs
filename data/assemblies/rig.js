@@ -16,7 +16,12 @@ export const HEAD = HUB + CLIP, BOLT = JA + HEAD; // du milieu des rails au bas 
 export const GAUGE = 18, RAIL = 1.7, SPINE = 2, DROP = 10.8;
 const LENGTH = { a: 23, b: 37, c: 59, d: 96, e: 156 }, MODEL = { a: 22.6, b: 36.2, c: 58.1, d: 94.3, e: 152.8 };
 const STACKS = ['a', 'b', 'c', 'd', 'bc', 'e', 'cd', 'ae', 'be', 'ce', 'de', 'cde', 'ee', 'dee', 'cdde'];
-const long = (s) => [...s].reduce((n, l) => n + LENGTH[l], 0) + JC * (s.length - 1);
+export const long = (s) => [...s].reduce((n, l) => n + LENGTH[l], 0) + JC * (s.length - 1);
+
+const SUITES = []; // toutes les suites de un à quatre tubes du kit
+for (const grow = (s, from) => { if (s) SUITES.push(s); if (s.length < 4) for (let i = from; i < 5; i++) grow(s + 'abcde'[i], i); }; !SUITES.length;) grow('', 0);
+/** La suite de tubes du kit qui tombe le plus juste sur la longueur `L`, avec le moins de raccords ; `miss` : ce qui manque, en mm. */
+export const suite = (L) => SUITES.reduce((p, s) => { const miss = Math.abs(long(s) - L), cost = miss + 2.5 * (s.length - 1); return cost < p.cost ? { s, miss, cost } : p; }, { cost: 1e9 });
 
 /** Un repère : +Y suit `up`, +X suit `x` au mieux. */
 export function frame(at, up, x) {
@@ -40,7 +45,7 @@ export function rig(kit, set) {
     holder.matrixAutoUpdate = false;
     holder.move = (q) => { holder.matrix.copy(q); holder.matrixWorldNeedsUpdate = true; return holder; };
     scene.add(holder);
-    made.push({ model, holder, sy, fresh: material === paint.fresh });
+    made.push({ model, holder, sy, fresh: material === paint.fresh, ...(/^support-/.test(model) && { stretch: (sy * MODEL[model.slice(8)]) / LENGTH[model.slice(8)] - 1 }) });
     return holder.move(m);
   };
   /** Deux coudes boulonnés l'un contre l'autre en `at`. `a` et `b` : les directions des pièces qu'ils tiennent. */
@@ -85,38 +90,47 @@ export function rig(kit, set) {
   const base = (at) => { piece('base-hex', frame(at, V(0, 1, 0), V(1, 0, 0))); return at.clone(); };
 
   /** La tête d'un support, sous la voie en `q` : { P, t, n }. `ground` : la place de son Fundament. */
-  const support = (q, ground, material) => {
+  const support = (q, ground, material, fit) => { // `fit` : sa forme, choisie par stand.js, et les tubes au plus juste, même en plusieurs morceaux
     const down = q.n.clone().negate(), hub = q.P.clone().addScaledVector(down, HEAD), low = base(ground);
     piece('tie-mount', frame(q.P, q.n, q.t), material);
     legs.push([low, q.P.clone().addScaledVector(down, BOLT)]);
     const sole = low.clone().add(V(0, ground.y > 5 ? 1.4 - FLOOR : 1.4, 0)); // le fond du trou
-    if (q.n.y > 0.999 && Math.hypot(hub.x - low.x, hub.z - low.z) < 1.5) { // tout droit : un Track-C dans le tube
+    if (fit ? fit === 'post' : q.n.y > 0.999 && Math.hypot(hub.x - low.x, hub.z - low.z) < 1.5) { // tout droit : un Track-C dans le tube
       piece('hub-c', frame(hub, q.n, q.t), material);
-      tube(V(hub.x, sole.y, hub.z), hub, material);
+      tube(V(hub.x, sole.y, hub.z), hub, material, fit && suite(hub.y - sole.y).s);
       return;
     }
     const top = q.P.clone().addScaledVector(down, BOLT);
     piece('hub-b', frame(hub, q.n, q.t), material);
-    if (Math.hypot(top.x - low.x, top.z - low.z) < 1.5) { // un tube debout, un coude au sommet
+    if (fit === 'stub') return hinge(top, q.n, V(0, -1, 0), material); // sans tube, comme au plus bas des kits : deux Joint-A, l'un dans l'embase, l'autre dans le Fundament
+    if (fit ? fit === 'elbow' : Math.hypot(top.x - low.x, top.z - low.z) < 1.5) { // un tube debout, un coude au sommet
       hinge(top, q.n, V(0, -1, 0), material);
-      tube(V(low.x, sole.y, low.z), top.clone().add(V(0, -JA, 0)), material);
+      tube(V(low.x, sole.y, low.z), top.clone().add(V(0, -JA, 0)), material, fit && suite(top.y - JA - sole.y).s);
       return;
     }
     const foot = low.clone().add(V(0, 5.6 + JA, 0)), u = top.clone().sub(foot).normalize(); // un tube penché, un coude à chaque bout
     hinge(foot, V(0, -1, 0), u, material);
     hinge(top, q.n, u.clone().negate(), material);
-    tube(foot.clone().addScaledVector(u, JA), top.clone().addScaledVector(u, -JA), material);
+    tube(foot.clone().addScaledVector(u, JA), top.clone().addScaledVector(u, -JA), material, fit && suite(top.distanceTo(foot) - 2 * JA).s);
+  };
+
+  /** Ce qu'il faut pour une figure : ses pièces comptées (`own`), sa longueur `L`, sa hauteur, ses lignes de plateformes et ses supports. */
+  const sheet = (own, L, H, lines, plan) => {
+    const parts = {};
+    for (const { model } of own) parts[model] = (parts[model] || 0) + 1;
+    const pins = (parts['joint-a'] || 0) + (parts['joint-b'] || 0);
+    return { L: Math.round(L), H: Math.round(H), parts, bolts: pins / 2, lines, supports: plan.sort((a, b) => a.s - b.s).map((p) => ({ ...p, s: Math.round(p.s), y: Math.round(p.y) })) };
   };
 
   /** Une contrefiche : du Fundament posé en `at` (sur un pied) à un collier serré sur le poteau `post` = [bas, boulon du haut], à `k` mm du bas. */
-  const brace = (post, at, k, material) => {
+  const brace = (post, at, k, material, fit) => {
     const a = post[1].clone().sub(post[0]).normalize(), K = post[0].clone().addScaledVector(a, k), low = base(at).add(V(0, 5.6 + JA, 0)), e = low.clone().sub(K);
     e.addScaledVector(a, -e.dot(a)).normalize();
     const pin = K.clone().addScaledVector(e, 14.7), u = pin.clone().sub(low).normalize(), h = e.clone().cross(a).normalize();
     piece('joint-b', frame(K, a, e), material);
     piece('joint-a', frame(pin.clone().addScaledVector(u, -JA), u, h), material);
     hinge(low, V(0, -1, 0), u, material, h);
-    tube(low.clone().addScaledVector(u, JA), pin.clone().addScaledVector(u, -JA), material);
+    tube(low.clone().addScaledVector(u, JA), pin.clone().addScaledVector(u, -JA), material, fit && suite(pin.distanceTo(low) - 2 * JA).s);
     return [low, pin];
   };
 
@@ -185,7 +199,7 @@ export function rig(kit, set) {
     };
     return group;
   };
-  return { piece, hinge, tube, line, foot, base, support, brace, track, train, arrow, legs, made };
+  return { piece, hinge, tube, line, foot, base, support, brace, track, train, arrow, legs, made, sheet };
 }
 
 /** Une voie dans le plan de la vue, tirée de sa courbure : `bends` [[longueur, courbure au début, courbure à la fin], …], en partant de `at` sous l'angle `turn`. */

@@ -47,13 +47,14 @@ export function figure(kit, name) {
 
   // La base, sous le tracé, puis les supports, tous les 17 cm environ, là où une tête peut s'appuyer vers le bas ou sur le côté.
   const eye = V(...want.view).normalize(), n = Math.max(2, Math.round((L - 60) / (want.every || 170))), at = (x, z) => V(x - mid.x, 0, z - mid.z);
-  const lines = want.ground ? want.ground(at, L, read) : { main: [[-15, L + 15]] }, main = want.tower && want.tower.row ? row(...want.tower.row) : chain(guide(read, lines.main)), base = ground(tools, main), ends = [main], offs = [Math.max(...main.off)];
+  const lines = want.ground ? want.ground(at, L, read) : { main: [[-15, L + 15]] }, main = want.tower && want.tower.row ? row(...want.tower.row) : chain(guide(read, lines.main)), base = ground(tools, main), ends = [main], lanes = [['main', main.types.join('')]], offs = [Math.max(...main.off)];
   if (lines.ring) { // une boucle accrochée à la ligne par une Platform-E et une Platform-D
     const slot = (x) => base.holes.reduce((p, q) => (Math.abs(q.at.x - x) < Math.abs(p.at.x - x) ? q : p)), way = (h) => Math.sign(h.side.z), from = slot(at(lines.ring.from, 0).x), to = slot(at(lines.ring.to, 0).x);
     const start = branch(tools, from, way(from), 'e'), end = branch(tools, to, way(to), 'd'), ring = chain(guide(read, [start, ...lines.ring.points, end]), end), more = ground(tools, ring);
     base.pieces.push(...more.pieces);
     base.holes.push(...more.holes);
     offs.push(ring.slack);
+    lanes.push(['ring', ring.types.join('')]);
   }
   if (lines.more) { // une seconde ligne, reliée à la première par un pont
     const second = chain(guide(read, lines.more)), more = ground(tools, second), slot = (p) => (h) => h.reduce((a, b) => (b.at.distanceTo(p) < a.at.distanceTo(p) ? b : a)), [from, to] = [slot(lines.bridge[0])(base.holes), slot(lines.bridge[1])(more.holes)], way = (h, z) => Math.sign(h.side.z) * z;
@@ -62,10 +63,14 @@ export function figure(kit, name) {
     base.pieces.push(...more.pieces, ...link.pieces);
     base.holes.push(...more.holes, ...link.holes);
     offs.push(run.length() - 196.2, run.x);
+    lanes.push(['second', second.types.join('')], ['bridge', 'bab']);
   }
   const mast = want.tower ? tower(tools, { read, L, base, options: want.tower }) : null;
   const posts = mast ? mast.legs : [], arms = mast ? mast.arms : [];
-  const spots = (want.spots ? want.spots.map((s) => (Array.isArray(s) ? s : [s, 45])) : Array.from({ length: n + 1 }, (_, i) => [30 + (i * (L - 60)) / n, 60])).filter(([s]) => !mast || s < mast.from - 90 || s > mast.to + 90), { held, skipped, bare, seats } = stand(tools, { read, thin, spots, base, legs: posts, ...(mast && { grounds: mast.grounds }), arms });
+  const spots = (want.spots ? want.spots.map((s) => (Array.isArray(s) ? s : [s, 45])) : Array.from({ length: n + 1 }, (_, i) => [30 + (i * (L - 60)) / n, 60])).filter(([s]) => !mast || s < mast.from - 90 || s > mast.to + 90), { held, skipped, bare, seats, plan } = stand(tools, { fit: true, read, thin, spots, base, legs: posts, ...(mast && { grounds: mast.grounds }), arms });
+
+  const own = tools.made.slice(); // les pièces de la figure seule, sans ses approches
+  const sheet = tools.sheet(own, L, size.y, lanes, plan.concat(mast ? mast.plan : []));
 
   // Le passage du train : la distance entre l'axe d'une jambe et le gabarit du train, 15 mm de chaque côté et 24 mm au-dessus des rails.
   const gauge = thin.flatMap((q) => { const b = q.t.clone().cross(q.n); return [-15, 15].flatMap((d) => [0, 12, 24].map((h) => q.P.clone().addScaledVector(b, d).addScaledVector(q.n, h))); });
@@ -102,7 +107,7 @@ export function figure(kit, name) {
     base.holes.push(...more.holes);
   }
   const wide = (k) => Array.from({ length: Math.floor((to - from) / k) + 1 }, (_, i) => { const s = from + i * k, q = read(s); q.s = s; return q; }), long = wide(4), COUNT = Math.round((to - from) / 9.4);
-  const added = stand(tools, { read, thin: wide(8), spots: spots2, base, legs: posts, grounds: seats2, arms });
+  const added = stand(tools, { fit: true, read, thin: wide(8), spots: spots2, base, legs: posts, grounds: seats2, arms });
   tools.track(long, { count: COUNT, at: (u) => read(from + u * (to - from)), spine: paint.fresh });
 
   // Le train : v² = 2·g·(départ − hauteur).
@@ -120,7 +125,7 @@ export function figure(kit, name) {
     const walk = march(-out[0] - MIST - 25, L + out[1] + MIST + TAIL), STEP = 10;
     return three(kit, { tools, read, from, to, ties: COUNT, run: { step: DT * STEP, still: (walk.indexOf(walk.find((x) => x >= table[Math.floor(still / DT)])) * DT), at: walk.filter((_, i) => i % STEP === 0) }, fades: [-1, 1].map((dir) => { const q = read((dir < 0 ? -out[0] : L + out[1]) + dir * MIST); return { at: q.P, out: q.t.clone().multiplyScalar(dir) }; }), eye: c.clone().addScaledVector(eye, far), aim: c, extent: Math.max(size.x, size.z) / 2 + 420 });
   };
-  return { scene, camera, pose, three: views, total, done: total, blur: 6, fps: 18, info: { out, more: added.skipped, loose: added.bare, free: Math.round(free * 10) / 10, L: Math.round(L), held, skipped, bare, mast: mast && mast.info, offs, size: size.toArray().map(Math.round) } };
+  return { scene, camera, pose, three: views, total, done: total, blur: 6, fps: 18, info: { sheet, tubes: own.filter((o) => o.stretch !== undefined).map((o) => [o.model.slice(8), Math.round(o.stretch * 1000) / 10]), out, more: added.skipped, loose: added.bare, free: Math.round(free * 10) / 10, L: Math.round(L), held, skipped, bare, mast: mast && mast.info, offs, size: size.toArray().map(Math.round) } };
 }
 
 export const FIGURE = Object.fromEntries(Object.keys(FIGURES).map((name) => [`fig-${name}`, (kit) => figure(kit, name)]));

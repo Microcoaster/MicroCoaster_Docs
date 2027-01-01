@@ -24,6 +24,7 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const content = require('../src/content');
+const figures = require('../src/figures').load();
 const catalogue = require('../src/catalogue');
 
 const ENTRY = 'start/manuals';
@@ -77,6 +78,7 @@ function checkSources() {
       const source = fs.readFileSync(file, 'utf8');
       for (const m of source.matchAll(/\]\(part:([^)\s#]+)/g)) if (!cat.byId.has(m[1])) fail(where, `part:${m[1]} ne désigne aucune fiche`);
       for (const m of source.matchAll(/\]\(manual:([^)\s]+)\)/g)) if (!plates[m[1]]) fail(where, `manual:${m[1]} n'est pas dans le manifeste des planches`);
+      for (const m of source.matchAll(/^::(figure|extra)[ \t]+(\S+)$/gm)) if (!figures[m[2]]) fail(where, `::${m[1]} ${m[2]} n'a pas de fiche dans data/figures.json`);
       for (const m of source.matchAll(/^::kitstep[ \t]+(.+)$/gm)) {
         const args = m[1].trim().split(/\s+/);
         const [kit, n] = args.length > 1 ? args : [null, args[0]];

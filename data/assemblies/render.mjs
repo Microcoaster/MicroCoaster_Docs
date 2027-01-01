@@ -75,6 +75,10 @@ try {
       const time = t === 'end' ? -1 : t.endsWith('%') ? (parseFloat(t) / 100) * info.done : Number(t);
       await save(path.join(dir, `${id}-${t.replace('%', 'p')}${view ? `-v${view.replace(/,/g, '_')}` : ''}.png`), id, time, Number(process.env.SHOT_WIDTH) || 1120, view ? view.split(',').map(Number) : null);
     }
+  } else if (args[0] === '--sheet') { // les pièces et les supports des figures, pour la directive ::figure
+    const file = path.join(root, 'data', 'figures.json'), all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+    for (const id of args.slice(1)) { const { more } = await evaluate(`window.info(${JSON.stringify(id)})`); if (!more.sheet) throw new Error(`${id} : pas de fiche`); all[id] = more.sheet; }
+    fs.writeFileSync(file, `{\n${Object.keys(all).sort().map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(all[id])}`).join(',\n')}\n}\n`);
   } else if (args[0] === '--scene') {
     for (const id of args.slice(1)) { const json = await evaluate(`window.dump(${JSON.stringify(id)})`); if (!json) throw new Error(`${id} : pas de vue 3D`); fs.writeFileSync(path.join(root, 'data', 'scenes', `${id}.json`), json); console.log(id, `${Math.round(json.length / 1024)} Ko`); }
   } else {

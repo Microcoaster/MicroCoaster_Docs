@@ -1,6 +1,6 @@
 ---
 title: A complete layout
-description: A layout to build around the lift of the Legacy Kit: loop, wide banked turn, corkscrew, hill and final turn. Dimensions, track length and on-board view.
+description: A layout to build around the lift of the Legacy Kit: loop, wide banked turn, corkscrew, hill and final turn. Dimensions, parts to add and on-board view.
 forum: circuits
 updated: 2027-01-01
 toc: 2
@@ -33,11 +33,23 @@ The lift and drop of the [Legacy Kit](part:kit-legacy-kit), then the elements yo
 
 Length and depth are those of the track. The feet stick out a few centimetres on each side.
 
+## The parts to add
+
+Everything that is not in the list comes from your Legacy Kit, lift included. Its rails and its spine are long enough.
+
+::extra classic
+
+Order the parts from the [catalogue](/parts). Another run of platforms works too, as long as there is a hole or a foot under each support.
+
+::figure classic
+
+The build order is the same as for the elements: see [Building an element](/layout/elements#building-an-element).
+
 ## Before you start
 
 - **Track.** The layout takes almost all the track of a Legacy Kit: see [How much track](/layout/design#how-much-track). Cut last.
 - **Base.** The platforms make a single loop: it starts from the lift line and comes back behind the lift unit.
-- **Supports.** The track rests on 25 heads, against 20 in the Legacy Kit, so you need extra parts.
+- **Supports.** The track rests on 25 heads, against 20 in the Legacy Kit.
 - **Brakes.** They are not drawn. Plan them on the straight, before the final turn: see [Expansions](/legacy/expansions#brake-run-expansion).
 - **Testing.** Run the train after each element, before shaping the next one.
 

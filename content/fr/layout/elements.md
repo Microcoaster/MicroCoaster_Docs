@@ -1,12 +1,12 @@
 ---
 title: Les figures
-description: Dix-sept figures de roller coaster en animation, avec leurs supports : la descente qu'il faut avant, la hauteur et la longueur de voie de chacune.
+description: Dix-sept figures de roller coaster en animation, avec pour chacune ses pièces, ses supports, et la descente qu'il faut avant.
 forum: circuits
 photo: figures
 updated: 2027-01-01
 ---
 
-Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti. Le bouton « Voir en 3D », sous chaque image, permet de tourner autour de la figure pendant que le train roule. Dans la vue 3D, le bouton au marteau monte la figure pièce par pièce, puis le train repart.
+Voici des figures à placer dans vos circuits. Chacune est dessinée avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti. Le bouton « Voir en 3D », sous chaque image, permet de tourner autour de la figure pendant que le train roule. Dans la vue 3D, le bouton au marteau monte la figure pièce par pièce, puis le train repart. Juste en dessous, « Pièces et supports » donne la liste complète et la place de chaque support.
 
 Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les kits savent faire, sauf la flèche et le top hat à 101 degrés, qui demandent un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit. Les autres tracés sont des propositions, dessinées en 3D et pas encore testées.
 
@@ -18,11 +18,15 @@ Une seule grande bosse, arrondie comme le dos d'un chameau. Le train s'allège a
 
 ::assembly fig-camelback | Le train monte, flotte au sommet et redescend
 
+::figure fig-camelback
+
 ### Bunny hops
 
 Une suite de petites bosses, chacune un peu plus basse que la précédente. Elles se placent en fin de circuit, quand il reste peu de vitesse.
 
 ::assembly fig-bunny | Trois petites bosses à la suite
+
+::figure fig-bunny
 
 ### Double down
 
@@ -30,19 +34,27 @@ Une descente coupée en deux par un court replat. Le train se soulève une deuxi
 
 ::assembly fig-double-down | Une descente, un replat, une seconde descente
 
+::figure fig-double-down
+
 ### Top hat
 
 Une montée très raide, un sommet serré, puis la même pente de l'autre côté. Il se place juste après la descente du lift, quand le train a toute sa vitesse.
 
 ::assembly fig-top-hat | Une montée à 72 degrés, le sommet, puis la même pente en descendant
 
+::figure fig-top-hat
+
 Avec la [Height Expansion](/legacy/expansions#height-expansion), la descente gagne 12 cm. Le top hat peut alors monter à 28 cm.
 
 ::assembly fig-top-hat-tall | Le grand top hat, 10 cm plus haut
 
+::figure fig-top-hat-tall
+
 Les plus grands top hats lancés montent à la verticale, et leur descente passe au-delà. Une tour de 51 m donne 65 cm à l'échelle de la Legacy Series. Un lift n'y suffit plus : il faut un launch.
 
 ::assembly fig-top-hat-launch | Une montée à 90 degrés, une descente à 101 degrés
+
+::figure fig-top-hat-launch
 
 Quatre longues jambes droites partent du sommet et s'ouvrent jusqu'au sol, de part et d'autre du train. Elles se montent dans cet ordre :
 
@@ -64,17 +76,23 @@ Un virage qui continue sur un tour complet en descendant.
 
 ::assembly fig-helix | Un tour complet, la voie passe sous elle-même
 
+::figure fig-helix
+
 ### Virages en S
 
 Un virage à droite, un virage à gauche, et la voie bascule d'un côté à l'autre entre les deux. Le changement d'inclinaison doit suivre le changement de courbe.
 
 ::assembly fig-s-curve | La voie bascule d'un côté, puis de l'autre
 
+::figure fig-s-curve
+
 ### Overbanked turn
 
 Un demi-tour en montée, incliné au-delà de la verticale. Au sommet, le train penche plus que couché, sans être tout à fait à l'envers.
 
 ::assembly fig-overbank | Le demi-tour, incliné à plus de 90 degrés au sommet
+
+::figure fig-overbank
 
 ## Boucle
 
@@ -94,11 +112,15 @@ Une vrille complète sans monter. La voie tourne autour de la [heartline](/layou
 
 ::assembly fig-heartline-roll | Une vrille complète, presque à plat
 
+::figure fig-heartline-roll
+
 ### Corkscrew
 
 La voie s'enroule comme un ressort couché. Le train passe la tête en bas en travers de sa route, puis repart dans la même direction, décalé sur le côté.
 
 ::assembly fig-corkscrew | Un tour de ressort, la tête en bas au sommet
+
+::figure fig-corkscrew
 
 ### Zero-g roll
 
@@ -106,11 +128,15 @@ Une bosse et une vrille en même temps. Le train se retourne au sommet, là où 
 
 ::assembly fig-zero-g | La vrille se fait pendant que le train passe la bosse
 
+::figure fig-zero-g
+
 ### Stall
 
 Le train se retourne en montant, franchit le sommet la tête en bas, puis revient à l'endroit en descendant. Entre les deux vrilles, il file tout droit, à l'envers.
 
 ::assembly fig-stall | Le train passe le sommet à l'envers, suspendu sous la voie
+
+::figure fig-stall
 
 La voie à l'envers ne peut pas se poser sur un poteau. Elle est suspendue sous trois portiques, et le train passe entre leurs jambes.
 
@@ -124,11 +150,15 @@ Le train monte dans un demi-looping, plonge en vrille vers le côté, puis refai
 
 ::assembly fig-cobra-roll | Deux inversions, puis le train repart en sens inverse
 
+::figure fig-cobra-roll
+
 ### Sea serpent
 
 La même entrée que le cobra roll, mais la seconde moitié tourne de l'autre côté. Le train continue dans le même sens, décalé de 27 cm.
 
 ::assembly fig-sea-serpent | Deux inversions, et le train continue dans le même sens
+
+::figure fig-sea-serpent
 
 ## Demi-tours
 
@@ -138,17 +168,23 @@ Un demi-looping, puis une demi-vrille au sommet pour revenir à l'endroit. Le tr
 
 ::assembly fig-immelmann | Le demi-looping, puis la demi-vrille
 
+::figure fig-immelmann
+
 ### Dive loop
 
 L'Immelmann pris à l'envers : le train arrive en haut, se retourne d'une demi-vrille, puis plonge dans un demi-looping.
 
 ::assembly fig-dive-loop | La demi-vrille en haut, puis le plongeon
 
+::figure fig-dive-loop
+
 ### Flèche (spike)
 
 Une voie verticale en cul-de-sac. Le train y recule, monte jusqu'à s'arrêter, redescend et repart en avant. Un lift ne lui donne pas assez d'élan : il faut un launch, et un aiguillage pour l'amener dans la flèche.
 
 ::assembly fig-spike | Le train recule dans la flèche, s'arrête en l'air et repart
+
+::figure fig-spike
 
 La voie verticale ne tient pas sur un seul poteau. Sa structure se monte dans cet ordre :
 
@@ -157,6 +193,19 @@ La voie verticale ne tient pas sur un seul poteau. Sa structure se monte dans ce
 3. Un grand cadre en A derrière la verticale, sur deux pieds écartés.
 4. Des barres en travers du cadre. Celle du milieu et celle du haut tiennent la voie.
 5. Une jambe de force, de la barre du bas jusqu'à la plateforme.
+
+## Monter une figure
+
+Ouvrez « Pièces et supports » sous la figure choisie. Les distances se mesurent le long de la voie, depuis son entrée. La hauteur va de la table au milieu des rails. Pour les tubes, A veut dire Support-A, B Support-B, et ainsi de suite.
+
+1. **La base.** Liez les plateformes dans l'ordre indiqué : voir [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes). Dans une courbe, tournez chaque plateforme un peu plus que la précédente.
+2. **Les pieds et les Fundament.** Accrochez les Feet là où un support ne tombe pas dans une plateforme. Pressez ensuite un Fundament sur chaque pied, et dans chaque plateforme qui porte un support.
+3. **Les supports.** Assemblez chacun à plat sur la table, avec ses [Joint-A](/legacy/basics#joint-a-sur-joint-a) et ses [Joint-C](/legacy/basics#joint-c), puis plantez-le. Laissez les boulons un peu lâches.
+4. **Les têtes.** Posez un Track-C sur un poteau droit, un Track-B partout ailleurs.
+5. **La voie.** Fixez la spine de tête en tête, en partant de l'entrée. Clipsez les traverses, puis pressez les rails.
+6. **Le réglage.** Inclinez les têtes, serrez les boulons, puis passez le train à la main.
+
+Un support peut se décaler d'un centimètre ou deux pour suivre la voie.
 
 ## Comparer les figures
 
@@ -182,7 +231,7 @@ La hauteur est mesurée du point le plus bas au point le plus haut de la voie. L
 | [Sea serpent](#sea-serpent) | 25 cm | 16 cm | 1,50 m | 2 | Même sens | Non |
 | [Immelmann](#immelmann) | 25 cm | 16 cm | 1,16 m | 1 | Demi-tour | Legacy Kit |
 | [Dive loop](#dive-loop) | Entrée à 16 cm de haut | 16 cm | 1,16 m | 1 | Demi-tour | Non |
-| [Flèche](#fleche-spike) | Launch | 39 cm | 0,89 m | 0 | Par où il est venu | Non |
+| [Flèche](#fleche-spike) | Launch | 39 cm | 0,91 m | 0 | Par où il est venu | Non |
 
 La descente à prévoir part du point le plus haut et arrive au bas de la figure. Elle compte 20 % d'énergie perdue en route et une marge pour passer le sommet : voir [Calculer les forces](/layout/physics#calculer-les-forces). Celle du Legacy Kit fait environ 26 cm. Une seule des figures hautes peut donc la suivre. Les autres viennent plus tard, plus basses.
 
