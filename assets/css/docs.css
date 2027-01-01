@@ -1702,7 +1702,7 @@ mark {
 [data-theme='dark'] .results-media img[data-tone='drawing'] {
   filter: grayscale(1) brightness(0.86) contrast(1.6);
 }
-[data-theme='dark'] .results-media:has(img[data-tone='cutout']) {
+[data-theme='dark'] .results-media:has(img[data-tone='cutout']:not([src*='/parts/m2.'])) {
   background: color-mix(in srgb, var(--text) 86%, var(--bg));
 }
 /* La rubrique reste à droite, quelle que soit la longueur du titre */

@@ -91,9 +91,9 @@ img[data-tone='cutout'] {
 [data-theme='dark'] .pcard-img img[data-tone] {
   filter: brightness(0.9);
 }
-/* Pièces noires détourées : en sombre, il leur faut un fond clair pour se voir */
-[data-theme='dark'] .pcard-img:has(img[data-tone='cutout']),
-[data-theme='dark'] .pthumb:has(img[data-tone='cutout']) {
+/* Pièces noires détourées : en sombre, il leur faut un fond clair pour se voir. Les vis M2, claires, gardent la case sombre */
+[data-theme='dark'] .pcard-img:has(img[data-tone='cutout']:not([src*='/parts/m2.'])),
+[data-theme='dark'] .pthumb:has(img[data-tone='cutout']:not([src*='/parts/m2.'])) {
   background: color-mix(in srgb, var(--text) 86%, var(--bg));
 }
 
@@ -109,6 +109,7 @@ img[data-tone='cutout'] {
   height: 100%;
   object-fit: cover;
 }
+.pthumb img[src*='/parts/m2.'],
 .pthumb img[data-tone='cutout'] {
   padding: 10%;
   object-fit: contain;
