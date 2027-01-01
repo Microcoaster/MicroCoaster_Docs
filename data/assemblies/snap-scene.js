@@ -1,5 +1,5 @@
 /* Les deux pièces qui cassent le plus souvent, et le geste qui les ménage (directive ::assembly, page help/troubleshooting) :
-     snap-clip    on force d'un coup sur le rail, contre le bout d'un clip de spine : le bras plie et casse. Au support suivant, on appuie
+     snap-clip    on force d'un coup sur le rail, contre le bout d'un clip de spine : le bras plie et casse. Avec un clip neuf, on appuie
                   peu à peu, et le rail s'enfonce
      snap-link    un maillon présenté de travers force la pince du précédent, qui casse. Le maillon cassé sort, un neuf le remplace, bien droit,
                   et la chaîne continue
@@ -48,38 +48,38 @@ function snapClip(kit) {
   // Le clip prend la place d'une traverse : celles qui tomberaient dessus s'effacent.
   const M = new THREE.Matrix4();
   for (const m of track.ties) { for (let i = 0; i < N; i++) { m.getMatrixAt(i, M); const x = M.elements[12]; if (heads.some((h) => Math.abs(h.x - x) < 4.6)) m.setMatrixAt(i, M.clone().scale(V(1e-4, 1e-4, 1e-4))); } m.instanceMatrix.needsUpdate = true; }
-  const [A, B] = [heads[3], heads[4]], CUT = 4.9, home = A.clip.matrix.clone();
-  const [stub, arm] = halves().map((list) => { const o = new THREE.Group(); for (const g of list) { const m = new THREE.Mesh(g, paint.fresh); m.castShadow = m.receiveShadow = true; o.add(m); } o.matrixAutoUpdate = false; o.matrix.copy(home); set.scene.add(o); return o; });
+  const A = heads[3], CUT = 4.9, home = A.clip.matrix.clone(), END = A.x + 37;
   A.clip.visible = false;
-  B.clip.traverse((n) => { if (n.isMesh) n.material = paint.fresh; });
-  // Le rail du devant, avec sa fente : il est en place à gauche de `F`, et s'écarte ensuite sur `W` millimètres.
-  track.lines[2].visible = false;
+  // Deux clips au même endroit : celui qui casse, puis le neuf qui le remplace.
+  const clipOf = (ink) => halves().map((list) => { const o = new THREE.Group(); for (const g of list) { const m = new THREE.Mesh(g, ink); m.castShadow = m.receiveShadow = true; o.add(m); } o.matrixAutoUpdate = false; o.matrix.copy(home); set.scene.add(o); return o; });
+  const old = paint.fresh.clone(), neuf = paint.fresh.clone(), [stub, arm] = clipOf(old), spare = clipOf(neuf);
+  const show = (ink, parts, u) => { ink.transparent = u < 1; ink.opacity = u; for (const o of parts) o.visible = u > 0.001; };
+  // Les deux rails s'arrêtent ici, comme dans rail-press : leur bout montre qu'ils sont creux. Celui du devant est en place à gauche de `F`, et s'écarte ensuite sur `W` millimètres.
+  track.lines[1].visible = track.lines[2].visible = false;
   const white = paint.rail.clone();
   white.side = THREE.DoubleSide;
-  const rail = slotted(white, FROM, FROM + L, 900), W = 84, D = 8, SEAT = Math.PI + TILT;
-  // Le creux du rail est plus sombre : on voit de quel côté regarde la fente.
-  const verts = rail.geometry.attributes.position.count, ring = verts / 901, shade = new Float32Array(verts * 3);
-  for (let i = 0; i < verts; i++) shade.fill(i % ring < ring / 2 ? 1 : 0.16, i * 3, i * 3 + 3);
-  rail.geometry.setAttribute('color', new THREE.BufferAttribute(shade, 3));
-  white.vertexColors = true;
-  set.scene.add(rail);
+  const far = slotted(white, FROM, END, 440), rail = slotted(white, FROM, END, 440), W = 84, D = 8, SEAT = Math.PI + TILT;
+  far.trace(() => ({ y: Y, z: -GAUGE / 2, roll: -TILT, open: SLOT }));
+  set.scene.add(far, rail);
   const front = (x, gap) => { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (D * smooth(m) < gap) lo = m; else hi = m; } return x - W * lo; }; // où le rail se pose pour être à `gap` du bras en x
-  const T = { touch: 1.3, press: 1.5, snap: 2.5, away: 3.1, pan: 4.4, there: 6.0, push: 6.3, in: 9.0, along: 10.6, out: 11.8 }, HINGE = V(0, -2.7, CUT), G = 110;
+  const T = { touch: 1.3, press: 1.5, snap: 2.5, away: 3.1, swap: 4.2, fresh: 5.0, push: 5.4, in: 8.2, along: 9.6, out: 10.8 }, HINGE = V(0, -2.7, CUT), G = 110;
   const turn = (a, drop, spin) => new THREE.Matrix4().makeTranslation(drop.x, drop.y, drop.z).multiply(new THREE.Matrix4().makeTranslation(HINGE.x, HINGE.y, HINGE.z)).multiply(new THREE.Matrix4().makeRotationX(a)).multiply(new THREE.Matrix4().makeRotationZ(spin)).multiply(new THREE.Matrix4().makeTranslation(-HINGE.x, -HINGE.y, -HINGE.z));
   const pose = (time) => {
     const t = time >= T.out ? T.snap + 0.5 : time;
-    // La fente est en face du bras. On force d'un coup : le bras plie et casse avant que le rail s'ouvre. Au support suivant, on appuie peu à peu : la fente s'ouvre, et le rail entre.
-    const push = clamp((t - T.press) / (T.snap - T.press)) ** 1.3, back = ramp(t, T.snap + 0.1, T.away + 0.5), to = ramp(t, T.pan, T.there), into = ramp(t, T.push, T.in), on = ramp(t, T.in, T.along);
-    const gapA = 6.5 - 4.5 * ramp(t, 0.2, T.touch) - 1.2 * push - 0.5 * ramp(t, T.snap, T.snap + 0.1) * (1 - back) + 4.7 * back;
-    const F = THREE.MathUtils.lerp(THREE.MathUtils.lerp(front(A.x, gapA), front(B.x, 5), to), front(B.x, 0) + 6, into) + 560 * on;
+    // La fente est en face du bras. On force d'un coup : le bras plie et casse avant que le rail s'ouvre. Avec un clip neuf, on appuie peu à peu : la fente s'ouvre, et le rail entre.
+    const push = clamp((t - T.press) / (T.snap - T.press)) ** 1.3, back = ramp(t, T.snap + 0.1, T.away + 0.5), into = ramp(t, T.push, T.in), on = ramp(t, T.in, T.along), swap = ramp(t, T.swap, T.fresh);
+    const gap = 6 - 4 * ramp(t, 0.2, T.touch) - 1.2 * push - 0.5 * ramp(t, T.snap, T.snap + 0.1) * (1 - back) + 5.2 * back;
+    const F = THREE.MathUtils.lerp(front(A.x, gap), A.x + 6, into) + 60 * on;
     rail.trace((x) => {
-      const d = D * smooth((x - F) / W), spread = (t > T.pan ? 20 : 4) * Math.exp(-(((d - 1.15) / 0.5) ** 2));
+      const d = D * smooth((x - F) / W), spread = (t > T.swap ? 20 : 4) * Math.exp(-(((d - 1.15) / 0.5) ** 2));
       return { y: Y + Math.sin(TILT) * d, z: GAUGE / 2 + Math.cos(TILT) * d, roll: SEAT, open: SLOT + spread };
     });
     const bend = -0.36 * push, fall = Math.max(0, t - T.snap), ground = Y - 6 - FLOOR, drop = Math.min(ground, 0.5 * G * fall * fall), slide = Math.min(1, drop / ground);
     arm.matrix.copy(home.clone().multiply(turn(t < T.snap ? bend : -0.36 + 1.6 * slide, V(2 * slide, -drop, 11 * slide), 0.5 * slide)));
-    const wide = ramp(t, T.in + 0.2, T.along), at = V(A.x + 3, Y - 2, 5).lerp(V(B.x + 3, Y - 2, 5), to).add(V(92 * wide, -12 * wide, 0));
-    look(at.clone().addScaledVector(V(1, 0.72, 0.36).lerp(V(1.15, 0.62, 1), wide).normalize(), 135 + 280 * wide), at);
+    show(old, [stub, arm], 1 - swap);
+    show(neuf, spare, swap);
+    const wide = ramp(t, T.in + 0.2, T.along), at = V(A.x + 14, Y - 5, 3).add(V(2 * wide, -12 * wide, 0));
+    look(at.clone().addScaledVector(V(0.84, 0.74, 0.3).normalize(), 150 + 150 * wide), at);
   };
   return { scene: set.scene, camera, pose, total: T.out, done: T.out, blur: 6, fps: 20 };
 }

@@ -80,9 +80,18 @@ The spare parts shops are not open all the time, and some parts go out of stock.
 
 ## Contact
 
+**Write to [office@microcoaster.com](mailto:office@microcoaster.com) first.** It is the main address, for every request.
+
+| Your request | Who to write to |
+| --- | --- |
+| Any request: order, delivery, invoice, missing part | **Office**: [office@microcoaster.com](mailto:office@microcoaster.com) |
+| To reach Tom directly | **Tom**: [tom@microcoaster.com](mailto:tom@microcoaster.com) |
+| A technical question: electronics, development, website | **Tristan**: [tristan@microcoaster.com](mailto:tristan@microcoaster.com) |
+
+For a broken part, open [a support ticket](#a-part-is-broken) instead.
+
 | | |
 | --- | --- |
-| Email | office@microcoaster.com |
 | Contact form | [Contact page](https://microcoaster.com/pages/contact) |
 | Address | SCHIRNHOFER GES.M.B.H., Kaindorf 298, 8224 Kaindorf, Austria |
 

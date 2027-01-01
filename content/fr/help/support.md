@@ -80,9 +80,18 @@ Les boutiques de pièces détachées ne sont pas ouvertes en permanence, et cert
 
 ## Contact
 
+**Écrivez d'abord à [office@microcoaster.com](mailto:office@microcoaster.com).** C'est l'adresse principale, pour toutes les demandes.
+
+| Votre demande | À qui écrire |
+| --- | --- |
+| Toutes les demandes : commande, livraison, facture, pièce manquante | **Office** : [office@microcoaster.com](mailto:office@microcoaster.com) |
+| Joindre Tom directement | **Tom** : [tom@microcoaster.com](mailto:tom@microcoaster.com) |
+| Une question technique : électronique, développement, site web | **Tristan** : [tristan@microcoaster.com](mailto:tristan@microcoaster.com) |
+
+Pour une pièce cassée, passez plutôt par [un ticket de support](#une-piece-est-cassee).
+
 | | |
 | --- | --- |
-| E-mail | office@microcoaster.com |
 | Formulaire de contact | [Page de contact](https://microcoaster.com/pages/contact) |
 | Adresse | SCHIRNHOFER GES.M.B.H., Kaindorf 298, 8224 Kaindorf, Autriche |
 

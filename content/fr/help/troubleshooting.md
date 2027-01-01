@@ -73,7 +73,7 @@ Deux pièces sont fines et cassent surtout au moment de les clipser. Si cela vou
 
 C'est la pièce à deux bras, en haut de chaque support. Ses bras tiennent les rails. Ils cassent souvent quand on clipse le rail : on appuie dessus en forçant, le bras plie, puis casse. Sur un clip de spine, appuyez peu à peu, sans à-coup. Si le rail résiste, ne forcez pas plus : [assouplissez-le](/legacy/track#les-rails).
 
-::assembly snap-clip | On force sur le rail, le bras plie et casse. Au support suivant, on appuie peu à peu, et le rail s'enfonce
+::assembly snap-clip | On force sur le rail, le bras plie et casse. Avec un clip neuf, on appuie peu à peu, et le rail s'enfonce
 
 ### Un maillon de chaîne
 
