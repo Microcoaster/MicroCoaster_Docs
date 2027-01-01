@@ -97,7 +97,7 @@ The name of the page is written next to each subject.
 - [Lift](/drive/lift-hill#how-it-works)
 - [Lift catwalk](/legacy/manual#14-lift-hill-catwalk-installation) Legacy Kit manual
 - [Lift segment](/drive/lift-hill#parts) Lift V1
-- [Lift unit](/legacy/basics#the-lift-unit) System fundamentals
+- [Lift unit](/drive/lift-hill#the-electric-version) Lift V1
 - [Lift, adding a segment](/drive/lift-hill#adding-a-segment) Lift V1
 - [Lift, speed control](/drive/lift-hill#the-speed-control) Lift V1
 - [Lift-Segment-E](part:legacy-lift-top) Lift-Segment-E
@@ -161,7 +161,7 @@ The name of the page is written next to each subject.
 - [Train, weight distribution](/layout/physics#train-design-and-weight-distribution) Coaster physics
 - [Trestle](/legacy/basics#joint-a-to-joint-a) System fundamentals
 - [Troubleshooting](/help/troubleshooting)
-- [USB-C socket of the lift unit](/legacy/basics#the-lift-unit) System fundamentals
+- [USB-C socket of the lift unit](/drive/lift-hill#the-cell) Lift V1
 - [V-Track](/legacy/kits#the-system) Legacy Series kits
 - [Wheel assembly](/legacy/train#step-1-the-four-wheel-assemblies) The Legacy train
 - [Wheels](/legacy/train#the-wheels) The Legacy train

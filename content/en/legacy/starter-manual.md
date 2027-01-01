@@ -27,7 +27,7 @@ Count your parts against the [index](/legacy/starter-manual#9-components-index) 
 
 Bolting two joints, fitting a support, hooking two platforms: these moves are the same in every kit. They are shown in [System fundamentals](/legacy/basics).
 
-Have an 18650 cell ready for [the lift unit](/legacy/basics#the-lift-unit): it is not included. The letters in the views, from A to D, are the [support lengths](/legacy/basics#the-five-support-lengths).
+Have an 18650 cell ready for [the lift unit](/drive/lift-hill#the-electric-version): it is not included. The letters in the views, from A to D, are the [support lengths](/legacy/basics#the-five-support-lengths).
 
 ## 2. Lift assembly
 

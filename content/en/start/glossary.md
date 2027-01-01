@@ -66,7 +66,7 @@ The lift is the climb of the layout. The build of a kit starts from its unit.
 | **Hand crank** (manivelle) | The handle that turns the lift of the Starter Kit Lite by hand. | [The hand-cranked version](/drive/lift-hill#the-hand-cranked-version) |
 | **Lift** | The climb of the layout. A chain catches the train there and carries it to the top. | [How it works](/drive/lift-hill#how-it-works) |
 | **Lift segment** (segment du lift) | A section of the lift. Lift-Segment-A is the curve at the foot, Lift-Segment-B the straight section and Lift-Segment-C the curve at the crest. The shop sells each with its links. | [Parts](/drive/lift-hill#parts) |
-| **Lift unit** (bloc du lift) | The motorised housing that drives the lift chain. It carries the cell, the speed control and the switch. The one in the Starter Kit Lite has no motor: it is turned with a crank. | [The lift unit](/legacy/basics#the-lift-unit) |
+| **Lift unit** (bloc du lift) | The motorised housing that drives the lift chain. It carries the cell, the speed control and the switch. The one in the Starter Kit Lite has no motor: it is turned with a crank. | [The lift unit](/drive/lift-hill#the-electric-version) |
 | **Lift-Segment-E** | The end piece that closes the top of the lift. The chain turns back inside it. | [Lift-Segment-E](part:legacy-lift-top) |
 | **Link with hook** (maillon à crochet) | The link that carries a hook. The hook catches the chain dog under the train. The chain has one every five links. | [The order of the links](/legacy/chain#the-order-of-the-links) |
 | **Speed control** (bouton de vitesse) | The rotary knob of the lift unit. It is marked "Speed-Controll", and the chain plates call it the potentiometer. | [The speed control](/drive/lift-hill#the-speed-control) |
@@ -143,8 +143,8 @@ The plates and the shop do not always use the word kept on this site. This table
 | "Required Components" | the parts to take | [Reading a manual page](/start/manuals#reading-a-manual-page) |
 | "potentiometer", on the chain plates | speed control, the "Speed-Controll" knob of the lift unit | [The speed control](/drive/lift-hill#the-speed-control) |
 | "engine", on the chain plates | the motor of the lift unit | [Fitting the chain](/legacy/chain#fitting-the-chain) |
-| "LiPo-18650" | 18650 cell | [The lift unit](/legacy/basics#the-lift-unit) |
-| "Lift-Unit-2" | lift unit | [The lift unit](/legacy/basics#the-lift-unit) |
+| "LiPo-18650" | 18650 cell | [The lift unit](/drive/lift-hill#the-cell) |
+| "Lift-Unit-2" | lift unit | [The lift unit](/drive/lift-hill#the-electric-version) |
 | T-B and T-C, in the Starter Kit PDF | Track-B and Track-C | [3. Corkscrew construction](/legacy/starter-manual#3-corkscrew-construction) |
 | "Chain-Link Flat" and "Chain-Link with Hook", on the shop | flat link and link with hook | [What the chain is made of](/legacy/chain#what-the-chain-is-made-of) |
 | Zero-Coach | front chassis | [What it is](/legacy/train#what-it-is) |

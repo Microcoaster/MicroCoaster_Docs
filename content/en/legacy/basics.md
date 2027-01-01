@@ -1,18 +1,17 @@
 ---
 title: System fundamentals
 nav: Fundamentals
-description: The basic assemblies of the Legacy Series, the lift unit, the five support lengths and the platform connection.
+description: The basic assemblies of the Legacy Series, the five support lengths and the platform connection.
 forum: legacy
+photo: cat:kit-starter-kit-photo-3
 updated: 2027-01-01
 ---
 
-::assembly kit-layers | The Legacy Kit in layers: the base, the supports, the lift, the heads, the spine, the ties and the rails
-
-These assemblies apply to every kit, except for the lift unit: the one in the Starter Kit Lite is turned by hand. The manuals are reached from [The manuals and the guide](/start/manuals), and the words are defined in the [Glossary](/start/glossary).
+These assemblies apply to every kit. The lift has [its own page](/drive/lift-hill). The manuals are reached from [The manuals and the guide](/start/manuals), and the words are defined in the [Glossary](/start/glossary).
 
 ## The six assemblies
 
-Each animation shows one connection, part by part.
+Each animation shows one connection, part by part, in its place in the Legacy Kit.
 
 ### Joint-A to Joint-A
 
@@ -69,28 +68,6 @@ At the base of the tall trestle of the Legacy Kit, four feet are engaged in the 
 A Fundament also goes straight onto a platform.
 
 ::assembly fundament | A Fundament set on the hole of a platform, then a support pushed into it
-
-## The lift unit
-
-The lift unit is the motorised housing that drives the lift chain. The drawing below shows it twice.
-
-![The lift unit, cell cover removed, with the 18650 cell and the polarity marks; the speed control, the on/off switch and the USB-C port](manual:legacy/07)
-
-The left drawing shows the cell engaged in its bay, the cover lying beside it. A + mark and a − mark show the two ends of the bay. The 18650 cell is not supplied. Choose a capacity of 2000 mAh or more.
-
-The right drawing names three controls on the housing:
-
-- "Speed-Controll", a rotary knob: the speed control;
-- "On/Off", a lever: the on/off switch;
-- "USB-C", a port on the side of the housing.
-
-The USB-C port is meant to power the motor only. It does not charge the cell, and in practice it does not really work: use an 18650 cell charged separately, in a charger. The choice of the cell is covered in [The lift's cell](/drive/lift-hill#the-cell).
-
-The lift unit is the starting point of the build in every kit. The first platform hooks to the ring of its housing. The lower lift segment is then screwed to it with M2x4 fasteners.
-
-::assembly lift | Two lift segments: the second engages the end of the first, then two M2x4 screws on each side
-
-The speed control is used when [fitting the chain](/legacy/chain#fitting-the-chain). Its effect on the speed of the lift is described in [The speed control](/drive/lift-hill#the-speed-control).
 
 ## The five support lengths
 

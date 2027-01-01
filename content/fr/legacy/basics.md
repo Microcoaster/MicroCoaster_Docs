@@ -1,18 +1,17 @@
 ---
 title: Les bases du système
 nav: Les bases
-description: Les assemblages de base de la Legacy Series, le bloc du lift, les cinq longueurs de supports et la liaison des plateformes.
+description: Les assemblages de base de la Legacy Series, les cinq longueurs de supports et la liaison des plateformes.
 forum: legacy
+photo: cat:kit-starter-kit-photo-3
 updated: 2027-01-01
 ---
 
-::assembly kit-layers | Le Legacy Kit en couches : la base, les supports, le lift, les têtes, la spine, les traverses et les rails
-
-Ces assemblages valent pour tous les kits, sauf le bloc du lift : celui du Starter Kit Lite se tourne à la main. Les manuels se lisent depuis [Les manuels et le guide](/start/manuals), et les mots sont définis dans le [Glossaire](/start/glossary).
+Ces assemblages valent pour tous les kits. Le lift a [sa propre page](/drive/lift-hill). Les manuels se lisent depuis [Les manuels et le guide](/start/manuals), et les mots sont définis dans le [Glossaire](/start/glossary).
 
 ## Les six assemblages
 
-Chaque animation montre une liaison, pièce par pièce.
+Chaque animation montre une liaison, pièce par pièce, à sa place dans le Legacy Kit.
 
 ### Joint-A sur Joint-A
 
@@ -69,28 +68,6 @@ Le [Feet-A](part:legacy-feet-a) est un bras avec un bout carré et un bout rond.
 Un Fundament se pose aussi directement sur une plateforme.
 
 ::assembly fundament | Un Fundament posé sur le trou d'une plateforme, puis un support planté dedans
-
-## Le bloc du lift
-
-Le bloc du lift est le boîtier motorisé qui entraîne la chaîne du lift. Le dessin ci-dessous le montre deux fois.
-
-![Le bloc du lift, capot de l'accu retiré, avec l'accu 18650 et les repères de polarité ; le bouton de vitesse, l'interrupteur marche/arrêt et la prise USB-C](manual:legacy/07)
-
-Le dessin de gauche montre l'accu engagé dans son logement, le capot posé à côté. Un repère + et un repère − marquent les deux bouts du logement. L'accu 18650 n'est pas fourni. Choisissez une capacité de 2000 mAh ou plus.
-
-Le dessin de droite nomme trois organes sur le boîtier :
-
-- « Speed-Controll », un bouton rotatif : le bouton de vitesse ;
-- « On/Off », un levier : l'interrupteur marche/arrêt ;
-- « USB-C », une prise sur le flanc du boîtier.
-
-La prise USB-C est prévue pour alimenter le moteur seulement. Elle ne charge pas l'accu, et en pratique elle ne fonctionne pas vraiment : utilisez un accu 18650 chargé à part, dans un chargeur. Le choix de l'accu est traité dans [L'accu du lift](/drive/lift-hill#l-accu).
-
-Le bloc du lift est le point de départ du montage de tous les kits. La première plateforme s'accroche à l'anneau de son boîtier. Le segment bas du lift s'y visse ensuite avec des vis M2x4.
-
-::assembly lift | Deux segments du lift : le second s'engage au bout du premier, puis deux vis M2x4 de chaque côté
-
-Le bouton de vitesse sert à la [pose de la chaîne](/legacy/chain#poser-la-chaine). Son effet sur la vitesse du lift est décrit dans [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse).
 
 ## Les cinq longueurs de supports
 

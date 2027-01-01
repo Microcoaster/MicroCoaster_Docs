@@ -1,7 +1,8 @@
 /* Les assemblages de base, à leur vraie place dans le Legacy Kit (directive ::assembly).
    Les gestes sont ceux de data/assemblies.json (pièces, sens d'emboîtement, vissage) ; chaque pièce prend ici la place d'une
-   pièce du kit (data/scenes/legacy.json). Ce qui se monte avant est déjà là, en gris. Une fois l'assemblage fait, la caméra
-   recule et le reste du circuit se monte autour de lui. Cotes en millimètres. */
+   pièce du kit (data/scenes/legacy.json). Ce qui se monte avant est déjà là, en gris. Rien n'attend en l'air : une pièce
+   n'apparaît qu'à son tour, apportée du bord du cadre et posée aussitôt. Une fois l'assemblage fait, la caméra recule et le
+   reste du circuit apparaît autour de lui, déjà en place. Cotes en millimètres. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
@@ -13,7 +14,7 @@ const clamp = (u) => Math.min(1, Math.max(0, u));
 const smooth = (u) => { const x = clamp(u); return x * x * x * (x * (x * 6 - 15) + 10); };
 // Les passerelles, vendues à part, et leurs vis (planches 34 et suivantes) n'y sont pas, ni la chaîne.
 const Y = V(0, 1, 0), SKIP = /^(chain|catwalk|railing|screw-m2x5)/;
-const FALL = 0.45, HIGH = 46, SPREAD = 2.5, HOLD = 2.0;
+const SPREAD = 2.5, HOLD = 2.0, CARRY = 0.9; // CARRY : le temps d'apporter une pièce, en plus de celui du geste
 
 /* `put` : la pièce du kit que remplace chaque pièce de l'assemblage ; `ride` : la visserie, posée par rapport à une pièce ;
    `carry` : ce qui arrive avec une pièce mobile ; `from` : première planche qui n'est pas encore montée (`there` : les exceptions) ;
@@ -61,7 +62,7 @@ export function place(kit, def, spec, shapeOf) {
   // Les pièces du geste, à leur place du kit.
   const used = new Set(), moves = new Map(), actors = [];
   let clock = def.timing.lead;
-  def.moves.forEach((m, i) => { const t0 = m.with ? def.moves[i - 1].t0 : clock; m.t0 = t0; clock = m.t1 = t0 + m.time; m.parts.forEach((p) => moves.set(p, m)); });
+  def.moves.forEach((m, i) => { const t0 = m.with ? def.moves[i - 1].t0 : clock; m.t0 = t0; clock = m.t1 = t0 + m.time + (m.time < 1 ? CARRY / 2 : CARRY); m.parts.forEach((p) => moves.set(p, m)); });
   const DONE = clock, LAND = DONE + 0.5, WIDE = LAND + SPREAD, total = WIDE + HOLD;
   const shift = {}; // de l'assemblage vers le kit, pièce par pièce
   def.parts.forEach((p, i) => {
@@ -93,7 +94,8 @@ export function place(kit, def, spec, shapeOf) {
   });
 
   // Le reste du kit : là, ou à venir.
-  const there = new Set((spec.there || []).map(pick)), rest = all.filter((i) => !used.has(i)), later = rest.filter((i) => !there.has(i) && i.plate >= spec.from).sort((a, b) => a.plate - b.plate);
+  const there = new Set((spec.there || []).map(pick)), rest = all.filter((i) => !used.has(i)), later = rest.filter((i) => !there.has(i) && i.plate >= spec.from), veils = new Map(), late = new Set(later);
+  const veil = (m) => { if (!veils.has(m)) { const c = m.clone(); c.transparent = true; veils.set(m, c); } return veils.get(m); }; // ce qui apparaît à la fin
   for (const it of rest) {
     const o = it.o = set(solid(it.line, /^screw/.test(it.line.model) ? paint.metal : paint.built), pose7(it.a));
     if (it.line.model === 'lift-unit') {
@@ -102,39 +104,44 @@ export function place(kit, def, spec, shapeOf) {
       const std = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
       o.add(unitDetail(THREE, { ink: paint.built, smooth: paint.built, steel: paint.metal, brass: std(0xb08d4a, 0.4, 0.4), dark: std(0x1b1c20, 0.7), seam: std(0x6d717a, 0.6), logo: kit.logo }).group);
     }
-    it.y = o.position.y;
+    if (late.has(it)) o.traverse((n) => { if (n.isMesh) n.material = veil(n.material); });
   }
-  later.forEach((it, i) => { it.t = LAND + ((SPREAD - FALL) * i) / later.length; });
   const T = data.track, thin = (path) => path.filter((q, i) => i % 2 === 0 || i === path.length - 1), tubes = [];
-  const grow = (points, radius, closed, material, from, time) => {
-    const segments = points.length * 2, mesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, closed, 'centripetal'), segments, radius, 10, closed), material);
+  const grow = (points, radius, closed, material, here) => {
+    const segments = points.length * 2, mesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, closed, 'centripetal'), segments, radius, 10, closed), here ? material : veil(material));
     mesh.castShadow = mesh.receiveShadow = true;
     scene.add(mesh);
-    tubes.push({ mesh, segments, from, time });
+    if (!here) tubes.push(mesh);
   };
   const ring = thin(T.lift.slice(0, -1)).concat(thin(T.path.slice(0, -1))), spine = paint.built.clone();
-  for (const [a, b] of T.spine) grow(offset(THREE, thin(T.path.slice(a, b + 1)), 0, T.spineOffset, false), T.spineRadius, false, spine, spec.spine ? -1 : LAND + 0.6, spec.spine ? 0.1 : 1);
-  for (const side of [-1, 1]) grow(offset(THREE, ring, (side * T.gauge) / 2, 0, true), T.railRadius, true, paint.rail, LAND + 1.3, SPREAD - 1.3);
+  for (const [a, b] of T.spine) grow(offset(THREE, thin(T.path.slice(a, b + 1)), 0, T.spineOffset, false), T.spineRadius, false, spine, spec.spine);
+  for (const side of [-1, 1]) grow(offset(THREE, ring, (side * T.gauge) / 2, 0, true), T.railRadius, true, paint.rail, false);
 
   const dir = ([az, el]) => { const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180; return V(Math.cos(e) * Math.sin(a), Math.sin(e), Math.cos(e) * Math.cos(a)); };
   const near = { d: dir(spec.near), far: spec.near[2], at: V(...spec.near[3]) }, wide = { d: dir(spec.wide), far: 1980, at: V(315, 95, -165) }, q = new THREE.Quaternion();
+  // D'où vient chaque pièce : le bord du cadre, du côté où elle s'emboîte.
+  const right = V().crossVectors(Y, near.d).normalize();
+  for (const c of actors) if (c.move) { const axis = c.from.clone().normalize(), s = axis.dot(right); c.off = right.clone().multiplyScalar((s < -0.2 ? -1 : 1) * 0.58 * near.far).addScaledVector(axis, 0.22 * near.far); }
   const pose = (t) => {
     for (const c of actors) {
       const m = c.move;
       let ink = m ? Math.max(smooth((t - DONE) / 0.3), Math.min(smooth((t - m.t0 + 0.25) / 0.25), 1 - smooth((t - m.t1 - 0.1) / 0.25))) : smooth((t - DONE) / 0.3);
       if (m) {
-        const u = (t - m.t0) / (m.t1 - m.t0), D = c.from.length(), d = m.screw ? (u < 0.5 ? D - (D - m.screw) * smooth(u / 0.5) : m.screw * (1 - smooth((u - 0.5) / 0.5))) : D * (1 - smooth(u));
-        c.o.position.copy(c.home).addScaledVector(c.from, d / D);
+        const carry = m.time < 1 ? CARRY / 2 : CARRY, u = (t - m.t0 - carry * 0.8) / (m.time + carry * 0.2), far = 1 - smooth((t - m.t0) / (carry + m.time * 0.35)), D = c.from.length(), d = m.screw ? (u < 0.5 ? D - (D - m.screw) * smooth(u / 0.5) : m.screw * (1 - smooth((u - 0.5) / 0.5))) : D * (1 - smooth(u));
+        c.o.visible = t > m.t0;
+        c.o.position.copy(c.home).addScaledVector(c.from, d / D).addScaledVector(c.off, far);
         c.o.quaternion.copy(c.rest);
         if (m.screw && d < m.screw) c.o.quaternion.multiply(q.setFromAxisAngle(Y, (-(m.screw - d) / m.pitch) * Math.PI * 2));
-        for (const g of c.train) g.o.position.copy(g.home).addScaledVector(c.from, d / D);
+        for (const g of c.train) { g.o.visible = c.o.visible; g.o.position.copy(g.home).addScaledVector(c.from, d / D).addScaledVector(c.off, far); }
       }
       if (c.tone === 'plastic' || c.tone === 'spine') c.material.color.copy(grey).lerp(black, ink);
       if (c.lining) c.lining.color.copy(c.material.color);
       c.plain.color.copy(c.material.color);
     }
-    for (const it of later) { const u = (t - it.t) / FALL; it.o.visible = u > 0; it.o.position.y = it.y + HIGH * (1 - smooth(u)); }
-    for (const { mesh, segments, from, time } of tubes) { const u = clamp((t - from) / time); mesh.visible = u > 0; mesh.geometry.setDrawRange(0, Math.floor(segments * u) * 60); }
+    const seen = smooth((t - LAND - 0.5) / 1.6);
+    for (const m of veils.values()) m.opacity = seen;
+    for (const it of later) { it.o.visible = seen > 0.004; it.o.traverse((n) => { if (n.isMesh) n.castShadow = seen > 0.5; }); }
+    for (const m of tubes) { m.visible = seen > 0.004; m.castShadow = seen > 0.5; }
     const k = smooth((t - DONE - 0.15) / (WIDE - DONE - 0.15)), far = near.far * (wide.far / near.far) ** k, w = (far - near.far) / (wide.far - near.far); // un recul régulier à l'œil
     const at = near.at.clone().lerp(wide.at, w), r = 130 + 570 * w;
     Object.assign(sun, { left: -r, right: r, top: r, bottom: -r });

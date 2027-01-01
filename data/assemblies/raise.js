@@ -1,14 +1,15 @@
 /* Ce que partagent les montages animés d'une figure entière (looping-scene.js, tower-scene.js) : les pièces descendent en place
-   groupe par groupe, noires puis grises, la spine se déroule, les traverses se clipsent, les rails glissent, et le train passe. */
+   groupe par groupe, noires puis grises, la spine se déroule, les traverses se clipsent, les rails glissent. Pas de train : sur un tronçon
+   isolé, il surgirait et disparaîtrait au bout des rails. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
-import { V, GAUGE, RAIL, SPINE, DROP, clamp, smooth, reader, open, frame } from './rig.js';
+import { V, GAUGE, RAIL, SPINE, DROP, clamp, smooth, reader, frame } from './rig.js';
 
-const FALL = 0.55, HIGH = 40, G = 9810, SLOW = 0.17;
+const FALL = 0.55, HIGH = 40;
 
 /** `list` : la voie [{ P, n }] dans le sens du train ; `groups` : les pièces, dans l'ordre ; `mounts` : les points des têtes, sans
-    traverse ; `view` : { aim, dir, far } ; `start` : la hauteur d'où vient le train ; `slow` : les premiers groupes, posés plus posément. */
-export function raise(kit, set, tools, { list, groups, mounts, view, start, slow = 3, pace = 0.075, info = {} }) {
+    traverse ; `view` : { aim, dir, far } ; `slow` : les premiers groupes, posés plus posément. */
+export function raise(kit, set, tools, { list, groups, mounts, view, slow = 3, pace = 0.075, info = {} }) {
   const { scene, camera, look, paint } = set, grow = (l) => l.forEach((q, i) => { q.t = l[Math.min(l.length - 1, i + 1)].P.clone().sub(l[Math.max(0, i - 1)].P).normalize(); q.n.addScaledVector(q.t, -q.n.dot(q.t)).normalize(); });
   let s = 0;
   list.forEach((q, i) => { if (i) s += q.P.distanceTo(list[i - 1].P); q.s = s; });
@@ -45,9 +46,7 @@ export function raise(kit, set, tools, { list, groups, mounts, view, start, slow
   slot.forEach((x) => { const q = read(x); tieAt.push({ q, m: frame(q.P, q.n, q.t), from: clock }); clock += 0.02; });
   clock += 0.45;
   for (const d of [-1, 1]) { lines.push({ ...tube(RAIL, kit.INK.rail, (d * GAUGE) / 2, 0), from: clock, time: 1.3 }); clock += 1.35; }
-  const DONE = clock + 0.2, line = open(kit, list), train = tools.train(), table = [], DT = 0.004;
-  for (let x = -20; x < L + 150;) { table.push(x); x += Math.sqrt(2 * G * (start - read(clamp(x / L) * L).P.y)) * SLOW * DT; }
-  const go = DONE + 0.5, total = go + table.length * DT + 0.2, still = total - 0.05, m = new THREE.Matrix4(), lift = new THREE.Matrix4(), { aim, dir, far } = view;
+  const DONE = clock + 0.2, total = DONE + 2.6, m = new THREE.Matrix4(), lift = new THREE.Matrix4(), { aim, dir, far } = view;
   const pose = (t) => {
     const done = smooth((t - DONE) / 0.5), tone = (since) => ink.copy(black).lerp(grey, smooth((t - since) / 0.6) * (1 - done));
     for (const f of flights) {
@@ -64,9 +63,6 @@ export function raise(kit, set, tools, { list, groups, mounts, view, start, slow
     });
     for (const x of ties) { x.instanceMatrix.needsUpdate = true; x.instanceColor.needsUpdate = true; }
     lines.forEach((g, i) => { const x = (t - g.from) / g.time, u = 0.5 * smooth(x) + 0.5 * clamp(x); g.mesh.visible = u > 0; g.mesh.geometry.setDrawRange(0, Math.floor(g.segments * u) * 96); if (!i) g.mesh.material.color.copy(tone(g.from + g.time + 0.5)); });
-    const x = table[Math.min(table.length - 1, Math.max(0, Math.floor((t - go) / DT)))], gone = t < go || x > L - 6 || x < 118;
-    train.show(!gone);
-    if (!gone) train.place(line.poses(x, kit.legacy.train));
     look(aim.clone().addScaledVector(dir, far), aim);
   };
  

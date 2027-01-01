@@ -6,7 +6,7 @@ forum: circuits
 updated: 2027-01-01
 ---
 
-::assembly loop-ride | The finished loop, and the train running through it
+::assembly loop-ride | A loop in a complete layout: the train comes down from the lift, goes round and carries on
 
 It is built with the [basic assemblies](/legacy/basics) of the system. Its physics is explained in [Loops](/layout/physics#loops).
 
@@ -74,7 +74,7 @@ The right-hand drawing shows the loop seen from the end. The two branches pass s
 
 ## Assembly
 
-::assembly looping-build | The looping is built in the order of the steps below, then the train runs through it
+::assembly looping-build | The looping is built in the order of the steps below
 
 The order of assembly is the one of the manuals: the base, the supports, the mounts, the spine, the crossties, then the rails. The two halves are identical. Build the first one, then the second one turned half a turn. Each bolt takes its nut.
 

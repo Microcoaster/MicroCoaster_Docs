@@ -6,7 +6,7 @@ forum: circuits
 updated: 2027-01-01
 ---
 
-::assembly loop-ride | Le looping terminé, et le train qui le parcourt
+::assembly loop-ride | Un looping dans un circuit complet : le train descend du lift, passe la boucle et continue
 
 Il se monte avec les [assemblages de base](/legacy/basics) du système. Sa physique est expliquée dans [Loopings](/layout/physics#loopings).
 
@@ -74,7 +74,7 @@ Le dessin de droite montre le looping vu en bout. Les deux branches y passent c�
 
 ## Le montage
 
-::assembly looping-build | Le looping se monte dans l'ordre des étapes ci-dessous, puis le train le passe
+::assembly looping-build | Le looping se monte dans l'ordre des étapes ci-dessous
 
 L'ordre de montage est celui des manuels : la base, les supports, les embases, la spine, les traverses, puis les rails. Les deux moitiés sont identiques. Montez la première, puis la seconde tournée d'un demi-tour. Chaque boulon reçoit son écrou.
 

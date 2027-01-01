@@ -25,7 +25,7 @@ Comptez vos pièces avec l'[index](/legacy/manual#16-index-des-pieces) et lisez 
 
 Boulonner deux joints, planter un support, accrocher deux plateformes : ces gestes sont les mêmes dans tous les kits. Ils sont montrés dans [Les bases du système](/legacy/basics).
 
-Prévoyez un accu 18650 pour [le bloc du lift](/legacy/basics#le-bloc-du-lift) : il n'est pas fourni. Les lettres des vues, de A à E, sont les [longueurs de support](/legacy/basics#les-cinq-longueurs-de-supports).
+Prévoyez un accu 18650 pour [le bloc du lift](/drive/lift-hill#la-version-electrique) : il n'est pas fourni. Les lettres des vues, de A à E, sont les [longueurs de support](/legacy/basics#les-cinq-longueurs-de-supports).
 
 ## 2. Monter le lift
 

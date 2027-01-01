@@ -34,7 +34,8 @@ function source(kit) {
 
 const gaps = (held, L) => { const at = [150, ...held, L]; return Math.round(Math.max(...at.slice(1).map((s, i) => s - at[i]))); };
 
-function circuit(kit) {
+/** `view` : le même circuit vu de près ({ eye, at, far, from, to, slow, sway }), pour l'ouverture d'une page (open-scene.js). */
+export function circuit(kit, view) {
   const { data, thin, read, L, dress } = source(kit), set = stage({ ...kit, legacy: data }, { fov: 15 }, V(400, 0, 150), 5000, { models: /^(?!chain|tie$)/, black: /./, shade: 820 }), { scene, camera, look, paint } = set;
   const tools = rig(kit, { ...set, paint: { ...paint, built: paint.fresh } }), placed = dress(tools);
   tools.track(thin, { length: L, at: (u) => read(u * L), tie: paint.fresh, spine: paint.fresh });
@@ -54,11 +55,16 @@ function circuit(kit) {
     c.addScaledVector(V().setFromMatrixColumn(camera.matrixWorld, 0), ((x0 + x1) / 2) * tall * 1.6).addScaledVector(V().setFromMatrixColumn(camera.matrixWorld, 1), ((y0 + y1) / 2) * tall);
     far *= Math.max((x1 - x0) / 2 / 0.92, (y1 - y0) / 2 / 0.88) ** 0.9;
   }
+  if (view) { // l'œil revient à sa place à la fin, et le train est hors du cadre au début comme à la fin : la boucle ne se voit pas
+    const at = V(...view.at), dir = V(...view.eye).normalize(), span = (view.to - view.from) * view.slow, axis = V(0, 1, 0);
+    const pose = (time) => { go(view.from + time / view.slow); look(at.clone().addScaledVector(dir.clone().applyAxisAngle(axis, view.sway * Math.sin((2 * Math.PI * time) / span)), view.far), at); };
+    return { scene, camera, pose, total: span, done: span * 0.5, blur: 6, fps: 20 };
+  }
   const STILL = 6.2, pose = (time) => { go(time >= total ? STILL : time); look(c.clone().addScaledVector(eye, far), c); };
   return { scene, camera, pose, total, done: total, blur: 6, fps: 18, info: { L: Math.round(L), all: Math.round(line.length), run, held: placed.held, skipped: placed.skipped, bare: placed.bare, why: placed.why, off: placed.off, types: placed.types, gap: gaps(placed.held, L), far: Math.round(far) } };
 }
 
 export const CIRCUIT = {
-  classic: circuit,
+  classic: (kit) => circuit(kit),
   'on-ride-classic': (kit) => { const s = source(kit); return ride(kit, s.data, 6.5, s.dress); },
 };

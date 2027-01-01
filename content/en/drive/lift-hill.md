@@ -35,7 +35,7 @@ A chain runs in a groove above and below the lift segments. Some links carry a h
 
 ## The electric version
 
-The lift unit holds the motor, the cell and the controls. Its parts are shown one by one in [The lift unit](/legacy/basics#the-lift-unit).
+The lift unit is the housing that drives the chain. It holds the motor and the cell, and carries three controls: the "Speed-Controll" knob, the "On/Off" switch and, on its side, a "USB-C" socket. Every build starts from it: the first platform hooks to the ring of its housing.
 
 ### The speed control
 
@@ -112,6 +112,8 @@ The Founders Edition has its own lift segments, listed in [Parts you can order](
 The [Height-Expansion](part:legacy-height-expansion) adds one Lift-Segment-B with its chain, and the supports to raise the lift.
 
 ::gallery legacy-height-expansion 2 | The added segment and its supports
+
+::assembly lift | Two lift segments: the second engages the end of the first, then two M2x4 screws on each side
 
 The chain has no tensioner, so it must be the length of the lift. Each segment is sold with its links: their number is in [How many links](/legacy/chain#how-many-links), and their order in [The order of the links](/legacy/chain#the-order-of-the-links).
 

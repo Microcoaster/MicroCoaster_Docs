@@ -146,7 +146,7 @@ function looping(kit) {
   // ---------- La voie, penchée pour tomber droit sur ses supports bas ----------
   const lean = (s) => tilt * Math.exp(-(((s - sl.i) / 45) ** 2));
   const list = one.slice(1).reverse().map((q) => ({ P: turn(q.P), n: turn(roll(q, lean(q.s))), k: 0 })).concat(one.map((q) => ({ P: q.P.clone(), n: roll(q, lean(q.s)), k: 0 })));
-  return raise(kit, set, tools, { list, groups, mounts, view: { aim: V(0, 203, 0), dir: V(0.42, 0.26, 1).normalize(), far: 2080 }, start: TOP + 60, info: { checks } });
+  return raise(kit, set, tools, { list, groups, mounts, view: { aim: V(0, 203, 0), dir: V(0.42, 0.26, 1).normalize(), far: 2080 }, info: { checks } });
 }
 
 export const LOOPING = { 'looping-build': looping };

@@ -35,7 +35,7 @@ Une chaîne circule dans une rainure au-dessus et au-dessous des segments du lif
 
 ## La version électrique
 
-Le bloc du lift contient le moteur, l'accu et les commandes. Ses éléments sont montrés un par un dans [Le bloc du lift](/legacy/basics#le-bloc-du-lift).
+Le bloc du lift est le boîtier qui entraîne la chaîne. Il contient le moteur et l'accu, et porte trois organes : le bouton de vitesse « Speed-Controll », l'interrupteur « On/Off » et, sur son flanc, une prise « USB-C ». Tous les montages partent de lui : la première plateforme s'accroche à l'anneau de son boîtier.
 
 ### Le bouton de vitesse
 
@@ -112,6 +112,8 @@ La Founders Edition a ses propres segments de lift, listés dans [Pièces à com
 La [Height-Expansion](part:legacy-height-expansion) ajoute un Lift-Segment-B avec sa chaîne, et les supports pour rehausser le lift.
 
 ::gallery legacy-height-expansion 2 | Le segment ajouté et ses supports
+
+::assembly lift | Deux segments du lift : le second s'engage au bout du premier, puis deux vis M2x4 de chaque côté
 
 La chaîne n'a pas de tendeur, elle doit donc avoir la longueur du lift. Chaque segment est vendu avec ses maillons : leur nombre est dans [Combien de maillons](/legacy/chain#combien-de-maillons), et leur ordre dans [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons).
 

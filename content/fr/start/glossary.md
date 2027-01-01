@@ -58,7 +58,7 @@ Le lift est la montée du circuit. Le montage d'un kit part de son bloc.
 | Terme | Définition | Page de référence |
 |---|---|---|
 | **Accu 18650** (18650 cell) | L'accu lithium du bloc du lift. Il n'est pas fourni. Prenez 2000 mAh ou plus. | [L'accu du lift](/drive/lift-hill#l-accu) |
-| **Bloc du lift** (lift unit) | Le boîtier motorisé qui entraîne la chaîne du lift. Il porte l'accu, le bouton de vitesse et l'interrupteur. Celui du Starter Kit Lite n'a pas de moteur : il se tourne à la manivelle. | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
+| **Bloc du lift** (lift unit) | Le boîtier motorisé qui entraîne la chaîne du lift. Il porte l'accu, le bouton de vitesse et l'interrupteur. Celui du Starter Kit Lite n'a pas de moteur : il se tourne à la manivelle. | [Le bloc du lift](/drive/lift-hill#la-version-electrique) |
 | **Bouton de vitesse** (speed control) | Le bouton rotatif du bloc du lift. Il est marqué « Speed-Controll », et les planches de la chaîne l'appellent le potentiomètre. | [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) |
 | **Chaîne** (chain) | La boucle de maillons qui circule dans le lift et monte le train. Elle n'a pas de tendeur. | [Monter et poser la chaîne](/legacy/chain) |
 | **Crête** (crest) | Le haut du lift, où le train est lâché. Elle est faite de Lift-Segment-C. | [Fonctionnement](/drive/lift-hill#fonctionnement) |
@@ -143,8 +143,8 @@ Les planches et la boutique n'emploient pas toujours le mot retenu sur ce site. 
 | « Required Components » | les pièces à prendre | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
 | « potentiometer », sur les planches de la chaîne | bouton de vitesse, le bouton « Speed-Controll » du bloc du lift | [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) |
 | « engine », sur les planches de la chaîne | le moteur du bloc du lift | [Poser la chaîne](/legacy/chain#poser-la-chaine) |
-| « LiPo-18650 » | accu 18650 | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
-| « Lift-Unit-2 » | bloc du lift | [Le bloc du lift](/legacy/basics#le-bloc-du-lift) |
+| « LiPo-18650 » | accu 18650 | [Le bloc du lift](/drive/lift-hill#l-accu) |
+| « Lift-Unit-2 » | bloc du lift | [Le bloc du lift](/drive/lift-hill#la-version-electrique) |
 | T-B et T-C, dans le PDF du Starter Kit | Track-B et Track-C | [3. Construire le corkscrew](/legacy/starter-manual#3-construire-le-corkscrew) |
 | « Chain-Link Flat » et « Chain-Link with Hook », sur la boutique | maillon plat et maillon à crochet | [De quoi la chaîne est faite](/legacy/chain#de-quoi-la-chaine-est-faite) |
 | Zero-Coach | châssis avant | [Ce que c'est](/legacy/train#ce-que-c-est) |

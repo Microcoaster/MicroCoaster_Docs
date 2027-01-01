@@ -22,7 +22,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Barre d'attelage](/legacy/train#etapes-3-a-5-les-trois-chassis-de-wagon) Le train Legacy
 - [Barre de maintien](/legacy/train#etape-7-les-sieges) Le train Legacy
 - [Base](/legacy/basics#la-liaison-des-plateformes) Les bases du système
-- [Bloc du lift](/legacy/basics#le-bloc-du-lift) Les bases du système
+- [Bloc du lift](/drive/lift-hill#la-version-electrique) Lift V1
 - [Boulon et écrou](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) Lift V1
 - [Caisse de wagon](/legacy/train#etape-8-le-capot-avant-et-les-caisses) Le train Legacy
@@ -127,7 +127,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Plateforme](/legacy/basics#la-liaison-des-plateformes) Les bases du système
 - [Platform-D et Platform-E](/legacy/parts#la-base) Les pièces de la Legacy Series
 - [Premier tour](/legacy/train#premier-tour) Le train Legacy
-- [Prise USB-C du bloc du lift](/legacy/basics#le-bloc-du-lift) Les bases du système
+- [Prise USB-C du bloc du lift](/drive/lift-hill#l-accu) Lift V1
 - [Python coach](/legacy/train#ce-que-c-est) Le train Legacy
 - [Rail](/legacy/manual#12-installer-les-rails) Manuel du Legacy Kit
 - [Rails, conseils](/legacy/tips#rails) Conseils de montage pour la Legacy Series

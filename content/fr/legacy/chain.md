@@ -35,7 +35,7 @@ La chaîne a un sens, le même sur tous les kits. Une fois posée, sur le dessus
 ### Les étapes
 
 1. Présentez la chaîne assemblée au-dessus du haut du lift et faites-la entrer dans sa rainure. Elle entre par le sommet.
-2. Utilisez un outil pour guider la chaîne du haut vers le bas, jusqu'à ce qu'elle atteigne le pignon. Le pignon est la roue dentée du [bloc du lift](/legacy/basics#le-bloc-du-lift), au pied du lift. Une clé Allen convient.
+2. Utilisez un outil pour guider la chaîne du haut vers le bas, jusqu'à ce qu'elle atteigne le pignon. Le pignon est la roue dentée du [bloc du lift](/drive/lift-hill#la-version-electrique), au pied du lift. Une clé Allen convient.
 3. Mettez le potentiomètre à zéro. Le potentiomètre est le bouton « Speed-Controll » du bloc du lift.
 4. Basculez vers le haut l'interrupteur « On/Off » du bloc du lift.
 5. Tournez lentement le bouton : le moteur démarre et entraîne la chaîne. Elle remonte sur le dessus du lift.

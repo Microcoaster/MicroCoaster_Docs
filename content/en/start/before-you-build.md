@@ -51,7 +51,7 @@ Sort them before you start. The lift segments take the M2x4. With M2x5 instead, 
 
 ## Power
 
-The lift unit runs on one 18650 lithium cell, 3.7 V. The cell is not included, and it is charged separately, in a charger. The Starter Kit Lite has a hand-cranked lift and takes no cell. See [The lift's cell](/drive/lift-hill#the-cell). The cell and the controls are shown in [The lift unit](/legacy/basics#the-lift-unit).
+The lift unit runs on one 18650 lithium cell, 3.7 V. The cell is not included, and it is charged separately, in a charger. The Starter Kit Lite has a hand-cranked lift and takes no cell. See [The lift's cell](/drive/lift-hill#the-cell). The cell and the controls are shown in [The lift unit](/drive/lift-hill#the-electric-version).
 
 ## While you build
 
