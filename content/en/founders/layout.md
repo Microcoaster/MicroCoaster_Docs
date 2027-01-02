@@ -76,7 +76,7 @@ Lay the spine on the heads in the order of the numbers, from support 1 to the li
 
 - **The cut.** Allow 4.50 m of spine and two rails of 5.40 m, margin included. The spine stops on one side of the brake run and starts again on the other.
 - **The Crossties.** Clip them at regular intervals, a little over 9 mm from one to the next.
-- **The loops.** Shape each one in full with the bare spine, before you clip the first Crosstie. For a loop on its own, see [Building a looping](/founders/looping).
+- **The loops.** Shape each one in full with the bare spine, before you clip the first Crosstie.
 
 ## Before you start
 

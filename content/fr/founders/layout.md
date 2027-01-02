@@ -76,7 +76,7 @@ Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au blo
 
 - **La coupe.** Comptez 4,50 m de spine et deux rails de 5,40 m, marge comprise. La spine s'arrête d'un côté du segment de freinage et repart de l'autre.
 - **Les Crossties.** Clipsez-les à intervalles réguliers, un peu plus de 9 mm de l'une à l'autre.
-- **Les loopings.** Formez chacun en entier avec la spine seule, avant de clipser la première Crosstie. Pour un looping isolé, voir [Monter un looping](/founders/looping).
+- **Les loopings.** Formez chacun en entier avec la spine seule, avant de clipser la première Crosstie.
 
 ## Avant de vous lancer
 
