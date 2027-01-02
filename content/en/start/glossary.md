@@ -30,7 +30,7 @@ The structure carries the track. The manuals build all of it before the track go
 | Term | Definition | Reference page |
 |---|---|---|
 | **Base** | The line of platforms laid on the table. It starts at the ring of the lift unit. | [The platform connection](/legacy/basics#the-platform-connection) |
-| **Bolt and nut** (boulon et écrou) | They hold two joints together through their eyes. The official shop sells them as Bolt & Nut Fastener M3. | [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a) |
+| **Bolt and nut** (boulon et écrou) | They hold two joints together through their eyes. The shop sells them as Bolt & Nut Fastener M3. | [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a) |
 | **Eye** (œil) | The hole of a joint that the bolt goes through. | [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a) |
 | **Flange** (collerette) | The wide part in the middle of a Joint-C, between its two plugs. It shows between two supports set end to end. | [Joint-C](/legacy/basics#joint-c) |
 | **Foot** (pied) | The part Feet-A, Feet-B, Feet-C or Feet-D: an arm hooked to the side of a platform. Its round end carries a support away from the line of platforms. Their length tells them apart, and Feet-A is the shortest. | [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a) |

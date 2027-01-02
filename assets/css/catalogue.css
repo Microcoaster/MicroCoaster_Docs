@@ -1256,15 +1256,7 @@ img[data-tone='cutout'] {
   margin-top: var(--sp-2);
 }
 
-/* Description officielle, citée telle quelle */
-.prose blockquote.pshop {
-  padding: 2px 0 2px var(--sp-4);
-  border: 0;
-  border-left: 2px solid var(--line-strong);
-  background: none;
-  color: var(--muted);
-  font-style: normal;
-}
+/* Description d'une fiche */
 .pshop > * + * {
   margin-top: var(--sp-3);
 }

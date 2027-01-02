@@ -30,7 +30,7 @@ La structure porte la voie. Les manuels la montent en entier avant de poser la v
 | Terme | Définition | Page de référence |
 |---|---|---|
 | **Base** | La ligne de plateformes posée sur la table. Elle commence à l'anneau du bloc du lift. | [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes) |
-| **Boulon et écrou** (bolt and nut) | Ils tiennent deux joints ensemble par leur œil. La boutique officielle les vend sous le nom Bolt & Nut Fastener M3. | [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a) |
+| **Boulon et écrou** (bolt and nut) | Ils tiennent deux joints ensemble par leur œil. La boutique les vend sous le nom Bolt & Nut Fastener M3. | [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a) |
 | **Chevalet** (trestle) | Une paire de jambes en supports qui porte le lift. | [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a) |
 | **Collerette** (flange) | La partie large au milieu d'un Joint-C, entre ses deux tenons. Elle se voit entre deux supports mis bout à bout. | [Joint-C](/legacy/basics#joint-c) |
 | **Emplacement** (socket) | Le logement rond d'une plateforme ou du bout d'un pied. Une Platform-A en a un et une Platform-C trois. | [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a) |

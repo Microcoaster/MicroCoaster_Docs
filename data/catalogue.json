@@ -2949,7 +2949,10 @@
     "legacy-series-shop",
     "legacy-series-spare-parts"
    ],
-   "shopText": "Need fresh new rails and spine? \nThis item includes:\n2x Grey Rails\n1x Black Spine\nRails & Spine Replacement Swap out worn rails and spines with this essential upgrade component. Perfect for refreshing your coaster kit's structural integrity.\nWhether you're maintaining a Legacy setup or boosting performance on an existing track, this replacement keeps your ride smooth and reliable. Drop it in, tighten up, and get back to the fun—because the best coasters are the ones that keep running.",
+   "shopText": {
+    "en": "Need fresh new rails and spine? \nThis item includes:\n2x Grey Rails\n1x Black Spine\nRails & Spine Replacement Swap out worn rails and spines with this essential upgrade component. Perfect for refreshing your coaster kit's structural integrity.\nWhether you're maintaining a Legacy setup or boosting performance on an existing track, this replacement keeps your ride smooth and reliable. Drop it in, tighten up, and get back to the fun—because the best coasters are the ones that keep running.",
+    "fr": "Besoin de rails et d'une spine neufs ?\nContenu :\n2x rails gris\n1x spine noire\nRemplacez des rails et une spine usés pour redonner à votre circuit toute sa solidité.\nQue vous entreteniez un circuit Legacy ou que vous amélioriez une voie existante, le train roule à nouveau sans accroc. Posez-les, serrez, et c'est reparti."
+   },
    "images": [
     {
      "file": "legacy-rails-spine-3d",
@@ -3066,7 +3069,10 @@
     "legacy-series-shop",
     "legacy-series-spare-parts"
    ],
-   "shopText": "Used to connect rails and spines between track extensions. If you cut the rails in half, gaps form between segments—these need to be filled with rigid connectors to ensure rail stability.\nIncludes:\n1x Up-Curved Bridge\n1x Straight-Bridge\n1x Down-Curved Bridge",
+   "shopText": {
+    "en": "Used to connect rails and spines between track extensions. If you cut the rails in half, gaps form between segments—these need to be filled with rigid connectors to ensure rail stability.\nIncludes:\n1x Up-Curved Bridge\n1x Straight-Bridge\n1x Down-Curved Bridge",
+    "fr": "Ils relient les rails et la spine entre deux tronçons de voie. Quand on coupe les rails, un vide se forme entre les tronçons : ces raccords rigides le comblent et tiennent les rails en place.\nContenu :\n1x raccord courbé vers le haut\n1x raccord droit\n1x raccord courbé vers le bas"
+   },
    "images": [
     {
      "file": "legacy-track-bridges-3d",
@@ -3153,7 +3159,10 @@
     "legacy-series-expansions",
     "legacy-series-spare-parts"
    ],
-   "shopText": "High-performance, precision-crafted train for your MicroCoaster\nThe Python Train is the heart of every MicroCoaster build — engineered for smooth rides, high realism, and uncompromising durability. Designed and manufactured with professional-grade components, it brings miniature roller coasters to life with unmatched detail and performance.\nKey Features\n24 Precision-Machined Stainless Steel Wheels\nEach train features 6 mirror polished wheels per car, delivering ultra-smooth rolling.\nCNC-machined for perfect alignment and maximum contact.\nFront chassis with dual ball bearings\nThe first car’s front axle includes 2 high-quality ball bearings, allowing it to pivot freely and absorb tight curves.\nEnables fluid, realistic movement even through rapid transitions.\nFunctional seat belt restraints\nEvery seat features miniature seat belt restraints that can be manually opened and closed.\nAdds a realistic, interactive detail — perfect for display or adding H0 figures.\nThree-Car configuration\nThe train consists of 3 interlinked cars for a balanced ride experience.\nEach car is connected with flexible yet secure joints, mimicking real coaster dynamics.\nLow center of gravity\nCarefully weighted and engineered for maximum stability at high speeds.\nPrevents derailments and enhances realism during launches, hills, and inversions.\nPOM (Polyoxymethylene) Injection-Molded wheel assemblies\nThe base of each car is molded from high-performance POM plastic.\nOffers excellent wear resistance and structural integrity, even after hundreds of cycles.\nMagnetic compatibility\nReady for future magnetic braking and launch features in upcoming expansion packs.\nMaintenance-Friendly design\nBuilt to be modular, so parts can be swapped or upgraded as MicroCoaster evolves.\nFriction-Optimized wheel geometry\nSlightly profiled wheels minimize rolling resistance while maintaining high grip on curves.\nHand-Assembled Option\nWe offer a hand-assembled and quality-checked for flawless operation.\nPrecision alignment ensures the train glides perfectly — right out of the box.",
+   "shopText": {
+    "en": "High-performance, precision-crafted train for your MicroCoaster\nThe Python Train is the heart of every MicroCoaster build — engineered for smooth rides, high realism, and uncompromising durability. Designed and manufactured with professional-grade components, it brings miniature roller coasters to life with unmatched detail and performance.\nKey Features\n24 Precision-Machined Stainless Steel Wheels\nEach train features 6 mirror polished wheels per car, delivering ultra-smooth rolling.\nCNC-machined for perfect alignment and maximum contact.\nFront chassis with dual ball bearings\nThe first car’s front axle includes 2 high-quality ball bearings, allowing it to pivot freely and absorb tight curves.\nEnables fluid, realistic movement even through rapid transitions.\nFunctional seat belt restraints\nEvery seat features miniature seat belt restraints that can be manually opened and closed.\nAdds a realistic, interactive detail — perfect for display or adding H0 figures.\nThree-Car configuration\nThe train consists of 3 interlinked cars for a balanced ride experience.\nEach car is connected with flexible yet secure joints, mimicking real coaster dynamics.\nLow center of gravity\nCarefully weighted and engineered for maximum stability at high speeds.\nPrevents derailments and enhances realism during launches, hills, and inversions.\nPOM (Polyoxymethylene) Injection-Molded wheel assemblies\nThe base of each car is molded from high-performance POM plastic.\nOffers excellent wear resistance and structural integrity, even after hundreds of cycles.\nMagnetic compatibility\nReady for future magnetic braking and launch features in upcoming expansion packs.\nMaintenance-Friendly design\nBuilt to be modular, so parts can be swapped or upgraded as MicroCoaster evolves.\nFriction-Optimized wheel geometry\nSlightly profiled wheels minimize rolling resistance while maintaining high grip on curves.\nHand-Assembled Option\nWe offer a hand-assembled and quality-checked for flawless operation.\nPrecision alignment ensures the train glides perfectly — right out of the box.",
+    "fr": "Un train de précision pour votre MicroCoaster\nLe train Python est le cœur de chaque montage MicroCoaster. Il est conçu pour rouler en douceur, avec beaucoup de réalisme et une grande solidité.\nPoints forts\n24 roues en acier inoxydable usinées avec précision\nChaque wagon a 6 roues polies miroir, qui roulent sans accroc.\nElles sont usinées sur machine CNC, pour un alignement parfait et un contact maximal.\nChâssis avant à deux roulements à billes\nL'essieu avant du premier wagon a 2 roulements à billes de qualité. Il pivote librement et absorbe les virages serrés.\nLe mouvement reste fluide et réaliste, même dans les transitions rapides.\nHarnais qui s'ouvrent\nChaque siège a un harnais miniature, qui s'ouvre et se ferme à la main.\nUn détail réaliste, parfait pour l'exposition ou pour asseoir des figurines H0.\nTrois wagons\nLe train se compose de 3 wagons reliés entre eux, pour un roulement équilibré.\nLes liaisons sont souples et sûres, comme sur de vraies montagnes russes.\nCentre de gravité bas\nLe poids est réparti pour une stabilité maximale à grande vitesse.\nCela évite les déraillements et rend les descentes et les inversions plus réalistes.\nSupports de roues en POM moulé par injection\nLa base de chaque wagon est moulée en POM (polyoxyméthylène), un plastique à hautes performances.\nIl résiste très bien à l'usure et garde sa solidité après des centaines de tours.\nCompatibilité magnétique\nLe train est prêt pour le freinage et le lancement magnétiques des futures extensions.\nEntretien facile\nLe train est modulaire : ses pièces se remplacent ou s'améliorent au fil des évolutions de MicroCoaster.\nRoues au profil optimisé\nLeur léger profil réduit la résistance au roulement et garde une bonne adhérence dans les courbes.\nOption assemblée à la main\nLe train peut être livré assemblé à la main et contrôlé.\nL'alignement est précis : il roule parfaitement dès la sortie de la boîte."
+   },
    "images": [
     {
      "file": "legacy-python-coach-photo-1",
@@ -3290,7 +3299,10 @@
     "legacy-series-expansions",
     "legacy-series-shop"
    ],
-   "shopText": "The Friction Brake-Run Expansion gives you full control over your MicroCoaster’s deceleration. Designed for precision braking, this expansion slows down your train smoothly without abrupt stops, ensuring a realistic roller coaster experience.\nKey Features:\nAdjustable Braking Strength – Fine-tune the friction level to achieve the perfect slowdown.\nSeamless Integration – Compatible with both the Starter-Kit and Legacy-Kit for effortless installation.\nDurable, High-Quality Material – Manufactured with Nylon\nRealistic Functionality – Simulates the friction-based brake systems found in real roller coasters.\nWhether you want a controlled stop at the station or just a slight reduction in speed before a final drop, this expansion puts the power in your hands.",
+   "shopText": {
+    "en": "The Friction Brake-Run Expansion gives you full control over your MicroCoaster’s deceleration. Designed for precision braking, this expansion slows down your train smoothly without abrupt stops, ensuring a realistic roller coaster experience.\nKey Features:\nAdjustable Braking Strength – Fine-tune the friction level to achieve the perfect slowdown.\nSeamless Integration – Compatible with both the Starter-Kit and Legacy-Kit for effortless installation.\nDurable, High-Quality Material – Manufactured with Nylon.\nRealistic Functionality – Simulates the friction-based brake systems found in real roller coasters.\nWhether you want a controlled stop at the station or just a slight reduction in speed before a final drop, this expansion puts the power in your hands.",
+    "fr": "La Brake-Run Expansion à friction vous donne la maîtrise du ralentissement de votre MicroCoaster. Elle freine le train en douceur, sans arrêt brutal, comme sur de vraies montagnes russes.\nPoints forts :\nFreinage réglable – Ajustez la friction pour obtenir le ralentissement voulu.\nMontage facile – Compatible avec le Starter Kit et le Legacy Kit.\nMatériau solide – Fabriquée en nylon.\nFonctionnement réaliste – Reproduit les freins à friction des vraies montagnes russes.\nArrêt contrôlé en gare ou simple ralentissement avant la dernière descente : c'est vous qui choisissez."
+   },
    "images": [
     {
      "file": "legacy-brake-run-expansion-3d",
@@ -3759,7 +3771,10 @@
     "legacy-series-expansions",
     "legacy-series-shop"
    ],
-   "shopText": "The new Catwalk design for the lift-Hill is complete.\nIncludes:\nTop-Section-Platform with fences\nBeginning-slope steps with fences\nLong steps with fences\nShiny Metal Texture.\nGreat Quality.\nHighly detailed.",
+   "shopText": {
+    "en": "The new Catwalk design for the lift-Hill is complete.\nIncludes:\nTop-Section-Platform with fences\nBeginning-slope steps with fences\nLong steps with fences\nShiny Metal Texture.\nGreat Quality.\nHighly detailed.",
+    "fr": "Le nouveau dessin de la passerelle du lift est complet.\nContenu :\nPlateforme du sommet avec garde-corps\nMarches du début de la pente avec garde-corps\nLongues marches avec garde-corps\nAspect métal brillant. Belle finition et détails soignés."
+   },
    "images": [
     {
      "file": "legacy-lift-catwalk-photo-1",
@@ -4371,8 +4386,8 @@
       "fr": "Nouvelle annonce : 499 € à 698 € selon le train et son montage"
      },
      "source": {
-      "en": "Official shop, read on 27 December 2026",
-      "fr": "Boutique officielle, relevée le 27 décembre 2026"
+      "en": "Shop, read on 27 December 2026",
+      "fr": "Boutique, relevée le 27 décembre 2026"
      }
     },
     {
@@ -4382,8 +4397,8 @@
       "fr": "Derniers prix : 499 € à 698 € selon le train et son montage. Épuisé"
      },
      "source": {
-      "en": "Official shop",
-      "fr": "Boutique officielle"
+      "en": "Shop",
+      "fr": "Boutique"
      }
     }
    ]
@@ -4742,8 +4757,8 @@
       "fr": "Derniers prix : 699 € à 897 € selon le train et son montage. Épuisé"
      },
      "source": {
-      "en": "Official shop",
-      "fr": "Boutique officielle"
+      "en": "Shop",
+      "fr": "Boutique"
      }
     }
    ]
@@ -5297,8 +5312,8 @@
       "fr": "Derniers prix : 799 € à 997 € selon le train et son montage. Épuisé"
      },
      "source": {
-      "en": "Official shop",
-      "fr": "Boutique officielle"
+      "en": "Shop",
+      "fr": "Boutique"
      }
     }
    ],
@@ -5460,12 +5475,15 @@
      "fr": "980 exemplaires numérotés. Avec les 20 exemplaires de la version à roues en acier, cela fait 1 000."
     },
     {
-     "en": "The photos of the real object that were on the page are no longer online. The images here are the official renders.",
-     "fr": "Les photos de l'objet réel qui figuraient sur la page ne sont plus en ligne. Les images ici sont les rendus officiels.",
+     "en": "The photos of the real object that were on the page are no longer online. The images here are the 3D renders.",
+     "fr": "Les photos de l'objet réel qui figuraient sur la page ne sont plus en ligne. Les images ici sont les rendus 3D.",
      "internal": true
     }
    ],
-   "shopText": "Laser Sintered Details\nSolid Nylon Material\nDimensions: 154x60x60mm\nStep into the future of model engineering with the Collectors-Edition, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 980 numbered units, this Collectors-Edition is your chance to join a select group of enthusiasts who help turn dreams into reality."
+   "shopText": {
+    "en": "Laser Sintered Details\nSolid Nylon Material\nDimensions: 154x60x60mm\nStep into the future of model engineering with the Collectors-Edition, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 980 numbered units, this Collectors-Edition is your chance to join a select group of enthusiasts who help turn dreams into reality.",
+    "fr": "Détails frittés au laser\nNylon massif\nDimensions : 154 x 60 x 60 mm\nLa Collectors Edition est une pièce exclusive, en série limitée. Fabriquée avec précision par impression 3D SLS, elle est plus qu'un objet de décoration.\nLimitée à 980 exemplaires numérotés, elle vous fait entrer dans un petit cercle de passionnés qui aident à transformer des rêves en réalité."
+   }
   },
   {
    "id": "collector-edition-steel-wheels",
@@ -5570,7 +5588,10 @@
      "internal": true
     }
    ],
-   "shopText": "Step into the future of model engineering with the Collectors-Edition with Steel-Wheels, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 20 numbered units.",
+   "shopText": {
+    "en": "Step into the future of model engineering with the Collectors-Edition with Steel-Wheels, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 20 numbered units.",
+    "fr": "La Collectors Edition with Steel-Wheels est une pièce exclusive, en série limitée. Fabriquée avec précision par impression 3D SLS, elle est plus qu'un objet de décoration.\nLimitée à 20 exemplaires numérotés."
+   },
    "alias": "Collectors-Edition with Steel-Wheels"
   },
   {
@@ -5791,7 +5812,10 @@
      "fr": "Les 80 commandes de 2023 ont été expédiées en six mois."
     }
    ],
-   "shopText": "MICROCOASTER – Founders Edition\n210423 | 1270 pcs | Age 10+\nEngineering performance train.\nMovable platform for quick adjustments.\nFlexible track for every shape imaginable.\n+ New parts and more supports than originally sold.\n+ 2 Year guarantee on all parts.\nIntroducing the Electrical Lift-Unit-1. Seamlessly elevate your train with pinpoint precision, by controlling the chain speed with a potentiometer.\nEarly-Adopters earn more! + free Brake-Station",
+   "shopText": {
+    "en": "A train engineered for performance, movable platforms for quick adjustments and a flexible track for every shape imaginable.\nThe electrical Lift-Unit-1 elevates your train with pinpoint precision: the chain speed is set with a potentiometer.\nThe 1,270-piece edition adds new parts and more supports than originally sold. All parts have a 2-year guarantee.",
+    "fr": "Un train conçu pour la performance, des plateformes mobiles pour des réglages rapides et une voie souple pour toutes les formes imaginables.\nLe Lift-Unit-1 électrique monte votre train avec précision : la vitesse de la chaîne se règle avec un potentiomètre.\nL'édition de 1 270 pièces ajoute de nouvelles pièces et plus de supports qu'à l'origine. Toutes les pièces sont garanties 2 ans."
+   },
    "includes": [
     {
      "qty": 17,

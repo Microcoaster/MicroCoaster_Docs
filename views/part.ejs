@@ -169,7 +169,7 @@
             // Une suite de lignes sans ponctuation est une liste si elle en compte trois ou plus,
             // ou si elle suit un « : » ou termine le texte ; sinon ce sont des intertitres.
             const shopBlocks = [];
-            const shopLines = item.shopText.split('\n').map((l) => l.trim()).filter(Boolean);
+            const shopLines = tr(item.shopText).split('\n').map((l) => l.trim()).filter(Boolean);
             const bare = (l) => !/[.!?…:]$/.test(l);
             let shopPara = null;
             for (let n = 0; n < shopLines.length; n++) {
@@ -192,9 +192,9 @@
             }
           %>
           <h2 id="shop"><%= t('parts.shoptext') %></h2>
-          <blockquote class="pshop" lang="en">
+          <div class="pshop">
             <% for (const b of shopBlocks) { if (b.ul) { %><ul><% for (const li of b.ul) { %><li><%= li %></li><% } %></ul><% } else if (b.h) { %><p><strong><%= b.h %></strong></p><% } else { %><p><%= b.p %></p><% } } %>
-          </blockquote>
+          </div>
         <% } %>
       </div>
     </article>

@@ -16,7 +16,7 @@ Its files carry the name ZEPHYR, but this model prints in one piece. It is not t
 
 ## The files
 
-Download them from [the official page](https://microcoaster.com/pages/zephyr-3d-print).
+Download them from [the Zephyr 3D print page](https://microcoaster.com/pages/zephyr-3d-print).
 
 ### Contoured base
 

@@ -16,7 +16,7 @@ Ses fichiers portent le nom ZEPHYR, mais ce modèle s'imprime d'un seul bloc. Ce
 
 ## Les fichiers
 
-Téléchargez-les depuis [la page officielle](https://microcoaster.com/pages/zephyr-3d-print).
+Téléchargez-les depuis [la page du Zephyr à imprimer](https://microcoaster.com/pages/zephyr-3d-print).
 
 ### Base à relief (Contoured)
 
