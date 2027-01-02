@@ -1,0 +1,34 @@
+---
+title: Laying the Founders track
+nav: Laying the track
+description: Laying the track of the Founders Edition: the spine, its clips, the Crossties and the two rails, then joining two sections and supporting the track.
+forum: founders
+updated: 2027-01-02
+---
+
+The Founders track has three elements: the [spine](part:founders-track-spine) in the centre, the Crossties across it, and one [rail](part:founders-rails) on each side. The rails are PTFE tubes, 3 mm in outer diameter and 1 mm in inner diameter.
+
+## From the spine to the train
+
+::assembly founders-track | The spine in its bases, a clip on each one, the Crossties, then the two rails, and the train goes by
+
+1. Lay the spine in the hollow of each base.
+2. Press a spine clip onto each base. It goes over the spine, and its two legs enter the base.
+3. Clip the [Crosstie-A](part:founders-crosstie-a-pack) onto the spine, one after the other.
+4. Clip one rail onto the ends of the arms, from one Crosstie to the next. Then do the other rail.
+
+The layout becomes much more stable once the rails are clipped in.
+
+## Joining two sections
+
+::assembly founders-splice | One connector in the spine, a smaller one in each rail, then the next section slides on
+
+The kit contains two kinds of connectors: the longer one for the spine, the shorter one for the rails. Half of each goes into a tube, up to its collar. The next tube stops on the other side.
+
+## Supporting the track
+
+Support the track as much as you can. A track that flexes takes energy from the train. With more braces, the same train reaches the brake run much faster. To add a leg: [Bracing a support](/founders/base#bracing-a-support).
+
+## Before the brake run
+
+The centre spine does not slide through the brake run. You may have to cut a section of it between the end of the brake run and the base of the lift. Move the brake run close to the base of the lift to cut less.

@@ -81,11 +81,10 @@ const jointD = () => {
   const L = 24.5;
   return at(group(bullet(0, L / 2), at(bullet(0, L / 2), 0, 0, 0, 0, 0, PI)), 0, 0, 0, 0, 0, -PI / 2);
 };
-const jointE = () => {
-  const jaw = [[-5.75, 1], [-5.75, 12.5], [-5.1, 13.3], [-3.6, 13.3], [-3.6, 11.6], [-4.5, 10.9], [-4.5, 7.9], [-4.1, 7.5], [4.1, 7.5], [4.5, 7.9], [4.5, 10.9], [3.6, 11.6], [3.6, 13.3], [5.1, 13.3], [5.75, 12.5], [5.75, 1]];
-  const upper = jaw.slice(1, -1), y = (x) => sqrt(6.7 ** 2 - x * x); // le pied épouse le collier
-  const foot = Array.from({ length: 25 }, (_, i) => { const x = 5.75 - (11.5 * i) / 24; return [x, y(x)]; });
-  return group(at(collar(13.9), 0, 0, 0, PI / 2), thick([...upper, ...foot], [], -5, 5, 0.25));
+const jointE = () => { // le fond de la pince va d'un bord à l'autre du collier : le lift passe en travers du tube
+  const jaw = [[5.75, 6.55], [5.75, 12.5], [5.1, 13.3], [3.6, 13.3], [3.6, 11.6], [4.5, 10.9], [4.5, 7.9], [4.1, 7.5], [-4.1, 7.5], [-4.5, 7.9], [-4.5, 10.9], [-3.6, 11.6], [-3.6, 13.3], [-5.1, 13.3], [-5.75, 12.5], [-5.75, 6.55]];
+  const skirt = [], n = 20; for (let i = 0; i < n; i++) { const a = -5 + i / 2, y = sqrt(6.6 ** 2 - max(Math.abs(a), Math.abs(a + 0.5)) ** 2); skirt.push(thick([[-5.75, y], [5.75, y], [5.75, 6.6], [-5.75, 6.6]], [], a, a + 0.5)); }
+  return group(at(collar(13.9), 0, 0, 0, 0, 0, PI / 2), thick(jaw, [], -5, 5, 0), ...skirt);
 };
 const jointF = () => group(collar(), at(group(turned([[5.6, 5], [5.6, 8.4], [6.05, 8.6], [6.05, 9.4], [5.85, 9.6], [0, 9.6]]), at(plug(7), 0, 9.6, 0, PI)), 0, 0, 0, 0, 0, -PI / 2));
 
@@ -161,7 +160,7 @@ const fundament = () => {
 
 /* ---------- Voie ---------- */
 /* La traverse de legacy-kit.glb (data/scenes/tie.mjs), en plus fin : même contour, ses deux bras et leur tenon. `foot` : sur un cône, l'anneau de la spine et deux jambes. */
-function tie(foot = false) {
+function tie(foot = false, open = false) {
   const h = new THREE.Path(), SP = -10.8, SR = 2, M = (57 * PI) / 180;
   h.moveTo(0, -2.35); h.lineTo(2.3, -2.35); h.bezierCurveTo(3.7, -2.2, 5, 0.35, 7.1, 0.62); h.quadraticCurveTo(8, 0.72, 8.6, 0.42); h.lineTo(8.6, -0.5); h.quadraticCurveTo(7.2, -0.75, 6.5, -1.35); h.quadraticCurveTo(5.6, -2.1, 5.15, -3.3); if (!foot) h.lineTo(2.72, -11.3);
   if (foot) { h.lineTo(3.54, -8.6); h.lineTo(0, -8.6); } else { h.quadraticCurveTo(2.5, -11.95, SR * sin(M) + 0.08, SP - SR * cos(M) - 0.12); for (let i = 0; i <= 24; i++) { const a = -PI / 2 + M + ((PI - M) * i) / 24; h.lineTo(SR * cos(a), SP + SR * sin(a)); } }
@@ -174,7 +173,8 @@ function tie(foot = false) {
   for (const s of [-1, 1]) g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 3.5, 32).rotateZ(PI / 2), black), 0, 0, s * 9));
   if (!foot) { g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 4, 24), black), 0, -5.9, 0)); return g; }
   face(thick([[-1.3, -3.6], [1.3, -3.6], [1.3, -8], [-1.3, -8]], [], -1.9, 1.9, 0.15));
-  face(thick(ring(0, SP, 3.3, 80), [spine], -2.7, 2.7, 0.15));
+  const gap = 0.72, bow = (r, n = 56) => Array.from({ length: n + 1 }, (_, i) => { const a = -PI / 2 + gap + ((2 * PI - 2 * gap) * i) / n; return [r * cos(a), SP + r * sin(a)]; });
+  face(open ? thick([...bow(3.3), ...bow(2.05).reverse()], [], -2.7, 2.7, 0.1) : thick(ring(0, SP, 3.3, 80), [spine], -2.7, 2.7, 0.15));
   for (const s of [-1, 1]) face(thick([[s * 2.3, -9.1], [s * 3.3, -9.6], [s * 5.1, -14.4], [s * 5.1, -16.4], [s * 2.3, -16.4], [s * 2.3, -13.1]], [], -2, 2, 0.15));
   return g;
 }
@@ -222,9 +222,9 @@ function segment({ long, frame, hooks, pitch, first, pads = [], gap = null }) {
   for (const s of [-1, 1]) {
     for (const x of pads) g.add(placed(pad(-5.2, 5.2, -9.6, -4.2, [[-3.15, -7.6], [3.15, -6.2]].map(([a]) => [a, -6.9]), s), frame, x));
     // les pattes du bout : écartées de l'épaisseur du flanc, elles passent de chaque côté du segment suivant
-    const plate = pad(0.2, 6.6, -12.6, -3.6, [[4, -5.8], [4, -10.4]], s, 1.3), step = thick([[-3.4, -12.6], [0.9, -12.6], [0.9, -3.6], [-3.4, -3.6]], [], s > 0 ? SIDE - 0.1 : -SIDE - 1.15, s > 0 ? SIDE + 1.15 : -SIDE + 0.1, 0.1);
+    const plate = pad(0.2, 6.6, -12.6, -3.6, [[3, -5.8], [3, -10.4]], s, 1.3), step = thick([[-3.4, -12.6], [0.9, -12.6], [0.9, -3.6], [-3.4, -3.6]], [], s > 0 ? SIDE - 0.1 : -SIDE - 1.15, s > 0 ? SIDE + 1.15 : -SIDE + 0.1, 0.1);
     g.add(placed(group(plate, step), frame, long));
-    for (const y of [-5.8, -10.4]) g.add(placed(at(new THREE.Mesh(new THREE.CircleGeometry(0.95, 32), deep), 2, y, s * (SIDE + 0.02), 0, s > 0 ? 0 : PI), frame, 0));
+    for (const y of [-5.8, -10.4]) g.add(placed(at(new THREE.Mesh(new THREE.CircleGeometry(0.95, 32), deep), 3, y, s * (SIDE + 0.02), 0, s > 0 ? 0 : PI), frame, 0));
   }
   return g;
 }
@@ -298,6 +298,12 @@ function spacingTool() {
   for (const s of [-1, 1]) more(g, new THREE.Mesh(rise([[4, s * 6.3], [23, s * 6.3], [23, s * R], [4, s * R]].map(([x, z]) => [x, z]).sort((a, b) => 0), [], 3.4, 5.2, 0.15), black), at(thick(ring(0, 0, 2.6, 40).filter(([x, y]) => !(x < -0.6 && Math.abs(y) < 1.5)), [], -2.2, 2.2, 0.2), -12, 3, s * 6.4));
   return g;
 }
+
+/* ---------- Pour les scènes de montage (founders-build.js) ---------- */
+/** Le clip de spine, qui se presse sur une embase : l'anneau ouvert par le bas, et ses deux jambes. */
+const mount = () => tie(true, true);
+export const INKS = { black, deep, coal, snow };
+export const FE = { tube, jointA, jointB, jointC, jointE, jointF, platform, endPiece, foot, fundament, hub, mount, tie, hose, rail, segC, segD, segB, chainLink, strand, screw, nut, pinOf, group, at, SIDE, TUBE };
 
 /* ---------- Les vues ---------- */
 export function founders(unit) {

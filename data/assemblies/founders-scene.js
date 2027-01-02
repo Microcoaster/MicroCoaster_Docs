@@ -7,6 +7,7 @@ import { stage } from './cut-scene.js';
 import { V, rig } from './rig.js';
 import { figure } from './figure-scene.js';
 import { link } from './founders-link.js';
+import { scenes } from './founders-build.js';
 
 const data = await (await fetch('/scenes/maveriq.json')).json(), pieces = await trainPieces(data, THREE);
 const unit = await new Promise((resolve, reject) => new GLTFLoader().load('/models/founders-kit.glb', resolve, undefined, reject)).then((g) => g.scene.children[0]);
@@ -64,4 +65,4 @@ function alone(base, grey) {
   return { scene, camera, pose: () => look(c.clone().add(V(0.62, 0.42, 0.8).normalize().multiplyScalar(425)), c), total: 1, done: 0, fps: 16 };
 }
 
-export const FOUNDERS = { 'founders-yellow': (kit) => alone(kit), 'founders-grey': (kit) => alone(kit, true), 'founders-check': check, 'founders-train': hill, 'founders-lift': motor, 'founders-link': link };
+export const FOUNDERS = { 'founders-yellow': (kit) => alone(kit), 'founders-grey': (kit) => alone(kit, true), 'founders-check': check, 'founders-train': hill, 'founders-lift': motor, 'founders-link': link, ...scenes(founders) };

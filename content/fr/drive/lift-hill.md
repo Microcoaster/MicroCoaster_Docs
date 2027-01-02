@@ -107,7 +107,7 @@ La pose de la chaîne a sa page : [Monter et poser la chaîne](/legacy/chain).
 
 Sur la Founders Edition, un lift réglé à plus de 80 degrés oblige à pousser le train à la main au sommet.
 
-La Founders Edition a ses propres segments de lift, listés dans [Pièces à commander](/founders/overview#pieces-a-commander).
+La Founders Edition a ses propres segments de lift, listés dans [Pièces à commander](/founders/parts).
 
 ## Ajouter un segment
 

@@ -2531,7 +2531,7 @@ figure.assembly {
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: inherit;
+  border-radius: var(--radius-s);
 }
 
 /* Les modules à venir (::soon) : un par ligne. Le nom, ce qu'il fait, et un petit cadenas. */

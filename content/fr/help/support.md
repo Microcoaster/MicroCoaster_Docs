@@ -76,7 +76,7 @@ Les deux pièces qui cassent le plus souvent, et comment les ménager : voir [Ce
 - [Pièces détachées Legacy Series](https://microcoaster.com/collections/legacy-series-shop)
 - [Pièces détachées Founders Edition](https://microcoaster.com/collections/founders-edition-parts-collection)
 
-Les boutiques de pièces détachées ne sont pas ouvertes en permanence, et certaines pièces sont parfois en rupture de stock. À quoi correspond chaque pièce : [pièces Legacy](/parts?edition=legacy&group=part), [pièces Founders](/founders/overview#pieces-a-commander).
+Les boutiques de pièces détachées ne sont pas ouvertes en permanence, et certaines pièces sont parfois en rupture de stock. À quoi correspond chaque pièce : [pièces Legacy](/parts?edition=legacy&group=part), [pièces Founders](/founders/parts).
 
 ## Contact
 

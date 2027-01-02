@@ -77,7 +77,14 @@
             <div><dt><%= t('parts.type') %></dt><dd><%= tr(cat.types[item.type]) %></dd></div>
           </dl>
           <% const manual = { 'kit-starter-kit-lite': 'legacy/lite-manual', 'kit-starter-kit': 'legacy/starter-manual', 'kit-legacy-kit': 'legacy/manual', 'kit-legacy-plus-kit': 'legacy/plus-layout' }[item.id]; if (manual) { %><a class="btn" href="<%= url(manual) %>"><%= t('parts.manual') %><%- icon('arrow-right') %></a><% } %>
-          <% if (item.url) { %><a class="btn<%= retired ? ' btn-ghost' : '' %>" href="<%= item.url %>" rel="noopener"><%= t('parts.official') %><%- icon('arrow-up-right') %></a><% } %>
+          <% // Une pièce Founders mène à la section qui montre son geste.
+             const fit = item.edition === 'founders' && (({
+               'founders-joint-b': ['base', 2], 'founders-joint-c': ['base', 3], 'founders-joint-e': ['lift', 2], 'founders-joint-f': ['base', 3], 'founders-platform-d': ['base', 0], 'founders-platform-e': ['base', 0],
+               'founders-crosstie-b': ['base', 1], 'founders-crosstie-c': ['base', 1], 'founders-track-bundles': ['track', 1], 'founders-train-maveriq': ['train'], 'founders-kit': ['overview'],
+             })[item.id] || ({ support: ['base', 1], joint: ['base', 1], platform: ['base'], foot: ['base', 2], base: ['base', 1], track: ['track'], rail: ['track'], lift: ['lift', 0], chain: ['lift', 1] })[item.type]);
+             if (fit && item.id !== 'founders-joint-d') {
+               const at = lang === 'fr' ? { base: ['ajouter-une-ligne-sur-le-cote', 'monter-un-support', 'etayer-un-support', 'relier-et-rallonger-les-supports'], track: ['de-la-spine-au-train', 'raccorder-deux-troncons'], lift: ['visser-les-segments', 'la-chaine', 'porter-le-lift'] } : { base: ['adding-a-line-on-the-side', 'building-a-support', 'bracing-a-support', 'linking-and-extending-supports'], track: ['from-the-spine-to-the-train', 'joining-two-sections'], lift: ['screwing-the-segments-together', 'the-chain', 'carrying-the-lift'] }; %><a class="btn" href="<%= url('founders/' + fit[0]) %><%= fit[1] === undefined ? '' : '#' + at[fit[0]][fit[1]] %>"><%= t(item.kind === 'kit' ? 'parts.manual' : item.kind === 'collector' ? 'parts.about' : 'parts.fit') %><%- icon('arrow-right') %></a><% } %>
+          <% if (item.url) { %><a class="btn<%= retired || fit ? ' btn-ghost' : '' %>" href="<%= item.url %>" rel="noopener"><%= t('parts.official') %><%- icon('arrow-up-right') %></a><% } %>
           <% if (item.variants && !priceTable) { %><p class="pnote" id="price"><%= t('parts.priced') %> <time datetime="<%= cat.meta.priced %>"><%= day(cat.meta.priced) %></time>, <%= t('parts.priced2') %></p><% } %>
         </div>
       </div>

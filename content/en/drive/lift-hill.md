@@ -107,7 +107,7 @@ Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/c
 
 On the Founders Edition, a lift set at more than 80 degrees means pushing the train over the top by hand.
 
-The Founders Edition has its own lift segments, listed in [Parts you can order](/founders/overview#parts-you-can-order).
+The Founders Edition has its own lift segments, listed in [Parts you can order](/founders/parts).
 
 ## Adding a segment
 

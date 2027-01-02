@@ -76,7 +76,7 @@ The two parts that break most often, and how to spare them: see [What breaks mos
 - [Legacy Series spare parts](https://microcoaster.com/collections/legacy-series-shop)
 - [Founders Edition spare parts](https://microcoaster.com/collections/founders-edition-parts-collection)
 
-The spare parts shops are not open all the time, and some parts go out of stock. What each part is: [Legacy parts](/parts?edition=legacy&group=part), [Founders parts](/founders/overview#parts-you-can-order).
+The spare parts shops are not open all the time, and some parts go out of stock. What each part is: [Legacy parts](/parts?edition=legacy&group=part), [Founders parts](/founders/parts).
 
 ## Contact
 
