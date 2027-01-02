@@ -23,4 +23,4 @@ Dans une vrille, l'avant d'un wagon n'est pas incliné comme l'arrière. Des rou
 
 ## Ses deux couleurs
 
-::gallery founders-train-maveriq 1,4
+::gallery founders-train-maveriq 2,3

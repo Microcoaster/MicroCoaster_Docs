@@ -18,7 +18,7 @@ Le Lift-Unit-1 est électrique. Un accu Li-ion 18650, non fourni, l'alimente. Il
 
 ## Visser les segments
 
-::assembly founders-segments | Le second segment entre entre les deux pattes, quatre vis M2x4 le tiennent, puis la chaîne glisse dans son canal
+::assembly founders-segments | Le second segment se glisse entre les deux pattes, quatre vis M2x4 le tiennent, puis la chaîne glisse dans son canal
 
 1. Glissez le début d'un segment entre les deux pattes du segment précédent, jusqu'à ce que les deux canaux se touchent.
 2. Alignez les trous, deux de chaque côté.

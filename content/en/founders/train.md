@@ -23,4 +23,4 @@ In a roll, the front of a coach is not tilted like its rear. Bearings let each a
 
 ## Its two colours
 
-::gallery founders-train-maveriq 1,4
+::gallery founders-train-maveriq 2,3
