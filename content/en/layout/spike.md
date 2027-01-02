@@ -23,19 +23,19 @@ A vertical dead-end track. The train backs into it, climbs until it stops, comes
 
 ## The place of each support
 
-Distances are measured along the track, from its entry. The height goes from the table to the middle of the rails. Left and right are read facing the spike. For the tubes, A stands for Support-A, B for Support-B, and so on. Count the platforms from the entry.
+Distances are measured along the track, from its entry. The height goes from the table to the middle of the rails. Left and right are read facing the spike. For the tubes, A stands for Support-A, B for Support-B, and so on. Count the platforms from the entry, and their holes too.
 
 | No. | Distance from the entry | Track height | Support | Tubes, bottom to top | Stands on |
 |---|---|---|---|---|---|
-| 1 | 10 cm | 10 cm | A-frame | Two legs: A + A. Bar: A | 2 Feet-A, platform 1, 3rd hole, one on each side |
-| 2 | 24 cm | 10 cm | A-frame | Two legs: A + A. Bar: A | 2 Feet-A, platform 2, 3rd hole, one on each side |
-| 3 | 38 cm | 10 cm | A-frame | Two legs: A + A. Bar: A | 2 Feet-A, platform 3, 3rd hole, one on each side |
-| 4 | 52 cm | 14 cm | Tripod | Post: A + A + A. Left brace: C. Right brace: B + B | Platform 4, 3rd hole, and 2 Feet-B, one on each side |
-| 5 | 58 cm | 18 cm | Tripod | Post: C + C. Left brace: C + C. Right brace: B + D | Platform 5, 1st hole, and 2 Feet-C, one on each side |
+| 1 | 10 cm | 10 cm | A-frame | Two legs: A + A. Bar: A | 2 Feet-A, platform 2, 1st hole, one on each side |
+| 2 | 24 cm | 10 cm | A-frame | Two legs: A + A. Bar: A | 2 Feet-A, platform 3, 1st hole, one on each side |
+| 3 | 38 cm | 10 cm | A-frame | Two legs: A + A. Bar: A | 2 Feet-A, platform 4, 1st hole, one on each side |
+| 4 | 52 cm | 14 cm | Tripod | Post: A + A + A. Left brace: C. Right brace: B + B | Platform 5, 1st hole, and 2 Feet-B, one on each side |
+| 5 | 58 cm | 18 cm | Tripod | Post: C + C. Left brace: C + C. Right brace: B + D | Platform 5, 3rd hole, and 2 Feet-C, one on each side |
 | 6 | 75 cm | 34 cm | Middle bar of the large frame | Bar: C | The two legs of the frame |
 | 7 | 89 cm | 47 cm | Top bar of the large frame | Bar: A | The two legs of the frame |
 
-The two legs of the large frame are made of D + D + C + D + D. They start from 2 Feet-D, platform 5, 3rd hole, one on each side.
+The two legs of the large frame are made of D + D + C + D + D. They start from 2 Feet-D, platform 6, 1st hole, one on each side.
 
 ## The assembly
 
@@ -43,9 +43,9 @@ The two legs of the large frame are made of D + D + C + D + D. They start from 2
 
 The gestures are detailed in the basics of the system: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
 
-1. **The base.** Link the 7 Platform-C in a straight line.
+1. **The base.** Link the 6 Platform-C in a straight line.
 2. **The feet.** Clip them into the slots of the platforms, at the places given in the table: 6 Feet-A, 2 Feet-B, 2 Feet-C and 2 Feet-D.
-3. **The Fundaments.** Press one onto each foot (12), and one into each of these holes: platform 4, 3rd hole; platform 5, 1st hole; platform 6, 1st hole.
+3. **The Fundaments.** Press one onto each foot (12), and one into each of these holes: platform 5, 1st and 3rd holes; platform 6, 3rd hole.
 4. **The three A-frames.** An elbow of two Joint-A at each end of the legs, and a bar between them. Slide the Joint-E onto the bar before you close it.
 5. **The two tripods.** An elbow of two Joint-A at the bottom and at the top of the post. Slide two Joint-B onto the post before you close the top. Each brace starts from an elbow in its Fundament and ends with a Joint-A bolted to a Joint-B.
 6. **The legs of the large frame.** Slide two Joint-B onto each, one for the bottom bar, the other for the middle bar. Close the top with a Joint-A. Hold them: nothing braces them yet.

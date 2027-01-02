@@ -23,19 +23,19 @@ Une voie verticale en cul-de-sac. Le train y recule, monte jusqu'à s'arrêter, 
 
 ## La place de chaque support
 
-Les distances se mesurent le long de la voie, depuis son entrée. La hauteur va de la table au milieu des rails. Gauche et droite se lisent en avançant vers la flèche. Pour les tubes, A veut dire Support-A, B Support-B, et ainsi de suite. Comptez les plateformes depuis l'entrée.
+Les distances se mesurent le long de la voie, depuis son entrée. La hauteur va de la table au milieu des rails. Gauche et droite se lisent en avançant vers la flèche. Pour les tubes, A veut dire Support-A, B Support-B, et ainsi de suite. Comptez les plateformes depuis l'entrée, et leurs trous aussi.
 
 | N° | Distance de l'entrée | Hauteur de la voie | Support | Tubes, de bas en haut | Posé sur |
 |---|---|---|---|---|---|
-| 1 | 10 cm | 10 cm | Chevalet en A | Deux jambes : A + A. Barre : A | 2 Feet-A, plateforme 1, 3e trou, un de chaque côté |
-| 2 | 24 cm | 10 cm | Chevalet en A | Deux jambes : A + A. Barre : A | 2 Feet-A, plateforme 2, 3e trou, un de chaque côté |
-| 3 | 38 cm | 10 cm | Chevalet en A | Deux jambes : A + A. Barre : A | 2 Feet-A, plateforme 3, 3e trou, un de chaque côté |
-| 4 | 52 cm | 14 cm | Trépied | Poteau : A + A + A. Jambe de force gauche : C. Jambe de force droite : B + B | Plateforme 4, 3e trou, et 2 Feet-B, un de chaque côté |
-| 5 | 58 cm | 18 cm | Trépied | Poteau : C + C. Jambe de force gauche : C + C. Jambe de force droite : B + D | Plateforme 5, 1er trou, et 2 Feet-C, un de chaque côté |
+| 1 | 10 cm | 10 cm | Chevalet en A | Deux jambes : A + A. Barre : A | 2 Feet-A, plateforme 2, 1er trou, un de chaque côté |
+| 2 | 24 cm | 10 cm | Chevalet en A | Deux jambes : A + A. Barre : A | 2 Feet-A, plateforme 3, 1er trou, un de chaque côté |
+| 3 | 38 cm | 10 cm | Chevalet en A | Deux jambes : A + A. Barre : A | 2 Feet-A, plateforme 4, 1er trou, un de chaque côté |
+| 4 | 52 cm | 14 cm | Trépied | Poteau : A + A + A. Jambe de force gauche : C. Jambe de force droite : B + B | Plateforme 5, 1er trou, et 2 Feet-B, un de chaque côté |
+| 5 | 58 cm | 18 cm | Trépied | Poteau : C + C. Jambe de force gauche : C + C. Jambe de force droite : B + D | Plateforme 5, 3e trou, et 2 Feet-C, un de chaque côté |
 | 6 | 75 cm | 34 cm | Barre du milieu du grand cadre | Barre : C | Les deux jambes du cadre |
 | 7 | 89 cm | 47 cm | Barre du sommet du grand cadre | Barre : A | Les deux jambes du cadre |
 
-Les deux jambes du grand cadre sont faites de D + D + C + D + D. Elles partent de 2 Feet-D, plateforme 5, 3e trou, un de chaque côté.
+Les deux jambes du grand cadre sont faites de D + D + C + D + D. Elles partent de 2 Feet-D, plateforme 6, 1er trou, un de chaque côté.
 
 ## Le montage
 
@@ -43,9 +43,9 @@ Les deux jambes du grand cadre sont faites de D + D + C + D + D. Elles partent d
 
 Les gestes sont détaillés dans Les bases du système : [lier deux plateformes](/legacy/basics#la-liaison-des-plateformes), [le coude de deux Joint-A](/legacy/basics#joint-a-sur-joint-a) et [deux tubes bout à bout](/legacy/basics#joint-c).
 
-1. **La base.** Liez les 7 Platform-C en ligne droite.
+1. **La base.** Liez les 6 Platform-C en ligne droite.
 2. **Les pieds.** Accrochez-les dans les fentes des plateformes, aux places du tableau : 6 Feet-A, 2 Feet-B, 2 Feet-C et 2 Feet-D.
-3. **Les Fundament.** Pressez-en un sur chaque pied (12), et un dans chacun de ces trous : plateforme 4, 3e trou ; plateforme 5, 1er trou ; plateforme 6, 1er trou.
+3. **Les Fundament.** Pressez-en un sur chaque pied (12), et un dans chacun de ces trous : plateforme 5, 1er et 3e trous ; plateforme 6, 3e trou.
 4. **Les trois chevalets.** Un coude de deux Joint-A à chaque bout des jambes, et une barre entre les deux. Enfilez le Joint-E sur la barre avant de la fermer.
 5. **Les deux trépieds.** Un coude de deux Joint-A en bas et en haut du poteau. Enfilez deux Joint-B sur le poteau avant de fermer le haut. Chaque jambe de force part d'un coude dans son Fundament et finit par un Joint-A boulonné sur un Joint-B.
 6. **Les jambes du grand cadre.** Enfilez deux Joint-B sur chacune, l'un pour la barre du bas, l'autre pour celle du milieu. Fermez le haut par un Joint-A. Tenez-les : rien ne les cale encore.

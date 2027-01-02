@@ -36,7 +36,7 @@ function spike(kit, make) {
   if (!make) tools.track(points.filter((_, i) => i % 3 === 0 || i === points.length - 1), { length: L, at: (u) => at(u * L), tie: paint.fresh, spine: paint.fresh });
 
   // Les plateformes, bout à bout : leurs trous sont tous les 31,5 mm, un support dans chacun de ceux du tracé.
-  for (let i = -4; i <= 2; i++) tools.piece('platform-c', frame(V(i * 138.2 - 37.6, 0, 0), V(0, 1, 0), V(1, 0, 0)));
+  for (let i = -3; i <= 2; i++) tools.piece('platform-c', frame(V(i * 138.2 - 37.6, 0, 0), V(0, 1, 0), V(1, 0, 0)));
 
   // Au-delà, la voie continue tout droit jusque derrière le bord de l'image.
   const n0 = tools.made.length;
@@ -61,7 +61,7 @@ function spike(kit, make) {
     for (; before < tools.made.length; before++) stages.set(tools.made[before], stageOf(i, o[0]));
   }
 
-  const own = tools.made.filter((_, i) => i < n0 || i >= n1), sheet = tools.sheet(own, T.HAUT + 300 - T.XS, points[0].P.y - points[points.length - 1].P.y, [['main', 'ccccccc']], []);
+  const own = tools.made.filter((_, i) => i < n0 || i >= n1), sheet = tools.sheet(own, T.HAUT + 300 - T.XS, points[0].P.y - points[points.length - 1].P.y, [['main', 'cccccc']], []);
   const flat = (x) => T.HAUT + x - T.XS, more = stand(tools, { fit: true, read, thin: points.filter((_, i) => i % 4 === 0), spots: [0, 1, 2, 3, 4].map((i) => [flat(near + 69 + i * 138.2), 40]), base });
 
   // Le montage suit la voie dans l'autre sens, de la partie à plat vers le haut.
