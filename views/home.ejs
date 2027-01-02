@@ -51,7 +51,7 @@
     <div class="guides">
       <%
         // Trois colonnes de hauteur voisine, lues de haut en bas. Une rubrique absente de la liste se range à la fin.
-        const ORDER = ['start', 'legacy', 'founders', 'layout', 'figures', 'parts', 'drive', 'app', 'firmware', 'help'];
+        const ORDER = ['start', 'founders', 'legacy', 'layout', 'figures', 'parts', 'drive', 'app', 'firmware', 'help'];
         const rank = (s) => (ORDER.includes(s.id) ? ORDER.indexOf(s.id) : ORDER.length);
         const guides = sections.filter((s) => s.id !== 'zephyr').sort((a, b) => rank(a) - rank(b));
       %>
