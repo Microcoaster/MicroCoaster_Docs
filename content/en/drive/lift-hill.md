@@ -125,9 +125,11 @@ The chain has no tensioner, so it must be the length of the lift. Each segment i
 
 On the electric version, check the direction of the cell in its holder, then its charge: take it out and charge it in its charger. Check that the "On/Off" switch of the lift unit is up.
 
+If all this is right and nothing moves, the electronics are not necessarily at fault. A screw that is too long or too tight can block the chain, and the motor with it: see [A screw driven too deep](/help/troubleshooting#a-screw-driven-too-deep).
+
 ### The chain jams
 
-Check the screws of the segments first: too long or too tight, they block the chain. See [A screw driven too deep](/help/troubleshooting#a-screw-driven-too-deep).
+Check [the screws of the segments](/help/troubleshooting#a-screw-driven-too-deep) first.
 
 If the screws are right, unhook the chain, take the lift apart and look for remains in the chain channels. A toothbrush cleans the channel where the links feed in.
 

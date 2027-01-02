@@ -43,13 +43,15 @@ If the track flexes under the train, the fix is to add a support: see [Supports]
 | The train stalls at the foot of the lift | Not enough speed to jump onto the straight segment. Known on every kit | Help it with a finger |
 | Coaches come apart on the lift | Wrong fasteners in the lift segments | Use M2x4 |
 | The lift stays slow whatever the knob | The speed control changes the speed of the chain very little | Nothing to fix: this is normal |
-| The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, the − on the side where the track climbs, then charge it separately, in a charger. See [The lift's cell](/drive/lift-hill#the-cell) |
+| The lift does not turn | Cell flat or put in the wrong way round, or chain blocked by a screw | Check the direction of the cell, the − on the side where the track climbs, then charge it separately, in a charger. See [The lift's cell](/drive/lift-hill#the-cell). If the cell is good, the motor may only be blocked: see [A screw driven too deep](#a-screw-driven-too-deep) |
 
 ### A screw driven too deep
 
 The chain comes back down inside the lift, right behind the screws that hold the segments. A screw that is too long or too tight pushes the plastic inwards, and that plastic presses on the chain. The motor is not strong enough to pull the chain past it: the chain catches and stops.
 
-Look at the screws of every joint of the lift. Replace any M2x5 with an M2x4, and loosen a little the ones that are too tight. To tell the two lengths apart, see [Fasteners](/start/before-you-build#fasteners).
+You switch the lift on and nothing moves: it looks like an electronic fault. Yet the motor may be working perfectly well: the chain is simply holding it back.
+
+Look at the screws of every joint of the lift. Replace any M2x5 with an M2x4, and loosen a little the ones that are too tight. Then switch the lift back on and push the chain a little: if the screw was the cause, the motor starts again by itself. To tell the two lengths apart, see [Fasteners](/start/before-you-build#fasteners).
 
 ::assembly screw-jam | The lift from below, cut level with the screws. An M2x5 pushes the plastic against the chain, which catches. With an M2x4, the chain runs
 

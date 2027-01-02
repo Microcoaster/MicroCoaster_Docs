@@ -43,13 +43,15 @@ Si la voie plie sous le train, le remède est d'ajouter un support : voir [Les s
 | Le train cale au pied du lift | Pas assez de vitesse pour sauter sur le segment droit. Connu sur tous les kits | Aidez-le avec un doigt |
 | Les wagons se détachent sur le lift | Mauvaises vis dans les segments du lift | Utilisez des M2x4 |
 | Le lift reste lent quel que soit le réglage du bouton | Le bouton de vitesse change très peu la vitesse de la chaîne | Rien à corriger : c'est normal |
-| Le lift ne tourne pas | Accu vide ou placé à l'envers | Vérifiez le sens de l'accu, le − du côté où la voie monte, puis chargez-le à part, dans un chargeur. Voir [L'accu du lift](/drive/lift-hill#l-accu) |
+| Le lift ne tourne pas | Accu vide ou placé à l'envers, ou chaîne bloquée par une vis | Vérifiez le sens de l'accu, le − du côté où la voie monte, puis chargez-le à part, dans un chargeur. Voir [L'accu du lift](/drive/lift-hill#l-accu). Si l'accu est bon, le moteur est peut-être seulement bloqué : voir [Une vis trop enfoncée](#une-vis-trop-enfoncee) |
 
 ### Une vis trop enfoncée
 
 La chaîne redescend à l'intérieur du lift, juste derrière les vis qui tiennent les segments. Une vis trop longue ou trop serrée pousse le plastique vers l'intérieur, et ce plastique appuie sur la chaîne. Le moteur n'a pas assez de force pour la faire passer : elle bute et s'arrête.
 
-Regardez les vis de chaque jonction du lift. Remplacez les M2x5 par des M2x4, et desserrez un peu celles qui sont trop serrées. Pour reconnaître les deux longueurs, voir [Les vis](/start/before-you-build#les-vis).
+Vous mettez le lift en marche et rien ne bouge : on croit à une panne électronique. Pourtant, le moteur peut très bien marcher : il est seulement bloqué par la chaîne.
+
+Regardez les vis de chaque jonction du lift. Remplacez les M2x5 par des M2x4, et desserrez un peu celles qui sont trop serrées. Remettez ensuite le lift en marche et poussez un peu la chaîne : si c'était la vis, le moteur repart tout seul. Pour reconnaître les deux longueurs, voir [Les vis](/start/before-you-build#les-vis).
 
 ::assembly screw-jam | Le lift vu par-dessous, coupé à la hauteur des vis. Une M2x5 pousse le plastique contre la chaîne, qui bute. Avec une M2x4, la chaîne tourne
 

@@ -125,9 +125,11 @@ La chaîne n'a pas de tendeur, elle doit donc avoir la longueur du lift. Chaque 
 
 Sur la version électrique, vérifiez le sens de l'accu dans son logement, puis sa charge : sortez-le et chargez-le dans son chargeur. Vérifiez que l'interrupteur « On/Off » du bloc du lift est relevé.
 
+Si tout est bon et que rien ne bouge, ce n'est pas forcément l'électronique. Une vis trop longue ou trop serrée peut bloquer la chaîne, et le moteur avec : voir [Une vis trop enfoncée](/help/troubleshooting#une-vis-trop-enfoncee).
+
 ### La chaîne se bloque
 
-Vérifiez d'abord les vis des segments : trop longues ou trop serrées, elles bloquent la chaîne. Voir [Une vis trop enfoncée](/help/troubleshooting#une-vis-trop-enfoncee).
+Vérifiez d'abord [les vis des segments](/help/troubleshooting#une-vis-trop-enfoncee).
 
 Si les vis sont bonnes, décrochez la chaîne, démontez le lift et cherchez des résidus dans les rainures de la chaîne. Une brosse à dents permet de nettoyer la rainure par laquelle les maillons entrent.
 
