@@ -4,7 +4,7 @@ nav: Kits and contents
 description: What each Legacy Series kit contains, how much track you get, the scale, and what is still on sale today.
 forum: legacy
 photo: kit
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 :::note Availability
@@ -30,6 +30,8 @@ Everything is modular: every part of a kit can be reused in a layout of your own
 Four kits were sold in the Legacy Series, from the smallest to the largest. Each name opens its sheet, with its photos and its price history. The manuals of these kits and the order in which to read them are presented in [The manuals and the guide](/start/manuals).
 
 ::kits
+
+::assembly kits-scale | The four layouts at the same scale, each with its train
 
 Prices are in euros. The first price is the starting price, the last price is the last one shown for the kit.
 

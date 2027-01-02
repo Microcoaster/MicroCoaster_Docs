@@ -4,7 +4,7 @@ nav: Kits et contenu
 description: Ce que contient chaque kit Legacy Series, la longueur de voie, l'échelle, et ce qui est encore en vente aujourd'hui.
 forum: legacy
 photo: kit
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 :::note Disponibilité
@@ -30,6 +30,8 @@ Tout est modulaire : chaque pièce d'un kit peut être réutilisée dans un circ
 Quatre kits ont été vendus dans la Legacy Series, du plus petit au plus grand. Chaque nom ouvre sa fiche, avec ses photos et l'historique de ses prix. Les manuels de ces kits et l'ordre dans lequel les lire sont présentés dans [Les manuels et le guide](/start/manuals).
 
 ::kits
+
+::assembly kits-scale | Les quatre circuits à la même échelle, chacun avec son train
 
 Les prix sont en euros. Le premier prix est le prix de départ, le dernier prix est le dernier affiché pour le kit.
 
