@@ -117,10 +117,13 @@ for (const [x, y] of [[161, 33], [161, 6], [76.6, 76], [76.6, 6]]) metal.push(li
   for (const s of all) { const g = new T.ExtrudeGeometry(s, { depth: 0.9 / k, bevelEnabled: false, curveSegments: 5 }).translate(-mx, -my, 0).scale(k, k, k).translate(111.2, 54.2, FRONT - 0.15); plastic.push(g); void signed; }
   console.log(`logotype : ${all.length} contours`);
 }
-/* Le bouton de vitesse, sur son embase ronde. */
-plastic.push(lie(turned([[0, 0], [13, 0], [13, 6.2], [12.4, 8.2], [10.6, 10], [8.2, 10.6], [7.8, 9.4], [0, 9.4]], 64), 94.5, 18, FRONT - 0.1));
-plastic.push(lie(turned([[0, 0], [6.4, 0], [6.4, 1.4], [5.9, 2], [5.2, 15.6], [4.6, 16.2], [0.7, 16.2], [0.5, 15.8], [0, 15.8]], 48), 94.5, 18, FRONT + 9));
-for (let i = 0; i < 18; i++) { const a = (2 * PI * i) / 18; plastic.push(new T.BoxGeometry(0.75, 0.9, 12.6).applyMatrix4(new T.Matrix4().makeRotationX(0.045)).translate(0, 5.75, 0).applyMatrix4(new T.Matrix4().makeRotationZ(a)).translate(94.5, 18, FRONT + 17.4)); }
+/* Le bouton de vitesse : son embase, un gros cylindre, sort de la façade en biais, et le bouton regarde vers le haut à 45°. */
+{
+  const TILT = PI / 4, tip = (g) => g.rotateX(TILT).translate(101.8, 32.5, 61.4); // l'axe +Y des pièces tournées part vers l'avant et vers le haut
+  plastic.push(tip(turned([[0, -25], [13, -25], [13, -4.4], [12.7, -2.6], [11.9, -1], [10.6, -0.1], [9.6, 0], [9.2, -0.5], [8.9, -2.2], [0, -2.2]], 72)));
+  plastic.push(tip(turned([[0, -2.4], [8.1, -2.4], [8.1, 0.6], [7.6, 1.2], [7.5, 8], [5.9, 27], [5.3, 27.6], [0.7, 27.6], [0.5, 27.2], [0, 27.2]], 56)));
+  for (let i = 0; i < 18; i++) plastic.push(tip(new T.BoxGeometry(0.8, 16, 0.9).applyMatrix4(new T.Matrix4().makeRotationX(-0.084)).translate(0, 18.4, 6.62).rotateY((2 * PI * i) / 18)));
+}
 /* L'interrupteur : l'écrou, le canon et le levier. */
 const SW = disc(123.5, 21);
 metal.push(face(SW(4.9, 6, PI / 6), B + 0.7, B + 3.2, 0.25, [SW(2.6, 24).reverse()]));

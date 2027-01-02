@@ -40,7 +40,7 @@ function follow({ look, read, x, u }) {
 const hill = (base) => { const made = figure(founders(base), null, null, HILL); made.scene.children.find((o) => o.isMesh && o.material.isShadowMaterial).position.y = 9.9 - 16.5; return made; };
 
 /* Le bloc motorisé, qui tourne sur lui-même. */
-const NEAR = [[[0.3, 0.35, 1], 420, [118, 42, 50]], [[0.1, 0.9, -1], 330, [110, 58, 0]], [[1, 0.7, 0.9], 360, [215, 25, 5]], [[-1, 0.5, 0.25], 420, [70, 55, 15]]]; // des gros plans de contrôle : t = 100, 101…
+const NEAR = [[[1, 1, 1], 620, [118, 40, 50]], [[1, 0.12, 0.1], 520, [118, 42, 60]], [[0.3, 0.35, 1], 420, [118, 42, 50]], [[0.1, 0.9, -1], 330, [110, 58, 0]], [[1, 0.7, 0.9], 360, [215, 25, 5]], [[-1, 0.5, 0.25], 420, [70, 55, 15]]]; // des gros plans de contrôle : t = 100, 101…
 const SLS = 0x34353a; // le nylon fritté, gris charbon
 function motor(base) {
   const kit = founders(base), set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 230 }), { scene, camera, look, paint } = set, tools = rig(kit, set);
