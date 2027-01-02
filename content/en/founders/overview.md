@@ -5,24 +5,38 @@ description: The first generation of MicroCoaster. What makes it different from 
 forum: founders
 status: legacy
 photo: cat:founders-kit-photo-1
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 The Founders Edition is the first MicroCoaster, sold to the first customers. It is no longer produced. Its owners are still supported with spare parts.
 
+::shots founders-box-cover | The Founders Edition box, with its yellow train | The Founders Edition box
+
 ::gallery founders-kit 2,4
 
-Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a voucher) in May 2023, then at €1,200 in 2024. It was limited to 100 units. 80 orders were shipped, over six months in 2023. The train was printed in yellow or grey. Its history is on the sheet of the [MicroCoaster Founders Edition](part:founders-kit). The train was also sold on its own: [Coasters: Maveriq train](part:founders-train-maveriq).
+Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a voucher) in May 2023, then at €1,200 in 2024. It was limited to 100 units. 80 orders were shipped, over six months in 2023. The train was printed in yellow or grey. Its full contents and its history are on the sheet of the [MicroCoaster Founders Edition](part:founders-kit). The train was also sold on its own: [Coasters: Maveriq train](part:founders-train-maveriq).
 
 ## What makes it different
 
 - The train was made with 3D printers. The Legacy train is injection moulded.
 - The parts have their own names: Tube, Platform-Extension and Crosstie, where the Legacy Series says Support-Beam, Feet and Track.
+- The tubes are exactly the same as the Support-Beams of the Legacy Series.
+- The rails are PTFE tubes, 3 mm in outer diameter and 1 mm in inner diameter. They clip into the Crossties.
+- The platforms have a thicker body. In each connection, a spring and a small cylindrical ball help to set the angle and hold it.
+- The joints have the same shape, but their collars are smooth inside. Those of the Legacy Series have thin ribs: they touch the tube less and slide on more easily.
 - The lift segments carry the prefix FE. On the shop they come with two flat chain links for each link with hook, where the Legacy segments come with four.
+
+::shots founders-joints-compare | Five Founders joints above the same five Legacy joints | Top, the Founders joints, with smooth collars. Bottom, the same ones in the Legacy Series, with their ribs
 
 :::warning Do not mix Founders and Legacy track
 Mixing the two tracks is not recommended. There is no adapter.
 :::
+
+## The lift
+
+The Lift-Unit-1 is electric. A Li-ion 18650 battery powers it and recharges through the USB port. The knob sets the speed of the chain.
+
+Inside, the electronics come down to two off-the-shelf boards: an "18650 Battery Shield V3", which also handles charging, and a motor speed controller.
 
 ## Assembly
 

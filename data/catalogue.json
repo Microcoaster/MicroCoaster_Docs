@@ -1534,8 +1534,8 @@
    ],
    "basis": "shop",
    "role": {
-    "en": "The two running rails, snow grey.",
-    "fr": "Les deux rails de roulement, gris neige."
+    "en": "The two running rails, snow grey: PTFE tubes, 3 mm outside and 1 mm inside.",
+    "fr": "Les deux rails de roulement, gris neige : des tubes en PTFE de 3 mm à l'extérieur et 1 mm à l'intérieur."
    },
    "place": {
     "en": "On each side of the crossties. The wheels of the train run on them.",
@@ -5512,8 +5512,8 @@
     "fr": "Bons de réservation en mai 2023, précommandes à partir du 1er juin 2023, encore affiché mi-2024"
    },
    "role": {
-    "en": "The first MicroCoaster kit, limited to 100 units: 1,270 pieces, 19 ft of track, an electric lift unit whose chain speed is set with a knob, and a train printed in yellow or grey.",
-    "fr": "Le premier kit MicroCoaster, limité à 100 exemplaires : 1 270 pièces, 19 ft de voie, un lift électrique dont la vitesse de chaîne se règle avec un bouton, et un train imprimé en jaune ou en gris."
+    "en": "The first MicroCoaster kit, limited to 100 units: 1,226 pieces at first, then 1,270 in 2024, 19 ft of track, an electric lift unit whose chain speed is set with a knob, and a train printed in yellow or grey.",
+    "fr": "Le premier kit MicroCoaster, limité à 100 exemplaires : 1 226 pièces au départ, puis 1 270 en 2024, 19 ft de voie, un lift électrique dont la vitesse de chaîne se règle avec un bouton, et un train imprimé en jaune ou en gris."
    },
    "place": {
     "en": "A complete layout on its own. Its spare parts are the Founders Edition parts of this catalogue.",
@@ -5533,8 +5533,8 @@
       "fr": "Pièces"
      },
      "v": {
-      "en": "1,270",
-      "fr": "1 270"
+      "en": "1,226 in 2023, 1,270 in 2024",
+      "fr": "1 226 en 2023, 1 270 en 2024"
      }
     },
     {
@@ -5542,7 +5542,7 @@
       "en": "Age",
       "fr": "Âge"
      },
-     "v": "10+"
+     "v": "12+"
     },
     {
      "k": {
@@ -5557,8 +5557,18 @@
       "fr": "Lift"
      },
      "v": {
-      "en": "Electric Lift-Unit-1, speed set with a potentiometer",
-      "fr": "Lift-Unit-1 électrique, vitesse réglée par potentiomètre"
+      "en": "Electric Lift-Unit-1, speed set with a potentiometer, USB charging port",
+      "fr": "Lift-Unit-1 électrique, vitesse réglée par potentiomètre, recharge par port USB"
+     }
+    },
+    {
+     "k": {
+      "en": "Battery",
+      "fr": "Accu"
+     },
+     "v": {
+      "en": "Li-ion 18650, not included, nor is the charger",
+      "fr": "Li-ion 18650, non fourni, chargeur non plus"
      }
     },
     {
@@ -5637,7 +5647,206 @@
      "fr": "Les 80 commandes de 2023 ont été expédiées en six mois."
     }
    ],
-   "shopText": "MICROCOASTER – Founders Edition\n210423 | 1270 pcs | Age 10+\nEngineering performance train.\nMovable platform for quick adjustments.\nFlexible track for every shape imaginable.\n+ New parts and more supports than originally sold.\n+ 2 Year guarantee on all parts.\nIntroducing the Electrical Lift-Unit-1. Seamlessly elevate your train with pinpoint precision, by controlling the chain speed with a potentiometer.\nEarly-Adopters earn more! + free Brake-Station"
+   "shopText": "MICROCOASTER – Founders Edition\n210423 | 1270 pcs | Age 10+\nEngineering performance train.\nMovable platform for quick adjustments.\nFlexible track for every shape imaginable.\n+ New parts and more supports than originally sold.\n+ 2 Year guarantee on all parts.\nIntroducing the Electrical Lift-Unit-1. Seamlessly elevate your train with pinpoint precision, by controlling the chain speed with a potentiometer.\nEarly-Adopters earn more! + free Brake-Station",
+   "includes": [
+    {
+     "qty": 17,
+     "part": "founders-platform-a"
+    },
+    {
+     "qty": 34,
+     "part": "founders-platform-b"
+    },
+    {
+     "qty": 7,
+     "part": "founders-platform-c"
+    },
+    {
+     "qty": 3,
+     "part": "founders-platform-d"
+    },
+    {
+     "qty": 3,
+     "part": "founders-platform-e"
+    },
+    {
+     "qty": 4,
+     "part": "founders-platform-extension-a",
+     "label": "Feet-A"
+    },
+    {
+     "qty": 8,
+     "part": "founders-platform-extension-b",
+     "label": "Feet-B"
+    },
+    {
+     "qty": 12,
+     "part": "founders-platform-extension-c",
+     "label": "Feet-C"
+    },
+    {
+     "qty": 4,
+     "part": "founders-platform-extension-d",
+     "label": "Feet-D"
+    },
+    {
+     "qty": 55,
+     "part": "founders-fundament"
+    },
+    {
+     "qty": 6,
+     "part": "founders-tube-a"
+    },
+    {
+     "qty": 21,
+     "part": "founders-tube-b"
+    },
+    {
+     "qty": 17,
+     "part": "founders-tube-c"
+    },
+    {
+     "qty": 17,
+     "part": "founders-tube-d"
+    },
+    {
+     "qty": 17,
+     "part": "founders-tube-e"
+    },
+    {
+     "qty": 150,
+     "part": "founders-joint-a"
+    },
+    {
+     "qty": 14,
+     "part": "founders-joint-b"
+    },
+    {
+     "qty": 22,
+     "part": "founders-joint-c"
+    },
+    {
+     "qty": 4,
+     "part": "founders-joint-d"
+    },
+    {
+     "qty": 4,
+     "part": "founders-joint-e"
+    },
+    {
+     "qty": 500,
+     "part": "founders-crosstie-a-pack",
+     "label": "Crosstie-A"
+    },
+    {
+     "qty": 36,
+     "part": "founders-crosstie-b"
+    },
+    {
+     "qty": 4,
+     "part": "founders-crosstie-c"
+    },
+    {
+     "qty": 3,
+     "label": "Crosstie-D",
+     "pic": "fe-crosstie-d"
+    },
+    {
+     "qty": 1,
+     "part": "founders-track-spine",
+     "label": "Spine"
+    },
+    {
+     "qty": 2,
+     "part": "founders-rails",
+     "label": "Rail"
+    },
+    {
+     "qty": 4,
+     "label": "Spine-Joint",
+     "pic": "fe-spine-joint"
+    },
+    {
+     "qty": 8,
+     "label": "Rail-Joint",
+     "pic": "fe-rail-joint"
+    },
+    {
+     "qty": 1,
+     "label": "Lift-Unit-1",
+     "pic": "fe-lift-unit"
+    },
+    {
+     "qty": 4,
+     "label": "Lift-Segment",
+     "pic": "fe-lift-segment"
+    },
+    {
+     "qty": 1,
+     "label": "Lift-Top",
+     "pic": "fe-lift-top"
+    },
+    {
+     "qty": 160,
+     "part": "founders-chain-link-hook",
+     "label": "Chain-A"
+    },
+    {
+     "qty": 80,
+     "part": "founders-chain-link-flat",
+     "label": "Chain-B"
+    },
+    {
+     "qty": 1,
+     "label": "Catwalk",
+     "pic": "fe-catwalk"
+    },
+    {
+     "qty": 4,
+     "label": "Catwalk-Bracket",
+     "pic": "fe-catwalk-bracket"
+    },
+    {
+     "qty": 1,
+     "label": "Brake-Run",
+     "pic": "fe-brake-run"
+    },
+    {
+     "qty": 1,
+     "part": "founders-train-maveriq",
+     "label": "Maveriq"
+    },
+    {
+     "qty": 1,
+     "label": "Cam Mount",
+     "pic": "fe-cam-mount"
+    },
+    {
+     "qty": 1,
+     "label": "Spacing-Tool",
+     "pic": "fe-spacing-tool"
+    },
+    {
+     "qty": 90,
+     "label": "M3 + nut",
+     "pic": "fe-m3"
+    },
+    {
+     "qty": 30,
+     "label": "M2",
+     "pic": "fe-m2"
+    },
+    {
+     "qty": 1,
+     "label": "Hex-Key M3",
+     "pic": "fe-hex-m3"
+    },
+    {
+     "qty": 1,
+     "label": "Hex-Key M2",
+     "pic": "fe-hex-m2"
+    }
+   ]
   },
   {
    "id": "founders-train-maveriq",

@@ -5,24 +5,38 @@ description: La première génération de MicroCoaster. Ce qui la distingue de l
 forum: founders
 status: legacy
 photo: cat:founders-kit-photo-1
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 La Founders Edition est le premier MicroCoaster, vendu aux premiers acheteurs. Elle n'est plus produite. Ses propriétaires sont toujours dépannés en pièces détachées.
 
+::shots founders-box-cover | La boîte de la Founders Edition, avec son train jaune | La boîte de la Founders Edition
+
 ::gallery founders-kit 2,4
 
-Les précommandes ont ouvert le 1er juin 2023. Le kit était affiché à 690 € (590 € avec un bon) en mai 2023, puis à 1 200 € en 2024. Il était limité à 100 exemplaires. 80 commandes ont été expédiées, en six mois, en 2023. Le train était imprimé en jaune ou en gris. Son historique est sur la fiche du [MicroCoaster Founders Edition](part:founders-kit). Le train était aussi vendu seul : [Coasters: Maveriq train](part:founders-train-maveriq).
+Les précommandes ont ouvert le 1er juin 2023. Le kit était affiché à 690 € (590 € avec un bon) en mai 2023, puis à 1 200 € en 2024. Il était limité à 100 exemplaires. 80 commandes ont été expédiées, en six mois, en 2023. Le train était imprimé en jaune ou en gris. Son contenu complet et son historique sont sur la fiche du [MicroCoaster Founders Edition](part:founders-kit). Le train était aussi vendu seul : [Coasters: Maveriq train](part:founders-train-maveriq).
 
 ## Ce qui la distingue
 
 - Le train a été fabriqué avec des imprimantes 3D. Le train Legacy est moulé par injection.
 - Les pièces ont leurs propres noms : Tube, Platform-Extension et Crosstie, là où la Legacy Series dit Support-Beam, Feet et Track.
+- Les tubes sont exactement les mêmes que les Support-Beams de la Legacy Series.
+- Les rails sont des tubes en PTFE de 3 mm de diamètre extérieur et 1 mm de diamètre intérieur. Ils se clipsent dans les Crossties.
+- Les plateformes ont un corps plus épais. Dans chaque liaison, un ressort et une petite bille cylindrique aident à régler l'angle et à le garder.
+- Les joints ont la même forme, mais leurs colliers sont lisses à l'intérieur. Ceux de la Legacy Series ont de fines nervures : ils touchent moins le tube et s'enfilent plus facilement.
 - Les segments du lift portent le préfixe FE. Sur la boutique, ils sont livrés avec deux maillons plats pour un maillon à crochet, là où les segments Legacy en ont quatre.
+
+::shots founders-joints-compare | Cinq joints Founders au-dessus des cinq mêmes joints Legacy | En haut, les joints Founders, aux colliers lisses. En bas, les mêmes en Legacy Series, avec leurs nervures
 
 :::warning Ne mélangez pas les voies Founders et Legacy
 Il n'est pas recommandé de mélanger les deux voies. Il n'existe pas d'adaptateur.
 :::
+
+## Le lift
+
+Le Lift-Unit-1 est électrique. Un accu Li-ion 18650 l'alimente et se recharge par le port USB. Le bouton règle la vitesse de la chaîne.
+
+À l'intérieur, l'électronique tient en deux cartes du commerce : un support d'accu « 18650 Battery Shield V3 », qui s'occupe aussi de la charge, et un variateur de vitesse pour moteur.
 
 ## Montage
 
