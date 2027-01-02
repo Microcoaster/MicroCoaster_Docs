@@ -60,7 +60,6 @@ The name of the page is written next to each subject.
 - [Double down](/layout/double-down)
 - [Drawbar](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
 - [Drops and hills](/layout/physics#drops-and-hills) Coaster physics
-- [Eight inversions, layout](/layout/eight-inversions)
 - [Element](/layout/physics#the-art-of-shaping) Coaster physics
 - [Elements, one page each](/layout/elements)
 - [Energy](/layout/physics#energy) Coaster physics
@@ -247,7 +246,7 @@ The pages of the documentation, in the order of the table of contents.
 - **Start here**: [Which generation do I have?](/start/generations), [The manuals and the guide](/start/manuals), [Before you build](/start/before-you-build), [Glossary](/start/glossary)
 - [Founders Edition](/founders/overview)
 - **Legacy Series**: [Legacy Series kits](/legacy/kits), [System fundamentals](/legacy/basics), [Laying and shaping the track](/legacy/track), [Starter Kit Lite manual](/legacy/lite-manual), [Starter Kit manual](/legacy/starter-manual), [Legacy Kit manual](/legacy/manual), [Assembling and fitting the chain](/legacy/chain), [The Legacy train](/legacy/train), [First run and settings](/legacy/first-run), [Legacy Series expansions](/legacy/expansions), [Taking apart, reusing, storing](/legacy/take-apart)
-- **Legacy Series layouts**: [Layouts to build](/layout/circuits), [The Legacy Plus layout](/legacy/plus-layout), [The triangle](/layout/triangle), [Under the lift](/layout/under-lift), [A desktop layout](/layout/compact), [The snail](/layout/snail), [A complete layout](/layout/classic), [The corner](/layout/corner), [The eye of the needle](/layout/needle), [Four inversions](/layout/four-inversions), [Eight inversions](/layout/eight-inversions), [Designing a layout](/layout/design), [Coaster physics](/layout/physics)
+- **Legacy Series layouts**: [Layouts to build](/layout/circuits), [The Legacy Plus layout](/legacy/plus-layout), [The triangle](/layout/triangle), [Under the lift](/layout/under-lift), [A desktop layout](/layout/compact), [The snail](/layout/snail), [A complete layout](/layout/classic), [The corner](/layout/corner), [The eye of the needle](/layout/needle), [Four inversions](/layout/four-inversions), [Designing a layout](/layout/design), [Coaster physics](/layout/physics)
 - **Legacy Series elements**: [Elements](/layout/elements), [Joining an element](/layout/joining), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Tall top hat](/layout/top-hat-tall), [101-degree top hat](/layout/top-hat-launch), [Helix](/layout/helix), [S-curve](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Spike](/layout/spike)
 - **Legacy Series modules**: [Modules](/drive/coming-soon), [Lift V1](/drive/lift-hill), [Brake run](/drive/brake-run)
 - **Zephyr**: [Zephyr](/zephyr/overview), [Printable all-in-one model](/zephyr/printable-model)

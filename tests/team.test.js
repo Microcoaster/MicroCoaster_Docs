@@ -26,7 +26,7 @@ const signIn = async (password) => {
   return { status: res.status, cookie: (res.headers.get('set-cookie') || '').split(';')[0] };
 };
 
-const INTERNAL = ['/modules/overview', '/modules/switch-track-board', '/modules/audio-module', '/drive/launch-track', '/drive/smart-lift-hill', '/firmware/protocol', '/app/getting-started', '/fr/modules/led'];
+const INTERNAL = ['/modules/overview', '/modules/switch-track-board', '/modules/audio-module', '/drive/launch-track', '/drive/smart-lift-hill', '/firmware/protocol', '/app/getting-started', '/fr/modules/led', '/layout/eight-inversions', '/fr/layout/eight-inversions'];
 
 test('une page interne répond 404 au public', async () => {
   for (const path of INTERNAL) assert.strictEqual((await get(path)).status, 404, path);
@@ -67,7 +67,7 @@ test('cinq essais ratés bloquent la connexion', async () => {
 });
 
 /* Fichiers statiques des pages internes : schémas, photos, vignettes, fichiers de travail. */
-const TEAM_FILES = ['/js/diagrams.js', '/css/diagrams.css', '/img/photos/t-pcb-800.webp', '/img/photos/t-launch-1000.avif', '/img/photos/switch-1000.webp', '/img/nav/modules.webp', '/img/nav/firmware.webp', '/img/nav/app.webp', '/img/photos/manifest.json', '/img/manual/manifest.json', '/video/LISEZMOI.txt'];
+const TEAM_FILES = ['/scenes/eight.json', '/img/assembly/eight.webp', '/img/assembly/on-ride-eight-840.webp', '/img/circuits/eight-960.webp', '/img/manual/eight3d/01-840.webp', '/js/diagrams.js', '/css/diagrams.css', '/img/photos/t-pcb-800.webp', '/img/photos/t-launch-1000.avif', '/img/photos/switch-1000.webp', '/img/nav/modules.webp', '/img/nav/firmware.webp', '/img/nav/app.webp', '/img/photos/manifest.json', '/img/manual/manifest.json', '/video/LISEZMOI.txt'];
 
 test("les fichiers des pages internes ne sont servis qu'à l'équipe", async () => {
   team.reset();

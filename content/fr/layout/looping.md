@@ -5,7 +5,7 @@ forum: circuits
 updated: 2027-01-02
 ---
 
-Un tour vertical complet, en forme de goutte. Le train passe la tête en bas au sommet, puis ressort à côté de son entrée. Cette taille demande plus de descente qu'un lift de kit n'en donne. Quatre circuits en montrent un plus petit : [Un circuit complet](/layout/classic), [Quatre inversions](/layout/four-inversions), [Le chas de l'aiguille](/layout/needle) et [Huit inversions](/layout/eight-inversions).
+Un tour vertical complet, en forme de goutte. Le train passe la tête en bas au sommet, puis ressort à côté de son entrée. Cette taille demande plus de descente qu'un lift de kit n'en donne. Trois circuits en montrent un plus petit : [Un circuit complet](/layout/classic), [Quatre inversions](/layout/four-inversions) et [Le chas de l'aiguille](/layout/needle).
 
 ::assembly fig-looping | Le train monte un flanc, passe le sommet la tête en bas et ressort à côté de son entrée
 

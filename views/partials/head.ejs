@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="<%= title ? title + ' · ' : '' %>MicroCoaster Docs">
   <meta property="og:description" content="<%= description || t('site.description') %>">
-  <meta property="og:image" content="<%= origin %>/img/photos/kit-1600.webp">
+  <meta property="og:image" content="<%= origin %><%= locals.image || '/img/photos/kit-1600.webp' %>">
   <%_ if (indexed) { -%>
   <meta property="og:url" content="<%= origin %><%= canonical %>">
   <%_ } -%>

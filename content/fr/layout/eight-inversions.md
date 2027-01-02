@@ -2,6 +2,7 @@
 title: Huit inversions
 description: Le plus grand circuit de la documentation : un lift de 83 cm, 8,65 m de voie et huit inversions. Dimensions, pièces à ajouter, montage en images et vue à bord.
 forum: circuits
+access: team
 updated: 2027-01-02
 toc: 2
 ---

@@ -83,10 +83,14 @@ const TEAM_FILES = new RegExp(
     'js/diagrams\\.js|css/diagrams\\.css|' +
     'img/photos/(?:t-pcb|t-launch|t-tracks|switch|switch-b|launch-dark|launch-close)-[0-9a-z]+\\.(?:webp|avif)|' +
     'img/nav/(?:modules|app|firmware)\\.webp|' +
+    'img/(?:assembly/(?:assemble-|on-ride-)?eight|circuits/eight)(?:-\\d+)?\\.webp|img/manual/eight3d/.+|' +
     'img/[a-z]+/manifest\\.json|video/LISEZMOI\\.txt' +
     ')$',
   'i'
 );
+
+/** Vues 3D des pages réservées : un circuit retiré du public le temps qu'on le monte en vrai. */
+const TEAM_SCENES = new Set(['eight']);
 
 /* Adresse publique du site. Sans PUBLIC_URL, elle vient de la requête : seuls un nom d'hôte bien formé et les
    protocoles http et https sont repris, jamais un texte quelconque envoyé par le visiteur. */
@@ -96,6 +100,15 @@ function originOf(req) {
   const host = req.get('host') || '';
   if (!/^(?:\[[0-9a-f:]+\]|[a-z0-9.-]+)(?::\d{1,5})?$/i.test(host)) return '';
   return `${req.protocol === 'https' ? 'https' : 'http'}://${host}`;
+}
+
+/** Image d'un lien partagé : la première de la page. Une animation donne son image fixe ; sans image, la photo du kit. */
+function shareImage(html) {
+  for (const [, file] of String(html || '').matchAll(/["' ](\/img\/(?:assembly|catalogue|photos|manual)\/[\w./-]+\.webp)/g)) {
+    const still = file.replace(/^(\/img\/(?:assembly|manual)\/.+?)(?:-840|-1680)?\.webp$/, '$1-1680.webp');
+    if (!/-480\.webp$/.test(still) && fs.existsSync(path.join(root, 'assets', still))) return still;
+  }
+  return '/img/photos/kit-1600.webp';
 }
 
 /** Une description de page tient en 160 caractères : au-delà, elle s'arrête à la fin d'une phrase, sinon d'un mot. */
@@ -186,6 +199,7 @@ function create() {
 
   // Les scènes 3D des pages de montage (data/scenes/<kit>.json), lues par assets/js/scene.js.
   app.get('/scenes/:kit([a-z0-9-]+).json', (req, res, next) => {
+    if (!req.team && TEAM_SCENES.has(req.params.kit)) return next();
     res.sendFile(path.join(root, 'data', 'scenes', `${req.params.kit}.json`), { cacheControl: false, headers: { 'Cache-Control': production ? 'public, no-cache' : 'no-store' } }, (err) => err && next());
   });
 
@@ -382,13 +396,12 @@ function create() {
     const edition = lookup(lang, `parts.${item.edition}`);
     const named = !edition || item.name.includes(edition) ? catalogue.title(item, lang) : `${catalogue.title(item, lang)} · ${edition}`;
     const role = item.role ? typo(lang, item.role[lang]) : '';
-    res.render('part', { ...locals(req, lang, `parts/${item.id}`), title: named, description: brief(`${named.replace(' · ', ', ')}. ${role}`), item });
+    res.render('part', { ...locals(req, lang, `parts/${item.id}`), title: named, description: brief(`${named.replace(' · ', ', ')}. ${role}`), item, image: shareImage(`"${catalogue.src(catalogue.cover(item))}"`) });
   });
 
   app.get(langPath, (req, res) => {
     const lang = langOf(req);
-    // Le titre de l'onglet dit ce qu'est le site, dans la langue de la page.
-    res.render('home', { ...locals(req, lang, ''), title: lookup(lang, 'home.kicker'), description: lookup(lang, 'site.description') });
+    res.render('home', { ...locals(req, lang, ''), title: '', description: lookup(lang, 'site.description') });
   });
 
   // Le manuel tenait sur trois pages : leurs anciennes adresses mènent au manuel entier.
@@ -422,6 +435,7 @@ function create() {
       ...locals(req, lang, slug),
       title: page.title,
       description: brief(page.description),
+      image: shareImage(page.html),
       page: req.team || !page.publicHtml ? page : { ...page, html: page.publicHtml },
       previous: page.prev ? data.pages.get(page.prev) : at > 0 ? data.pages.get(order[at - 1]) : null,
       following: page.next ? data.pages.get(page.next) : at < order.length - 1 ? data.pages.get(order[at + 1]) : null,

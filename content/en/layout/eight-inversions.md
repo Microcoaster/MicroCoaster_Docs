@@ -2,6 +2,7 @@
 title: Eight inversions
 description: The largest layout in the documentation: an 83 cm lift, 8.65 m of track and eight inversions. Dimensions, parts to add, numbered build pictures and on-board view.
 forum: circuits
+access: team
 updated: 2027-01-02
 toc: 2
 ---
