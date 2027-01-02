@@ -14,7 +14,7 @@ import { three } from './three.js';
 /** Le top hat de 65 cm : quatre jambes du sommet au sol, deux barres, et deux chevalets bas. `row` : les plateformes, et le trou de la pièce `k`. */
 export const TALLEST = { quad: [[-302.8, 500], [312.2, 500]], tips: [40, 25.5], foot: 'd', row: [['c', 'c', 'c', 'a', 'a', 'a', 'c', 'c', 'b'], 3, -41] };
 export const TALLEST_SPOTS = [[29, 30], [170, 30], [452, 30], [1522, 40], [1795, 30], [1947, 20]];
-const G = 9810, SLOW = 0.17;
+const G = 9810, SLOW = 0.17, WEAR = 0.06; // ce que les roues et l'air prennent au train : 6 mm de hauteur tous les 100 mm de voie
 
 const WAY = 266.4, DOUBLE = [25, 160, 290, 490, 749, 1008, 1208, 1338, 1473]; // les appuis des deux figures à deux inversions
 /** `view` : la direction de l'œil ; `every` : l'écart visé entre deux supports ; `ground` : par où passe la base, si elle ne suit pas simplement la voie. */
@@ -119,8 +119,9 @@ export function figure(kit, name, make) {
   if (!made) tools.track(long, { count: COUNT, at: (u) => read(from + u * (to - from)), spine: paint.fresh });
 
   // Le train : v² = 2·g·(départ − hauteur).
-  const high = box.max.y, start = high + Math.max(26, 0.16 * (high - box.min.y)), DT = 0.004, TAIL = 125, train = tools.train(), line = open(kit, long);
-  const march = (a, b) => { const list = []; for (let x = a; x < b;) { list.push(x); x += Math.sqrt(2 * G * (start - read(clamp(x / L) * L).P.y)) * SLOW * DT; } return list; };
+  // L'élan : juste de quoi passer le point le plus difficile, hauteur et voie déjà parcourue comprises. Le train sort donc moins vite qu'il n'entre, sans jamais se traîner : plus de la moitié de sa vitesse lui reste (`rest`).
+  const high = box.max.y, hard = Math.max(...Array.from({ length: 401 }, (_, i) => read((i / 400) * L).P.y + (WEAR * i * L) / 400)), rest = (read(L).P.y + WEAR * (L + 600) - 0.32 * (read(0).P.y - WEAR * 500)) / 0.68, start = Math.max(hard + Math.max(26, 0.16 * (high - box.min.y)), rest), DT = 0.004, TAIL = 125, train = tools.train(), line = open(kit, long);
+  const march = (a, b) => { const list = []; for (let x = a; x < b;) { list.push(x); x += Math.sqrt(2 * G * (start - WEAR * x - read(clamp(x / L) * L).P.y)) * SLOW * DT; } return list; };
   const table = march(-out[0] - 25, L + out[1] + TAIL), total = Math.round((table.length * DT + 0.15) * 20) / 20;
   let deep = 0, still = 0;
   table.forEach((x, i) => { const y = read(clamp((x - 50) / L) * L).P.y; if (x > L * 0.3 && x < L * 0.75 && y > deep) { deep = y; still = i * DT; } });

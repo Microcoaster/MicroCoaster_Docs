@@ -14,7 +14,7 @@ import { stand } from './stand.js';
 import { three } from './three.js';
 import { builder } from './build-scene.js';
 
-const G = 9810, SLOW = 0.2, CLIMB = 290; // jusqu'où monte le milieu du train, au-dessus de la voie à plat
+const G = 9810, SLOW = 0.2, WEAR = 0.06, CLIMB = 290; // jusqu'où monte le milieu du train, au-dessus de la voie à plat
 const TUBE = { A: [22.65, 22.6], B: [36.65, 36.2], C: [59.38, 58.1], D: [96, 94.3], E: [156, 152.8] };
 
 /* L'ordre du montage : les chevalets, les deux trépieds, le cadre, ses barres, puis la jambe de force. */
@@ -74,7 +74,8 @@ function spike(kit, make) {
   camera.updateMatrixWorld(true);
   let edge = flat(300);
   while ([0, -60].some((y) => { const p = read(edge).P.add(V(0, y, 0)).project(camera); return p.x < 1.03 && p.y > -1.03; })) edge += 10;
-  const march = (from) => { const list = []; let s = from, w = -Math.sqrt(2 * G * CLIMB); while (s <= from && list.length < 9000) { list.push(s); w -= G * mid(s).t.y * SLOW * DT; s += w * SLOW * DT; } return list; };
+  // Les roues et l'air freinent le train dans les deux sens : il monte toujours aussi haut, et redescend un peu moins vite.
+  const march = (from) => { const list = []; let s = from, w = -Math.sqrt(2 * G * (CLIMB + WEAR * (from - 160))); while (s <= from && list.length < 9000) { list.push(s); w -= G * (mid(s).t.y + Math.sign(w) * WEAR) * SLOW * DT; s += w * SLOW * DT; } return list; };
   const table = march(edge + TAIL), best = Math.min(...table), top = table.indexOf(best) * DT, total = Math.round((table.length * DT + 0.2) * 20) / 20, still = top - 0.75;
   const pose = (time) => {
     train.place(line.poses(table[Math.min(table.length - 1, Math.floor((time >= total ? still : time) / DT))], kit.legacy.train));

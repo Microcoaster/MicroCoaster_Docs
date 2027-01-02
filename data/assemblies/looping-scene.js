@@ -159,7 +159,8 @@ function looping(kit, ride = false) {
       for (const h of holes) if (Math.round((Math.abs(h.at.x - tip.x) - 37.6) / 31.5) % 4 === 1) { const q = read(edge + (edge ? 1 : -1) * Math.abs(h.at.x - read(edge).P.x)); tools.support({ ...q, P: V(h.at.x, q.P.y, h.at.z), t: V(Math.sign(q.t.x), 0, 0), n: V(0, 1, 0) }, h.at.clone().setY(FLOOR)); }
     }
   };
-  const march = (step) => { const at = []; for (let s = -MORE + HIDE - 25; s < L + MORE - HIDE + 125; ) { at.push(s); for (let i = 0; i < 10; i++) s += Math.sqrt(2 * 9810 * (TOP + 60 - read(clamp(s / L) * L).P.y)) * 0.17 * (step / 10); } return at; };
+  // Les roues et l'air prennent au train 6 mm de hauteur tous les 100 mm : il sort moins vite qu'il n'entre.
+  const march = (step) => { const at = []; for (let s = -MORE + HIDE - 25; s < L + MORE - HIDE + 125; ) { at.push(s); for (let i = 0; i < 10; i++) s += Math.sqrt(2 * 9810 * (TOP + 60 + 0.06 * (L / 2 - s) - read(clamp(s / L) * L).P.y)) * 0.17 * (step / 10); } return at; };
   film.three = () => {
     if (!ride) extend();
     const STEP = 0.04, at = march(STEP), out = [[-1, 0], [1, L]].map(([w, s]) => { const q = read(s + w * (MORE - HIDE)); return { at: q.P, out: q.t.clone().multiplyScalar(w) }; });
