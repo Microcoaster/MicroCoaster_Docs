@@ -72,6 +72,7 @@ function add(model, m, extra = {}) {
   const sup = model.match(/^support-([a-e])$/);
   if (sup) Object.assign(piece, { part: 'legacy-support-beams', label: `Support-${LETTER[sup[1]]}`, sy: LENGTH[sup[1]] / MODEL_LENGTH[sup[1]], length: LENGTH[sup[1]] });
   if (model === 'screw-m2x4') Object.assign(piece, { part: 'legacy-m2-screws', label: 'M2x4' });
+  const lift = /^legacy-lift-segment-([abc])$/.exec(piece.part || ''); if (lift) piece.label = `Lift-Segment-${lift[1].toUpperCase()}`; // même nom que dans les autres kits
   pieces.push(piece);
   return piece;
 }
