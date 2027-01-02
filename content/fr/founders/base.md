@@ -31,7 +31,7 @@ Platform-D et Platform-E servent à raccorder une ligne au flanc d'une autre. Le
 
 ::assembly founders-post | Le Fundament, le tube, deux Joint-A boulonnés, puis l'embase de la traverse, que l'on incline
 
-1. Posez un [Fundament](part:founders-fundament) sur le trou de la plateforme.
+1. Posez un [Fundament](part:founders-fundament) sur le trou de la plateforme. Il est là pour le détail : le support tient aussi sans lui.
 2. Descendez le tube à travers le Fundament, jusqu'au fond du trou.
 3. Ce support sera étayé ou relié à un autre ? Enfilez maintenant son [Joint-B](part:founders-joint-b) : il n'entre que par le haut du tube.
 4. Enfoncez un [Joint-A](part:founders-joint-a) dans le haut du tube.

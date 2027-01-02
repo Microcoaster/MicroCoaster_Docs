@@ -3,6 +3,7 @@ title: Index général
 nav: Index général
 description: Tous les sujets et toutes les pièces de la documentation par ordre alphabétique, chacun avec le lien vers la page et la section qui le traite.
 forum: entraide
+thumb: cat:kit-legacy-kit-photo-1
 updated: 2027-01-02
 ---
 

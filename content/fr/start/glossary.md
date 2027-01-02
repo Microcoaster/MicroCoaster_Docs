@@ -3,6 +3,7 @@ title: Glossaire
 nav: Glossaire
 description: Les mots des manuels et de la documentation MicroCoaster, chacun avec une définition courte et la page où il est expliqué.
 forum: entraide
+thumb: cat:kit-starter-kit-photo-1
 updated: 2027-01-02
 ---
 

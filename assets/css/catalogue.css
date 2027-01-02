@@ -468,6 +468,10 @@ img[data-tone='cutout'] {
   color: var(--faint);
 }
 
+/* Sur une carte étroite, « Stock à voir en boutique » passe à la ligne */
+.pcard .stock.stock {
+  white-space: normal;
+}
 /* État de stock */
 .stock {
   display: inline-flex;

@@ -12,7 +12,12 @@ The lift pulls the train to the top of the layout with a chain. It is made of a 
 
 ::assembly founders-lift | The Lift-Unit-1, seen from every side
 
-The Lift-Unit-1 is electric. A Li-ion 18650 battery, not included, powers it. It recharges through the USB port. The large round knob sets the speed of the chain. The switch is right next to it.
+The Lift-Unit-1 is electric. A Li-ion 18650 battery, not included, powers it. It recharges through the USB port.
+
+- **The cover** slides straight up, and goes back the same way.
+- **The direction of the battery**: the − on the lift side, where the track climbs. The + on the other side, where the train comes in.
+
+The large round knob sets the speed of the chain. The switch is right next to it.
 
 Inside, the electronics come down to two off-the-shelf boards: an "18650 Battery Shield V3", which also handles charging, and a motor speed controller.
 
@@ -52,6 +57,7 @@ A hook comes back every third link. The kit contains 80 links with hook and 160 
 
 - Hold the pin of the link above the clip of the one before, then press it in until it clicks.
 - Keep all the hooks facing the same way, on the same side of the chain.
+- Fit it and close it as on the Legacy Series: it goes in through the top, runs down to the sprocket, and the motor brings it back up. See [Fitting the chain](/legacy/chain#fitting-the-chain).
 
 ## The climb
 

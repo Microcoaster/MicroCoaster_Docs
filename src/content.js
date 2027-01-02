@@ -95,6 +95,7 @@ function load(strings) {
           forum: meta.forum || 'entraide',
           status: meta.status || '',
           photo: meta.photo || '',
+          thumb: meta.thumb || '', // l'image des cartes précédent et suivant, à défaut de la photo
           // Page interne : sa rubrique l'est (nav.json, "team" : toute la rubrique, ou la liste de ses pages), ou son en-tête le dit (access: team).
           team: section.team === true || [].concat(section.team || []).includes(slug) || meta.access === 'team',
           next: meta.next || '', // la page « Suivant », quand l'ordre du menu n'est pas celui du lecteur

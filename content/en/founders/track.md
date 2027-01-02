@@ -3,6 +3,7 @@ title: Laying the Founders track
 nav: Laying the track
 description: Laying the track of the Founders Edition: the spine, its clips, the Crossties and the two rails, then joining two sections and supporting the track.
 forum: founders
+thumb: asm:founders-track
 updated: 2027-01-02
 ---
 

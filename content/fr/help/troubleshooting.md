@@ -5,7 +5,7 @@ forum: entraide
 updated: 2027-01-02
 ---
 
-Cette page est écrite pour la Legacy Series. Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème, posez la question dans le [forum Entraide](forum:f/entraide) : indiquez quel kit vous avez et ce que vous avez déjà essayé, et ajoutez une photo ou une courte vidéo. Pour une pièce cassée ou manquante, allez sur [Support et garantie](/help/support).
+Cette page est écrite pour la Legacy Series. Pour une Founders Edition, voir [Monter la Founders Edition](/founders/overview#monter-la-founders-edition). Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème, posez la question dans le [forum Entraide](forum:f/entraide) : indiquez quel kit vous avez et ce que vous avez déjà essayé, et ajoutez une photo ou une courte vidéo. Pour une pièce cassée ou manquante, allez sur [Support et garantie](/help/support).
 
 ## Le train ne finit pas le tour
 

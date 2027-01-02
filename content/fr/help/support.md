@@ -2,6 +2,7 @@
 title: Support et garantie
 description: Où demander de l'aide, ce que couvre la garantie, comment l'activer, que faire quand une pièce est cassée ou manquante, et comment joindre MicroCoaster.
 forum: entraide
+thumb: asm:joint-aa
 updated: 2027-01-02
 ---
 

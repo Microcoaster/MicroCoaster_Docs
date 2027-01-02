@@ -9,6 +9,7 @@ const compression = require('compression');
 const content = require('./content');
 const view = require('./view');
 const catalogue = require('./catalogue');
+const fitting = require('./fit');
 const stock = require('./stock');
 const team = require('./team');
 const { typo, deep } = require('./typo');
@@ -396,7 +397,7 @@ function create() {
     const edition = lookup(lang, `parts.${item.edition}`);
     const named = !edition || item.name.includes(edition) ? catalogue.title(item, lang) : `${catalogue.title(item, lang)} · ${edition}`;
     const role = item.role ? typo(lang, item.role[lang]) : '';
-    res.render('part', { ...locals(req, lang, `parts/${item.id}`), title: named, description: brief(`${named.replace(' · ', ', ')}. ${role}`), item, image: shareImage(`"${catalogue.src(catalogue.cover(item))}"`) });
+    res.render('part', { ...locals(req, lang, `parts/${item.id}`), title: named, description: brief(`${named.replace(' · ', ', ')}. ${role}`), item, fit: fitting.fit(item, lang), chapter: (kit, n) => fitting.chapter(kit, n, (slug) => current()[lang].pages.get(slug)), image: shareImage(`"${catalogue.src(catalogue.cover(item))}"`) });
   });
 
   app.get(langPath, (req, res) => {

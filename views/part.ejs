@@ -55,7 +55,7 @@
           <% item.images.forEach((im, n) => { const alt = cat.title(item, lang) + ', ' + t('parts.v_' + im.view).toLowerCase() + (item.images.filter((x) => x.view === im.view).length > 1 ? ' ' + (item.images.filter((x) => x.view === im.view).indexOf(im) + 1) : ''); %>
             <figure class="pview-fig<%= im.w && im.w / im.h < 0.8 ? ' is-tall' : '' %>" data-pview-fig="<%= n %>"<%= n > 0 ? ' data-rest' : '' %>>
               <a href="<%= partSrc(im) %>" data-zoom aria-label="<%= t('parts.zoom') + colon + alt %>"><img src="<%= partSrc(im) %>" alt="<%= alt %>" width="<%= im.size[0] %>" height="<%= im.size[1] %>"<%- n > 0 ? ' loading="lazy"' : '' %> decoding="async" data-tone="<%= im.tone %>"<%- Math.max(im.size[0], im.size[1]) < 560 ? ' class="is-native"' : '' %>></a>
-              <figcaption><% if (im.caption) { %><em class="pview-cap"><%= tr(im.caption) %></em><% } %><% if (!im.caption) { %><span><%= t('parts.v_' + im.view) %></span><% } %></figcaption>
+              <% if (im.caption) { %><figcaption><em class="pview-cap"><%= tr(im.caption) %></em></figcaption><% } %>
             </figure>
           <% }) %>
         </div>
@@ -77,13 +77,7 @@
             <div><dt><%= t('parts.type') %></dt><dd><%= tr(cat.types[item.type]) %></dd></div>
           </dl>
           <% const manual = { 'kit-starter-kit-lite': 'legacy/lite-manual', 'kit-starter-kit': 'legacy/starter-manual', 'kit-legacy-kit': 'legacy/manual', 'kit-legacy-plus-kit': 'legacy/plus-layout' }[item.id]; if (manual) { %><a class="btn" href="<%= url(manual) %>"><%= t('parts.manual') %><%- icon('arrow-right') %></a><% } %>
-          <% // Une pièce Founders mène à la section qui montre son geste.
-             const fit = item.edition === 'founders' && (({
-               'founders-joint-b': ['base', 2], 'founders-joint-c': ['base', 3], 'founders-joint-e': ['lift', 2], 'founders-joint-f': ['base', 3], 'founders-platform-d': ['base', 0], 'founders-platform-e': ['base', 0],
-               'founders-crosstie-b': ['base', 1], 'founders-crosstie-c': ['base', 1], 'founders-track-bundles': ['track', 1], 'founders-train-maveriq': ['train'], 'founders-kit': ['overview'],
-             })[item.id] || ({ support: ['base', 1], joint: ['base', 1], platform: ['base'], foot: ['base', 2], base: ['base', 1], track: ['track'], rail: ['track'], lift: ['lift', 0], chain: ['lift', 1] })[item.type]);
-             if (fit && item.id !== 'founders-joint-d') {
-               const at = lang === 'fr' ? { base: ['ajouter-une-ligne-sur-le-cote', 'monter-un-support', 'etayer-un-support', 'relier-et-rallonger-les-supports'], track: ['de-la-spine-au-train', 'raccorder-deux-troncons'], lift: ['visser-les-segments', 'la-chaine', 'porter-le-lift'] } : { base: ['adding-a-line-on-the-side', 'building-a-support', 'bracing-a-support', 'linking-and-extending-supports'], track: ['from-the-spine-to-the-train', 'joining-two-sections'], lift: ['screwing-the-segments-together', 'the-chain', 'carrying-the-lift'] }; %><a class="btn" href="<%= url('founders/' + fit[0]) %><%= fit[1] === undefined ? '' : '#' + at[fit[0]][fit[1]] %>"><%= t(item.kind === 'kit' ? 'parts.manual' : item.kind === 'collector' ? 'parts.about' : 'parts.fit') %><%- icon('arrow-right') %></a><% } %>
+          <% if (fit) { %><a class="btn" href="<%= url(fit) %>"><%= t(item.kind === 'kit' ? 'parts.manual' : item.kind === 'collector' ? 'parts.about' : 'parts.fit') %><%- icon('arrow-right') %></a><% } %>
           <% if (item.url) { %><a class="btn<%= retired || fit ? ' btn-ghost' : '' %>" href="<%= item.url %>" rel="noopener"><%= t('parts.official') %><%- icon('arrow-up-right') %></a><% } %>
           <% if (item.variants && !priceTable) { %><p class="pnote" id="price"><%= t('parts.priced') %> <time datetime="<%= cat.meta.priced %>"><%= day(cat.meta.priced) %></time>, <%= t('parts.priced2') %></p><% } %>
         </div>
@@ -158,7 +152,7 @@
           <h2 id="used-in"><%= t('parts.usedin') %></h2>
           <ul class="pused">
             <% item.usedIn.forEach((u) => { const host = cat.byId.get(u.id); if (!host) return; %>
-              <li><a href="<%= url('parts/' + host.id) %><%= u.step ? '#step-' + u.step : '' %>"><b><%= cat.about(u, lang).qty %> ×</b><span><% if (u.step) { %><%= cat.title(host, lang) %>, <%= t('parts.usedin_chapter') %> <%= u.step %><%= colon %><%= tr(cat.kitOf(host.id).steps.find((s) => s.n === u.step).title) %><%= u.extension ? apart : '' %><% } else { %><%= cat.title(host, lang) %><% } %><% if (cat.about(u, lang).label && bare(cat.about(u, lang).label) !== bare(item.name)) { %> <small>(<%= cat.about(u, lang).label %>)</small><% } %></span><%- icon('arrow-right') %></a></li>
+              <li><a href="<%= url((u.step && chapter(host.id, u.step)) || 'parts/' + host.id + (u.step ? '#step-' + u.step : '')) %>"><b><%= cat.about(u, lang).qty %> ×</b><span><% if (u.step) { %><%= cat.title(host, lang) %>, <%= t('parts.usedin_chapter') %> <%= u.step %><%= colon %><%= tr(cat.kitOf(host.id).steps.find((s) => s.n === u.step).title) %><%= u.extension ? apart : '' %><% } else { %><%= cat.title(host, lang) %><% } %><% if (cat.about(u, lang).label && bare(cat.about(u, lang).label) !== bare(item.name)) { %> <small>(<%= cat.about(u, lang).label %>)</small><% } %></span><%- icon('arrow-right') %></a></li>
             <% }) %>
           </ul>
         <% } %>

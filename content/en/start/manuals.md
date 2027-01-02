@@ -3,6 +3,7 @@ title: The manuals and the guide
 nav: The manuals
 description: Which manual to follow with your kit, where to start and in what order to read the pages.
 forum: legacy
+thumb: asm:assemble-starter
 updated: 2027-01-02
 ---
 

@@ -3,6 +3,7 @@ title: Les pièces Founders
 nav: Pièces à commander
 description: Les pièces détachées de la Founders Edition, famille par famille, chacune avec ses images, son prix et sa fiche.
 forum: founders
+thumb: cat:founders-kit-photo-1
 updated: 2027-01-02
 ---
 

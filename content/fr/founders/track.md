@@ -3,6 +3,7 @@ title: Poser la voie Founders
 nav: Poser la voie
 description: Poser la voie de la Founders Edition : la spine, ses clips, les Crossties et les deux rails, puis raccorder deux tronçons et soutenir la voie.
 forum: founders
+thumb: asm:founders-track
 updated: 2027-01-02
 ---
 

@@ -5,7 +5,7 @@ forum: entraide
 updated: 2027-01-02
 ---
 
-This page is written for the Legacy Series. Find your symptom, try the fix. If it does not solve it, ask in the [Help forum](forum:f/entraide): say which kit you have and what you have already tried, and add a photo or a short video. For a broken or missing part, go to [Support and warranty](/help/support).
+This page is written for the Legacy Series. For a Founders Edition, see [Building the Founders Edition](/founders/overview#building-the-founders-edition). Find your symptom, try the fix. If it does not solve it, ask in the [Help forum](forum:f/entraide): say which kit you have and what you have already tried, and add a photo or a short video. For a broken or missing part, go to [Support and warranty](/help/support).
 
 ## The train does not finish the lap
 

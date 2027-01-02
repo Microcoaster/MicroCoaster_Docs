@@ -31,7 +31,7 @@ Platform-D and Platform-E attach a line to the side of another one. Their tab sl
 
 ::assembly founders-post | The Fundament, the tube, two bolted Joint-A, then the base of the crosstie, which you tilt
 
-1. Place a [Fundament](part:founders-fundament) over the hole of the platform.
+1. Place a [Fundament](part:founders-fundament) over the hole of the platform. It is there for the detail: the support also holds without it.
 2. Lower the tube through the Fundament, down to the bottom of the hole.
 3. Will this support be braced, or linked to another one? Slide its [Joint-B](part:founders-joint-b) on now: it only goes on from the top of the tube.
 4. Push a [Joint-A](part:founders-joint-a) into the top of the tube.

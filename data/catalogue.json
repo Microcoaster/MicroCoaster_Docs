@@ -1141,8 +1141,8 @@
     "fr": "Embase hexagonale à six picots, pressée sur un emplacement, sous le pied d'un support."
    },
    "place": {
-    "en": "On a socket of a platform or of a foot. One per support that touches the ground.",
-    "fr": "Sur un emplacement de plateforme ou de pied. Une par support qui touche le sol."
+    "en": "On a socket of a platform or of a foot. It dresses the foot of the support, which also holds without it.",
+    "fr": "Sur un emplacement de plateforme ou de pied. Elle habille le pied du support, qui tient aussi sans elle."
    },
    "twin": "legacy-fundament"
   },
@@ -2692,7 +2692,7 @@
     {
      "qty": 5,
      "label": "Chain-Link with Hook",
-     "pic": "chain-link"
+     "pic": "chain-link-hook"
     },
     {
      "qty": 20,
@@ -2766,7 +2766,7 @@
     {
      "qty": 12,
      "label": "Chain-Link with Hook",
-     "pic": "chain-link"
+     "pic": "chain-link-hook"
     },
     {
      "qty": 48,
@@ -2844,7 +2844,7 @@
     {
      "qty": 5,
      "label": "Chain-Link with Hook",
-     "pic": "chain-link"
+     "pic": "chain-link-hook"
     },
     {
      "qty": 20,
@@ -3532,7 +3532,7 @@
     {
      "qty": 12,
      "label": "Chain-Link with Hook",
-     "pic": "chain-link"
+     "pic": "chain-link-hook"
     },
     {
      "qty": 48,
@@ -3677,12 +3677,14 @@
     {
      "qty": 1,
      "label": "Rail: 240 cm",
-     "part": "legacy-rails-spine"
+     "part": "legacy-rails-spine",
+     "pic": "rail"
     },
     {
      "qty": 1,
      "label": "Spine: 120 cm",
-     "part": "legacy-rails-spine"
+     "part": "legacy-rails-spine",
+     "pic": "spine"
     },
     {
      "qty": 2,

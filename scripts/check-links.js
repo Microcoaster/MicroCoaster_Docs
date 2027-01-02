@@ -137,6 +137,7 @@ function extract(html) {
   const assets = [];
   for (const m of html.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) links.push(decode(m[1]));
   for (const m of html.matchAll(/<(?:img|source|script)\b[^>]*?\ssrc="([^"]*)"/g)) assets.push(decode(m[1]));
+  for (const m of html.matchAll(/\sdata-reel="([^"]*)"/g)) assets.push(decode(m[1])); // la boucle animée, chargée par docs.js
   for (const m of html.matchAll(/<link\b[^>]*?\shref="([^"]*)"/g)) assets.push(decode(m[1]));
   for (const m of html.matchAll(/\ssrcset="([^"]*)"/g)) {
     for (const candidate of decode(m[1]).split(',')) {

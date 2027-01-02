@@ -76,7 +76,7 @@
     </a>
 
     <nav class="mainnav" aria-label="<%= t('nav.sections') %>">
-      <a href="<%= url('start/generations') %>" <%- /^(start|legacy|founders|zephyr)\//.test(slug) ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.products') %></span></a>
+      <a href="<%= url('start/generations') %>" <%- (has('modules/overview') ? /^(start|legacy|layout|founders|zephyr)\// : /^(start|legacy|layout|drive|founders|zephyr)\//).test(slug) ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.products') %></span></a>
       <a href="<%= url('parts') %>" <%- slug.startsWith('parts') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.catalogue') %></span></a>
       <% if (has('modules/overview')) { %><a href="<%= url('modules/overview') %>" <%- /^(modules|drive|firmware)\//.test(slug) ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.modules') %></span></a><% } %>
       <% if (has('app/getting-started')) { %><a href="<%= url('app/getting-started') %>" <%- slug.startsWith('app/') ? 'class="on" aria-current="true"' : '' %>><span><%= t('nav.app') %></span></a><% } %>

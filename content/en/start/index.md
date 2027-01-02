@@ -3,6 +3,7 @@ title: General index
 nav: General index
 description: Every subject and every part of the documentation in alphabetical order, each with the link to the page and the section that covers it.
 forum: entraide
+thumb: cat:kit-legacy-kit-photo-1
 updated: 2027-01-02
 ---
 

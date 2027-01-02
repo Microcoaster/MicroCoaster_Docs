@@ -12,7 +12,12 @@ Le lift hisse le train en haut du circuit avec une chaîne. Il se compose d'un b
 
 ::assembly founders-lift | Le Lift-Unit-1, vu de tous les côtés
 
-Le Lift-Unit-1 est électrique. Un accu Li-ion 18650, non fourni, l'alimente. Il se recharge par le port USB. Le gros bouton rond règle la vitesse de la chaîne. L'interrupteur est juste à côté.
+Le Lift-Unit-1 est électrique. Un accu Li-ion 18650, non fourni, l'alimente. Il se recharge par le port USB.
+
+- **Le capot** glisse droit vers le haut, et se remet par le même chemin.
+- **Le sens de l'accu** : le − du côté du lift, là où la voie monte. Le + de l'autre côté, là où le train arrive.
+
+Le gros bouton rond règle la vitesse de la chaîne. L'interrupteur est juste à côté.
 
 À l'intérieur, l'électronique tient en deux cartes du commerce : un support d'accu « 18650 Battery Shield V3 », qui s'occupe aussi de la charge, et un variateur de vitesse pour moteur.
 
@@ -52,6 +57,7 @@ Un crochet revient tous les trois maillons. Le kit contient 80 maillons à croch
 
 - Présentez l'axe du maillon au-dessus de la pince du précédent, puis enfoncez-le jusqu'au déclic.
 - Gardez tous les crochets dans le même sens et du même côté de la chaîne.
+- Posez-la et fermez-la comme sur la Legacy Series : elle entre par le sommet, descend jusqu'au pignon, et le moteur la remonte. Voir [Poser la chaîne](/legacy/chain#poser-la-chaine).
 
 ## La montée
 

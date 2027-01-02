@@ -401,6 +401,13 @@
 
   /* Une boucle animée s'arrête sur l'image en cours, et reprend au même endroit. Ses images sont lues une à une (ImageDecoder) et dessinées
      sur un canevas posé sur l'image. Un navigateur qui ne sait pas le faire garde l'ancien geste : l'image fixe, puis la boucle depuis le début. */
+  function near(img, go) { // un peu avant que l'image entre à l'écran
+    new IntersectionObserver(function (entries, watch) {
+      if (!entries[entries.length - 1].isIntersecting) return;
+      watch.disconnect();
+      go();
+    }, { rootMargin: '250px 0px' }).observe(img);
+  }
   function player(img) {
     var canvas = document.createElement('canvas');
     var ctx = null;
@@ -443,7 +450,7 @@
     function load() {
       if (asked) return;
       asked = true;
-      fetch(img.currentSrc || img.src).then(function (r) {
+      fetch(img.dataset.reel).then(function (r) {
         if (!r.ok) throw new Error(String(r.status));
         return r.arrayBuffer();
       }).then(function (data) {
@@ -457,12 +464,9 @@
     }
     new IntersectionObserver(function (entries) {
       seen = entries[entries.length - 1].isIntersecting;
-      if (seen && !asked) {
-        if (img.complete && img.naturalWidth) load();
-        else img.addEventListener('load', load, { once: true });
-      }
       if (seen) next();
     }).observe(img);
+    near(img, load);
     return {
       able: function () { return ready; },
       set: function (stop) {
@@ -476,9 +480,13 @@
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $$('[data-loop]').forEach(function (btn) {
       var img = btn.parentNode.querySelector('picture img');
-      var moving = img.getAttribute('src');
-      var reel = window.ImageDecoder && window.IntersectionObserver ? player(img) : null;
+      var moving = img.dataset.reel;
+      var still = img.getAttribute('src');
       var stopped = false; // l'ancien geste est en cours
+      if (!moving) return;
+      var reel = window.ImageDecoder && window.IntersectionObserver ? player(img) : null;
+      if (!reel && window.IntersectionObserver) near(img, function () { if (!stopped) img.src = moving; });
+      else if (!reel) img.src = moving;
       btn.hidden = false;
       btn.addEventListener('click', function () {
         var stop = btn.classList.toggle('is-off');
@@ -486,7 +494,7 @@
         else {
           stopped = stop;
           if (reel) reel.set(stop);
-          img.src = stop ? moving.replace(/\.webp/, '-840.webp') : moving;
+          img.src = stop ? still : moving;
         }
         var label = btn.getAttribute('aria-label');
         btn.setAttribute('aria-label', btn.dataset.other);

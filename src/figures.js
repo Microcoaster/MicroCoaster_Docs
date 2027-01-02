@@ -65,7 +65,7 @@ function parts(id) {
   const lost = Object.keys(count).filter((m) => !PARTS.some(([model]) => model === m));
   if (lost.length) throw new Error(`${id} : pièces sans fiche : ${lost.join(', ')}`);
   const list = PARTS.filter(([model]) => count[model]).map(([model, line]) => ({ qty: count[model], ...line }));
-  return [...list, { qty: 1, part: 'legacy-rails-spine', label: 'Spine' }, { qty: Math.round(sheet.L / TIE) - count['tie-mount'], part: 'legacy-track-a' }, { qty: 2, part: 'legacy-rails-spine', label: 'Rail' }];
+  return [...list, { qty: 1, part: 'legacy-rails-spine', label: 'Spine', pic: 'spine' }, { qty: Math.round(sheet.L / TIE) - count['tie-mount'], part: 'legacy-track-a' }, { qty: 2, part: 'legacy-rails-spine', label: 'Rail', pic: 'rail' }];
 }
 
 const WORDS = {

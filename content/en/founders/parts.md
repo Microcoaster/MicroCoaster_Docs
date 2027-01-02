@@ -3,6 +3,7 @@ title: Founders parts
 nav: Parts you can order
 description: The spare parts of the Founders Edition, family by family, each with its images, its price and its sheet.
 forum: founders
+thumb: cat:founders-kit-photo-1
 updated: 2027-01-02
 ---
 

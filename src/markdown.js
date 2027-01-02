@@ -711,7 +711,8 @@ function directive(name, args, labels) {
   }
   if (name === 'assembly') {
     // `::assembly joint-aa | légende` : la boucle animée d'un assemblage de base (assets/img/assembly/<id>.webp, faite par
-    // data/assemblies/render.mjs). Qui a demandé moins d'animations voit l'image fixe de l'assemblage terminé.
+    // data/assemblies/render.mjs). La page part avec l'image fixe de l'assemblage terminé ;
+    // docs.js va chercher la boucle quand le lecteur s'en approche. Qui a demandé moins d'animations garde l'image fixe.
     const [id = '', caption = ''] = args.split('|').map((x) => x.trim());
     const dir = path.join(__dirname, '..', 'assets', 'img', 'assembly');
     if (!/^[a-z0-9-]+$/.test(id) || !fs.existsSync(path.join(dir, `${id}.webp`)) || !fs.existsSync(path.join(dir, `${id}-840.webp`))) return '';
@@ -721,7 +722,7 @@ function directive(name, args, labels) {
     return (
       `<figure class="figure assembly${solid ? ` scene" data-scene="${id}" data-plate="1" data-src="/scenes/${model}.json" data-run="click"${undo ? ' data-undo' : ''}><div class="scene-stage">` : '">'}<picture>` +
       `<source media="(prefers-reduced-motion: reduce)" srcset="${base}-840.webp 840w, ${base}-1680.webp 1680w" sizes="(max-width: 600px) 100vw, 512px">` +
-      `<img src="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>${loopButton(labels)}${solid ? `${sceneTools(labels, true, id !== 'founders-lift')}</div>${sceneBar(labels)}` : ''}` +
+      `<img src="${base}-840.webp" data-reel="${base}.webp" alt="${esc(caption)}" width="840" height="525" loading="lazy" decoding="async"></picture>${loopButton(labels)}${solid ? `${sceneTools(labels, true, id !== 'founders-lift')}</div>${sceneBar(labels)}` : ''}` +
       `${caption ? `<figcaption>${esc(typo(labels.lang, caption))}</figcaption>` : ''}</figure>`
     );
   }

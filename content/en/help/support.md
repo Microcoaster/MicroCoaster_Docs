@@ -2,6 +2,7 @@
 title: Support and warranty
 description: Where to ask for help, what the warranty covers, how to activate it, what to do when a part is broken or missing, and how to reach MicroCoaster.
 forum: entraide
+thumb: asm:joint-aa
 updated: 2027-01-02
 ---
 
