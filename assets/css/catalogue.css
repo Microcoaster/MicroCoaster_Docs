@@ -14,7 +14,7 @@
 }
 
 /* ---------- Images : un même fond pour toutes ----------
-   Les images officielles ont des fonds différents (gris uni, dégradé violet, transparent). Dans les grilles
+   Les images officielles ont des fonds différents (gris uni, blanc, transparent). Dans les grilles
    les listes et la visionneuse, `data-tone` (src/catalogue.js) les ramène sur --media-bg. Seul l'agrandissement
    montre l'image d'origine. En sombre, elles restent telles quelles. */
 
@@ -50,41 +50,14 @@ img[data-tone='render'] {
 img[data-tone='render'][src*='bolt-nut'] {
   filter: brightness(1.18) contrast(1.6);
 }
-/* Tous les dessins Founders ont le même dégradé en fond. Une luminosité assez forte pour l'effacer mange aussi le bord
-   des tubes : on divise donc l'image par ce fond. La trame de 20 px en est le négatif, étiré à la taille de la case, et
-   « color-dodge » fait la division. Il reste un trait sur blanc : le second calque le renforce, le blanc restant blanc,
-   puis lui donne la teinte exacte de --media-bg, par un voile à 8 % calculé sur elle.
-   Jusqu'à 64 px, un trait d'un pixel n'y survit pas : les vignettes gardent le dessin et ses gris, voir plus bas. */
-img[data-tone='drawing'] {
-  filter: grayscale(1);
-}
-:root:not([data-theme='dark']) :is(.pcard-img, .pview-fig a):has(img[data-tone='drawing'])::before,
-:root:not([data-theme='dark']) :is(.pcard-img, .pview-fig a):has(img[data-tone='drawing'])::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-:root:not([data-theme='dark']) :is(.pcard-img, .pview-fig a):has(img[data-tone='drawing'])::before {
-  z-index: 1;
-  background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAAAAACo4kLRAAAAp0lEQVR42lXQMW7EQBADQTbJGTm8/39WF6xkwxNsUOhgQT7oHBIIhMpLwHlQ9YYYgwF6Msv4HFaPGdtJHBtVAmw7bZKDCBOn7aOo6FQzbdMEVHDSmWuTNjGoOJnZ+bnqxDFSj+1O106MUO2Z3d2d1MFCatrd3Wva2AJJTWdmr5nGAJLkzszuP6NJZ6atH5LkNJ2e7l2s58uvId26+w6m3+5+VkJ/JvQFNMcGbbkx6jUAAAAASUVORK5CYII=') center / 100% 100% no-repeat;
-  mix-blend-mode: color-dodge;
-}
-:root:not([data-theme='dark']) :is(.pcard-img, .pview-fig a):has(img[data-tone='drawing'])::after {
-  z-index: 2;
-  background: rgb(from var(--media-bg) calc((r - 234.6) / 0.08) calc((g - 234.6) / 0.08) calc((b - 234.6) / 0.08) / 0.08);
-  -webkit-backdrop-filter: brightness(0.7) contrast(2.5);
-  backdrop-filter: brightness(0.7) contrast(2.5);
-}
-/* Un tube n'a qu'un contour : un flou d'un demi-pixel le rend continu et ôte l'ombre grise restée à un bout */
-:root:not([data-theme='dark']) .pcard[data-type='support'] .pcard-img:has(img[data-tone='drawing'])::after {
-  -webkit-backdrop-filter: blur(0.5px) brightness(0.72) contrast(3.2);
-  backdrop-filter: blur(0.5px) brightness(0.72) contrast(3.2);
+/* Rendus et dessins Founders, sur blanc : le blanc prend la teinte de la case */
+img[data-tone='white'] {
+  mix-blend-mode: multiply;
 }
 img[data-tone='cutout'] {
   object-fit: contain;
 }
-[data-theme='dark'] img[data-tone] {
+[data-theme='dark'] img[data-tone]:not([data-tone='white']) {
   filter: none;
   mix-blend-mode: normal;
 }
@@ -92,8 +65,15 @@ img[data-tone='cutout'] {
   filter: brightness(0.9);
 }
 /* Pièces détourées : en sombre, le même gris clair que les images officielles voisines */
-[data-theme='dark'] :is(.pcard-img, .pthumb, .pview-fig a, .pview-thumbs a):has(img[data-tone='cutout']) {
+[data-theme='dark'] :is(.pcard-img, .pthumb, .pview-fig a, .pview-thumbs a):has(img:is([data-tone='cutout'], [data-tone='white'])) {
   background: #c2c2c2;
+}
+/* Les petites images des listes, sur blanc elles aussi */
+[data-theme='dark'] .pthumb:has(img[data-tone='light']) {
+  background: #c2c2c2;
+}
+[data-theme='dark'] .pthumb img[data-tone='light'] {
+  mix-blend-mode: multiply;
 }
 /* Les vis M2 sont presque blanches : on les fonce pour qu'elles se détachent, dans les deux thèmes */
 :root :is(.pcard-img, .pthumb, .pview-fig a, .pview-thumbs a) img[src*='/parts/m2.'] {
@@ -118,26 +98,19 @@ img[data-tone='cutout'] {
   object-fit: contain;
 }
 /* L'étiquette imprimée en bas des images officielles n'est plus qu'une poussière à cette taille. Sous un rendu, on ne
-   montre pas cette bande, que rien ne sépare du fond de la case ; un dessin est agrandi autour de la pièce. */
+   montre pas cette bande, que rien ne sépare du fond de la case. */
 :root:not([data-theme='dark']) .pthumb img[data-tone='render'] {
   clip-path: inset(0 0 14% 0);
 }
 /* À la même échelle, une petite pièce n'est qu'une tache et une grande touche les bords : chacune remplit sa case */
-:root:not([data-theme='dark']) .pthumb img:is([src*='platform-e-3d'], [src*='feet-a-3d'], [src*='feet-b-3d'], [src*='bolt-nut']) {
+:root:not([data-theme='dark']) .pthumb img:is([src*='legacy-platform-e-3d'], [src*='feet-a-3d'], [src*='feet-b-3d'], [src*='bolt-nut']) {
   transform: scale(1.9);
 }
 :root:not([data-theme='dark']) .pthumb img[src*='feet-c-3d'] {
   transform: scale(1.4);
 }
-:root:not([data-theme='dark']) .pthumb img[src*='platform-c-3d'] {
+:root:not([data-theme='dark']) .pthumb img[src*='legacy-platform-c-3d'] {
   transform: scale(0.88);
-}
-/* Dessin réduit à 64 px ou moins : pas de division, l'image telle quelle en gris, posée sur le fond de la case et
-   resserrée sur la pièce, qui n'en occupe que le milieu. */
-:root:not([data-theme='dark']) :is(.pthumb, .pview-thumbs a) img[data-tone='drawing'] {
-  filter: grayscale(1) brightness(1.15);
-  mix-blend-mode: multiply;
-  transform: scale(2);
 }
 /* Pièce sans image, dans une liste qui en montre : la case reste, avec un repère discret */
 .pthumb-none {
@@ -384,22 +357,20 @@ img[data-tone='cutout'] {
   height: 100%;
   object-fit: cover;
 }
+.pcard-img img[data-tone='white'] {
+  object-fit: contain;
+}
 .pcard-img img[data-tone='cutout'] {
   padding: 16%;
   object-fit: contain;
 }
-/* L'étiquette imprimée répète le nom écrit dessous, parfois avec une faute : hors du cadre, comme dans les listes. Une
-   pièce dessinée seule n'occupe que le milieu de l'image : on l'agrandit avec sa trame, et l'étiquette sort d'elle-même. */
-:root:not([data-theme='dark']) .pcard-img img:is([data-tone='render'], [data-tone='drawing']) {
+/* L'étiquette imprimée répète le nom écrit dessous, parfois avec une faute : hors du cadre, comme dans les listes. */
+:root:not([data-theme='dark']) .pcard-img img[data-tone='render'] {
   clip-path: inset(0 0 14% 0);
 }
 /* Cette pièce descend à côté de l'étiquette : seul le coin de l'étiquette part */
 :root:not([data-theme='dark']) .pcard-img img[data-tone='render'][src*='brake-run-expansion'] {
   clip-path: polygon(0 0, 100% 0, 100% 86%, 60% 86%, 60% 100%, 0 100%);
-}
-:root:not([data-theme='dark']) .pcard:is([data-type='support'], [data-type='joint'], [data-type='platform'], [data-type='foot'], [data-type='base'], [data-type='chain']) .pcard-img:has(img[data-tone='drawing'])::before,
-:root:not([data-theme='dark']) .pcard:is([data-type='support'], [data-type='joint'], [data-type='platform'], [data-type='foot'], [data-type='base'], [data-type='chain']) .pcard-img img[data-tone='drawing'] {
-  transform: scale(1.4);
 }
 /* Trois étages : surtitre, nom, puis prix et stock calés en bas, à la même hauteur d'une carte à l'autre */
 .pcard-body {
@@ -704,10 +675,6 @@ img[data-tone='cutout'] {
 /* Un petit dessin reste à sa taille : étiré, il devient flou */
 .pview-fig img.is-native {
   object-fit: scale-down;
-}
-/* Le bord gauche de deux dessins porte le reste d'une image voisine */
-:root:not([data-theme='dark']) .pview-fig img[data-tone='drawing'] {
-  clip-path: inset(0 0 0 1.5%);
 }
 .pview-fig figcaption {
   display: grid;

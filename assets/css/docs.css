@@ -78,7 +78,7 @@
   --code-num: #24508c;
 
   /* Médias : fond d'attente et filet intérieur des images. */
-  --media-bg: #f3f1ed;
+  --media-bg: #ffffff;
   --media-line: rgba(23, 24, 27, 0.08);
 
   /* Contour des pastilles neutres, ombre de bord des tableaux qui défilent, voile derrière une fenêtre. */
@@ -1687,13 +1687,8 @@ mark {
 .results-media img[data-tone='render'] {
   transform: scale(1.5);
 }
-/* Un dessin au trait, plus petit dans son cadre : resserré et durci, il montre la forme de la pièce comme les autres */
-.results-media img:is([data-tone='drawing'], [src*='bolt-nut']) {
+.results-media img[src*='bolt-nut'] {
   transform: scale(2);
-}
-.results-media img[data-tone='drawing'] {
-  filter: grayscale(1) brightness(0.95) contrast(1.8);
-  mix-blend-mode: multiply;
 }
 .results-media img[data-tone='cutout'] {
   padding: var(--sp-1);
@@ -1701,10 +1696,7 @@ mark {
 [data-theme='dark'] .results-media img[data-tone] {
   filter: brightness(0.9);
 }
-[data-theme='dark'] .results-media img[data-tone='drawing'] {
-  filter: grayscale(1) brightness(0.86) contrast(1.6);
-}
-[data-theme='dark'] .results-media:has(img[data-tone='cutout']:not([src*='/parts/m2.'])) {
+[data-theme='dark'] .results-media:has(img:is([data-tone='cutout'], [data-tone='white']):not([src*='/parts/m2.'])) {
   background: color-mix(in srgb, var(--text) 86%, var(--bg));
 }
 /* La rubrique reste à droite, quelle que soit la longueur du titre */
@@ -2474,7 +2466,7 @@ mark {
     --code-key: #83501f;
     --code-str: #0d5c4f;
     --code-num: #24508c;
-    --media-bg: #f3f1ed;
+    --media-bg: #ffffff;
     --media-line: rgba(23, 24, 27, 0.08);
     --pill-line: #e3e0d9;
     --edge: rgba(23, 24, 27, 0.16);

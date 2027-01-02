@@ -73,7 +73,7 @@ Le kit a aussi sa propre zone de freinage.
 
 ## Pièces à commander
 
-Prix en euros. La boutique des pièces Founders n'est pas ouverte en permanence. Chaque pièce ouvre une fiche avec son dessin ou sa vue 3D, et son prix.
+Prix en euros. La boutique des pièces Founders n'est pas ouverte en permanence. Chaque pièce ouvre une fiche avec sa vue 3D, son dessin et son prix.
 
 ### Structure
 
@@ -81,8 +81,8 @@ Prix en euros. La boutique des pièces Founders n'est pas ouverte en permanence.
 
 Le Joint-F Founders est pratiquement la même pièce que le Joint-E Legacy. Dans ses propres circuits, l'équipe utilise 70 % de Joint-B et 30 % de Joint-F.
 
-:::warning Le dessin et la vue 3D ne correspondent pas toujours
-Pour Joint-D et Joint-E, la vue 3D de la boutique Founders montre la pièce Legacy de même lettre, qui est une autre pièce. Fiez-vous au dessin au trait, que suivent les fiches.
+:::warning Deux vues 3D de la boutique ne montrent pas la bonne pièce
+Pour Joint-D et Joint-E, la vue 3D de la boutique Founders montre la pièce Legacy de même lettre, qui est une autre pièce. Fiez-vous aux images des fiches ci-dessus.
 :::
 
 ### Voie

@@ -4,6 +4,8 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { GLTFLoader } from '/vendor/three/addons/GLTFLoader.js';
 import { add, mat, steel, dark, black, cutter, tape } from './tools.js';
+import { founders } from './founders-parts.js';
+import { trainPieces } from '/js/scene.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
@@ -46,11 +48,33 @@ const SCENES = {
   'nav-help': { view: [-0.35, 1, 0.75], make: () => { const k = allen(4, 46, 20, 6), s = new THREE.Group(); add(s, new THREE.CylinderGeometry(5.5, 5.5, 6, 64), dark, V(0, 3, 0)); add(s, new THREE.CylinderGeometry(3, 3, 24, 48), dark, V(0, -12, 0)); for (let i = 0; i < 22; i++) add(s, new THREE.TorusGeometry(3, 0.42, 10, 48), dark, V(0, -1.5 - i, 0), [Math.PI / 2, 0, 0]); add(s, new THREE.CylinderGeometry(2.6, 2.6, 0.2, 6), mat(0x0c0d0f), V(0, 6, 0)); return [put(k, 0, 0, [Math.PI / 2, 0, -0.42]), put(s, 26, 24, [0, 0.5, Math.PI / 2])]; } },
 };
 
+const unit = await new Promise((ok, no) => new GLTFLoader().load('/models/founders-kit.glb', (g) => { g.scene.scale.setScalar(1000); ok(g.scene); }, undefined, no));
+const maveriq = await (await fetch('/scenes/maveriq.json')).json(), pieces = await trainPieces(maveriq, THREE);
+/** Le train Maveriq, sur une ligne droite : `grey` pour sa version grise. */
+function train(grey) {
+  const g = new THREE.Group(), ONE = new THREE.Vector3(1, 1, 1);
+  for (const p of maveriq.parts) {
+    const t = maveriq.tones[grey && p.tone === 'jaune' ? 'gris' : p.tone], m = new THREE.MeshStandardMaterial({ color: t.color, roughness: t.metal ? 0.38 : t.roughness + 0.1, metalness: t.metal ? 0.6 : 0 });
+    for (const [i, a] of p.instances.entries()) {
+      const o = new THREE.Mesh(pieces(p.key), m);
+      o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true;
+      o.matrix.makeBasis(V(1, 0, 0), V(0, 0, -1), V(0, 1, 0)).setPosition(maveriq.vehicles[p.of[i]], 0, 0).multiply(new THREE.Matrix4().compose(V(a[0], a[1], a[2]), new THREE.Quaternion(a[3], a[4], a[5], a[6]), ONE));
+      g.add(o);
+    }
+  }
+  return g;
+}
+Object.assign(SCENES, founders(() => unit), {
+  'fe-maveriq': { view: [0.62, 0.5, 0.8], white: true, fill: 1.05, make: () => [train()] },
+  'fe-maveriq-grey': { view: [0.62, 0.5, 0.8], white: true, fill: 1.05, make: () => [train(true)] },
+  'fe-hex-m3': { view: [-0.35, 1, 0.75], white: true, make: () => [put(allen(2.5, 56, 22, 5), 0, 0, [Math.PI / 2, 0, -0.42])] },
+  'fe-hex-m2': { view: [-0.35, 1, 0.75], white: true, fill: 0.85, make: () => [put(allen(1.5, 44, 16, 3.5), 0, 0, [Math.PI / 2, 0, -0.42])] },
+});
 window.names = Object.keys(parts);
 window.draw = (id, size) => {
-  const { view, make, fill = 1 } = SCENES[id], scene = new THREE.Scene(), all = new THREE.Group();
+  const { view, make, fill = 1, white = false } = SCENES[id], scene = new THREE.Scene(), all = new THREE.Group();
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 512;
-  const shade = g.createLinearGradient(0, 0, 0, 512); shade.addColorStop(0, '#d9dce1'); shade.addColorStop(1, '#c3c6cd'); g.fillStyle = shade; g.fillRect(0, 0, 512, 512);
+  const shade = g.createLinearGradient(0, 0, 0, 512); shade.addColorStop(0, '#d9dce1'); shade.addColorStop(1, '#c3c6cd'); g.fillStyle = white ? '#ffffff' : shade; g.fillRect(0, 0, 512, 512);
   scene.background = new THREE.CanvasTexture(c); scene.background.colorSpace = THREE.SRGBColorSpace;
   for (const m of make()) all.add(m);
   all.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
@@ -78,6 +102,20 @@ window.draw = (id, size) => {
   camera.position.copy(aim).addScaledVector(dir, far); camera.lookAt(aim);
   renderer.setPixelRatio(1); renderer.setSize(size, size, false);
   renderer.render(scene, camera);
-  return renderer.domElement.toDataURL('image/png');
+  if (!white) return renderer.domElement.toDataURL('image/png');
+  // Fond blanc : la lumière suit l'œil et se promène un peu, la moyenne des vues donne une ombre douce sous la pièce.
+  const gl = renderer.getContext(), raw = new Uint8Array(size * size * 4), total = new Float32Array(size * size * 4), right = V().setFromMatrixColumn(camera.matrixWorld, 0), flat = V(dir.x, 0, dir.z).normalize(), N = 72;
+  floor.material.opacity = 0.36; key.shadow.radius = 3;
+  for (let i = 0; i < N; i++) {
+    const a = i * 2.39996, w = 0.6 * Math.sqrt((i + 0.5) / N);
+    key.position.copy(mid).addScaledVector(V(0, 2.1, 0).addScaledVector(right, -0.42 + w * Math.cos(a)).addScaledVector(flat, 0.45 + w * Math.sin(a)), R * 2.4);
+    renderer.render(scene, camera);
+    gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, raw);
+    for (let k = 0; k < raw.length; k++) total[k] += raw[k];
+  }
+  const sum = document.createElement('canvas'), ink = sum.getContext('2d'), out = ink.createImageData(sum.width = sum.height = size, size);
+  for (let y = 0; y < size; y++) for (let k = 0; k < size * 4; k++) out.data[(size - 1 - y) * size * 4 + k] = total[y * size * 4 + k] / N + (Math.random() - 0.5) * 0.8; // le grain évite les paliers dans l'ombre
+  ink.putImageData(out, 0, 0);
+  return sum.toDataURL('image/png');
 };
 window.ready = Object.keys(SCENES);

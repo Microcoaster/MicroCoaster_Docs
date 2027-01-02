@@ -39,12 +39,12 @@ function availability(item) {
 }
 
 /**
- * Fond d'une image, pour l'accorder aux autres dans une grille : pièce détourée, dessin sur dégradé, rendu sur gris uni,
+ * Fond d'une image, pour l'accorder aux autres dans une grille : pièce détourée, rendu ou dessin sur blanc, rendu sur gris uni,
  * ou photo laissée telle quelle. Les rendus larges sont sur fond noir : ils comptent comme des photos.
  */
 function tone(image) {
   if (image.dir === 'parts') return 'cutout';
-  if (image.view === 'drawing' || image.view === 'dimensions') return 'drawing';
+  if (image.white || image.view === 'drawing' || image.view === 'dimensions') return 'white';
   if (image.view === '3d' && image.w === image.h && !image.compare && !image.studio) return 'render'; // `compare`, `studio` : la vue d'un kit garde ses couleurs
   return 'photo';
 }

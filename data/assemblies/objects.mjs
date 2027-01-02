@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '..', '..'), [dir, ...ids] = process.argv.slice(2);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.glb': 'model/gltf-binary' };
 const server = http.createServer((req, res) => {
-  const url = decodeURIComponent(req.url.split('?')[0]), file = /^\/(vendor|models|js)\//.test(url) ? path.join(root, 'assets', url) : path.join(here, url);
+  const url = decodeURIComponent(req.url.split('?')[0]), file = /^\/(vendor|models|js)\//.test(url) ? path.join(root, 'assets', url) : url.startsWith('/scenes/') ? path.join(root, 'data', url) : path.join(here, url);
   if (!file.startsWith(root) || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);

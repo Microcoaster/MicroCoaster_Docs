@@ -100,11 +100,18 @@
    ],
    "images": [
     {
+     "file": "founders-tube-a-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-A_ShopAsset.jpg",
      "file": "founders-tube-a-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-A_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -146,11 +153,18 @@
    ],
    "images": [
     {
+     "file": "founders-tube-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-B_ShopAsset.jpg",
      "file": "founders-tube-b-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-B_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -192,11 +206,18 @@
    ],
    "images": [
     {
+     "file": "founders-tube-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-C_ShopAsset.jpg",
      "file": "founders-tube-c-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-C_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -238,11 +259,18 @@
    ],
    "images": [
     {
+     "file": "founders-tube-d-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-D_ShopAsset.jpg",
      "file": "founders-tube-d-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-D_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -284,11 +312,18 @@
    ],
    "images": [
     {
+     "file": "founders-tube-e-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-E_ShopAsset.jpg",
      "file": "founders-tube-e-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Tube-E_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -330,22 +365,18 @@
    ],
    "images": [
     {
-     "file": "founders-joint-a-drawing",
-     "view": "drawing",
-     "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_A_ShopAsset.jpg"
-    },
-    {
      "file": "founders-joint-a-3d",
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339180360.png",
-     "note": {
-      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
-      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
-     }
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_A_ShopAsset.jpg",
+     "file": "founders-joint-a-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -381,22 +412,18 @@
    ],
    "images": [
     {
-     "file": "founders-joint-b-drawing",
-     "view": "drawing",
-     "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_B_ShopAsset.jpg"
-    },
-    {
      "file": "founders-joint-b-3d",
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647339606344.png",
-     "note": {
-      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
-      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
-     }
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_B_ShopAsset.jpg",
+     "file": "founders-joint-b-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -432,22 +459,18 @@
    ],
    "images": [
     {
-     "file": "founders-joint-c-drawing",
-     "view": "drawing",
-     "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_C_ShopAsset.jpg"
-    },
-    {
      "file": "founders-joint-c-3d",
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647340458312.png",
-     "note": {
-      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
-      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
-     }
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_C_ShopAsset.jpg",
+     "file": "founders-joint-c-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -483,11 +506,18 @@
    ],
    "images": [
     {
+     "file": "founders-joint-d-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_D_ShopAsset.jpg",
      "file": "founders-joint-d-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_D_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "unknown",
@@ -526,11 +556,18 @@
    "collections": [],
    "images": [
     {
+     "file": "founders-joint-e-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_E_ShopAsset.jpg",
      "file": "founders-joint-e-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint_E_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -578,11 +615,18 @@
    ],
    "images": [
     {
+     "file": "founders-joint-f-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-F_ShopAsset.jpg",
      "file": "founders-joint-f-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Joint-F_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -618,22 +662,18 @@
    ],
    "images": [
     {
-     "file": "founders-platform-a-drawing",
-     "view": "drawing",
-     "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-A_ShopAsset.jpg"
-    },
-    {
      "file": "founders-platform-a-3d",
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647274758472.png",
-     "note": {
-      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
-      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
-     }
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-A_ShopAsset.jpg",
+     "file": "founders-platform-a-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -669,22 +709,18 @@
    ],
    "images": [
     {
-     "file": "founders-platform-b-drawing",
-     "view": "drawing",
-     "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-B_ShopAsset.jpg"
-    },
-    {
      "file": "founders-platform-b-3d",
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647276265800.png",
-     "note": {
-      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
-      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
-     }
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-B_ShopAsset.jpg",
+     "file": "founders-platform-b-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -720,22 +756,18 @@
    ],
    "images": [
     {
-     "file": "founders-platform-c-drawing",
-     "view": "drawing",
-     "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-C_ShopAsset.jpg"
-    },
-    {
      "file": "founders-platform-c-3d",
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/8647277183304.png",
-     "note": {
-      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
-      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
-     }
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-C_ShopAsset.jpg",
+     "file": "founders-platform-c-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -775,11 +807,13 @@
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-D.jpg",
-     "note": {
-      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
-      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
-     }
+     "white": true
+    },
+    {
+     "file": "founders-platform-d-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -826,11 +860,13 @@
      "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-E.jpg",
-     "note": {
-      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
-      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
-     }
+     "white": true
+    },
+    {
+     "file": "founders-platform-e-drawing",
+     "view": "drawing",
+     "w": 1080,
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -873,11 +909,18 @@
    ],
    "images": [
     {
+     "file": "founders-platform-extension-a-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_A_ShopAsset_fb436d7e-b0c5-4b19-b609-a213fb169d43.jpg",
      "file": "founders-platform-extension-a-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_A_ShopAsset_fb436d7e-b0c5-4b19-b609-a213fb169d43.jpg"
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -919,11 +962,18 @@
    ],
    "images": [
     {
+     "file": "founders-platform-extension-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_B_ShopAsset.jpg",
      "file": "founders-platform-extension-b-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_B_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -965,11 +1015,18 @@
    ],
    "images": [
     {
+     "file": "founders-platform-extension-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_C_ShopAsset.jpg",
      "file": "founders-platform-extension-c-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_C_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -1011,11 +1068,18 @@
    ],
    "images": [
     {
+     "file": "founders-platform-extension-d-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_D_ShopAsset.jpg",
      "file": "founders-platform-extension-d-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-Ext_D_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -1057,11 +1121,18 @@
    ],
    "images": [
     {
+     "file": "founders-fundament-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Fundament_ShopAsset.jpg",
      "file": "founders-fundament-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Fundament_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -1097,11 +1168,18 @@
    ],
    "images": [
     {
+     "file": "founders-crosstie-a-pack-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_A_ShopAsset.jpg",
      "file": "founders-crosstie-a-pack-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_A_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "manual",
@@ -1136,11 +1214,18 @@
    ],
    "images": [
     {
+     "file": "founders-crosstie-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_B_ShopAsset.jpg",
      "file": "founders-crosstie-b-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_B_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -1176,11 +1261,18 @@
    ],
    "images": [
     {
+     "file": "founders-crosstie-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_C_ShopAsset.jpg",
      "file": "founders-crosstie-c-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Crosstie_C_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shape",
@@ -1216,11 +1308,18 @@
    ],
    "images": [
     {
+     "file": "founders-lift-segment-b-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-B_ShopAsset.jpg",
      "file": "founders-lift-segment-b-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-B_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shop",
@@ -1274,11 +1373,18 @@
    ],
    "images": [
     {
+     "file": "founders-lift-segment-c-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-C_Chain_ShopAsset.jpg",
      "file": "founders-lift-segment-c-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-C_Chain_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shop",
@@ -1332,11 +1438,18 @@
    ],
    "images": [
     {
+     "file": "founders-lift-segment-d-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-D_ShopAsset.jpg",
      "file": "founders-lift-segment-d-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Lift-Segment-D_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shop",
@@ -1390,11 +1503,18 @@
    ],
    "images": [
     {
+     "file": "founders-chain-link-hook-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chainlink_Hook_ShopAsset.jpg",
      "file": "founders-chain-link-hook-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chainlink_Hook_ShopAsset.jpg"
+     "h": 1080
     },
     {
      "file": "founders-chain-link-hook-dimensions",
@@ -1442,11 +1562,18 @@
    ],
    "images": [
     {
+     "file": "founders-chain-link-flat-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chainlink_Flat_ShopAsset.jpg",
      "file": "founders-chain-link-flat-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Chainlink_Flat_ShopAsset.jpg"
+     "h": 1080
     },
     {
      "file": "founders-chain-link-flat-dimensions",
@@ -1494,11 +1621,18 @@
    ],
    "images": [
     {
+     "file": "founders-track-spine-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Spine_ShopAsset.jpg",
      "file": "founders-track-spine-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Spine_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shop",
@@ -1533,11 +1667,18 @@
    ],
    "images": [
     {
+     "file": "founders-rails-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Rail_ShopAsset.jpg",
      "file": "founders-rails-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Rail_ShopAsset.jpg"
+     "h": 1080
     }
    ],
    "basis": "shop",
@@ -1586,11 +1727,18 @@
    ],
    "images": [
     {
+     "file": "founders-track-bundles-3d",
+     "view": "3d",
+     "w": 1080,
+     "h": 1080,
+     "white": true
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bundles.jpg",
      "file": "founders-track-bundles-drawing",
      "view": "drawing",
      "w": 1080,
-     "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Track-Bundles.jpg"
+     "h": 1080
     }
    ],
    "basis": "shop",
@@ -5810,7 +5958,8 @@
     {
      "qty": 1,
      "part": "founders-train-maveriq",
-     "label": "Maveriq"
+     "label": "Maveriq",
+     "pic": "fe-maveriq"
     },
     {
      "qty": 1,
@@ -5880,7 +6029,7 @@
       "en": "The train in yellow, in 3D.",
       "fr": "Le train en jaune, en 3D."
      },
-     "studio": true
+     "white": true
     },
     {
      "file": "founders-train-maveriq-3d-2",
@@ -5891,7 +6040,7 @@
       "en": "The train in grey, in 3D.",
       "fr": "Le train en gris, en 3D."
      },
-     "studio": true
+     "white": true
     },
     {
      "file": "founders-train-maveriq-drawing-1",
