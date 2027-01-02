@@ -18,7 +18,10 @@ import { allenKey } from './chain-scene.js';
 import { V, ramp, clamp, smooth, rig, frame, reader } from './rig.js';
 import { gutter } from './rails.js';
 import { figure } from './figure-scene.js';
-import { FE, INKS } from './founders-parts.js';
+import { FE as MAKE, INKS } from './founders-parts.js';
+
+/** Les mêmes pièces, chacune avec sa recette en mémoire : liftParts() en tire son nom. */
+const FE = new Proxy(MAKE, { get: (o, k) => (typeof o[k] !== 'function' ? o[k] : (...a) => { const g = o[k](...a); if (g && g.isObject3D) g.userData.part = [k, ...a]; return g; }) });
 
 const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), TOP = 16.5, SEAT = 4.4, KNEE = 14.85; // dessus d'une plateforme, assise d'un pied, du bas d'un Joint-A à son boulon
 const mix = (a, b, u) => a + (b - a) * u;
@@ -269,6 +272,19 @@ function rising(put, n = 99) {
     if (i) for (const side of [1, -1]) for (const y of [-5.8, -10.4]) put(FE.screw(1, 4, 1.9, 2), at(q).multiply(pose3(V(3, y, side * (FE.SIDE + 1.25)), V(0, 0, side), Y)));
   });
   if (n > LINE.list.length) put(FE.liftTop(), new THREE.Matrix4().makeRotationY(Math.PI).setPosition(LINE.end.x + 16, LINE.end.y, 0));
+}
+
+/** Le lift, ses supports et la ligne de plateformes qui les porte, pièce par pièce, pour un circuit : [{ model, at: [x, y, z, quaternion] }], avec les noms de founders-circuit.glb. */
+export const PLACE = { LINE, TRESTLES, legs, HEAD, PLOT, FOOT, KNEE, LEG, FLAT: 2 + 58.1 + HEAD };
+export function liftParts() {
+  const out = [], BEAM = { 22.6: 'a', 36.2: 'b', 58.1: 'c', 94.3: 'd', 152.8: 'e' }, TIP = { 37.3: 'a', 53: 'b', 78.4: 'c', 119.5: 'd' }, half = new THREE.Matrix4().makeRotationY(Math.PI), elbow = new THREE.Matrix4().makeTranslation(0, 7.35, 0).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2));
+  const NAMES = { tube: ([long]) => [`support-${BEAM[long]}`], jointA: () => ['joint-a', elbow], jointB: () => ['joint-b'], jointC: () => ['joint-c'], jointE: () => ['joint-e'], foot: ([tip]) => [`foot-${TIP[tip]}`, half], fundament: () => ['base-hex'], platform: ([k]) => [`platform-${k}`], segB: () => ['lift-b'], segC: () => ['lift-c'], segD: () => ['lift-d'], liftTop: () => ['lift-top'], screw: ([r]) => [r < 1.2 ? 'screw-m2' : null], nut: () => [null] }; // l'écrou est dans le Joint-A
+  const put = (o, m) => { const [kind, ...args] = o.userData.part, [model, turn] = NAMES[kind](args); if (!model) return; const a = turn ? m.clone().multiply(turn) : m, p = V(), q = new THREE.Quaternion(); a.decompose(p, q, V()); out.push({ model, at: [...p.toArray(), ...q.toArray()] }); };
+  const unit = new THREE.Matrix4().makeRotationY(Math.PI).setPosition(67.32, 0, 0), p = V(), q = new THREE.Quaternion(); unit.decompose(p, q, V()); out.push({ model: 'lift-unit-1', at: [...p.toArray(), ...q.toArray()] });
+  let x = RINGS; for (const k of ['b', 'b', 'b', 'b', 'a', 'b']) { x += { a: 45.8, b: 75.2 }[k]; put(FE.platform(k), along(V(x, 0, 0), X.clone().negate())); }
+  for (const T of TRESTLES) { feet(put, T); trestle(put, T); }
+  rising(put);
+  return { parts: out, end: x };
 }
 
 /** Monter un support de lift, puis y clipser le lift. */

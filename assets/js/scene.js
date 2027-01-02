@@ -735,12 +735,12 @@ export function pace(line, vehicles) {
  * `turning` : ce que le pignon entraîne. Le lift est droit vu de dessus : un maillon ne tourne qu'autour de z. Chacun glisse
  * vers la place du suivant, le long de l'arc que dessinent leurs deux directions.
  */
-function drive(THREE, { pitch, links }, sets, turning) {
+function drive(THREE, { pitch, links, every = 5 }, sets, turning) {
   const TEETH = 7; // une dent par maillon
   const used = [0, 0];
   const rest = [];
   for (let i = 0; i < links; i++) {
-    const k = i % 5 === 0 ? 0 : 1; // un maillon à crochet, puis quatre plats
+    const k = i % every === 0 ? 0 : 1; // un maillon à crochet, puis les plats
     const a = sets[k].at[used[k]];
     rest.push({ x: a[0], y: a[1], z: a[2], turn: 2 * Math.atan2(a[5], a[6]), k, slot: used[k]++ });
   }

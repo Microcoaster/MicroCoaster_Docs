@@ -3,7 +3,7 @@
    ses tubes passent au large de la voie et des autres supports. */
 
 import { V, BOLT, HEAD, clamp, frame, suite } from './rig.js';
-import { FLOOR, REACH, SLOT, elbow } from './ground.js';
+import { REACH, SLOT, elbow } from './ground.js';
 
 const TALL = 120, BRACED = 135; // à partir d'où un poteau devient un chevalet, et où un poteau seul prend deux contrefiches
 const HEX = 31; // entre deux Fundament
@@ -14,13 +14,14 @@ const low = (p) => V(p.x, 0, p.z);
 export const seat = (base, hole, side) => { const own = base.holes.filter((h) => h.body === hole.body); return [base.pieces.indexOf(hole.body), own.length - 1 - own.indexOf(hole), side]; };
 
 /** `read(s)` : la voie ; `thin` : ses points ; `spots` : [[abscisse, glissement permis], …] ; `base` : { pieces, holes } de ground.js ;
-    `legs`, `grounds`, `arms` : les tubes, les Fundament et les pieds déjà là, à contourner. */
-export function stand(tools, { read, thin, spots, base, legs = [], grounds = [], arms = [], fit = false, tilt = 0 }) {
-  const JUST = 2, off = (L) => (fit ? Math.max(0, suite(L).miss - JUST) * 9 * fit + (suite(L).s.length - 1) * 3 : 0); // `fit` : des places où un tube du kit tombe juste ; un nombre plus grand le demande plus fort
+    `rare` : ce que coûte chaque pied en plus, quand la boîte en a peu ;
+    `plain` : pas de chevalet, sa tête demande un collier à embout ; `legs`, `grounds`, `arms` : les tubes, les Fundament et les pieds déjà là, à contourner. */
+export function stand(tools, { read, thin, spots, base, legs = [], grounds = [], arms = [], fit = false, tilt = 0, plain = false, rare = {} }) {
+  const JUST = 2, off = (L) => { if (!fit) return 0; const { s, miss, price } = suite(L); return Math.max(0, miss - JUST) * 9 * fit + (s.length - 1) * 3 + price * 3; }; // `fit` : des places où un tube du kit tombe juste ; un nombre plus grand le demande plus fort
   const skipped = [], held = [], placed = [], braces = [], bare = [], why = [], seats = grounds.map(low);
   const soft = thin.map((q) => ({ s: q.s, P: q.P.clone().addScaledVector(q.n, 4) }));
   // Toutes les places : les trous, et le bout des quatre pieds de part et d'autre.
-  const places = base.holes.flatMap((hole) => [{ hole, at: hole.at, y: FLOOR, cost: 0 }, ...[1, -1].flatMap((s) => Object.keys(REACH).map((foot, k) => ({ hole, s, foot, at: hole.at.clone().addScaledVector(hole.side, s * (SLOT + REACH[foot])), root: hole.at.clone().addScaledVector(hole.side, s * SLOT), y: tools.seat, cost: 14 + 5 * k })))]);
+  const places = base.holes.flatMap((hole) => [{ hole, at: hole.at, y: tools.deck, cost: 0 }, ...[1, -1].flatMap((s) => Object.keys(REACH).map((foot, k) => ({ hole, s, foot, at: hole.at.clone().addScaledVector(hole.side, s * (SLOT + REACH[foot])), root: hole.at.clone().addScaledVector(hole.side, s * SLOT), y: tools.seat, cost: 14 + 5 * k + (rare[foot] || 0) })))]);
   for (const p of places) p.solid = !p.foot || base.pieces.every((b) => { const d = near(b[0], b[1], p.at); return b === p.hole.body || (d > 34 && near(b[0], b[1], p.root.clone().lerp(p.at, 0.6)) > 24); });
   const free = (p) => p.solid && (p.foot ? !p.hole.slots[p.s] : !p.hole.used) && seats.every((o) => o.distanceTo(p.at) >= HEX && (!p.foot || near(p.root, p.at, o) > 22 || o.distanceTo(p.hole.at) < 1)) && arms.every((a) => near(a[0], a[1], p.at) > 21 && (!p.foot || apart(a, [p.root, p.at]) > 12));
   const take = (p) => {
@@ -78,7 +79,7 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
 
   /** La forme du support et la longueur de son tube : droit dans un Track-C, debout sous un coude, penché entre deux coudes, ou sans tube. */
   const shape = (q, p, top, tall, r) => {
-    const sole = p.y > 5 ? 1.4 : p.y + 1.4, hub = q.P.clone().addScaledVector(q.n, -HEAD), list = [];
+    const sole = p.y > 5 ? tools.sole : p.y + tools.sole, hub = q.P.clone().addScaledVector(q.n, -HEAD), list = [];
     if (q.n.y > 0.999 && Math.hypot(hub.x - p.at.x, hub.z - p.at.z) < 1.5) list.push(['post', hub.y - sole]);
     if (r < 1.5) list.push(['elbow', top.y - 7.5 - sole]); else list.push(['lean', tall - 15]);
     if (tilt && (r >= 1.5 || list[0][0] !== 'post')) { // dans l'axe de la tête : un Track-C au bout du tube, et un seul coude, en bas
@@ -122,7 +123,7 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
     plan.push(best.sheet);
     tools.support({ ...best.q, n: best.q.n.clone() }, best.g, undefined, fit && form.kind);
   };
-  spots.forEach(([s, slip], i) => { mark(`s${i}`); if (!trestle(s, slip)) place(s, slip); });
+  spots.forEach(([s, slip], i) => { mark(`s${i}`); if (plain || !trestle(s, slip)) place(s, slip); });
 
   const strut = ([foot, top], [low, K]) => { const a = top.clone().sub(foot).normalize(), e = low.clone().sub(K); e.addScaledVector(a, -e.dot(a)).normalize(); return K.clone().addScaledVector(e, 14.7).distanceTo(low) - 15; };
   // Les contrefiches des poteaux hauts : deux jambes, de part et d'autre, chacune d'une place libre à un collier sous la tête.

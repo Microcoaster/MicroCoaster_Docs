@@ -16,15 +16,15 @@ const HURRY = 0.7, LIFT = 120, HOME = 60, EYE = { back: 24, up: 31, ahead: 95, d
 
 /** La chaîne du lift : rend `pull(chemin, en maillons)`. */
 export function links(kit, scene, data) {
-  const parts = data.steps.flatMap((s) => s.parts), of = (model) => parts.find((l) => l.model === model).instances, dogs = of('chain-link-dog'), flats = of('chain-link'), used = [0, 0], N = data.chain.links;
-  const rest = Array.from({ length: N }, (_, i) => { const k = i % 5 ? 1 : 0, a = [dogs, flats][k][used[k]++]; return { x: a[0], y: a[1], turn: 2 * Math.atan2(a[5], a[6]) }; });
+  const parts = data.steps.flatMap((s) => s.parts), of = (model) => parts.find((l) => l.model === model).instances, dogs = of('chain-link-dog'), flats = of('chain-link'), used = [0, 0], N = data.chain.links, every = data.chain.every || 5; // un maillon à crochet tous les `every`
+  const rest = Array.from({ length: N }, (_, i) => { const k = i % every ? 1 : 0, a = [dogs, flats][k][used[k]++]; return { x: a[0], y: a[1], turn: 2 * Math.atan2(a[5], a[6]) }; });
   const steel = new THREE.MeshStandardMaterial({ color: kit.INK.chain, roughness: 0.5, metalness: 0.05, shadowSide: THREE.DoubleSide });
-  const set = [merge([...body(true), clip()]), merge([...body(false), clip()])].map((s, k) => { const m = new THREE.InstancedMesh(s, steel, k ? N - N / 5 : N / 5); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
+  const set = [merge([...body(true), clip()]), merge([...body(false), clip()])].map((s, k) => { const m = new THREE.InstancedMesh(s, steel, k ? N - N / every : N / every); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
   const M = new THREE.Matrix4(), scale = V(data.chain.pitch / 6, 1, 1);
   const pull = (gone) => {
     const slot = [0, 0], w = Math.floor(gone), f = gone - w;
     for (let i = 0; i < N; i++) {
-      const a = rest[(i + w) % N], b = rest[(i + w + 1) % N], d = b.turn - a.turn, l = d - 2 * Math.PI * Math.round(d / (2 * Math.PI)), k = i % 5 ? 1 : 0;
+      const a = rest[(i + w) % N], b = rest[(i + w + 1) % N], d = b.turn - a.turn, l = d - 2 * Math.PI * Math.round(d / (2 * Math.PI)), k = i % every ? 1 : 0;
       set[k].setMatrixAt(slot[k]++, M.makeRotationZ(a.turn + l * f).scale(scale).setPosition(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 0));
     }
     for (const m of set) m.instanceMatrix.needsUpdate = true;
@@ -60,7 +60,7 @@ export function drive(kit, scene, tools, data, lead = 0, fps = 20) {
     s += (s < HOME + 200 || s > line.length - 80 ? Math.min(v, rest0) : v) * DT;
   }
   const run = table.length * DT, HOLD = lead ? 0 : 0.35, total = Math.round((run + 2 * HOLD) * fps) / fps, // un nombre entier d'images : la boucle se referme sans à-coup
-     turns = 5 * Math.round((total * UP) / data.chain.pitch / 5);
+     turns = (data.chain.every || 5) * Math.round((total * UP) / data.chain.pitch / (data.chain.every || 5));
   const where = (t) => { const x = clamp((t - HOLD) / run) * (table.length - 1), i = Math.min(table.length - 2, Math.floor(x)); return table[i] + (table[i + 1] - table[i]) * (x - i); };
   const set = (t) => {
     const s = where(t);

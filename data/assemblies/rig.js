@@ -21,7 +21,10 @@ export const long = (s) => [...s].reduce((n, l) => n + LENGTH[l], 0) + JC * (s.l
 const SUITES = []; // toutes les suites de un à quatre tubes du kit
 for (const grow = (s, from) => { if (s) SUITES.push(s); if (s.length < 4) for (let i = from; i < 5; i++) grow(s + 'abcde'[i], i); }; !SUITES.length;) grow('', 0);
 /** La suite de tubes du kit qui tombe le plus juste sur la longueur `L`, avec le moins de raccords ; `miss` : ce qui manque, en mm. */
-export const suite = (L) => SUITES.reduce((p, s) => { const miss = Math.abs(long(s) - L), cost = miss + 2.5 * (s.length - 1); return cost < p.cost ? { s, miss, cost } : p; }, { cost: 1e9 });
+let dear = {}; // ce que coûte chaque tube en plus, quand la boîte en a peu : { a: 4 } les évite sans les interdire
+export const prefer = (map = {}) => { dear = map; };
+const price = (s) => [...s].reduce((n, l) => n + (dear[l] || 0), 0);
+export const suite = (L) => SUITES.reduce((p, s) => { const miss = Math.abs(long(s) - L), extra = price(s), cost = miss * (extra || dear.a ? 2.5 : 1) + 2.5 * (s.length - 1) + extra; return cost < p.cost ? { s, miss, cost, price: extra } : p; }, { cost: 1e9 });
 
 /** Un repère : +Y suit `up`, +X suit `x` au mieux. */
 export function frame(at, up, x) {
@@ -85,7 +88,7 @@ export function rig(kit, set) {
   const foot = (seat, model, side) => {
     const at = V(seat.x, 0, seat.z + side * (13.6 + REACH[model]));
     piece(`foot-${model}`, frame(at, V(0, 1, 0), V(0, 0, side)));
-    return at.setY(4);
+    return at.setY(kit.base ? kit.base.seat : 4);
   };
   /** Un Fundament ; rend le bas du tube qui s'y plante. */
   const base = (at) => { piece('base-hex', frame(at, V(0, 1, 0), V(1, 0, 0))); return at.clone(); };
@@ -209,7 +212,7 @@ export function rig(kit, set) {
     };
     return group;
   };
-  return { piece, hinge, tube, line, foot, base, support, brace, track, train, arrow, legs, made, sheet, seat: kit.deep ? FLOOR - 5.9 * kit.deep : 4 };
+  return { piece, hinge, tube, line, foot, base, support, brace, track, train, arrow, legs, made, sheet, seat: kit.base ? kit.base.seat : kit.deep ? FLOOR - 5.9 * kit.deep : 4, deck: kit.base ? kit.base.deck : FLOOR, sole: kit.base ? kit.base.sole : 1.4 };
 }
 
 /** Une voie dans le plan de la vue, tirée de sa courbure : `bends` [[longueur, courbure au début, courbure à la fin], …], en partant de `at` sous l'angle `turn`. */

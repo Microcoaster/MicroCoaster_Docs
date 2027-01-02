@@ -2,7 +2,7 @@
   { "id": "start", "icon": "book-open", "title": {"en": "Start here", "fr": "Pour commencer"},
     "pages": ["start/generations", "start/manuals", "start/before-you-build", "start/glossary", "start/index"] },
   { "id": "founders", "icon": "award", "title": {"en": "Founders Edition", "fr": "Founders Edition"},
-    "pages": ["founders/overview", "founders/box", "founders/base", "founders/lift", "founders/track", "founders/looping", "founders/train", "founders/circuit", "founders/parts"] },
+    "pages": ["founders/overview", "founders/box", "founders/base", "founders/lift", "founders/track", "founders/looping", "founders/train", "founders/layout", "founders/circuit", "founders/parts"] },
   { "id": "legacy", "icon": "coaster", "title": {"en": "Legacy Series", "fr": "Legacy Series"},
     "pages": ["legacy/kits", "legacy/basics", "legacy/track", "legacy/lite-manual", "legacy/starter-manual", "legacy/manual", "legacy/chain", "legacy/train", "legacy/first-run", "legacy/expansions", "legacy/take-apart"] },
   { "id": "layout", "icon": "route", "title": {"en": "Legacy Series layouts", "fr": "Circuits Legacy Series"},

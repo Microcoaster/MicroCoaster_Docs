@@ -9,7 +9,7 @@
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
-import { V, clamp, rig, reader, frame } from './rig.js';
+import { V, clamp, rig, reader, frame, prefer } from './rig.js';
 import { branch, elbow, FLOOR, guide, chain, lay } from './ground.js';
 import { stand } from './stand.js';
 import { steps } from './steps.js';
@@ -23,7 +23,7 @@ const BRAKE = 203, END = 150; // le bloc du lift porte la fin de la voie
 const at = (l) => l.at || [1e9, 0, 0], flat = (l) => /^platform/.test(l.model), mounts = (step) => step.parts.filter((l) => l.model === 'tie-mount');
 
 /* La ligne au sol sous une figure qui se retourne : le tracé vu de dessus, arrondi sur `reach` millimètres de part et d'autre. */
-const under = (read, from, to, reach) => Array.from({ length: Math.floor((to - from) / 20) + 1 }, (_, i) => { const p = V(), N = 20; for (let k = 0; k <= N; k++) p.add(read(from + i * 20 + (k / N - 0.5) * 2 * reach).P); return p.divideScalar(N + 1).setY(0); });
+export const under = (read, from, to, reach) => Array.from({ length: Math.floor((to - from) / 20) + 1 }, (_, i) => { const p = V(), N = 20; for (let k = 0; k <= N; k++) p.add(read(from + i * 20 + (k / N - 0.5) * 2 * reach).P); return p.divideScalar(N + 1).setY(0); });
 
 /** La voie lue à rebours, de `a` à `b` < `a`, pour une ligne au sol qui la suit dans l'autre sens. */
 const back = (read, a, b) => Array.from({ length: Math.floor((a - b) / 4) + 1 }, (_, i) => Object.assign(elbow(read(a - i * 4)), { low: true }));
@@ -125,9 +125,27 @@ function round(tools, read, plan, items, marks) {
     const into = branch(tools, hole, way, 'd'), out = branch(tools, hole, -way, 'e'), two = chain(guide(read, [first.joints[first.joints.length - 1], ...items[1], into]), into), three = chain(guide(read, [out, ...items[2]]), V(-85.4)), b = lay(tools, two), c = lay(tools, three);
     return { ring: { types: [...first.types, ...two.types, ...three.types], joints: [...first.joints, ...two.joints, ...three.joints], slack: Math.max(two.slack, three.slack), miss: [...first.miss, ...two.miss, ...three.miss] }, base: { pieces: [...a.pieces, ...b.pieces, ...c.pieces], holes: [...a.holes, ...b.holes, ...c.holes] }, lines: [['thread', first.types.join('')], ['bend', two.types.join('')], ['rest', three.types.join('')]] };
   }
+  if (plan.block) return blocked(tools, read, plan, items, marks);
   const line = guide(read, items), ring = plan.back ? chain(line.reverse(), plan.back) : chain(line, V(-85.4), plan.stock);
   return { ring, base: lay(tools, ring), lines: [['loop', ring.types.join('')]] };
 }
+
+/** La base avec une ligne droite de Platform-B posée d'abord : ses fentes tombent juste sous les jambes du segment de freinage. Puis, s'il y en a une, la petite boucle d'une hélice, accrochée par ses deux bouts. */
+function blocked(tools, read, plan, [before, after], marks) {
+  const at = read(plan.brake + 20), a = flatten(read(plan.brake).P.clone().addScaledVector(at.t, plan.block.from)), b = a.clone().addScaledVector(flatten(at.t), 75.2 * plan.block.count), { deck } = tools, left = (used) => plan.stock && Object.fromEntries(Object.entries(plan.stock).map(([t, n]) => [t, n - used.filter((x) => x === t).length]));
+  const mid = { types: Array(plan.block.count).fill('b'), joints: Array.from({ length: plan.block.count + 1 }, (_, i) => a.clone().lerp(b, i / plan.block.count)) };
+  const one = chain(guide(read, [...before, a], deck), a, left(mid.types)), two = chain(guide(read, [b, ...after(marks)], deck), plan.end, left([...mid.types, ...one.types]));
+  const all = [one, mid, two], bases = all.map((c) => lay(tools, c)), ring = { types: all.flatMap((c) => c.types), joints: all.flatMap((c) => c.joints), slack: Math.max(one.slack, two.slack), miss: [...one.miss, ...two.miss] }, base = { pieces: bases.flatMap((x) => x.pieces), holes: bases.flatMap((x) => x.holes) }, lines = [['loop', ring.types.join('')]];
+  const coil = plan.coil && plan.coil(marks);
+  if (coil) {
+    const c = V(...coil.c), slot = (p) => base.holes.reduce((m, q) => (q.at.distanceTo(p) < m.at.distanceTo(p) ? q : m)), way = (h) => Math.sign(h.side.dot(c.clone().sub(h.at))), h0 = slot(V(...coil.from)), h1 = slot(V(...coil.to));
+    const start = branch(tools, h0, way(h0), 'e'), stop = branch(tools, h1, way(h1), 'd'), loop = chain(guide(read, [start, ...coil.along, stop], deck), stop, left(ring.types)), more = lay(tools, loop);
+    for (const k of ['types', 'joints', 'miss']) ring[k] = ring[k].concat(loop[k]);
+    base.pieces.push(...more.pieces); base.holes.push(...more.holes); lines.push(['inner', loop.types.join('')]);
+  }
+  return { ring, base, lines };
+}
+const flatten = (p) => V(p.x, 0, p.z);
 
 /** La base en deux lignes, accrochées de part et d'autre de celle du lift, à l'abscisse `plan.cross`. */
 function across(tools, read, plan, [before, after]) {
@@ -138,23 +156,25 @@ function across(tools, read, plan, [before, after]) {
 }
 
 export function source(kit, plan = PLANS.classic) {
-  const old = plan.grow ? plan.grow(kit[plan.kit]) : kit[plan.kit], { line, marks } = lifted(plan.path(old.track.path), plan.raise), points = line.map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 })), L = points[points.length - 1].s, gap = plan.brake && [plan.brake + 5.5, plan.brake + BRAKE - 5.5];
+  const old = plan.grow ? plan.grow(kit[plan.kit]) : kit[plan.kit], { line, marks } = lifted(plan.path(old.track.path), plan.raise), points = line.map((q) => ({ P: V(...q.P), t: V(...q.t), n: V(...q.n), s: q.s, k: 0 })), L = points[points.length - 1].s, RUN = plan.long || BRAKE, gap = plan.brake && [plan.brake + 5.5, plan.brake + RUN - 5.5];
   const heads = plan.heads(old.steps), more = plan.extras ? plan.extras(kit) : [], extras = more.length, lift = plan.lift(old.steps).concat(more), START = plan.start;
   const data = { ...old, track: { ...old.track, path: line.map((q) => [...q.P, ...q.n]), spine: gap ? [[0, points.findIndex((q) => q.s >= gap[0])], [points.findIndex((q) => q.s >= gap[1]), line.length - 1]] : [[0, line.length - 1]], length: L }, steps: [{ ...old.steps[0], parts: lift }, { parts: heads }, old.steps.find((s) => s.parts.some((l) => l.model === 'chain-link'))] };
   const read = reader(points), thin = points.filter((_, i) => i % 3 === 0 || i === points.length - 1);
-  const bare = gap ? BRAKE : 0, span = L - bare, skip = (u) => { const s = u * span; return s > plan.brake ? s + bare : s; }; // les traverses sautent le segment de freinage
+  const bare = gap ? RUN : 0, span = L - bare, skip = (u) => { const s = u * span; return s > plan.brake ? s + bare : s; }; // les traverses sautent le segment de freinage
   const count = Math.floor(span / 9.4), turn = new THREE.Quaternion(), ties = Array.from({ length: count }, (_, i) => { const q = read(skip((i + 0.5) / count)); turn.setFromRotationMatrix(frame(q.P, q.n, q.t)); return [...q.P.toArray(), ...turn.toArray()]; });
   data.steps.push({ parts: [{ model: 'tie', instances: ties }] });
-  const dress = (tools) => {
+  const dress = (tools) => { prefer(plan.dear); try { return place(tools); } finally { prefer(); } };
+  const place = (tools) => {
     if (plan.dress) plan.dress(tools);
     const fore = tools.made.length; // les chevalets du lift passent avant la base
     const n = Math.round((L - START - END) / plan.step), spots = plan.spots ? plan.spots.map((v) => (Array.isArray(v) ? v : [v, plan.slip])) : Array.from({ length: n + 1 }, (_, i) => [START + (i * (L - START - END)) / n, plan.slip || 70]);
     const { ring, base, lines } = plan.cross ? across(tools, read, plan, plan.ring(L, marks, read)) : round(tools, read, plan, plan.ring(L, marks, read), marks);
-    const slow = plan.brake ? brake(kit, tools, read, base, plan.brake) : { legs: [], grounds: [], arms: [] };
-    const aside = [fore, tools.made.length - (fore + base.pieces.length)];
+    const laid = tools.made.length;
+    const slow = plan.brake ? (plan.slow || brake)(kit, tools, read, base, plan.brake) : { legs: [], grounds: [], arms: [] };
+    const aside = [fore, laid, tools.made.length];
     const hit = []; // deux plateformes qui se touchent sans se suivre
     base.pieces.forEach((a, i) => base.pieces.forEach((b, j) => { if (j > i + 1) { let d = 1e9; for (let u = 0; u <= 8; u++) for (let v = 0; v <= 8; v++) d = Math.min(d, a[0].clone().lerp(a[1], u / 8).distanceTo(b[0].clone().lerp(b[1], v / 8))); if (d < 44) hit.push([i, j, Math.round(d)]); } }));
-    return { hit, aside, pieces: base.pieces, ...stand(tools, { fit: 4, tilt: plan.tilt, read, thin, spots, base, legs: [...plan.legs, ...slow.legs], grounds: [...plan.grounds, ...slow.grounds], arms: [...(plan.arms || []), ...slow.arms] }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join(''), lines };
+    return { hit, aside, pieces: base.pieces, ...stand(tools, { fit: 4, tilt: plan.tilt, plain: plan.plain, rare: plan.rare, read, thin, spots, base, legs: [...plan.legs, ...slow.legs], grounds: [...plan.grounds, ...slow.grounds], arms: [...(plan.arms || []), ...slow.arms] }), joints: ring.joints, off: [ring.slack, ring.miss.map((v) => Math.round(v * 10) / 10).join(' ')], types: ring.types.join(''), lines };
   };
   return { data, points, thin, read, L, dress, marks, gap, span, skip, extras };
 }
@@ -192,7 +212,7 @@ export function circuit(kit, view, plan = PLANS.classic) {
     far *= Math.max((x1 - x0) / 2 / 0.92, (y1 - y0) / 2 / 0.88) ** 0.9;
   }
   // Les pièces du tour, et à part : les chevalets du lift, posés avant la base ; le segment de freinage et ses jambes, après les supports.
-  const sorted = () => { const [a, b] = placed.aside, all = tools.made, n = a + placed.pieces.length; return b > 0 && plan.brake ? [all.slice(0, a), [...all.slice(a, n), ...all.slice(n + b)], all.slice(n, n + b)] : [[], all, []]; };
+  const sorted = () => { const [a, m, n] = placed.aside, all = tools.made; return plan.brake ? [all.slice(0, a), [...all.slice(a, m), ...all.slice(n)], all.slice(m, n)] : [[], all, []]; };
   if (view === 'assemble') { // chaque pièce tombe à sa place, dans l'ordre des numéros de la page, puis la voie s'allonge
     const [fore, made, late] = sorted(), list = [...made, ...late].map((o) => ({ o, home: o.holder.matrix.clone() })), flats = list.filter(({ o }) => flat(o)).length, rest = list.length - flats, FALL = 0.45, [T1, T2] = [0.07 * flats + 0.6, Math.min(8, 0.06 * rest)], up = new THREE.Matrix4();
     list.forEach((x, i) => { x.from = i < flats ? 0.5 + 0.07 * (plan.back ? flats - 1 - i : i) : 0.5 + T1 + (T2 * (i - flats)) / rest; });

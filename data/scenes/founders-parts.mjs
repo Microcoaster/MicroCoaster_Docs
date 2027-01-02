@@ -1,6 +1,7 @@
 /* Les pièces de la voie, des supports et de la base Founders (data/assemblies/founders-parts.js), dans un seul fichier pour la vue 3D
    et les boucles d'un circuit : assets/models/founders-parts.glb. Chaque pièce porte le nom et le repère de la pièce Legacy qui tient le
    même rôle dans legacy-kit.glb : une scène se monte donc avec l'un ou l'autre fichier. Cotes en mètres.
+   Un second fichier, assets/models/founders-circuit.glb, y ajoute le lift : son bloc, ses segments, sa pince et sa chaîne, pour un circuit entier.
    Usage : node data/scenes/founders-parts.mjs */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,8 +23,18 @@ const PARTS = {
   'hub-b': () => FE.hub(false), 'hub-c': () => FE.hub(true), 'tie-mount': () => FE.mount(), tie: () => FE.tie(),
 };
 
+// Ce qui fait un circuit en plus : le lift. Le bloc motorisé vient de founders-kit.glb (founders-unit.mjs).
+const { GLTFLoader } = await import('/vendor/three/addons/GLTFLoader.js'), raw = fs.readFileSync(path.join(root, 'assets/models/founders-kit.glb'));
+const unit = await new Promise((done, fail) => new GLTFLoader().parse(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length), '', (g) => done(g.scene.children[0]), fail));
+const LIFT = {
+  'lift-unit-1': () => { const o = unit.clone(true); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.setScalar(1000); o.traverse((n) => { if (n.isMesh && /metal/i.test(n.material.name)) n.name = 'metal'; }); return o; },
+  'lift-b': () => FE.segB(), 'lift-c': () => FE.segC(), 'lift-d': () => FE.segD(), 'lift-top': () => FE.liftTop(), 'joint-e': () => FE.jointE(), 'screw-m2': () => FE.screw(1, 4, 1.9, 2),
+  'chain-link-dog': () => FE.chainLink(true), 'chain-link': () => FE.chainLink(false), 'brake-run': () => FE.brakeRun(true), 'catwalk-brake': () => FE.walkway(), 'catwalk-bracket': () => FE.walkBracket(),
+};
+
 const GAP = { tie: 0.06, 'base-hex': 0.06, 'tie-mount': 0.06 }; // ce que la réduction peut déplacer, en mm
 
+function write(PARTS, file) {
 const doc = { asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [] }], nodes: [], meshes: [], materials: [{ name: 'plastic', pbrMetallicRoughness: { baseColorFactor: [0.022, 0.024, 0.028, 1], metallicFactor: 0, roughnessFactor: 0.62 } }, { name: 'metal', pbrMetallicRoughness: { baseColorFactor: [0.55, 0.56, 0.58, 1], metallicFactor: 0.9, roughnessFactor: 0.35 } }], accessors: [], bufferViews: [], buffers: [] };
 const blocks = []; let size = 0;
 const put = (array, count, type, componentType, target, more = {}) => { const b = Buffer.from(array.buffer), pad = (4 - (b.length % 4)) % 4; doc.bufferViews.push({ buffer: 0, byteOffset: size, byteLength: b.length, target }); blocks.push(b, Buffer.alloc(pad)); size += b.length + pad; doc.accessors.push({ bufferView: doc.bufferViews.length - 1, componentType, count, type, ...more }); return doc.accessors.length - 1; };
@@ -52,5 +63,8 @@ json = Buffer.concat([json, Buffer.alloc((4 - (json.length % 4)) % 4, 0x20)]);
 const start = Buffer.alloc(20), next = Buffer.alloc(8);
 start.writeUInt32LE(0x46546c67, 0); start.writeUInt32LE(2, 4); start.writeUInt32LE(28 + json.length + size, 8); start.writeUInt32LE(json.length, 12); start.writeUInt32LE(0x4e4f534a, 16);
 next.writeUInt32LE(size, 0); next.writeUInt32LE(0x004e4942, 4);
-fs.writeFileSync(path.join(root, 'assets/models/founders-parts.glb'), Buffer.concat([start, json, next, ...blocks]));
-console.log(Math.round(size / 1024), 'ko');
+fs.writeFileSync(path.join(root, 'assets/models', file), Buffer.concat([start, json, next, ...blocks]));
+console.log(file, Math.round(size / 1024), 'ko');
+}
+write(PARTS, 'founders-parts.glb');
+write({ ...PARTS, ...LIFT }, 'founders-circuit.glb');

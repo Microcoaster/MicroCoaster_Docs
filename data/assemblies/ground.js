@@ -14,8 +14,8 @@ export const elbow = (q) => flat(q.P.clone().addScaledVector(q.n, -BOLT));
 
 /** Une ligne au sol : des morceaux du tracé [s0, s1], lus sous les coudes, et des points V ; rend des points tous les 2 mm.
     `low` : la voie y est si basse que le tube doit être droit, avec un trou juste dessous. */
-export function guide(read, items) {
-  const raw = items.flatMap((it) => (Array.isArray(it) ? Array.from({ length: Math.floor((it[1] - it[0]) / 4) + 1 }, (_, i) => { const q = read(it[0] + i * 4), p = elbow(q); p.low = q.P.y - q.n.y * BOLT < FLOOR + 47; return p; }) : [it])), out = [raw[0]];
+export function guide(read, items, deck = FLOOR) {
+  const raw = items.flatMap((it) => (Array.isArray(it) ? Array.from({ length: Math.floor((it[1] - it[0]) / 4) + 1 }, (_, i) => { const q = read(it[0] + i * 4), p = elbow(q); p.low = q.P.y - q.n.y * BOLT < deck + 47; return p; }) : [it])), out = [raw[0]];
   for (const p of raw) for (let a = out[out.length - 1], d = a.distanceTo(p), n = Math.floor(d / 2), i = 1; i <= n; i++) { const q = a.clone().lerp(p, i / n); q.low = Boolean(p.low); out.push(q); }
   return out;
 }

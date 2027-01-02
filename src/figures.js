@@ -34,6 +34,7 @@ const MORE = [
   ['lift-end', { part: 'legacy-lift-top' }],
   ['brake-run', { part: 'legacy-brake-run-segment' }],
   ['catwalk-bracket', { part: 'legacy-catwalk-bracket' }],
+  ['catwalk-brake', { label: 'Catwalk', pic: 'fe-catwalk' }],
   ['links', { part: 'legacy-catwalk-link' }],
   ['screw-m2x4', { part: 'legacy-m2-screws', label: 'M2x4' }],
   ['screw-m2x5', { part: 'legacy-m2-screws', label: 'M2x5' }],
@@ -69,8 +70,9 @@ function parts(id) {
 }
 
 /** La même liste, avec les pièces Founders : chaque tête de support y tient déjà la spine, sans clip. */
-const FOUNDERS = { 'legacy-bolt-nut': { label: 'M3 + nut', pic: 'fe-m3' }, 'legacy-track-a': { part: 'founders-crosstie-a-pack', label: 'Crosstie-A' }, 'legacy-track-b': { part: 'founders-crosstie-b' }, 'legacy-track-c': { part: 'founders-crosstie-c' } };
-const founders = (lines) => lines.filter((l) => l.part !== 'legacy-spine-clip').map(({ qty, part, label }) => {
+const FOUNDERS = { 'legacy-brake-run-segment': { label: 'Brake-Run', pic: 'fe-brake-run' }, 'legacy-catwalk-bracket': { label: 'Catwalk-Bracket', pic: 'fe-catwalk-bracket' }, 'legacy-bolt-nut': { label: 'M3 + nut', pic: 'fe-m3' }, 'legacy-track-a': { part: 'founders-crosstie-a-pack', label: 'Crosstie-A' }, 'legacy-track-b': { part: 'founders-crosstie-b' }, 'legacy-track-c': { part: 'founders-crosstie-c' } };
+const founders = (lines) => lines.filter((l) => l.part !== 'legacy-spine-clip').map(({ qty, part, label, pic }) => {
+  if (!part) return { qty, label, pic };
   if (FOUNDERS[part]) return { qty, ...FOUNDERS[part] };
   if (part === 'legacy-support-beams') return { qty, part: `founders-tube-${label.slice(-1).toLowerCase()}` };
   if (part === 'legacy-rails-spine') return { qty, part: label === 'Spine' ? 'founders-track-spine' : 'founders-rails', label };
@@ -337,7 +339,7 @@ const BUILD = {
 };
 
 /** Les pièces que pose une vue, au format des grilles du catalogue. */
-function placed(scene, n) {
+function pieces(scene, n) {
   const count = {};
   for (const l of scene.steps.flatMap((s) => s.parts)) if (l.plate === n) count[l.model] = (count[l.model] || 0) + 1;
   count.bolts = Math.ceil(((count['joint-a'] || 0) + (count['joint-b'] || 0)) / 2);
@@ -345,10 +347,13 @@ function placed(scene, n) {
   return [...PARTS, ...MORE].filter(([model]) => count[model]).map(([model, line]) => ({ qty: count[model], ...line }));
 }
 
+/** Les mêmes phrases, avec les noms de la Founders Edition. */
+const named = (x) => (typeof x === 'string' ? x.replace(/Feet-/g, 'Platform-Extension-').replace(/Track-C/g, 'Crosstie-C') : Array.isArray(x) ? x.map(named) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'parts' ? v : named(v)])) : x);
+
 /** { base: { text, views: [{ n, title, alt, parts }] }, supports: { text, views: [{ n, title, alt, lines, parts }] } } */
 function build(id, lang) {
   const s = load()[id], w = WORDS[lang] || WORDS.en, b = BUILD[lang] || BUILD.en, scene = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'scenes', `${id}.json`), 'utf8'));
-  const types = s.lines.map(([, t]) => t.length), N = types.reduce((a, n) => a + n, 0), lite = s.kit === 'lite', F = 3 + (scene.lead || 0), kinds = s.lines.map(([kind]) => kind), from = N - types[types.length - 1] + 1, last = kinds[kinds.length - 1];
+  const types = s.lines.map(([, t]) => t.length), N = types.reduce((a, n) => a + n, 0), lite = s.kit === 'lite', fe = s.kit === 'founders', placed = (from, n) => (fe ? founders(pieces(from, n)) : pieces(from, n)), F = 3 + (scene.lead || 0), kinds = s.lines.map(([kind]) => kind), from = N - types[types.length - 1] + 1, last = kinds[kinds.length - 1];
   const all = s.lines.map(([, t]) => t).join(''), cm = (mm) => `${Math.round(mm / 10)} cm`;
   const text = lite ? [b.lite(N)] : [b.base(N), ...(last === 'loop' ? [b.loop] : b[last] ? [b[last](from, N)] : [])];
   const where = ([rank, hole]) => b.on(lite ? N - rank : rank + 1, all[rank] === 'c' ? (lite ? 3 - hole : hole + 1) : 0);
@@ -358,12 +363,13 @@ function build(id, lang) {
     const body = pair ? `. ${p.other ? w.uneven(...sides(p).map(chain), chain(p.bar)) : w.legs(chain(p.tubes), chain(p.bar))}` : p.tubes ? `${sep}${chain(p.tubes)}` : '';
     return `**${i + 1}.** ${w.kind[p.kind]}${lang === 'fr' ? body : body.replace(/ : /g, ': ')}. ${feet[0].toUpperCase()}${feet.slice(1)}.${braces.length ? ` ${((t) => t[0].toUpperCase() + t.slice(1))(w.brace(braces.length))}${sep}${braces.join(lang === 'fr' ? ' et ' : ' and ')}.` : ''} ${b.high(cm(p.y))}`;
   };
-  return {
+  const made = {
     view: (n) => placed(scene, n),
     last: scene.plates[scene.plates.length - 1].n,
     base: { text, views: scene.lays.map(([x, y], k) => ({ n: F + k, title: scene.lays.length > 1 ? b.range(x, y) : '', alt: b.alt(x, y), parts: placed(scene, F + k) })) },
     supports: { text: b.supports, views: scene.views.map(([x, y], k) => ({ n: F + scene.lays.length + k, title: b.group(x, y), alt: b.view(x, y), lines: s.supports.slice(x - 1, y).map((p, i) => line(p, x - 1 + i)), parts: placed(scene, F + scene.lays.length + k) })) },
   };
+  return fe ? { ...made, base: named(made.base), supports: named(made.supports) } : made;
 }
 
 module.exports = { build, founders, load, parts, extra, sheet, guide, brief, tools };

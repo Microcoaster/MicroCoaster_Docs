@@ -75,18 +75,18 @@ export function steps({ made, fore = [], late = [], lead = 0, marks, plan, read,
     own.forEach((g) => supports.push(...g.map((o) => entry(o, n))));
     plates.push({ n, ...fit(points, dir), tags: own.map((_, k) => ({ text: String(i + k + 1), at: tops[k].P.toArray().map(r1), shift: [0, 1.1], size: 1.5 })) });
   });
-  const aside = (own, plate) => { order = 0; return own.map((o) => entry(o, plate)); };
+  const aside = (own, plate, after = 0) => { order = after; return own.map((o) => entry(o, plate)); };
   if (lead) {
     const up = fixed.filter((p) => p.y > 1), high = fore.map(spot);
     plates[0] = { n: 2, ...fit(up.filter((p) => p.x < 455).flatMap((p) => [p, V(p.x, 0, p.z + 40), V(p.x, 0, p.z - 40)]), V(-0.45, 0.4, 1)) };
     plates.push({ n: 3, ...fit(high.concat(up), V(0.75, 0.35, 1)) }, { n: 4, ...fit(up, V(-0.35, 0.3, -1)) });
   }
   if (late.length) {
-    const own = late.map(spot), run = late.filter((o) => o.model === 'catwalk-bracket').map(spot), dir = run[1].clone().sub(run[0]).setY(0).normalize(), out = spot(late.find((o) => /^railing/.test(o.model))).sub(spot(late.find((o) => o.model === 'brake-run'))).setY(0);
+    const own = late.map(spot), run = late.filter((o) => o.model === 'catwalk-bracket').map(spot), dir = run[1].clone().sub(run[0]).setY(0).normalize(), out = spot(late.find((o) => /^(railing|catwalk-brake)/.test(o.model))).sub(spot(late.find((o) => o.model === 'brake-run'))).setY(0);
     const side = V(-dir.z, 0, dir.x);
     if (side.dot(out) > 0) side.negate();
     plates.push({ n: F + lays.length + views.length, ...fit(own.flatMap((p) => [p, V(p.x, 0, p.z)]), side.multiplyScalar(1).addScaledVector(dir, 0.35).setY(0.6)) });
   }
   plates.sort((a, b) => a.n - b.n);
-  return { fore: aside(fore, 3), late: aside(late, F + lays.length + views.length), base, supports, plates, lays, views, later: LATER };
+  return { fore: aside(fore, 3), late: aside(late, F + lays.length + views.length, supports.length), base, supports, plates, lays, views, later: LATER };
 }
