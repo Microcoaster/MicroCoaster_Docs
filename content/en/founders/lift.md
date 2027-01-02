@@ -12,7 +12,9 @@ The lift pulls the train to the top of the layout with a chain. It is made of a 
 
 ::assembly founders-lift | The Lift-Unit-1, seen from every side
 
-The Lift-Unit-1 is electric. A Li-ion 18650 battery, not included, powers it. It recharges through the USB port.
+The Lift-Unit-1 sits in the line of platforms, like the lift unit of the Legacy Series: it has a ring at one end and a disc at the other. The first segment screws onto it.
+
+It is electric. A Li-ion 18650 battery, not included, powers it. It recharges through the USB port.
 
 - **The cover** slides straight up, and goes back the same way.
 - **The direction of the battery**: the − on the lift side, where the track climbs. The + on the other side, where the train comes in.

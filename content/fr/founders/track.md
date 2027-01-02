@@ -30,6 +30,8 @@ Le kit contient deux sortes de raccords : le **Spine-Joint**, le plus long, pour
 
 Soutenez la voie autant que possible. Une voie qui fléchit prend de l'énergie au train. Avec plus de renforts, le même train atteint la zone de freinage bien plus vite. Pour ajouter une jambe : [Étayer un support](/founders/base#etayer-un-support).
 
-## Avant la zone de freinage
+## La zone de freinage
+
+Elle se monte et se règle comme celle de la Legacy Series : le segment se pose sur ses supports, puis deux vis règlent la force du frein. Voir [Construire la zone de freinage](/legacy/manual#6-construire-la-zone-de-freinage) et [Régler le frein](/drive/brake-run#utilisation).
 
 La spine ne coulisse pas à travers la zone de freinage. Il faudra peut-être en couper un tronçon entre la fin de la zone de freinage et la base du lift. Rapprochez la zone de freinage de la base du lift pour couper moins.

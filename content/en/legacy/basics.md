@@ -67,7 +67,7 @@ The [Feet-A](part:legacy-feet-a) is an arm with a square end and a round end. Th
 
 At the base of the tall trestle of the Legacy Kit, four feet are engaged in the sides of the platforms, and a [Fundament](part:legacy-fundament) is pressed onto the round end of each. The Fundament is the hexagonal pad on which a support meets the ground. The supports that brace the trestle on its sides then start from these feet.
 
-A Fundament also goes straight onto a platform.
+A Fundament also goes straight onto a platform. It gives the foot of the support a clean finish, but it is not required: the support also holds without it.
 
 ::assembly fundament | A Fundament set on the hole of a platform, then a support pushed into it
 

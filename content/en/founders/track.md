@@ -30,6 +30,8 @@ The kit contains two kinds of connectors: the **Spine-Joint**, the longer one, f
 
 Support the track as much as you can. A track that flexes takes energy from the train. With more braces, the same train reaches the brake run much faster. To add a leg: [Bracing a support](/founders/base#bracing-a-support).
 
-## Before the brake run
+## The brake run
+
+It is built and set like the one of the Legacy Series: the segment sits on its supports, then two screws set the strength of the brake. See [Building the brake run](/legacy/manual#6-brake-run-construction) and [Setting the brake](/drive/brake-run#using-it).
 
 The centre spine does not slide through the brake run. You may have to cut a section of it between the end of the brake run and the base of the lift. Move the brake run close to the base of the lift to cut less.

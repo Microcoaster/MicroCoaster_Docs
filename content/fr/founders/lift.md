@@ -12,7 +12,9 @@ Le lift hisse le train en haut du circuit avec une chaîne. Il se compose d'un b
 
 ::assembly founders-lift | Le Lift-Unit-1, vu de tous les côtés
 
-Le Lift-Unit-1 est électrique. Un accu Li-ion 18650, non fourni, l'alimente. Il se recharge par le port USB.
+Le Lift-Unit-1 prend place dans la ligne de plateformes, comme le bloc du lift de la Legacy Series : il a un anneau à un bout et un disque à l'autre. Le premier segment se visse dessus.
+
+Il est électrique. Un accu Li-ion 18650, non fourni, l'alimente. Il se recharge par le port USB.
 
 - **Le capot** glisse droit vers le haut, et se remet par le même chemin.
 - **Le sens de l'accu** : le − du côté du lift, là où la voie monte. Le + de l'autre côté, là où le train arrive.

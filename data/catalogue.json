@@ -2528,8 +2528,8 @@
     "fr": "Embase hexagonale à six picots, pressée sur un emplacement, sous le pied d'un support."
    },
    "place": {
-    "en": "On a socket of a platform or of a foot. One per support that touches the ground.",
-    "fr": "Sur un emplacement de plateforme ou de pied. Une par support qui touche le sol."
+    "en": "On a socket of a platform or of a foot. It dresses the foot of the support, which also holds without it.",
+    "fr": "Sur un emplacement de plateforme ou de pied. Elle habille le pied du support, qui tient aussi sans elle."
    },
    "alias": "Fundament",
    "twin": "founders-fundament"

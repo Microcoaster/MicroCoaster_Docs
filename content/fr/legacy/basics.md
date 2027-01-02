@@ -67,7 +67,7 @@ Le [Feet-A](part:legacy-feet-a) est un bras avec un bout carré et un bout rond.
 
 À la base du grand chevalet du Legacy Kit, quatre pieds sont engagés dans les côtés des plateformes, et un [Fundament](part:legacy-fundament) est pressé sur le bout rond de chacun. Le Fundament est le socle hexagonal sur lequel un support touche le sol. Les supports qui étayent le chevalet sur les côtés partent ensuite de ces pieds.
 
-Un Fundament se pose aussi directement sur une plateforme.
+Un Fundament se pose aussi directement sur une plateforme. Il finit proprement le pied du support, mais il n'est pas obligatoire : le support tient aussi sans lui.
 
 ::assembly fundament | Un Fundament posé sur le trou d'une plateforme, puis un support planté dedans
 
