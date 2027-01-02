@@ -61,7 +61,7 @@ img[data-tone='cutout'] {
   filter: none;
   mix-blend-mode: normal;
 }
-[data-theme='dark'] .pcard-img img[data-tone] {
+[data-theme='dark'] .pcard-img img[data-tone]:not([data-tone='white']) {
   filter: brightness(0.9);
 }
 /* Pièces détourées : en sombre, le même gris clair que les images officielles voisines */

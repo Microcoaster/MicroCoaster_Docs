@@ -175,6 +175,9 @@ function cover(item, label) {
   const flagged = (i) => (i.note ? 1 : 0);
   // Aucune image officielle retrouvée : un emplacement neutre, jamais l'image d'un autre modèle.
   if (!item.images.length) return { dir: 'catalogue', file: 'placeholder', view: 'none', tone: 'photo', placeholder: true };
+  // `cover` : l'image choisie à la main, pour une vue large qui remplirait mal un carré.
+  const chosen = item.images.find((i) => i.cover);
+  if (chosen) return chosen;
   return [...item.images].sort((a, b) => flagged(a) - flagged(b) || order.indexOf(a.view) - order.indexOf(b.view))[0];
 }
 

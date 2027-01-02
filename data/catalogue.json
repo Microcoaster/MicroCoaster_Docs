@@ -6040,6 +6040,7 @@
     {
      "file": "founders-train-maveriq-photo-1",
      "view": "photo",
+     "cover": true,
      "w": 1600,
      "h": 1600,
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/IMG_1382.jpg"
