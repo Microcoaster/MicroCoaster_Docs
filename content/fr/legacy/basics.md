@@ -73,7 +73,7 @@ Un Fundament se pose aussi directement sur une plateforme. Il finit proprement l
 
 ## Un support penché, du pied à la tête
 
-Les mêmes liaisons, à la suite, sur un support entier de l'hélice du Legacy Kit.
+Les mêmes liaisons, à la suite, sur un support entier du Legacy Kit.
 
 ::assembly support-lean | Un support penché, pièce par pièce : Feet-C, Fundament, deux Joint-A et leur boulon, Support-D, deux autres Joint-A et leur boulon, puis le Track-B
 

@@ -51,6 +51,19 @@ A friction brake with adjustable strength, in nylon, for the Starter Kit and the
 
 ::go [Brake-Run Expansion sheet](part:legacy-brake-run-expansion) | [Brake run construction](/legacy/manual#6-brake-run-construction) | [Setting the brake](/drive/brake-run#using-it)
 
+### On a Starter Kit
+
+Our proposal for fitting the brake run in front of the Starter Kit lift. The layout opens in two places, where its base is straight: in front of the lift unit, and on the opposite side. One half moves back in one block, with all its supports still built, and the layout gets about 23 cm longer.
+
+::assembly starter-brake | The Starter Kit opens, takes the Brake-Run Expansion and three platforms opposite, then the track goes back on and the train slows down before the lift
+
+1. Take off the rails, the crossties and the spine. Unhook the platforms in both places and move the free half back.
+2. In front of the lift, hook on the three [Platform-B](part:legacy-platform-b) of the expansion and build the segment on its four feet. A single [Support-A](part:legacy-support-beams) per leg is enough: the track comes in low there.
+3. Opposite, hook on three more Platform-B, with one extra support in the middle. Its Support-B comes from the expansion, where it is left over.
+4. Put the spine back, cutting it at both ends of the segment, then the crossties and the rails.
+
+On top of the expansion, you need three Platform-B, one [Feet-A](part:legacy-feet-a), one [Fundament](part:legacy-fundament), four [Joint-A](part:legacy-joint-a), two [bolts and nuts](part:legacy-bolt-nut), one [Track-C](part:legacy-track-c), one [spine clip](part:legacy-spine-clip) and about 17 [Track-A](part:legacy-track-a). On our 3D model, each rail gets 45 cm longer and the spine 26 cm: [the track bundles](/legacy/expansions#track-bundles) include some.
+
 ## Catwalk for the lift hill
 
 The catwalk of the lift is an expansion sold separately. It is not in the box of any kit, the Legacy Kit included. The first pre-orders, in spring 2025, could take it as their free bonus, chosen among the catwalk, the Length Expansion and the Height Expansion. It is sold by number of lift segments: one for the Starter Kit, two for the Legacy Kit, three for the Legacy Plus Kit, four and five for layouts of your own, under the name Creator-Mode.

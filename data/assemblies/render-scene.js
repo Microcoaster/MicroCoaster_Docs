@@ -295,7 +295,7 @@ const made = new Map();
 const logo = new Image();
 logo.src = '/img/logo.svg';
 await logo.decode();
-const kit = { INK, parts, backdrop, rebend, crankUnit, course, logo, lite: await (await fetch('/scenes/lite.json')).json(), starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json(), expansions: await (await fetch('/scenes/expansions.json')).json(), plus: await (await fetch('/scenes/legacy-plus.json')).json(), moves: await (await fetch('/scenes/legacy-plus-moves.json')).json(), spike: await (await fetch('/scenes/spike.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
+const kit = { INK, parts, backdrop, rebend, crankUnit, course, logo, lite: await (await fetch('/scenes/lite.json')).json(), starter: await (await fetch('/scenes/starter.json')).json(), legacy: await (await fetch('/scenes/legacy.json')).json(), expansions: await (await fetch('/scenes/expansions.json')).json(), plus: await (await fetch('/scenes/legacy-plus.json')).json(), moves: await (await fetch('/scenes/legacy-plus-moves.json')).json(), spike: await (await fetch('/scenes/spike.json')).json(), starterBrake: await (await fetch('/scenes/starter-brake.json')).json(), starterMoves: await (await fetch('/scenes/starter-brake-moves.json')).json() }; // ce que chain-scene.js et cut-scene.js prennent ici
 const JOINT = data.assemblies['joint-aa'].parts, fastener = (kind) => JOINT.find((p) => p.shape && p.shape.kind === kind).shape;
 kit.eye = { carve, pocket, pocketA: JOINT.find((p) => p.pocket).pocket, bolt: () => bolt(fastener('bolt')), nut: () => nut(fastener('nut')) }; // le boulon M3 et son logement, pour tilt-scene.js
 kit.train = await trainPieces(kit.legacy.train, THREE);

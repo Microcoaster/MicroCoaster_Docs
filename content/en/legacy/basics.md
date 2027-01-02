@@ -73,7 +73,7 @@ A Fundament also goes straight onto a platform. It gives the foot of the support
 
 ## A leaning support, from foot to head
 
-The same connections, one after the other, on a whole support of the Legacy Kit helix.
+The same connections, one after the other, on a whole support of the Legacy Kit.
 
 ::assembly support-lean | A leaning support, piece by piece: Feet-C, Fundament, two Joint-A and their bolt, Support-D, two more Joint-A and their bolt, then the Track-B
 

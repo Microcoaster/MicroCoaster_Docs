@@ -51,6 +51,19 @@ Un frein à friction de force réglable, en nylon, pour le Starter Kit et le Leg
 
 ::go [Fiche de la Brake-Run Expansion](part:legacy-brake-run-expansion) | [Construire la zone de freinage](/legacy/manual#6-construire-la-zone-de-freinage) | [Régler le frein](/drive/brake-run#utilisation)
 
+### Sur un Starter Kit
+
+Notre proposition pour poser la zone de freinage devant le lift du Starter Kit. Le circuit s'ouvre à deux endroits, là où sa base est droite : devant le bloc du lift, et de l'autre côté. Une moitié recule d'un bloc, sans rien démonter de ses supports, et le circuit s'allonge d'environ 23 cm.
+
+::assembly starter-brake | Le Starter Kit s'ouvre, reçoit la Brake-Run Expansion et trois plateformes en face, puis la voie revient et le train ralentit avant le lift
+
+1. Retirez les rails, les traverses et la spine. Décrochez les plateformes aux deux endroits et reculez la moitié libre.
+2. Devant le lift, accrochez les trois [Platform-B](part:legacy-platform-b) de l'extension et montez le segment sur ses quatre pieds. Un seul [Support-A](part:legacy-support-beams) par jambe suffit : la voie arrive bas à cet endroit.
+3. En face, accrochez trois autres Platform-B, avec un support de plus au milieu. Son Support-B vient de l'extension, où il reste libre.
+4. Reposez la spine, en la coupant aux deux bouts du segment, puis les traverses et les rails.
+
+En plus de l'extension, il faut trois Platform-B, un [Feet-A](part:legacy-feet-a), un [Fundament](part:legacy-fundament), quatre [Joint-A](part:legacy-joint-a), deux [boulons et écrous](part:legacy-bolt-nut), un [Track-C](part:legacy-track-c), un [clip de spine](part:legacy-spine-clip) et environ 17 [Track-A](part:legacy-track-a). Sur notre modèle 3D, chaque rail s'allonge de 45 cm et la spine de 26 cm : [les lots de voie](/legacy/expansions#les-lots-de-voie) en contiennent.
+
 ## Passerelle du lift
 
 La passerelle du lift est une extension vendue à part. Elle n'est dans la boîte d'aucun kit, Legacy Kit compris. Les premières précommandes, au printemps 2025, pouvaient la prendre comme bonus gratuit, à choisir entre la passerelle, la Length Expansion et la Height Expansion. Elle se vend selon le nombre de segments de lift : un pour le Starter Kit, deux pour le Legacy Kit, trois pour le Legacy Plus Kit, quatre et cinq pour vos propres circuits, sous le nom Creator-Mode.

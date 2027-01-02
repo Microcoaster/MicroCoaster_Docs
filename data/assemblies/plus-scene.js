@@ -1,6 +1,7 @@
 /* La boucle du Legacy Plus (directive ::assembly), et l'image de son plan (plus-plan, ::diagram legacy-plus) :
      plus-grow   le Legacy Kit terminé s'ouvre : la voie se retire, le haut du lift se démonte et l'Immelmann s'écarte. La Height puis la
                  Length Expansion se posent dans l'espace libéré, la voie revient, la passerelle du lift aussi, et le train part.
+     starter-brake   le Starter Kit s'ouvre de la même façon et reçoit la Brake-Run Expansion, devant son lift (scènes de build-starter-brake.mjs)
    Places : data/scenes/legacy.json, legacy-plus.json et legacy-plus-moves.json (écrits par build-plus.mjs). Cotes en millimètres. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
@@ -15,8 +16,8 @@ const FALL = 0.6, HIGH = 95, HURRY = 1.7;
 
 const RETRACT = 0.9, SLIDE = 2.5, SLID = 4.1; // la voie se retire, la structure s'ouvre, elle est en place
 
-function grow(kit, view) {
-  const old = kit.legacy, data = kit.plus, moves = kit.moves, plate = data.plates.find((p) => p.final), set = stage(kit, { fov: view ? view.fov : plate.fov }, V(), 0, { models: /^$/, shade: 900 });
+function grow(kit, view, own = { old: kit.legacy, data: kit.plus, moves: kit.moves, boxes: [['height', 0.045], ['length', 0.05]] }) {
+  const { old, data, moves, boxes } = own, plate = data.plates.find((p) => p.final), set = stage(kit, { fov: view ? view.fov : plate.fov }, V(), 0, { models: /^$/, shade: 900 });
   const tone = { black: new THREE.Color(kit.INK.fresh), grey: new THREE.Color(kit.INK.built), steel: new THREE.Color(kit.INK.metal), chain: new THREE.Color(kit.INK.chain), walk: new THREE.Color(0x9b9ca1) };
   const plastic = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.05, shadowSide: THREE.DoubleSide });
   const items = [], sets = new Map(); // une pièce : { model, bend, at, turn, sy, … } ; les pièces de même forme se dessinent ensemble
@@ -35,11 +36,11 @@ function grow(kit, view) {
   for (const l of moves.gone) add(l, l.at, { until: SLIDE - 0.45 });
   let clock = SLID + 0.3;
   const first = (l) => (/^platform/.test(l.model) ? 0 : /^(foot|base)/.test(l.model) ? 1000 : /^lift/.test(l.model) ? 3000 + l.at[0] : 2000) + l.at[1];
-  for (const [box, every] of [['height', 0.045], ['length', 0.05]]) {
-    for (const l of moves.parts.filter((x) => x.box === box || (x.again && box === 'height')).sort((x, y) => first(x) - first(y))) { add(l, l.at, { from: clock, fresh: !l.was }); clock += every; }
+  for (const [box, every] of boxes) {
+    for (const l of moves.parts.filter((x) => x.box === box || (x.again && box === boxes[0][0])).sort((x, y) => first(x) - first(y))) { add(l, l.at, { from: clock, fresh: !l.was }); clock += every; }
     clock += 0.7;
   }
-  each(rows(old, /^screw-m2x4/), (l, a) => { if (a[1] > 20 && Math.abs(a[2]) < 9) add(l, a, { until: SLIDE, tone: tone.steel }); });
+  each(rows(old, /^screw-m2x4/), (l, a) => { if (!own.keep && a[1] > 20 && Math.abs(a[2]) < 9) add(l, a, { until: SLIDE, tone: tone.steel }); });
   each(rows(old, /^chain/), (l, a) => add(l, a, { until: RETRACT + 0.5, tone: tone.chain }));
   each(rows(old, /^tie$/), (l, a, i, n) => add(l, a, { until: RETRACT + (0.9 * i) / n }));
   const SPINE = clock, TIES = SPINE + 1.7, RAILS = TIES + 1.9, CHAIN = RAILS + 2.5, WALK = CHAIN + 1.0, DONE = WALK + 1.7, GO = DONE + 0.7;
@@ -86,9 +87,9 @@ function grow(kit, view) {
     const T = scene.track, bridge = scene.steps.flatMap((s) => s.parts).find((l) => l.model === 'bridge-straight').at, loop = thin(T.lift.slice(0, -1)).concat(thin(T.path.slice(0, -1)));
     const start = loop.reduce((best, q, i) => { const d = Math.hypot(q[0] - bridge[0], q[1] - bridge[1], q[2] - bridge[2]); return d < best[0] ? [d, i] : best; }, [1e9, 0])[1], ring = loop.slice(start).concat(loop.slice(0, start));
     [-1, 1].forEach((side, k) => tube(offset(THREE, ring, (side * T.gauge) / 2, 0, true), T.railRadius, true, kit.INK.rail, out ? RETRACT - 0.3 : RAILS + k * 1.15, out ? 1.2 : 1.1, out));
-    const sum = T.spine.reduce((n, [a, b]) => n + b - a, 0);
+    const spines = T.spine || [[0, T.path.length - 1]], sum = spines.reduce((n, [a, b]) => n + b - a, 0);
     let gone = 0;
-    for (const [a, b] of T.spine) { const time = (1.5 * (b - a)) / sum; tube(offset(THREE, thin(T.path.slice(a, b + 1)), 0, T.spineOffset, false), T.spineRadius, false, kit.INK.fresh, out ? RETRACT + 0.2 : SPINE + gone, out ? 1.2 : time, out); gone += time; }
+    for (const [a, b] of spines) { const time = (1.5 * (b - a)) / sum; tube(offset(THREE, thin(T.path.slice(a, b + 1)), 0, T.spineOffset, false), T.spineRadius, false, kit.INK.fresh, out ? RETRACT + 0.2 : SPINE + gone, out ? 1.2 : time, out); gone += time; }
   }
   const line = kit.course(THREE, data.track), speed = pace(line, data.train.vehicles), cars = data.train.vehicles.map(() => { const g = new THREE.Group(); g.matrixAutoUpdate = false; set.scene.add(g); return g; });
   for (const p of data.train.parts) p.instances.forEach((a, i) => {
@@ -99,8 +100,10 @@ function grow(kit, view) {
     m.castShadow = true;
     cars[p.of[i]].add(m);
   });
+  // Le frein du Starter Kit : le train y perd les deux tiers de sa vitesse, et finit doucement jusqu'au lift.
+  const rest = (i) => line.length - data.track.path.slice(i).reduce((n, q, k, l) => (k ? n + Math.hypot(q[0] - l[k - 1][0], q[1] - l[k - 1][1], q[2] - l[k - 1][2]) : 0), 0), rub = own.keep ? [rest(data.track.spine[0][1]), rest(data.track.spine[1][0])] : null;
   const START = 170, table = [];
-  { let s = START; for (let i = 0; i < 6000 && s < line.length + START; i++) { table.push(s); s += Math.max(speed(s) * HURRY, s < line.crest ? 230 : 0) * 0.01; } }
+  { let s = START; for (let i = 0; i < 6000 && s < line.length + START; i++) { table.push(s); s += Math.max(speed(s) * HURRY, s < line.crest ? 230 : 0) * (own.keep && s > line.crest ? 1 - 0.68 * smooth((s - rub[0]) / (rub[1] - rub[0])) : 1) * 0.01; } }
   const run = table.length * 0.01, END = GO + run + 0.9;
 
   /* Ce qui suit l'Immelmann tourne autour de l'entrée de sa base : tout le bloc reste d'une pièce pendant qu'il s'écarte. */
@@ -146,4 +149,4 @@ function grow(kit, view) {
   return { scene: set.scene, camera: set.camera, pose, total: END, done: END, blur: 6, fps: 20, info: { slid: SLID, spine: SPINE, walk: WALK, go: GO, run, length: line.length } };
 }
 
-export const PLUS = { 'plus-grow': (kit) => grow(kit), 'plus-plan': (kit) => grow(kit, VIEW) };
+export const PLUS = { 'starter-brake': (kit) => grow(kit, null, { old: kit.starter, data: kit.starterBrake, moves: kit.starterMoves, boxes: [['brake', 0.085], ['rear', 0.16]], keep: true }), 'plus-grow': (kit) => grow(kit), 'plus-plan': (kit) => grow(kit, VIEW) };
