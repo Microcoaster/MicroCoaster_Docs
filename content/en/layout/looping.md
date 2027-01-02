@@ -40,7 +40,7 @@ A bar, one Support-D, joins the tall leg and the leg under the crossing on each 
 
 ## The assembly
 
-::assembly looping-build | The whole build, from the first platform to the first run of the train
+::assembly looping-build | The whole build, from the first platform to the last rails
 
 The gestures are detailed in the basics of the system: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
 

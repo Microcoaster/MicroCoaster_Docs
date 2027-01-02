@@ -40,7 +40,7 @@ Une barre, un Support-D, relie la grande jambe et la jambe sous le croisement, d
 
 ## Le montage
 
-::assembly looping-build | Le montage complet, de la première plateforme au passage du train
+::assembly looping-build | Le montage complet, de la première plateforme aux derniers rails
 
 Les gestes sont détaillés dans Les bases du système : [lier deux plateformes](/legacy/basics#la-liaison-des-plateformes), [le coude de deux Joint-A](/legacy/basics#joint-a-sur-joint-a) et [deux tubes bout à bout](/legacy/basics#joint-c).
 
