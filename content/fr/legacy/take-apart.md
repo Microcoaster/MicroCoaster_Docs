@@ -3,7 +3,7 @@ title: Démonter, réutiliser, ranger
 nav: Démonter
 description: Changer de circuit sans casser de pièce. L'ordre du démontage, le lift gardé entier, le tri et le rangement.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Toutes les pièces d'un kit resservent. Il suffit de les sortir dans l'ordre inverse du montage.
@@ -23,6 +23,10 @@ Toutes les pièces d'un kit resservent. Il suffit de les sortir dans l'ordre inv
 Quand vous changez de circuit, laissez le lift assemblé avec sa chaîne et changez seulement les supports en dessous. L'ouvrir ne sert que si vous changez sa longueur : voir [Rouvrir la chaîne](/legacy/chain#rouvrir-la-chaine-ou-la-garder-montee).
 
 ## Trier et ranger
+
+Gardez la boîte et les sachets du kit : ils se referment et resservent. Mettez une famille de pièces par sachet.
+
+::assembly pack-bags | Toutes les pièces du Legacy Kit, une famille par sachet, puis tout retourne dans la boîte ; les deux languettes du couvercle rentrent dans les côtés
 
 - Rangez les supports [par longueur](/legacy/basics#les-cinq-longueurs-de-supports), et les vis par taille : les M2x4 et les M2x5 se ressemblent.
 - Comptez vos pièces avec l'index à la fin de [votre manuel](/start/manuals).

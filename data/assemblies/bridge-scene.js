@@ -5,7 +5,8 @@
 
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage, hose } from './cut-scene.js';
-import { V, DROP, GAUGE, RAIL, SPINE, smooth, ramp, rig, frame, draw, reader } from './rig.js';
+import { gutter, unclip } from './rails.js';
+import { V, DROP, GAUGE, SPINE, ramp, rig, frame, draw, reader } from './rig.js';
 
 const SPAN = 19.8, BEND = (2 * 0.9) / SPAN ** 2, HALF = 84, FREE = 50, HIGH = 17, GAP = 0.3; // la longueur du pont, sa courbure, la voie de chaque côté, le rail que l'on soulève
 
@@ -28,16 +29,16 @@ function three(kit) {
       spine.trace(S);
       scene.add(spine);
     }
-    const rails = [-1, 1].flatMap((side) => [-1, 1].map((across) => { const h = hose(RAIL, paint.rail); scene.add(h); return { h, side, across }; }));
+    const rails = [-1, 1].flatMap((side) => [-1, 1].map((across) => { const h = gutter(paint.rail, across * side); scene.add(h); return { h, side, across }; }));
     const lift = (amp) => { for (const { h, side, across } of rails) {
       const line = [];
-      for (let s = GAP; s <= HALF; s += 2.6) { const q = read(side * s); line.push(q.P.clone().add(V(0, 0, (across * GAUGE) / 2)).addScaledVector(q.n, HIGH * amp * smooth((FREE - s) / FREE))); }
+      for (let s = GAP; s <= HALF; s += 2.6) { const q = read(side * s), u = unclip(amp - s / FREE, HIGH, 2.6); line.push({ P: q.P.clone().add(V(0, 0, across * (GAUGE / 2 + u.out))).addScaledVector(q.n, u.up), n: q.n, open: u.open }); } // le rail quitte les traverses une à une, du bout coupé vers le support
       h.trace(line);
     } };
     const q = read(-SPAN / 2), ink = paint.fresh.clone(), home = frame(q.P, q.n, q.t), bridge = tools.piece(model, home, ink);
     return { lift, bridge, home, up: read(0).n, wait: 0.45 * i, was: -1 };
   });
-  const T = { up: 0.7, raised: 1.9, come: 1.9, over: 3.4, snap: 3.7, seated: 4.1, down: 4.6, shut: 5.9 }, END = T.shut + 0.9;
+  const T = { up: 0.7, raised: 2.3, come: 2.3, over: 3.8, snap: 4.1, seated: 4.5, down: 4.9, shut: 6.6 }, END = T.shut + 0.9;
   const pose = (t) => {
     for (const r of rows) {
       const u = t - r.wait, amp = ramp(u, T.up, T.raised) - ramp(u, T.down, T.shut);

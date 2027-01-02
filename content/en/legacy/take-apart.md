@@ -3,7 +3,7 @@ title: Taking apart, reusing, storing
 nav: Taking apart
 description: Change layout without breaking a part. The order, the lift kept in one piece, sorting and storing.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Every part of a kit can be used again. Take them off in the reverse order of the build.
@@ -23,6 +23,10 @@ Every part of a kit can be used again. Take them off in the reverse order of the
 When you change layout, leave the lift assembled with its chain and only change the supports under it. It only needs opening if you change its length: see [Reopening the chain](/legacy/chain#reopening-the-chain-or-keeping-it-fitted).
 
 ## Sorting and storing
+
+Keep the box and the bags of the kit: they close again and can be reused. Put one family of parts in each bag.
+
+::assembly pack-bags | Every part of the Legacy Kit, one family per bag, then everything goes back in the box; the two tabs of the lid slide into the sides
 
 - Sort the supports [by length](/legacy/basics#the-five-support-lengths), and the screws by size: M2x4 and M2x5 look alike.
 - Count your parts with the index at the end of [your manual](/start/manuals).
