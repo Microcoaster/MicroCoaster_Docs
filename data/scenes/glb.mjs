@@ -45,10 +45,9 @@ export function replaceMesh(name, P, N, I) {
   fs.writeFileSync(file, Buffer.concat([head, json, next, bin]));
 }
 
-/** Remplace une pièce par des volumes three.js posés les uns dans les autres : les faces douces sont lissées, les arêtes restent vives. */
-export function replaceSolids(name, solids) {
+/** Des volumes three.js posés les uns dans les autres, en un seul maillage { P, N, I } : les faces douces sont lissées, les arêtes restent vives. */
+export function weld(solids, CREASE = 0.8) { // cosinus : en dessous, l'arête reste vive
   const P = [], N = [], I = [];
-  const CREASE = 0.8; // cosinus : en dessous, l'arête reste vive
   for (const raw of solids) {
     const p = (raw.index ? raw.toNonIndexed() : raw).attributes.position, tris = [], around = new Map(), seen = new Map();
     for (let i = 0; i < p.count; i += 3) {
@@ -68,6 +67,12 @@ export function replaceSolids(name, solids) {
       I.push(seen.get(key));
     });
   }
+  return { P, N, I };
+}
+
+/** Remplace une pièce par ces volumes. */
+export function replaceSolids(name, solids) {
+  const { P, N, I } = weld(solids);
   replaceMesh(name, P, N, I);
   return { vertices: P.length, triangles: I.length / 3 };
 }

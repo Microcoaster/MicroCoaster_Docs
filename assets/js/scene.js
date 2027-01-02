@@ -13,6 +13,7 @@
      "units": "mm",                        repère : +Y vers le haut, +X dans le sens de marche sur le lift
      "model": "/models/legacy-kit.glb",    les pièces : un nœud par pièce, à l'origine, en mètres
      "unit": { … },                        les cotes du bloc à manivelle, dessiné par crankUnit()
+     "floor": -6.6,                        facultatif : la hauteur de la table, si ce n'est pas zéro
      "extent": 620,                        facultatif : demi-largeur de la zone ombrée (480 par défaut)
      "chain": { "pitch", "loop", "links" },   la boucle de chaîne telle qu'elle est dessinée
      "train": { "model": "/models/train-pieces.bin", "detail": "leger", "fine": [clé, …], "tones": { nom: { color, roughness, metal } },
@@ -991,6 +992,7 @@ export async function view(canvas, options) {
   scene.add(key, key.target, fill);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.ShadowMaterial({ opacity: 0.2 }));
   floor.rotation.x = -Math.PI / 2;
+  floor.position.y = data.floor || 0;
   floor.receiveShadow = true;
   if (!check && !plate.under) scene.add(floor);
 
@@ -1035,7 +1037,7 @@ export async function view(canvas, options) {
     const fresh = mine || (plate.also || []).includes(line.plate);
     const colour = plate.final || plate.colour;
     // Sur la vue du circuit fini, tout est monté : structure noire, rails et chaîne clairs, passerelles et visserie grises.
-    const tone = check ? checkTone(line.model) : colour ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : /^(catwalk-(?!bracket|link)|railing)/.test(line.model) ? paint.walk : line.built ? paint.built : paint.fresh) : fresh ? (/^screw/.test(line.model) ? paint.metal : paint.fresh) : paint.built;
+    const tone = check ? checkTone(line.model) : line.ink ? new THREE.MeshStandardMaterial({ color: line.ink, roughness: 0.72, metalness: 0 }) : colour ? (line.model === 'rail' ? paint.rail : /^chain/.test(line.model) ? paint.chain : /^screw/.test(line.model) ? paint.metal : /^(catwalk-(?!bracket|link)|railing)/.test(line.model) ? paint.walk : line.built ? paint.built : paint.fresh) : fresh ? (/^screw/.test(line.model) ? paint.metal : paint.fresh) : paint.built;
     let object = null;
     if (line.points) object = new THREE.Mesh(tube(THREE, line.points.map((p) => new THREE.Vector3(...p)), line.radius, false));
     else if (data.track.line && line.model === 'spine') object = new THREE.Mesh(tube(THREE, offset(THREE, data.track.line, 0, data.track.spineOffset, false), data.track.spineRadius, false));
@@ -1122,7 +1124,7 @@ export async function view(canvas, options) {
       if (!node.isMesh) return;
       if (!node.userData.painted) {
         if (check) node.material = tone;
-        else if (node.userData.tone === 'metal' && (fresh || colour)) node.material = paint.metal;
+        else if ((node.userData.tone === 'metal' && (fresh || colour)) || (line.ink && node.material.name === 'metal')) node.material = paint.metal;
         else if (tone) node.material = tone;
       }
       node.castShadow = true;

@@ -36,6 +36,7 @@ export function rig(kit, set) {
   const { scene, paint } = set, legs = []; // `legs` : le bas et le haut de chaque support, pour les contrôles
   /** Une pièce du kit : `move(repère)` la replace. */
   const piece = (model, m, material = paint.built, sy = 1) => {
+    if (kit.deep && /^(platform|foot)/.test(model)) { sy = kit.deep; m = new THREE.Matrix4().makeTranslation(0, FLOOR * (1 - kit.deep), 0).multiply(m); } // plateformes plus épaisses (Founders Edition) : le dessus ne bouge pas
     const object = kit.parts.get(model).clone(true), holder = new THREE.Group(), steel = paint.metal;
     object.position.set(0, 0, 0);
     object.quaternion.identity();
@@ -208,7 +209,7 @@ export function rig(kit, set) {
     };
     return group;
   };
-  return { piece, hinge, tube, line, foot, base, support, brace, track, train, arrow, legs, made, sheet };
+  return { piece, hinge, tube, line, foot, base, support, brace, track, train, arrow, legs, made, sheet, seat: kit.deep ? FLOOR - 5.9 * kit.deep : 4 };
 }
 
 /** Une voie dans le plan de la vue, tirée de sa courbure : `bends` [[longueur, courbure au début, courbure à la fin], …], en partant de `at` sous l'angle `turn`. */

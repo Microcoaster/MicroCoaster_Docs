@@ -7,7 +7,7 @@ const r2 = (v) => Math.round(v * 100) / 100, r4 = (v) => Math.round(v * 1e4) / 1
 
 /** `read(s)` : la voie ; `from`, `to` : ses bouts ; `ties` : combien de traverses ; `run` : { step, at } la place du nez, pas à pas ;
     `fades` : les bouts qui se fondent dans le décor, [{ at, out }]. `eye`, `aim`, `fov` : la prise de vue. */
-export function three(kit, { tools, read, from, to, ties, run, fades, eye, aim, fov = 15, extent }) {
+export function three(kit, { tools, read, from, to, ties, run, fades, eye, aim, fov = 15, extent, floor }) {
   const by = new Map(), p = new THREE.Vector3(), q = new THREE.Quaternion(), k = new THREE.Vector3();
   for (const { model, holder, sy } of tools.made) {
     holder.matrix.decompose(p, q, k);
@@ -19,7 +19,7 @@ export function three(kit, { tools, read, from, to, ties, run, fades, eye, aim, 
   const L = to - from, n = Math.round(L / 6), line = Array.from({ length: n + 1 }, (_, i) => { const s = read(from + (L * i) / n); return [s.P.x, s.P.y, s.P.z].map(r2).concat([s.n.x, s.n.y, s.n.z].map(r4)); });
   const tie = Array.from({ length: ties }, (_, i) => { const s = read(from + (L * (i + 0.5)) / ties), y = s.n.clone().normalize(), x = s.t.clone().addScaledVector(y, -s.t.dot(y)).normalize(); p.copy(s.P); q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y))); return [p.x, p.y, p.z].map(r2).concat([q.x, q.y, q.z, q.w].map(r4)); });
   return {
-    units: 'mm', model: kit.legacy.model, extent: Math.round(extent), ratio: 1.6, train: kit.legacy.train,
+    units: 'mm', model: kit.legacy.model, extent: Math.round(extent), ratio: 1.6, ...(floor && { floor }), train: kit.legacy.train,
     plates: [{ n: 1, final: true, fov, camera: eye.toArray().map(r2), target: aim.toArray().map(r2) }],
     track: { gauge: 18, railRadius: 1.7, spineOffset: -10.8, spineRadius: 2, line },
     run: { step: run.step, still: r2(run.still), at: run.at.map((s) => Math.round((s - from) * 10) / 10) },

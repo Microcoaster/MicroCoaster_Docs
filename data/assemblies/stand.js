@@ -20,7 +20,7 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
   const skipped = [], held = [], placed = [], braces = [], bare = [], why = [], seats = grounds.map(low);
   const soft = thin.map((q) => ({ s: q.s, P: q.P.clone().addScaledVector(q.n, 4) }));
   // Toutes les places : les trous, et le bout des quatre pieds de part et d'autre.
-  const places = base.holes.flatMap((hole) => [{ hole, at: hole.at, y: FLOOR, cost: 0 }, ...[1, -1].flatMap((s) => Object.keys(REACH).map((foot, k) => ({ hole, s, foot, at: hole.at.clone().addScaledVector(hole.side, s * (SLOT + REACH[foot])), root: hole.at.clone().addScaledVector(hole.side, s * SLOT), y: 4, cost: 14 + 5 * k })))]);
+  const places = base.holes.flatMap((hole) => [{ hole, at: hole.at, y: FLOOR, cost: 0 }, ...[1, -1].flatMap((s) => Object.keys(REACH).map((foot, k) => ({ hole, s, foot, at: hole.at.clone().addScaledVector(hole.side, s * (SLOT + REACH[foot])), root: hole.at.clone().addScaledVector(hole.side, s * SLOT), y: tools.seat, cost: 14 + 5 * k })))]);
   for (const p of places) p.solid = !p.foot || base.pieces.every((b) => { const d = near(b[0], b[1], p.at); return b === p.hole.body || (d > 34 && near(b[0], b[1], p.root.clone().lerp(p.at, 0.6)) > 24); });
   const free = (p) => p.solid && (p.foot ? !p.hole.slots[p.s] : !p.hole.used) && seats.every((o) => o.distanceTo(p.at) >= HEX && (!p.foot || near(p.root, p.at, o) > 22 || o.distanceTo(p.hole.at) < 1)) && arms.every((a) => near(a[0], a[1], p.at) > 21 && (!p.foot || apart(a, [p.root, p.at]) > 12));
   const take = (p) => {
@@ -48,7 +48,7 @@ export function stand(tools, { read, thin, spots, base, legs = [], grounds = [],
         for (const foot of fit ? Object.keys(REACH).filter((m) => (REACH[m] + SLOT) / top.y > 0.25 && (REACH[m] + SLOT) / top.y < 0.56) : [good]) {
         const pair = [1, -1].map((side) => places.find((p) => p.hole === hole && p.s === side && p.foot === foot));
         if (!pair.every(free)) continue;
-        const ways = pair.map((p) => { const w = hole.side.clone().multiplyScalar(p.s); return { p, w, leg: [p.at.clone().setY(17.1), top.clone().addScaledVector(w, wide)] }; });
+        const ways = pair.map((p) => { const w = hole.side.clone().multiplyScalar(p.s); return { p, w, leg: [p.at.clone().setY(tools.seat + 13.1), top.clone().addScaledVector(w, wide)] }; });
         if (ways.some(({ leg }) => clearOf(leg[0], leg[1], q.s, 40) < 24 || legs.some((l) => apart(l, leg) < 15))) continue;
         const cost = lean + Math.abs(x - s) * 0.5 + off(ways[0].leg[0].distanceTo(ways[0].leg[1]) - 15) + (foot === good ? 0 : 12);
         if (!best || cost < best.cost) best = { cost, q, top, ways, wide };

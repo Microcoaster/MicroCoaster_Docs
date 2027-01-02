@@ -5872,6 +5872,28 @@
      "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/IMG_1382.jpg"
     },
     {
+     "file": "founders-train-maveriq-3d-1",
+     "view": "3d",
+     "w": 1680,
+     "h": 1050,
+     "caption": {
+      "en": "The train in yellow, in 3D.",
+      "fr": "Le train en jaune, en 3D."
+     },
+     "studio": true
+    },
+    {
+     "file": "founders-train-maveriq-3d-2",
+     "view": "3d",
+     "w": 1680,
+     "h": 1050,
+     "caption": {
+      "en": "The train in grey, in 3D.",
+      "fr": "Le train en gris, en 3D."
+     },
+     "studio": true
+    },
+    {
      "file": "founders-train-maveriq-drawing-1",
      "view": "drawing",
      "w": 1080,

@@ -14,12 +14,23 @@ The Founders Edition is the first MicroCoaster, sold to the first customers. It 
 
 ::gallery founders-kit 2,4
 
-Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a voucher) in May 2023, then at €1,200 in 2024. It was limited to 100 units. 80 orders were shipped, over six months in 2023. The train was printed in yellow or grey. Its full contents and its history are on the sheet of the [MicroCoaster Founders Edition](part:founders-kit). The train was also sold on its own: [Coasters: Maveriq train](part:founders-train-maveriq).
+Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a voucher) in May 2023, then at €1,200 in 2024. It was limited to 100 units. 80 orders were shipped, over six months in 2023. Its full contents and its history are on the sheet of the [MicroCoaster Founders Edition](part:founders-kit).
+
+## The train
+
+::assembly founders-train | The Maveriq train goes over a hill on Founders track
+
+The Maveriq has four coaches, 16 seats and 30 steel wheels. It was printed in yellow or grey, and also sold on its own: [Coasters: Maveriq train](part:founders-train-maveriq).
+
+- The body, the backrests and the restraints of each coach are a single part. The grey seat cushions drop in.
+- Each coach has only one axle, at the rear. A bar links it to the coach in front through a ball joint. One more axle, under the nose, carries the front of the train.
+- On each side of an axle, three wheels hold the rail: one on top, one on the outside and one underneath.
+- M2x5 screws hold the chassis. Bearings let the axles turn when the track twists.
+- Its shapes were designed for resin 3D printing (SLA). Those of the Legacy Series train, which is almost the same, are made for injection moulding.
 
 ## What makes it different
 
-- The train is almost the same as the Legacy Series one. Its shapes were designed for resin 3D printing (SLA), while the Legacy train is injection moulded.
-- The other parts are 3D printed from powder (SLS), as in the Legacy Series. Those of the Legacy Series are also polished, so they are smoother.
+- Apart from the train, the parts are 3D printed from powder (SLS), as in the Legacy Series. Those of the Legacy Series are also polished, so they are smoother.
 - The parts have their own names: Tube, Platform-Extension and Crosstie, where the Legacy Series says Support-Beam, Feet and Track.
 - The tubes are exactly the same as the Support-Beams of the Legacy Series.
 - The rails are PTFE tubes, 3 mm in outer diameter and 1 mm in inner diameter. They clip into the Crossties.
@@ -35,7 +46,9 @@ Mixing the two tracks is not recommended. There is no adapter.
 
 ## The lift
 
-The Lift-Unit-1 is electric. A Li-ion 18650 battery powers it and recharges through the USB port. The knob sets the speed of the chain.
+::assembly founders-lift | The Lift-Unit-1, seen from every side
+
+The Lift-Unit-1 is electric. A Li-ion 18650 battery powers it and recharges through the USB port. The large round knob sets the speed of the chain. The switch is right next to it.
 
 Inside, the electronics come down to two off-the-shelf boards: an "18650 Battery Shield V3", which also handles charging, and a motor speed controller.
 
