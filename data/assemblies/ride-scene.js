@@ -49,17 +49,18 @@ export function drive(kit, scene, tools, data, lead = 0, fps = 20) {
     scene.add(o);
   }
 
+  const { haste = HURRY, climb: UP = LIFT } = data.calm || {}; // à bord d'un grand circuit, on regarde le tour un peu plus au ralenti : sinon tout file
   const line = kit.course(THREE, T), speed = pace(line, data.train.vehicles), train = tools.train(), DT = 0.005, table = [];
   const FROM = lead ? line.length - lead : HOME, END = FROM + line.length;
-  const roll = (s) => { const q = s % line.length; return q < line.crest ? LIFT : Math.min(Math.max(speed(q) * HURRY, LIFT), Math.sqrt(LIFT * LIFT + 2 * 130 * Math.max(0, line.length - 190 - q))); };
+  const roll = (s) => { const q = s % line.length; return q < line.crest ? UP : Math.min(Math.max(speed(q) * haste, UP), Math.sqrt(UP * UP + 2 * 130 * Math.max(0, line.length - 190 - q))); };
   for (let s = FROM, t = 0; END - s > 0.4 && t < 60; t += DT) {
     table.push(s);
     if (lead) { s += roll(s) * DT; continue; }
-    const v = s < line.crest || s > line.length ? LIFT : Math.max(speed(s) * HURRY, LIFT), rest0 = Math.max(6, Math.min(LIFT * smooth(t / 0.7 + 0.12), Math.sqrt(2 * 260 * (END - s))));
+    const v = s < line.crest || s > line.length ? UP : Math.max(speed(s) * haste, UP), rest0 = Math.max(6, Math.min(UP * smooth(t / 0.7 + 0.12), Math.sqrt(2 * 260 * (END - s))));
     s += (s < HOME + 200 || s > line.length - 80 ? Math.min(v, rest0) : v) * DT;
   }
   const run = table.length * DT, HOLD = lead ? 0 : 0.35, total = Math.round((run + 2 * HOLD) * fps) / fps, // un nombre entier d'images : la boucle se referme sans à-coup
-     turns = 5 * Math.round((total * LIFT) / data.chain.pitch / 5);
+     turns = 5 * Math.round((total * UP) / data.chain.pitch / 5);
   const where = (t) => { const x = clamp((t - HOLD) / run) * (table.length - 1), i = Math.min(table.length - 2, Math.floor(x)); return table[i] + (table[i + 1] - table[i]) * (x - i); };
   const set = (t) => {
     const s = where(t);
@@ -146,7 +147,7 @@ export function ride(kit, source = { ...kit.legacy, steps: kit.legacy.steps.filt
   for (let t = 0; t < total; t += 0.1) { pose(t); camera.updateMatrixWorld(true); const h = frameAt(go(t)), q = h.P.clone().addScaledVector(h.x, 12).addScaledVector(h.up, 12).project(camera); nose.push([q.y, q.x]); }
   const span = (k) => [Math.min(...nose.map((n) => n[k])).toFixed(2), Math.max(...nose.map((n) => n[k])).toFixed(2)];
   // À encoder avec ASSEMBLY_KEY=all ASSEMBLY_QUALITY=90 : tout le cadre bouge, une image partielle marquerait le ciel. 17 images par seconde pour le poids.
-  return { scene, camera, pose, total, done: total, blur: 14, fps: 17, loop: lead > 0, info: { noseY: span(0), noseX: span(1), under: under.map(Math.round), run, turns, length: line.length, crest: line.crest, STILL } };
+  return { scene, camera, pose, total, done: total, blur: 14, ...(data.calm && { shutter: 0.3 }), fps: 17, loop: lead > 0, info: { noseY: span(0), noseX: span(1), under: under.map(Math.round), run, turns, length: line.length, crest: line.crest, STILL } };
 }
 
 export const RIDE = { 'on-ride': (kit) => ride(kit, undefined, 2, null, 420), 'on-ride-plus': (kit) => ride(kit, kit.plus, 2, null, 420), 'on-ride-starter': (kit) => ride(kit, kit.starter, 2, null, 420), 'on-ride-lite': (kit) => ride(kit, kit.lite, 2.8, null, 420) };

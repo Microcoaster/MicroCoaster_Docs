@@ -314,7 +314,7 @@ window.frame = (id, t, width, view = null) => {
     sum.height = canvas.height;
     const g = sum.getContext('2d');
     for (let i = 0; i < s.blur; i++) {
-      s.pose(t + (i / s.blur) * (0.45 / s.fps));
+      s.pose(t + (i / s.blur) * ((s.shutter || 0.45) / s.fps));
       renderer.render(s.scene, s.camera);
       g.globalAlpha = 1 / (i + 1);
       g.drawImage(canvas, 0, 0);

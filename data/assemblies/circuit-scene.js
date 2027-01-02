@@ -78,6 +78,7 @@ export const PLANS = {
     get legs() { return PLANS.four.legs; }, get grounds() { return PLANS.four.grounds; },
   },
   eight: {
+    calm: { haste: 0.45, climb: 165 },
     kit: 'plus', grow: (old) => tall(old, PLANS.four.lift(old.steps)), extras: (kit) => catwalk(kit.legacy), turn, dress: trestles, path: eight, brake: 7640, tilt: 60, raise: [[27, 7410, 8090, 170], [6.5, 3390, 3960], [6, 5090, 5480], [2, 5900, 6150], [5, 8220, 8480]], slip: 45,
     spots: [[1186, 14], [1452, 14], [2196, 14], [2532, 14], [3080, 12], [3242, 20], [4090, 14], [4372, 16], [4740, 14], [5022, 14], [5620, 14], [5842, 14], [7100, 14], [7262, 20], 250, 400, 540, 680, 790, [985, 20], 1540, 1810, 1930, 2030, 2110, 2640, [2720, 60], 2880, 2980, 3340, 3440, 3560, 3690, 3820, 3960, 4480, 4620, [5190, 60], 5400, 5510, [6020, 60], 6180, 6440, 6570, 6700, 6820, 6950, 7050, 7350, 7480, 7590, 7890, 8010, 8130, [8340, 25], 8490],
     extent: 2300, shade: 1500, still: 9, c: V(700, 300, -300), eye: [0.35, 0.55, 1],
@@ -247,5 +248,5 @@ export const CIRCUIT = {
   eight: (kit) => circuit(kit, null, PLANS.eight),
   'take-apart': (kit) => { const s = circuit(kit, 'assemble', PLANS.compact); return { ...s, pose: (t) => s.pose(t >= s.total ? s.total * 0.45 : s.total - t) }; }, // le même montage, à l'envers : le lift reste ; l'image fixe en montre le milieu
   ...Object.fromEntries(Object.keys(PLANS).map((id) => [`assemble-${id}`, (kit) => circuit(kit, 'assemble', PLANS[id])])),
-  ...Object.fromEntries(Object.keys(PLANS).map((id) => [`on-ride-${id}`, (kit) => { const s = source(kit, PLANS[id]); return ride(kit, s.data, 2, s.dress, 420); }])),
+  ...Object.fromEntries(Object.keys(PLANS).map((id) => [`on-ride-${id}`, (kit) => { const s = source(kit, PLANS[id]); return ride(kit, PLANS[id].calm ? { ...s.data, calm: PLANS[id].calm } : s.data, 2, s.dress, 420); }])),
 };
