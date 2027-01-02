@@ -438,6 +438,19 @@ function directive(name, args, labels) {
     const item = cat.byId.get(args.trim());
     return item && item.includes && item.includes.length ? `<p class="plist-title">${esc(labels.parts.includes)}</p>\n${partList(labels, item.includes)}` : '';
   }
+  // `::box founders-kit tube,joint` : ce que contient la boîte d'un kit, en grandes images, pour les pièces dont la clé contient un de ces mots.
+  if (name === 'box') {
+    const [id, words = ''] = args.trim().split(/\s+/), item = cat.byId.get(id);
+    const lines = ((item && item.includes) || []).filter((l) => words.split(',').some((w) => `${l.pic || ''} ${l.part || ''}`.includes(w)));
+    return `<ul class="pgrid pbox">${lines
+      .map((line) => {
+        const part = line.part ? cat.byId.get(line.part) : null, { label, qty } = catalogue.about(line, labels.lang), name = label || catalogue.title(part, labels.lang);
+        const src = line.pic ? `/img/parts/${line.pic}-480.webp` : catalogue.src(catalogue.cover(part, label), true);
+        const inside = `<span class="pcard-img"><img src="${esc(src)}" alt="" width="480" height="480" data-tone="white" loading="lazy" decoding="async"></span><span class="pcard-body"><b>${esc(qty)} ×</b> <span>${catalogue.refs(name)}</span></span>`;
+        return `<li>${part ? `<a class="pcard" href="${labels.prefix}/parts/${part.id}">${inside}</a>` : `<span class="pcard">${inside}</span>`}</li>`;
+      })
+      .join('')}</ul>`;
+  }
   // `::prices id` : les prix relevés sur la boutique, variante par variante. `sheet` y ajoute le renvoi vers la fiche.
   if (name === 'prices') {
     const [id, sheet] = args.trim().split(/\s+/);

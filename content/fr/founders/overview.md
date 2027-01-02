@@ -14,7 +14,7 @@ La Founders Edition est le premier MicroCoaster, vendu aux premiers acheteurs. E
 
 ::gallery founders-kit 2,4
 
-Les précommandes ont ouvert le 1er juin 2023. Le kit était affiché à 690 € (590 € avec un bon) en mai 2023, puis à 1 200 € en 2024. Il était limité à 100 exemplaires. 80 commandes ont été expédiées, en six mois, en 2023. Son contenu complet et son historique sont sur la fiche du [MicroCoaster Founders Edition](part:founders-kit).
+Les précommandes ont ouvert le 1er juin 2023. Le kit était affiché à 690 € (590 € avec un bon) en mai 2023, puis à 1 200 € en 2024. Il était limité à 100 exemplaires. 80 commandes ont été expédiées, en six mois, en 2023. Toutes ses pièces sont en images dans [Que contient la boîte](/founders/box), son historique est sur la fiche du [MicroCoaster Founders Edition](part:founders-kit).
 
 ## Monter la Founders Edition
 

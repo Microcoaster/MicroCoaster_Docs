@@ -307,6 +307,33 @@ img[data-tone='cutout'] {
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: var(--sp-4);
 }
+/* Le contenu d'une boîte : de grandes images, la quantité et le nom */
+.prose .pbox {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+.prose .pbox li {
+  display: grid;
+  margin: 0;
+  padding: 0;
+}
+.prose .pbox li::before {
+  content: none;
+}
+.prose .pbox + p {
+  margin-top: var(--sp-4);
+}
+.pbox span.pcard:hover {
+  border-color: var(--line);
+  box-shadow: none;
+}
+.pbox .pcard-body {
+  display: block;
+  padding: var(--sp-3);
+  font-size: var(--fs-small);
+}
 /* Une seule carte : à l'horizontale, à la largeur des autres blocs, téléphone compris */
 .pgrid.pgrid-one {
   grid-template-columns: minmax(0, 1fr);
