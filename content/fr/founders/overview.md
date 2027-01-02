@@ -20,6 +20,8 @@ Les précommandes ont ouvert le 1er juin 2023. Le kit était affiché à 690 €
 
 Montez la base et les supports d'abord, puis le lift, puis la voie. La chaîne et le train viennent à la fin.
 
+::go [Voir un circuit en vrai, du montage au premier tour](/founders/circuit)
+
 ::circuit img-founders-brace | founders/base | La base et les supports | Plateformes, tubes et joints | Accrocher les plateformes, monter un support, l'étayer et le rallonger.
 ::circuit img-founders-segments | founders/lift | Le lift et la chaîne | Bloc motorisé, segments et maillons | Visser les segments, monter la chaîne et hisser le train.
 ::circuit img-founders-track | founders/track | Poser la voie | Spine, Crossties et rails | De la spine aux rails, puis le raccord de deux tronçons.

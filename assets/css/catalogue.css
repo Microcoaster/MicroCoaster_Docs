@@ -1480,6 +1480,9 @@ td > .partlink:first-child .pthumb {
 .pshots a {
   aspect-ratio: 21 / 9;
 }
+.pshots-photo a {
+  aspect-ratio: 3 / 2;
+}
 .pshots a:first-child:nth-last-child(odd) {
   grid-column: 1 / -1;
 }

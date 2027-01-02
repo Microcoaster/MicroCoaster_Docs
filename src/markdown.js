@@ -558,17 +558,19 @@ function directive(name, args, labels) {
   if (name === 'shots') {
     // `::shots fichier fichier | texte alternatif | légende` : images officielles hors fiche, rangées dans img/catalogue.
     // Ce sont des vues larges : la première occupe toute la largeur quand leur nombre est impair.
+    // `::shots photo fichier…` : des photos au format 3/2, recadrées moins fort que les vues larges.
     const [files, alt = '', caption = ''] = args.split('|').map((x) => x.trim());
     const dir = path.join(__dirname, '..', 'assets', 'img', 'catalogue');
     const names = files.split(/\s+/).filter((f) => /^[a-z0-9-]+$/.test(f) && fs.existsSync(path.join(dir, `${f}.webp`)));
     if (!names.length) return '';
+    const photo = /^photo\s/.test(files);
     const sources = (f, n) => {
       const [small, full] = [`${f}-480.webp`, `${f}.webp`];
       const sizes = n === 0 && names.length % 2 ? '(max-width: 900px) 100vw, 736px' : '(max-width: 900px) 50vw, 362px';
       return `src="/img/catalogue/${small}" srcset="/img/catalogue/${small} ${webpWidth(path.join(dir, small))}w, /img/catalogue/${full} ${webpWidth(path.join(dir, full))}w" sizes="${sizes}"`;
     };
-    return `<div class="pgallery pshots">${names
-      .map((f, n) => `<a href="/img/catalogue/${f}.webp" data-zoom aria-label="${zoomLabel(labels, `${esc(alt)}${names.length > 1 ? ` (${n + 1})` : ''}`)}"><img ${sources(f, n)} alt="${esc(alt)}${names.length > 1 ? ` (${n + 1})` : ''}" width="1000" height="430" loading="lazy" decoding="async"></a>`)
+    return `<div class="pgallery pshots${photo ? ' pshots-photo' : ''}">${names
+      .map((f, n) => `<a href="/img/catalogue/${f}.webp" data-zoom aria-label="${zoomLabel(labels, `${esc(alt)}${names.length > 1 ? ` (${n + 1})` : ''}`)}"><img ${sources(f, n)} alt="${esc(alt)}${names.length > 1 ? ` (${n + 1})` : ''}" width="1000" height="${photo ? 667 : 430}" loading="lazy" decoding="async"></a>`)
       .join('')}</div>${credit(labels, caption)}`;
   }
   if (name === 'model') {

@@ -20,6 +20,8 @@ Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a vo
 
 Start with the base and the supports, then the lift, then the track. The chain and the train come last.
 
+::go [See a real layout, from the build to the first lap](/founders/circuit)
+
 ::circuit img-founders-brace | founders/base | The base and the supports | Platforms, tubes and joints | Hooking the platforms together, building a support, bracing it and making it longer.
 ::circuit img-founders-segments | founders/lift | The lift and the chain | Motor unit, segments and links | Screwing the segments, assembling the chain and lifting the train.
 ::circuit img-founders-track | founders/track | Laying the track | Spine, Crossties and rails | From the spine to the rails, then joining two sections.

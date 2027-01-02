@@ -67,5 +67,12 @@
    "en": "Open your profile, choose Activate my warranty, enter the code",
    "fr": "Ouvrir son profil, choisir Activer ma garantie, saisir le code"
   }
+ },
+ "founders-lap": {
+  "wide": true,
+  "title": {
+   "en": "One lap on the layout, from the top of the lift back to its foot",
+   "fr": "Un tour de circuit, du sommet du lift jusqu'au retour à son pied"
+  }
  }
 }
