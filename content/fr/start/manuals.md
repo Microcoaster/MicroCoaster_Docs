@@ -3,7 +3,7 @@ title: Les manuels et le guide
 nav: Les manuels
 description: Quel manuel suivre selon votre kit de la Legacy Series, par où commencer et dans quel ordre lire les pages.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 La Legacy Series a trois manuels de montage et un guide de physique. Les mots employés sont définis dans le [Glossaire](/start/glossary), et chaque sujet se retrouve par son nom dans l'[Index général](/start/index).
@@ -19,7 +19,7 @@ La Legacy Series a trois manuels de montage et un guide de physique. Les mots em
 
 Le guide de physique, lui, vaut pour tous les kits : voir [La physique d'un coaster](/layout/physics). Pour aller plus loin que votre kit, [Les figures](/layout/elements) montre comment en monter dix-neuf.
 
-Les pièces de chaque kit sont comptées dans l'index de la page de son manuel : l'[index des pièces](/legacy/manual#16-index-des-pieces) du Legacy Kit, l'[index des pièces](/legacy/starter-manual#9-index-des-pieces) du Starter Kit et l'[index des pièces](/legacy/lite-manual#9-index-des-pieces) du Starter Kit Lite.
+Les pièces de chaque kit sont comptées dans l'index de la page de son manuel : l'[index du Starter Kit Lite](/legacy/lite-manual#9-index-des-pieces), l'[index du Starter Kit](/legacy/starter-manual#9-index-des-pieces) et l'[index du Legacy Kit](/legacy/manual#16-index-des-pieces).
 
 Le Legacy Plus Kit est le Legacy Kit avec deux extensions dans la boîte : voir [Legacy Plus Kit](/legacy/kits#legacy-plus-kit). Pour la Founders Edition et le Zephyr, voir [Quelle génération ai-je ?](/start/generations).
 
@@ -36,14 +36,13 @@ Les noms de pièces employés sur ce site sont ceux des fiches du catalogue : vo
 
 Dans tous les cas, lisez d'abord [Avant de monter](/start/before-you-build) : le temps, la place, les outils et les vis. Le bloc du lift du Legacy Kit et du Starter Kit reçoit un accu 18650, qui n'est pas fourni. Le moteur sert dès la pose de la chaîne : voyez [L'alimentation](/start/before-you-build#l-alimentation) avant de commencer. Le Starter Kit Lite a un lift à manivelle et ne prend pas d'accu.
 
-### Legacy Kit
+### Starter Kit Lite
 
-1. [Les bases du système](/legacy/basics) : le chapitre 1 du manuel, expliqué une fois pour tous les kits.
-2. [Manuel du Legacy Kit](/legacy/manual), chapitres 2 à 12 : la structure, la spine, les traverses, la passerelle de freinage et les rails.
-3. [Monter et poser la chaîne](/legacy/chain) : le chapitre 13.
-4. [Le train Legacy](/legacy/train) : le chapitre 15.
+1. [Les bases du système](/legacy/basics) : les assemblages qui reviennent dans tout le montage, expliqués une fois pour tous les kits.
+2. [Manuel du Starter Kit Lite](/legacy/lite-manual), chapitres 1 à 6 : la base, le lift, les supports, la spine, les traverses et les rails.
+3. [Monter et poser la chaîne](/legacy/chain) : le chapitre 7, avec sa section sur le lift à manivelle.
+4. [Le train Legacy](/legacy/train) : le chapitre 8.
 5. [Premier tour](/legacy/first-run) : mettre le train sur la voie, puis lancer.
-6. [14. Installer la passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift) : le chapitre 14. La passerelle du lift est une extension vendue à part. Elle n'est pas dans la boîte du Legacy Kit.
 
 ### Starter Kit
 
@@ -53,13 +52,14 @@ Dans tous les cas, lisez d'abord [Avant de monter](/start/before-you-build) : le
 4. [Le train Legacy](/legacy/train) : le chapitre 8.
 5. [Premier tour](/legacy/first-run) : mettre le train sur la voie, puis lancer.
 
-### Starter Kit Lite
+### Legacy Kit
 
-1. [Les bases du système](/legacy/basics) : les assemblages qui reviennent dans tout le montage.
-2. [Manuel du Starter Kit Lite](/legacy/lite-manual), chapitres 1 à 6 : la base, le lift, les supports, la spine, les traverses et les rails.
-3. [Monter et poser la chaîne](/legacy/chain), avec sa section sur le lift à manivelle.
-4. [Le train Legacy](/legacy/train).
+1. [Les bases du système](/legacy/basics) : le chapitre 1 du manuel.
+2. [Manuel du Legacy Kit](/legacy/manual), chapitres 2 à 12 : la structure, la spine, les traverses, la passerelle de freinage et les rails.
+3. [Monter et poser la chaîne](/legacy/chain) : le chapitre 13.
+4. [Le train Legacy](/legacy/train) : le chapitre 15.
 5. [Premier tour](/legacy/first-run) : mettre le train sur la voie, puis lancer.
+6. [14. Installer la passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift) : le chapitre 14. La passerelle du lift est une extension vendue à part. Elle n'est pas dans la boîte du Legacy Kit.
 
 ### Legacy Plus Kit
 
@@ -76,10 +76,10 @@ Chaque sujet commun à plusieurs kits est expliqué sur une seule page. Les page
 | Sujet | Page de référence |
 |---|---|
 | Assemblages de base, longueurs des supports, liaison des plateformes | [Les bases du système](/legacy/basics) |
+| Structure et voie du Starter Kit Lite | [Manuel du Starter Kit Lite](/legacy/lite-manual) |
+| Structure et voie du Starter Kit | [Manuel du Starter Kit](/legacy/starter-manual) |
 | Structure et voie du Legacy Kit | [Manuel du Legacy Kit](/legacy/manual) |
 | Circuit du Legacy Plus Kit | [Le circuit Legacy Plus](/legacy/plus-layout) |
-| Structure et voie du Starter Kit | [Manuel du Starter Kit](/legacy/starter-manual) |
-| Structure et voie du Starter Kit Lite | [Manuel du Starter Kit Lite](/legacy/lite-manual) |
 | Chaîne du lift | [Monter et poser la chaîne](/legacy/chain) |
 | Train | [Le train Legacy](/legacy/train) |
 | Forces, énergie, frottement, forces g, figures, calculs chiffrés, train sur la voie | [La physique d'un coaster](/layout/physics) |

@@ -8,7 +8,7 @@ updated: 2027-01-02
 
 Toute cette rubrique porte sur la [Legacy Series](/legacy/kits) : sa voie, ses supports et son train. Ces circuits ne se montent ni avec une [Founders Edition](/founders/overview) ni avec le [Zephyr](/zephyr/overview), qui ont chacun leur propre voie. Un doute sur votre kit ? Voyez [Les trois générations](/start/generations).
 
-Chaque page montre le train en marche, une vue 3D à tourner, un tour à bord et les dimensions.
+Chaque page montre le train en marche, une vue 3D à tourner et un tour à bord.
 
 ## Les circuits des kits
 
@@ -27,13 +27,13 @@ Votre premier circuit roule ? Démontez-le et reprenez son lift pour l'un de ceu
 ::circuit under | layout/under-lift | Sous le lift | 107 × 34 cm, 2,4 m de voie, aucune inversion | Avec le Legacy Kit, sans pièce en plus. Un virage en hauteur, une bosse, et la voie traverse sous le lift.
 ::circuit compact | layout/compact | Un circuit de bureau | 99 × 21 cm, 2 m de voie, aucune inversion | Avec le lift du Starter Kit. Long et étroit, pour le fond d'un bureau.
 ::circuit snail | layout/snail | L'escargot | 95 × 33 cm, 2,4 m de voie, 1 inversion | Avec le lift du Starter Kit. Une spirale d'un tour et demi, qui ressort par-dessous et part en vrille.
-::circuit classic | layout/classic | Un circuit complet | 133 × 37 cm, 3,4 m de voie, 2 inversions | Avec le lift du Legacy Kit. Un looping, un grand virage et un corkscrew.
+::circuit classic | layout/classic | Un circuit complet | 132 × 37 cm, 3,4 m de voie, 2 inversions | Avec le lift du Legacy Kit. Un looping, un grand virage et un corkscrew.
 ::circuit corner | layout/corner | L'équerre | 119 × 76 cm, 3,5 m de voie, 2 inversions | Avec le lift du Legacy Kit. En L, pour un angle. Un corkscrew d'un côté, une vrille de l'autre.
-::circuit needle | layout/needle | Le chas de l'aiguille | 161 × 49 cm, 4,3 m de voie, 2 inversions | Avec le lift du Legacy Plus. Looping, et la voie repasse au travers.
+::circuit needle | layout/needle | Le chas de l'aiguille | 161 × 49 cm, 4,3 m de voie, 2 inversions | Avec le lift du Legacy Plus. Un looping, et la voie repasse au travers.
 ::circuit four | layout/four-inversions | Quatre inversions | 192 × 50 cm, 5 m de voie, 4 inversions | Avec le lift du Legacy Plus. Un looping, un zero-g roll et deux corkscrews.
 ::circuit eight | layout/eight-inversions | Huit inversions | 184 × 64 cm, 8,7 m de voie, 8 inversions | Avec un lift de 83 cm. Loopings, dive loop, zero-g roll, cobra roll et corkscrews, puis un frein.
 
-La longueur de voie ne compte pas celle du lift.
+Pour les kits, la longueur de voie est celle fournie dans la boîte. Pour les neuf autres circuits, elle part du haut du lift, et les dimensions sont celles de la voie, sans les pieds.
 
 ## De la boîte au premier tour
 
@@ -56,7 +56,7 @@ Une voie déjà coupée pour le circuit du manuel est trop courte pour ces circu
 - [Rails&Spine Replacement](part:legacy-rails-spine) : deux rails et une spine, sans traverses ;
 - [Track-Bundles](part:legacy-track-bundles) : les rails, la spine et des Track-A. Celles de la liste d'un circuit ne se vendent pas seules : elles viennent avec ce lot.
 
-Un lot plus court que la coupe indiquée prolonge votre voie. Les rails se rejoignent alors sur un [pont de voie](/legacy/expansions#track-bridges-bundle), et la spine se [raccorde](/layout/joining#raccorder-deux-longueurs-de-spine).
+Un lot plus court que la coupe indiquée prolonge votre voie. Les rails se rejoignent alors sur un [pont de voie](/legacy/expansions#les-ponts-de-voie), et la spine se [raccorde](/layout/joining#raccorder-deux-longueurs-de-spine).
 
 ### Le frein
 

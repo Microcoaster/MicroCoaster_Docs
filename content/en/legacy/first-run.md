@@ -3,7 +3,7 @@ title: First run and settings
 nav: First run
 description: Put the train on the track, push it round by hand, launch it from the lift and find what slows it down. For the four Legacy Series kits.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 The layout is built, [the chain](/legacy/chain) is in the lift and [the train](/legacy/train) is ready.
@@ -26,7 +26,7 @@ Put the train at the foot of the lift and switch the lift unit on, or turn the c
 
 ::gallery kit-legacy-kit 6 | The train at the foot of the lift, picked up by the chain
 
-On the Legacy Kit, watch this first run from the side of the brake run and set its two screws: see [Brake run](/drive/brake-run#using-it).
+On the Legacy Kit, watch this first run from the side of the brake run and set its two screws: see [Setting the brake](/drive/brake-run#using-it).
 
 ## If it does not finish the lap
 

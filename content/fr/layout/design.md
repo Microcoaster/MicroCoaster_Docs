@@ -3,14 +3,10 @@ title: Concevoir un circuit
 description: De combien de voie vous disposez, quelle place il vous faut, et ce qui fait qu'un circuit roule : supports, mise en forme, inclinaison et vitesse.
 forum: circuits
 photo: cat:kit-legacy-kit-photo-1
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Cette page est écrite pour la Legacy Series. Montez d'abord le circuit du manuel. Il vous apprend comment les rails prennent forme et combien de vitesse coûte chaque élément. Puis démontez-le et dessinez le vôtre. Les manuels sont présentés dans [Les manuels et le guide](/start/manuals). Les notions derrière ces conseils, forces, énergie et frottement, sont dans [La physique d'un coaster](/layout/physics).
-
-Voici le circuit du Legacy Kit, vu de l'avant du train.
-
-::assembly on-ride | Un tour complet : le lift, la descente, l'Immelmann, le corkscrew, l'hélice, la zone de freinage et la courbe finale
 
 ## Combien de voie
 

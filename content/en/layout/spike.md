@@ -2,7 +2,7 @@
 title: Spike
 description: Spike: a vertical dead-end track. The Legacy Series parts, the supports and the assembly step by step.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 A vertical dead-end track. The train backs into it, climbs until it stops, comes down and leaves forwards. A lift does not give it enough speed: it takes a launch, and a switch to send the train into the spike.
@@ -23,7 +23,7 @@ A vertical dead-end track. The train backs into it, climbs until it stops, comes
 
 ## The place of each support
 
-Distances are measured along the track, from its entry. The height runs from the table to the middle of the rails. Left and right are read facing the spike. For the tubes, A stands for Support-A, B for Support-B, and so on. Count the platforms from the entry.
+Distances are measured along the track, from its entry. The height goes from the table to the middle of the rails. Left and right are read facing the spike. For the tubes, A stands for Support-A, B for Support-B, and so on. Count the platforms from the entry.
 
 | No. | Distance from the entry | Track height | Support | Tubes, bottom to top | Stands on |
 |---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 title: Support et garantie
 description: Où demander de l'aide, ce que couvre la garantie, comment l'activer, que faire quand une pièce est cassée ou manquante, et comment joindre MicroCoaster.
 forum: entraide
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 ## Où aller
@@ -60,7 +60,7 @@ L'activation donne aussi le statut Premium à votre compte du forum.
 Le remplacement est gratuit pendant la durée de [la garantie](#la-garantie).
 
 1. [Ouvrez un ticket de support](forum:tickets/new) sur le forum.
-2. Indiquez le kit et la pièce. Les noms sont sur la page [Pièces](/parts?edition=legacy&group=part).
+2. Indiquez le kit et la pièce. Les noms sont sur la page [Catalogue des pièces](/parts?edition=legacy&group=part).
 3. Ajoutez une photo de la pièce, et de son emplacement sur le circuit si cela peut aider.
 
 ::video forum-ticket

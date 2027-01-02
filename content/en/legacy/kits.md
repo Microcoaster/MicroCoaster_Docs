@@ -37,27 +37,25 @@ Prices are in euros. The first price is the starting price, the last price is th
 
 ### Starter Kit Lite
 
-The smallest kit: one metre of track and a lift turned by hand. Its last price was €299. It was teased as Legacy-Lite on 1 April 2025, revealed on 12 April and withdrawn on 23 October 2025.
-
-::go [Starter Kit Lite sheet](part:kit-starter-kit-lite) | [Starter Kit Lite manual](/legacy/lite-manual)
+The smallest kit: one metre of track and a lift turned by hand. It was teased as Legacy-Lite on 1 April 2025 and revealed on 12 April.
 
 ::gallery kit-starter-kit-lite 2,3,4 | In 3D: the whole layout, the train halfway round, and the lift unit with its hand crank
 
 ::video starter-kit-lite
 
+::go [Starter Kit Lite sheet](part:kit-starter-kit-lite) | [Starter Kit Lite manual](/legacy/lite-manual)
+
 ### Starter Kit
 
 The entry kit with a motorised lift: a compact layout with a lift of one straight segment.
 
-::go [Starter Kit sheet](part:kit-starter-kit) | [Starter Kit manual](/legacy/starter-manual)
-
 ::gallery kit-starter-kit 1,2,5 | The whole layout, the train on the first drop, and the lift unit with its knob and its switch
+
+::go [Starter Kit sheet](part:kit-starter-kit) | [Starter Kit manual](/legacy/starter-manual)
 
 ### Legacy Kit
 
-Reference 140325, age 8 and up. The layout has a lift, an [Immelmann](/layout/immelmann), a [corkscrew](/layout/corkscrew), a [flat helix](/layout/helix), a [brake run](/drive/brake-run) and a final curve.
-
-::go [Legacy Kit sheet](part:kit-legacy-kit) | [Legacy Kit manual](/legacy/manual)
+The layout has a lift, an [Immelmann](/layout/immelmann), a [corkscrew](/layout/corkscrew), a [flat helix](/layout/helix), a [brake run](/drive/brake-run) and a final curve.
 
 ::gallery kit-legacy-kit 1,2,7 | The whole layout, the train on the first drop below the top of the lift, and the train on the brake run with its catwalk
 
@@ -67,13 +65,15 @@ The brake run catwalk is in the box. The catwalk of the lift hill is not in the 
 
 ::video legacy-unboxing
 
+::go [Legacy Kit sheet](part:kit-legacy-kit) | [Legacy Kit manual](/legacy/manual)
+
 ### Legacy Plus Kit
 
 The Legacy Kit with the Length Expansion and the Height Expansion in the box. It was announced on 12 April 2025 as the Legacy+ Kit. On 17 April 2025 the early European pre-orders of the Legacy Kit were upgraded to it at no cost. The lift catwalk is not included.
 
-::go [Legacy Plus Kit sheet](part:kit-legacy-plus-kit) | [The Legacy Plus layout](/legacy/plus-layout)
-
 ::includes kit-legacy-plus-kit
+
+::go [Legacy Plus Kit sheet](part:kit-legacy-plus-kit) | [Legacy Kit manual](/legacy/manual) | [The Legacy Plus layout](/legacy/plus-layout)
 
 ### Train and assembly options
 
@@ -83,7 +83,7 @@ The Starter Kit, the Legacy Kit and the Legacy Plus Kit came with a three-coach 
 
 ## Other layouts with your kit
 
-Each kit follows an official layout. Eight more can be built around the same lift. One of them, [Under the lift](/layout/under-lift), needs nothing but the parts of the Legacy Kit. For the others, see [More layouts to try](/layout/circuits#more-layouts-to-try).
+Each kit follows an official layout. Nine more can be built around the same lift. One of them, [Under the lift](/layout/under-lift), needs nothing but the parts of the Legacy Kit. For the others, see [More layouts to try](/layout/circuits#more-layouts-to-try).
 
 ## What is not in the box
 

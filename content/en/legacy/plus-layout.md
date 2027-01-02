@@ -3,7 +3,7 @@ title: The Legacy Plus layout
 nav: Legacy Plus layout
 description: A complete layout for the Legacy Plus Kit, with the Length Expansion, the Height Expansion and the catwalks. Dimensioned plan, 3D views and the parts for each step.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
@@ -22,6 +22,7 @@ A layout that uses everything in the [Legacy Plus Kit](part:kit-legacy-plus-kit)
 | Length | 1,189 mm | 1,690 mm |
 | Depth | 639 mm | 598 mm |
 | Height | 342 mm | 463 mm |
+| Track after the lift crest | 3.07 m | 4.21 m |
 
 The numbers follow the train, from the lift to the way back from the Immelmann:
 
@@ -39,7 +40,7 @@ The numbers follow the train, from the lift to the way back from the Immelmann:
 
 The rest of the layout is the one in the [Legacy Kit manual](/legacy/manual). There are two ways to go:
 
-- **Your Legacy Kit is already built.** Remove the rails, the ties, the spine and the chain, then the top of the lift and its tall trestle. Move the Immelmann away in one piece, with its base.
+- **Your Legacy Kit is already built.** Remove the rails, the crossties, the spine and the chain, then the top of the lift and its tall trestle. Move the Immelmann away in one piece, with its base.
 - **You are starting from the box.** Follow the manual and add the parts below when you reach the base, the lift and the supports.
 
 In each view, the black parts belong to that step. The grid counts them all, including the ones you take back from the Legacy Kit.
@@ -84,9 +85,9 @@ One continuous [spine](part:legacy-rails-spine) runs from the top of the lift to
 
 ::scene legacy-plus 6 sans | The spine on its clips, and the Up-curved Track-Bridge
 
-## 6. Ties and rails
+## 6. Crossties and rails
 
-Space the ties 10 to 11 mm apart. The rails go on as in the [Legacy Kit manual](/legacy/manual).
+Space the crossties 10 to 11 mm apart. The rails go on as in the [Legacy Kit manual, chapter 12](/legacy/manual#12-rail-installation).
 
 ::kitstep legacy-plus 7
 

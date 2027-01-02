@@ -3,7 +3,7 @@ title: The manuals and the guide
 nav: The manuals
 description: Which manual to follow with your Legacy Series kit, where to start and in what order to read the pages.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 The Legacy Series has three assembly manuals and one physics guide. The words used are defined in the [Glossary](/start/glossary), and each subject can be found by name in the [General index](/start/index).
@@ -19,7 +19,7 @@ The Legacy Series has three assembly manuals and one physics guide. The words us
 
 The physics guide applies to every kit: see [Coaster physics](/layout/physics). To go further than your kit, [Elements](/layout/elements) shows how to build nineteen of them.
 
-The parts of each kit are counted in the index of its manual page: the [parts index](/legacy/manual#16-parts-index) of the Legacy Kit, the [components index](/legacy/starter-manual#9-components-index) of the Starter Kit and the [parts index](/legacy/lite-manual#9-parts-index) of the Starter Kit Lite.
+The parts of each kit are counted in the index of its manual page: the [index of the Starter Kit Lite](/legacy/lite-manual#9-parts-index), the [index of the Starter Kit](/legacy/starter-manual#9-parts-index) and the [index of the Legacy Kit](/legacy/manual#16-parts-index).
 
 The Legacy Plus Kit is the Legacy Kit with two expansions in the box: see [Legacy Plus Kit](/legacy/kits#legacy-plus-kit). For the Founders Edition and the Zephyr, see [Which generation do I have?](/start/generations).
 
@@ -36,14 +36,13 @@ The part names used on this site are those of the catalogue sheets: see [Parts c
 
 In every case, read [Before you build](/start/before-you-build) first: time, space, tools and fasteners. The lift unit of the Legacy Kit and of the Starter Kit takes an 18650 cell, which is not included. The motor is used as soon as the chain goes on: see [Power](/start/before-you-build#power) before you start. The Starter Kit Lite has a hand-cranked lift and takes no cell.
 
-### Legacy Kit
+### Starter Kit Lite
 
-1. [System fundamentals](/legacy/basics): chapter 1 of the manual, explained once for all kits.
-2. [Legacy Kit manual](/legacy/manual), chapters 2 to 12: the structure, the spine, the crossties, the brake-run catwalk and the rails.
-3. [Assembling and fitting the chain](/legacy/chain): chapter 13.
-4. [The Legacy train](/legacy/train): chapter 15.
+1. [System fundamentals](/legacy/basics): the assemblies that come back throughout the build, explained once for all kits.
+2. [Starter Kit Lite manual](/legacy/lite-manual), chapters 1 to 6: the base, the lift, the supports, the spine, the crossties and the rails.
+3. [Assembling and fitting the chain](/legacy/chain): chapter 7, with its section on the hand-cranked lift.
+4. [The Legacy train](/legacy/train): chapter 8.
 5. [First run](/legacy/first-run): put the train on the track, then launch.
-6. [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation): chapter 14. The lift catwalk is an expansion sold separately. It is not in the box of the Legacy Kit.
 
 ### Starter Kit
 
@@ -53,13 +52,14 @@ In every case, read [Before you build](/start/before-you-build) first: time, spa
 4. [The Legacy train](/legacy/train): chapter 8.
 5. [First run](/legacy/first-run): put the train on the track, then launch.
 
-### Starter Kit Lite
+### Legacy Kit
 
-1. [System fundamentals](/legacy/basics): the assemblies that come back throughout the build.
-2. [Starter Kit Lite manual](/legacy/lite-manual), chapters 1 to 6: the base, the lift, the supports, the spine, the crossties and the rails.
-3. [Assembling and fitting the chain](/legacy/chain), with its section on the hand-cranked lift.
-4. [The Legacy train](/legacy/train).
+1. [System fundamentals](/legacy/basics): chapter 1 of the manual.
+2. [Legacy Kit manual](/legacy/manual), chapters 2 to 12: the structure, the spine, the crossties, the brake-run catwalk and the rails.
+3. [Assembling and fitting the chain](/legacy/chain): chapter 13.
+4. [The Legacy train](/legacy/train): chapter 15.
 5. [First run](/legacy/first-run): put the train on the track, then launch.
+6. [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation): chapter 14. The lift catwalk is an expansion sold separately. It is not in the box of the Legacy Kit.
 
 ### Legacy Plus Kit
 
@@ -76,10 +76,10 @@ Each subject shared by several kits is explained on a single page. The manual pa
 | Subject | Reference page |
 |---|---|
 | Basic assemblies, support lengths, platform connection | [System fundamentals](/legacy/basics) |
+| Structure and track of the Starter Kit Lite | [Starter Kit Lite manual](/legacy/lite-manual) |
+| Structure and track of the Starter Kit | [Starter Kit manual](/legacy/starter-manual) |
 | Structure and track of the Legacy Kit | [Legacy Kit manual](/legacy/manual) |
 | Legacy Plus Kit layout | [The Legacy Plus layout](/legacy/plus-layout) |
-| Structure and track of the Starter Kit | [Starter Kit manual](/legacy/starter-manual) |
-| Structure and track of the Starter Kit Lite | [Starter Kit Lite manual](/legacy/lite-manual) |
 | Lift chain | [Assembling and fitting the chain](/legacy/chain) |
 | Train | [The Legacy train](/legacy/train) |
 | Forces, energy, friction, g-forces, the elements, worked figures, the train on the track | [Coaster physics](/layout/physics) |

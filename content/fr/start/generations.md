@@ -43,7 +43,7 @@ Quatre kits, que l'on reconnaît à leur lift et à leur frein :
 | Un lift à manivelle | Starter Kit Lite | [Manuel du Starter Kit Lite](/legacy/lite-manual) |
 | Un lift à moteur, sans zone de freinage | Starter Kit | [Manuel du Starter Kit](/legacy/starter-manual) |
 | Un lift à moteur et une zone de freinage | Legacy Kit | [Manuel du Legacy Kit](/legacy/manual) |
-| Le même, avec deux extensions dans la boîte | Legacy Plus Kit | [Le circuit Legacy Plus](/legacy/plus-layout) |
+| Le même, avec deux extensions dans la boîte | Legacy Plus Kit | [Manuel du Legacy Kit](/legacy/manual), puis [Le circuit Legacy Plus](/legacy/plus-layout) |
 
 ::gallery kit-legacy-kit 5,3 | Le Legacy Kit, le troisième des quatre kits de la série, entre le Starter Kit et le Legacy Plus Kit
 

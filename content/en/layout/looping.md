@@ -2,7 +2,7 @@
 title: Looping
 description: Looping: a full vertical turn, shaped like a teardrop. The Legacy Series parts, the supports and the assembly step by step.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 A full vertical turn, shaped like a teardrop. The train goes over the top upside down, then comes out next to its entry. This size needs more drop than a kit lift gives. Four layouts show a smaller one: [A complete layout](/layout/classic), [Four inversions](/layout/four-inversions), [The eye of the needle](/layout/needle) and [Eight inversions](/layout/eight-inversions).
@@ -27,14 +27,14 @@ Distances are measured along the track, from its entry. The height goes from the
 
 | No. | Distance from the entry | Track height | Support | Tubes, bottom to top | Stands on |
 |---|---|---|---|---|---|
-| 1 | 0 cm | 8 cm | Upright post, elbow at the top | B | Platform 1 |
-| 2 | 13 cm | 10 cm | Low support, Track-C at the top | C, propped by A + A | Feet-A, platform 3, left. The prop: platform 3, 1st hole |
+| 1 | 0 cm | 8 cm | Straight post, elbow on top | B | Platform 1 |
+| 2 | 13 cm | 10 cm | Low support, Track-C on top | C, propped by A + A | Feet-A, platform 3, left. The prop: platform 3, 1st hole |
 | 3 | 28 cm | 19 cm | Leg under the crossing | E, and a brace D + B | Feet-D, platform 4, left. The brace: Feet-C, platform 5, left |
 | 4 | 40 cm | 30 cm | Tall leaning leg | D + E + B | Feet-B, platform 6, left |
 | 5 | 68 cm | 30 cm | Tall leaning leg | D + E + B | Feet-B, platform 1, right |
 | 6 | 80 cm | 19 cm | Leg under the crossing | E, and a brace D + B | Feet-D, platform 3, right. The brace: Feet-C, platform 2, right |
-| 7 | 95 cm | 10 cm | Low support, Track-C at the top | C, propped by A + A | Feet-A, platform 4, right. The prop: platform 4, 3rd hole |
-| 8 | 108 cm | 8 cm | Upright post, elbow at the top | B | Platform 6 |
+| 7 | 95 cm | 10 cm | Low support, Track-C on top | C, propped by A + A | Feet-A, platform 4, right. The prop: platform 4, 3rd hole |
+| 8 | 108 cm | 8 cm | Straight post, elbow on top | B | Platform 6 |
 
 A bar, one Support-D, joins the tall leg and the leg under the crossing on each side: supports 3 and 4, then supports 5 and 6.
 
@@ -55,10 +55,10 @@ The two halves are identical. Build the first one, then the second one turned ha
 7. **The braces.** Same start on the Feet-C, with a Support-D, a Joint-C and a Support-B. A Joint-A at the top is bolted to the Joint-B set two thirds of the way up the leg under the crossing.
 8. **The tall legs.** Same start on the Feet-B, with a Support-D, a Joint-C, a Support-E, a Joint-C and a Support-B. Slide a Joint-B over the Support-B and close the tube with a Joint-A.
 9. **The bars.** Put a Joint-A at each end of a Support-D. Bolt it to the Joint-B of the tall leg and to the Joint-B at the top of the leg under the crossing.
-10. **The mounts.** Push a Track-C into each Support-C. Push a Joint-A into each of the six Track-B, then bolt them to the Joint-A of the end posts, of the legs under the crossing and of the tall legs.
-11. **The spine.** Lay it from one mount to the next, in this order: end post, low support, crossing, side, top, side, crossing, low support, end post. Fix it on each mount with a spine clip.
-12. **The crossties.** Clip the 120 Track-A onto the spine, between the clips.
-13. **The rails.** Press the two rails into the ends of the crossties, from one end to the other.
+10. **The heads.** Push a Track-C into each Support-C. Push a Joint-A into each of the six Track-B, then bolt them to the Joint-A of the end posts, of the legs under the crossing and of the tall legs.
+11. **The spine.** Cut it to 115 cm. Lay it from one head to the next, in this order: end post, low support, crossing, side, top, side, crossing, low support, end post. Fix it on each head with a spine clip.
+12. **The crossties.** Clip the 120 Track-A onto the spine, between the clips, evenly spaced: a little under 9 mm from one to the next.
+13. **The rails.** Cut two to 115 cm. Press them into the ends of the crossties, from one end to the other.
 14. **The adjustment.** Tilt the heads so that the track is not forced anywhere, then tighten the 24 bolts with the Allen key. Push the train by hand through the whole element.
 
 ## Joining and testing

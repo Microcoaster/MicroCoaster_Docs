@@ -2,7 +2,7 @@
 title: A desktop layout
 description: A small layout to build around the lift of the Starter Kit: straight drop, banked turn, two hills and final turn. Dimensions, parts to add and on-board view.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
@@ -13,7 +13,7 @@ The lift of the [Starter Kit](part:kit-starter-kit), and a long, narrow path tha
 ## The ride
 
 1. **The drop.** It runs straight out of the lift, while the one in the Starter Kit turns.
-2. **The banked turn.** A half-turn 10 cm above the table.
+2. **The banked turn.** A half-turn between 9 and 12 cm above the table.
 3. **[The two hills](/layout/elements#hills-and-drops).** The first passes 13 cm above the table, the second 9 cm.
 4. **The final turn.** A second half-turn that takes the train back to the foot of the lift.
 

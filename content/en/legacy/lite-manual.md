@@ -195,4 +195,4 @@ Every part of the build, with its quantity and the chapters that use it. Expansi
 
 ::kitindex lite
 
-The lift unit with its crank and the bolts and nuts of the joints are in the box without being counted.
+The lift unit with its crank and the bolts and nuts of the joints are in the box without being counted in this index.

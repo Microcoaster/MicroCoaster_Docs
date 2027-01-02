@@ -2,19 +2,19 @@
 title: The snail
 description: A layout to build around the Starter Kit lift: the track coils into a spiral, comes out underneath and goes into a roll. Dimensions, parts to add and on-board view.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
 ::assembly snail | One full lap: drop, spiral, pass under the track, roll and final turn. In the 3D view, the hammer button builds the layout piece by piece
 
-The lift of the [Starter Kit](part:kit-starter-kit), and a spiral that tightens like a shell. The train sinks into it, comes out under the track it came in on and ends with a roll. This is a suggestion, drawn and checked in 3D. It has not been built for real yet.
+The lift of the [Starter Kit](part:kit-starter-kit), and a spiral that tightens like a shell. The train sinks into it, comes out under the track and ends with a roll. This is a suggestion, drawn and checked in 3D. It has not been built for real yet.
 
 ## The ride
 
 1. **The drop.** A short one: the track stops going down 15 cm above the table.
 2. **[The spiral](/layout/helix).** One and a half turns, tighter and tighter. The train sinks gently to 7 cm.
-3. **The pass.** The track comes out under the entry of the spiral.
+3. **The pass.** The track comes out under the first half-turn of the spiral, across from its entry.
 4. **[The roll](/layout/heartline-roll).** A full turn on the spot, 5 cm above the table.
 5. **The final turn.** A half-turn takes the train back to the foot of the lift.
 

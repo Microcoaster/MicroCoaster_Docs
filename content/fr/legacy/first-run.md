@@ -3,7 +3,7 @@ title: Premier tour et réglages
 nav: Premier tour
 description: Mettre le train sur la voie, faire un tour à la main, lancer du lift et trouver ce qui freine. Pour les quatre kits de la Legacy Series.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Le circuit est monté, [la chaîne](/legacy/chain) est dans le lift et [le train](/legacy/train) est prêt.
@@ -26,7 +26,7 @@ Placez le train au pied du lift et mettez le bloc du lift en marche, ou tournez 
 
 ::gallery kit-legacy-kit 6 | Le train au pied du lift, pris par la chaîne
 
-Sur le Legacy Kit, regardez ce premier tour depuis le côté de la zone de freinage et réglez ses deux vis : voir [Zone de freinage](/drive/brake-run#utilisation).
+Sur le Legacy Kit, regardez ce premier tour depuis le côté de la zone de freinage et réglez ses deux vis : voir [Régler le frein](/drive/brake-run#utilisation).
 
 ## S'il ne finit pas le tour
 

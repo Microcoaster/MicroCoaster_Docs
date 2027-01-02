@@ -195,4 +195,4 @@ Chaque pièce du montage, avec sa quantité et les chapitres qui s'en servent. L
 
 ::kitindex lite
 
-Le bloc du lift avec sa manivelle et les boulons et écrous des joints sont dans la boîte sans être comptés.
+Le bloc du lift avec sa manivelle et les boulons et écrous des joints sont dans la boîte sans être comptés dans cet index.

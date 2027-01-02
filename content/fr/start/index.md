@@ -3,7 +3,7 @@ title: Index général
 nav: Index général
 description: Tous les sujets et toutes les pièces de la documentation par ordre alphabétique, chacun avec le lien vers la page et la section qui le traite.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 Cet index range les sujets et les pièces par ordre alphabétique. Chaque ligne mène à la section qui traite le sujet. Pour une définition courte, passez par le [Glossaire](/start/glossary). Pour l'ordre de lecture, partez de [Les manuels et le guide](/start/manuals).
@@ -227,7 +227,7 @@ Chaque nom ouvre la fiche de la pièce. Le second lien mène à la section qui m
 - [Track-A](part:legacy-track-a) : [La voie](/legacy/basics#la-voie), dans Les bases du système
 - [Track-B](part:legacy-track-b) : [Track-B et Track-C](/legacy/basics#track-b-et-track-c), dans Les bases du système
 - [Track-Bridge](part:legacy-track-bridge) : [10. Monter la voie](/legacy/manual#10-monter-la-voie), dans Manuel du Legacy Kit
-- [Track-Bridges Bundle](part:legacy-track-bridges) : [Track-Bridges Bundle](/legacy/expansions#track-bridges-bundle), dans Les extensions Legacy Series
+- [Track-Bridges Bundle](part:legacy-track-bridges) : [Les ponts de voie](/legacy/expansions#les-ponts-de-voie), dans Les extensions Legacy Series
 - [Track-Bundles](part:legacy-track-bundles) : [Les lots de voie](/legacy/expansions#les-lots-de-voie), dans Les extensions Legacy Series
 - [Track-C](part:legacy-track-c) : [Track-B et Track-C](/legacy/basics#track-b-et-track-c), dans Les bases du système
 

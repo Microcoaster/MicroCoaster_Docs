@@ -43,11 +43,11 @@ Four kits, told apart by their lift and their brake:
 | A hand-cranked lift | Starter Kit Lite | [Starter Kit Lite manual](/legacy/lite-manual) |
 | A motor lift, no brake run | Starter Kit | [Starter Kit manual](/legacy/starter-manual) |
 | A motor lift and a brake run | Legacy Kit | [Legacy Kit manual](/legacy/manual) |
-| The same, with two expansions in the box | Legacy Plus Kit | [The Legacy Plus layout](/legacy/plus-layout) |
+| The same, with two expansions in the box | Legacy Plus Kit | [Legacy Kit manual](/legacy/manual), then [The Legacy Plus layout](/legacy/plus-layout) |
 
 ::gallery kit-legacy-kit 5,3 | The Legacy Kit, the third of the four kits of the series, between the Starter Kit and the Legacy Plus Kit
 
-::go [The four Legacy Series kits](/legacy/kits) | [Manuals and guide](/start/manuals)
+::go [The four Legacy Series kits](/legacy/kits) | [The manuals and the guide](/start/manuals)
 
 ## Zephyr
 

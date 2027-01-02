@@ -3,12 +3,12 @@ title: Les figures
 description: Dix-neuf figures de roller coaster, une page pour chacune : son animation, ses pièces, ses supports, son montage et la descente qu'il faut avant.
 forum: circuits
 photo: figures
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Voici des figures à placer dans vos circuits. Chacune a sa page : le train qui la passe, ses pièces, la place de chaque support et son montage complet, de la première plateforme au passage du train.
 
-Toutes sont dessinées avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti. Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les pièces de la Legacy Series savent faire. Trois demandent plus qu'un lift de kit : le looping est trop haut pour leurs lifts, la flèche et le top hat à 101 degrés ont besoin d'un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit, en plus petit. Les autres tracés sont des propositions, pas encore testées.
+Toutes sont dessinées avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti. Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les pièces de la Legacy Series savent faire. Trois demandent plus qu'un lift de kit : le looping est trop haut pour les lifts des kits, la flèche et le top hat à 101 degrés ont besoin d'un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit, en plus petit. Les autres tracés sont des propositions, pas encore testées.
 
 ## Bosses et descentes
 
@@ -77,6 +77,9 @@ Les tableaux des pages emploient ces noms.
 | Deux Joint-A, sans tube | Un coude posé sur le Fundament, un Track-B | Voie tout près de la table |
 | Chevalet en A | Deux jambes et une barre, la tête au milieu de la barre | Voie haute |
 | Portique | Le même, en plus large : le train passe entre les jambes | Voie à l'envers |
+| Barre entre deux grandes jambes | Une barre tenue par deux longues jambes, la tête au milieu | Flancs d'un top hat |
+| Barre du sommet | Une barre en haut des quatre jambes, la tête au milieu | Sommet d'un top hat |
+| Trépied | Un poteau et deux jambes de force | Bas de la flèche |
 | Jambe de force | Un tube en biais, d'un pied à un collier serré sur le poteau | Poteau haut et seul |
 
 ## Comparer les figures
@@ -95,7 +98,7 @@ Choisissez votre kit : le tableau ne garde que les figures que son lift permet, 
 | [Top hat](/layout/top-hat) | 24 cm | 17 cm | 0,78 m | 0 | Même sens | Non |
 | [Grand top hat](/layout/top-hat-tall) | 37 cm | 28 cm | 1,07 m | 0 | Même sens | Non |
 | [Top hat à 101 degrés](/layout/top-hat-launch) | Launch | 65 cm | 1,98 m | 0 | Même sens | Non |
-| [Hélice](/layout/helix) | Entrée à 10 cm de haut | 10 cm | 1,11 m | 0 | Même sens | Legacy Kit |
+| [Hélice](/layout/helix) | Entrée à 18 cm de la table | 10 cm | 1,11 m | 0 | Même sens | Legacy Kit |
 | [Virages en S](/layout/s-curve) | Pas de montée | 1 cm | 1,08 m | 0 | Même sens | Non |
 | [Overbanked turn](/layout/overbanked-turn) | 19 cm | 13 cm | 0,88 m | 0 | Demi-tour | Non |
 | [Looping](/layout/looping) | 43 cm | 31 cm | 1,12 m | 1 | Même sens | Non |

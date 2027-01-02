@@ -4,7 +4,7 @@ nav: Le train
 description: Le Python coach de la Legacy Series. Ses pièces, le montage des roues, des châssis et des wagons étape par étape, son entretien et ses problèmes connus.
 forum: legacy
 photo: legacytrain
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Le train est le même dans tous les kits de la Legacy Series. Il se monte à partir des roues, puis les châssis, les wagons et les sièges.
@@ -46,9 +46,9 @@ Le train existe sous deux formes : assemblé, ou en pièces détachées avec un 
 
 Prix en euros. La voie de présentation des photos n'est pas incluse.
 
-Fiche : [Python coach](part:legacy-python-coach).
+Dans les kits, le train venait avec trois wagons en standard, deux de plus en option, et assemblé en option également : voir [Les kits Legacy Series](/legacy/kits).
 
-Dans les kits, le train venait avec trois wagons en standard, deux de plus en option, et assemblé en option également : voir [Kits](/legacy/kits).
+::go [Fiche du Python coach](part:legacy-python-coach)
 
 ## À quoi il ressemble
 

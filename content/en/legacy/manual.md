@@ -1,7 +1,7 @@
 ---
 title: Legacy Kit manual
 nav: Legacy Kit manual
-description: The full Legacy Kit build in 3D, step by step, with the parts of each step, the full index and the lift catwalk.
+description: The full Legacy Kit build in 3D, step by step, with the parts of each step, the full index, the lift catwalk and the manual as a PDF.
 forum: legacy
 updated: 2027-01-02
 prev: legacy/track
@@ -16,6 +16,10 @@ The build of the [Legacy Kit](part:kit-legacy-kit) (reference 140325, age 8+), s
 The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
 [Download the original manual (PDF, 27 MB)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
+
+::assembly assemble-legacy | The whole build, in the order of the manual: the lift, each element with its supports, the spine, the crossties, the rails, the chain, then the train
+
+::assembly on-ride | One lap on board the Legacy Kit: the lift, the Immelmann, the corkscrew, the helix, the brake run and the final curve
 
 :::note Before you start
 Count your parts against the [index](/legacy/manual#16-parts-index) and read [Before you build](/start/before-you-build).
@@ -225,7 +229,7 @@ It starts in the hole of the Lift-Segment-E, at the top of the lift.
 
 ### 8.2 Corkscrew and helix
 
-Carry on with nine clips. If the spine keeps its coiled shape and pushes the clips off, see [Spine](/legacy/track#the-spine).
+Carry on with nine clips. If the spine keeps its coiled shape and pushes the clips off, see [The spine](/legacy/track#the-spine).
 
 ::kitstep legacy 8 26
 
@@ -267,7 +271,7 @@ Clip the [Track-A](part:legacy-track-a) onto the spine, one after the other, sta
 
 ### 10.2 Crossties of the corkscrew and the helix
 
-The banking of the track is decided here: see [Rails](/legacy/track#the-rails).
+The banking of the track is decided here: see [Banking a turn](/legacy/track#banking-a-turn).
 
 ::kitstep legacy 10 32
 
@@ -354,7 +358,7 @@ Three slots get no glue: the first one, at the bottom, of the foot section and o
 
 ::gallery legacy-lift-catwalk 1 | The catwalk fitted at the top of the lift
 
-## 15. Wheel assembly guide
+## 15. Train assembly
 
 The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/first-run).
 
@@ -368,4 +372,4 @@ Every part of the build, with its quantity and the chapters that use it. Expansi
 
 ::kitindex legacy
 
-The lift unit, the deck and the fence of the brake run catwalk, and the bolts and nuts of the joints are in the box but are not listed in the index. The 18650 cell and the super glue are not in the box.
+The lift unit, the deck and the fence of the brake run catwalk, and the bolts and nuts of the joints are in the box without being counted in this index. The 18650 cell and the super glue are not in the box.

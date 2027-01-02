@@ -2,7 +2,7 @@
 title: Top hat à 101 degrés
 description: Top hat à 101 degrés : une tour de 65 cm, dont la descente passe la verticale. Les pièces de la Legacy Series, les supports et le montage étape par étape.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Les plus grands top hats lancés montent à la verticale, et leur descente passe au-delà. Une tour de 51 m donne 65 cm à l'échelle de la Legacy Series. Un lift n'y suffit plus : il faut un launch.
@@ -37,6 +37,6 @@ Les gestes sont détaillés dans Les bases du système : [lier deux plateformes]
 
 ## Raccorder et essayer
 
-La voie entre et ressort à 9 cm de la table. En bas de la descente, la voie d'un kit passe à environ 5 cm : faites-la remonter de 4 cm en pente douce avant la figure, sur une vingtaine de centimètres.
+La voie entre et ressort à 9 cm de la table. En bas de la descente, la voie d'un kit passe à environ 5 cm : faites-la remonter de 4 cm en pente douce avant la figure, sur une vingtaine de centimètres. Augmentez ensuite l'élan petit à petit, jusqu'à ce que le train passe le sommet.
 
 Le raccord aux deux bouts est le même pour toutes les figures : voir [Raccorder une figure](/layout/joining).

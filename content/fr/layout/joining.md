@@ -2,8 +2,8 @@
 title: Raccorder une figure
 nav: Raccorder une figure
 description: Ouvrir un circuit Legacy Series et y glisser une figure. La base, la hauteur, la spine, les rails et le pont de voie.
-forum: legacy
-updated: 2027-01-01
+forum: circuits
+updated: 2027-01-02
 ---
 
 Chaque figure se pose de la même façon dans un circuit. Ses mesures, et la hauteur de son entrée, sont sur sa page.
@@ -37,7 +37,7 @@ Glissez une tige souple dans le creux des deux extrémités et collez-la. Un mor
 
 ### Le pont de voie
 
-Un [pont de voie](/legacy/expansions#track-bridges-bundle) à l'entrée et un à la sortie font un raccord propre, et vous pourrez rouvrir le circuit au même endroit. Ils ne sont pas obligatoires. Sans pont, faites tomber la coupe des rails sur une traverse : elle tient les deux bouts.
+Un [pont de voie](/legacy/expansions#les-ponts-de-voie) à l'entrée et un à la sortie font un raccord propre, et vous pourrez rouvrir le circuit au même endroit. Ils ne sont pas obligatoires. Sans pont, faites tomber la coupe des rails sur une traverse : elle tient les deux bouts.
 
 ## Essayer
 

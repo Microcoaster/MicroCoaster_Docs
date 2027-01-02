@@ -3,12 +3,12 @@ title: Elements
 description: Nineteen roller coaster elements, one page for each: its animation, its parts, its supports, its assembly and the drop it needs before it.
 forum: circuits
 photo: figures
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Here are elements to place in your layouts. Each one has its page: the train running through it, its parts, the place of each support and the whole assembly, from the first platform to the first run.
 
-All of them are drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion. Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the Legacy Series parts can do. Three ask for more than a kit lift: the looping is too tall for their lifts, the spike and the 101-degree top hat need a launch. The Immelmann, the corkscrew and the helix already run in a kit, in a smaller size. The other shapes are proposals, not tested yet.
+All of them are drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion. Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the Legacy Series parts can do. Three ask for more than a kit lift: the looping is too tall for the kit lifts, the spike and the 101-degree top hat need a launch. The Immelmann, the corkscrew and the helix already run in a kit, in a smaller size. The other shapes are proposals, not tested yet.
 
 ## Hills and drops
 
@@ -46,7 +46,7 @@ They need about 25 cm of drop: place them right after the lift drop.
 ## Half-turns
 
 ::circuit fig-immelmann | layout/immelmann | Immelmann | 16 cm tall, 25 cm of drop before it | Half a looping, then a half roll at the top to come back upright.
-::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm tall, 20 cm of drop before | The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a looping.
+::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm tall, 20 cm of drop before it | The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a looping.
 ::circuit fig-spike | layout/spike | Spike | 39 cm tall, with a launch | A vertical dead-end track.
 
 ## Building an element
@@ -77,6 +77,9 @@ The tables of the pages use these names.
 | Two Joint-A, no tube | An elbow set on the Fundament, a Track-B | Track very close to the table |
 | A-frame | Two legs and a bar, the head in the middle of the bar | Tall track |
 | Gantry | The same, only wider: the train runs between the legs | Track upside down |
+| Bar between two long legs | A bar held by two long legs, the head in the middle | Sides of a top hat |
+| Bar at the top | A bar at the top of the four legs, the head in the middle | Top of a top hat |
+| Tripod | A post and two braces | Bottom of the spike |
 | Brace | A slanted tube, from a foot to a collar tightened on the post | A tall post on its own |
 
 ## Comparing the elements
@@ -95,7 +98,7 @@ Pick your kit: the table keeps only the elements its lift allows, placed right a
 | [Top hat](/layout/top-hat) | 24 cm | 17 cm | 0.78 m | 0 | Same way | No |
 | [Tall top hat](/layout/top-hat-tall) | 37 cm | 28 cm | 1.07 m | 0 | Same way | No |
 | [101-degree top hat](/layout/top-hat-launch) | Launch | 65 cm | 1.98 m | 0 | Same way | No |
-| [Helix](/layout/helix) | Entry 10 cm up | 10 cm | 1.11 m | 0 | Same way | Legacy Kit |
+| [Helix](/layout/helix) | Entry 18 cm above the table | 10 cm | 1.11 m | 0 | Same way | Legacy Kit |
 | [S-curve](/layout/s-curve) | No climb | 1 cm | 1.08 m | 0 | Same way | No |
 | [Overbanked turn](/layout/overbanked-turn) | 19 cm | 13 cm | 0.88 m | 0 | Half-turn | No |
 | [Looping](/layout/looping) | 43 cm | 31 cm | 1.12 m | 1 | Same way | No |

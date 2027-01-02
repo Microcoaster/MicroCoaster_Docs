@@ -2,19 +2,19 @@
 title: Le chas de l'aiguille
 description: Un circuit à construire autour du lift du Legacy Plus : la voie fait un looping, puis revient passer au travers. Dimensions, pièces à ajouter et vue à bord.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
 ::assembly needle | Un tour complet : looping, demi-tour, passage au travers du looping, zero-g roll et virage final. Dans la vue 3D, le bouton au marteau monte le circuit pièce par pièce
 
-Le lift et la descente du [Legacy Plus](/legacy/plus-layout), et un looping de 20 cm que le train franchit deux fois : une fois sur la voie, une fois au travers. C'est une proposition, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
+Le lift et la descente du [Legacy Plus](/legacy/plus-layout), et un looping de 21 cm que le train franchit deux fois : une fois sur la voie, une fois au travers. C'est une proposition, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
 
 ## Le parcours
 
 1. **La descente.** C'est celle du Legacy Plus, sans changement.
-2. **Le looping.** 20 cm de haut. Il est assez large pour laisser passer le train entre ses deux côtés. Il a la forme de [celui de la page Looping](/layout/looping), en plus petit.
-3. **Le demi-tour.** Large et incliné, il remonte à 13 cm de la table.
+2. **Le looping.** 21 cm de haut. Il est assez large pour laisser passer le train entre ses deux côtés. Il a la forme de [celui de la page Looping](/layout/looping), en plus petit.
+3. **Le demi-tour.** Large et incliné, il remonte jusqu'à 16 cm de la table.
 4. **Le chas.** Un quart de tour, et le train traverse le looping en son milieu, à 17 cm de la table.
 5. **[Le zero-g roll](/layout/zero-g-roll).** Une bosse pendant laquelle le train fait un tour complet sur lui-même.
 6. **Le virage final.** Un dernier demi-tour ramène le train au pied du lift.

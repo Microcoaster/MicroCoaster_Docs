@@ -2,7 +2,7 @@
 title: 101-degree top hat
 description: 101-degree top hat: a 65 cm tower, with a drop past vertical. The Legacy Series parts, the supports and the assembly step by step.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 The biggest launched top hats climb straight up, and their drop goes past vertical. A 51 m tower is 65 cm tall at the scale of the Legacy Series. A lift is no longer enough: it takes a launch.
@@ -37,6 +37,6 @@ The gestures are detailed in the basics of the system: [linking two platforms](/
 
 ## Joining and testing
 
-The track enters and leaves 9 cm above the table. At the bottom of the drop, the track of a kit passes about 5 cm above the table: bring it up gently by 4 cm before the element, over about twenty centimetres.
+The track enters and leaves 9 cm above the table. At the bottom of the drop, the track of a kit passes about 5 cm above the table: bring it up gently by 4 cm before the element, over about twenty centimetres. Then build up the speed little by little, until the train clears the top.
 
 The joint at both ends is the same for every element: see [Joining an element](/layout/joining).

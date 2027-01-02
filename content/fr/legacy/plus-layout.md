@@ -3,7 +3,7 @@ title: Le circuit Legacy Plus
 nav: Circuit Legacy Plus
 description: Un tracé complet pour le Legacy Plus Kit, avec la Length Expansion, la Height Expansion et les passerelles. Plan coté, vues 3D et pièces de chaque étape.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
@@ -22,6 +22,7 @@ Un tracé qui utilise tout ce que contient le [Legacy Plus Kit](part:kit-legacy-
 | Longueur | 1 189 mm | 1 690 mm |
 | Profondeur | 639 mm | 598 mm |
 | Hauteur | 342 mm | 463 mm |
+| Voie après la crête du lift | 3,07 m | 4,21 m |
 
 Les numéros suivent le train, du lift au retour de l'Immelmann :
 
@@ -86,7 +87,7 @@ Une [spine](part:legacy-rails-spine) continue part du haut du lift et arrive au 
 
 ## 6. Les traverses et les rails
 
-Espacez les traverses de 10 à 11 mm. Les rails se posent comme dans [le manuel du Legacy Kit](/legacy/manual).
+Espacez les traverses de 10 à 11 mm. Les rails se posent comme dans [le manuel du Legacy Kit, chapitre 12](/legacy/manual#12-installer-les-rails).
 
 ::kitstep legacy-plus 7
 

@@ -8,7 +8,7 @@ updated: 2027-01-02
 
 This whole section is about the [Legacy Series](/legacy/kits): its track, its supports and its train. These layouts cannot be built with a [Founders Edition](/founders/overview) or with the [Zephyr](/zephyr/overview), which each have their own track. Not sure which kit you have? See [The three generations](/start/generations).
 
-Each page shows the train running, a 3D view to turn around, a lap on board and the dimensions.
+Each page shows the train running, a 3D view to turn around and a lap on board.
 
 ## The layouts of the kits
 
@@ -27,13 +27,13 @@ Your first layout runs? Take it apart and reuse its lift for one of these. They 
 ::circuit under | layout/under-lift | Under the lift | 107 × 34 cm, 2.4 m of track, no inversion | With the Legacy Kit, no extra part. A raised turn, a hill, and the track crosses under the lift.
 ::circuit compact | layout/compact | A desktop layout | 99 × 21 cm, 2 m of track, no inversion | With the lift of the Starter Kit. Long and narrow, for the back of a desk.
 ::circuit snail | layout/snail | The snail | 95 × 33 cm, 2.4 m of track, 1 inversion | With the Starter Kit lift. A spiral of one and a half turns, which comes out underneath and goes into a roll.
-::circuit classic | layout/classic | A complete layout | 133 × 37 cm, 3.4 m of track, 2 inversions | With the lift of the Legacy Kit. A looping, a wide turn and a corkscrew.
+::circuit classic | layout/classic | A complete layout | 132 × 37 cm, 3.4 m of track, 2 inversions | With the lift of the Legacy Kit. A loop, a wide turn and a corkscrew.
 ::circuit corner | layout/corner | The corner | 119 × 76 cm, 3.5 m of track, 2 inversions | With the Legacy Kit lift. L-shaped, for a corner. A corkscrew on one side, a roll on the other.
 ::circuit needle | layout/needle | The eye of the needle | 161 × 49 cm, 4.3 m of track, 2 inversions | With the Legacy Plus lift. A loop, and the track comes back through it.
-::circuit four | layout/four-inversions | Four inversions | 192 × 50 cm, 5 m of track, 4 inversions | With the lift of the Legacy Plus. A looping, a zero-g roll and two corkscrews.
+::circuit four | layout/four-inversions | Four inversions | 192 × 50 cm, 5 m of track, 4 inversions | With the lift of the Legacy Plus. A loop, a zero-g roll and two corkscrews.
 ::circuit eight | layout/eight-inversions | Eight inversions | 184 × 64 cm, 8.7 m of track, 8 inversions | With an 83 cm lift. Loops, dive loop, zero-g roll, cobra roll and corkscrews, then a brake.
 
-The length of track does not include the lift.
+For the kits, the length of track is the one supplied in the box. For the nine other layouts, it starts from the top of the lift, and the dimensions are those of the track, without the feet.
 
 ## From the box to the first lap
 
@@ -56,7 +56,7 @@ Track already cut for the layout of the manual is too short for these layouts, e
 - [Rails&Spine Replacement](part:legacy-rails-spine): two rails and one spine, without crossties;
 - [Track-Bundles](part:legacy-track-bundles): the rails, the spine and some Track-A. Those in the list of a layout are not sold on their own: they come with this set.
 
-A set shorter than the cut given extends your track. The rails then meet on a [track bridge](/legacy/expansions#track-bridges-bundle), and the spine is [joined](/layout/joining#joining-two-lengths-of-spine).
+A set shorter than the cut given extends your track. The rails then meet on a [track bridge](/legacy/expansions#track-bridges), and the spine is [joined](/layout/joining#joining-two-lengths-of-spine).
 
 ### The brake
 

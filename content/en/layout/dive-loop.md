@@ -2,7 +2,7 @@
 title: Dive loop
 description: Dive loop: a half roll at the top, then half a looping down. The Legacy Series parts, the supports and the assembly step by step.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a looping.
@@ -37,6 +37,6 @@ The gestures are detailed in the basics of the system: [linking two platforms](/
 
 ## Joining and testing
 
-The track enters 11 cm above the table, climbs to 25 cm and leaves at 9 cm. At the bottom of the drop, the track of a kit passes about 5 cm above the table: bring it up gently by 6 cm before the element. It heads back where it came from: the rest of the layout runs alongside the incoming track.
+The track enters 11 cm above the table, climbs to 25 cm and leaves at 9 cm. At the bottom of the drop, the track of a kit passes about 5 cm above the table: bring it up gently by 6 cm before the element, over about twenty centimetres. It heads back where it came from: the rest of the layout runs alongside the incoming track.
 
 The joint at both ends is the same for every element: see [Joining an element](/layout/joining). Then release the train from the top of the lift. If it stalls or comes out too slowly, see [Speed](/layout/design#speed).

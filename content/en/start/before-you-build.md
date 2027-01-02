@@ -12,7 +12,7 @@ A first build can take a week, a few hours at a time. Allow about thirty minutes
 
 ## Space
 
-- The Starter Kit layout measures 80 × 30 cm, the Legacy Kit layout 150 × 65 cm.
+- The Starter Kit layout measures 80 × 30 cm, the Legacy Kit layout 150 × 65 cm and the Legacy Plus Kit layout 169 × 60 cm.
 - A table of 66 × 122 cm (26 × 48 in) is too short for the Legacy Kit layout. Plan a longer one.
 - For a layout of your own, see [How much room](/layout/design#how-much-room). Build the one from the manual first.
 - A table you can leave set up is worth it. Rebuilding wears the rails and the spine.

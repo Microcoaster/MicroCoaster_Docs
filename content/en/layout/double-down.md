@@ -2,7 +2,7 @@
 title: Double down
 description: Double down: a drop cut in two by a flat part. The Legacy Series parts, the supports and the assembly step by step.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 A drop cut in two by a short flat part. The train lifts a second time at the edge of the flat part.
@@ -37,6 +37,6 @@ The gestures are detailed in the basics of the system: [linking two platforms](/
 
 ## Joining and testing
 
-The track enters 34 cm above the table and leaves at 9 cm. It starts 34 cm up. Place it at the exit of the lift, instead of its drop, or after an element that comes out high.
+The track enters 34 cm above the table and leaves at 9 cm. Place it at the exit of the lift, instead of its drop, or after an element that comes out high.
 
 The joint at both ends is the same for every element: see [Joining an element](/layout/joining). Then release the train from the top of the lift. If it stalls or comes out too slowly, see [Speed](/layout/design#speed).

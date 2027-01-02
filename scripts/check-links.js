@@ -56,7 +56,7 @@ function checkSources() {
       if (heading) out.push(`titre de niveau ${heading[1].length}`);
       const directive = line.match(/^::([a-z]+)\b\s*([^|]*)/);
       // Les libellés d'un `::go` se traduisent, pas ses adresses.
-      if (directive && directive[1] === 'go') out.push(`::go ${[...line.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]).join(' ')}`);
+      if (directive && directive[1] === 'go') out.push(`::go ${[...line.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1].replace(/#.*/, '')).join(' ')}`);
       else if (directive && !line.startsWith(':::')) out.push(`::${directive[1]} ${directive[2].trim()}`.trim());
       const callout = line.match(/^:::([a-z]+)/);
       if (callout) out.push(`encart ${callout[1]}`);

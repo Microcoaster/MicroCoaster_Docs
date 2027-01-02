@@ -2,21 +2,21 @@
 title: Un circuit complet
 description: Un tracé à construire autour du lift du Legacy Kit : looping, grand virage incliné, corkscrew, bosse et virage final. Dimensions, pièces à ajouter et vue à bord.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
 ::assembly classic | Un tour complet : looping, virage, corkscrew, bosse et retour au lift. Dans la vue 3D, le bouton au marteau monte le circuit pièce par pièce
 
-Le lift et la descente du [Legacy Kit](part:kit-legacy-kit), puis les figures qu'on croise le plus dans les parcs : un looping et un corkscrew, reliés par un grand virage. C'est une proposition de circuit, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
+Le lift et la descente du [Legacy Kit](part:kit-legacy-kit), puis les figures qu'on croise le plus dans les parcs : un looping et un corkscrew, reliés par un grand virage. C'est une proposition, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
 
 ## Le parcours
 
 1. **La descente.** C'est celle du Legacy Kit, sans changement.
 2. **Le looping.** 15 cm de haut, juste après la descente, quand le train va le plus vite. La sortie se décale de 6 cm pour passer à côté de l'entrée. Il a la forme de [celui de la page Looping](/layout/looping), en plus petit.
 3. **Le grand virage incliné.** Un demi-tour presque à plat, qui ramène le train vers le lift.
-4. **Le corkscrew.** 11 cm de haut.
-5. **La bosse.** 5 cm, pour un peu d'[airtime](/layout/elements#bosses-et-descentes) avant la fin.
+4. **[Le corkscrew](/layout/corkscrew).** 11 cm de haut.
+5. **[La bosse](/layout/elements#bosses-et-descentes).** 5 cm, pour un peu d'airtime avant la fin.
 6. **Le virage final.** Un second demi-tour, qui ramène le train au pied du lift.
 
 ::assembly on-ride-classic | Le même tour, à bord
@@ -25,7 +25,7 @@ Le lift et la descente du [Legacy Kit](part:kit-legacy-kit), puis les figures qu
 
 | | Ce circuit |
 |---|---|
-| Longueur | 1 330 mm |
+| Longueur | 1 320 mm |
 | Profondeur | 370 mm |
 | Voie après la crête du lift | 3,37 m |
 | Rayon le plus serré | 76 mm |

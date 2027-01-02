@@ -2,7 +2,7 @@
 title: Un circuit de bureau
 description: Un petit circuit à construire autour du lift du Starter Kit : descente droite, virage incliné, deux bosses et virage final. Dimensions, pièces à ajouter et vue à bord.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
@@ -13,7 +13,7 @@ Le lift du [Starter Kit](part:kit-starter-kit), et un tracé tout en longueur qu
 ## Le parcours
 
 1. **La descente.** Elle part tout droit à la sortie du lift, alors que celle du Starter Kit tourne.
-2. **Le virage incliné.** Un demi-tour à 10 cm de la table.
+2. **Le virage incliné.** Un demi-tour entre 9 et 12 cm de la table.
 3. **[Les deux bosses](/layout/elements#bosses-et-descentes).** La première passe à 13 cm de la table, la seconde à 9 cm.
 4. **Le virage final.** Un second demi-tour, qui ramène le train au pied du lift.
 

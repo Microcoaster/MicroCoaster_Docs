@@ -2,19 +2,19 @@
 title: L'escargot
 description: Un circuit à construire autour du lift du Starter Kit : la voie s'enroule en spirale, ressort par-dessous et part en vrille. Dimensions, pièces à ajouter et vue à bord.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
 ::assembly snail | Un tour complet : descente, spirale, passage sous la voie, vrille et virage final. Dans la vue 3D, le bouton au marteau monte le circuit pièce par pièce
 
-Le lift du [Starter Kit](part:kit-starter-kit), et une spirale qui se resserre comme une coquille. Le train s'y enfonce, ressort sous la voie d'entrée et finit par une vrille. C'est une proposition, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
+Le lift du [Starter Kit](part:kit-starter-kit), et une spirale qui se resserre comme une coquille. Le train s'y enfonce, ressort sous la voie et finit par une vrille. C'est une proposition, dessinée et contrôlée en 3D. Elle n'a pas encore été montée en vrai.
 
 ## Le parcours
 
 1. **La descente.** Courte : la voie s'arrête de descendre à 15 cm de la table.
 2. **[La spirale](/layout/helix).** Un tour et demi, de plus en plus serré. Le train descend doucement jusqu'à 7 cm.
-3. **Le passage.** La voie ressort sous l'entrée de la spirale.
+3. **Le passage.** La voie ressort sous le premier demi-tour de la spirale, à l'opposé de son entrée.
 4. **[La vrille](/layout/heartline-roll).** Un tour complet sur place, à 5 cm de la table.
 5. **Le virage final.** Un demi-tour ramène le train au pied du lift.
 

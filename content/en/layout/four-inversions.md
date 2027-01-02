@@ -2,22 +2,22 @@
 title: Four inversions
 description: A large layout to build around the lift of the Legacy Plus: loop, hill, wide turn, zero-g roll and double corkscrew. Dimensions, parts to add and on-board view.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
 ::assembly four | One full lap: loop, hill, wide turn, zero-g roll and double corkscrew. In the 3D view, the hammer button builds the layout piece by piece
 
-The lift and drop of the [Legacy Plus](/legacy/plus-layout), then four moments upside down. It is the most ambitious of the layouts suggested here. It is drawn and checked in 3D, and has not been built for real yet.
+The lift and drop of the [Legacy Plus](/legacy/plus-layout), then four moments upside down. This is a suggestion, drawn and checked in 3D. It has not been built for real yet.
 
 ## The ride
 
 1. **The drop.** The one from the Legacy Plus, unchanged.
 2. **The loop.** 17 cm high. It starts a little after the drop, to leave room for a support between the two. It has the shape of [the one on the Looping page](/layout/looping), only smaller.
-3. **The hill.** 5 cm.
+3. **[The hill](/layout/elements#hills-and-drops).** 5 cm.
 4. **The wide banked turn.** An almost level half-turn that brings the train back towards the lift.
 5. **[The zero-g roll](/layout/zero-g-roll).** A 17 cm hill during which the train makes a full turn on itself.
-6. **The double corkscrew.** Two 10 cm corkscrews in a row. They are tighter than the one in the [complete layout](/layout/classic), because the train has already lost speed.
+6. **The double [corkscrew](/layout/corkscrew).** Two 10 cm corkscrews in a row. They are tighter than the one in the [complete layout](/layout/classic), because the train has already lost speed.
 7. **The final turn.** A second half-turn that takes the train back to the foot of the lift.
 
 ::assembly on-ride-four | The same lap, on board

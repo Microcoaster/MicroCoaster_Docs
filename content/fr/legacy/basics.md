@@ -4,7 +4,7 @@ nav: Les bases
 description: Les assemblages de base de la Legacy Series, les cinq longueurs de supports et la liaison des plateformes.
 forum: legacy
 photo: cat:kit-starter-kit-photo-3
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Ces assemblages valent pour tous les kits. Le lift a [sa propre page](/drive/lift-hill). Les manuels se lisent depuis [Les manuels et le guide](/start/manuals), et les mots sont définis dans le [Glossaire](/start/glossary).
@@ -99,7 +99,7 @@ Triez les vôtres avant de monter : la bonne longueur se trouve alors d'un coup 
 
 Les lettres servent dans toute la suite. Les dessins de montage les écrivent sur chaque tube. Les supports sont vendus ensemble sous le nom [Support-Beams A / B / C / D / E](part:legacy-support-beams).
 
-Les mêmes lettres désignent les supports de toutes [les figures](/layout/elements). L'écart à garder entre deux supports est donné dans [Le train perd de la vitesse](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps). S'il manque une longueur, voir [Support](/help/support).
+Les mêmes lettres désignent les supports de toutes [les figures](/layout/elements). L'écart à garder entre deux supports est donné dans [Le train perd de la vitesse](/legacy/train#le-train-perd-de-la-vitesse-avec-le-temps). S'il manque une longueur, voir [Une pièce manque dans la boîte](/help/support#une-piece-manque-dans-la-boite).
 
 ## La liaison des plateformes
 

@@ -16,7 +16,7 @@ This page is written for the Legacy Series. Find your symptom, try the fix. If i
 | Does not pass a loop | The shape of the loop drains the speed | Rework its shape: a teardrop, with [a gradual entrance and exit](/layout/physics#loops). Adding a coach does not help |
 | Stops in a corkscrew | A badly clipped part catches the rail, or the twist is too tight | Push the train through by hand to find the spot. Clip again, even out the crossties, redo the twist |
 | Does not come back onto the lift | Speed lost in a banked section earlier in the layout | Correct the banking of the lower sections, raise the hill before. Loosen the brake |
-| Stops in the brake run, before the lift | Brake too tight | Loosen its two screws a little at a time: see [Brake run](/drive/brake-run#using-it) |
+| Stops in the brake run, before the lift | Brake too tight | Loosen its two screws a little at a time: see [Setting the brake](/drive/brake-run#using-it) |
 | Ran well, now gets stuck in a valley | Change of temperature in the room | Reshape the track |
 
 ### A hill that is too high
@@ -27,7 +27,7 @@ The train reaches the foot of the hill without enough speed: it slows down, stop
 
 ### A badly clipped rail
 
-The train stops dead, always in the same place. Look at the track from above: where the rail is not pushed all the way into the clips of the crossties, it makes a small bump outwards. Move the train back, then press the rail with your thumb, crosstie after crosstie, until it sits at the bottom of the clips. The full technique is in [Rails](/legacy/track#the-rails).
+The train stops dead, always in the same place. Look at the track from above: where the rail is not pushed all the way into the clips of the crossties, it makes a small bump outwards. Move the train back, then press the rail with your thumb, crosstie after crosstie, until it sits at the bottom of the clips. The full technique is in [The rails](/legacy/track#the-rails).
 
 ::assembly fault-rail | The rail makes a small bump and the train gets stuck on it. The train is moved back, the rail is pressed to the bottom of the clips, and the train gets through
 
@@ -41,7 +41,7 @@ If the track flexes under the train, the fix is to add a support: see [Supports]
 | The chain does not move, or slips | Chain too long or too short, or out of line | Adjust [the number of links](/legacy/chain#how-many-links) to the length of the lift. A very small flat screwdriver opens the links |
 | The chain does not grab the train | Chain fitted the wrong way round, rail not fully seated on the lift, chain dog or wheel problem under the train | Check [which way round the chain goes](/legacy/chain#which-way-round-the-chain-goes), the chain dog and the wheels. Squeeze the rail onto the lift. Move that track section further back |
 | The train stalls at the foot of the lift | Not enough speed to jump onto the straight segment. Known on every kit | Help it with a finger |
-| Coaches come apart on the lift | Wrong fasteners in the lift segments | Use M2x4 |
+| Coaches come apart on the lift | Wrong fasteners in the lift segments | Use M2x4: see [Fasteners](/start/before-you-build#fasteners) |
 | The lift stays slow whatever the knob | The speed control changes the speed of the chain very little | Nothing to fix: this is normal |
 | The lift does not turn | Cell flat or put in the wrong way round, or chain blocked by a screw | Check the direction of the cell, the − on the side where the track climbs, then charge it separately, in a charger. See [The lift's cell](/drive/lift-hill#the-cell). If the cell is good, the motor may only be blocked: see [A screw driven too deep](#a-screw-driven-too-deep) |
 

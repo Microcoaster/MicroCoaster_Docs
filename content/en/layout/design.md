@@ -3,14 +3,10 @@ title: Designing a layout
 description: How much track you have, how much room you need, and what makes a layout run: supports, shaping, banking and speed.
 forum: circuits
 photo: cat:kit-legacy-kit-photo-1
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 This page is written for the Legacy Series. Build the layout of the manual first. It teaches how the rails take a shape and how much speed each element costs. Then take it apart and draw your own. The manuals are presented in [The manuals and the guide](/start/manuals). The notions behind these tips, forces, energy and friction, are in [Coaster physics](/layout/physics).
-
-Here is the Legacy Kit layout, seen from the front of the train.
-
-::assembly on-ride | One full lap: the lift, the drop, the Immelmann, the corkscrew, the helix, the brake run and the final curve
 
 ## How much track
 

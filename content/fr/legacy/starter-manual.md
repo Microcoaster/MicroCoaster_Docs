@@ -17,6 +17,8 @@ La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la mo
 
 [Télécharger le manuel d'origine (PDF, 15 Mo)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 
+::assembly assemble-starter | Tout le montage, dans l'ordre du manuel : le lift, la base et ses supports, la spine, les traverses, les rails, la chaîne, puis le train
+
 ::assembly on-ride-starter | Un tour à bord du Starter Kit : le lift, la courbe, le corkscrew et la seconde boucle
 
 :::note Avant de commencer
@@ -253,7 +255,7 @@ L'ordre des maillons et la pose, étape par étape, sont sur la page [Monter et 
 
 ::scene starter 30 sans | La chaîne dans le lift, entre les deux rails
 
-## 8. Monter les châssis
+## 8. Monter le train
 
 Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/first-run).
 

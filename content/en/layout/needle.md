@@ -2,19 +2,19 @@
 title: The eye of the needle
 description: A layout to build around the Legacy Plus lift: the track makes a loop, then comes back and passes through it. Dimensions, parts to add and on-board view.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 toc: 2
 ---
 
 ::assembly needle | One full lap: loop, half-turn, pass through the loop, zero-g roll and final turn. In the 3D view, the hammer button builds the layout piece by piece
 
-The lift and drop of the [Legacy Plus](/legacy/plus-layout), and a 20 cm loop that the train takes twice: once on the track, once through the middle. This is a suggestion, drawn and checked in 3D. It has not been built for real yet.
+The lift and drop of the [Legacy Plus](/legacy/plus-layout), and a 21 cm loop that the train takes twice: once on the track, once through the middle. This is a suggestion, drawn and checked in 3D. It has not been built for real yet.
 
 ## The ride
 
 1. **The drop.** The one from the Legacy Plus, unchanged.
-2. **The loop.** 20 cm high. It is wide enough for the train to pass between its two sides. It has the shape of [the one on the Looping page](/layout/looping), only smaller.
-3. **The half-turn.** Wide and banked, it climbs back to 13 cm above the table.
+2. **The loop.** 21 cm high. It is wide enough for the train to pass between its two sides. It has the shape of [the one on the Looping page](/layout/looping), only smaller.
+3. **The half-turn.** Wide and banked, it climbs up to 16 cm above the table.
 4. **The eye.** A quarter-turn, and the train crosses the loop through the middle, 17 cm above the table.
 5. **[The zero-g roll](/layout/zero-g-roll).** A hill during which the train makes a full turn on itself.
 6. **The final turn.** One last half-turn takes the train back to the foot of the lift.

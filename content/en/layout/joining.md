@@ -2,8 +2,8 @@
 title: Joining an element
 nav: Joining an element
 description: Open a Legacy Series layout and slip an element into it. The base, the height, the spine, the rails and the track bridge.
-forum: legacy
-updated: 2027-01-01
+forum: circuits
+updated: 2027-01-02
 ---
 
 Every element goes into a layout the same way. Its measurements, and the height of its entry, are on its page.
@@ -37,7 +37,7 @@ Slide a flexible rod into the hollow of both ends and glue it. A length of 1.75 
 
 ### The track bridge
 
-A [track bridge](/legacy/expansions#track-bridges-bundle) at the entry and one at the exit make a clean joint, and you can open the layout again at the same place. They are not required. Without a bridge, make the cut of the rails fall on a crosstie: it holds both ends.
+A [track bridge](/legacy/expansions#track-bridges) at the entry and one at the exit make a clean joint, and you can open the layout again at the same place. They are not required. Without a bridge, make the cut of the rails fall on a crosstie: it holds both ends.
 
 ## Testing
 

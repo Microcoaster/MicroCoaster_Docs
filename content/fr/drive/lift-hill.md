@@ -89,7 +89,7 @@ Les pièces du lift, chacune avec sa fiche dans le catalogue :
 
 - les trois segments de la Legacy Series : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) et [Lift-Segment-C](part:legacy-lift-segment-c), chacun vendu avec ses maillons ;
 - l'embout qui ferme le haut du lift, dans lequel la chaîne fait demi-tour : [Lift-Segment-E](part:legacy-lift-top) ;
-- la passerelle en option : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
+- la passerelle, une extension vendue à part : [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
 La pose de la chaîne a sa page : [Monter et poser la chaîne](/legacy/chain).
 
@@ -152,3 +152,5 @@ Le train perd trop de vitesse avant la fin du tour. Formez la voie avec soin, po
 ### Les wagons se détachent sur le lift
 
 Vérifiez que les segments du lift sont vissés avec des vis M2x4 et non M2x5.
+
+Pour le reste, posez la question dans le [forum Lift Hill et Launch Track](forum:f/propulsion).

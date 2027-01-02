@@ -3,7 +3,7 @@ title: Glossaire
 nav: Glossaire
 description: Les mots des manuels et de la documentation MicroCoaster, chacun avec une définition courte et la page où il est expliqué.
 forum: entraide
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Un mot désigne la même chose sur toutes les pages.
@@ -142,7 +142,7 @@ Votre manuel papier et la boutique n'emploient pas toujours le mot retenu sur ce
 | « Required Components » | les pièces à prendre | [Lire une page de manuel](/start/manuals#lire-une-page-de-manuel) |
 | « potentiometer » | bouton de vitesse, le bouton « Speed-Controll » du bloc du lift | [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse) |
 | « engine » | le moteur du bloc du lift | [Poser la chaîne](/legacy/chain#poser-la-chaine) |
-| « LiPo-18650 » | accu 18650 | [Le bloc du lift](/drive/lift-hill#l-accu) |
+| « LiPo-18650 » | accu 18650 | [L'accu du lift](/drive/lift-hill#l-accu) |
 | « Lift-Unit-2 » | bloc du lift | [Le bloc du lift](/drive/lift-hill#la-version-electrique) |
 | T-B et T-C | Track-B et Track-C | [3. Construire le corkscrew](/legacy/starter-manual#3-construire-le-corkscrew) |
 | « Chain-Link Flat » et « Chain-Link with Hook », sur la boutique | maillon plat et maillon à crochet | [De quoi la chaîne est faite](/legacy/chain#de-quoi-la-chaine-est-faite) |

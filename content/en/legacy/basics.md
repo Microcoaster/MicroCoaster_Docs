@@ -4,7 +4,7 @@ nav: Fundamentals
 description: The basic assemblies of the Legacy Series, the five support lengths and the platform connection.
 forum: legacy
 photo: cat:kit-starter-kit-photo-3
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 These assemblies apply to every kit. The lift has [its own page](/drive/lift-hill). The manuals are reached from [The manuals and the guide](/start/manuals), and the words are defined in the [Glossary](/start/glossary).
@@ -99,7 +99,7 @@ Sort yours before you build: the right length is then found at a glance.
 
 The letters are used all the way through. The build drawings write them on each tube. The supports are sold together as [Support-Beams A / B / C / D / E](part:legacy-support-beams).
 
-The same letters name the supports of all [the elements](/layout/elements). The spacing to keep between two supports is given in [The train loses speed](/legacy/train#the-train-loses-speed-over-time). If a length is missing, see [Support](/help/support).
+The same letters name the supports of all [the elements](/layout/elements). The spacing to keep between two supports is given in [The train loses speed](/legacy/train#the-train-loses-speed-over-time). If a length is missing, see [A part is missing from the box](/help/support#a-part-is-missing-from-the-box).
 
 ## The platform connection
 

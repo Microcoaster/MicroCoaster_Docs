@@ -17,10 +17,12 @@ The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the clim
 
 [Download the original manual (PDF, 15 MB)](/manuals/MicroCoaster-Starter-Kit-Manual.pdf)
 
+::assembly assemble-starter | The whole build, in the order of the manual: the lift, the base and its supports, the spine, the crossties, the rails, the chain, then the train
+
 ::assembly on-ride-starter | One lap on board the Starter Kit: the lift, the curve, the corkscrew and the second loop
 
 :::note Before you start
-Count your parts against the [index](/legacy/starter-manual#9-components-index) and read [Before you build](/start/before-you-build).
+Count your parts against the [index](/legacy/starter-manual#9-parts-index) and read [Before you build](/start/before-you-build).
 :::
 
 ## 1. Fundamentals
@@ -253,7 +255,7 @@ The order of the links and the fitting, step by step, are on the page [Assemblin
 
 ::scene starter 30 sans | The chain in the lift, between the two rails
 
-## 8. Chassis assembly guide
+## 8. Train assembly
 
 The train is the same for every kit of the Legacy Series: [build the train](/legacy/train#assembly), then make the [first run](/legacy/first-run).
 
@@ -261,7 +263,7 @@ The train is the same for every kit of the Legacy Series: [build the train](/leg
 
 Once this layout runs, every part can be used for a layout of your own. See [Designing a layout](/layout/design) and the [expansions](/legacy/expansions).
 
-## 9. Components index
+## 9. Parts index
 
 Every part of the build, with its quantity and the chapters that use it. Expansions are counted separately.
 

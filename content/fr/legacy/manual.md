@@ -1,7 +1,7 @@
 ---
 title: Manuel du Legacy Kit
 nav: Manuel Legacy Kit
-description: Le montage complet du Legacy Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et la passerelle du lift.
+description: Le montage complet du Legacy Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet, la passerelle du lift et le manuel en PDF.
 forum: legacy
 updated: 2027-01-02
 prev: legacy/track
@@ -16,6 +16,10 @@ Le montage du [Legacy Kit](part:kit-legacy-kit) (référence 140325, dès 8 ans)
 La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
 [Télécharger le manuel d'origine (PDF, 27 Mo)](/manuals/MicroCoaster-Legacy-Kit-Manual.pdf)
+
+::assembly assemble-legacy | Tout le montage, dans l'ordre du manuel : le lift, chaque élément avec ses supports, la spine, les traverses, les rails, la chaîne, puis le train
+
+::assembly on-ride | Un tour à bord du Legacy Kit : le lift, l'Immelmann, le corkscrew, l'hélice, la zone de freinage et la courbe finale
 
 :::note Avant de commencer
 Comptez vos pièces avec l'[index](/legacy/manual#16-index-des-pieces) et lisez [Avant de monter](/start/before-you-build).
@@ -225,7 +229,7 @@ Elle commence dans le trou du Lift-Segment-E, en haut du lift.
 
 ### 8.2 Corkscrew et hélice
 
-Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les clips, voyez [Spine](/legacy/track#la-spine).
+Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les clips, voyez [La spine](/legacy/track#la-spine).
 
 ::kitstep legacy 8 26
 
@@ -267,7 +271,7 @@ Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'un après l'autre, en
 
 ### 10.2 Traverses du corkscrew et de l'hélice
 
-L'inclinaison de la voie se joue ici : voyez [Rails](/legacy/track#les-rails).
+L'inclinaison de la voie se joue ici : voyez [Incliner un virage](/legacy/track#incliner-un-virage).
 
 ::kitstep legacy 10 32
 
@@ -354,7 +358,7 @@ Trois logements restent sans colle : le premier, en bas, de la section du pied e
 
 ::gallery legacy-lift-catwalk 1 | La passerelle montée au sommet du lift
 
-## 15. Monter les roues du train
+## 15. Monter le train
 
 Le train est le même pour tous les kits de la Legacy Series : [monter le train](/legacy/train#montage), puis faire le [premier tour](/legacy/first-run).
 
@@ -368,4 +372,4 @@ Chaque pièce du montage, avec sa quantité et les chapitres qui s'en servent. L
 
 ::kitindex legacy
 
-Le bloc du lift, le tablier et le garde-corps de la passerelle de freinage, et les boulons et écrous des joints sont dans la boîte mais ne figurent pas dans l'index. L'accu 18650 et la colle cyanoacrylate (super glue) ne sont pas dans la boîte.
+Le bloc du lift, le tablier et le garde-corps de la passerelle de freinage, et les boulons et écrous des joints sont dans la boîte sans être comptés dans cet index. L'accu 18650 et la colle cyanoacrylate (super glue) ne sont pas dans la boîte.

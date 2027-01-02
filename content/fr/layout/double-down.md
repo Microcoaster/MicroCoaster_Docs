@@ -2,7 +2,7 @@
 title: Double down
 description: Double down : une descente coupée en deux par un replat. Les pièces de la Legacy Series, les supports et le montage étape par étape.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Une descente coupée en deux par un court replat. Le train se soulève une deuxième fois au bord du replat.
@@ -37,6 +37,6 @@ Les gestes sont détaillés dans Les bases du système : [lier deux plateformes]
 
 ## Raccorder et essayer
 
-La voie entre à 34 cm de la table et ressort à 9 cm. Elle part de 34 cm de haut. Placez-la à la sortie du lift, à la place de sa descente, ou après une figure qui ressort en hauteur.
+La voie entre à 34 cm de la table et ressort à 9 cm. Placez-la à la sortie du lift, à la place de sa descente, ou après une figure qui ressort en hauteur.
 
 Le raccord aux deux bouts est le même pour toutes les figures : voir [Raccorder une figure](/layout/joining). Lâchez ensuite le train du haut du lift. S'il cale ou ressort trop lentement, voir [La vitesse](/layout/design#la-vitesse).

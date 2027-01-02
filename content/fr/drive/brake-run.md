@@ -3,7 +3,7 @@ title: Zone de freinage V1
 description: Comment fonctionne le frein à friction, comment le régler avec ses deux vis, et avec quels kits il est compatible.
 forum: propulsion
 photo: brakerun
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 ## Fonctionnement
@@ -37,7 +37,7 @@ La spine ne traverse pas la zone de freinage. Elle est coupée à son entrée : 
 
 ## Compatibilité et variantes
 
-La Brake-Run Expansion est compatible avec le Starter Kit et le Legacy Kit. Elle est vendue avec ou sans sa passerelle. Voir [Extensions](/legacy/expansions).
+La Brake-Run Expansion est compatible avec le Starter Kit et le Legacy Kit. Elle est vendue avec ou sans sa passerelle. Voir [Brake-Run Expansion](/legacy/expansions#brake-run-expansion).
 
 Une version électronique est prévue : voir la [zone de freinage V2](/drive/coming-soon#brake-v2).
 

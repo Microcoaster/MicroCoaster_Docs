@@ -4,7 +4,7 @@ nav: Laying the track
 description: Untwist and cut the spine, fit the crossties, bank a turn and press in the rails. The moves shared by every layout of the Legacy Series.
 forum: legacy
 photo: legacy-curve
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 The manuals say which part goes where. This page shows how to make a good track: it decides whether the train finishes its lap.
@@ -43,7 +43,7 @@ Leave the supports before and after the curve level. Lean those at the entry and
 
 **Pressing them in.** It takes a lot of thumb force on the crossties, but not on [the spine clips](/help/troubleshooting#a-spine-clip), which break. A hair dryer helps, without overheating. Fit one rail completely before the other.
 
-::assembly rail-press | The rail turns until its slit faces the ties, then it is pressed on, tie after tie
+::assembly rail-press | The rail turns until its slit faces the crossties, then it is pressed on, crosstie after crosstie
 
 **Twist rather than force.** Turn the rail so that it follows the direction of the track by itself. A rail forced sideways slides off the crossties.
 

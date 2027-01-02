@@ -16,7 +16,7 @@ Cette page est écrite pour la Legacy Series. Trouvez votre symptôme, essayez l
 | Ne passe pas un looping | La forme du looping fait perdre la vitesse | Reprenez sa forme : une goutte, avec [une entrée et une sortie progressives](/layout/physics#loopings). Ajouter un wagon n'aide pas |
 | S'arrête dans un corkscrew | Une pièce mal clipsée accroche le rail, ou la vrille est trop serrée | Poussez le train à la main pour trouver l'endroit. Reclipsez, régularisez les traverses, refaites la vrille |
 | Ne revient pas sur le lift | Vitesse perdue dans une section inclinée plus tôt dans le circuit | Corrigez l'inclinaison des sections basses, rehaussez la colline qui précède. Desserrez le frein |
-| S'arrête dans la zone de freinage, avant le lift | Frein trop serré | Desserrez ses deux vis petit à petit : voir [Zone de freinage](/drive/brake-run#utilisation) |
+| S'arrête dans la zone de freinage, avant le lift | Frein trop serré | Desserrez ses deux vis petit à petit : voir [Régler le frein](/drive/brake-run#utilisation) |
 | Roulait bien, reste maintenant coincé dans un creux | Changement de température dans la pièce | Remodelez la voie |
 
 ### Une bosse trop haute
@@ -27,7 +27,7 @@ Le train arrive au pied de la bosse sans assez d'élan : il ralentit, s'arrête 
 
 ### Un rail mal clipsé
 
-Le train s'arrête d'un coup, toujours au même endroit. Regardez la voie de dessus : là où le rail n'est pas enfoncé à fond dans les clips des traverses, il fait une petite bosse vers l'extérieur. Reculez le train, puis pressez le rail avec le pouce, traverse après traverse, jusqu'au fond des clips. Le geste complet est dans [Rails](/legacy/track#les-rails).
+Le train s'arrête d'un coup, toujours au même endroit. Regardez la voie de dessus : là où le rail n'est pas enfoncé à fond dans les clips des traverses, il fait une petite bosse vers l'extérieur. Reculez le train, puis pressez le rail avec le pouce, traverse après traverse, jusqu'au fond des clips. Le geste complet est dans [Les rails](/legacy/track#les-rails).
 
 ::assembly fault-rail | Le rail fait une petite bosse et le train s'y coince. On le recule, on presse le rail jusqu'au fond des clips, et le train passe
 
@@ -41,7 +41,7 @@ Si la voie plie sous le train, le remède est d'ajouter un support : voir [Les s
 | La chaîne n'avance pas, ou patine | Chaîne trop longue ou trop courte, ou mal alignée | Ajustez [le nombre de maillons](/legacy/chain#combien-de-maillons) à la longueur du lift. Un tout petit tournevis plat ouvre les maillons |
 | La chaîne n'accroche pas le train | Chaîne posée à l'envers, rail pas bien en place sur le lift, problème de taquet ou de roue sous le train | Vérifiez [le sens de la chaîne](/legacy/chain#le-sens-de-la-chaine), le taquet et les roues. Pincez le rail sur le lift. Placez ce tronçon de voie plus loin |
 | Le train cale au pied du lift | Pas assez de vitesse pour sauter sur le segment droit. Connu sur tous les kits | Aidez-le avec un doigt |
-| Les wagons se détachent sur le lift | Mauvaises vis dans les segments du lift | Utilisez des M2x4 |
+| Les wagons se détachent sur le lift | Mauvaises vis dans les segments du lift | Utilisez des M2x4 : voir [Les vis](/start/before-you-build#les-vis) |
 | Le lift reste lent quel que soit le réglage du bouton | Le bouton de vitesse change très peu la vitesse de la chaîne | Rien à corriger : c'est normal |
 | Le lift ne tourne pas | Accu vide ou placé à l'envers, ou chaîne bloquée par une vis | Vérifiez le sens de l'accu, le − du côté où la voie monte, puis chargez-le à part, dans un chargeur. Voir [L'accu du lift](/drive/lift-hill#l-accu). Si l'accu est bon, le moteur est peut-être seulement bloqué : voir [Une vis trop enfoncée](#une-vis-trop-enfoncee) |
 

@@ -89,7 +89,7 @@ The parts of the lift, each with its sheet in the catalogue:
 
 - the three segments of the Legacy Series: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](part:legacy-lift-segment-b) and [Lift-Segment-C](part:legacy-lift-segment-c), each sold with its chain links;
 - the end piece that closes the top of the lift, inside which the chain turns back: [Lift-Segment-E](part:legacy-lift-top);
-- the optional catwalk: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
+- the catwalk, an expansion sold separately: [Catwalk for Lift-Hill](part:legacy-lift-catwalk).
 
 Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/chain).
 
@@ -152,3 +152,5 @@ The train loses too much speed before the end of the lap. Shape the track carefu
 ### Coaches come apart on the lift
 
 Check that the lift segments are screwed with M2x4 fasteners and not M2x5.
+
+For anything else, ask in the [Lift Hill & Launch Track forum](forum:f/propulsion).

@@ -2,7 +2,7 @@
 title: Looping
 description: Looping : un tour vertical complet, en forme de goutte. Les pièces de la Legacy Series, les supports et le montage étape par étape.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Un tour vertical complet, en forme de goutte. Le train passe la tête en bas au sommet, puis ressort à côté de son entrée. Cette taille demande plus de descente qu'un lift de kit n'en donne. Quatre circuits en montrent un plus petit : [Un circuit complet](/layout/classic), [Quatre inversions](/layout/four-inversions), [Le chas de l'aiguille](/layout/needle) et [Huit inversions](/layout/eight-inversions).
@@ -55,10 +55,10 @@ Les deux moitiés sont identiques. Montez la première, puis la seconde tournée
 7. **Les jambes de force.** Même départ sur le Feet-C, avec un Support-D, un Joint-C et un Support-B. Un Joint-A au sommet se boulonne au Joint-B placé aux deux tiers de la jambe du croisement.
 8. **Les grandes jambes.** Même départ sur le Feet-B, avec un Support-D, un Joint-C, un Support-E, un Joint-C et un Support-B. Enfilez un Joint-B sur le Support-B et fermez le tube par un Joint-A.
 9. **Les barres.** Mettez un Joint-A à chaque bout d'un Support-D. Boulonnez-le au Joint-B de la grande jambe et au Joint-B du haut de la jambe du croisement.
-10. **Les embases.** Enfoncez un Track-C dans chaque Support-C. Enfoncez un Joint-A dans chacun des six Track-B, puis boulonnez-les aux Joint-A des poteaux d'extrémité, des jambes du croisement et des grandes jambes.
-11. **La spine.** Posez-la d'une embase à l'autre, dans cet ordre : poteau d'extrémité, support bas, croisement, flanc, sommet, flanc, croisement, support bas, poteau d'extrémité. Fixez-la sur chaque embase avec un clip de spine.
-12. **Les traverses.** Clipsez les 120 Track-A sur la spine, entre les clips.
-13. **Les rails.** Pressez les deux rails dans le bout des traverses, d'un bout à l'autre.
+10. **Les têtes.** Enfoncez un Track-C dans chaque Support-C. Enfoncez un Joint-A dans chacun des six Track-B, puis boulonnez-les aux Joint-A des poteaux d'extrémité, des jambes du croisement et des grandes jambes.
+11. **La spine.** Coupez-la à 115 cm. Posez-la d'une tête à l'autre, dans cet ordre : poteau d'extrémité, support bas, croisement, flanc, sommet, flanc, croisement, support bas, poteau d'extrémité. Fixez-la sur chaque tête avec un clip de spine.
+12. **Les traverses.** Clipsez les 120 Track-A sur la spine, entre les clips, à écart régulier : un peu moins de 9 mm de l'une à l'autre.
+13. **Les rails.** Coupez-en deux à 115 cm. Pressez-les dans le bout des traverses, d'un bout à l'autre.
 14. **Le réglage.** Inclinez les têtes pour que la voie ne force nulle part, puis serrez les 24 boulons à la clé Allen. Poussez le train à la main sur toute la figure.
 
 ## Raccorder et essayer

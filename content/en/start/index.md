@@ -3,7 +3,7 @@ title: General index
 nav: General index
 description: Every subject and every part of the documentation in alphabetical order, each with the link to the page and the section that covers it.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 This index lists subjects and parts in alphabetical order. Each line leads to the section that covers the subject. For a short definition, go through the [Glossary](/start/glossary). For the reading order, start from [The manuals and the guide](/start/manuals).
@@ -126,7 +126,7 @@ The name of the page is written next to each subject.
 - [Overbanked turn](/layout/overbanked-turn)
 - [Part names across the ranges](/start/glossary#one-part-three-names) Glossary
 - [Parts index, Legacy Kit](/legacy/manual#16-parts-index) Legacy Kit manual
-- [Parts index, Starter Kit](/legacy/starter-manual#9-components-index) Starter Kit manual
+- [Parts index, Starter Kit](/legacy/starter-manual#9-parts-index) Starter Kit manual
 - [Parts index, Starter Kit Lite](/legacy/lite-manual#9-parts-index) Starter Kit Lite manual
 - [Parts, illustrated index](/parts?edition=legacy&group=part) Parts catalogue
 - [Pin](/legacy/train#step-1-the-four-wheel-assemblies) The Legacy train
@@ -227,7 +227,7 @@ Each name opens the sheet of the part. The second link leads to the section that
 - [Track-A](part:legacy-track-a): [The track](/legacy/basics#the-track), in System fundamentals
 - [Track-B](part:legacy-track-b): [Track-B and Track-C](/legacy/basics#track-b-and-track-c), in System fundamentals
 - [Track-Bridge](part:legacy-track-bridge): [10. Track assembly](/legacy/manual#10-track-assembly), in Legacy Kit manual
-- [Track-Bridges Bundle](part:legacy-track-bridges): [Track-Bridges Bundle](/legacy/expansions#track-bridges-bundle), in Legacy Series expansions
+- [Track-Bridges Bundle](part:legacy-track-bridges): [Track bridges](/legacy/expansions#track-bridges), in Legacy Series expansions
 - [Track-Bundles](part:legacy-track-bundles): [Track bundles](/legacy/expansions#track-bundles), in Legacy Series expansions
 - [Track-C](part:legacy-track-c): [Track-B and Track-C](/legacy/basics#track-b-and-track-c), in System fundamentals
 

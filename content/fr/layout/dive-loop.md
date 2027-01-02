@@ -2,7 +2,7 @@
 title: Dive loop
 description: Dive loop : une demi-vrille au sommet, puis un demi-looping vers le bas. Les pièces de la Legacy Series, les supports et le montage étape par étape.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 L'Immelmann pris à l'envers : le train monte, se retourne d'une demi-vrille au sommet, puis plonge dans un demi-looping.
@@ -37,6 +37,6 @@ Les gestes sont détaillés dans Les bases du système : [lier deux plateformes]
 
 ## Raccorder et essayer
 
-La voie entre à 11 cm de la table, monte à 25 cm et ressort à 9 cm. En bas de la descente, la voie d'un kit passe à environ 5 cm : faites-la remonter de 6 cm en pente douce avant la figure. Elle repart d'où elle vient : la suite du circuit longe la voie d'arrivée.
+La voie entre à 11 cm de la table, monte à 25 cm et ressort à 9 cm. En bas de la descente, la voie d'un kit passe à environ 5 cm : faites-la remonter de 6 cm en pente douce avant la figure, sur une vingtaine de centimètres. Elle repart d'où elle vient : la suite du circuit longe la voie d'arrivée.
 
 Le raccord aux deux bouts est le même pour toutes les figures : voir [Raccorder une figure](/layout/joining). Lâchez ensuite le train du haut du lift. S'il cale ou ressort trop lentement, voir [La vitesse](/layout/design#la-vitesse).
