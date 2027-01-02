@@ -1,11 +1,11 @@
 ---
 title: Dive loop
-description: Dive loop: a half roll at the top, then half a looping down. The Legacy Series parts, the supports and the assembly step by step.
+description: Dive loop: a half roll at the top, then half a loop down. The Legacy Series parts, the supports and the assembly step by step.
 forum: circuits
 updated: 2027-01-02
 ---
 
-The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a looping.
+The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a loop.
 
 ::assembly fig-dive-loop | The half roll at the top, then the dive
 
@@ -31,7 +31,7 @@ Distances are measured along the track, from its entry. The height goes from the
 
 ::assembly build-dive-loop | The whole build, from the first platform to the first run of the train
 
-The gestures are detailed in the basics of the system: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
+The moves are detailed in System fundamentals: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
 
 ::figure fig-dive-loop steps
 

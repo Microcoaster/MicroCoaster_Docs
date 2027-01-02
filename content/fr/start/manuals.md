@@ -28,7 +28,7 @@ Le Legacy Plus Kit est le Legacy Kit avec deux extensions dans la boîte : voir 
 
 - Un **chapitre** est une division numérotée du manuel. Une **étape** est un moment du montage à l'intérieur d'un chapitre.
 - La grille de pièces donne les pièces à prendre pour l'étape, avec leur quantité.
-- La vue qui suit montre ces pièces en place. Les noires sont celles que vous ajoutez, les grises sont déjà montées.
+- La vue qui suit montre ces pièces en place. Les noires sont celles que vous ajoutez, les grises sont déjà montées. À partir des rails, c'est l'inverse : le circuit est en noir, et ce que vous ajoutez est en blanc ou en gris clair.
 - Le bouton « Voir en 3D » vous laisse tourner autour de la vue. Un clic sur l'image l'agrandit.
 
 Les noms de pièces employés sur ce site sont ceux des fiches du catalogue : voir [Catalogue des pièces](/parts?edition=legacy&group=part).

@@ -43,7 +43,7 @@ The rest of the layout is the one in the [Legacy Kit manual](/legacy/manual). Th
 - **Your Legacy Kit is already built.** Remove the rails, the crossties, the spine and the chain, then the top of the lift and its tall trestle. Move the Immelmann away in one piece, with its base.
 - **You are starting from the box.** Follow the manual and add the parts below when you reach the base, the lift and the supports.
 
-In each view, the black parts belong to that step. The grid counts them all, including the ones you take back from the Legacy Kit.
+In each view, the black parts belong to that step. In steps 6 and 7 it is the light parts instead. The grid counts them all, including the ones you take back from the Legacy Kit.
 
 ## 1. Extend the base
 
@@ -79,7 +79,7 @@ They stand on the added platforms. The way out and the way back cross above the 
 
 ## 5. The spine
 
-One continuous [spine](part:legacy-rails-spine) runs from the top of the lift to the brake segment. The [Up-curved Track-Bridge](part:legacy-track-bridges) clips into the outbound dip, where the track climbs again.
+One continuous [spine](part:legacy-rails-spine) runs from the top of the lift to the brake segment. A second piece starts again at the exit of the segment and ends in the lift unit. The [Up-curved Track-Bridge](part:legacy-track-bridges) clips into the outbound dip, where the track climbs again.
 
 ::kitstep legacy-plus 6
 

@@ -9,7 +9,7 @@ updated: 2027-01-02
 
 The manuals say which part goes where. This page shows how to make a good track: it decides whether the train finishes its lap.
 
-The order never changes: the spine, the heads, the crossties, then the rails.
+The order never changes: the heads, the spine, the crossties, then the rails.
 
 ## The spine
 

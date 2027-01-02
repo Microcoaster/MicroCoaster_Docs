@@ -51,7 +51,7 @@ All the steps, up to a running train, are in [From the box to the first lap](/la
 
 - **Keep from the manuals.** [Chapter 2 of the Legacy Kit](/legacy/manual#2-lift-assembly), raised with steps [1](/legacy/plus-layout#1-extend-the-base), [2](/legacy/plus-layout#2-two-trestles-under-the-lift) and [3](/legacy/plus-layout#3-the-third-lift-segment-and-the-crest) of the Legacy Plus. From [step 4](/legacy/plus-layout#4-the-four-supports-of-the-hills), keep only support 4.
 - **The lift line.** From the lift unit, its platforms are: B, B, C, C, C, B, C. The four Platform-A of step 1 are used in the rest of the base.
-- **Skip.** The Platform-E of step 2.3, and at the foot of the crest trestle, the Support-A planted in the platform with its Track-B. Also skip chapters 3 to 7 of the Legacy Kit: the track leaves that of the Legacy Plus at the bottom of the drop. The Track-Bridge Up-curved is not used here.
+- **Skip.** The Platform-E of step 2.3, and at the foot of the crest trestle, the Support-A planted in the platform with its Track-B. Also skip chapters 3 to 7 of the Legacy Kit: the track leaves that of the Legacy Plus at the bottom of the drop. The Up-curved Track-Bridge is not used here.
 
 ::scene needle 2 sans | The lift and its supports, as the manual builds them, before you start the base
 
@@ -70,7 +70,7 @@ Another run of platforms works too, as long as there is a hole or a foot under e
 Lay the spine on the heads in the order of the numbers, from support 1 to the lift unit. Then come the crossties, and the rails.
 
 - **The cut.** Allow 4.55 m of spine and two rails of 5.15 m, margin included. That is about 10 cm more than the Legacy Plus layout: see [The track](/layout/circuits#the-track).
-- **The brake.** Place the segment on the straight before the final turn, between supports 21 and 23, in place of number 22. It is built as in [chapter 6 of the manual](/legacy/manual#6-brake-run-construction), but here the track is 5 cm above the table: it needs shorter legs. The spine is cut [at its entry](/legacy/manual#9-track-spine-adjustment).
+- **The brake.** Place the segment on the straight before the final turn, between supports 21 and 23, in place of number 22. It is built as in [chapter 6 of the manual](/legacy/manual#6-brake-run-construction), but here the track is 5 cm above the table: it needs shorter legs. The layout also runs without the segment: in that case, keep support 22. The spine is cut [at its entry](/legacy/manual#9-track-spine-adjustment).
 
 ## Before you start
 

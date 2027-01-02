@@ -83,7 +83,7 @@ The Starter Kit, the Legacy Kit and the Legacy Plus Kit came with a three-coach 
 
 ## Other layouts with your kit
 
-Each kit has its own layout. Nine more can be built around the same lift. One of them, [Under the lift](/layout/under-lift), needs nothing but the parts of the Legacy Kit. For the others, see [More layouts to try](/layout/circuits#more-layouts-to-try).
+Each kit has its own layout. Eight more can be built with the lift of one of these kits. One of them, [Under the lift](/layout/under-lift), needs nothing but the parts of the Legacy Kit. For the others, see [More layouts to try](/layout/circuits#more-layouts-to-try).
 
 ## What is not in the box
 

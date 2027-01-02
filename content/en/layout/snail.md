@@ -49,7 +49,7 @@ All the steps, up to a running train, are in [From the box to the first lap](/la
 ### 1. What comes from the manual
 
 - **Keep from the manual.** Steps 2.1 to 2.3 of [chapter 2](/legacy/starter-manual#2-lift-assembly): the lift unit, the first trestle and the lift.
-- **Skip.** From step 2.4 to the end of chapter 3. The track leaves that of the manual right after the lift. Supports 1 and 2, two A-frames, replace the second trestle.
+- **Skip.** From step 2.4 to the end of chapter 3. The track leaves that of the manual right after the lift. Supports 1 and 2, two A-frames, replace the first track support.
 
 ::scene snail 2 sans | The lift and its supports, as the manual builds them, before you start the base
 

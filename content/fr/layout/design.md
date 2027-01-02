@@ -16,7 +16,7 @@ Un Legacy Kit compte 4000 mm de voie, dont 500 mm vont dans le lift et 160 mm da
 
 - La place que prennent les circuits des kits est dans [La place](/start/before-you-build#la-place), celle des autres dans [Les circuits à construire](/layout/circuits).
 - Pour un circuit compact avec des éléments imbriqués, une surface de 1 × 0,5 m à 1,5 × 0,5 m suffit avec un peu d'expérience.
-- En hauteur, à l'échelle 1:78, un vrai coaster de 300 ft de haut mesurerait 117 cm.
+- En hauteur, à l'échelle 1:78, un vrai coaster de 91 m de haut mesurerait 117 cm.
 
 ## Le lift d'abord
 

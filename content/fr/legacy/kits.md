@@ -83,7 +83,7 @@ Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de tr
 
 ## D'autres circuits avec votre kit
 
-Chaque kit a son propre circuit. Neuf autres se montent autour du même lift. L'un d'eux, [Sous le lift](/layout/under-lift), ne demande que les pièces du Legacy Kit. Pour les autres, voir [D'autres circuits à essayer](/layout/circuits#d-autres-circuits-a-essayer).
+Chaque kit a son propre circuit. Huit autres se montent avec le lift de l'un de ces kits. L'un d'eux, [Sous le lift](/layout/under-lift), ne demande que les pièces du Legacy Kit. Pour les autres, voir [D'autres circuits à essayer](/layout/circuits#d-autres-circuits-a-essayer).
 
 ## Ce qui n'est pas dans la boîte
 

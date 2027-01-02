@@ -5,7 +5,7 @@ forum: circuits
 updated: 2027-01-01
 ---
 
-The train climbs into half a looping, dives sideways in a roll, then takes the same path mirrored. It heads back where it came from. Seen from the front, the track draws the head of a cobra.
+The train climbs into half a loop, dives sideways in a roll, then takes the same path mirrored. It heads back where it came from. Seen from the front, the track draws the head of a cobra.
 
 ::assembly fig-cobra-roll | Two inversions, then the train heads back the other way
 
@@ -31,7 +31,7 @@ Distances are measured along the track, from its entry. The height goes from the
 
 ::assembly build-cobra-roll | The whole build, from the first platform to the first run of the train
 
-The gestures are detailed in the basics of the system: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
+The moves are detailed in System fundamentals: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
 
 ::figure fig-cobra-roll steps
 

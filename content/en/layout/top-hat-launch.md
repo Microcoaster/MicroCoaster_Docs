@@ -31,7 +31,7 @@ Distances are measured along the track, from its entry. The height goes from the
 
 ::assembly build-top-hat-launch | The whole build, from the first platform to the first run of the train
 
-The gestures are detailed in the basics of the system: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
+The moves are detailed in System fundamentals: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
 
 ::figure fig-top-hat-launch steps
 

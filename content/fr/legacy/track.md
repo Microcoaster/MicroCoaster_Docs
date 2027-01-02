@@ -9,7 +9,7 @@ updated: 2027-01-01
 
 Les manuels disent quelle pièce va où. Cette page montre comment faire une belle voie : c'est elle qui décide si le train finit son tour.
 
-L'ordre ne change jamais : la spine, les têtes, les traverses, puis les rails.
+L'ordre ne change jamais : les têtes, la spine, les traverses, puis les rails.
 
 ## La spine
 

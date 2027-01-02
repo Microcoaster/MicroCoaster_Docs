@@ -70,7 +70,7 @@ Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pi
 Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au bloc du lift. Viennent ensuite les traverses, puis les rails.
 
 - **La coupe.** Comptez 4,55 m de spine et deux rails de 5,15 m, marge comprise. C'est environ 10 cm de plus que le circuit Legacy Plus : voir [La voie](/layout/circuits#la-voie).
-- **Le frein.** Placez le segment sur la ligne droite avant le virage final, entre les supports 21 et 23, à la place du 22. Il se monte comme au [chapitre 6 du manuel](/legacy/manual#6-construire-la-zone-de-freinage), mais la voie est ici à 5 cm de la table : il lui faut des jambes plus courtes. La spine se coupe [à son entrée](/legacy/manual#9-ajuster-la-spine).
+- **Le frein.** Placez le segment sur la ligne droite avant le virage final, entre les supports 21 et 23, à la place du 22. Il se monte comme au [chapitre 6 du manuel](/legacy/manual#6-construire-la-zone-de-freinage), mais la voie est ici à 5 cm de la table : il lui faut des jambes plus courtes. Le circuit roule aussi sans le segment : gardez alors le support 22. La spine se coupe [à son entrée](/legacy/manual#9-ajuster-la-spine).
 
 ## Avant de vous lancer
 

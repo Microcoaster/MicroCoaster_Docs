@@ -28,7 +28,7 @@ The Legacy Plus Kit is the Legacy Kit with two expansions in the box: see [Legac
 
 - A **chapter** is a numbered division of the manual. A **step** is one moment of the build inside a chapter.
 - The parts grid gives the parts to take for the step, with their quantity.
-- The view that follows shows these parts in place. The black ones are those you add, the grey ones are already built.
+- The view that follows shows these parts in place. The black ones are those you add, the grey ones are already built. From the rails onwards it is the other way round: the layout is black, and what you add is white or light grey.
 - The "View in 3D" button lets you turn around the view. Click the image to enlarge it.
 
 The part names used on this site are those of the catalogue sheets: see [Parts catalogue](/parts?edition=legacy&group=part).

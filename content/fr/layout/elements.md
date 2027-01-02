@@ -16,7 +16,7 @@ Toutes sont dessinées avec la voie et le train de la Legacy Series. Le train ro
 ::circuit fig-bunny | layout/bunny-hops | Bunny hops | 7 cm de haut, 12 cm de descente avant | Une suite de petites bosses, chacune un peu plus basse que la précédente.
 ::circuit fig-double-down | layout/double-down | Double down | 25 cm de haut, elle est la descente | Une descente coupée en deux par un court replat.
 ::circuit fig-top-hat | layout/top-hat | Top hat | 17 cm de haut, 24 cm de descente avant | Une montée très raide, un sommet serré, puis la même pente de l'autre côté.
-::circuit fig-top-hat-tall | layout/top-hat-tall | Grand top hat | 28 cm de haut, 37 cm de descente avant | Le même top hat, 10 cm plus haut, avec la Height Expansion.
+::circuit fig-top-hat-tall | layout/top-hat-tall | Grand top hat | 28 cm de haut, 37 cm de descente avant | Le même top hat, 11 cm plus haut, avec la Height Expansion.
 ::circuit fig-top-hat-launch | layout/top-hat-launch | Top hat à 101 degrés | 65 cm de haut, avec un launch | Une tour de 51 m, à l'échelle de la Legacy Series.
 
 ## Virages

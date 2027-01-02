@@ -16,7 +16,7 @@ All of them are drawn with the track and the train of the Legacy Series. The tra
 ::circuit fig-bunny | layout/bunny-hops | Bunny hops | 7 cm tall, 12 cm of drop before it | A row of small hills, each a little lower than the one before.
 ::circuit fig-double-down | layout/double-down | Double down | 25 cm tall, it is the drop | A drop cut in two by a short flat part.
 ::circuit fig-top-hat | layout/top-hat | Top hat | 17 cm tall, 24 cm of drop before it | A very steep climb, a tight top, then the same slope on the other side.
-::circuit fig-top-hat-tall | layout/top-hat-tall | Tall top hat | 28 cm tall, 37 cm of drop before it | The same top hat, 10 cm taller, with the Height Expansion.
+::circuit fig-top-hat-tall | layout/top-hat-tall | Tall top hat | 28 cm tall, 37 cm of drop before it | The same top hat, 11 cm taller, with the Height Expansion.
 ::circuit fig-top-hat-launch | layout/top-hat-launch | 101-degree top hat | 65 cm tall, with a launch | A 51 m tower, at the scale of the Legacy Series.
 
 ## Turns
@@ -40,13 +40,13 @@ All of them are drawn with the track and the train of the Legacy Series. The tra
 
 They need about 25 cm of drop: place them right after the lift drop.
 
-::circuit fig-cobra-roll | layout/cobra-roll | Cobra roll | 16 cm tall, 25 cm of drop before it | The train climbs into half a looping, dives sideways in a roll, then takes the same path mirrored.
+::circuit fig-cobra-roll | layout/cobra-roll | Cobra roll | 16 cm tall, 25 cm of drop before it | The train climbs into half a loop, dives sideways in a roll, then takes the same path mirrored.
 ::circuit fig-sea-serpent | layout/sea-serpent | Sea serpent | 16 cm tall, 25 cm of drop before it | The same entry as the cobra roll, but the second half turns to the other side.
 
 ## Half-turns
 
 ::circuit fig-immelmann | layout/immelmann | Immelmann | 16 cm tall, 25 cm of drop before it | Half a looping, then a half roll at the top to come back upright.
-::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm tall, 20 cm of drop before it | The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a looping.
+::circuit fig-dive-loop | layout/dive-loop | Dive loop | 16 cm tall, 20 cm of drop before it | The Immelmann taken backwards: the train climbs, turns over with a half roll at the top, then dives into half a loop.
 ::circuit fig-spike | layout/spike | Spike | 39 cm tall, with a launch | A vertical dead-end track.
 
 ## Building an element
@@ -54,7 +54,7 @@ They need about 25 cm of drop: place them right after the lift drop.
 The order is the same for all of them. The details, with the measurements, are on the page of each one.
 
 1. **The base.** Link the platforms in the order given: see [The platform connection](/legacy/basics#the-platform-connection). In a curve, turn each platform the same way, following the track.
-2. **The feet and the Fundaments.** Clip on the Feet where a support does not land in a platform. Then press a Fundament onto each foot and into each platform that carries a support.
+2. **The feet and the Fundament.** Clip on the Feet where a support does not land in a platform. Then press a Fundament onto each foot and into each platform that carries a support.
 3. **The supports.** Assemble each one flat on the table, with its [Joint-A](/legacy/basics#joint-a-to-joint-a) and [Joint-C](/legacy/basics#joint-c), then plant it. Leave the bolts slightly loose.
 4. **The heads.** Put a Track-C where the table says so and on a straight post, a Track-B everywhere else.
 5. **The track.** Fix the spine from head to head, starting at the entry: it bends as you go. Clip on the crossties, then press in the rails, one after the other.

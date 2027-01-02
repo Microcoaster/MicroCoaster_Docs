@@ -11,7 +11,7 @@ toc: 2
 
 ::scene starter 1 roule | Le circuit terminé
 
-Le montage du [Starter Kit](part:kit-starter-kit) (référence 130325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
+Le montage du [Starter Kit](part:kit-starter-kit) (référence 130325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. À partir des rails, c'est l'inverse : le circuit est en noir, et ce que vous ajoutez est en blanc ou en gris clair. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
 
 La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
@@ -45,6 +45,8 @@ Posez le bloc du lift devant vous et accrochez une Platform-B dans son anneau : 
 
 Accrochez la Platform-C, glissez un Feet-B dans chacun de ses côtés et posez leurs Fundament. Chaque jambe est faite d'un Support-D, d'un Joint-C et d'un Support-C. Le chevalet portera le lift.
 
+Chaque jambe penchée commence dans son Fundament par un coude de deux Joint-A boulonnés. Un second coude, en haut, la raccorde à la barre ou à la tête. Tous les supports penchés du kit se montent ainsi.
+
 ::kitstep starter 2 3
 
 ::scene starter 3 sans | Le premier chevalet sur la Platform-C, ses jambes marquées D et C
@@ -65,13 +67,13 @@ Chaque jonction se visse avec quatre vis M2x4, deux de chaque côté. Serrez san
 
 ::scene starter 6 sans | Deux vis M2x4 devant leurs trous, entre le Lift-Segment-A et le bloc du lift
 
-### 2.4 Second chevalet
+### 2.4 Premier support de la voie
 
-Ajoutez une Platform-B et une Platform-A, deux Feet-B et leurs Fundament. La jambe est faite d'un Support-D, d'un Joint-C et d'un Support-C. Un Joint-B serré dessus retient la jambe de force : un Support-B, un Joint-C et un Support-D.
+Ajoutez une Platform-B et une Platform-A, deux Feet-B et leurs Fundament. La jambe est faite d'un Support-D, d'un Joint-C et d'un Support-C. Un Joint-B serré dessus retient la jambe de force : un Support-B, un Joint-C et un Support-D. Ce support portera la voie à la sortie du lift.
 
 ::kitstep starter 2 7
 
-::scene starter 7 sans | Le second chevalet, sa jambe marquée D et C, sa jambe de force marquée B et D
+::scene starter 7 sans | Le premier support de la voie, sa jambe marquée D et C, sa jambe de force marquée B et D
 
 ### 2.5 La courbe
 
@@ -111,7 +113,7 @@ Le [corkscrew](/layout/corkscrew) retourne le train pendant qu'il continue d'ava
 
 ### 3.1 Pieds de la branche
 
-Glissez le Feet-C, le plus long du kit, et un Feet-A dans la base, chacun avec son Fundament. Plantez un Support-A dans la plateforme.
+Glissez le Feet-C, le plus long du kit, et un Feet-A dans la base, chacun avec son Fundament. La vue montre déjà le Support-A debout : il se plante à l'étape suivante, dans son Fundament.
 
 ::kitstep starter 3 12
 
@@ -119,7 +121,7 @@ Glissez le Feet-C, le plus long du kit, et un Feet-A dans la base, chacun avec s
 
 ### 3.2 Supports de la branche
 
-Posez un Fundament autour du Support-A. Le Support-C part de là et rejoint le Support-D par un Joint-B. Le Support-B se dresse seul sur le Feet-A.
+Posez un Fundament sur le trou de la plateforme et plantez-y le Support-A. Le Support-C part de là et rejoint le Support-D par un Joint-B. Le Support-B se dresse seul sur le Feet-A.
 
 ::kitstep starter 3 13
 
@@ -135,7 +137,7 @@ Passez de l'autre côté du bloc. La [Platform-E](part:legacy-platform-e) s'embo
 
 ### 3.4 Pieds de la seconde branche
 
-Un Feet-C, un Feet-A et un Support-A, comme sur la première branche.
+Un Feet-C, un Feet-A et un Support-A, comme sur la première branche. Les Fundament viennent à l'étape suivante.
 
 ::kitstep starter 3 15
 
@@ -143,7 +145,7 @@ Un Feet-C, un Feet-A et un Support-A, comme sur la première branche.
 
 ### 3.5 Supports de la seconde branche
 
-Trois Fundament, puis le Support-C et le Support-D réunis par un Joint-B. Le Support-B se plante sur un coude de deux Joint-A.
+Posez trois Fundament : un sur chaque pied et un sur le trou de la plateforme, avec le Support-A dedans. Réunissez ensuite le Support-C et le Support-D par un Joint-B. Le Support-B se plante sur un coude de deux Joint-A.
 
 ::kitstep starter 3 16
 
@@ -211,7 +213,7 @@ Continuez jusqu'au bloc du lift, avec les cinq derniers clips.
 
 ::scene starter 24 sans | La spine sur la seconde boucle, avec cinq clips
 
-Elle finit dans la bague du bloc du lift. D'autres gestes utiles sont dans [La spine](/legacy/track#la-spine).
+Elle finit dans la bague du bloc du lift : coupez-la à la longueur au cutter, une fois toutes les têtes en place. D'autres gestes utiles sont dans [La spine](/legacy/track#la-spine).
 
 ::scene starter 25 sans | La spine engagée dans la bague du bloc du lift
 
@@ -237,7 +239,7 @@ Continuez jusqu'au bloc du lift. Le [Track-Bridge](part:legacy-track-bridge) pre
 
 ### 6.1 Les deux rails
 
-Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rail en entier avant l'autre.
+Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bouts des traverses, sur tout le tour. Sur les clips de spine, appuyez sans forcer : [ils cassent](/help/troubleshooting#un-clip-de-spine). Posez un rail en entier avant l'autre.
 
 ::kitstep starter 6 28
 

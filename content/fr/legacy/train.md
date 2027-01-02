@@ -181,13 +181,13 @@ C'est un problème bien connu des coasters miniatures. Il a trois causes.
 
 [Ouvrez un ticket](/help/support#une-piece-est-cassee) avant de couper ou de coller quoi que ce soit. Sur le dossier qui porte la barre de maintien (lap bar tower), la solution peut être de retirer une tranche très fine, 0,2 mm, du plot avant situé sous ce dossier.
 
-### Un wagon pend, avec un jeu à l'articulation
+### Un wagon pend, avec un jeu à la rotule
 
-Un résidu de plastique est coincé entre le crochet de l'articulation et son logement. Le crochet est le clip qui tient la boule du wagon suivant. Ouvrez l'articulation et nettoyez le clip. Si l'articulation ne tient toujours pas, mettez une toute petite goutte de colle cyanoacrylate (super glue) et laissez-la sécher complètement avant d'atteler de nouveau les wagons.
+Un résidu de plastique est coincé entre la boule et le clip de la rotule. Le clip est la pièce qui tient la boule du wagon suivant. Ouvrez la rotule et nettoyez le clip. Si la rotule ne tient toujours pas, mettez une toute petite goutte de colle cyanoacrylate (super glue) et laissez-la sécher complètement avant d'atteler de nouveau les wagons.
 
 ### La rotule semble lâche
 
-Le clip n'est pas complètement fermé, ou la partie arrière a été forcée au montage. Pincez un peu le connecteur de l'articulation. Pas trop.
+Le clip n'est pas complètement fermé, ou la partie arrière a été forcée au montage. Pincez un peu le clip de la rotule. Pas trop.
 
 ### L'axe est entré dans le mauvais sens et le clip du dessus est coincé
 

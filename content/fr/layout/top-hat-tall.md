@@ -7,7 +7,7 @@ updated: 2027-01-01
 
 Avec la [Height Expansion](/legacy/expansions#height-expansion), la descente gagne 12 cm. Le top hat peut alors monter à 28 cm.
 
-::assembly fig-top-hat-tall | Le grand top hat, 10 cm plus haut
+::assembly fig-top-hat-tall | Le grand top hat, 11 cm plus haut
 
 ## En bref
 

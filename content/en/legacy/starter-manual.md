@@ -11,7 +11,7 @@ toc: 2
 
 ::scene starter 1 roule | The finished layout
 
-The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
+The build of the [Starter Kit](part:kit-starter-kit) (reference 130325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. From the rails onwards it is the other way round: the layout is black, and what you add is white or light grey. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
 
 The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
@@ -45,6 +45,8 @@ Put the lift unit in front of you and hook a Platform-B into its ring: the disc 
 
 Hook on the Platform-C, slide a Feet-B into each of its sides and add their Fundament. Each leg is a Support-D, a Joint-C and a Support-C. This trestle will carry the lift.
 
+Each leaning leg starts in its Fundament with an elbow of two bolted Joint-A. A second elbow, at the top, connects it to the bar or to the head. All the leaning supports of the kit are built this way.
+
 ::kitstep starter 2 3
 
 ::scene starter 3 sans | The first trestle on the Platform-C, its legs marked D and C
@@ -65,13 +67,13 @@ Each joint is screwed with four M2x4 screws, two on each side. Do not overtighte
 
 ::scene starter 6 sans | Two M2x4 screws in front of their holes, between the Lift-Segment-A and the lift unit
 
-### 2.4 Second trestle
+### 2.4 First track support
 
-Add a Platform-B and a Platform-A, two Feet-B and their Fundament. The leg is a Support-D, a Joint-C and a Support-C. A Joint-B clamped on it holds the brace: a Support-B, a Joint-C and a Support-D.
+Add a Platform-B and a Platform-A, two Feet-B and their Fundament. The leg is a Support-D, a Joint-C and a Support-C. A Joint-B clamped on it holds the brace: a Support-B, a Joint-C and a Support-D. This support will carry the track as it leaves the lift.
 
 ::kitstep starter 2 7
 
-::scene starter 7 sans | The second trestle, its leg marked D and C, its brace marked B and D
+::scene starter 7 sans | The first track support, its leg marked D and C, its brace marked B and D
 
 ### 2.5 The curve
 
@@ -111,7 +113,7 @@ The [corkscrew](/layout/corkscrew) turns the train upside down while it keeps mo
 
 ### 3.1 Feet of the branch
 
-Slide the Feet-C, the longest in the kit, and a Feet-A into the base, each with its Fundament. Stand a Support-A in the platform.
+Slide the Feet-C, the longest in the kit, and a Feet-A into the base, each with its Fundament. The view already shows the Support-A standing: it is planted in the next step, in its Fundament.
 
 ::kitstep starter 3 12
 
@@ -119,7 +121,7 @@ Slide the Feet-C, the longest in the kit, and a Feet-A into the base, each with 
 
 ### 3.2 Supports of the branch
 
-Put a Fundament around the Support-A. The Support-C starts there and meets the Support-D through a Joint-B. The Support-B stands alone on the Feet-A.
+Set a Fundament on the hole of the platform and stand the Support-A in it. The Support-C starts there and meets the Support-D through a Joint-B. The Support-B stands alone on the Feet-A.
 
 ::kitstep starter 3 13
 
@@ -135,7 +137,7 @@ Go to the other side of the unit. The [Platform-E](part:legacy-platform-e) fits 
 
 ### 3.4 Feet of the second branch
 
-A Feet-C, a Feet-A and a Support-A, as on the first branch.
+A Feet-C, a Feet-A and a Support-A, as on the first branch. The Fundament come in the next step.
 
 ::kitstep starter 3 15
 
@@ -143,7 +145,7 @@ A Feet-C, a Feet-A and a Support-A, as on the first branch.
 
 ### 3.5 Supports of the second branch
 
-Three Fundament, then the Support-C and the Support-D joined by a Joint-B. The Support-B goes onto an elbow of two Joint-A.
+Set three Fundament: one on each foot and one on the hole of the platform, with the Support-A in it. Then join the Support-C and the Support-D with a Joint-B. The Support-B goes onto an elbow of two Joint-A.
 
 ::kitstep starter 3 16
 
@@ -211,7 +213,7 @@ Carry on to the lift unit, with the last five clips.
 
 ::scene starter 24 sans | The spine on the second loop, with five clips
 
-It ends in the collar of the lift unit. More useful moves are in [The spine](/legacy/track#the-spine).
+It ends in the collar of the lift unit: cut it to length with a utility knife, once every head is in place. More useful moves are in [The spine](/legacy/track#the-spine).
 
 ::scene starter 25 sans | The spine pushed into the collar of the lift unit
 
@@ -237,7 +239,7 @@ Carry on to the lift unit. The [Track-Bridge](part:legacy-track-bridge) goes nex
 
 ### 6.1 The two rails
 
-Start at the middle of the Track-Bridge and come back to it. Press each rail into the ends of the crossties, all the way round. Fit one rail completely before the other.
+Start at the middle of the Track-Bridge and come back to it. Press each rail into the ends of the crossties, all the way round. On the spine clips, press without forcing: [they break](/help/troubleshooting#a-spine-clip). Fit one rail completely before the other.
 
 ::kitstep starter 6 28
 

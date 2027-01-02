@@ -34,7 +34,7 @@ La longueur et la profondeur sont celles de la voie. Avec les pieds, comptez env
 
 ## Les pièces
 
-Tout est dans la boîte du Legacy Kit, lift, voie et supports compris. Il vous restera même des tubes, des joints et des Fundaments.
+Tout est dans la boîte du Legacy Kit, lift, voie et supports compris. Il vous restera même des tubes, des joints et des Fundament.
 
 Deux sortes de pièces sont comptées juste : les Platform-A, B et C, et les [Track-B](part:legacy-track-b), qui servent toutes. Suivez donc l'étape 2 du montage pour la base.
 

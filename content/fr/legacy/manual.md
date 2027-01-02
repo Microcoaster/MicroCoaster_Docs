@@ -11,7 +11,7 @@ toc: 2
 
 ::scene legacy 1 roule | Le circuit terminé
 
-Le montage du [Legacy Kit](part:kit-legacy-kit) (référence 140325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
+Le montage du [Legacy Kit](part:kit-legacy-kit) (référence 140325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. À partir des rails, c'est l'inverse : le circuit est en noir, et ce que vous ajoutez est en blanc ou en gris clair. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
 
 La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
@@ -46,6 +46,8 @@ Posez le bloc du lift devant vous et accrochez une Platform-B dans son anneau : 
 ### 2.2 Petit chevalet et pied du lift
 
 Vissez le [Lift-Segment-A](part:legacy-lift-segment-a) au bloc. Accrochez la seconde Platform-B, ses deux pieds et leurs Fundament, puis dressez le chevalet : un Support-C par jambe.
+
+Chaque jambe penchée commence dans son Fundament par un coude de deux Joint-A boulonnés. Un second coude, en haut, la raccorde à la barre ou à la tête. Tous les supports penchés du kit se montent ainsi.
 
 ::kitstep legacy 2 3
 
@@ -255,7 +257,7 @@ Posez la spine sur les trois dernières têtes, avec leurs clips.
 
 ::scene legacy 30 sans | La spine de la courbe finale et ses trois clips
 
-Elle finit dans la bague du bloc du lift.
+Elle finit dans la bague du bloc du lift : coupez-la à la longueur au cutter, une fois toutes les têtes en place.
 
 ::scene legacy 29 sans | La spine engagée dans la bague du bloc du lift
 
@@ -279,7 +281,7 @@ L'inclinaison de la voie se joue ici : voyez [Incliner un virage](/legacy/track#
 
 ### 10.3 Traverses de la courbe finale
 
-Le [Track-Bridge](part:legacy-track-bridge) prend place au-dessus de la tête la plus proche du bloc du lift : les rails commenceront et finiront là.
+Le [Track-Bridge](part:legacy-track-bridge) prend place juste à côté de la tête la plus proche du bloc du lift : les rails commenceront et finiront là.
 
 ::kitstep legacy 10 33
 
@@ -313,7 +315,7 @@ Posez la passerelle sur ses consoles et vissez-la par-dessous, avec deux vis M2x
 
 ### 12.1 Les deux rails
 
-Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bouts des traverses, sur tout le tour. Posez un rail en entier avant l'autre.
+Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bouts des traverses, sur tout le tour. Sur les clips de spine, appuyez sans forcer : [ils cassent](/help/troubleshooting#un-clip-de-spine). Posez un rail en entier avant l'autre.
 
 ::kitstep legacy 12 37
 

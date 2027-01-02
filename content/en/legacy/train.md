@@ -181,13 +181,13 @@ This is a well known problem of model coasters. It has three causes.
 
 [Open a ticket](/help/support#a-part-is-broken) before you cut or glue anything. On the backrest that holds the lap bar (lap bar tower), the fix can be to take a very thin slice, 0.2 mm, off the front stud underneath it.
 
-### A coach hangs loose, with a gap at the joint
+### A coach hangs loose, with a gap at the ball joint
 
-Plastic residue is caught between the hook of the joint and its slot. The hook is the clip that holds the ball of the next coach. Open the joint and clean the clip. If the joint still does not hold, put a very small drop of super glue and let it dry fully before you couple the coaches again.
+Plastic residue is caught between the ball and the clip of the ball joint. The clip is the part that holds the ball of the next coach. Open the ball joint and clean the clip. If it still does not hold, put a very small drop of super glue and let it dry fully before you couple the coaches again.
 
 ### The ball joint feels loose
 
-The clip is not fully closed, or the rear part was strained during assembly. Squeeze the joint connector a little. Not too much.
+The clip is not fully closed, or the rear part was strained during assembly. Squeeze the clip of the ball joint a little. Not too much.
 
 ### The axle went in the wrong way and the top clip is stuck
 

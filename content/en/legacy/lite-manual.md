@@ -11,7 +11,7 @@ toc: 2
 
 ::scene lite 1 roule | The finished layout
 
-The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (reference 150325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
+The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (reference 150325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. From the rails onwards it is the other way round: the layout is black, and what you add is white or light grey. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
 
 The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
@@ -161,7 +161,7 @@ In the curves, the crossties lean to the inside of the turn: this is the banking
 
 ### 6.1 The two rails
 
-Start at the entry of the unit and come back to it. Press each rail into the ends of the crossties, all the way round, lift included. Fit one rail completely before the other.
+Start at the entry of the unit and come back to it. Press each rail into the ends of the crossties, all the way round, lift included. On the spine clips, press without forcing: [they break](/help/troubleshooting#a-spine-clip). Fit one rail completely before the other.
 
 ::kitstep lite 6 20
 

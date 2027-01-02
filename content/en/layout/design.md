@@ -16,7 +16,7 @@ A Legacy Kit has 4000 mm of track, of which 500 mm go into the lift and 160 mm i
 
 - The room the kit layouts take is in [Space](/start/before-you-build#space), that of the others in [Layouts to build](/layout/circuits).
 - For a compact layout with interlocking elements, 1 × 0.5 m to 1.5 × 0.5 m is enough with some experience.
-- In height, at 1:78, a real coaster 300 ft high would be 117 cm tall.
+- In height, at 1:78, a real coaster 300 ft (91 m) high would be 117 cm tall.
 
 ## The lift comes first
 

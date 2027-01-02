@@ -11,7 +11,7 @@ toc: 2
 
 ::scene legacy 1 roule | The finished layout
 
-The build of the [Legacy Kit](part:kit-legacy-kit) (reference 140325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
+The build of the [Legacy Kit](part:kit-legacy-kit) (reference 140325, age 8+), step by step. In each view, the black parts are the ones you add, the grey ones are already built. From the rails onwards it is the other way round: the layout is black, and what you add is white or light grey. The “View in 3D” button lets you turn around it. In the view at the top, the hammer button builds the whole kit, in the order of the chapters.
 
 The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
@@ -46,6 +46,8 @@ Put the lift unit in front of you and hook a Platform-B into its ring: the disc 
 ### 2.2 Small trestle and foot of the lift
 
 Screw the [Lift-Segment-A](part:legacy-lift-segment-a) to the unit. Hook on the second Platform-B, its two feet and their Fundament, then raise the trestle: one Support-C for each leg.
+
+Each leaning leg starts in its Fundament with an elbow of two bolted Joint-A. A second elbow, at the top, connects it to the bar or to the head. All the leaning supports of the kit are built this way.
 
 ::kitstep legacy 2 3
 
@@ -255,7 +257,7 @@ Lay the spine over the last three heads, with their clips.
 
 ::scene legacy 30 sans | The spine of the final curve and its three clips
 
-It ends in the collar of the lift unit.
+It ends in the collar of the lift unit: cut it to length with a utility knife, once every head is in place.
 
 ::scene legacy 29 sans | The spine pushed into the collar of the lift unit
 
@@ -279,7 +281,7 @@ The banking of the track is decided here: see [Banking a turn](/legacy/track#ban
 
 ### 10.3 Crossties of the final curve
 
-The [Track-Bridge](part:legacy-track-bridge) goes above the head nearest to the lift unit: the rails will start and end there.
+The [Track-Bridge](part:legacy-track-bridge) goes right next to the head nearest to the lift unit: the rails will start and end there.
 
 ::kitstep legacy 10 33
 
@@ -313,7 +315,7 @@ Set the catwalk on its brackets and screw it from below, with two M2x5 screws fo
 
 ### 12.1 The two rails
 
-Start at the middle of the Track-Bridge and come back to it. Press each rail into the ends of the crossties, all the way round. Fit one rail completely before the other.
+Start at the middle of the Track-Bridge and come back to it. Press each rail into the ends of the crossties, all the way round. On the spine clips, press without forcing: [they break](/help/troubleshooting#a-spine-clip). Fit one rail completely before the other.
 
 ::kitstep legacy 12 37
 

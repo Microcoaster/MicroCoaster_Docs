@@ -52,7 +52,7 @@ All the steps, up to a running train, are in [From the box to the first lap](/la
 
 - **Keep from the manuals.** [Chapter 2 of the Legacy Kit](/legacy/manual#2-lift-assembly), raised with steps [1](/legacy/plus-layout#1-extend-the-base), [2](/legacy/plus-layout#2-two-trestles-under-the-lift) and [3](/legacy/plus-layout#3-the-third-lift-segment-and-the-crest) of the Legacy Plus. From [step 4](/legacy/plus-layout#4-the-four-supports-of-the-hills), keep only support 4.
 - **The lift line.** From the lift unit, its platforms are: B, B, C, C, C, B, C. The four Platform-A of step 1 are used in the rest of the base.
-- **Skip.** The Platform-E of step 2.3, and at the foot of the crest trestle, the Support-A planted in the platform with its Track-B. Also skip chapters 3 to 7 of the Legacy Kit: the track leaves that of the Legacy Plus at the bottom of the drop. The Track-Bridge Up-curved is not used here.
+- **Skip.** The Platform-E of step 2.3, and at the foot of the crest trestle, the Support-A planted in the platform with its Track-B. Also skip chapters 3 to 7 of the Legacy Kit: the track leaves that of the Legacy Plus at the bottom of the drop. The Up-curved Track-Bridge is not used here.
 
 ::scene four 2 sans | The lift and its supports, as the manual builds them, before you start the base
 

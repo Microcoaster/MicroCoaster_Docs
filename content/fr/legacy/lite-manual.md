@@ -11,7 +11,7 @@ toc: 2
 
 ::scene lite 1 roule | Le circuit terminé
 
-Le montage du [Starter Kit Lite](part:kit-starter-kit-lite) (référence 150325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
+Le montage du [Starter Kit Lite](part:kit-starter-kit-lite) (référence 150325, dès 8 ans), étape par étape. Sur chaque vue, les pièces noires sont celles que vous ajoutez, les grises sont déjà montées. À partir des rails, c'est l'inverse : le circuit est en noir, et ce que vous ajoutez est en blanc ou en gris clair. Le bouton « Voir en 3D » vous laisse tourner autour. Sur la vue du haut, le bouton au marteau monte tout le kit, dans l'ordre des chapitres.
 
 La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
@@ -161,7 +161,7 @@ Dans les courbes, les traverses se penchent vers l'intérieur du virage : c'est 
 
 ### 6.1 Les deux rails
 
-Partez de l'entrée du bloc et revenez-y. Pressez chaque rail dans les bouts des traverses, sur tout le tour, lift compris. Posez un rail en entier avant l'autre.
+Partez de l'entrée du bloc et revenez-y. Pressez chaque rail dans les bouts des traverses, sur tout le tour, lift compris. Sur les clips de spine, appuyez sans forcer : [ils cassent](/help/troubleshooting#un-clip-de-spine). Posez un rail en entier avant l'autre.
 
 ::kitstep lite 6 20
 

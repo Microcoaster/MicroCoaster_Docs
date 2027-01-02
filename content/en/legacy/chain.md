@@ -36,7 +36,7 @@ The chain has a direction, the same on every kit. Once fitted, on top of the lif
 
 1. Hold the assembled chain above the top of the lift and feed it into its groove. It goes in at the summit.
 2. Use a tool to guide the chain from top to bottom until it reaches the gear. The gear is the toothed wheel of the [lift unit](/drive/lift-hill#the-electric-version), at the foot of the lift. An Allen key does the job.
-3. Turn the potentiometer to zero. The potentiometer is the "Speed-Controll" knob of the lift unit.
+3. Turn the speed knob to zero. It is marked "Speed-Controll" on the lift unit.
 4. Flip the "On/Off" switch of the lift unit up.
 5. Turn the knob up slowly: the motor starts and pulls the chain round. The chain comes back up on top of the lift.
 6. Stop the motor before the chain reaches the entrance at the top. Fold the last link onto the first.

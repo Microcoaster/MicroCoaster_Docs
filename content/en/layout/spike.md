@@ -41,11 +41,11 @@ The two legs of the large frame are made of D + D + C + D + D. They start from 2
 
 ::assembly build-spike | The whole build, from the first platform to the first run of the train
 
-The gestures are detailed in the basics of the system: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
+The moves are detailed in System fundamentals: [linking two platforms](/legacy/basics#the-platform-connection), [the elbow of two Joint-A](/legacy/basics#joint-a-to-joint-a) and [two tubes end to end](/legacy/basics#joint-c).
 
 1. **The base.** Link the 6 Platform-C in a straight line.
 2. **The feet.** Clip them into the slots of the platforms, at the places given in the table: 6 Feet-A, 2 Feet-B, 2 Feet-C and 2 Feet-D.
-3. **The Fundaments.** Press one onto each foot (12), and one into each of these holes: platform 5, 1st and 3rd holes; platform 6, 3rd hole.
+3. **The Fundament.** Press one onto each foot (12), and one into each of these holes: platform 5, 1st and 3rd holes; platform 6, 3rd hole.
 4. **The three A-frames.** An elbow of two Joint-A at each end of the legs, and a bar between them. Slide the Joint-E onto the bar before you close it.
 5. **The two tripods.** An elbow of two Joint-A at the bottom and at the top of the post. Slide two Joint-B onto the post before you close the top. Each brace starts from an elbow in its Fundament and ends with a Joint-A bolted to a Joint-B.
 6. **The legs of the large frame.** Slide two Joint-B onto each, one for the bottom bar, the other for the middle bar. Close the top with a Joint-A. Hold them: nothing braces them yet.

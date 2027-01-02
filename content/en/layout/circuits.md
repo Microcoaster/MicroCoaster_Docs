@@ -1,7 +1,7 @@
 ---
 title: Layouts to build
 nav: Layouts to build
-description: The layouts of the Legacy Series. Those of the four kits, with their manual, and nine more to build with the same parts.
+description: The layouts of the Legacy Series. Those of the four kits, with their manual, and eight more to build around their lift.
 forum: circuits
 updated: 2027-01-02
 ---
@@ -17,7 +17,7 @@ Start with the one of your kit. All its parts are in the box.
 ::circuit lite | legacy/lite-manual | Starter Kit Lite | 1 m of track, hand-cranked lift | A simple loop with no inversion. The shortest to build.
 ::circuit starter | legacy/starter-manual | Starter Kit | 80 × 30 cm, 1.5 m of track, 1 inversion | The track passes over the lift, and the train turns over in a corkscrew.
 ::circuit legacy | legacy/manual | Legacy Kit | 150 × 65 cm, 3.5 m of track, 3 inversions | An Immelmann, two corkscrews, a helix and a brake run.
-::circuit plus | legacy/plus-layout | Legacy Plus | 169 × 60 cm, 4 m of track, 3 inversions | The Legacy Kit with a taller lift and two runs of hills. This layout is a proposal.
+::circuit plus | legacy/plus-layout | Legacy Plus | 169 × 60 cm, 4.7 m of track, 3 inversions | The Legacy Kit with a taller lift and two runs of hills. This layout is a proposal.
 
 ## More layouts to try
 
@@ -36,12 +36,12 @@ For the kits, the length of track is the one supplied in the box. For the eight 
 
 ## From the box to the first lap
 
-The order is the same for these nine layouts. The page of each one gives what is specific to it: the steps of the manual to keep, the place of the supports, the length to cut and the brake.
+The order is the same for these eight layouts and for the Legacy Plus. The page of each one gives what is specific to it: the steps of the manual to keep, the place of the supports, the length to cut and the brake.
 
 1. **The lift.** Build it with the manual of your kit. If it is already built, take only the rest apart: it [keeps its chain](/legacy/take-apart#keeping-the-lift).
 2. **The base, the supports and the heads.** Follow [Building an element](/layout/elements#building-an-element), with the numbered pictures on the page of the layout: its base first, then its supports.
-3. **The spine.** It starts [in the top of the lift](/legacy/manual#8-track-spine-connection), goes from head to head and ends [in the ring of the lift unit](/legacy/manual#9-track-spine-adjustment).
-4. **The crossties.** Clip them onto the spine, then place the Track-Bridge [on the head nearest to the lift unit](/legacy/manual#10-track-assembly).
+3. **The spine.** It starts [in the top of the lift](/legacy/manual#8-track-spine-connection), goes from head to head and ends [in the collar of the lift unit](/legacy/manual#9-track-spine-adjustment).
+4. **The crossties.** Clip them onto the spine, then place the Track-Bridge [next to the head nearest to the lift unit](/legacy/manual#10-track-assembly).
 5. **The rails.** They start from the Track-Bridge and come back to it: see [Rail installation](/legacy/manual#12-rail-installation).
 6. **The chain.** If it is not in the lift yet, [fit it](/legacy/chain#fitting-the-chain). The lift is the one of your kit, with the same [number of links](/legacy/chain#how-many-links). For the Legacy Plus, see [its step 7](/legacy/plus-layout#7-the-chain). 
 7. **The first lap.** [Put the train on the track](/legacy/first-run) and push it round one lap by hand. If it catches or slows down, see [One lap by hand](/legacy/first-run#one-lap-by-hand).

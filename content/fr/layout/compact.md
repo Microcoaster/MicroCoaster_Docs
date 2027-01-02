@@ -48,7 +48,7 @@ Toutes les étapes, jusqu'au train qui roule, sont dans [De la boîte au premier
 ### 1. Ce qui vient du manuel
 
 - **À garder du manuel.** Les étapes 2.1 à 2.3 du [chapitre 2](/legacy/starter-manual#2-monter-le-lift) : le bloc, le premier chevalet et le lift.
-- **À sauter.** De l'étape 2.4 à la fin du chapitre 3. La voie quitte celle du manuel dès la sortie du lift. Les supports 1 et 2, deux chevalets en A, remplacent le second chevalet.
+- **À sauter.** De l'étape 2.4 à la fin du chapitre 3. La voie quitte celle du manuel dès la sortie du lift. Les supports 1 et 2, deux chevalets en A, remplacent le premier support de la voie.
 
 ::scene compact 2 sans | Le lift et ses supports, tels que le manuel les monte, avant de commencer la base
 

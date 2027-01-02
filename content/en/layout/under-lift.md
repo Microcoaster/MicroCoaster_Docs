@@ -16,7 +16,7 @@ Done with the layout from the manual? This one is built with the same [Legacy Ki
 2. **The raised turn.** The track climbs straight away and makes a half-turn 12 cm above the table.
 3. **[The hill](/layout/elements#hills-and-drops).** The track dives to 5 cm above the table, then climbs back to 8 cm.
 4. **The pass under the lift.** A quarter-turn, and the train runs between the feet of the lift. A second quarter-turn brings it back in line.
-5. **The final turn.** One last half-turn, behind the lift block, takes the train back to where it started.
+5. **The final turn.** One last half-turn, behind the lift unit, takes the train back to where it started.
 
 ::assembly on-ride-under | The same lap, on board
 
@@ -34,7 +34,7 @@ Length and depth are those of the track. With the feet, allow about 44 cm of dep
 
 ## The parts
 
-Everything is in the Legacy Kit box: lift, track and supports. You will even have tubes, joints and Fundaments left over.
+Everything is in the Legacy Kit box: lift, track and supports. You will even have tubes, joints and Fundament left over.
 
 Two kinds of parts are counted to the last one: the Platform-A, B and C, and the [Track-B](part:legacy-track-b), which are all used. So follow step 2 of the build for the base.
 

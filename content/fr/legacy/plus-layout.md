@@ -43,7 +43,7 @@ Le reste du circuit est celui du [Manuel du Legacy Kit](/legacy/manual). Deux fa
 - **Le Legacy Kit est déjà monté.** Retirez les rails, les traverses, la spine et la chaîne, puis le haut du lift et son grand chevalet. Écartez l'Immelmann d'un bloc, avec sa base.
 - **Vous partez de la boîte.** Suivez le manuel et ajoutez les pièces ci-dessous au moment de la base, du lift et des supports.
 
-Sur chaque vue, les pièces noires sont celles de l'étape. La grille les compte toutes, y compris celles que vous reprenez du Legacy Kit.
+Sur chaque vue, les pièces noires sont celles de l'étape. Aux étapes 6 et 7, ce sont au contraire les pièces claires. La grille les compte toutes, y compris celles que vous reprenez du Legacy Kit.
 
 ## 1. Allonger la base
 
@@ -79,7 +79,7 @@ Ils se posent sur les plateformes ajoutées. L'aller et le retour se croisent au
 
 ## 5. La spine
 
-Une [spine](part:legacy-rails-spine) continue part du haut du lift et arrive au segment de freinage. Le [Track-Bridge Up-curved](part:legacy-track-bridges) se clipse dans le creux de l'aller, là où la voie remonte.
+Une [spine](part:legacy-rails-spine) continue part du haut du lift et arrive au segment de freinage. Un second morceau repart de la sortie du segment et finit dans le bloc du lift. Le [Track-Bridge Up-curved](part:legacy-track-bridges) se clipse dans le creux de l'aller, là où la voie remonte.
 
 ::kitstep legacy-plus 6
 
