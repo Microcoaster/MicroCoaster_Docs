@@ -33,10 +33,11 @@ Platform-D et Platform-E servent à raccorder une ligne au flanc d'une autre. Le
 
 1. Posez un [Fundament](part:founders-fundament) sur le trou de la plateforme.
 2. Descendez le tube à travers le Fundament, jusqu'au fond du trou.
-3. Enfoncez un [Joint-A](part:founders-joint-a) dans le haut du tube.
-4. Mettez un second Joint-A contre le premier, leurs faces plates l'une sur l'autre.
-5. Placez l'écrou d'un côté et le boulon M3x10 de l'autre, puis serrez avec une clé Allen.
-6. Posez l'embase d'une [Crosstie-B](part:founders-crosstie-b) sur le Joint-A du haut, et inclinez-la pour suivre la voie.
+3. Ce support sera étayé ou relié à un autre ? Enfilez maintenant son [Joint-B](part:founders-joint-b) : il n'entre que par le haut du tube.
+4. Enfoncez un [Joint-A](part:founders-joint-a) dans le haut du tube.
+5. Mettez un second Joint-A contre le premier, leurs faces plates l'une sur l'autre.
+6. Placez l'écrou d'un côté et le boulon M3x10 de l'autre, puis serrez avec la clé Hex-Key M3.
+7. Posez l'embase d'une [Crosstie-B](part:founders-crosstie-b) sur le Joint-A du haut, et inclinez-la pour suivre la voie. Gardez sa partie haute, la traverse à deux jambes : elle se pose avec la voie.
 
 Une [Crosstie-C](part:founders-crosstie-c) se plante directement dans un tube, sans coude : elle convient là où le tube est dans l'axe de la voie.
 
@@ -44,9 +45,9 @@ Une [Crosstie-C](part:founders-crosstie-c) se plante directement dans un tube, s
 
 ::assembly founders-brace | Un pied, son Fundament et son Joint-A, le Joint-B sur le tube, puis la jambe de force et ses deux boulons
 
-1. Descendez le bout carré de la [Platform-Extension](part:founders-platform-extension-b) dans une fente de la plateforme.
+1. Descendez le bout carré de la [Platform-Extension](part:founders-platform-extension-b), « Feet » dans la liste du kit, dans une fente de la plateforme.
 2. Posez un Fundament sur le bout rond, puis un Joint-A dedans.
-3. Enfilez un [Joint-B](part:founders-joint-b) sur le tube du support, par le haut. Il faut donc le mettre avant la tête.
+3. Descendez le Joint-B, déjà enfilé sur le tube du support, et tournez-le vers le pied.
 4. Enfoncez un Joint-A à chaque bout du tube qui servira de jambe.
 5. Présentez la jambe entre les deux œils, et fixez-la avec deux boulons M3x10 et leurs écrous.
 
@@ -54,10 +55,11 @@ Une [Crosstie-C](part:founders-crosstie-c) se plante directement dans un tube, s
 
 ::assembly founders-joints | Un tube et deux Joint-F relient les deux supports, puis deux Joint-C les rallongent
 
-- **[Joint-F](part:founders-joint-f).** Un collier avec un tenon sur le côté. Mettez-en un à chaque bout d'un tube, puis descendez les deux colliers ensemble sur les deux supports.
+- **[Joint-F](part:founders-joint-f).** Un collier avec un tenon sur le côté. Mettez-en un à chaque bout d'un tube, puis descendez les deux colliers ensemble sur les deux supports. Il ne fait pas partie du kit : il se commande à part.
+- **Avec les pièces du kit.** Mettez un Joint-A à chaque bout du tube et un [Joint-B](part:founders-joint-b) sur chaque support, puis deux boulons.
 - **[Joint-C](part:founders-joint-c).** Un tenon de chaque côté. Enfoncez-le dans le haut d'un tube, et posez le tube suivant dessus.
 
 ## Avant de déplacer le circuit
 
 - Les supports sont les pièces qui cassent le plus souvent. Ne forcez pas dessus en les emboîtant ou en déplaçant le circuit.
-- Un morceau de tapis de tiroir en caoutchouc sous des parties de la voie empêche le circuit de glisser sur la table.
+- Un morceau de tapis de tiroir en caoutchouc sous les plateformes empêche le circuit de glisser sur la table.

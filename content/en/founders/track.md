@@ -6,16 +6,16 @@ forum: founders
 updated: 2027-01-02
 ---
 
-The Founders track has three elements: the [spine](part:founders-track-spine) in the centre, the Crossties across it, and one [rail](part:founders-rails) on each side. The rails are PTFE tubes, 3 mm in outer diameter and 1 mm in inner diameter.
+The Founders track has three elements: the [spine](part:founders-track-spine) in the centre, the Crossties across it, and one [rail](part:founders-rails) on each side. The rails are slit PTFE tubes, 3 mm in outer diameter and 1 mm in inner diameter.
 
 ## From the spine to the train
 
-::assembly founders-track | The spine in its bases, a clip on each one, the Crossties, then the two rails, and the train goes by
+::assembly founders-track | The spine in its bases, the crosstie with two legs on each one, the other Crossties, then the two rails, and the train goes by
 
 1. Lay the spine in the hollow of each base.
-2. Press a spine clip onto each base. It goes over the spine, and its two legs enter the base.
+2. Press its upper part onto each base: the crosstie with two legs of the Crosstie-B or Crosstie-C. It goes over the spine, and its two legs enter the base.
 3. Clip the [Crosstie-A](part:founders-crosstie-a-pack) onto the spine, one after the other.
-4. Clip one rail onto the ends of the arms, from one Crosstie to the next. Then do the other rail.
+4. Turn a rail so that its slit faces the arms, then clip it on, from one Crosstie to the next. Then do the other rail.
 
 The layout becomes much more stable once the rails are clipped in.
 
@@ -23,7 +23,7 @@ The layout becomes much more stable once the rails are clipped in.
 
 ::assembly founders-splice | One connector in the spine, a smaller one in each rail, then the next section slides on
 
-The kit contains two kinds of connectors: the longer one for the spine, the shorter one for the rails. Half of each goes into a tube, up to its collar. The next tube stops on the other side.
+The kit contains two kinds of connectors: the **Spine-Joint**, the longer one, for the spine, and the **Rail-Joint**, the shorter one, for the rails. Half of each goes into a tube, up to its collar. The next tube stops on the other side.
 
 ## Supporting the track
 

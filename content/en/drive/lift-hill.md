@@ -105,9 +105,7 @@ Fitting the chain has its own page: [Assembling and fitting the chain](/legacy/c
 - The block of segments can be tilted as a whole.
 - Each added segment takes a little of the rail of the kit.
 
-On the Founders Edition, a lift set at more than 80 degrees means pushing the train over the top by hand.
-
-The Founders Edition has its own lift segments, listed in [Parts you can order](/founders/parts).
+The Founders Edition has its own lift: see [The lift and the chain](/founders/lift).
 
 ## Adding a segment
 

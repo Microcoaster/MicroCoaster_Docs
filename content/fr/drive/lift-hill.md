@@ -105,9 +105,7 @@ La pose de la chaîne a sa page : [Monter et poser la chaîne](/legacy/chain).
 - Le bloc de segments peut être incliné d'un seul tenant.
 - Chaque segment ajouté prend un peu du rail du kit.
 
-Sur la Founders Edition, un lift réglé à plus de 80 degrés oblige à pousser le train à la main au sommet.
-
-La Founders Edition a ses propres segments de lift, listés dans [Pièces à commander](/founders/parts).
+La Founders Edition a son propre lift : voir [Le lift et la chaîne](/founders/lift).
 
 ## Ajouter un segment
 

@@ -818,12 +818,12 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "Short end piece of the base, with a closed disc. It closes a line of platforms on the ring side.",
-    "fr": "Petite pièce d'extrémité de la base, avec un disque fermé. Elle termine une ligne de plateformes du côté de l'anneau."
+    "en": "Short connecting piece of the base, with a tab on one side and a closed disc on the other. It starts a line of platforms from the side of another one.",
+    "fr": "Petite pièce de raccord de la base, avec un tenon d'un côté et un disque fermé de l'autre. Elle fait partir une ligne de plateformes du flanc d'une autre."
    },
    "place": {
-    "en": "At the end of a line of platforms.",
-    "fr": "Au bout d'une ligne de plateformes."
+    "en": "In a slot, on the side of a platform.",
+    "fr": "Dans une fente, sur le côté d'une plateforme."
    },
    "notes": [
     {
@@ -871,12 +871,12 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "Short end piece of the base, with a ring. It closes a line of platforms on the disc side.",
-    "fr": "Petite pièce d'extrémité de la base, avec un anneau. Elle termine une ligne de plateformes du côté du disque."
+    "en": "Short connecting piece of the base, with a tab on one side and a ring on the other. It starts a line of platforms from the side of another one.",
+    "fr": "Petite pièce de raccord de la base, avec un tenon d'un côté et un anneau de l'autre. Elle fait partir une ligne de plateformes du flanc d'une autre."
    },
    "place": {
-    "en": "At the end of a line of platforms.",
-    "fr": "Au bout d'une ligne de plateformes."
+    "en": "In a slot, on the side of a platform.",
+    "fr": "Dans une fente, sur le côté d'une plateforme."
    },
    "notes": [
     {
@@ -1535,8 +1535,8 @@
    },
    "notes": [
     {
-     "en": "The second image is a dimensioned drawing: one link seen from the side and one from above. It gives the dimensions of the body, the same for both links. The hook is not drawn on it.",
-     "fr": "La seconde image est un dessin coté : un maillon vu de côté et un vu de dessus. Il donne les cotes du corps, le même pour les deux maillons. Le crochet n'y est pas dessiné."
+     "en": "The third image is a dimensioned drawing: one link seen from the side and one from above. It gives the dimensions of the body, the same for both links. The hook is not drawn on it.",
+     "fr": "La troisième image est un dessin coté : un maillon vu de côté et un vu de dessus. Il donne les cotes du corps, le même pour les deux maillons. Le crochet n'y est pas dessiné."
     }
    ]
   },
@@ -1594,8 +1594,8 @@
    },
    "notes": [
     {
-     "en": "The second image is a dimensioned drawing: one link seen from the side and one from above. The same drawing applies to both links.",
-     "fr": "La seconde image est un dessin coté : un maillon vu de côté et un vu de dessus. Le même dessin vaut pour les deux maillons."
+     "en": "The third image is a dimensioned drawing: one link seen from the side and one from above. The same drawing applies to both links.",
+     "fr": "La troisième image est un dessin coté : un maillon vu de côté et un vu de dessus. Le même dessin vaut pour les deux maillons."
     }
    ]
   },
@@ -2218,12 +2218,12 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "Short end piece of the base, with a closed disc. It closes a line of platforms on the ring side.",
-    "fr": "Petite pièce d'extrémité de la base, avec un disque fermé. Elle termine une ligne de plateformes du côté de l'anneau."
+    "en": "Short connecting piece of the base, with a tab on one side and a closed disc on the other. It starts a line of platforms from the side of another one.",
+    "fr": "Petite pièce de raccord de la base, avec un tenon d'un côté et un disque fermé de l'autre. Elle fait partir une ligne de plateformes du flanc d'une autre."
    },
    "place": {
-    "en": "At the end of a line of platforms.",
-    "fr": "Au bout d'une ligne de plateformes."
+    "en": "In a slot, on the side of a platform.",
+    "fr": "Dans une fente, sur le côté d'une plateforme."
    },
    "alias": "Platform-E",
    "twin": "founders-platform-d"
@@ -2265,12 +2265,12 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "Short end piece of the base, with a ring. It closes a line of platforms on the disc side.",
-    "fr": "Petite pièce d'extrémité de la base, avec un anneau. Elle termine une ligne de plateformes du côté du disque."
+    "en": "Short connecting piece of the base, with a tab on one side and a ring on the other. It starts a line of platforms from the side of another one.",
+    "fr": "Petite pièce de raccord de la base, avec un tenon d'un côté et un anneau de l'autre. Elle fait partir une ligne de plateformes du flanc d'une autre."
    },
    "place": {
-    "en": "At the end of a line of platforms.",
-    "fr": "Au bout d'une ligne de plateformes."
+    "en": "In a slot, on the side of a platform.",
+    "fr": "Dans une fente, sur le côté d'une plateforme."
    },
    "alias": "Platform-D",
    "twin": "founders-platform-e"

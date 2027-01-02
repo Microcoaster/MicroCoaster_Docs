@@ -6,7 +6,7 @@ forum: entraide
 updated: 2027-01-02
 ---
 
-Un mot désigne la même chose sur toutes les pages.
+Les pièces portent ici leurs noms de la Legacy Series. Pour la Founders Edition, voir [Une pièce, trois noms](#une-piece-trois-noms).
 
 Les noms de pièces et de figures restent en anglais dans les deux langues. Pour les autres mots, le terme anglais des pages anglaises est donné entre parenthèses. Les manuels se lisent depuis [Les manuels et le guide](/start/manuals), et les sujets se retrouvent par ordre alphabétique dans l'[Index général](/start/index).
 
@@ -43,7 +43,7 @@ La structure porte la voie. Les manuels la montent en entier avant de poser la v
 | **Œil** (eye) | Le trou d'un joint que traverse le boulon. | [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a) |
 | **Pied** (foot) | La pièce Feet-A, Feet-B, Feet-C ou Feet-D : un bras accroché au côté d'une plateforme. Son bout rond porte un support à l'écart de la ligne de plateformes. Leur longueur les distingue, et le Feet-A est le plus court. | [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a) |
 | **Plateforme** (platform) | Une plaque posée sur la table, avec un anneau à un bout et un disque à l'autre. Le disque d'une plateforme descend dans l'anneau de la suivante. | [La liaison des plateformes](/legacy/basics#la-liaison-des-plateformes) |
-| **Platform-D et Platform-E** (Platform-D and Platform-E) | Les deux petites pièces d'extrémité de la base. La Platform-D a un disque fermé et la Platform-E un anneau. | [La base](/parts?edition=legacy&group=part#base) |
+| **Platform-D et Platform-E** (Platform-D and Platform-E) | Les deux petites pièces qui accrochent une ligne de plateformes au côté d'une autre. La Platform-D a un disque fermé et la Platform-E un anneau. | [La base](/parts?edition=legacy&group=part#base) |
 | **Structure** | Ce qui porte la voie : la base, les supports avec leurs joints, et le lift. | [Ce qui dépend de quoi](/start/manuals#ce-qui-depend-de-quoi) |
 | **Support** | Un tube rond. Les supports font les jambes et les jambes de force de la structure. Ils existent en cinq longueurs, du Support-A (23 mm) au Support-E (156 mm). | [Les cinq longueurs de supports](/legacy/basics#les-cinq-longueurs-de-supports) |
 | **Tenon** (plug) | La partie d'un joint qui entre dans le bout d'un support. | [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a) |

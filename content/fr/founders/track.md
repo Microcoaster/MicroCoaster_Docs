@@ -6,16 +6,16 @@ forum: founders
 updated: 2027-01-02
 ---
 
-La voie Founders a trois éléments : la [spine](part:founders-track-spine) au centre, les Crossties en travers, et un [rail](part:founders-rails) de chaque côté. Les rails sont des tubes en PTFE de 3 mm de diamètre extérieur et 1 mm de diamètre intérieur.
+La voie Founders a trois éléments : la [spine](part:founders-track-spine) au centre, les Crossties en travers, et un [rail](part:founders-rails) de chaque côté. Les rails sont des tubes fendus, en PTFE, de 3 mm de diamètre extérieur et 1 mm de diamètre intérieur.
 
 ## De la spine au train
 
-::assembly founders-track | La spine dans ses embases, un clip sur chacune, les Crossties, puis les deux rails, et le train passe
+::assembly founders-track | La spine dans ses embases, la traverse à deux jambes sur chacune, les autres Crossties, puis les deux rails, et le train passe
 
 1. Posez la spine dans le creux de chaque embase.
-2. Pressez un clip de spine sur chaque embase. Il passe par-dessus la spine, et ses deux jambes entrent dans l'embase.
+2. Pressez sur chaque embase sa partie haute, la traverse à deux jambes de la Crosstie-B ou de la Crosstie-C. Elle passe par-dessus la spine, et ses deux jambes entrent dans l'embase.
 3. Clipsez les [Crosstie-A](part:founders-crosstie-a-pack) sur la spine, l'une après l'autre.
-4. Clipsez un rail au bout des bras, d'une Crosstie à la suivante. Faites ensuite l'autre rail.
+4. Tournez un rail pour mettre sa fente face aux bras, puis clipsez-le, d'une Crosstie à la suivante. Faites ensuite l'autre rail.
 
 Le circuit devient bien plus stable une fois les rails clipsés.
 
@@ -23,7 +23,7 @@ Le circuit devient bien plus stable une fois les rails clipsés.
 
 ::assembly founders-splice | Un raccord dans la spine, un plus petit dans chaque rail, puis le tronçon suivant glisse dessus
 
-Le kit contient deux sortes de raccords : le plus long pour la spine, le plus court pour les rails. Chacun entre pour moitié dans un tube, jusqu'à sa bague. Le tube suivant vient s'arrêter de l'autre côté.
+Le kit contient deux sortes de raccords : le **Spine-Joint**, le plus long, pour la spine, et le **Rail-Joint**, le plus court, pour les rails. Chacun entre pour moitié dans un tube, jusqu'à sa bague. Le tube suivant vient s'arrêter de l'autre côté.
 
 ## Soutenir la voie
 

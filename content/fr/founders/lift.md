@@ -22,9 +22,13 @@ Le Lift-Unit-1 est électrique. Un accu Li-ion 18650, non fourni, l'alimente. Il
 
 1. Glissez le début d'un segment entre les deux pattes du segment précédent, jusqu'à ce que les deux canaux se touchent.
 2. Alignez les trous, deux de chaque côté.
-3. Mettez quatre vis M2x4 et serrez-les sans forcer, avec une clé Allen.
+3. Mettez quatre vis M2x4 et serrez-les sans forcer, avec la clé Hex-Key M2.
 
-Les segments existent en trois formes : [B, courbe et court](part:founders-lift-segment-b), [C, long et droit](part:founders-lift-segment-c) et [D, courbe](part:founders-lift-segment-d).
+Du bas vers le haut du lift :
+
+- **[Lift-Segment-B](part:founders-lift-segment-b)**, court, se courbe vers le haut. C'est le pied du lift.
+- **[Lift-Segment-C](part:founders-lift-segment-c)**, long et droit, fait la pente.
+- **[Lift-Segment-D](part:founders-lift-segment-d)** se courbe vers le bas. C'est le sommet.
 
 ## Porter le lift
 
@@ -54,3 +58,5 @@ Un crochet revient tous les trois maillons. Le kit contient 80 maillons à croch
 ::assembly founders-climb | La chaîne monte le train à vitesse constante, au-dessus des supports
 
 La chaîne monte dans le canal du haut et redescend dans celui du bas. Ses crochets prennent le train par-dessous et le tirent jusqu'en haut.
+
+Réglé à plus de 80 degrés, le lift oblige à pousser le train à la main au sommet.

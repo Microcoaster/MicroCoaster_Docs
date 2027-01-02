@@ -60,7 +60,7 @@ L'activation donne aussi le statut Premium à votre compte du forum.
 Le remplacement est gratuit pendant la durée de [la garantie](#la-garantie).
 
 1. [Ouvrez un ticket de support](forum:tickets/new) sur le forum.
-2. Indiquez le kit et la pièce. Les noms sont sur la page [Catalogue des pièces](/parts?edition=legacy&group=part).
+2. Indiquez le kit et la pièce. Les noms sont sur la page [Catalogue des pièces](/parts?edition=legacy&group=part), ou [Les pièces Founders](/founders/parts).
 3. Ajoutez une photo de la pièce, et de son emplacement sur le circuit si cela peut aider.
 
 ::video forum-ticket

@@ -6,7 +6,7 @@ forum: entraide
 updated: 2027-01-01
 ---
 
-A word means the same thing on every page.
+Parts have their Legacy Series names here. For the Founders Edition, see [One part, three names](#one-part-three-names).
 
 Part and element names stay in English in both languages. For the other words, the French term of the French pages is given in brackets. The manuals are reached from [The manuals and the guide](/start/manuals), and the subjects are listed in alphabetical order in the [General index](/start/index).
 
@@ -42,7 +42,7 @@ The structure carries the track. The manuals build all of it before the track go
 | **Joint-E** | A collar with a plug sticking out sideways. It lets a support branch off another support. | [Joint-E](part:legacy-joint-e) |
 | **M2x4 and M2x5 fasteners** (vis M2x4 et vis M2x5) | The two small screws of the kits. M2x4 hold the lift segments, the three coach chassis of the train and the catwalk links. M2x5 hold the catwalk brackets and the front chassis of the train. They look alike. | [Fasteners](/start/before-you-build#fasteners) |
 | **Platform** (plateforme) | A plate laid on the table, with a ring at one end and a disc at the other. The disc of one platform comes down into the ring of the next. | [The platform connection](/legacy/basics#the-platform-connection) |
-| **Platform-D and Platform-E** (Platform-D et Platform-E) | The two short end pieces of the base. Platform-D has a closed disc and Platform-E a ring. | [The base](/parts?edition=legacy&group=part#base) |
+| **Platform-D and Platform-E** (Platform-D et Platform-E) | The two short pieces that hook a line of platforms to the side of another one. Platform-D has a closed disc and Platform-E a ring. | [The base](/parts?edition=legacy&group=part#base) |
 | **Plug** (tenon) | The part of a joint that goes into the end of a support. | [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a) |
 | **Socket** (emplacement) | The round recess of a platform or of the end of a foot. A Platform-A has one and a Platform-C three. | [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a) |
 | **Structure** | What carries the track: the base, the supports with their joints, and the lift. | [What depends on what](/start/manuals#what-depends-on-what) |

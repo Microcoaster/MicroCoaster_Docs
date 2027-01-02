@@ -189,7 +189,7 @@ The name of the page is written next to each subject.
 
 ## Parts
 
-Each name opens the sheet of the part. The second link leads to the section that shows how it is fitted or what it does. The parts of the Founders Edition are in the [parts catalogue](/parts).
+Each name opens the sheet of the part. The second link leads to the section that shows how it is fitted or what it does. The parts of the Founders Edition are on the [Founders parts](/founders/parts) page.
 
 - [Bolt & Nut Fastener M3](part:legacy-bolt-nut): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
 - [Brake-Run Expansion](part:legacy-brake-run-expansion): [Brake-Run Expansion](/legacy/expansions#brake-run-expansion), in Legacy Series expansions
@@ -244,7 +244,7 @@ For each kit: its sheet, the page of its manual and its presentation.
 The pages of the documentation, in the order of the table of contents.
 
 - **Start here**: [Which generation do I have?](/start/generations), [The manuals and the guide](/start/manuals), [Before you build](/start/before-you-build), [Glossary](/start/glossary)
-- **Founders Edition**: [Overview](/founders/overview), [The base and the supports](/founders/base), [Laying the track](/founders/track), [The lift and the chain](/founders/lift), [The Maveriq train](/founders/train), [Parts you can order](/founders/parts)
+- **Founders Edition**: [Overview](/founders/overview), [The base and the supports](/founders/base), [The lift and the chain](/founders/lift), [Laying the track](/founders/track), [The Maveriq train](/founders/train), [Parts you can order](/founders/parts)
 - **Legacy Series**: [Legacy Series kits](/legacy/kits), [System fundamentals](/legacy/basics), [Laying and shaping the track](/legacy/track), [Starter Kit Lite manual](/legacy/lite-manual), [Starter Kit manual](/legacy/starter-manual), [Legacy Kit manual](/legacy/manual), [Assembling and fitting the chain](/legacy/chain), [The Legacy train](/legacy/train), [First run and settings](/legacy/first-run), [Legacy Series expansions](/legacy/expansions), [Taking apart, reusing, storing](/legacy/take-apart)
 - **Legacy Series layouts**: [Layouts to build](/layout/circuits), [The Legacy Plus layout](/legacy/plus-layout), [The triangle](/layout/triangle), [Under the lift](/layout/under-lift), [A desktop layout](/layout/compact), [The snail](/layout/snail), [A complete layout](/layout/classic), [The corner](/layout/corner), [The eye of the needle](/layout/needle), [Four inversions](/layout/four-inversions), [Designing a layout](/layout/design), [Coaster physics](/layout/physics)
 - **Legacy Series elements**: [Elements](/layout/elements), [Joining an element](/layout/joining), [Camelback](/layout/camelback), [Bunny hops](/layout/bunny-hops), [Double down](/layout/double-down), [Top hat](/layout/top-hat), [Tall top hat](/layout/top-hat-tall), [101-degree top hat](/layout/top-hat-launch), [Helix](/layout/helix), [S-curve](/layout/s-curve), [Overbanked turn](/layout/overbanked-turn), [Looping](/layout/looping), [Heartline roll](/layout/heartline-roll), [Corkscrew](/layout/corkscrew), [Zero-g roll](/layout/zero-g-roll), [Stall](/layout/stall), [Cobra roll](/layout/cobra-roll), [Sea serpent](/layout/sea-serpent), [Immelmann](/layout/immelmann), [Dive loop](/layout/dive-loop), [Spike](/layout/spike)

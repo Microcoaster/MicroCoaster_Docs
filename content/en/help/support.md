@@ -60,7 +60,7 @@ Activation also gives your forum account the Premium status.
 The replacement is free for as long as [the warranty](#the-warranty) runs.
 
 1. [Open a support ticket](forum:tickets/new) on the forum.
-2. Name the kit and the part. The names are on the [Parts catalogue](/parts?edition=legacy&group=part) page.
+2. Name the kit and the part. The names are on the [Parts catalogue](/parts?edition=legacy&group=part) page, or on [Founders parts](/founders/parts).
 3. Add a photo of the part, and of where it sits on the layout if that helps.
 
 ::video forum-ticket

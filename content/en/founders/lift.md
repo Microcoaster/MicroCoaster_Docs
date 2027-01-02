@@ -22,9 +22,13 @@ Inside, the electronics come down to two off-the-shelf boards: an "18650 Battery
 
 1. Slide the start of a segment between the two brackets of the previous one, until the two channels touch.
 2. Line up the holes, two on each side.
-3. Fit four M2x4 screws and tighten them without forcing, with an Allen key.
+3. Fit four M2x4 screws and tighten them without forcing, with the Hex-Key M2.
 
-The segments come in three shapes: [B, curved and short](part:founders-lift-segment-b), [C, long and straight](part:founders-lift-segment-c) and [D, curved](part:founders-lift-segment-d).
+From the bottom to the top of the lift:
+
+- **[Lift-Segment-B](part:founders-lift-segment-b)**, short, curves upwards. It is the foot of the lift.
+- **[Lift-Segment-C](part:founders-lift-segment-c)**, long and straight, makes the slope.
+- **[Lift-Segment-D](part:founders-lift-segment-d)** curves downwards. It is the top.
 
 ## Carrying the lift
 
@@ -54,3 +58,5 @@ A hook comes back every third link. The kit contains 80 links with hook and 160 
 ::assembly founders-climb | The chain lifts the train at a constant speed, above the supports
 
 The chain goes up in the top channel and comes back down in the bottom one. Its hooks take the train from below and pull it to the top.
+
+Set at more than 80 degrees, the lift means pushing the train over the top by hand.

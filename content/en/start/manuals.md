@@ -1,7 +1,7 @@
 ---
 title: The manuals and the guide
 nav: The manuals
-description: Which manual to follow with your Legacy Series kit, where to start and in what order to read the pages.
+description: Which manual to follow with your kit, where to start and in what order to read the pages.
 forum: legacy
 updated: 2027-01-02
 ---
@@ -16,12 +16,13 @@ The Legacy Series has three assembly manuals and one physics guide. The words us
 | Starter Kit | [Starter Kit manual](/legacy/starter-manual) |
 | Legacy Kit | [Legacy Kit manual](/legacy/manual) |
 | Legacy Plus Kit | [Legacy Kit manual](/legacy/manual), then [The Legacy Plus layout](/legacy/plus-layout) |
+| Founders Edition | [Building the Founders Edition](/founders/overview#building-the-founders-edition) |
 
 The physics guide applies to every kit: see [Coaster physics](/layout/physics). To go further than your kit, [Elements](/layout/elements) shows how to build nineteen of them.
 
 The parts of each kit are counted in the index of its manual page: the [index of the Starter Kit Lite](/legacy/lite-manual#9-parts-index), the [index of the Starter Kit](/legacy/starter-manual#9-parts-index) and the [index of the Legacy Kit](/legacy/manual#16-parts-index).
 
-The Legacy Plus Kit is the Legacy Kit with two expansions in the box: see [Legacy Plus Kit](/legacy/kits#legacy-plus-kit). For the Founders Edition and the Zephyr, see [Which generation do I have?](/start/generations).
+The Legacy Plus Kit is the Legacy Kit with two expansions in the box: see [Legacy Plus Kit](/legacy/kits#legacy-plus-kit). Not sure which one is yours? See [Which generation do I have?](/start/generations).
 
 ## Reading a manual page
 
