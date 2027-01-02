@@ -111,8 +111,8 @@ function pack(kit) {
     { object: book, from: V(272, 0, 318), turn: yaw(-0.1), to: V(-60, floor + 2 * DEEP + 53, BOX.z + 4), end: yaw(0.06) },
   ];
   cargo.forEach((c, i) => { c.at = GO + 0.44 * i + (i === cargo.length - 1 ? 0.3 : 0); });
-  // La fermeture, comme un livre : le couvercle descend, les deux oreilles de son rabat avant se replient, puis plongent dans la fente de chaque côté.
-  const SHUT = cargo[cargo.length - 1].at + MOVE + 0.2, FOLD = SHUT + 1.4, PRESS = FOLD + 1.45, CLACK = PRESS + 2.1, END = CLACK + 2.1, AJAR = 0.47, q1 = new THREE.Quaternion(), M = new THREE.Matrix4(), one = V(1, 1, 1), shift = new THREE.Matrix4();
+  // La fermeture, comme un livre : le couvercle se pose à plat, les deux oreilles de son rabat avant se replient, puis le rabat descend devant la boîte et elles entrent dans la fente de chaque coin.
+  const SHUT = cargo[cargo.length - 1].at + MOVE + 0.2, FOLD = SHUT + 1.4, PRESS = FOLD + 1.45, CLACK = PRESS + 2.1, END = CLACK + 2.1, AWAY = 1.22, q1 = new THREE.Quaternion(), M = new THREE.Matrix4(), one = V(1, 1, 1), shift = new THREE.Matrix4();
   const pose = (t) => {
     bags.forEach(({ bag }, k) => bag.shape(1 - ramp(t, ZIP + 0.07 * k, ZIP + 0.07 * k + 0.6)));
     for (const c of cargo) {
@@ -132,10 +132,10 @@ function pack(kit) {
       q.object.move(M.compose(p, q1.copy(q.lay).slerp(q.spin, over), one).multiply(shift));
     }
     const press = clampT((t - PRESS) / (CLACK - PRESS));
-    box.lid(1.95 - (1.95 - AJAR) * ramp(t, SHUT, FOLD) - AJAR * smooth(press), ramp(t, SHUT + 0.3, FOLD), ramp(t, FOLD + 0.35, PRESS - 0.1));
+    box.lid(1.95 * (1 - ramp(t, SHUT, FOLD)), 0.12 + (AWAY - 0.12) * ramp(t, SHUT + 0.2, FOLD) - AWAY * smooth(press), ramp(t, FOLD + 0.35, PRESS - 0.1));
     const off = ramp(t, GO - 0.4, GO + 1.6), near = ramp(t, SHUT - 0.1, FOLD + 0.1), end = ramp(t, CLACK + 0.35, CLACK + 1.9), tight = ramp(t, FOLD - 0.35, FOLD + 0.7) * (1 - end);
-    const at = V(0, 40, 112).lerp(V(0, 92, 20), ramp(t, 3.8, 6.8)).lerp(V(0, 104, -110), off).lerp(V(60, 92, BOX.z + 110), near).lerp(V(0, 40, BOX.z + 8), end).lerp(V(BOX.w / 2 - 50, 150, BOX.z + 70), tight);
-    set.look(at.clone().addScaledVector(V(0.1 + 0.42 * near - 0.32 * end, 0.55 + 0.1 * off - 0.06 * near + 0.56 * end, 1).lerp(V(1.15, 0.62, 1), tight).normalize(), 2840 + 200 * off - 1240 * near - 130 * end - 420 * tight), at);
+    const at = V(0, 40, 112).lerp(V(0, 92, 20), ramp(t, 3.8, 6.8)).lerp(V(0, 104, -110), off).lerp(V(60, 92, BOX.z + 110), near).lerp(V(0, 40, BOX.z + 8), end).lerp(V(BOX.w / 2 - 70, 92, BOX.z + 130), tight);
+    set.look(at.clone().addScaledVector(V(0.1 + 0.42 * near - 0.32 * end, 0.55 + 0.1 * off - 0.06 * near + 0.56 * end, 1).lerp(V(0.95, 0.5, 1), tight).normalize(), 2840 + 200 * off - 1240 * near - 130 * end - 420 * tight), at);
   };
   return { scene: set.scene, camera: set.camera, pose, info: facts, total: END + 2.2, done: END, blur: 8, fps: 20 };
 }

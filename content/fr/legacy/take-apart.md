@@ -26,7 +26,7 @@ Quand vous changez de circuit, laissez le lift assemblé avec sa chaîne et chan
 
 Gardez la boîte et les sachets du kit : ils se referment et resservent. Mettez une famille de pièces par sachet.
 
-::assembly pack-bags | Toutes les pièces du Legacy Kit, une famille par sachet, puis tout retourne dans la boîte ; les deux oreilles du couvercle se replient et rentrent dans la fente de chaque côté
+::assembly pack-bags | Toutes les pièces du Legacy Kit, une famille par sachet, puis tout retourne dans la boîte ; le rabat du couvercle descend devant, et ses deux oreilles entrent dans les fentes des coins
 
 - Rangez les supports [par longueur](/legacy/basics#les-cinq-longueurs-de-supports), et les vis par taille : les M2x4 et les M2x5 se ressemblent.
 - Comptez vos pièces avec l'index à la fin de [votre manuel](/start/manuals).

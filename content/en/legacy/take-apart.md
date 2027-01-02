@@ -26,7 +26,7 @@ When you change layout, leave the lift assembled with its chain and only change 
 
 Keep the box and the bags of the kit: they close again and can be reused. Put one family of parts in each bag.
 
-::assembly pack-bags | Every part of the Legacy Kit, one family per bag, then everything goes back in the box; the two ears of the lid fold back and slide into the slot on each side
+::assembly pack-bags | Every part of the Legacy Kit, one family per bag, then everything goes back in the box; the front flap of the lid folds down, and its two ears slide into the slots at the corners
 
 - Sort the supports [by length](/legacy/basics#the-five-support-lengths), and the screws by size: M2x4 and M2x5 look alike.
 - Count your parts with the index at the end of [your manual](/start/manuals).
