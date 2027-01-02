@@ -3,7 +3,7 @@ title: Layouts to build
 nav: Layouts to build
 description: The layouts of the Legacy Series. Those of the four kits, with their manual, and nine more to build with the same parts.
 forum: circuits
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 This whole section is about the [Legacy Series](/legacy/kits): its track, its supports and its train. These layouts cannot be built with a [Founders Edition](/founders/overview) or with the [Zephyr](/zephyr/overview), which each have their own track. Not sure which kit you have? See [The three generations](/start/generations).
@@ -15,7 +15,7 @@ Each page shows the train running, a 3D view to turn around, a lap on board and 
 Start with the one of your kit. All its parts are in the box.
 
 ::circuit lite | legacy/lite-manual | Starter Kit Lite | 1 m of track, hand-cranked lift | A simple loop with no inversion. The shortest to build.
-::circuit starter | legacy/starter-manual | Starter Kit | 80 × 30 cm, 1.5 m of track, 1 inversion | The track passes under the lift, and the train turns over in a corkscrew.
+::circuit starter | legacy/starter-manual | Starter Kit | 80 × 30 cm, 1.5 m of track, 1 inversion | The track passes over the lift, and the train turns over in a corkscrew.
 ::circuit legacy | legacy/manual | Legacy Kit | 150 × 65 cm, 3.5 m of track, 2 inversions | An Immelmann, a corkscrew, a helix and a brake run.
 ::circuit plus | legacy/plus-layout | Legacy Plus | 169 × 60 cm, 4 m of track, 2 inversions | The Legacy Kit with a taller lift and two runs of hills. This layout is a proposal.
 

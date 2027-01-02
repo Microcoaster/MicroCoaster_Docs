@@ -20,7 +20,7 @@ A Legacy Plus with its lift raised to 83 cm, and eight moments upside down in a 
 6. **[The cobra roll](/layout/cobra-roll).** Two inversions in one go, 16 cm high. The train comes out of it the other way.
 7. **The second loop.** 16 cm, smaller than the first, because the train has lost speed.
 8. **The two [corkscrews](/layout/corkscrew).** About 10 cm each, with a banked turn in between.
-9. **The brake run.** A straight under the lift, with its catwalk. A last turn takes the train back to the chain.
+9. **The brake run.** A straight beside the lift, with its catwalk. A last turn takes the train back to the chain.
 
 ::assembly on-ride-eight | The same lap, on board
 
@@ -94,7 +94,7 @@ Another run of platforms works too, as long as there is a hole or a foot under e
 
 ### 4. The brake run
 
-The segment goes on the straight under the lift, between supports 50 and 51. The track is 10 cm above the table there. Each leg is a Support-C on a Feet-A, with two Joint-A at each end. The catwalk is on the right of the train, on the inside of the layout: fit it as in [chapter 11 of the manual](/legacy/manual#11-brake-run-catwalk-installation).
+The segment goes on the straight beside the lift, between supports 50 and 51. The track is 10 cm above the table there. Each leg is a Support-C on a Feet-A, with two Joint-A at each end. The catwalk is on the right of the train, on the inside of the layout: fit it as in [chapter 11 of the manual](/legacy/manual#11-brake-run-catwalk-installation).
 
 ::build eight frein | The brake-run segment, its catwalk and its four legs, with the letter of each tube
 

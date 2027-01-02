@@ -20,7 +20,7 @@ Un Legacy Plus dont le lift monte à 83 cm, et huit passages la tête en bas à 
 6. **[Le cobra roll](/layout/cobra-roll).** Deux inversions d'un coup, 16 cm de haut. Le train en ressort dans l'autre sens.
 7. **Le second looping.** 16 cm, plus petit que le premier, car le train a perdu de la vitesse.
 8. **Les deux [corkscrews](/layout/corkscrew).** Une dizaine de centimètres chacun, avec un virage incliné entre les deux.
-9. **La zone de freinage.** Une ligne droite sous le lift, avec sa passerelle. Un dernier virage ramène le train à la chaîne.
+9. **La zone de freinage.** Une ligne droite à côté du lift, avec sa passerelle. Un dernier virage ramène le train à la chaîne.
 
 ::assembly on-ride-eight | Le même tour, à bord
 
@@ -94,7 +94,7 @@ Une autre suite de plateformes convient aussi, tant qu'il reste un trou ou un pi
 
 ### 4. La zone de freinage
 
-Le segment se place sur la ligne droite sous le lift, entre les supports 50 et 51. La voie y est à 10 cm de la table. Chaque jambe est un Support-C sur un Feet-A, avec deux Joint-A à chaque bout. La passerelle est à droite du train, côté intérieur du circuit : elle se pose comme au [chapitre 11 du manuel](/legacy/manual#11-installer-la-passerelle-de-freinage).
+Le segment se place sur la ligne droite à côté du lift, entre les supports 50 et 51. La voie y est à 10 cm de la table. Chaque jambe est un Support-C sur un Feet-A, avec deux Joint-A à chaque bout. La passerelle est à droite du train, côté intérieur du circuit : elle se pose comme au [chapitre 11 du manuel](/legacy/manual#11-installer-la-passerelle-de-freinage).
 
 ::build eight frein | Le segment de freinage, sa passerelle et ses quatre jambes, avec la lettre de chaque tube
 
