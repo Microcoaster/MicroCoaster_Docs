@@ -8,7 +8,7 @@ photo: cat:founders-kit-photo-1
 updated: 2027-01-02
 ---
 
-The Founders Edition is the first MicroCoaster, sold to the first customers. It is no longer produced. Its owners are still supported with spare parts.
+The Founders Edition is the first MicroCoaster, sold to the first customers. It is no longer produced. Its owners can still order spare parts.
 
 ::shots founders-box-cover | The Founders Edition box, with its yellow train | The Founders Edition box
 
@@ -28,27 +28,36 @@ The Maveriq has four coaches, 16 seats and 30 steel wheels. It was printed in ye
 - M2x5 screws hold the chassis. Bearings let the axles turn when the track twists.
 - Its shapes were designed for resin 3D printing (SLA). Those of the Legacy Series train, which is almost the same, are made for injection moulding.
 
+## The base
+
+::assembly founders-link | The ball moves from one notch to the next as the platform turns
+
+The platforms hook onto each other: the disc of one goes down into the ring of the other. Their body is thicker than in the Legacy Series.
+
+- A small cylindrical ball sticks out of the side of the disc. A spring pushes it outwards.
+- The inside of the ring has notches. The ball drops into one of them and holds the angle between the two platforms.
+- To change the angle, turn the platform: the ball goes in, then comes out in the next notch.
+
 ## What makes it different
 
 - Apart from the train, the parts are 3D printed from powder (SLS), as in the Legacy Series. Those of the Legacy Series are also polished, so they are smoother.
 - The parts have their own names: Tube, Platform-Extension and Crosstie, where the Legacy Series says Support-Beam, Feet and Track.
 - The tubes are exactly the same as the Support-Beams of the Legacy Series.
 - The rails are PTFE tubes, 3 mm in outer diameter and 1 mm in inner diameter. They clip into the Crossties.
-- The platforms have a thicker body. In each connection, a spring and a small cylindrical ball help to set the angle and hold it.
 - The joints have the same shape, but their collars are smooth inside. Those of the Legacy Series have thin ribs: they touch the tube less and slide on more easily.
-- The lift segments carry the prefix FE and clip to each other with a different system. On the shop they come with two flat chain links for each link with hook, where the Legacy segments come with four.
+- The lift segments carry the prefix FE and are joined differently: two brackets at the end of one segment screw onto the sides of the next. On the shop they come with two flat chain links for each link with hook, where the Legacy segments come with four.
 
 ::shots founders-joints-compare | Five Founders joints above the same five Legacy joints | Top, the Founders joints, with smooth collars. Bottom, the same ones in the Legacy Series, with their ribs
 
 :::warning Do not mix Founders and Legacy track
-Mixing the two tracks is not recommended. There is no adapter.
+The two tracks are different and there is no adapter to go from one to the other.
 :::
 
 ## The lift
 
 ::assembly founders-lift | The Lift-Unit-1, seen from every side
 
-The Lift-Unit-1 is electric. A Li-ion 18650 battery powers it and recharges through the USB port. The large round knob sets the speed of the chain. The switch is right next to it.
+The Lift-Unit-1 is electric. A Li-ion 18650 battery, not included, powers it. It recharges through the USB port. The large round knob sets the speed of the chain. The switch is right next to it.
 
 Inside, the electronics come down to two off-the-shelf boards: an "18650 Battery Shield V3", which also handles charging, and a motor speed controller.
 
@@ -57,14 +66,14 @@ The kit also has its own brake run.
 ## Assembly
 
 - The layout becomes much more stable once the rails are clipped in.
-- Support the track as much as you can. A track that flexes takes energy from the train. With more braces, the same train reaches the [brake run](/drive/brake-run) much faster.
+- Support the track as much as you can. A track that flexes takes energy from the train. With more braces, the same train reaches the brake run much faster.
 - The supports are the parts that break most often. Do not force them when you fit them together or move the layout.
 - A piece of rubber drawer liner under parts of the track stops the layout from sliding on the table.
 - The centre spine does not slide through the brake run. You may have to cut a section of it between the end of the brake run and the base of the lift. Move the brake run close to the base of the lift to cut less.
 
 ## Parts you can order
 
-Prices in euros. The shop for Founders parts is not open all the time. Each part opens a sheet with its drawing, its 3D view when the shop has one, and its price.
+Prices in euros. The shop for Founders parts is not open all the time. Each part opens a sheet with its drawing or its 3D view, and its price.
 
 ### Structure
 

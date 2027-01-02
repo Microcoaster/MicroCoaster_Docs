@@ -6,6 +6,7 @@ import { trainPieces } from '/js/scene.js';
 import { stage } from './cut-scene.js';
 import { V, rig } from './rig.js';
 import { figure } from './figure-scene.js';
+import { link } from './founders-link.js';
 
 const data = await (await fetch('/scenes/maveriq.json')).json(), pieces = await trainPieces(data, THREE);
 const unit = await new Promise((resolve, reject) => new GLTFLoader().load('/models/founders-kit.glb', resolve, undefined, reject)).then((g) => g.scene.children[0]);
@@ -40,15 +41,15 @@ function follow({ look, read, x, u }) {
 const hill = (base) => { const made = figure(founders(base), null, null, HILL); made.scene.children.find((o) => o.isMesh && o.material.isShadowMaterial).position.y = 9.9 - 16.5; return made; };
 
 /* Le bloc motorisé, qui tourne sur lui-même. */
-const NEAR = [[[1, 1, 1], 620, [118, 40, 50]], [[1, 0.12, 0.1], 520, [118, 42, 60]], [[0.3, 0.35, 1], 420, [118, 42, 50]], [[0.1, 0.9, -1], 330, [110, 58, 0]], [[1, 0.7, 0.9], 360, [215, 25, 5]], [[-1, 0.5, 0.25], 420, [70, 55, 15]]]; // des gros plans de contrôle : t = 100, 101…
+const NEAR = [[[1, 1, 1], 1150, [125, 40, 20]], [[1, 0.12, 0.1], 520, [118, 42, 60]], [[0.3, 0.35, 1], 420, [118, 42, 50]], [[0.1, 0.9, -1], 330, [110, 58, 0]], [[1, 0.7, 0.9], 360, [215, 25, 5]], [[-1, 0.5, 0.25], 420, [70, 55, 15]]]; // des gros plans de contrôle : t = 100, 101…
 const SLS = 0x34353a; // le nylon fritté, gris charbon
 function motor(base) {
   const kit = founders(base), set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 230 }), { scene, camera, look, paint } = set, tools = rig(kit, set);
   tools.piece('lift-unit-1', new THREE.Matrix4(), new THREE.MeshStandardMaterial({ color: SLS, roughness: 0.72, metalness: 0, shadowSide: THREE.DoubleSide }));
-  const c = V(122, 34, 8), total = 14, eye = (a) => c.clone().add(V(Math.sin(a) * Math.cos(0.42), Math.sin(0.42), Math.cos(a) * Math.cos(0.42)).multiplyScalar(900));
-  const pose = (t) => { if (t >= 100) { const [e, d, x] = NEAR[Math.floor(t) - 100]; return look(V(...x).addScaledVector(V(...e).normalize(), d), V(...x)); } look(eye(0.5 - 2 * Math.PI * (t / total)), c); };
+  const c = V(94, 26, 6), total = 14, eye = (a) => c.clone().add(V(Math.sin(a) * Math.cos(0.42), Math.sin(0.42), Math.cos(a) * Math.cos(0.42)).multiplyScalar(690));
+  const pose = (t) => { if (t >= 100) { const [e, d, x] = NEAR[Math.floor(t) - 100]; return look(V(...x).multiplyScalar(0.765).addScaledVector(V(...e).normalize(), d * 0.765), V(...x).multiplyScalar(0.765)); } look(eye(0.5 - 2 * Math.PI * (t / total)), c); };
   const views = () => ({
-    units: 'mm', model: '/models/founders-kit.glb', extent: 230, ratio: 1.6, track: {}, plates: [{ n: 1, final: true, fov: 15, camera: eye(0.5).toArray(), target: c.toArray() }],
+    units: 'mm', model: '/models/founders-kit.glb', extent: 176, ratio: 1.6, track: {}, plates: [{ n: 1, final: true, fov: 15, camera: eye(0.5).toArray(), target: c.toArray() }],
     steps: [{ n: 1, parts: [{ model: 'lift-unit-1', plate: 1, ink: SLS, at: [0, 0, 0, 0, 0, 0, 1] }] }],
   });
   return { scene, camera, pose, three: views, total, done: 0, loop: true, blur: 3, shutter: 0.2, fps: 16 };
@@ -63,4 +64,4 @@ function alone(base, grey) {
   return { scene, camera, pose: () => look(c.clone().add(V(0.62, 0.42, 0.8).normalize().multiplyScalar(425)), c), total: 1, done: 0, fps: 16 };
 }
 
-export const FOUNDERS = { 'founders-yellow': (kit) => alone(kit), 'founders-grey': (kit) => alone(kit, true), 'founders-check': check, 'founders-train': hill, 'founders-lift': motor };
+export const FOUNDERS = { 'founders-yellow': (kit) => alone(kit), 'founders-grey': (kit) => alone(kit, true), 'founders-check': check, 'founders-train': hill, 'founders-lift': motor, 'founders-link': link };

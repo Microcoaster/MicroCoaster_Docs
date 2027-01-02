@@ -1,6 +1,7 @@
 /* Le bloc motorisé de la Founders Edition (Lift-Unit-1), dessiné d'après ses vues officielles : assets/models/founders-kit.glb.
    Un nœud `lift-unit-1`, deux matières (plastic, metal), même format que legacy-kit.glb. +X vers la sortie, +Y en haut, +Z vers la façade ;
-   origine au milieu de l'anneau de l'entrée, au niveau de la table. Cotes en millimètres.
+   origine près du milieu de l'anneau, au niveau de la table. Les cotes ci-dessous sont celles du dessin ; `SCALE` les ramène en
+   millimètres, pour que l'anneau et le disque aillent avec ceux des plateformes (15,5 et 12 mm de rayon).
    Usage : node data/scenes/founders-unit.mjs */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,16 +24,16 @@ const disc = (x, y) => (r, n = 24, a0 = 0) => Array.from({ length: n }, (_, i) =
 const plastic = [], metal = [];
 
 /* ---------- Le corps : la base, comme une longue plateforme, et le carter du moteur ---------- */
-const X0 = 30, X1 = 234, OUT = 255, TALL = 16.5;
+const SCALE = 0.765, RING = 7.4, X0 = 30, X1 = 234, OUT = 255, TALL = 19;
 /** Une capsule de rayon `r`, creusée au bout des deux ronds de la plateforme : `a` à l'anneau, `b` au disque. */
 const capsule = (r, a, b, n = 48) => {
   const end = (d, c, t) => { const k = c ** 2 - (d * sin(t)) ** 2; return k > 0 && cos(t) > 0 ? min(r, d * cos(t) - sqrt(k)) : r; }, pts = [];
   for (let i = 0; i <= n; i++) { const t = -PI / 2 + (PI * i) / n, q = b ? end(OUT - X1, b, t) : r; pts.push([X1 + q * cos(t), q * sin(t)]); }
-  for (let i = 0; i <= n; i++) { const t = -PI / 2 + (PI * i) / n, q = a ? end(X0, a, t) : r; pts.push([X0 - q * cos(t), -q * sin(t)]); }
+  for (let i = 0; i <= n; i++) { const t = -PI / 2 + (PI * i) / n, q = a ? end(X0 - RING, a, t) : r; pts.push([X0 - q * cos(t), -q * sin(t)]); }
   return pts.reverse();
 };
-plastic.push(plan(capsule(22, 12.6, 18), 0, 18, 0.7));
-const tier = [[17.5, 18.5], [34.6, 18.5], [36.2, 18.1], [43.2, 14.4], [44.5, 13.4], [45, 12.2]], rings = tier.map(([y, r]) => capsule(r).map(([x, z]) => V(x, y, z)));
+plastic.push(plan(capsule(22, 18.6, 18), 0, 18, 0.7));
+const tier = [[17.5, 18.5], [34.6, 18.5], [36.2, 18.1], [43.2, 14.4], [44.5, 13.4], [45, 12.2]], rings = tier.map(([y, r]) => capsule(r, 16.4).map(([x, z]) => V(x, y, z)));
 {
   const at = [], tri = (...p) => p.forEach((q) => at.push(q.x, q.y, q.z)), n = rings[0].length, top = rings[rings.length - 1];
   for (let k = 0; k + 1 < rings.length; k++) for (let i = 0; i < n; i++) { const j = (i + 1) % n, [a, b, c, d] = [rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i]]; tri(a, c, b); tri(a, d, c); }
@@ -42,11 +43,11 @@ const tier = [[17.5, 18.5], [34.6, 18.5], [36.2, 18.1], [43.2, 14.4], [44.5, 13.
   if (b.sub(a).cross(c.sub(a)).y < 0) for (let i = 0; i < p.count; i += 3) { const u = V().fromBufferAttribute(p, i + 1), w = V().fromBufferAttribute(p, i + 2); p.setXYZ(i + 1, w.x, w.y, w.z); p.setXYZ(i + 2, u.x, u.y, u.z); }
   plastic.push(g);
 }
-plastic.push(turned([[12.4, 0], [15.5, 0], [15.5, TALL - 1.3], [14.3, TALL], [13.1, TALL], [12.4, TALL - 0.7]], 72)); // l'anneau de l'entrée
+plastic.push(turned([[16.3, 0], [20.3, 0], [20.3, 14.6], [18.8, 16], [17.2, 16], [16.3, 15.2]], 72).translate(RING, 0, 0)); // l'anneau de l'entrée
 plastic.push(box(X1 + 1, OUT - 12, 0, 5, -6, 6, 0.3));
 /* Le disque de la sortie : sa rainure, son trou au milieu, et le logement du ressort sur le côté, vraiment creux. */
 {
-  const R = 15.5, HOLE = 3.1, HALF = 6.4, mid = TALL / 2, aim = PI / 4, da = HALF / R, lathe = [[0, 0], [R, 0], [R, TALL - 1.3], [14.3, TALL], [12.6, TALL], [12.2, TALL - 0.9], [11.6, TALL - 0.9], [11.2, TALL], [4.4, TALL], [4.2, TALL - 2.4], [0, TALL - 2.4]];
+  const R = 15.5, HOLE = 3.1, HALF = 6.4, mid = TALL / 2, aim = PI / 2, da = HALF / R, lathe = [[0, 0], [R, 0], [R, TALL - 1.3], [14.3, TALL], [12.6, TALL], [12.2, TALL - 0.9], [11.6, TALL - 0.9], [11.2, TALL], [4.4, TALL], [4.2, TALL - 2.4], [0, TALL - 2.4]];
   const g = [turned(lathe, 64, aim + da, 2 * PI - 2 * da), turned([[0, 0], [R, 0], [R, mid - HALF], [R - 0.01, mid - HALF], [0.01, mid - HALF]], 12, aim - da, 2 * da), turned([[0, mid + HALF], [R, mid + HALF], ...lathe.slice(2)], 12, aim - da, 2 * da)];
   const at = [], put = (u, v) => { const a = aim + u / R; return V(R * sin(a), mid + v, R * cos(a)); }, tri = (...p) => p.forEach((q) => at.push(q.x, q.y, q.z)), N = 48, M = 5;
   const ring = (k) => Array.from({ length: N }, (_, i) => { const t = (2 * PI * i) / N, c = cos(t), s = sin(t), q = HALF / Math.max(Math.abs(c), Math.abs(s)), r = HOLE + (q - HOLE) * (k / M); return put(r * c, r * s); });
@@ -139,7 +140,7 @@ const doc = { asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [0] }], nod
 let bin = Buffer.alloc(0);
 const put = (array, count, type, componentType, target, more = {}) => { const b = Buffer.from(array.buffer); doc.bufferViews.push({ buffer: 0, byteOffset: bin.length, byteLength: b.length, target }); bin = Buffer.concat([bin, b, Buffer.alloc((4 - (b.length % 4)) % 4)]); return doc.accessors.push({ bufferView: doc.bufferViews.length - 1, componentType, count, type, ...more }) - 1; };
 for (const [k, list] of [plastic, metal].entries()) {
-  const { P, N, I } = weld(list), m = P.map((p) => p.map((v) => Math.fround(v / 1000))), big = P.length > 65535;
+  const { P, N, I } = weld(list), m = P.map((p) => p.map((v) => Math.fround((v * SCALE) / 1000))), big = P.length > 65535;
   doc.meshes[0].primitives.push({ attributes: { POSITION: put(new Float32Array(m.flat()), P.length, 'VEC3', 5126, 34962, { min: [0, 1, 2].map((a) => Math.min(...m.map((p) => p[a]))), max: [0, 1, 2].map((a) => Math.max(...m.map((p) => p[a]))) }), NORMAL: put(new Float32Array(N.flat()), P.length, 'VEC3', 5126, 34962) }, indices: put(big ? new Uint32Array(I) : new Uint16Array(I), I.length, 'SCALAR', big ? 5125 : 5123, 34963), material: k });
   console.log(['plastique', 'métal'][k], P.length, 'sommets', I.length / 3, 'triangles');
 }

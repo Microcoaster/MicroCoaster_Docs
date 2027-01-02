@@ -181,6 +181,7 @@
     "includes_src": "Liste telle qu'écrite sur la page officielle.",
     "usedin": "Utilisation",
     "twin": "Même forme dans l'autre édition",
+    "twin_same": "Les tubes sont exactement les mêmes dans les deux éditions. Les voies, elles, sont différentes : ne les mélangez pas.",
     "twin_note": "Les deux éditions ont des voies différentes : ne les mélangez pas. Une forme identique ne garantit pas que les pièces s'emboîtent.",
     "alias": "Nom dans les sources du manuel du Legacy Kit",
     "notes": "Bon à savoir",

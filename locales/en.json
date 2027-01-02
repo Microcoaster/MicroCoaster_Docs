@@ -181,6 +181,7 @@
     "includes_src": "List as written on the official page.",
     "usedin": "Where it is used",
     "twin": "Same shape in the other edition",
+    "twin_same": "The tubes are exactly the same in both editions. The tracks are different: do not mix them.",
     "twin_note": "The two editions have different track: do not mix them. An identical shape does not guarantee that the parts fit together.",
     "alias": "Name in the Legacy Kit manual sources",
     "notes": "Good to know",

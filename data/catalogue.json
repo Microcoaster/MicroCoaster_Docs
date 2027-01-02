@@ -350,12 +350,12 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "End piece of a support beam: a plug on one side, an eye for a bolt on the other.",
-    "fr": "Embout de poutre de support : un tenon d'un côté, un œil pour un boulon de l'autre."
+    "en": "End piece of a tube: a plug on one side, an eye for a bolt on the other.",
+    "fr": "Embout de tube : un tenon d'un côté, un œil pour un boulon de l'autre."
    },
    "place": {
-    "en": "Pushed into the end of a beam. The eye is bolted to the eye of another joint with an M3x10 bolt and nut.",
-    "fr": "Enfoncé dans l'extrémité d'une poutre. L'œil se boulonne à l'œil d'un autre joint avec un boulon M3x10 et son écrou."
+    "en": "Pushed into the end of a tube. The eye is bolted to the eye of another joint with an M3x10 bolt and nut.",
+    "fr": "Enfoncé dans l'extrémité d'un tube. L'œil se boulonne à l'œil d'un autre joint avec un boulon M3x10 et son écrou."
    },
    "twin": "legacy-joint-a"
   },
@@ -401,12 +401,12 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "Collar with an eye on its side. It gives a beam a point where a brace can be bolted.",
-    "fr": "Collier avec un œil sur le côté. Il donne à une poutre un point où boulonner un contreventement."
+    "en": "Collar with an eye on its side. It gives a tube a point where a brace can be bolted.",
+    "fr": "Collier avec un œil sur le côté. Il donne à un tube un point où boulonner un contreventement."
    },
    "place": {
-    "en": "Slid over a beam, then bolted to a Joint-A through the eye.",
-    "fr": "Glissé sur une poutre, puis boulonné à un Joint-A par l'œil."
+    "en": "Slid over a tube, then bolted to a Joint-A through the eye.",
+    "fr": "Glissé sur un tube, puis boulonné à un Joint-A par l'œil."
    },
    "twin": "legacy-joint-b"
   },
@@ -452,12 +452,12 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "Coupler with a plug on each side and a flange in the middle. It joins two beams end to end to make a longer leg.",
-    "fr": "Raccord avec un tenon de chaque côté et une collerette au milieu. Il réunit deux poutres bout à bout pour faire une jambe plus longue."
+    "en": "Coupler with a plug on each side and a flange in the middle. It joins two tubes end to end to make a longer leg.",
+    "fr": "Raccord avec un tenon de chaque côté et une collerette au milieu. Il réunit deux tubes bout à bout pour faire une jambe plus longue."
    },
    "place": {
-    "en": "Between two beams, one plug in each tube.",
-    "fr": "Entre deux poutres, un tenon dans chaque tube."
+    "en": "Between two tubes, one plug in each.",
+    "fr": "Entre deux tubes, un tenon dans chacun."
    },
    "twin": "legacy-joint-c"
   },
@@ -539,8 +539,8 @@
     "fr": "Collier surmonté d'une pince ouverte."
    },
    "place": {
-    "en": "Slid over a beam at the lift, the clip under the lift segment.",
-    "fr": "Glissé sur une poutre au niveau du lift, la pince sous le segment de lift."
+    "en": "Slid over a tube at the lift, the clip under the lift segment.",
+    "fr": "Glissé sur un tube au niveau du lift, la pince sous le segment de lift."
    },
    "notes": [
     {
@@ -587,12 +587,12 @@
    ],
    "basis": "shape",
    "role": {
-    "en": "Collar with a plug sticking out sideways. It lets a beam branch off another beam.",
-    "fr": "Collier avec un tenon qui sort sur le côté. Il permet de faire partir une poutre d'une autre poutre."
+    "en": "Collar with a plug sticking out sideways. It lets a tube branch off another tube.",
+    "fr": "Collier avec un tenon qui sort sur le côté. Il permet de faire partir un tube d'un autre tube."
    },
    "place": {
-    "en": "Slid over a beam; the side plug goes into the end of a second beam.",
-    "fr": "Glissé sur une poutre ; le tenon latéral entre dans l'extrémité d'une seconde poutre."
+    "en": "Slid over a tube; the side plug goes into the end of a second tube.",
+    "fr": "Glissé sur un tube ; le tenon latéral entre dans l'extrémité d'un second tube."
    },
    "twin": "legacy-joint-e"
   },
@@ -1066,7 +1066,7 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Hexagonal base with six studs, pressed onto a slot, under the foot of a support.",
+    "en": "Hexagonal base with six studs, pressed onto a socket, under the foot of a support.",
     "fr": "Embase hexagonale à six picots, pressée sur un emplacement, sous le pied d'un support."
    },
    "place": {
@@ -1415,8 +1415,8 @@
    },
    "notes": [
     {
-     "en": "The second image is a dimensioned drawing: one link seen from the side and one from above. The same drawing applies to both links.",
-     "fr": "La seconde image est un dessin coté : un maillon vu de côté et un vu de dessus. Le même dessin vaut pour les deux maillons."
+     "en": "The second image is a dimensioned drawing: one link seen from the side and one from above. It gives the dimensions of the body, the same for both links. The hook is not drawn on it.",
+     "fr": "La seconde image est un dessin coté : un maillon vu de côté et un vu de dessus. Il donne les cotes du corps, le même pour les deux maillons. Le crochet n'y est pas dessiné."
     }
    ]
   },
@@ -5914,8 +5914,8 @@
     "fr": "Sur la boutique en mai 2024"
    },
    "role": {
-    "en": "The train of the Founders Edition, sold on its own: four coaches, 3D printed in one colour, yellow or grey, delivered in a transport box with a foam insert.",
-    "fr": "Le train de la Founders Edition, vendu seul : quatre wagons, imprimés en 3D dans une seule couleur, jaune ou gris, livrés dans une boîte de transport garnie de mousse."
+    "en": "The train of the Founders Edition, sold on its own: four coaches, 3D printed in yellow or grey, delivered in a transport box with a foam insert.",
+    "fr": "Le train de la Founders Edition, vendu seul : quatre wagons, imprimés en 3D en jaune ou en gris, livrés dans une boîte de transport garnie de mousse."
    },
    "place": {
     "en": "On Founders Edition track.",

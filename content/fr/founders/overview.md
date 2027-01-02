@@ -8,7 +8,7 @@ photo: cat:founders-kit-photo-1
 updated: 2027-01-02
 ---
 
-La Founders Edition est le premier MicroCoaster, vendu aux premiers acheteurs. Elle n'est plus produite. Ses propriétaires sont toujours dépannés en pièces détachées.
+La Founders Edition est le premier MicroCoaster, vendu aux premiers acheteurs. Elle n'est plus produite. Ses propriétaires peuvent toujours commander des pièces détachées.
 
 ::shots founders-box-cover | La boîte de la Founders Edition, avec son train jaune | La boîte de la Founders Edition
 
@@ -28,27 +28,36 @@ Le Maveriq a quatre wagons, 16 sièges et 30 roues en acier. Il était imprimé 
 - Des vis M2x5 tiennent les châssis. Des roulements laissent les essieux tourner quand la voie se vrille.
 - Ses formes ont été dessinées pour l'impression 3D en résine (SLA). Celles du train de la Legacy Series, presque le même, sont faites pour le moulage par injection.
 
+## La base
+
+::assembly founders-link | La bille passe d'un cran à l'autre quand on tourne la plateforme
+
+Les plateformes s'accrochent l'une à l'autre : le disque de l'une descend dans l'anneau de l'autre. Elles ont un corps plus épais que celles de la Legacy Series.
+
+- Une petite bille cylindrique dépasse sur le côté du disque. Un ressort la pousse vers l'extérieur.
+- L'intérieur de l'anneau a des crans. La bille tombe dans l'un d'eux et garde l'angle entre les deux plateformes.
+- Pour changer l'angle, tournez la plateforme : la bille rentre, puis ressort dans le cran suivant.
+
 ## Ce qui la distingue
 
-- Les pièces, hors train, sont imprimées en 3D par frittage de poudre (SLS), comme en Legacy Series. Celles de la Legacy Series sont en plus polies, donc plus lisses.
+- Hormis le train, les pièces sont imprimées en 3D par frittage de poudre (SLS), comme en Legacy Series. Celles de la Legacy Series sont en plus polies, donc plus lisses.
 - Les pièces ont leurs propres noms : Tube, Platform-Extension et Crosstie, là où la Legacy Series dit Support-Beam, Feet et Track.
 - Les tubes sont exactement les mêmes que les Support-Beams de la Legacy Series.
 - Les rails sont des tubes en PTFE de 3 mm de diamètre extérieur et 1 mm de diamètre intérieur. Ils se clipsent dans les Crossties.
-- Les plateformes ont un corps plus épais. Dans chaque liaison, un ressort et une petite bille cylindrique aident à régler l'angle et à le garder.
 - Les joints ont la même forme, mais leurs colliers sont lisses à l'intérieur. Ceux de la Legacy Series ont de fines nervures : ils touchent moins le tube et s'enfilent plus facilement.
-- Les segments du lift portent le préfixe FE et se clipsent l'un à l'autre avec un système différent. Sur la boutique, ils sont livrés avec deux maillons plats pour un maillon à crochet, là où les segments Legacy en ont quatre.
+- Les segments du lift portent le préfixe FE et s'assemblent autrement : deux pattes, au bout d'un segment, se vissent sur les côtés du suivant. Sur la boutique, ils sont livrés avec deux maillons plats pour un maillon à crochet, là où les segments Legacy en ont quatre.
 
 ::shots founders-joints-compare | Cinq joints Founders au-dessus des cinq mêmes joints Legacy | En haut, les joints Founders, aux colliers lisses. En bas, les mêmes en Legacy Series, avec leurs nervures
 
 :::warning Ne mélangez pas les voies Founders et Legacy
-Il n'est pas recommandé de mélanger les deux voies. Il n'existe pas d'adaptateur.
+Les deux voies sont différentes et il n'existe pas d'adaptateur pour passer de l'une à l'autre.
 :::
 
 ## Le lift
 
 ::assembly founders-lift | Le Lift-Unit-1, vu de tous les côtés
 
-Le Lift-Unit-1 est électrique. Un accu Li-ion 18650 l'alimente et se recharge par le port USB. Le gros bouton rond règle la vitesse de la chaîne. L'interrupteur est juste à côté.
+Le Lift-Unit-1 est électrique. Un accu Li-ion 18650, non fourni, l'alimente. Il se recharge par le port USB. Le gros bouton rond règle la vitesse de la chaîne. L'interrupteur est juste à côté.
 
 À l'intérieur, l'électronique tient en deux cartes du commerce : un support d'accu « 18650 Battery Shield V3 », qui s'occupe aussi de la charge, et un variateur de vitesse pour moteur.
 
@@ -57,14 +66,14 @@ Le kit a aussi sa propre zone de freinage.
 ## Montage
 
 - Le circuit devient bien plus stable une fois les rails clipsés.
-- Soutenez la voie autant que possible. Une voie qui fléchit prend de l'énergie au train. Avec plus de renforts, le même train atteint la [zone de freinage](/drive/brake-run) bien plus vite.
+- Soutenez la voie autant que possible. Une voie qui fléchit prend de l'énergie au train. Avec plus de renforts, le même train atteint la zone de freinage bien plus vite.
 - Les supports sont les pièces qui cassent le plus souvent. Ne forcez pas dessus en les emboîtant ou en déplaçant le circuit.
 - Un morceau de tapis de tiroir en caoutchouc sous des parties de la voie empêche le circuit de glisser sur la table.
 - La spine centrale ne coulisse pas à travers la zone de freinage. Il faudra peut-être en couper un tronçon entre la fin de la zone de freinage et la base du lift. Rapprochez la zone de freinage de la base du lift pour couper moins.
 
 ## Pièces à commander
 
-Prix en euros. La boutique des pièces Founders n'est pas ouverte en permanence. Chaque pièce ouvre une fiche avec son dessin, sa vue 3D quand la boutique en a une, et son prix.
+Prix en euros. La boutique des pièces Founders n'est pas ouverte en permanence. Chaque pièce ouvre une fiche avec son dessin ou sa vue 3D, et son prix.
 
 ### Structure
 

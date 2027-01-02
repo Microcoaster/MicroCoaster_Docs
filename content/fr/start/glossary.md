@@ -62,8 +62,8 @@ Le lift est la montée du circuit. Le montage d'un kit part de son bloc.
 | **Crête** (crest) | Le haut du lift, où le train est lâché. Elle est faite de Lift-Segment-C. | [Fonctionnement](/drive/lift-hill#fonctionnement) |
 | **Lift** | La montée du circuit. Une chaîne y accroche le train et l'emmène jusqu'en haut. | [Fonctionnement](/drive/lift-hill#fonctionnement) |
 | **Lift-Segment-E** | L'embout qui ferme le haut du lift. La chaîne y fait demi-tour. | [Lift-Segment-E](part:legacy-lift-top) |
-| **Maillon à crochet** (link with hook) | Le maillon qui porte un crochet. Le crochet attrape le taquet sous le train. La chaîne en a un tous les cinq maillons. | [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons) |
-| **Maillon plat** (flat link) | Le maillon sans crochet. La chaîne en a quatre après chaque maillon à crochet. | [De quoi la chaîne est faite](/legacy/chain#de-quoi-la-chaine-est-faite) |
+| **Maillon à crochet** (link with hook) | Le maillon qui porte un crochet. Le crochet attrape le taquet sous le train. Sur la Legacy Series, la chaîne en a un tous les cinq maillons. | [L'ordre des maillons](/legacy/chain#l-ordre-des-maillons) |
+| **Maillon plat** (flat link) | Le maillon sans crochet. Sur la Legacy Series, la chaîne en a quatre après chaque maillon à crochet. | [De quoi la chaîne est faite](/legacy/chain#de-quoi-la-chaine-est-faite) |
 | **Manivelle** (hand crank) | La poignée qui fait tourner à la main le lift du Starter Kit Lite. | [La version à manivelle](/drive/lift-hill#la-version-a-manivelle) |
 | **Pignon** (gear) | La roue dentée du bloc du lift, au pied du lift. La chaîne est guidée jusqu'à lui. | [Poser la chaîne](/legacy/chain#poser-la-chaine) |
 | **Segment du lift** (lift segment) | Un tronçon du lift. Le Lift-Segment-A est la courbe du pied, le Lift-Segment-B le tronçon droit et le Lift-Segment-C la courbe de la crête. La boutique vend chacun avec ses maillons. | [Pièces](/drive/lift-hill#pieces) |

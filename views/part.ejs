@@ -159,7 +159,7 @@
         <% if (showTwin) { %>
           <h2 id="twin"><%= t('parts.twin') %></h2>
           <div class="pgrid pgrid-one"><%- include('partials/partcard', { item: twin }) %></div>
-          <p class="pnote"><%= t('parts.twin_note') %></p>
+          <p class="pnote"><%= t(/^founders-tube-|^legacy-support-beams$/.test(item.id) ? 'parts.twin_same' : 'parts.twin_note') %></p>
         <% } %>
 
         <% if (item.shopText) { %>
