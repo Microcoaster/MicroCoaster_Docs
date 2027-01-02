@@ -71,6 +71,12 @@ A Fundament also goes straight onto a platform. It gives the foot of the support
 
 ::assembly fundament | A Fundament set on the hole of a platform, then a support pushed into it
 
+## A leaning support, from foot to head
+
+The same connections, one after the other, on a whole support of the Legacy Kit helix.
+
+::assembly support-lean | A leaning support, piece by piece: Feet-C, Fundament, two Joint-A and their bolt, Support-D, two more Joint-A and their bolt, then the Track-B
+
 ## A joint too tight or too loose
 
 **A joint is too tight.** The joints grip hard on purpose: the rails put the whole structure under tension. They ease with use. Use the metal tool from the kit as a lever and twist the support into place. A light pass of sandpaper also works.

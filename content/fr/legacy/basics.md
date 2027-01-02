@@ -71,6 +71,12 @@ Un Fundament se pose aussi directement sur une plateforme. Il finit proprement l
 
 ::assembly fundament | Un Fundament posé sur le trou d'une plateforme, puis un support planté dedans
 
+## Un support penché, du pied à la tête
+
+Les mêmes liaisons, à la suite, sur un support entier de l'hélice du Legacy Kit.
+
+::assembly support-lean | Un support penché, pièce par pièce : Feet-C, Fundament, deux Joint-A et leur boulon, Support-D, deux autres Joint-A et leur boulon, puis le Track-B
+
 ## Un joint trop serré ou trop lâche
 
 **Un joint est trop serré.** Les joints serrent fort, et c'est voulu : les rails mettent toute la structure sous tension. Ils s'assouplissent à l'usage. Servez-vous de l'outil métallique du kit comme d'un levier et tournez le support pour le mettre en place. Un léger coup de papier de verre fonctionne aussi.

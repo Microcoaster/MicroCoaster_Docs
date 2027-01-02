@@ -18,6 +18,7 @@ const SPREAD = 2.5, HOLD = 2.0, CARRY = 0.9; // CARRY : le temps d'apporter une 
 
 /* `put` : la pièce du kit que remplace chaque pièce de l'assemblage ; `ride` : la visserie, posée par rapport à une pièce ;
    `carry` : ce qui arrive avec une pièce mobile ; `from` : première planche qui n'est pas encore montée (`there` : les exceptions) ;
+   `base` : toutes les plateformes sont déjà là ;
    `near` : [azimut, hauteur, recul, cible] de la caméra, angles en degrés ; `wide` : d'où l'on voit le circuit entier, à la fin. */
 export const PLACES = {
   'joint-aa': { put: { 0: ['joint-a', 472, 10, 92], 1: ['joint-a', 471, 24, 90] }, ride: { 2: 0, 3: 0 }, carry: { 1: [['support-e', 471, 24, 90]] }, from: 7, near: [60, 16, 190, [472, 24, 92]], wide: [26, 20] },
@@ -26,6 +27,8 @@ export const PLACES = {
   head: { put: { 0: ['support-a', 654, 1, 0], 1: ['hub-c', 654, 25, 0], 2: ['tie-mount', 654, 50, 0] }, from: 11, there: [['base-hex', 654, 10, 0]], near: [35, 24, 300, [654, 32, 0]], wide: [26, 24] },
   track: { put: { 1: ['tie', -70, 49, 0], 2: ['tie', -61, 49, 0], 3: ['tie', -52, 49, 0], 4: ['tie', -43, 49, 0], 5: ['tie', -34, 48, 0], 6: ['tie', -25, 48, 0] }, ride: { 0: 3, 7: 3, 8: 3 }, from: 31, spine: true, near: [75, 30, 185, [-44, 50, 0]], wide: [26, 26] },
   feet: { put: { 0: ['platform-a', 318, 0, -356], 1: ['foot-a', 350, 0, -402], 2: ['base-hex', 350, 4, -402] }, from: 17, near: [72, 30, 270, [338, 8, -384]], wide: [150, 26] },
+  // Un support penché en entier, du pied à la tête ; la caméra suit la pose (`rise` : [pièce qui commence la montée, pièce qui la finit, recul, cible]).
+  'support-lean': { put: { 0: ['foot-c', 380, 0, -245], 1: ['base-hex', 380, 4, -245], 2: ['joint-a', 380, 10, -245], 3: ['joint-a', 379, 24, -242], 6: ['support-d', 379, 24, -242], 7: ['joint-a', 366, 111, -203], 8: ['joint-a', 360, 116, -194], 11: ['hub-b', 360, 116, -194] }, ride: { 4: 2, 5: 2, 9: 7, 10: 7 }, from: 13, base: true, near: [-84, 24, 250, [378, 16, -240]], rise: [[6, 420, [371, 60, -221]], [8, 260, [363, 112, -198]]], wide: [-150, 24] },
   fundament: { put: { 0: ['platform-a', -205, 0, -9], 1: ['base-hex', -226, 10, -19], 2: ['support-a', -226, 1, -19] }, from: 22, there: [['platform-a', -246, 0, -30], ['platform-a', -161, 0, 0]], near: [-20, 30, 250, [-220, 20, -16]], wide: [-25, 26] },
   platforms: { put: { 0: ['platform-a', 835, 0, 46], 1: ['platform-b', 792, 0, 29], 2: ['platform-a', 877, 0, 64] }, from: 10, near: [12, 32, 290, [840, -8, 50]], wide: [26, 26] },
   lift: { put: { 0: ['lift-low', 69, 48, 0], 1: ['lift-straight', 118, 69, 0], 2: ['screw-m2x4', 126, 65, 6], 3: ['screw-m2x4', 126, 65, -6], 4: ['screw-m2x4', 129, 62, 6], 5: ['screw-m2x4', 129, 62, -6] }, from: 4, near: [28, 22, 330, [128, 66, 0]], wide: [30, 20] },
@@ -94,7 +97,7 @@ export function place(kit, def, spec, shapeOf) {
   });
 
   // Le reste du kit : là, ou à venir.
-  const there = new Set((spec.there || []).map(pick)), rest = all.filter((i) => !used.has(i)), later = rest.filter((i) => !there.has(i) && i.plate >= spec.from), veils = new Map(), late = new Set(later);
+  const there = new Set((spec.there || []).map(pick).concat(spec.base ? all.filter((i) => /^platform/.test(i.line.model)) : [])), rest = all.filter((i) => !used.has(i)), later = rest.filter((i) => !there.has(i) && i.plate >= spec.from), veils = new Map(), late = new Set(later);
   const veil = (m) => { if (!veils.has(m)) { const c = m.clone(); c.transparent = true; veils.set(m, c); } return veils.get(m); }; // ce qui apparaît à la fin
   for (const it of rest) {
     const o = it.o = set(solid(it.line, /^screw/.test(it.line.model) ? paint.metal : paint.built), pose7(it.a));
@@ -122,6 +125,9 @@ export function place(kit, def, spec, shapeOf) {
   // D'où vient chaque pièce : le bord du cadre, du côté où elle s'emboîte.
   const right = V().crossVectors(Y, near.d).normalize();
   for (const c of actors) if (c.move) { const axis = c.from.clone().normalize(), s = axis.dot(right); c.off = right.clone().multiplyScalar((s < -0.2 ? -1 : 1) * 0.58 * near.far).addScaledVector(axis, 0.22 * near.far); }
+  // Les vues serrées, l'une après l'autre : la caméra passe à la suivante pendant que la pièce arrive.
+  const views = [near, ...(spec.rise || []).map(([p, far, at]) => ({ from: moves.get(p).t0 - 0.35, far, at: V(...at) }))];
+  const close = (t) => views.slice(1).reduce((a, v) => { const k = smooth((t - v.from) / 1.3); return { at: a.at.clone().lerp(v.at, k), far: a.far + (v.far - a.far) * k }; }, near);
   const pose = (t) => {
     for (const c of actors) {
       const m = c.move;
@@ -142,8 +148,8 @@ export function place(kit, def, spec, shapeOf) {
     for (const m of veils.values()) m.opacity = seen;
     for (const it of later) { it.o.visible = seen > 0.004; it.o.traverse((n) => { if (n.isMesh) n.castShadow = seen > 0.5; }); }
     for (const m of tubes) { m.visible = seen > 0.004; m.castShadow = seen > 0.5; }
-    const k = smooth((t - DONE - 0.15) / (WIDE - DONE - 0.15)), far = near.far * (wide.far / near.far) ** k, w = (far - near.far) / (wide.far - near.far); // un recul régulier à l'œil
-    const at = near.at.clone().lerp(wide.at, w), r = 130 + 570 * w;
+    const c = close(t), k = smooth((t - DONE - 0.15) / (WIDE - DONE - 0.15)), far = c.far * (wide.far / c.far) ** k, w = (far - c.far) / (wide.far - c.far); // un recul régulier à l'œil
+    const at = c.at.clone().lerp(wide.at, w), r = 130 + 570 * w;
     Object.assign(sun, { left: -r, right: r, top: r, bottom: -r });
     sun.updateProjectionMatrix();
     look(at.clone().addScaledVector(near.d.clone().lerp(wide.d, k).normalize(), far), at);
