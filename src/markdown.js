@@ -424,7 +424,7 @@ function directive(name, args, labels) {
   if (name === 'names') {
     const link = (i, text) => `<a class="partlink" href="${labels.prefix}/parts/${i.id}">${thumb(i, 22)}${esc(text || catalogue.title(i, labels.lang))}</a>`;
     const rows = cat.items
-      .filter((i) => i.edition === 'legacy' && i.kind === 'part' && (i.twin || ['legacy-support-beams', 'legacy-track-a'].includes(i.id)))
+      .filter((i) => i.edition === 'legacy' && (i.kind === 'part' && (i.twin || i.id === 'legacy-support-beams') || i.id === 'legacy-track-a'))
       .map((i) => {
         const twin = cat.byId.get(i.twin || (i.id === 'legacy-track-a' ? 'founders-crosstie-a-pack' : ''));
         const fe = i.id === 'legacy-support-beams' ? `<a href="${labels.prefix}/parts?edition=founders&amp;type=support">Tube-A … Tube-E</a>` : twin ? link(twin) : '';
