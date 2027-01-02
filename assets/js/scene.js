@@ -694,25 +694,26 @@ const CHAIN = 85; // la vitesse de la chaîne du lift, en millimètres par secon
 
 /**
  * La vitesse du train tout au long du tour, en millimètres par seconde, un nombre par millimètre. La chaîne le monte sans
- * hâte ; passé la crête, il prend sa vitesse de la hauteur perdue, moins les frottements, puis ralentit au freinage et avant
+ * hâte ; passé la crête, il prend sa vitesse de la hauteur perdue, moins ce que lui prennent les roues, toujours pareil, et l'air,
+ * d'autant plus qu'il va vite : d'une figure à l'autre, il ralentit. Il ralentit encore au freinage et avant
  * le bloc. La pesanteur est réduite : à la vraie vitesse, le tour durerait trois secondes.
  */
 export function pace(line, vehicles) {
   const PULL = 1150;
-  const LOSS = 0.022;
+  const ROLL = 0.047, AIR = 0.00008; // en hauteur perdue par millimètre de voie : les roues ; l'air, par millimètre de hauteur que vaut la vitesse
   const middle = vehicles.reduce((sum, x) => sum + x, 0) / vehicles.length;
   const height = (s) => vehicles.reduce((sum, x) => sum + line.height(s + x), 0) / vehicles.length;
   const free = line.crest - middle; // le milieu du train passe la crête : la chaîne le lâche
   const stops = [[line.length - 25, CHAIN, 900]].concat(line.gap ? [[line.gap[1], 260, 1400]] : []); // [où, vitesse à atteindre, freinage]
   const top = height(free);
   const speed = [];
-  let lost = 0; // ce que les freins ont pris
+  let lost = 0; // ce que les roues, l'air et les freins ont pris
   for (let i = 0; i < Math.ceil(line.length); i++) {
     if (i < free) {
       speed.push(CHAIN);
       continue;
     }
-    const energy = CHAIN * CHAIN + 2 * PULL * (top - height(i) - LOSS * (i - free)) - lost;
+    const energy = CHAIN * CHAIN + 2 * PULL * (top - height(i)) - lost;
     let square = Math.max(energy, CHAIN * CHAIN);
     for (const [where, slow, brake] of stops) {
       if (i > where) continue;
@@ -723,6 +724,7 @@ export function pace(line, vehicles) {
       }
     }
     speed.push(Math.sqrt(square));
+    lost += 2 * PULL * ROLL + AIR * square;
   }
   return (s) => speed[Math.floor(((s % line.length) + line.length) % line.length)] || CHAIN;
 }
