@@ -193,6 +193,53 @@ export function offset(THREE, path, side, down, closed) {
   });
 }
 
+/** Un rail : un tube creux, fendu sur toute sa longueur, la fente tournée vers les traverses. `side` : de quel côté de la voie, et à quelle
+    distance. Rangé anneau par anneau, comme un TubeGeometry : erect() le fait pousser de la même façon. Les deux bouts d'un rail ouvert sont fermés. */
+function channel(THREE, path, side, radius, closed) {
+  const centres = offset(THREE, path, side, 0, closed), count = path.length, rings = closed ? count + 1 : count;
+  const ARC = 12, bore = radius * 0.65, slot = 0.66, tilt = 0.262, W = ARC + 1, per = 2 * W + 4;
+  const at = new Float32Array((rings * per + 4 * W) * 3), normal = new Float32Array(at.length), index = [];
+  const t = new THREE.Vector3(), n = new THREE.Vector3(), d = new THREE.Vector3(), e = new THREE.Vector3(), m = new THREE.Vector3(), q = new THREE.Vector3(), v = new THREE.Vector3();
+  const put = (i, k, r, way) => { q.copy(centres[k]).addScaledVector(m, r).toArray(at, i * 3); way.toArray(normal, i * 3); };
+  for (let i = 0; i < rings; i++) {
+    const k = i % count, a = centres[closed ? (k - 1 + count) % count : Math.max(0, k - 1)], b = centres[closed ? (k + 1) % count : Math.min(count - 1, k + 1)];
+    t.copy(b).sub(a).normalize();
+    n.set(path[k][3], path[k][4], path[k][5]);
+    n.addScaledVector(t, -n.dot(t)).normalize();
+    d.copy(t).cross(n).multiplyScalar(-Math.sign(side) * Math.cos(tilt)).addScaledVector(n, -Math.sin(tilt)); // vers la traverse
+    e.copy(t).cross(d);
+    const base = i * per, tip = !closed && (i === 0 || i === rings - 1);
+    for (let j = 0; j <= ARC; j++) {
+      const angle = slot + (j / ARC) * (2 * Math.PI - 2 * slot);
+      m.copy(d).multiplyScalar(Math.cos(angle)).addScaledVector(e, Math.sin(angle));
+      put(base + j, k, radius, m);
+      put(base + W + j, k, bore, v.copy(m).negate());
+      if (j === 0 || j === ARC) {
+        v.copy(d).multiplyScalar(Math.sin(angle)).addScaledVector(e, -Math.cos(angle)).multiplyScalar(j ? -1 : 1);
+        put(base + 2 * W + (j ? 2 : 0), k, radius, v);
+        put(base + 2 * W + (j ? 3 : 1), k, bore, v);
+      }
+      if (tip) { const cap = rings * per + (i ? 2 * W : 0) + j; v.copy(t).multiplyScalar(i ? 1 : -1); put(cap, k, radius, v); put(cap + W, k, bore, v); }
+    }
+    if (i === rings - 1) continue;
+    const quad = (x, y) => index.push(base + x, base + y, base + per + x, base + y, base + per + y, base + per + x);
+    for (let j = 0; j < ARC; j++) { quad(j, j + 1); quad(W + j + 1, W + j); }
+    quad(2 * W + 1, 2 * W);
+    quad(2 * W + 2, 2 * W + 3);
+  }
+  const each = index.length / (rings - 1) / 6;
+  if (!closed) for (const [c, flip] of [[rings * per, 0], [rings * per + 2 * W, 1]]) for (let j = 0; j < ARC; j++) {
+    const f = [c + j, c + W + j, c + j + 1, c + j + 1, c + W + j, c + W + j + 1];
+    index.push(...(flip ? f : f.reverse()));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(at, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
+  g.setIndex(index);
+  g.parameters = { tubularSegments: rings - 1, radialSegments: each };
+  return g;
+}
+
 /** Un point sur deux : assez pour un tube lisse, deux fois moins de triangles. */
 const thin = (path) => path.filter((q, i) => i % 2 === 0 || i === path.length - 1);
 
@@ -829,7 +876,7 @@ function erect(THREE, { fall, high }) {
       for (const { mesh, from, time, rings, each } of lines) {
         const u = soft((now - from) / time);
         mesh.visible = u > 0;
-        mesh.geometry.setDrawRange(0, Math.floor(rings * u) * each);
+        mesh.geometry.setDrawRange(0, u < 1 ? Math.floor(rings * u) * each : Infinity);
       }
     },
   };
@@ -992,7 +1039,7 @@ export async function view(canvas, options) {
     else if (data.track.line && line.model === 'spine') object = new THREE.Mesh(tube(THREE, offset(THREE, data.track.line, 0, data.track.spineOffset, false), data.track.spineRadius, false));
     else if (data.track.line && line.model === 'rail') {
       object = new THREE.Group();
-      for (const side of [-1, 1]) object.add(new THREE.Mesh(tube(THREE, offset(THREE, data.track.line, (side * data.track.gauge) / 2, 0, false), data.track.railRadius, false)));
+      for (const side of [-1, 1]) object.add(new THREE.Mesh(channel(THREE, data.track.line, (side * data.track.gauge) / 2, data.track.railRadius, false)));
     } else if (line.model === 'crank-unit') object = crankUnit(THREE, data.unit);
     else if (line.model === 'spine' && data.track.spine) {
       object = new THREE.Group();
@@ -1002,7 +1049,7 @@ export async function view(canvas, options) {
       // Les deux rails font le tour entier : sur le bloc et le lift, puis sur la voie.
       const loop = thin(data.track.lift.slice(0, -1)).concat(thin(data.track.path.slice(0, -1)));
       object = new THREE.Group();
-      for (const side of [-1, 1]) object.add(new THREE.Mesh(tube(THREE, offset(THREE, loop, (side * data.track.gauge) / 2, 0, true), data.track.railRadius, true)));
+      for (const side of [-1, 1]) object.add(new THREE.Mesh(channel(THREE, loop, (side * data.track.gauge) / 2, data.track.railRadius, true)));
     } else {
       const proto = parts.get(line.model);
       if (!proto) continue;
