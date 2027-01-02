@@ -50,7 +50,7 @@ function grow(kit, view, own = { old: kit.legacy, data: kit.plus, moves: kit.mov
   each(rows(old, /^bridge-straight$/), (l, a) => add(l, a, { until: SLIDE - 0.2 }));
   each(rows(data, /^tie$/), (l, a, i, n) => add(l, a, { from: TIES + (1.6 * i) / n, fresh: true }));
   each(rows(data, /^chain/), (l, a, i, n) => add(l, a, { from: CHAIN + (0.6 * i) / n, tone: tone.chain, low: 25 }));
-  each(rows(data, /^screw-m2x4/), (l, a) => { if (Math.abs(a[2]) < 9) add(l, a, { from: CHAIN - 0.8, tone: tone.steel, low: 0 }); });
+  each(rows(data, /^screw-m2x4/), (l, a) => { if (!own.keep && Math.abs(a[2]) < 9) add(l, a, { from: CHAIN - 0.8, tone: tone.steel, low: 0 }); });
   const walk = rows(data, /^(catwalk|railing)/), brake = (l) => l.at[2] < -100;
   for (const l of walk.filter(brake)) add(l, l.at, { tone: /bracket|link/.test(l.model) ? null : tone.walk }); // celle du freinage est dans le kit
   walk.filter((l) => !brake(l)).sort((x, y) => /^railing/.test(x.model) - /^railing/.test(y.model) || x.at[0] - y.at[0]).forEach((l, i, all) => add(l, l.at, { from: WALK + (1.1 * i) / all.length, tone: /bracket|link/.test(l.model) ? null : tone.walk }));
@@ -100,10 +100,8 @@ function grow(kit, view, own = { old: kit.legacy, data: kit.plus, moves: kit.mov
     m.castShadow = true;
     cars[p.of[i]].add(m);
   });
-  // Le frein du Starter Kit : le train y perd les deux tiers de sa vitesse, et finit doucement jusqu'au lift.
-  const rest = (i) => line.length - data.track.path.slice(i).reduce((n, q, k, l) => (k ? n + Math.hypot(q[0] - l[k - 1][0], q[1] - l[k - 1][1], q[2] - l[k - 1][2]) : 0), 0), rub = own.keep ? [rest(data.track.spine[0][1]), rest(data.track.spine[1][0])] : null;
   const START = 170, table = [];
-  { let s = START; for (let i = 0; i < 6000 && s < line.length + START; i++) { table.push(s); s += Math.max(speed(s) * HURRY, s < line.crest ? 230 : 0) * (own.keep && s > line.crest ? 1 - 0.68 * smooth((s - rub[0]) / (rub[1] - rub[0])) : 1) * 0.01; } }
+  { let s = START; for (let i = 0; i < 6000 && s < line.length + START; i++) { table.push(s); s += Math.max(speed(s) * HURRY, s < line.crest ? 230 : 0) * 0.01; } }
   const run = table.length * 0.01, END = GO + run + 0.9;
 
   /* Ce qui suit l'Immelmann tourne autour de l'entrée de sa base : tout le bloc reste d'une pièce pendant qu'il s'écarte. */

@@ -53,16 +53,16 @@ Un frein à friction de force réglable, en nylon, pour le Starter Kit et le Leg
 
 ### Sur un Starter Kit
 
-Notre proposition pour poser la zone de freinage devant le lift du Starter Kit. Le circuit s'ouvre à deux endroits, là où sa base est droite : devant le bloc du lift, et de l'autre côté. Une moitié recule d'un bloc, sans rien démonter de ses supports, et le circuit s'allonge d'environ 23 cm.
+Notre proposition pour poser la zone de freinage devant le lift du Starter Kit. Le circuit s'ouvre à deux endroits, là où sa base est droite : devant le bloc du lift, et de l'autre côté. Une moitié recule d'un bloc, sans rien démonter de ses supports, et le circuit s'allonge d'environ 30 cm.
 
-::assembly starter-brake | Le Starter Kit s'ouvre, reçoit la Brake-Run Expansion et trois plateformes en face, puis la voie revient et le train ralentit avant le lift
+::assembly starter-brake | Le Starter Kit s'ouvre, reçoit la Brake-Run Expansion et quatre plateformes de chaque côté, puis la voie revient et le train ralentit avant le lift
 
 1. Retirez les rails, les traverses et la spine. Décrochez les plateformes aux deux endroits et reculez la moitié libre.
-2. Devant le lift, accrochez les trois [Platform-B](part:legacy-platform-b) de l'extension et montez le segment sur ses quatre pieds. Un seul [Support-A](part:legacy-support-beams) par jambe suffit : la voie arrive bas à cet endroit.
-3. En face, accrochez trois autres Platform-B, avec un support de plus au milieu. Son Support-B vient de l'extension, où il reste libre.
+2. Devant le lift, accrochez quatre [Platform-B](part:legacy-platform-b), dont les trois de l'extension, et montez le segment sur ses quatre pieds. Un seul [Support-A](part:legacy-support-beams) par jambe suffit : la voie arrive bas à cet endroit.
+3. En face, accrochez quatre autres Platform-B, avec deux supports de plus. Leurs Support-B viennent de l'extension, où ils restent libres.
 4. Reposez la spine, en la coupant aux deux bouts du segment, puis les traverses et les rails.
 
-En plus de l'extension, il faut trois Platform-B, un [Feet-A](part:legacy-feet-a), un [Fundament](part:legacy-fundament), quatre [Joint-A](part:legacy-joint-a), deux [boulons et écrous](part:legacy-bolt-nut), un [Track-C](part:legacy-track-c), un [clip de spine](part:legacy-spine-clip) et environ 17 [Track-A](part:legacy-track-a). Sur notre modèle 3D, chaque rail s'allonge de 45 cm et la spine de 26 cm : [les lots de voie](/legacy/expansions#les-lots-de-voie) en contiennent.
+En plus de l'extension, il faut cinq Platform-B, deux [Feet-A](part:legacy-feet-a), deux [Fundament](part:legacy-fundament), huit [Joint-A](part:legacy-joint-a), quatre [boulons et écrous](part:legacy-bolt-nut), deux [Track-C](part:legacy-track-c), deux [clips de spine](part:legacy-spine-clip) et environ 32 [Track-A](part:legacy-track-a). Sur notre modèle 3D, chaque rail s'allonge de 60 cm et la spine de 41 cm : [les lots de voie](/legacy/expansions#les-lots-de-voie) en contiennent.
 
 ## Passerelle du lift
 
