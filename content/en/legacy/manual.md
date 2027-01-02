@@ -19,7 +19,7 @@ The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the clim
 
 ::assembly assemble-legacy | The whole build, in the order of the manual: the lift, each element with its supports, the spine, the crossties, the rails, the chain, then the train
 
-::assembly on-ride | One lap on board the Legacy Kit: the lift, the Immelmann, the corkscrew, the helix, the brake run and the final curve
+::assembly on-ride | One lap on board the Legacy Kit: the lift, the Immelmann, the corkscrew, the helix, the second corkscrew, the brake run and the final curve
 
 :::note Before you start
 Count your parts against the [index](/legacy/manual#16-parts-index) and read [Before you build](/start/before-you-build).

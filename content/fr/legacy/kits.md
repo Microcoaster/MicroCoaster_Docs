@@ -55,7 +55,7 @@ Le kit d'entrée à lift motorisé : un circuit compact avec un lift d'un segmen
 
 ### Legacy Kit
 
-Le circuit comprend un lift, un [Immelmann](/layout/immelmann), un [corkscrew](/layout/corkscrew), une [hélice à plat](/layout/helix), une [zone de freinage](/drive/brake-run) et une courbe finale.
+Le circuit comprend un lift, un [Immelmann](/layout/immelmann), un [corkscrew](/layout/corkscrew), une [hélice à plat](/layout/helix), un second corkscrew, une [zone de freinage](/drive/brake-run) et une courbe finale.
 
 ::gallery kit-legacy-kit 1,2,7 | Le circuit entier, le train dans la première descente sous le sommet du lift, et le train sur la zone de freinage avec sa passerelle
 

@@ -16,8 +16,8 @@ Commencez par celui de votre kit. Ses pièces sont toutes dans la boîte.
 
 ::circuit lite | legacy/lite-manual | Starter Kit Lite | 1 m de voie, lift à manivelle | Une boucle simple, sans inversion. Le plus court à monter.
 ::circuit starter | legacy/starter-manual | Starter Kit | 80 × 30 cm, 1,5 m de voie, 1 inversion | La voie passe au-dessus du lift, et le train se retourne dans un corkscrew.
-::circuit legacy | legacy/manual | Legacy Kit | 150 × 65 cm, 3,5 m de voie, 2 inversions | Un Immelmann, un corkscrew, une hélice et une zone de freinage.
-::circuit plus | legacy/plus-layout | Legacy Plus | 169 × 60 cm, 4 m de voie, 2 inversions | Le Legacy Kit avec un lift plus haut et deux passages de bosses. Ce tracé est une proposition.
+::circuit legacy | legacy/manual | Legacy Kit | 150 × 65 cm, 3,5 m de voie, 3 inversions | Un Immelmann, deux corkscrews, une hélice et une zone de freinage.
+::circuit plus | legacy/plus-layout | Legacy Plus | 169 × 60 cm, 4 m de voie, 3 inversions | Le Legacy Kit avec un lift plus haut et deux passages de bosses. Ce tracé est une proposition.
 
 ## D'autres circuits à essayer
 

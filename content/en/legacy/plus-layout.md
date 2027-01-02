@@ -19,9 +19,9 @@ A layout that uses everything in the [Legacy Plus Kit](part:kit-legacy-plus-kit)
 
 | | Legacy Kit | Legacy Plus |
 |---|---|---|
-| Length | 1,189 mm | 1,690 mm |
-| Depth | 639 mm | 598 mm |
-| Height | 342 mm | 463 mm |
+| Length | 150 cm | 169 cm |
+| Depth | 65 cm | 60 cm |
+| Height | 35.5 cm | 46 cm |
 | Track after the lift crest | 3.07 m | 4.21 m |
 
 The numbers follow the train, from the lift to the way back from the Immelmann:

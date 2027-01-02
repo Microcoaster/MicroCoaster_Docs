@@ -19,9 +19,9 @@ Un tracé qui utilise tout ce que contient le [Legacy Plus Kit](part:kit-legacy-
 
 | | Legacy Kit | Legacy Plus |
 |---|---|---|
-| Longueur | 1 189 mm | 1 690 mm |
-| Profondeur | 639 mm | 598 mm |
-| Hauteur | 342 mm | 463 mm |
+| Longueur | 150 cm | 169 cm |
+| Profondeur | 65 cm | 60 cm |
+| Hauteur | 35,5 cm | 46 cm |
 | Voie après la crête du lift | 3,07 m | 4,21 m |
 
 Les numéros suivent le train, du lift au retour de l'Immelmann :

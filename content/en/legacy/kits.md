@@ -55,7 +55,7 @@ The entry kit with a motorised lift: a compact layout with a lift of one straigh
 
 ### Legacy Kit
 
-The layout has a lift, an [Immelmann](/layout/immelmann), a [corkscrew](/layout/corkscrew), a [flat helix](/layout/helix), a [brake run](/drive/brake-run) and a final curve.
+The layout has a lift, an [Immelmann](/layout/immelmann), a [corkscrew](/layout/corkscrew), a [flat helix](/layout/helix), a second corkscrew, a [brake run](/drive/brake-run) and a final curve.
 
 ::gallery kit-legacy-kit 1,2,7 | The whole layout, the train on the first drop below the top of the lift, and the train on the brake run with its catwalk
 

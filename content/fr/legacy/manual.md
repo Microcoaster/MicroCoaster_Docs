@@ -19,7 +19,7 @@ La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la mo
 
 ::assembly assemble-legacy | Tout le montage, dans l'ordre du manuel : le lift, chaque élément avec ses supports, la spine, les traverses, les rails, la chaîne, puis le train
 
-::assembly on-ride | Un tour à bord du Legacy Kit : le lift, l'Immelmann, le corkscrew, l'hélice, la zone de freinage et la courbe finale
+::assembly on-ride | Un tour à bord du Legacy Kit : le lift, l'Immelmann, le corkscrew, l'hélice, le second corkscrew, la zone de freinage et la courbe finale
 
 :::note Avant de commencer
 Comptez vos pièces avec l'[index](/legacy/manual#16-index-des-pieces) et lisez [Avant de monter](/start/before-you-build).

@@ -16,8 +16,8 @@ Start with the one of your kit. All its parts are in the box.
 
 ::circuit lite | legacy/lite-manual | Starter Kit Lite | 1 m of track, hand-cranked lift | A simple loop with no inversion. The shortest to build.
 ::circuit starter | legacy/starter-manual | Starter Kit | 80 × 30 cm, 1.5 m of track, 1 inversion | The track passes over the lift, and the train turns over in a corkscrew.
-::circuit legacy | legacy/manual | Legacy Kit | 150 × 65 cm, 3.5 m of track, 2 inversions | An Immelmann, a corkscrew, a helix and a brake run.
-::circuit plus | legacy/plus-layout | Legacy Plus | 169 × 60 cm, 4 m of track, 2 inversions | The Legacy Kit with a taller lift and two runs of hills. This layout is a proposal.
+::circuit legacy | legacy/manual | Legacy Kit | 150 × 65 cm, 3.5 m of track, 3 inversions | An Immelmann, two corkscrews, a helix and a brake run.
+::circuit plus | legacy/plus-layout | Legacy Plus | 169 × 60 cm, 4 m of track, 3 inversions | The Legacy Kit with a taller lift and two runs of hills. This layout is a proposal.
 
 ## More layouts to try
 

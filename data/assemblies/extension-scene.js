@@ -32,7 +32,7 @@ function onward(q, dir, low, steep = 0.42) {
  * Le film d'une extension. `core` : sa voie [{ P, t, n }], prolongée des deux côtés jusqu'aux hauteurs `low` ; `put(piece)` pose ses pièces et
  * rend { joints, legs, seats } ; `view` : l'œil ; `tied`, `spined` : si l'extension apporte ses traverses et sa spine.
  */
-function film(kit, { core, low, put, view, tied, spined, lift = null, start, drag = () => 1, near = [100, 100], extent = 900 }) {
+function film(kit, { core, low, put, view, tied, spined, lift = null, start, drag = () => 1, meet = null, leave = null, mounts = [], near = [100, 100], extent = 900 }) {
   const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 700 }), { scene, camera, look, paint } = set, tools = rig(kit, set);
   const before = onward(core[0], -1, low[0]).reverse(), after = onward(core[core.length - 1], 1, low[1]), raw = [...before, ...core, ...after];
   raw.forEach((q, i) => (q.s = i ? raw[i - 1].s + q.P.distanceTo(raw[i - 1].P) : 0));
@@ -60,17 +60,22 @@ function film(kit, { core, low, put, view, tied, spined, lift = null, start, dra
   setA.joints.reverse();
   setA.types.reverse();
   for (const way of [setA, chain(guide(read, [tipB.clone(), [B + near[1] * 0.75, to]]))]) { const more = lay(tools, way); base.pieces.push(...more.pieces); base.holes.push(...more.holes); }
+  for (const h of made.holes || []) { base.pieces.push(h.body); base.holes.push(h); spots.push([raw.reduce((a, q) => (q.s > A && Math.hypot(q.P.x - h.at.x, q.P.z - h.at.z) < Math.hypot(a.P.x - h.at.x, a.P.z - h.at.z) ? q : a)).s, 4]); }
   for (let s = A - near[0]; s > from + HIDE; s -= 150) spots.push([s, 50]);
   for (let s = B + near[1]; s < to - HIDE; s += 150) spots.push([s, 50]);
   const thin = raw.filter((q, i) => i % 2 === 0 && q.s >= from && q.s <= to), held = stand(tools, { read, thin, spots, base, legs: made.legs, grounds: made.seats });
 
   // La voie, en trois morceaux : ce que l'extension apporte est noir.
   const part = (a, b) => Array.from({ length: Math.max(3, Math.ceil((b - a) / 4) + 1) }, (_, i) => { const s = a + ((b - a) * i) / Math.max(2, Math.ceil((b - a) / 4)), q = read(s); q.s = s; return q; });
-  const runs = [[from, A, false, true, true], [A, B, tied, spined, true], [B, to, false, true, true]].map(([a, b, fresh, spine]) => {
-    const ties = fresh || spine ? Math.round((b - a) / PITCH) : 0, list = part(a, b), ink = fresh ? paint.fresh : paint.built;
-    const track = tools.track(list, { count: ties, at: (u) => read(a + u * (b - a)), spine: ink, tie: ink });
+  // `meet`, `leave` : là où la voie arrive au lift et là où elle le quitte ; en dehors, elle a sa spine et ses traverses comme partout.
+  const arcOf = (P) => raw.reduce((best, q) => (q.P.distanceTo(P) < best.P.distanceTo(P) ? q : best)).s, E0 = meet ? arcOf(meet) : A, E = leave ? arcOf(leave) : B, taken = mounts.map(({ P, half }) => [arcOf(P), half]);
+  const runs = [[from, A, false, true], ...(meet ? [[A, E0, false, true]] : []), [E0, E, tied, spined], ...(leave ? [[E, B, false, true]] : []), [B, to, false, true]].map(([a, b, fresh, spine]) => {
+    // Une traverse tous les 9,4 mm, sauf là où la tête d'un support tient déjà la voie.
+    const n = Math.round((b - a) / PITCH), at = fresh || spine ? Array.from({ length: n }, (_, i) => a + ((i + 0.5) / n) * (b - a)).filter((s) => !taken.some(([m, half]) => Math.abs(m - s) < half)) : [];
+    const ties = at.length, list = part(a, b), ink = fresh ? paint.fresh : paint.built;
+    const track = tools.track(list, { count: ties, at: (u) => read(at[Math.min(ties - 1, Math.floor(u * ties))]), spine: ink, tie: ink });
     if (!spine) track.lines[0].visible = false;
-    return { a, b, fresh, spine, ties, list };
+    return { a, b, fresh, spine, ties, at, list };
   });
 
   // Le train : la vitesse de sa hauteur, au ralenti ; sur le lift, celle de la chaîne.
@@ -94,8 +99,8 @@ function film(kit, { core, low, put, view, tied, spined, lift = null, start, dra
     const row = (o) => { o.holder.matrix.decompose(p, q, k); return [...p.toArray().map(r2), ...q.toArray().map(r4), ...(Math.abs(o.sy - 1) > 1e-3 ? [r4(o.sy)] : [])]; };
     const pack = (list, extra = {}) => { const by = new Map(); list.forEach((o, n) => { if (!by.has(o.model)) by.set(o.model, { model: o.model, ...extra, instances: [], ...(extra.built ? {} : { order: [] }) }); const l = by.get(o.model); l.instances.push(row(o)); if (l.order) l.order.push(n); }); return [...by.values()]; };
     const tube = (r, model, radius, side, drop, extra) => ({ model, ...extra, radius, points: r.list.filter((_, i) => i % 2 === 0 || i === r.list.length - 1).map((s) => s.P.clone().addScaledVector(s.t.clone().cross(s.n).normalize(), side).addScaledVector(s.n, drop).toArray().map(r2)) });
-    const tie = (r, extra) => ({ model: 'tie', ...extra, instances: Array.from({ length: r.ties }, (_, i) => { const s = read(r.a + ((i + 0.5) / r.ties) * (r.b - r.a)); turn.setFromRotationMatrix(frame(s.P, s.n, s.t)); return [...s.P.toArray().map(r2), ...turn.toArray().map(r4)]; }) });
-    const rails = (r, extra) => [-9, 9].map((d) => tube(r, 'rail', 1.7, d, 0, extra)), old = { built: true }, mid = runs[1], sides = [runs[0], runs[2]];
+    const tie = (r, extra) => ({ model: 'tie', ...extra, instances: Array.from({ length: r.ties }, (_, i) => { const s = read(r.at[i]); turn.setFromRotationMatrix(frame(s.P, s.n, s.t)); return [...s.P.toArray().map(r2), ...turn.toArray().map(r4)]; }) });
+    const rails = (r, extra) => [-9, 9].map((d) => tube(r, 'rail', 1.7, d, 0, extra)), old = { built: true }, mid = runs[meet ? 2 : 1], sides = runs.filter((r) => r !== mid);
     const mine = tools.made.slice(0, own).filter((o) => o.fresh), rest = tools.made.filter((o, i) => i >= own || !o.fresh);
     return {
       units: 'mm', model: kit.legacy.model, extent, ratio: 1.6, train: kit.legacy.train, groups: true, pace: view.pace, high: view.high, ...(lift ? { chain: lift.data.chain } : {}),
@@ -132,21 +137,22 @@ function length(kit) {
 
 /* ---------- Height : le lift du Legacy Plus, dont le troisième segment droit et ses deux chevalets viennent de l'extension ---------- */
 function height(kit) {
-  const data = kit.plus, T = data.track, near = (a) => Math.abs(a[2]) < 96 && a[0] > -90 && a[0] < 800, EDGE = 790;
+  const data = kit.plus, T = data.track, near = (a) => Math.abs(a[2]) < 96 && a[0] > -130 && a[0] < 800, EDGE = 769; // le point le plus bas : après, le vrai circuit remonte vers son Immelmann ; ici la voie continue à plat
   const fresh = new Set(kit.moves.parts.filter((l) => l.box === 'height' && Math.abs(l.at[0] - 587) > 3).map((l) => `${l.model}|${l.at.slice(0, 3).map((v) => Math.round(v)).join()}`).concat('platform-c|509,0,0'));
-  const lines = data.steps.flatMap((s) => s.parts).filter((l) => l.model && !/^(tie|spine|rail|chain|bridge|catwalk|railing|screw-m2x5)/.test(l.model));
-  const pieces = rows(lines).filter(({ model, a }) => near(a) && !/^platform-[de]/.test(model)).filter(({ model, a }) => (/^platform/.test(model) ? Math.abs(a[2]) < 1 : true) && !(model === 'tie-mount' && Math.abs(a[2]) > 2) && !(a[0] > 755 && a[2] > 40)); // là, les supports du retour de l'Immelmann
-  const path = T.path.findIndex((q, i) => i > 60 && q[0] > EDGE), list = [...T.lift.slice(0, -1), ...T.path.slice(0, path + 1)].map((q) => ({ P: V(...q.slice(0, 3)), n: V(...q.slice(3, 6)), k: 0 })), lead = list[0];
-  list.unshift({ P: V(-85, lead.P.y, 0), n: V(0, 1, 0), k: 0 });
+  const lines = data.steps.flatMap((s) => s.parts).filter((l) => l.model && !/^(tie|spine|rail|chain|catwalk|railing|screw-m2x5)/.test(l.model));
+  const spare = ({ model, a }) => (model === 'screw-m2x4' && a[2] < -12) || ([610, 791.9].some((x) => Math.hypot(a[0] - x, a[2]) < 14) && a[1] < 70 && !/^platform/.test(model)); // les vis de la passerelle, et les deux têtes faites pour la suite du vrai circuit
+  const pieces = rows(lines).filter((o) => !spare(o)).filter(({ model, a }) => (near(a) || (model === 'platform-c' && Math.abs(a[0] - 861) < 1)) && !/^platform-[de]/.test(model)).filter(({ model, a }) => (/^platform/.test(model) ? Math.abs(a[2]) < 1 : true) && !(model === 'tie-mount' && Math.abs(a[2]) > 2) && !(a[0] > 755 && a[2] > 40)); // là, les supports du retour de l'Immelmann
+  const q3 = (q) => ({ P: V(...q.slice(0, 3)), n: V(...q.slice(3, 6)), k: 0 }), path = T.path.findIndex((q, i) => i > 60 && q[0] > EDGE), last = T.path.findLastIndex((q) => q[0] < -138);
+  const list = [...T.path.slice(last), ...T.lift.slice(0, -1), ...T.path.slice(0, path + 1).map((q) => [q[0], q[1], 0, q[3], q[4], 0])].map(q3); // la fin de la voie par le Track-Bridge, le lift, puis la descente, gardée dans l'axe
   const core = list.filter((q, i) => !i || q.P.distanceTo(list[i - 1].P) > 0.5);
   core.forEach((q, i) => (q.t = core[Math.min(core.length - 1, i + 1)].P.clone().sub(core[Math.max(0, i - 1)].P).normalize()));
   const links2 = data.steps.flatMap((s) => s.parts).filter((l) => /^chain-link/.test(l.model)).map(({ model, instances }) => ({ model, instances: instances.map((a) => a.slice(0, 7).map((v, i) => (i < 3 ? r2(v) : r4(v)))) }));
   const crest = core.reduce((a, q) => (q.P.y > a[0] ? [q.P.y, a[1] + 0] : a), [0, 0])[0], flat = pieces.filter(({ model }) => /^platform/.test(model)).sort((p, q) => p.a[0] - q.a[0]);
   return film(kit, {
-    core, low: [50, 62], tied: false, spined: false, start: crest + 12, near: [40, 95], extent: 1000, lift: { data, speed: 110, links: links2 },
+    core, low: [50, 62], tied: false, spined: false, start: crest + 12, near: [100, 125], extent: 1000, lift: { data, speed: 110, links: links2 }, leave: V(...T.path[0].slice(0, 3)), meet: V(...T.lift[0].slice(0, 3)), mounts: pieces.filter((o) => /^(tie-mount|bridge)/.test(o.model)).map(({ model, a }) => ({ P: V(a[0], a[1], a[2]), half: model === 'tie-mount' ? 0.62 * PITCH : 21 })),
     put: (piece) => {
       for (const o of pieces) piece(o.model, matrix(o.a), o.sy, fresh.has(`${o.model}|${o.a.slice(0, 3).map((v) => Math.round(v)).join()}`));
-      return { joints: [V(-122.6, 0, 0), V(798.4, 0, 0)], legs: legsOf(pieces), seats: spotsOf(pieces) };
+      return { joints: [V(-160.6, 0, 0), V(861, 0, 0)], holes: [{ at: V(791.9, 0, 0), side: V(0, 0, 1), body: [V(722.8, 0, 0), V(861, 0, 0)], slots: { 1: true, [-1]: true } }], legs: legsOf(pieces), seats: spotsOf(pieces) };
     },
     view: { target: [350, 215, 0], dir: [-0.62, 0.3, 1], far: 3300, pace: 0.07, high: 70, still: 0.45 },
   });
