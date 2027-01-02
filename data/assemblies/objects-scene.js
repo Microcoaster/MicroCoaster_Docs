@@ -4,6 +4,7 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { GLTFLoader } from '/vendor/three/addons/GLTFLoader.js';
 import { add, mat, steel, dark, black, cutter, tape } from './tools.js';
+import { contents } from './founders-content.js';
 import { founders } from './founders-parts.js';
 import { trainPieces } from '/js/scene.js';
 
@@ -70,11 +71,14 @@ Object.assign(SCENES, founders(() => unit), {
   'fe-hex-m3': { view: [-0.35, 1, 0.75], white: true, make: () => [put(allen(2.5, 56, 22, 5), 0, 0, [Math.PI / 2, 0, -0.42])] },
   'fe-hex-m2': { view: [-0.35, 1, 0.75], white: true, fill: 0.85, make: () => [put(allen(1.5, 44, 16, 3.5), 0, 0, [Math.PI / 2, 0, -0.42])] },
 });
+// Le contenu de la boîte Founders, à plat (image large).
+const cover = await new THREE.TextureLoader().loadAsync('/img/catalogue/founders-box-cover.webp').then((map) => { map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16; return { map, ratio: map.image.width / map.image.height }; });
+SCENES['founders-content'] = { view: [0, 1, 0.36], white: true, tint: ['#fbfcfd', '#a8afc2'], ratio: 1.5, fill: 1.24, make: () => contents({ scene: (id) => SCENES[id].make(), train: () => train(), key: (m) => SCENES[`fe-hex-m${m}`].make()[0], cover }) };
 window.names = Object.keys(parts);
 window.draw = (id, size) => {
-  const { view, make, fill = 1, white = false } = SCENES[id], scene = new THREE.Scene(), all = new THREE.Group();
+  const { view, make, fill = 1, white = false, ratio = 1, tint } = SCENES[id], scene = new THREE.Scene(), all = new THREE.Group();
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 512;
-  const shade = g.createLinearGradient(0, 0, 0, 512); shade.addColorStop(0, '#d9dce1'); shade.addColorStop(1, '#c3c6cd'); g.fillStyle = white ? '#ffffff' : shade; g.fillRect(0, 0, 512, 512);
+  const shade = g.createLinearGradient(0, 0, 0, 512); shade.addColorStop(0, '#d9dce1'); shade.addColorStop(1, '#c3c6cd'); const sky = tint && g.createLinearGradient(60, 0, 452, 512); if (sky) tint.forEach((k, i) => sky.addColorStop(i, k)); g.fillStyle = sky || (white ? '#ffffff' : shade); g.fillRect(0, 0, 512, 512);
   scene.background = new THREE.CanvasTexture(c); scene.background.colorSpace = THREE.SRGBColorSpace;
   for (const m of make()) all.add(m);
   all.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
@@ -89,32 +93,32 @@ window.draw = (id, size) => {
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
   scene.add(key, key.target, fill2, floor);
   // Le cadrage : les sommets projetés remplissent la case, avec la même marge pour tous.
-  const camera = new THREE.PerspectiveCamera(16, 1, 1, 6000), dir = V(...view).normalize();
+  const camera = new THREE.PerspectiveCamera(16, ratio, 1, 20000), dir = V(...view).normalize();
   let far = R / Math.sin((8 * Math.PI) / 180), aim = mid.clone();
   for (let turn = 0; turn < 6; turn++) {
     camera.position.copy(aim).addScaledVector(dir, far); camera.lookAt(aim); camera.updateMatrixWorld(true);
     let [x0, x1, y0, y1] = [9, -9, 9, -9]; const p = V();
-    all.traverse((o) => { if (!o.isMesh) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).project(camera); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); } });
+    all.traverse((o) => { if (!o.isMesh || o.isInstancedMesh) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).project(camera); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); } });
     const k = Math.tan((8 * Math.PI) / 180) * far, r = V().setFromMatrixColumn(camera.matrixWorld, 0), u = V().setFromMatrixColumn(camera.matrixWorld, 1);
-    aim.addScaledVector(r, ((x0 + x1) / 2) * k).addScaledVector(u, ((y0 + y1) / 2) * k);
+    aim.addScaledVector(r, ((x0 + x1) / 2) * k * ratio).addScaledVector(u, ((y0 + y1) / 2) * k);
     far *= Math.max(x1 - x0, y1 - y0) / (1.56 * fill);
   }
   camera.position.copy(aim).addScaledVector(dir, far); camera.lookAt(aim);
-  renderer.setPixelRatio(1); renderer.setSize(size, size, false);
+  renderer.setPixelRatio(1); const tall = Math.round(size / ratio); renderer.setSize(size, tall, false);
   renderer.render(scene, camera);
   if (!white) return renderer.domElement.toDataURL('image/png');
   // Fond blanc : la lumière suit l'œil et se promène un peu, la moyenne des vues donne une ombre douce sous la pièce.
-  const gl = renderer.getContext(), raw = new Uint8Array(size * size * 4), total = new Float32Array(size * size * 4), right = V().setFromMatrixColumn(camera.matrixWorld, 0), flat = V(dir.x, 0, dir.z).normalize(), N = 72;
+  const gl = renderer.getContext(), raw = new Uint8Array(size * tall * 4), total = new Float32Array(size * tall * 4), right = V().setFromMatrixColumn(camera.matrixWorld, 0), flat = V(dir.x, 0, dir.z).normalize(), N = 72;
   floor.material.opacity = 0.36; key.shadow.radius = 3;
   for (let i = 0; i < N; i++) {
     const a = i * 2.39996, w = 0.6 * Math.sqrt((i + 0.5) / N);
     key.position.copy(mid).addScaledVector(V(0, 2.1, 0).addScaledVector(right, -0.42 + w * Math.cos(a)).addScaledVector(flat, 0.45 + w * Math.sin(a)), R * 2.4);
     renderer.render(scene, camera);
-    gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, raw);
+    gl.readPixels(0, 0, size, tall, gl.RGBA, gl.UNSIGNED_BYTE, raw);
     for (let k = 0; k < raw.length; k++) total[k] += raw[k];
   }
-  const sum = document.createElement('canvas'), ink = sum.getContext('2d'), out = ink.createImageData(sum.width = sum.height = size, size);
-  for (let y = 0; y < size; y++) for (let k = 0; k < size * 4; k++) out.data[(size - 1 - y) * size * 4 + k] = total[y * size * 4 + k] / N + (Math.random() - 0.5) * 0.8; // le grain évite les paliers dans l'ombre
+  const sum = document.createElement('canvas'), ink = sum.getContext('2d'), out = ink.createImageData(sum.width = size, sum.height = tall);
+  for (let y = 0; y < tall; y++) for (let k = 0; k < size * 4; k++) out.data[(tall - 1 - y) * size * 4 + k] = total[y * size * 4 + k] / N + (Math.random() - 0.5) * 0.8; // le grain évite les paliers dans l'ombre
   ink.putImageData(out, 0, 0);
   return sum.toDataURL('image/png');
 };

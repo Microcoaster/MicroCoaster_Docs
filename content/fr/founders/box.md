@@ -9,6 +9,8 @@ updated: 2027-01-02
 
 Toutes les pièces du [MicroCoaster Founders Edition](part:founders-kit), famille par famille, avec leurs quantités. Comptez-les avant de commencer. Les pièces vendues au détail ouvrent leur fiche.
 
+::shots photo founders-content | Tout le contenu de la boîte Founders Edition posé à plat : lift, train, plateformes, tubes, joints, Crossties, chaîne, visserie et outils | Tout le contenu de la boîte, avec les vraies quantités. Cliquez sur l'image pour l'agrandir
+
 ## La base
 
 Les plateformes s'accrochent l'une à l'autre et portent tout le circuit. Les Feet, appelés Platform-Extension sur la boutique, écartent les jambes des supports. Voir [La base et les supports](/founders/base).

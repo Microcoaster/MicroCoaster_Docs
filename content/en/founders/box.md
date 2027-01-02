@@ -9,6 +9,8 @@ updated: 2027-01-02
 
 Every part of the [MicroCoaster Founders Edition](part:founders-kit), family by family, with its quantity. Count them before you start. The parts sold on their own open their sheet.
 
+::shots photo founders-content | Everything in the Founders Edition box laid out flat: lift, train, platforms, tubes, joints, Crossties, chain, fasteners and tools | Everything in the box, in its real quantities. Click the picture to enlarge it
+
 ## The base
 
 The platforms hook onto each other and carry the whole layout. The Feet, called Platform-Extension on the shop, spread the legs of the supports. See [The base and the supports](/founders/base).
