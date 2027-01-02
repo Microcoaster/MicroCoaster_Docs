@@ -50,7 +50,10 @@ function tone(image) {
 }
 
 /** Nom d'une version, tel qu'on l'affiche : la boutique écrit « 1 Segments // Starter-Kit » et « 400cm ». */
-const versionName = (name) => (name || '').replace(/\s*\/\/\s*/g, ', ').replace(/(\d)(cm|mm|m)\b/g, '$1\u00a0$2');
+/** Nom d'une fiche dans la langue de la page : `nameFr` pour les pièces que la boutique ne nomme pas en français. */
+const title = (item, lang) => (lang === 'fr' && item.nameFr) || item.name;
+
+const versionName = (name) => (name || '').replace(/^1 Segments/, '1 Segment').replace(/(Starter|Legacy|Plus)-(?=Kit|Plus)/g, '$1 ').replace(/\s*\/\/\s*/g, ', ').replace(/(\d)(cm|mm|m)\b/g, '$1\u00a0$2');
 
 /** Nom de pièce en HTML. Une référence courte ne se coupe pas à son trait d'union : « Lift-Segment-A » reste entier. */
 const refs = (name) => esc(name).replace(/[^\s-]+(?:-[^\s-]+)+/g, (ref) => (ref.length > 14 ? ref : `<span class="ref">${ref}</span>`));
@@ -140,7 +143,7 @@ function load() {
     if (kit.item && byId.has(kit.item) && kit.steps.some((s) => s.parts.length)) byId.get(kit.item).steps = true;
     for (const step of kit.steps) {
       if (!kit.item) break;
-      for (const line of step.parts) if (line.part) push(line.part, { id: kit.item, step: step.n, qty: line.qty, label: line.label || '' });
+      for (const line of step.parts) if (line.part) push(line.part, { id: kit.item, step: step.n, extension: Boolean(step.extension), qty: line.qty, label: line.label || '' });
     }
   }
   data.legacyKitSteps = data.kits.legacy.steps;
@@ -151,6 +154,7 @@ function load() {
   // Les gabarits reçoivent le catalogue, pas ce module.
   data.refs = refs;
   data.about = about;
+  data.title = title;
   data.typesShort = TYPE_SHORT;
   data.items.sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || EDITIONS.indexOf(a.edition) - EDITIONS.indexOf(b.edition) || a.name.localeCompare(b.name));
   data.typeOrder = TYPE_ORDER.filter((t) => data.items.some((i) => i.type === t));
@@ -189,4 +193,4 @@ function when(lang, iso) {
   return keep(date.toLocaleDateString(locale(lang), d ? { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' } : { month: 'long', year: 'numeric', timeZone: 'UTC' }));
 }
 
-module.exports = { EDITIONS, locale, when, load, money, cover, refs, about, tone, src, file };
+module.exports = { title, EDITIONS, locale, when, load, money, cover, refs, about, tone, src, file };

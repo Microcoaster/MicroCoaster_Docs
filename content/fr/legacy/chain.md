@@ -82,7 +82,7 @@ Les maillons sont livrés avec les segments du lift, quatre maillons plats pour 
 | Lift-Segment-B | 12 | 48 |
 | Lift-Segment-C | 5 | 20 |
 
-La [Height-Expansion](part:legacy-height-expansion) ajoute un Lift-Segment-B à un lift et vient avec 12 maillons à crochet et 48 maillons plats.
+La [Height Expansion](part:legacy-height-expansion) ajoute un Lift-Segment-B à un lift et vient avec 12 maillons à crochet et 48 maillons plats.
 
 ## Sur le Starter Kit Lite, une manivelle
 
@@ -101,5 +101,7 @@ Voici toute l'opération, dans l'ordre :
 ## Rouvrir la chaîne, ou la garder montée
 
 Ouvrez un maillon avec un très petit tournevis plat. Si vous changez seulement de circuit, il n'est pas nécessaire de rouvrir la chaîne : gardez le lift assemblé, voir [Garder le lift](/legacy/take-apart#garder-le-lift).
+
+::assembly chain-open | La lame entre à côté de l'axe. Un quart de tour écarte la pince, et l'axe sort
 
 La chaîne se bloque ou n'accroche pas le train ? Voir [Problèmes courants du Lift V1](/drive/lift-hill#problemes-courants). Une fois la chaîne fermée, le circuit attend son train : voir [Le train Legacy](/legacy/train).

@@ -262,7 +262,7 @@ const pair = (labels, value) => typo(labels.lang, typeof value === 'string' ? va
 function partLine(labels, line) {
   const part = line.part ? labels.cat.byId.get(line.part) : null;
   const { label, qty: count } = catalogue.about(line, labels.lang);
-  const name = catalogue.refs(label || (part ? part.name : ''));
+  const name = catalogue.refs(label || (part ? catalogue.title(part, labels.lang) : ''));
   const qty = count ? `<b>${esc(count)} ×</b>` : '';
   if (!part) return `<li><span class="plist-plain">${line.thumb && labels.cat.byId.has(line.thumb) ? thumb(labels.cat.byId.get(line.thumb), 56, label) : line.pic ? `<span class="pthumb"><img src="/img/parts/${esc(line.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : '<span class="pthumb pthumb-none"></span>'}${qty}<span>${name}</span></span></li>`;
   const own = line.pic ? `<span class="pthumb"><img src="/img/parts/${esc(line.pic)}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : thumb(part, 56, label);
@@ -389,7 +389,7 @@ function timeline(labels, edition = '') {
   const rows = (labels.cat.timeline || []).filter((e) => !edition || e.edition === edition).map((e) => {
     const part = e.part ? labels.cat.byId.get(e.part) : null;
     const what = esc(pair(labels, e.what));
-    const link = part ? ` <a class="partlink" href="${labels.prefix}/parts/${part.id}">${thumb(part, 22)}${esc(part.name)}</a>` : '';
+    const link = part ? ` <a class="partlink" href="${labels.prefix}/parts/${part.id}">${thumb(part, 22)}${esc(catalogue.title(part, labels.lang))}</a>` : '';
     return `<li><time datetime="${esc(e.date)}">${esc(typo(labels.lang, catalogue.when(labels.lang, e.date)))}</time><p>${what}${link}</p></li>`;
   });
   return `<ol class="ptimeline">${rows.join('')}</ol>`;
@@ -416,13 +416,13 @@ function directive(name, args, labels) {
   }
   // `::soon` : les modules à venir. Leurs pages sont réservées à l'équipe : pour le public, content.js retire le lien et laisse le nom.
   if (name === 'soon') {
-    const shut = labels.lang === 'fr' ? 'Verrouillé' : 'Locked';
+    const shut = labels.lang === 'fr' ? 'À venir' : 'Coming soon';
     const cards = SOON.map((m) => { const title = esc(pair(labels, m.name)); return `<li id="${m.id}"><b>${m.page ? `<a href="${labels.prefix}/${m.page}">${title}</a>` : title}</b><p>${esc(pair(labels, m.text))}</p><span class="soon-lock" title="${shut}">${icon('lock')}<span class="sr-only">${shut}</span></span></li>`; });
     return `<ul class="soon">${cards.join('')}</ul>`;
   }
   // `::names` : la même pièce sous ses trois noms (boutique Legacy, Founders, sources du manuel).
   if (name === 'names') {
-    const link = (i, text) => `<a class="partlink" href="${labels.prefix}/parts/${i.id}">${thumb(i, 22)}${esc(text || i.name)}</a>`;
+    const link = (i, text) => `<a class="partlink" href="${labels.prefix}/parts/${i.id}">${thumb(i, 22)}${esc(text || catalogue.title(i, labels.lang))}</a>`;
     const rows = cat.items
       .filter((i) => i.edition === 'legacy' && i.kind === 'part' && (i.twin || i.alias))
       .map((i) => {
@@ -450,7 +450,7 @@ function directive(name, args, labels) {
       return `<p class="pprice"><b>${catalogue.money(labels.lang, item.variants[0].price, cat.meta.currency)}</b><span class="stock stock-${state}">${esc(h[`a_${state}`])}</span>${sheet ? sheetLink(labels, id) : ''}</p>`;
     }
     const rows = item.variants.map(
-      (v) => `<tr><td>${esc(!v.name || v.name === 'Default Title' ? item.name : typo(labels.lang, v.label))}</td><td class="num">${catalogue.money(labels.lang, v.price, cat.meta.currency)}</td><td><span class="stock stock-${item.availability === 'retired' ? 'retired' : v.state}">${esc(h[`a_${item.availability === 'retired' ? 'retired' : v.state}`])}</span></td></tr>`
+      (v) => `<tr><td>${esc(!v.name || v.name === 'Default Title' ? catalogue.title(item, labels.lang) : typo(labels.lang, v.label))}</td><td class="num">${catalogue.money(labels.lang, v.price, cat.meta.currency)}</td><td><span class="stock stock-${item.availability === 'retired' ? 'retired' : v.state}">${esc(h[`a_${item.availability === 'retired' ? 'retired' : v.state}`])}</span></td></tr>`
     );
     return `<div class="table-wrap"><table class="ptable pprices"><thead><tr><th scope="col">${esc(h.variant)}</th><th scope="col" class="num">${esc(h.price)}</th><th scope="col">${esc(h.avail)}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${sheet ? `<p class="pgo-line">${sheetLink(labels, id)}</p>` : ''}`;
   }
@@ -464,7 +464,7 @@ function directive(name, args, labels) {
     const images = wanted.length ? wanted.map((n) => item.images[n - 1]).filter(Boolean) : item.images;
     const alt = (im) => {
       const same = images.filter((x) => x.view === im.view);
-      return esc(`${item.name}, ${(labels.parts[`v_${im.view}`] || '').toLowerCase()}${same.length > 1 ? ` ${same.indexOf(im) + 1}` : ''}`);
+      return esc(`${catalogue.title(item, labels.lang)}, ${(labels.parts[`v_${im.view}`] || '').toLowerCase()}${same.length > 1 ? ` ${same.indexOf(im) + 1}` : ''}`);
     };
     // Des images toutes larges gardent leur format au lieu d'être recadrées en carré.
     const wide = images.every((im) => im.w && im.w / im.h > 1.5);
@@ -500,7 +500,7 @@ function directive(name, args, labels) {
     const line = (row, where) => {
       const part = row.part ? cat.byId.get(row.part) : null;
       const { label } = catalogue.about(row, labels.lang);
-      const title = catalogue.refs(label || (part ? part.name : ''));
+      const title = catalogue.refs(label || (part ? catalogue.title(part, labels.lang) : ''));
       return `<tr><td class="kindex-pic">${picOf(row, part, label)}</td><td>${part ? `<a href="${labels.prefix}/parts/${part.id}">${title}</a>` : title}</td><td class="kindex-q"><b>${esc(row.qty)}</b></td>${where === null ? '' : `<td class="kindex-w">${where}</td>`}</tr>`;
     };
     if (id === 'train') {

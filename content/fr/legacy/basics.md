@@ -75,6 +75,8 @@ Un Fundament se pose aussi directement sur une plateforme.
 
 **Un joint est trop serré.** Les joints serrent fort, et c'est voulu : les rails mettent toute la structure sous tension. Ils s'assouplissent à l'usage. Servez-vous de l'outil métallique du kit comme d'un levier et tournez le support pour le mettre en place. Un léger coup de papier de verre fonctionne aussi.
 
+::assembly joint-sand | Le support force et s'arrête avant le bout. Un coup de papier de verre fin sur l'embout, et il descend
+
 **Un joint est trop lâche.** Enroulez un petit morceau de ruban isolant autour de l'embout mâle. Si un raccord ne tient vraiment pas, [ouvrez un ticket](/help/support#une-piece-est-cassee).
 
 ::assembly joint-tape | Le support a du jeu : un tour de ruban isolant sur l'embout mâle, et il tient

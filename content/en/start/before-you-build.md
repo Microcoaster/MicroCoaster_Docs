@@ -29,14 +29,14 @@ Worth having next to you:
 
 ::assembly tools-out | The eight tools to get out before you start, in the order of the list
 
-1. a utility knife, to cut the spine and the rails;
-2. a tape measure, to measure the spine and the rails;
-3. a very small flat screwdriver, the kind used for glasses, to open chain links;
-4. hobby tweezers for the train;
+1. a utility knife, to cut [the spine](/legacy/manual#9-track-spine-adjustment) and [the rails](/legacy/manual#12-rail-installation);
+2. a tape measure, to measure [the spine to join](/layout/joining#joining-two-lengths-of-spine);
+3. a very small flat screwdriver, the kind used for glasses, to [reopen the chain](/legacy/chain#reopening-the-chain-or-keeping-it-fitted);
+4. hobby tweezers for [the small parts of the train](/legacy/train#assembly-tips);
 5. super glue for the fences of the [catwalks](/legacy/manual#11-brake-run-catwalk-installation). It is not in the box;
-6. fine sandpaper for a joint that is too tight;
-7. electrical tape for a joint that is too loose;
-8. a hair dryer, used gently, to soften a rail that resists.
+6. fine sandpaper for [a joint that is too tight](/legacy/basics#a-joint-too-tight-or-too-loose);
+7. electrical tape for [a joint that is too loose](/legacy/basics#a-joint-too-tight-or-too-loose);
+8. a hair dryer, used gently, to soften [a rail that resists](/legacy/track#the-rails).
 
 An electric precision screwdriver with a set of bits makes the long screwing sessions easier. It is optional.
 

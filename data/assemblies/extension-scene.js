@@ -74,7 +74,11 @@ function film(kit, { core, low, put, view, tied, spined, lift = null, start, dra
   });
 
   // Le train : la vitesse de sa hauteur, au ralenti ; sur le lift, celle de la chaîne.
-  const pull = lift ? links(kit, scene, lift.data) : null, DT = 0.004, TAIL = 125, slow = (s) => (lift && s < lift.crest ? lift.speed : Math.max(lift ? lift.speed : 30, Math.sqrt(2 * G * Math.max(0, start - read(s).P.y)) * SLOW * drag(s - A)));
+  const pull = lift ? links(kit, scene, lift.data) : null, DT = 0.004, TAIL = 125;
+  // Sur le lift, la chaîne tient le train jusqu'à ce que son milieu passe la crête ; il en part à la vitesse de la chaîne, et la gravité fait le reste.
+  const cars = kit.legacy.train.vehicles, mean = (s) => cars.reduce((n, x) => n + read(Math.max(0, Math.min(END, s + x))).P.y, 0) / cars.length, middle = cars.reduce((n, x) => n + x, 0) / cars.length;
+  const free = lift ? raw.reduce((a, q) => (q.P.y > a.P.y ? q : a)).s - middle : 0, top = lift ? mean(free) : 0;
+  const slow = (s) => (!lift ? Math.max(30, Math.sqrt(2 * G * Math.max(0, start - read(s).P.y)) * SLOW * drag(s - A)) : s < free ? lift.speed : Math.sqrt(lift.speed ** 2 + 2 * G * SLOW ** 2 * Math.max(0, top - mean(s) - 0.047 * (s - free))));
   const march = (a, b) => { const list = []; for (let x = a; x < b; x += slow(x) * DT) list.push(x); return list; };
   const table = march(A - out[0] - 25, B + out[1] + TAIL), total = Math.round((table.length * DT + 0.15) * 20) / 20, still = table.findIndex((x) => x > A + (B - A) * view.still) * DT;
   const long = part(from, to), line = open(kit, long), train = tools.train(), turns = lift ? 5 * Math.max(1, Math.round((total * lift.speed) / lift.data.chain.pitch / 5)) : 0;
@@ -103,7 +107,7 @@ function film(kit, { core, low, put, view, tied, spined, lift = null, start, dra
         ...(mid.fresh ? [{ parts: [tube(mid, 'spine', 2, 0, -10.8)] }, { parts: [tie(mid)] }] : []), { parts: rails(mid) }, ...(lift ? [{ parts: lift.links }] : [])],
     };
   };
-  return { scene, camera, pose, three, total, done: total, blur: 6, fps: 18, info: { out, total, held: held.held, skipped: held.skipped, bare: held.bare, L: [Math.round(A - from), Math.round(B - A), Math.round(to - B)] } };
+  return { scene, camera, pose, three, total, done: total, blur: 6, fps: 18, info: { speeds: lift ? table.filter((_, i) => i % 50 === 0).map((x) => Math.round(slow(x))).join(' ') : '', out, total, held: held.held, skipped: held.skipped, bare: held.bare, L: [Math.round(A - from), Math.round(B - A), Math.round(to - B)] } };
 }
 
 const matrix = (a) => new THREE.Matrix4().compose(V(a[0], a[1], a[2]), new THREE.Quaternion(a[3], a[4], a[5], a[6]), V(1, 1, 1));
@@ -139,7 +143,7 @@ function height(kit) {
   const links2 = data.steps.flatMap((s) => s.parts).filter((l) => /^chain-link/.test(l.model)).map(({ model, instances }) => ({ model, instances: instances.map((a) => a.slice(0, 7).map((v, i) => (i < 3 ? r2(v) : r4(v)))) }));
   const crest = core.reduce((a, q) => (q.P.y > a[0] ? [q.P.y, a[1] + 0] : a), [0, 0])[0], flat = pieces.filter(({ model }) => /^platform/.test(model)).sort((p, q) => p.a[0] - q.a[0]);
   return film(kit, {
-    core, low: [50, 62], tied: false, spined: false, start: crest + 12, near: [40, 95], extent: 1000, lift: { data, speed: 110, links: links2, crest: FAR + core.findIndex((q) => q.P.y === crest) },
+    core, low: [50, 62], tied: false, spined: false, start: crest + 12, near: [40, 95], extent: 1000, lift: { data, speed: 110, links: links2 },
     put: (piece) => {
       for (const o of pieces) piece(o.model, matrix(o.a), o.sy, fresh.has(`${o.model}|${o.a.slice(0, 3).map((v) => Math.round(v)).join()}`));
       return { joints: [V(-122.6, 0, 0), V(798.4, 0, 0)], legs: legsOf(pieces), seats: spotsOf(pieces) };

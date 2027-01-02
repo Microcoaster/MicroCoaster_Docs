@@ -111,7 +111,7 @@ La Founders Edition a ses propres segments de lift, listés dans [Pièces à com
 
 ## Ajouter un segment
 
-La [Height-Expansion](part:legacy-height-expansion) ajoute un Lift-Segment-B avec sa chaîne, et les supports pour rehausser le lift.
+La [Height Expansion](part:legacy-height-expansion) ajoute un Lift-Segment-B avec sa chaîne, et les supports pour rehausser le lift.
 
 ::gallery legacy-height-expansion 2 | Le segment ajouté et ses supports
 

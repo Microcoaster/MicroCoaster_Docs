@@ -2637,8 +2637,8 @@
    ],
    "notes": [
     {
-     "en": "Adding one makes the lift higher: the Starter Kit has one, the Legacy Kit two.",
-     "fr": "En ajouter un rehausse le lift : le Starter Kit en a un, le Legacy Kit deux."
+     "en": "Adding one makes the lift higher: the Starter Kit and the Starter Kit Lite have one, the Legacy Kit two.",
+     "fr": "En ajouter un rehausse le lift : le Starter Kit et le Starter Kit Lite en ont un, le Legacy Kit deux."
     },
     {
      "en": "The shop image file and the manual sources call this segment Lift-Segment-C. A Founders segment carries the same letter. The two are not matched here: the shop sells them with different numbers of chain links.",
@@ -2760,7 +2760,14 @@
    "place": {
     "en": "Through the eyes of two joints.",
     "fr": "À travers les œils de deux joints."
-   }
+   },
+   "notes": [
+    {
+     "en": "The kits contain them too, without counting them in their parts index.",
+     "fr": "Les kits en contiennent aussi, sans les compter dans leur index des pièces."
+    }
+   ],
+   "nameFr": "Boulon et écrou M3"
   },
   {
    "id": "legacy-rails-spine",
@@ -3220,7 +3227,6 @@
    "includes": [
     {
      "qty": 1,
-     "label": "Brake-Run-Segment",
      "part": "legacy-brake-run-segment"
     },
     {
@@ -3264,7 +3270,7 @@
    "edition": "legacy",
    "kind": "expansion",
    "type": "expansion",
-   "name": "Height-Expansion",
+   "name": "Height Expansion",
    "handle": "height-expansion-package",
    "url": "https://microcoaster.com/products/height-expansion-package",
    "shopTitle": "Height-Expansion",
@@ -3310,7 +3316,11 @@
      "view": "photo",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Bonus_Height_Pack_clean_1x1_26e6b2bf-435a-4d40-9d75-862dfaea6fa6.webp"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Bonus_Height_Pack_clean_1x1_26e6b2bf-435a-4d40-9d75-862dfaea6fa6.webp",
+     "caption": {
+      "en": "The added segment on its supports, in a photo.",
+      "fr": "Le segment ajouté sur ses supports, en photo."
+     }
     },
     {
      "file": "legacy-height-expansion-studio-3",
@@ -3364,8 +3374,13 @@
      "label": "Lift-Segment-B"
     },
     {
-     "qty": 60,
-     "label": "Chain pieces (12/48)",
+     "qty": 12,
+     "label": "Chain-Link with Hook",
+     "pic": "chain-link"
+    },
+    {
+     "qty": 48,
+     "label": "Chain-Link Flat",
      "pic": "chain-link"
     },
     {
@@ -3374,7 +3389,7 @@
     },
     {
      "qty": 4,
-     "label": "M2 Fasteners",
+     "label": "M2x4",
      "part": "legacy-m2-screws"
     },
     {
@@ -3419,7 +3434,7 @@
    "edition": "legacy",
    "kind": "expansion",
    "type": "expansion",
-   "name": "Length-Expansion",
+   "name": "Length Expansion",
    "handle": "length-expansion",
    "url": "https://microcoaster.com/products/length-expansion",
    "shopTitle": "Length-Expansion",
@@ -3441,7 +3456,11 @@
      "view": "photo",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/BonusLengthPackclean1x1_c4e4e64a-d821-479c-a9c2-5fc0008c6a70.webp"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/BonusLengthPackclean1x1_c4e4e64a-d821-479c-a9c2-5fc0008c6a70.webp",
+     "caption": {
+      "en": "The Length Expansion assembled.",
+      "fr": "La Length Expansion montée."
+     }
     },
     {
      "file": "legacy-length-expansion-studio-1",
@@ -3704,8 +3723,8 @@
    },
    "notes": [
     {
-     "en": "Not sold on its own: it comes in the Track-Bundles and in the Length-Expansion.",
-     "fr": "Non vendue seule : elle vient dans les Track-Bundles et dans la Length-Expansion."
+     "en": "Not sold on its own: it comes in the Track-Bundles and in the Length Expansion.",
+     "fr": "Non vendue seule : elle vient dans les Track-Bundles et dans la Length Expansion."
     }
    ]
   },
@@ -3725,8 +3744,8 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "Crosstie with a clamp in place of the plain clip. It ties the spine to the structure: the Legacy Kit uses 20 of them.",
-    "fr": "Traverse avec une pince à la place du simple clip. Elle relie la spine à la structure : le Legacy Kit en utilise 20."
+    "en": "Crosstie with a clamp in place of the plain clip. It ties the spine to the structure. The Legacy Kit has 20 of them, the Starter Kit 10 and the Starter Kit Lite 7.",
+    "fr": "Traverse avec une pince à la place du simple clip. Elle relie la spine à la structure. Le Legacy Kit en compte 20, le Starter Kit 10 et le Starter Kit Lite 7."
    },
    "place": {
     "en": "On the spine, at each point where the structure holds the track.",
@@ -3738,7 +3757,8 @@
      "fr": "Non listée seule sur la boutique. Le nom est un nom descriptif donné ici : le fichier de dessin dans les sources du manuel du Legacy Kit s'appelle Crosstie-Clib.",
      "internal": true
     }
-   ]
+   ],
+   "nameFr": "Clip de spine"
   },
   {
    "id": "legacy-track-bridge",
@@ -3756,12 +3776,12 @@
    ],
    "basis": "manual",
    "role": {
-    "en": "The bridge of the Legacy Kit: a short stretch of rigid track. The kit uses 1.",
-    "fr": "Le pont du Legacy Kit : un court tronçon de voie rigide. Le kit en utilise 1."
+    "en": "A short stretch of rigid track, where the rails start and end. The Legacy Kit and the Starter Kit have one each.",
+    "fr": "Un court tronçon de voie rigide, où les rails commencent et finissent. Le Legacy Kit et le Starter Kit en ont un chacun."
    },
    "place": {
-    "en": "At the end of the final curve, next to the lift unit.",
-    "fr": "Au bout de la courbe finale, à côté du bloc du lift."
+    "en": "Next to the lift unit.",
+    "fr": "À côté du bloc du lift."
    },
    "notes": [
     {
@@ -3811,7 +3831,8 @@
      "fr": "Non vendu seul. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit.",
      "internal": true
     }
-   ]
+   ],
+   "nameFr": "Segment de freinage"
   },
   {
    "id": "legacy-lift-top",
@@ -3873,7 +3894,8 @@
      "fr": "Non vendue seule. Le nom est un nom descriptif donné ici : le fichier de dessin dans les sources du manuel du Legacy Kit s'appelle L-Segment.",
      "internal": true
     }
-   ]
+   ],
+   "nameFr": "Console de passerelle"
   },
   {
    "id": "legacy-catwalk-link",
@@ -3904,7 +3926,8 @@
      "fr": "Non vendue seule. Le nom est celui du fichier de dessin dans les sources du manuel du Legacy Kit.",
      "internal": true
     }
-   ]
+   ],
+   "nameFr": "Lien de passerelle"
   },
   {
    "id": "legacy-m2-screws",
@@ -3923,7 +3946,7 @@
    "basis": "manual",
    "role": {
     "en": "The two small screws of the kit. M2x4 for the lift segments, the three coach chassis of the train and the catwalk links. M2x5 for the catwalk brackets and the front chassis of the train. They look alike: sort them before you start.",
-    "fr": "Les deux petites vis du kit. M2x4 pour les segments de lift, les trois châssis de wagon du train et les Catwalk-Link. M2x5 pour les consoles de passerelle et le châssis avant du train. Elles se ressemblent : triez-les avant de commencer."
+    "fr": "Les deux petites vis du kit. M2x4 pour les segments de lift, les trois châssis de wagon du train et les liens de passerelle. M2x5 pour les consoles de passerelle et le châssis avant du train. Elles se ressemblent : triez-les avant de commencer."
    },
    "place": {
     "en": "Lift segments, catwalks and train. The train takes 12 M2x4 and 2 M2x5.",
@@ -3935,7 +3958,8 @@
      "fr": "Non vendues seules. Le nom est un nom descriptif donné ici : le fichier de dessin dans les sources du manuel du Legacy Kit s'appelle M2.",
      "internal": true
     }
-   ]
+   ],
+   "nameFr": "Vis M2x4 et M2x5"
   },
   {
    "id": "kit-starter-kit",
@@ -4129,6 +4153,20 @@
      },
      "v": "6.39 ft",
      "internal": true
+    },
+    {
+     "k": {
+      "en": "Reference",
+      "fr": "Référence"
+     },
+     "v": "130325"
+    },
+    {
+     "k": {
+      "en": "Age",
+      "fr": "Âge"
+     },
+     "v": "8+"
     }
    ],
    "period": {
@@ -4191,6 +4229,17 @@
      "source": {
       "en": "Official shop, read on 27 December 2026",
       "fr": "Boutique officielle, relevée le 27 décembre 2026"
+     }
+    },
+    {
+     "date": "2026-12-27",
+     "what": {
+      "en": "Last prices: €499 to €698 depending on the train and its assembly. Sold out",
+      "fr": "Derniers prix : 499 € à 698 € selon le train et son montage. Épuisé"
+     },
+     "source": {
+      "en": "Official shop",
+      "fr": "Boutique officielle"
      }
     }
    ]
@@ -4808,10 +4857,17 @@
     },
     {
      "k": {
-      "en": "Scale",
-      "fr": "Échelle"
+      "en": "Reference",
+      "fr": "Référence"
      },
-     "v": "1:78"
+     "v": "150325"
+    },
+    {
+     "k": {
+      "en": "Age",
+      "fr": "Âge"
+     },
+     "v": "8+"
     }
    ],
    "priceHistory": [
@@ -4893,6 +4949,10 @@
      "en": "The archived page gives 165 pieces for the platform system and does not detail them. The families it lists add up to 106: 45 platforms, 4 feet, 46 joints and 11 supports.",
      "fr": "La page archivée donne 165 pièces pour le système de plateformes, sans les détailler. Les familles qu'elle liste font 106 : 45 plateformes, 4 pieds, 46 joints et 11 supports.",
      "internal": true
+    },
+    {
+     "en": "Every part of the build, with its quantity, is in the parts index of the Starter Kit Lite manual.",
+     "fr": "Chaque pièce du montage, avec sa quantité, est dans l'index des pièces du manuel du Starter Kit Lite."
     }
    ],
    "shopText": "",
@@ -5105,8 +5165,12 @@
      "internal": true
     },
     {
-     "en": "This kit goes with the catwalk for three lift segments: the two straight segments of the Legacy Kit and the one of the Height Expansion in the box.",
-     "fr": "Ce kit va avec la passerelle pour trois segments de lift : les deux segments droits du Legacy Kit et celui de la Height Expansion de la boîte."
+     "en": "The lift catwalk is not in the box. The one that goes with this kit is the three-segment version: the two straight segments of the Legacy Kit and the one of the Height Expansion.",
+     "fr": "La passerelle du lift n'est pas dans la boîte. Celle qui va avec ce kit est la version à trois segments : les deux segments droits du Legacy Kit et celui de la Height Expansion."
+    },
+    {
+     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged separately, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
+     "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift est prévue pour le moteur seulement : elle ne charge pas l'accu et, en pratique, elle ne fonctionne pas vraiment."
     }
    ],
    "shopText": ""

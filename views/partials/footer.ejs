@@ -11,11 +11,11 @@
     </div>
     <nav class="footer-nav" aria-label="<%= t('footer.nav') %>">
       <a href="<%= url() %>"><%= t('nav.docs') %><%- icon('arrow-right') %></a>
-      <a href="<%= links.forum %>" rel="noopener"><%= t('nav.forum') %><%- icon('arrow-right') %></a>
+      <a href="<%= links.forum %>" rel="noopener"><%= t('nav.forum') %><%- icon('arrow-up-right') %></a>
       <a href="<%= url('help/troubleshooting') %>"><%= sections.find((s) => s.id === 'help').pages[0].nav %><%- icon('arrow-right') %></a>
-      <a href="<%= links.app %>" rel="noopener"><%= t('nav.app') %><%- icon('arrow-right') %></a>
+      <a href="<%= links.app %>" rel="noopener"><%= t('nav.app') %><%- icon('arrow-up-right') %></a>
       <a href="<%= url('help/support') %>"><%= t('footer.support') %><%- icon('arrow-right') %></a>
-      <a href="<%= links.site %>" rel="noopener"><%= t('nav.shop') %><%- icon('arrow-right') %></a>
+      <a href="<%= links.site %>" rel="noopener"><%= t('nav.shop') %><%- icon('arrow-up-right') %></a>
     </nav>
   </div>
   <img class="footer-mark" src="<%= asset('img/logo.svg') %>" alt="" width="1232" height="91" loading="lazy" aria-hidden="true">

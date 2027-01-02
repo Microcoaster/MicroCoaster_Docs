@@ -59,7 +59,7 @@
         <div class="guide<%= section.pages.length > 6 ? ' guide-long' : '' %>">
           <h3 class="guide-title"><span class="guide-icon"><% if (navPic(section.id)) { %><img src="<%= navPic(section.id) %>" alt="" width="132" height="132" loading="lazy" decoding="async"><% } else { %><%- icon(section.icon) %><% } %></span><a href="<%= url(section.pages[0].slug) %>"><%= section.title %></a></h3>
           <ul>
-            <% section.pages.forEach((p) => { %><li><a href="<%= url(p.slug) %>"><span><%= p.nav %></span><%- icon(p.locked ? 'lock' : 'arrow-right') %></a></li><% }) %>
+            <% section.pages.forEach((p) => { %><li><a href="<%= url(p.slug) %>"><span><%= p.nav %><% if (p.locked) { %><span class="sr-only">, <%= t('status.soon').toLowerCase() %></span><% } %></span><%- icon(p.locked ? 'lock' : 'arrow-right') %></a></li><% }) %>
           </ul>
         </div>
       <% }) %>

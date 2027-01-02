@@ -203,13 +203,13 @@ Chaque nom ouvre la fiche de la pièce. Le second lien mène à la section qui m
 - [Feet-C](part:legacy-feet-c) : [La base](/parts?edition=legacy&group=part#base), dans Catalogue des pièces
 - [Feet-D](part:legacy-feet-d) : [La base](/parts?edition=legacy&group=part#base), dans Catalogue des pièces
 - [Fundament](part:legacy-fundament) : [Feet-A sur Platform-A](/legacy/basics#feet-a-sur-platform-a), dans Les bases du système
-- [Height-Expansion](part:legacy-height-expansion) : [Height Expansion](/legacy/expansions#height-expansion), dans Les extensions Legacy Series
+- [Height Expansion](part:legacy-height-expansion) : [Height Expansion](/legacy/expansions#height-expansion), dans Les extensions Legacy Series
 - [Joint-A](part:legacy-joint-a) : [Joint-A sur Joint-A](/legacy/basics#joint-a-sur-joint-a), dans Les bases du système
 - [Joint-B](part:legacy-joint-b) : [Joint-A sur Joint-B](/legacy/basics#joint-a-sur-joint-b), dans Les bases du système
 - [Joint-C](part:legacy-joint-c) : [Joint-C](/legacy/basics#joint-c), dans Les bases du système
 - [Joint-D](part:legacy-joint-d) : [2. Monter le lift](/legacy/starter-manual#2-monter-le-lift), dans Manuel du Starter Kit
 - [Joint-E](part:legacy-joint-e) : [La structure](/parts?edition=legacy&group=part#structure), dans Catalogue des pièces
-- [Length-Expansion](part:legacy-length-expansion) : [Length Expansion](/legacy/expansions#length-expansion), dans Les extensions Legacy Series
+- [Length Expansion](part:legacy-length-expansion) : [Length Expansion](/legacy/expansions#length-expansion), dans Les extensions Legacy Series
 - [Lift-Segment-A](part:legacy-lift-segment-a) : [Pièces](/drive/lift-hill#pieces), dans Lift V1
 - [Lift-Segment-B](part:legacy-lift-segment-b) : [Pièces](/drive/lift-hill#pieces), dans Lift V1
 - [Lift-Segment-C](part:legacy-lift-segment-c) : [Pièces](/drive/lift-hill#pieces), dans Lift V1

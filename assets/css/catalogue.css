@@ -426,9 +426,6 @@ img[data-tone='cutout'] {
   font-weight: inherit;
   color: inherit;
 }
-[data-theme='dark'] .pcard-ed-founders {
-  color: var(--accent);
-}
 .pcard-body strong {
   text-wrap: balance;
   font: 600 var(--fs-table) / 1.25 var(--display);
@@ -1033,11 +1030,6 @@ img[data-tone='cutout'] {
   margin-right: var(--sp-1);
   font-weight: 400;
   color: var(--faint);
-}
-/* Rien n'est en vente dans le tableau ou sur la ligne : l'état ne distingue rien, la pastille reste neutre */
-:root:not([data-theme='dark']) :is(.pprice, .ptable:not(:has(.stock-available))) .stock-soldout::before {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--line-control);
 }
 /* Un seul prix, sur une ligne */
 .pprice {

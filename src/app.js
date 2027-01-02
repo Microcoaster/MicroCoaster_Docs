@@ -380,7 +380,7 @@ function create() {
     if (!item) return next();
     // Deux éditions ont des pièces du même nom : l'édition suit le nom, sauf s'il la porte déjà (comme dans la recherche).
     const edition = lookup(lang, `parts.${item.edition}`);
-    const named = !edition || item.name.includes(edition) ? item.name : `${item.name} · ${edition}`;
+    const named = !edition || item.name.includes(edition) ? catalogue.title(item, lang) : `${catalogue.title(item, lang)} · ${edition}`;
     const role = item.role ? typo(lang, item.role[lang]) : '';
     res.render('part', { ...locals(req, lang, `parts/${item.id}`), title: named, description: brief(`${named.replace(' · ', ', ')}. ${role}`), item });
   });

@@ -82,7 +82,7 @@ The links come with the lift segments, four flat links for one link with hook:
 | Lift-Segment-B | 12 | 48 |
 | Lift-Segment-C | 5 | 20 |
 
-The [Height-Expansion](part:legacy-height-expansion) adds one Lift-Segment-B to a lift and comes with 12 links with hook and 48 flat links.
+The [Height Expansion](part:legacy-height-expansion) adds one Lift-Segment-B to a lift and comes with 12 links with hook and 48 flat links.
 
 ## On the Starter Kit Lite, a hand crank
 
@@ -101,5 +101,7 @@ Here is the whole operation, in order:
 ## Reopening the chain, or keeping it fitted
 
 Open a link with a very small flat screwdriver. If you are only changing layout, there is no need to reopen the chain: keep the lift assembled, see [Keeping the lift](/legacy/take-apart#keeping-the-lift).
+
+::assembly chain-open | The blade goes in beside the pin. A quarter turn spreads the clip, and the pin comes out
 
 The chain jams or does not grab the train? See [Common problems of the Lift V1](/drive/lift-hill#common-problems). Once the chain is closed, the layout is waiting for its train: see [The Legacy train](/legacy/train).

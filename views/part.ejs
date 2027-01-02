@@ -3,13 +3,16 @@
   const line = (l) => {
     const p = l.part ? cat.byId.get(l.part) : null;
     const { label, qty } = cat.about(l, lang);
-    return { p, name: label || (p ? p.name : ''), qty, label, pic: l.pic };
+    return { p, name: label || (p ? cat.title(p, lang) : ''), qty, label, pic: l.pic };
   };
+  // Un chapitre monté avec une extension vendue à part ; un repère qui ne fait que redire le nom de la pièce ne s'affiche pas.
+  const apart = lang === 'fr' ? ' (extension vendue à part)' : ' (expansion sold separately)';
+  const bare = (s) => s.toLowerCase().replace(/\+ chain/, '').replace(/[^a-z0-9]/g, '');
   const views = [...new Set(item.images.map((i) => i.view))];
   // Des onglets « Dessin, 3D » disent ce qu'on va voir ; « 3D 1, 3D 2 », non : des vignettes le montrent.
   // Les fiches de kits ont toutes la même présentation : l'image à gauche, les faits et les vignettes à droite.
   const kit = item.kind === 'kit' || item.kind === 'collector';
-  const thumbs = item.images.length > 3 || (kit && item.images.length > 1) || (item.images.length > 1 && views.length === 1);
+  const thumbs = item.images.length > 3 || ((kit || item.kind === 'expansion') && item.images.length > 1) || (item.images.length > 1 && views.length === 1);
   // La scène prend le format de la première image : carrée le plus souvent, large pour les rendus, haute pour les photos de téléphone.
   const lead = item.images[0];
   const ratio = lead && lead.w ? lead.w / lead.h : 1;
@@ -40,7 +43,7 @@
     <article class="part">
       <header class="doc-head">
         <p class="crumbs"><a href="<%= url() %>"><%= t('nav.home') %></a><%- icon('chevron-right') %><a href="<%= url('parts') %>"><%= t('parts.nav') %></a><%- icon('chevron-right') %><a href="<%= url('parts?edition=' + item.edition) %>"><%= t('parts.' + item.edition) %></a></p>
-        <h1><%= item.name %></h1>
+        <h1><%= item.nameFr && lang === 'fr' ? item.nameFr : item.label %></h1>
         <p class="part-state"><span class="stock stock-<%= item.availability %>"><%= t('parts.a_' + item.availability) %></span></p>
       </header>
 
@@ -49,7 +52,7 @@
           <% if (!item.images.length) { %>
             <div class="pnoimage"><%- icon('image-off') %><p><strong><%= t('parts.noimage') %></strong><%= tr(item.noImage) %></p></div>
           <% } %>
-          <% item.images.forEach((im, n) => { const alt = item.name + ', ' + t('parts.v_' + im.view).toLowerCase() + (item.images.filter((x) => x.view === im.view).length > 1 ? ' ' + (item.images.filter((x) => x.view === im.view).indexOf(im) + 1) : ''); %>
+          <% item.images.forEach((im, n) => { const alt = cat.title(item, lang) + ', ' + t('parts.v_' + im.view).toLowerCase() + (item.images.filter((x) => x.view === im.view).length > 1 ? ' ' + (item.images.filter((x) => x.view === im.view).indexOf(im) + 1) : ''); %>
             <figure class="pview-fig<%= im.w && im.w / im.h < 0.8 ? ' is-tall' : '' %>" data-pview-fig="<%= n %>"<%= n > 0 ? ' data-rest' : '' %>>
               <a href="<%= partSrc(im) %>" data-zoom aria-label="<%= t('parts.zoom') + colon + alt %>"><img src="<%= partSrc(im) %>" alt="<%= alt %>" width="<%= im.size[0] %>" height="<%= im.size[1] %>"<%- n > 0 ? ' loading="lazy"' : '' %> decoding="async" data-tone="<%= im.tone %>"<%- Math.max(im.size[0], im.size[1]) < 560 ? ' class="is-native"' : '' %>></a>
               <figcaption><% if (im.caption) { %><em class="pview-cap"><%= tr(im.caption) %></em><% } %><% if (!im.caption) { %><span><%= t('parts.v_' + im.view) %></span><% } %></figcaption>
@@ -98,10 +101,10 @@
         <% if (priceTable) { %>
           <h2 id="price"><%= priceTitle %></h2>
           <div class="table-wrap"><table class="ptable pprices">
-            <thead><tr><th scope="col"><%= t('parts.variant') %></th><th scope="col" class="num"><%= t('parts.price') %></th><% if (!retired) { %><th scope="col"><%= t('parts.stock') %></th><% } %></tr></thead>
+            <thead><tr><th scope="col"><%= t('parts.variant') %></th><th scope="col" class="num"><%= t('parts.price') %></th><% if (!retired) { %><th scope="col"><%= t('parts.avail') %></th><% } %></tr></thead>
             <tbody>
               <% item.variants.forEach((v) => { %>
-                <tr><td><%= v.label ? tr(v.label) : item.name %></td><td class="num"><% if (v.was) { %><s><%= money(v.was) %></s> <% } %><%= money(v.price) %></td><% if (!retired) { %><td><span class="stock stock-<%= v.state %>"><%= t('parts.a_' + v.state) %></span></td><% } %></tr>
+                <tr><td><%= v.label ? tr(v.label) : cat.title(item, lang) %></td><td class="num"><% if (v.was) { %><s><%= money(v.was) %></s> <% } %><%= money(v.price) %></td><% if (!retired) { %><td><span class="stock stock-<%= v.state %>"><%= t('parts.a_' + v.state) %></span></td><% } %></tr>
               <% }) %>
             </tbody>
           </table></div>
@@ -135,7 +138,7 @@
           <h2 id="steps"><%= t('parts.steps') %></h2>
           <p class="pnote"><%= t('parts.steps_note') %></p>
           <% steps.forEach((s) => { %>
-            <h3 id="step-<%= s.n %>"><%= s.n %>. <%= tr(s.title) %></h3>
+            <h3 id="step-<%= s.n %>"><%= s.n %>. <%= tr(s.title) %><%= s.extension ? apart : '' %></h3>
             <ul class="plist">
               <% s.parts.map(line).forEach((l) => { %>
                 <li><% if (l.p) { const c = cover(l.p, l.label); %><a href="<%= url('parts/' + l.p.id) %>"><span class="pthumb"><img src="<%= partSrc(c, true) %>" alt="" width="56" height="56" data-tone="<%= c.tone %>" loading="lazy"></span><b><%= l.qty %> ×</b><span><%- cat.refs(l.name) %></span></a><% } else { %><span class="plist-plain"><% const pc = l.pic ? { src: '/img/parts/' + l.pic + '.webp', tone: 'light' } : (l.name && item.name.includes(l.name)) ? { src: partSrc(cover(item), true), tone: cover(item).tone } : null; %><% if (pc) { %><span class="pthumb"><img src="<%= pc.src %>" alt="" width="56" height="56" data-tone="<%= pc.tone %>" loading="lazy"></span><% } else { %><span class="pthumb pthumb-none"></span><% } %><b><%= l.qty %> ×</b><span><%= l.name %></span></span><% } %></li>
@@ -148,7 +151,7 @@
           <h2 id="used-in"><%= t('parts.usedin') %></h2>
           <ul class="pused">
             <% item.usedIn.forEach((u) => { const host = cat.byId.get(u.id); if (!host) return; %>
-              <li><a href="<%= url('parts/' + host.id) %><%= u.step ? '#step-' + u.step : '' %>"><b><%= cat.about(u, lang).qty %> ×</b><span><% if (u.step) { %><%= host.name %>, <%= t('parts.usedin_chapter') %> <%= u.step %><%= colon %><%= tr(cat.kitOf(host.id).steps.find((s) => s.n === u.step).title) %><% } else { %><%= host.name %><% } %><% if (cat.about(u, lang).label) { %> <small>(<%= cat.about(u, lang).label %>)</small><% } %></span><%- icon('arrow-right') %></a></li>
+              <li><a href="<%= url('parts/' + host.id) %><%= u.step ? '#step-' + u.step : '' %>"><b><%= cat.about(u, lang).qty %> ×</b><span><% if (u.step) { %><%= cat.title(host, lang) %>, <%= t('parts.usedin_chapter') %> <%= u.step %><%= colon %><%= tr(cat.kitOf(host.id).steps.find((s) => s.n === u.step).title) %><%= u.extension ? apart : '' %><% } else { %><%= cat.title(host, lang) %><% } %><% if (cat.about(u, lang).label && bare(cat.about(u, lang).label) !== bare(item.name)) { %> <small>(<%= cat.about(u, lang).label %>)</small><% } %></span><%- icon('arrow-right') %></a></li>
             <% }) %>
           </ul>
         <% } %>

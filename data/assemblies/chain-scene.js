@@ -1,4 +1,5 @@
 /* Les deux boucles de la chaîne (directive ::assembly) :
+     chain-open    un tout petit tournevis plat ouvre la pince d'un maillon, et le suivant se soulève
      chain-links   un maillon à crochet, quatre plats, puis le suivant : chaque axe s'enfonce dans la pince du voisin
      chain-lift-lite  la même pose sur le lift du Starter Kit Lite : une clé Allen pousse la chaîne, une manivelle la remonte
      chain-lift    la pose dans le lift, vu en transparence : la chaîne descend, prend le pignon, remonte et se referme
@@ -9,6 +10,7 @@
    le dessus vers +Y. Cotes en millimètres. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
+import { driver } from './tools-scene.js';
 import { trim, unitDetail } from './unit-detail.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -142,6 +144,37 @@ function links(kit) {
   };
   return { scene, camera, pose, total, done: total, blur: 20, fps: 20, loop: true };
 }
+
+/* ---------- Rouvrir un maillon ---------- */
+
+function open(kit) {
+  const { scene, camera, look } = studio(kit, { reach: 46, floor: -2 }), N = 14, A = 6, black = new THREE.Color(kit.INK.fresh), grey = new THREE.Color(kit.INK.built);
+  const list = Array.from({ length: N }, (_, i) => {
+    const group = new THREE.Group(), material = plastic(i === A || i === A + 1 ? black : grey), jaw = new THREE.Mesh(clip(), material);
+    for (const g of body((i - A) % 5 === 3)) group.add(new THREE.Mesh(g, material));
+    group.add(jaw); group.traverse((n) => { n.castShadow = n.receiveShadow = true; });
+    group.position.x = PITCH * (i - A - 1); scene.add(group);
+    return { group, jaw, flex: 0 };
+  });
+  // Ce qui suit la pince ouverte se soulève d'un bloc, autour du bout posé sur la table.
+  const tail = new THREE.Group(); scene.add(tail); list.slice(A + 1).forEach((l) => tail.add(l.group));
+  const tool = driver(), box = new THREE.Box3().setFromObject(tool), inner = new THREE.Group(), hold = new THREE.Group(); // la pointe à l'origine, le manche vers +y
+  tool.position.set(-box.max.x, -4.1, 0); inner.add(tool); inner.rotation.z = -Math.PI / 2; hold.add(inner); scene.add(hold);
+  const T = { come: 0.3, there: 1.5, twist: 1.8, out: 3.0, lift: 2.5, up: 4.2, away: 5.2, total: 6.8 }, lean = 0.42;
+  const pose = (t) => {
+    const near = ramp(t, T.come, T.there), turn = ramp(t, T.twist, T.out), gone = ramp(t, T.out + 0.3, T.away), up = ramp(t, T.lift, T.up);
+    // La lame entre entre l'axe et le fond de la pince. Un quart de tour pousse l'axe dehors : la pince s'écarte, puis se referme.
+    const set = ramp(t, T.out + 0.9, T.away + 0.3), out = 2.05 * turn, y = (out + 5 * up) * (1 - set), flex = 0.17 * Math.max(0, 1 - Math.abs((out - 1.05) / 0.95));
+    tail.position.set(0.35 * turn * (1 - set) + 7 * ramp(t, T.out + 0.4, T.away), y, 0); tail.rotation.z = 0;
+    const l = list[A]; if (Math.abs(l.flex - flex) > 1e-4) { l.jaw.geometry.dispose(); l.jaw.geometry = clip(flex); l.flex = flex; }
+    hold.position.set(-0.98, 1.15, 0).addScaledVector(V(-Math.sin(lean), Math.cos(lean), 0), 40 * (1 - near) + 60 * gone);
+    hold.rotation.set(0, 0, lean); inner.rotation.y = (Math.PI / 2) * turn; hold.visible = gone < 1;
+    const a = 0.55, wide = ramp(t, T.out, T.away), at = V(1 + 3 * wide, 2.6 + 1.5 * wide, 0);
+    look(at.clone().add(V(Math.sin(a), 0.6, Math.cos(a)).multiplyScalar(58 + 34 * wide)), at);
+  };
+  return { scene, camera, pose, total: T.total, done: T.away + 0.3, blur: 10, fps: 20 };
+}
+const ramp = (t, a, b) => smooth((t - a) / (b - a));
 
 /* ---------- Seconde boucle : la pose dans le lift ---------- */
 
@@ -403,4 +436,4 @@ function lift(kit, lite = false) {
   return { scene, camera, pose, total: T.end, done: T.run, blur: 12, fps: 20, info: { N, pitch, loop, gap: shut[N].distanceTo(shut[0]) } };
 }
 
-export const CHAIN = { 'chain-links': links, 'chain-lift': (kit) => lift(kit), 'chain-lift-lite': (kit) => lift(kit, true) };
+export const CHAIN = { 'chain-links': links, 'chain-open': open, 'chain-lift': (kit) => lift(kit), 'chain-lift-lite': (kit) => lift(kit, true) };

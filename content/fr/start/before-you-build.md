@@ -29,14 +29,14 @@ Dans la boîte :
 
 ::assembly tools-out | Les huit outils à sortir avant de commencer, dans l'ordre de la liste
 
-1. un cutter, pour couper la spine et les rails ;
-2. un mètre ruban, pour mesurer la spine et les rails ;
-3. un très petit tournevis plat, du type utilisé pour les lunettes, pour ouvrir les maillons ;
-4. des brucelles (pince fine de modélisme) pour le train ;
+1. un cutter, pour couper [la spine](/legacy/manual#9-ajuster-la-spine) et [les rails](/legacy/manual#12-installer-les-rails) ;
+2. un mètre ruban, pour mesurer [la spine à raccorder](/layout/joining#raccorder-deux-longueurs-de-spine) ;
+3. un très petit tournevis plat, du type utilisé pour les lunettes, pour [rouvrir la chaîne](/legacy/chain#rouvrir-la-chaine-ou-la-garder-montee) ;
+4. des brucelles (pince fine de modélisme) pour [les petites pièces du train](/legacy/train#astuces-de-montage) ;
 5. de la colle cyanoacrylate (super glue) pour les garde-corps des [passerelles](/legacy/manual#11-installer-la-passerelle-de-freinage). Elle n'est pas dans la boîte ;
-6. du papier de verre fin pour un joint trop serré ;
-7. du ruban isolant pour un joint trop lâche ;
-8. un sèche-cheveux, utilisé avec douceur, pour ramollir un rail qui résiste.
+6. du papier de verre fin pour [un joint trop serré](/legacy/basics#un-joint-trop-serre-ou-trop-lache) ;
+7. du ruban isolant pour [un joint trop lâche](/legacy/basics#un-joint-trop-serre-ou-trop-lache) ;
+8. un sèche-cheveux, utilisé avec douceur, pour ramollir [un rail qui résiste](/legacy/track#les-rails).
 
 Un tournevis électrique de précision avec un jeu d'embouts facilite les longues séances de vissage. Il est facultatif.
 

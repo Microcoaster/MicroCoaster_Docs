@@ -132,7 +132,7 @@ function load(strings) {
       const cover = catalogue.cover(item);
       index.push({
         url: `${pre}/parts/${item.id}`,
-        title: item.name,
+        title: catalogue.title(item, lang),
         section: strings[lang].parts.nav,
         // Deux éditions ont des pièces du même nom : l'édition suit le nom, sauf s'il la porte déjà.
         edition: item.name.includes(strings[lang].parts[item.edition]) ? '' : strings[lang].parts[item.edition],

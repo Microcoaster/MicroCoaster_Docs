@@ -20,7 +20,7 @@
     (!filters.group.length || filters.group.includes(i.group)) &&
     (!filters.type || i.type === filters.type) &&
     (!filters.avail || (i.availability === 'partial' ? 'available' : i.availability) === filters.avail) &&
-    (!filters.q || fold(i.name + ' ' + (i.alias || '') + ' ' + tr(cat.types[i.type])).includes(fold(filters.q)));
+    (!filters.q || fold(i.name + ' ' + (i.nameFr || '') + ' ' + (i.alias || '') + ' ' + tr(cat.types[i.type])).includes(fold(filters.q)));
   const shown = cat.items.filter(match);
   const families = FAMILIES.map(([key, types]) => {
     const all = cat.items.filter((i) => types.includes(i.type)).sort((a, b) => types.indexOf(a.type) - types.indexOf(b.type));
@@ -64,7 +64,7 @@
       </label>
       <label><span><%= t('parts.type') %></span>
         <select name="type">
-          <option value=""><%= t('parts.any') %></option>
+          <option value=""><%= t('parts.any_m') %></option>
           <% cat.typeOrder.forEach((ty) => { %><option value="<%= ty %>"<%= filters.type === ty ? ' selected' : '' %>><%= tr(cat.types[ty]) %></option><% }) %>
         </select>
       </label>

@@ -11,7 +11,7 @@ import { cutter, tape, plate, add, mat, dark, black, amber } from './tools.js';
 const chrome = mat(0xcfd3da, 0.28, 0.35), P2 = (list) => list.map(([x, y]) => new THREE.Vector2(x, y)), lathe = (list, n = 64) => new THREE.LatheGeometry(P2(list), n);
 
 /** Un tournevis d'horloger plat : manche moleté, tête tournante, lame de 1,5 mm. Le long de +x, l'axe à 4 mm du sol. */
-function driver() {
+export function driver() {
   const g = new THREE.Group(), turn = [0, 0, -Math.PI / 2], at = V(0, 4.1, 0);
   add(g, lathe([[0, -46], [3.2, -46], [4, -45.2], [4, -42.4], [3, -41.6], [2, -41.4], [2, -40.6], [0, -40.6]]), dark, at, turn);
   add(g, lathe([[0, -40.4], [3.1, -40.4], [3.5, -40], [3.5, -28], [3, -27.2], [3, 2], [3.5, 3], [3.5, 8], [2.2, 12], [1.25, 13], [0, 13]]), amber, at, turn);
@@ -24,8 +24,8 @@ function driver() {
 }
 
 /** Des brucelles droites, couchées sur la tranche, la pointe vers +x. */
-function tweezers() {
-  const g = new THREE.Group(), long = 116, N = 48, half = (u) => 0.2 + 7.2 * Math.sin(Math.PI * Math.min(1, u * 1.02) ** 0.75) ** 0.9 * (1 - u * 0.35), high = (u) => 9 * (1 - smooth((u - 0.5) / 0.48)) + 1.1;
+export function tweezers(gap = 0.2) {
+  const g = new THREE.Group(), long = 116, N = 48, half = (u) => gap + 7.2 * Math.sin(Math.PI * Math.min(1, u * 1.02) ** 0.75) ** 0.9 * (1 - u * 0.35), high = (u) => 9 * (1 - smooth((u - 0.5) / 0.48)) + 1.1;
   for (const side of [-1, 1]) {
     const P = [], I = [], T = 1.1;
     for (let i = 0; i <= N; i++) { const u = i / N, x = -long / 2 + u * long, z = side * (half(u) + T / 2), h = high(u), y0 = 5 - h / 2, y1 = 5 + h / 2, t = (T / 2) * (1 - 0.3 * u); P.push(x, y0, z - t, x, y1, z - t, x, y1, z + t, x, y0, z + t); }
@@ -40,13 +40,19 @@ function tweezers() {
   return g;
 }
 
-/** Une feuille de papier de verre, un coin qui rebique et laisse voir le dos. */
-function sandpaper() {
+/** Le grain du papier de verre. */
+export function grit() {
   const c = document.createElement('canvas'); c.width = c.height = 1024;
   const x = c.getContext('2d'); let s = 7; const roll = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   x.fillStyle = '#9a6a3f'; x.fillRect(0, 0, 1024, 1024);
   for (let i = 0; i < 90000; i++) { const v = roll(); x.fillStyle = v < 0.45 ? 'rgba(62,36,18,.5)' : v < 0.85 ? 'rgba(196,146,98,.5)' : 'rgba(240,214,178,.6)'; x.fillRect(roll() * 1024, roll() * 1024, 2.4, 2.4); }
   const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16;
+  return map;
+}
+
+/** Une feuille de papier de verre, un coin qui rebique et laisse voir le dos. */
+function sandpaper() {
+  const map = grit();
   const g = new THREE.Group(), sheet = new THREE.PlaneGeometry(92, 70, 60, 46).rotateX(-Math.PI / 2), p = sheet.attributes.position;
   for (let i = 0; i < p.count; i++) { const d = Math.max(0, (p.getX(i) / 46 - p.getZ(i) / 35) / 2 - 0.45) / 0.55; p.setY(i, 0.4 + 13 * d * d); p.setX(i, p.getX(i) - 5 * d * d); p.setZ(i, p.getZ(i) + 5 * d * d); }
   sheet.computeVertexNormals();
@@ -69,7 +75,7 @@ function roll() {
 }
 
 /** Un sèche-cheveux couché sur le côté : corps, embout plat, grille arrière, poignée et ses deux curseurs. La sortie vers -x. */
-function dryer() {
+export function dryer() {
   const g = new THREE.Group(), shell = mat(0x2a2c33, 0.42, 0.05), H = 40, turn = [0, 0, Math.PI / 2]; // l'axe du corps à 40 mm du sol
   add(g, lathe([[0, -62], [22, -62], ...new THREE.SplineCurve(P2([[24, -62], [31, -58.5], [36.5, -50], [39.3, -36], [39.5, -20], [37.4, 4], [32.4, 34], [27, 58]])).getPoints(60).map((q) => [q.x, q.y]), [27, 64], [24, 64], [24, 50], [0, 50]], 128), shell, V(0, H, 0), turn);
   add(g, lathe([[27.3, 54], [28.4, 54], [28.4, 60], [27.3, 60]], 96), amber, V(0, H, 0), turn);

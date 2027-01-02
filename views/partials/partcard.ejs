@@ -1,9 +1,9 @@
 <% const c = cover(item); %>
-<a class="pcard" href="<%= url('parts/' + item.id) %>" data-part data-edition="<%= item.edition %>" data-group="<%= item.group %>" data-type="<%= item.type %>" data-avail="<%= item.availability === 'partial' ? 'available' : item.availability %>" data-name="<%= (item.name + ' ' + (item.alias || '') + ' ' + tr(cat.types[item.type])).toLowerCase() %>">
+<a class="pcard" href="<%= url('parts/' + item.id) %>" data-part data-edition="<%= item.edition %>" data-group="<%= item.group %>" data-type="<%= item.type %>" data-avail="<%= item.availability === 'partial' ? 'available' : item.availability %>" data-name="<%= (item.name + ' ' + (item.nameFr || '') + ' ' + (item.alias || '') + ' ' + tr(cat.types[item.type])).toLowerCase() %>">
   <span class="pcard-img<%= c.placeholder ? ' pcard-noimg' : '' %>"><% if (c.placeholder) { %><i><%= t('parts.noimage') %></i><% } %><img src="<%= partSrc(c, true) %>" alt="" width="480" height="480" loading="lazy" decoding="async" data-tone="<%= c.tone %>"></span>
   <span class="pcard-body">
     <span class="pcard-ed pcard-ed-<%= item.edition %>"><b><%= t('parts.' + item.edition).split(' ')[0] %></b> · <% if (cat.typesShort[item.type]) { %><span class="pcard-type"><%= tr(cat.types[item.type]) %></span><span class="pcard-type-s"><%= tr(cat.typesShort[item.type]) %></span><% } else { %><%= tr(cat.types[item.type]) %><% } %></span>
-    <strong><%= item.label %></strong>
+    <strong><%= lang === 'fr' && item.nameFr ? item.nameFr : item.label %></strong>
     <span class="pcard-meta">
       <% if (item.from !== null) { %><span class="pcard-price"><% if (item.to !== item.from) { %><small><%= t('parts.from') %></small> <% } %><%= money(item.from) %></span><% } %>
       <span class="stock stock-<%= item.availability %>"><%= t('parts.a_' + item.availability) %></span>

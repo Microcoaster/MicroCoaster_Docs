@@ -75,6 +75,8 @@ A Fundament also goes straight onto a platform.
 
 **A joint is too tight.** The joints grip hard on purpose: the rails put the whole structure under tension. They ease with use. Use the metal tool from the kit as a lever and twist the support into place. A light pass of sandpaper also works.
 
+::assembly joint-sand | The support jams short of the end. A pass of fine sandpaper on the spigot, and it goes down
+
 **A joint is too loose.** Wrap a small piece of electrical tape around the male end. If a connector really does not hold, [open a ticket](/help/support#a-part-is-broken).
 
 ::assembly joint-tape | The support has some play: one turn of electrical tape around the male end, and it holds

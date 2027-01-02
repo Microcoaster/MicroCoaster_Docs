@@ -15,7 +15,7 @@ Un module ajoute une fonction au circuit : hisser le train, le freiner, le lance
 
 ## Les prochains modules
 
-Tous se commandent depuis l'application web. Le Lift V1 et la zone de freinage V1, eux, fonctionnent sans elle.
+Tous se commandent depuis la Web App. Le Lift V1 et la zone de freinage V1, eux, fonctionnent sans elle.
 
 Voici ce que chacun apportera. Sa page complète, avec son fonctionnement et son montage, s'ouvrira à sa sortie.
 

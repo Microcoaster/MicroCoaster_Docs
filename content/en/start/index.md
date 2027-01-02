@@ -203,13 +203,13 @@ Each name opens the sheet of the part. The second link leads to the section that
 - [Feet-C](part:legacy-feet-c): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
 - [Feet-D](part:legacy-feet-d): [The base](/parts?edition=legacy&group=part#base), in Parts catalogue
 - [Fundament](part:legacy-fundament): [Feet-A to Platform-A](/legacy/basics#feet-a-to-platform-a), in System fundamentals
-- [Height-Expansion](part:legacy-height-expansion): [Height Expansion](/legacy/expansions#height-expansion), in Legacy Series expansions
+- [Height Expansion](part:legacy-height-expansion): [Height Expansion](/legacy/expansions#height-expansion), in Legacy Series expansions
 - [Joint-A](part:legacy-joint-a): [Joint-A to Joint-A](/legacy/basics#joint-a-to-joint-a), in System fundamentals
 - [Joint-B](part:legacy-joint-b): [Joint-A to Joint-B](/legacy/basics#joint-a-to-joint-b), in System fundamentals
 - [Joint-C](part:legacy-joint-c): [Joint-C](/legacy/basics#joint-c), in System fundamentals
 - [Joint-D](part:legacy-joint-d): [2. Lift assembly](/legacy/starter-manual#2-lift-assembly), in Starter Kit manual
 - [Joint-E](part:legacy-joint-e): [The structure](/parts?edition=legacy&group=part#structure), in Parts catalogue
-- [Length-Expansion](part:legacy-length-expansion): [Length Expansion](/legacy/expansions#length-expansion), in Legacy Series expansions
+- [Length Expansion](part:legacy-length-expansion): [Length Expansion](/legacy/expansions#length-expansion), in Legacy Series expansions
 - [Lift-Segment-A](part:legacy-lift-segment-a): [Parts](/drive/lift-hill#parts), in Lift V1
 - [Lift-Segment-B](part:legacy-lift-segment-b): [Parts](/drive/lift-hill#parts), in Lift V1
 - [Lift-Segment-C](part:legacy-lift-segment-c): [Parts](/drive/lift-hill#parts), in Lift V1

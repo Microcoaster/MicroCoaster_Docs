@@ -154,6 +154,8 @@ The train is complete.
 - Hobby tweezers help with the small parts.
 - Put all the wheels in, snap the assembly shut, then press on the middle beam while you push the pins in.
 
+::assembly train-pins | The pins, held one by one with the tweezers, go all the way in
+
 ## Care
 
 Two rules are enough.

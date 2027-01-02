@@ -1,5 +1,6 @@
 /* Les sept boucles du montage du train (directive ::assembly), dans l'ordre :
      train-wheels     un ensemble de roues : la moitié basse, six roues, la moitié haute, quatre goupilles
+     train-pins       les quatre goupilles, tenues une à une avec des brucelles
      train-front      le châssis avant : son roulement, l'ensemble de roues, le couvercle, deux vis à moitié
      train-chassis    un châssis de wagon : la barre d'attelage, l'ensemble de roues, la pièce qui se clipse, quatre vis à moitié
      train-variants   les trois châssis de wagon côte à côte : la tige, la boule, et le dernier sans clip
@@ -13,6 +14,7 @@
 import * as THREE from '/vendor/three/three.module.min.js';
 import { stage } from './cut-scene.js';
 import { base, cap, drawbar, slice, axle } from './train-chassis.js';
+import { tweezers } from './tools-scene.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (u) => Math.min(1, Math.max(0, u));
@@ -37,7 +39,7 @@ const travel = (set, views) => (t) => {
 
 /* ---------- Un ensemble de roues ---------- */
 
-function wheels(kit) {
+function wheels(kit, held = false) {
   const train = kit.legacy.train, set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 60 }), tones = paints(train);
   const lower = set.paint.built.clone(), upper = set.paint.fresh.clone(), built = lower.color.clone(), fresh = upper.color.clone();
   const lying = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(1, 0, 0), V(0, 0, -1)));
@@ -55,8 +57,15 @@ function wheels(kit) {
   rolling.sort((a, b) => a.position.y - b.position.y || b.position.z - a.position.z);
   pins.sort((a, b) => a.position.y - b.position.y || b.position.z - a.position.z);
   unit.add(...rolling, ...pins);
+  const reach = Math.max(...pins.map((m) => new THREE.Box3().setFromObject(m).max.x - m.position.x));
   const homes = new Map([...rolling, ...pins].map((m) => [m, m.position.x]));
   const T = { first: 0.9, step: 0.5, shut: 4.4, shutEnd: 5.8, pin: 6.0, pinStep: 0.55, turn: 8.7, turned: 10.0, end: 12.0 };
+  const long = held ? 1.1 : 0.7;
+  let grip = null;
+  if (held) {
+    Object.assign(T, { first: -20, shut: -10, shutEnd: -9, pin: 0.5, pinStep: 1.55, turn: 7.1, turned: 8.2, end: 9.6 });
+    const o = tweezers(0.55); o.position.set(-58, -5, 0); grip = new THREE.Group(); const g = new THREE.Group(); g.add(o); g.rotation.set(0, Math.PI, 0); grip.add(g); unit.add(grip);
+  }
   const view = travel(set, [[0, V(0, 7, 0), V(-0.35, 1.05, 1), 112], [T.shut, V(0, 7, 0), V(-0.35, 1.05, 1), 112], [T.shutEnd, V(0, 9, 0), V(-0.1, 0.75, 1), 124], [T.turn, V(0, 9, 0), V(0.1, 0.75, 1), 124], [T.turned, V(0, 7, 0), V(0.5, 0.42, 1), 112], [T.end, V(0, 7, 0), V(0.62, 0.42, 1), 112]]);
   const pose = (t) => {
     const turn = ramp(t, T.turn, T.turned);
@@ -65,7 +74,12 @@ function wheels(kit) {
     rolling.forEach((m, i) => { const u = (t - T.first - i * T.step) / 0.62; m.visible = u > 0; m.position.x = homes.get(m) + 30 * (1 - smooth(u)); });
     halves[1].visible = t > T.shut - 0.35;
     halves[1].position.x = 32 * (1 - ramp(t, T.shut, T.shutEnd));
-    pins.forEach((m, i) => { const u = (t - T.pin - i * T.pinStep) / 0.7; m.visible = u > 0; m.position.x = homes.get(m) + (u < 0.55 ? 6 + 24 * (1 - smooth(u / 0.55)) : 6 * (1 - smooth((u - 0.55) / 0.45))); });
+    pins.forEach((m, i) => { const u = (t - T.pin - i * T.pinStep) / long; m.visible = u > 0; m.position.x = homes.get(m) + (u < 0.55 ? 6 + 24 * (1 - smooth(u / 0.55)) : 6 * (1 - smooth((u - 0.55) / 0.45))); });
+    if (grip) {
+      const i = Math.min(3, Math.max(0, Math.floor((t - T.pin) / T.pinStep))), f = t - T.pin - i * T.pinStep, m = pins[i], off = 60 * ramp(f, long + 0.08, T.pinStep + 0.02);
+      grip.visible = f > 0 && t < T.pin + 4 * T.pinStep;
+      grip.position.copy(m.position); grip.position.x = m.position.x + reach - 1.4 + 1.5 * clamp((f / long - 0.55) / 0.2) + off; grip.scale.set(1, 1, 1 + 0.5 * ramp(f, long, long + 0.15));
+    }
     lower.color.copy(built).lerp(fresh, ramp(t, T.turn - 0.35, T.turn + 0.1));
     view(t);
   };
@@ -350,4 +364,4 @@ function bodies(kit) {
   return { scene: set.scene, camera: set.camera, pose, total: T.end, done: T.end, blur: 10, fps: 20 };
 }
 
-export const TRAIN = { 'train-wheels': wheels, 'train-front': (kit) => chassis(kit, 0), 'train-chassis': (kit) => chassis(kit, 1), 'train-variants': variants, 'train-coupling': coupling, 'train-seats': seats, 'train-bodies': bodies };
+export const TRAIN = { 'train-wheels': (kit) => wheels(kit), 'train-pins': (kit) => wheels(kit, true), 'train-front': (kit) => chassis(kit, 0), 'train-chassis': (kit) => chassis(kit, 1), 'train-variants': variants, 'train-coupling': coupling, 'train-seats': seats, 'train-bodies': bodies };

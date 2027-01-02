@@ -154,6 +154,8 @@ Le train est terminé.
 - Des brucelles (pince fine de modélisme) aident avec les petites pièces.
 - Mettez toutes les roues en place, clipsez l'ensemble, puis appuyez sur la poutre centrale pendant que vous enfoncez les goupilles.
 
+::assembly train-pins | Les goupilles, tenues une à une avec les brucelles, entrent jusqu'au bout
+
 ## Entretien
 
 Deux règles suffisent.
