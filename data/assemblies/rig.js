@@ -95,7 +95,7 @@ export function rig(kit, set) {
     const down = q.n.clone().negate(), hub = q.P.clone().addScaledVector(down, HEAD), low = base(ground);
     piece('tie-mount', frame(q.P, q.n, q.t), material);
     legs.push([low, q.P.clone().addScaledVector(down, BOLT)]);
-    const sole = low.clone().add(V(0, ground.y > 5 ? 1.4 - FLOOR : 1.4, 0)); // le fond du trou
+    const sole = low.clone().add(V(0, kit.base ? kit.base.sole - (ground.y > 5 ? kit.base.deck : 0) : ground.y > 5 ? 1.4 - FLOOR : 1.4, 0)); // le fond du trou
     if (fit ? fit === 'post' : q.n.y > 0.999 && Math.hypot(hub.x - low.x, hub.z - low.z) < 1.5) { // tout droit : un Track-C dans le tube
       piece('hub-c', frame(hub, q.n, q.t), material);
       tube(V(hub.x, sole.y, hub.z), hub, material, fit && suite(hub.y - sole.y).s);

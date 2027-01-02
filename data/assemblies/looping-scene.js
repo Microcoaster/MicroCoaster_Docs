@@ -11,7 +11,7 @@ import { three } from './three.js';
 import { raise } from './raise.js';
 import { lay } from './ground.js';
 
-const JA = 7.5, COLLAR = 14.7, JC = 1.6, FLOOR = 9.9, SOLE = 1.4, KNEE = 4 + 5.6 + JA, TOP = 402, LOW = 78;
+const JA = 7.5, COLLAR = 14.7, JC = 1.6, TOP = 402, LOW = 78;
 const LENGTH = { a: 23, b: 37, c: 59, d: 96, e: 156 }, MODEL = { a: 22.6, b: 36.2, c: 58.1, d: 94.3, e: 152.8 };
 const RADII = [52, 53.1, 80.6, 170.3, 236.7, 292.4, 333.1]; // du sommet au bas, tous les 30 degrés de rotation
 const WIDE = [[0, 0], [40, 14], [80, 26], [120, 36], [170, 46], [230, 55], [300, 60], [380, 59.5], [560, 58.4]]; // le décalage sur le côté
@@ -35,7 +35,9 @@ function branch() {
   return list;
 }
 
-function looping(kit, ride = false) {
+/** `kit.base` : la hauteur d'une plateforme, celle d'un pied et le fond d'un trou, quand ce ne sont pas ceux de la Legacy Series. */
+export function looping(kit, ride = false) {
+  const { deck: FLOOR, seat: SEAT, sole: SOLE } = kit.base || { deck: 9.9, seat: 4, sole: 1.4 }, KNEE = SEAT + 5.6 + JA;
   const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: ride ? 760 : 420 }), { scene } = set, tools = rig(kit, ride ? { ...set, paint: { ...set.paint, built: set.paint.fresh } } : set), { piece } = tools;
   const one = branch(), grow = (list) => list.forEach((q, i) => { q.t = list[Math.min(list.length - 1, i + 1)].P.clone().sub(list[Math.max(0, i - 1)].P).normalize(); q.n.addScaledVector(q.t, -q.n.dot(q.t)).normalize(); });
   grow(one);
@@ -71,7 +73,7 @@ function looping(kit, ride = false) {
   const both = [(p) => p.clone(), turn];
   group(() => { for (const m of both) for (const [model, at, way] of feet) piece(model, frame(m(spot[at]), UP, m(way))); });
   // le repère d'un pied : +Y vers le haut, +X vers le bout, comme rig.foot
-  group(() => { for (const m of both) for (const k of ['big', 'prop', 'cross', 'low', 'post', 'stub']) piece('base-hex', frame(m(spot[k]).setY(k === 'post' || k === 'stub' ? FLOOR : 4), UP, X)); });
+  group(() => { for (const m of both) for (const k of ['big', 'prop', 'cross', 'low', 'post', 'stub']) piece('base-hex', frame(m(spot[k]).setY(k === 'post' || k === 'stub' ? FLOOR : SEAT), UP, X)); });
 
   // ---------- Les supports : calculés une fois, posés deux fois ----------
   const roll = (q, r) => q.n.clone().applyAxisAngle(q.t, r), bolt = (q, r) => q.P.clone().addScaledVector(roll(q, r), -BOLT), foot = (k) => spot[k].clone().setY(KNEE), mounts = [];

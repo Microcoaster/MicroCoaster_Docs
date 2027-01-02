@@ -594,11 +594,11 @@ function directive(name, args, labels) {
   if (name === 'figure') {
     // `::figure fig-camelback parts` : une partie de la fiche d'une figure, lue dans data/figures.json (src/figures.js) : brief (ses
     // mesures), parts (ses pièces), tools (ses outils), supports (la place de chacun) ou steps (le montage). Sans rien : base et supports.
-    const [id, part] = args.trim().split(/\s+/), sheet = figures.sheet(id, labels.lang);
+    const [id, part, edition] = args.trim().split(/\s+/), sheet = figures.sheet(id, labels.lang); // `founders` en plus : avec les pièces Founders
     if (!sheet) return '';
     const say = (x) => esc(typo(labels.lang, x)), rich = (x) => say(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     const grid = (heads, rows, cls) => `<div class="table-wrap"><table class="${cls}"><thead><tr>${heads.map((h) => `<th scope="col">${say(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ` data-label="${say(heads[i])}"` : ''}>${say(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-    if (part === 'parts') return partList(labels, figures.parts(id));
+    if (part === 'parts') return partList(labels, edition === 'founders' ? figures.founders(figures.parts(id)) : figures.parts(id));
     if (part === 'tools') return `<ul class="plist">${figures.tools(labels.lang).map(([pic, label]) => `<li><span class="plist-plain">${pic ? `<span class="pthumb"><img src="/img/parts/${pic}.webp" alt="" width="56" height="56" data-tone="light" loading="lazy"></span>` : ''}<span>${say(label)}</span></span></li>`).join('')}</ul>`;
     if (part === 'brief') return `<div class="table-wrap"><table><tbody>${figures.brief(id, labels.lang).map(([k, v]) => `<tr><th scope="row">${say(k)}</th><td>${say(v)}</td></tr>`).join('')}</tbody></table></div>`;
     if (part === 'steps') {

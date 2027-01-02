@@ -8,12 +8,17 @@ import { V, rig } from './rig.js';
 import { figure } from './figure-scene.js';
 import { link } from './founders-link.js';
 import { scenes } from './founders-build.js';
+import { looping } from './looping-scene.js';
 
 const data = await (await fetch('/scenes/maveriq.json')).json(), pieces = await trainPieces(data, THREE);
-const unit = await new Promise((resolve, reject) => new GLTFLoader().load('/models/founders-kit.glb', resolve, undefined, reject)).then((g) => g.scene.children[0]);
+const load = (url) => new Promise((resolve, reject) => new GLTFLoader().load(url, (g) => resolve([...g.scene.children]), undefined, reject)), PARTS = '/models/founders-parts.glb';
+const [unit] = await load('/models/founders-kit.glb'), own = new Map((await load(PARTS)).map((o) => [o.name, o]));
 /** Le kit, avec ce que la Founders Edition a de différent : son train, son bloc motorisé, ses plateformes de 16,5 mm d'épaisseur. */
 const THICK = 16.5 / 9.9;
 export const founders = (kit) => ({ ...kit, deep: THICK, parts: new Map([...kit.parts, ['lift-unit-1', unit]]), legacy: { ...kit.legacy, train: data }, train: pieces });
+
+/** Le looping avec les pièces Founders (data/scenes/founders-parts.mjs) : mêmes tubes, mêmes entraxes, plateformes de 16,5 mm. */
+const whole = (ride) => (kit) => looping({ ...kit, base: { deck: 16.5, seat: 4.4, sole: 2 }, parts: new Map([...kit.parts, ...own]), legacy: { ...kit.legacy, model: PARTS, train: data }, train: pieces }, ride);
 
 /** Contrôle du modèle : le train seul, sur une voie droite. `t` choisit la vue. */
 const VIEWS = [[[0, 0.02, 1], 560, 0], [[-0.62, 0.5, 0.62], 560, 0], [[0.8, 0.35, 0.6], 250, 50], [[0.5, 0.6, 0.7], 170, 45], [[-0.7, 0.4, 0.6], 200, -60], [[0.3, -0.35, 1], 260, 30], [[1, 0.15, 0.05], 200, 85], [[0, 1, 0.01], 560, 0]];
@@ -65,4 +70,4 @@ function alone(base, grey) {
   return { scene, camera, pose: () => look(c.clone().add(V(0.62, 0.42, 0.8).normalize().multiplyScalar(425)), c), total: 1, done: 0, fps: 16 };
 }
 
-export const FOUNDERS = { 'founders-yellow': (kit) => alone(kit), 'founders-grey': (kit) => alone(kit, true), 'founders-check': check, 'founders-train': hill, 'founders-lift': motor, 'founders-link': link, ...scenes(founders) };
+export const FOUNDERS = { 'founders-yellow': (kit) => alone(kit), 'founders-grey': (kit) => alone(kit, true), 'founders-check': check, 'founders-train': hill, 'founders-lift': motor, 'founders-link': link, 'founders-loop': whole(true), 'founders-loop-build': whole(false), ...scenes(founders) };

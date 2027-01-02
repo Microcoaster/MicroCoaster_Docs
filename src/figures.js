@@ -68,6 +68,15 @@ function parts(id) {
   return [...list, { qty: 1, part: 'legacy-rails-spine', label: 'Spine', pic: 'spine' }, { qty: Math.round(sheet.L / TIE) - count['tie-mount'], part: 'legacy-track-a' }, { qty: 2, part: 'legacy-rails-spine', label: 'Rail', pic: 'rail' }];
 }
 
+/** La même liste, avec les pièces Founders : chaque tête de support y tient déjà la spine, sans clip. */
+const FOUNDERS = { 'legacy-bolt-nut': { label: 'M3 + nut', pic: 'fe-m3' }, 'legacy-track-a': { part: 'founders-crosstie-a-pack', label: 'Crosstie-A' }, 'legacy-track-b': { part: 'founders-crosstie-b' }, 'legacy-track-c': { part: 'founders-crosstie-c' } };
+const founders = (lines) => lines.filter((l) => l.part !== 'legacy-spine-clip').map(({ qty, part, label }) => {
+  if (FOUNDERS[part]) return { qty, ...FOUNDERS[part] };
+  if (part === 'legacy-support-beams') return { qty, part: `founders-tube-${label.slice(-1).toLowerCase()}` };
+  if (part === 'legacy-rails-spine') return { qty, part: label === 'Spine' ? 'founders-track-spine' : 'founders-rails', label };
+  return { qty, part: part.replace('legacy-feet-', 'founders-platform-extension-').replace('legacy-', 'founders-') };
+});
+
 const WORDS = {
   fr: {
     title: 'Pièces et supports',
@@ -357,4 +366,4 @@ function build(id, lang) {
   };
 }
 
-module.exports = { build, load, parts, extra, sheet, guide, brief, tools };
+module.exports = { build, founders, load, parts, extra, sheet, guide, brief, tools };
