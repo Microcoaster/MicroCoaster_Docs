@@ -12,9 +12,9 @@
    Empilements : photos du kit et cotes de data/scenes/build-legacy.mjs (mêmes entraxes). Cotes en millimètres, la table en y = 0. */
 
 import * as THREE from '/vendor/three/three.module.min.js';
-import { stage } from './cut-scene.js';
+import { stage, hose } from './cut-scene.js';
 import { allenKey } from './chain-scene.js';
-import { V, ramp, clamp, smooth, rig, frame } from './rig.js';
+import { V, ramp, clamp, smooth, rig, frame, reader } from './rig.js';
 import { gutter } from './rails.js';
 import { figure } from './figure-scene.js';
 import { FE, INKS } from './founders-parts.js';
@@ -216,13 +216,24 @@ function segments(base, founders) {
 /* ---------- Le train hissé ---------- */
 /* Les supports du lift, comme sur la photo du kit : un tube couché en travers sous le lift, un Joint-E au milieu dont la pince tient le dessous du segment,
    et deux jambes écartées, chacune sur son pied. `x` : le trou de la plateforme ; `y` : la hauteur du tube couché ; `bar`, `tip`, `tubes` : tube couché, pied, jambe de bas en haut ; `tie` : le tube qui relie les jambes ; `side` : le côté des têtes de boulon. */
+const SLOPE = Math.PI / 4, FOOT = SLOPE - 46 / 62, SEG = 133.5; // la pente, et l'angle de la voie au pied : deux segments B de 23 mm, courbés à 62 mm de rayon
+/** La ligne du lift, x = 0 à l'aplomb du pignon : les segments dans l'ordre, chacun avec le repère de son début ; puis ce que tient un Joint-E à `s` mm du début du dernier. */
+const LINE = (() => {
+  const P = V(6, 54, 0), list = [], put = (kind, a) => list.push({ kind, a, P: P.clone() });
+  for (let a = FOOT, i = 0; i < 2; i++) { put('segB', a); const e = a + 23 / 62; P.add(V(62 * (Math.sin(e) - Math.sin(a)), 62 * (Math.cos(a) - Math.cos(e)), 0)); a = e; }
+  for (let i = 0; i < 4; i++) { put('segC', SLOPE); P.add(V(Math.cos(SLOPE), Math.sin(SLOPE), 0).multiplyScalar(SEG)); }
+  put('segD', SLOPE); const e = SLOPE - 62 / 79; P.add(V(79 * (Math.sin(SLOPE) - Math.sin(e)), 79 * (Math.cos(e) - Math.cos(SLOPE)), 0));
+  return { list, end: P.clone(), a: e };
+})();
+/* Quatre supports, tous sur une fente d'une Platform-B, avec des tubes du kit : la hauteur tombe juste à moins d'un demi-millimètre. */
 const TRESTLES = [
-  { x: 48.6, y: 82.34, bar: 22.6, tip: 37.3, tubes: [58.1], side: -1 },
-  { x: 177, y: 210.84, bar: 36.2, tip: 78.4, tubes: [94.3, 94.3], tie: 58.1 },
-  { x: 326.2, y: 359.75, bar: 36.2, tip: 119.5, tubes: [152.8, 94.3, 94.3], tie: 94.3 },
-], RISE = V(1, 1, 0).normalize(), LIFT = 64.68, LEG = KNEE - 7.6;
+  { x: 88.3, y: 82.34, bar: 22.6, tip: 37.3, tubes: [58.1], side: -1 },
+  { x: 185.5, y: 179.6, bar: 36.2, tip: 53, tubes: [152.8], tie: 58.1 },
+  { x: 324.9, y: 319.1, bar: 22.6, tip: 119.5, tubes: [152.8, 94.3, 58.1], tie: 94.3 },
+  { x: 456.9, y: 445.6, bar: 36.2, tip: 119.5, tubes: [152.8, 152.8, 94.3, 22.6], tie: 94.3, lean: SLOPE - 28 / 79 },
+], LEG = KNEE - 7.6;
 const legs = ({ x, y, bar, tip }) => [1, -1].map((d) => { const low = V(x, SEAT + 13.1, d * (13.9 + tip)), high = V(x, y, d * (bar / 2 + LEG)); return { d, low, high, u: high.clone().sub(low).normalize() }; });
-const clampAt = ({ x, y }) => { const n = V(-RISE.y, RISE.x, 0); return new THREE.Matrix4().makeBasis(Z, n, Z.clone().cross(n)).setPosition(x, y, 0); };
+const clampAt = ({ x, y, lean = SLOPE }) => { const n = V(-Math.sin(lean), Math.cos(lean), 0); return new THREE.Matrix4().makeBasis(Z, n, Z.clone().cross(n)).setPosition(x, y, 0); };
 /** Un support de lift, debout. `put(pièce, repère)` le pose. */
 function trestle(put, T) {
   const OUT = X.clone().multiplyScalar(T.side || 1), BACK = OUT.clone().negate(), pin = (c) => { put(FE.nut(), pose3(c.clone().addScaledVector(BACK, 3.25), BACK, Y)); put(FE.screw(1.5, 10, 2.75, 3), pose3(c.clone().addScaledVector(OUT, 3.25), OUT, Y)); };
@@ -239,10 +250,30 @@ function trestle(put, T) {
 }
 const feet = (put, T) => { for (const { d, low } of legs(T)) { put(FE.foot(T.tip), along(V(T.x, 0, low.z), V(0, 0, -d))); put(FE.fundament(), pose3(V(T.x, SEAT, low.z))); put(FE.jointA(), pose3(V(T.x, low.y - KNEE, low.z), Y, X.clone().multiplyScalar(-(T.side || 1)))); } };
 
+/** Le bloc motorisé et la ligne de plateformes sous le lift : le train arrive par le disque, la voie monte du côté de l'anneau. `put(pièce, repère)` pose une pièce. */
+const PLOT = -87.2, RINGS = 61.66; // le plot du Crosstie-B et l'anneau du bloc, depuis le pignon
+function bed(put, kit, paint, after) {
+  const g = new THREE.Group(), o = kit.parts.get('lift-unit-1').clone(true); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.setScalar(1000);
+  o.traverse((n) => { if (n.isMesh) { n.material = /metal/i.test(n.material.name) ? paint.metal : paint.fresh; } }); g.add(o);
+  put(g, new THREE.Matrix4().makeRotationY(Math.PI).setPosition(67.32, 0, 0));
+  const BACK = X.clone().negate(), long = { a: 45.8, b: 75.2, c: 138.2 }, holes = [];
+  let x = RINGS; for (const k of after) { x += long[k]; put(FE.platform(k), along(V(x, 0, 0), BACK)); holes.push(x - long[k] / 2); }
+  return { holes, end: x };
+}
+/** Les segments du lift, sa pièce de sommet et leurs vis, dans le repère du monde. */
+function rising(put, n = 99) {
+  const at = ({ P, a }) => new THREE.Matrix4().makeRotationZ(a).setPosition(P);
+  LINE.list.slice(0, n).forEach((q, i) => {
+    put(FE[q.kind](), q.kind === 'segD' ? new THREE.Matrix4().setPosition(q.P) : at(q)); // le segment D est déjà dessiné sur sa pente
+    if (i) for (const side of [1, -1]) for (const y of [-5.8, -10.4]) put(FE.screw(1, 4, 1.9, 2), at(q).multiply(pose3(V(3, y, side * (FE.SIDE + 1.25)), V(0, 0, side), Y)));
+  });
+  if (n > LINE.list.length) put(FE.liftTop(), new THREE.Matrix4().makeRotationY(Math.PI).setPosition(LINE.end.x + 16, LINE.end.y, 0));
+}
+
 /** Monter un support de lift, puis y clipser le lift. */
 function carry(base, founders) {
-  const s = studio(base, founders, 420), { add, bolt, line, scene } = s, [T, far] = TRESTLES, put = (o, m) => add(o, m), OUT = X.clone().negate(), BACK = X;
-  line(-91.6, ['a', 'a', 'b', 'b', 'b']);
+  const s = studio(base, founders, 420), { add, bolt, scene, kit } = s, [T, far] = TRESTLES, put = (o, m) => add(o, m), OUT = X.clone().negate(), BACK = X;
+  bed((o, m) => add(o, m), kit, { ...s.paint, fresh: s.paint.built }, ['b', 'b', 'b', 'b']);
   feet(put, T); feet(put, far); trestle(put, far);
   // Le tube couché, le Joint-E glissé jusqu'au milieu, un coude à chaque bout.
   add(FE.tube(T.bar), pose3(V(T.x, T.y, -T.bar / 2), Z, X), { when: [0.3, 1.4], far: V(0, 34, 20) });
@@ -256,29 +287,78 @@ function carry(base, founders) {
   const lower = t; t += 0.5;
   for (const c of [pairs[0].low, pairs[1].low]) t = bolt(c, OUT, t, { strokes: 2 }) + 0.1;
   // Les segments descendent droit dans les deux pinces.
-  const rest = new THREE.Group(), n = V(-RISE.y, RISE.x, 0), go = t + 0.7; scene.add(rest);
-  for (let i = 0; i < 2; i++) add(FE.segC(), new THREE.Matrix4().makeBasis(RISE, n, Z).setPosition(V(0, LIFT, 0).addScaledVector(RISE, i * 133.5)), { when: [go - 0.2, go + 2.3], far: V(), push: V(), parent: rest, grey: 0.8 });
-  for (const side of [1, -1]) for (const y of [-5.8, -10.4]) add(FE.screw(1, 4, 1.9, 2), pose3(V(0, LIFT, 0).addScaledVector(RISE, 136.5).addScaledVector(n, y).add(V(0, 0, side * (FE.SIDE + 1.25))), V(0, 0, side), Y), { when: [go - 0.2, go + 2.3], far: V(), push: V(), parent: rest });
+  const rest = new THREE.Group(), n = V(-Math.SQRT1_2, Math.SQRT1_2, 0), go = t + 0.7; scene.add(rest);
+  rising((o, m) => add(o, m, { when: [go - 0.2, go + 2.3], far: V(), push: V(), parent: rest, grey: 0.8 }), 4);
   const each = (now) => { rest.visible = now > go; rest.position.copy(n).multiplyScalar(150 * (1 - ramp(now, go, go + 1.5)) + 9 * (1 - ramp(now, go + 1.7, go + 2.3))); };
   return s.play([[0, 0, [T.x, 58, 0], [-1, 0.42, 0.6], 620], [first - 0.7, first + 0.3, [T.x, 84, 0], [-1, 0.34, 0.5], 330], [lower - 0.2, lower + 0.7, [T.x, 32, 0], [-1, 0.4, 0.35], 460], [go - 0.4, go + 1.1, [110, 125, 0], [-0.35, 0.3, 1], 1150], [go + 2.5, go + 4.2, [110, 120, 0], [0.55, 0.32, 1], 1320]], go + 5.6, { each });
 }
 
 /* ---------- La montée ---------- */
+/* Le lift entier : la voie arrive sur le plot du bloc, les deux segments B relèvent le train, la chaîne le hisse sur quatre segments C, le segment D le couche au sommet, puis il redescend. */
 function climb(base, founders) {
-  const s = studio(base, founders, 620), { add, scene, paint, kit } = s, L = 133.5, slope = new THREE.Group(), N = 6, SPEED = 44;
-  slope.rotation.z = Math.PI / 4; slope.position.y = LIFT; scene.add(slope);
-  const up = new THREE.Group(), down = new THREE.Group(); slope.add(up, down);
-  const dark = (o) => { o.traverse((n) => { if (n.isMesh) n.material = n.material === INKS.deep ? INKS.deep : paint.fresh; }); return o; }, pale = new THREE.MeshStandardMaterial({ color: kit.INK.chain, roughness: 0.5, shadowSide: THREE.DoubleSide });
-  const put = (o, m) => add(dark(o), m);
-  let x = -91.6; for (const k of ['a', 'a', 'b', 'b', 'b', 'c', 'b', 'b']) { put(FE.platform(k), along(V(x, 0, 0), X)); x += { a: 45.8, b: 75.2, c: 138.2 }[k]; }
+  const s = studio(base, founders, 620), { add, scene, paint, kit } = s, CHAIN = 78, PULL = 300;
+  const dark = (o) => { o.traverse((n) => { if (n.isMesh && n.material === INKS.black) n.material = paint.fresh; }); return o; }, pale = new THREE.MeshStandardMaterial({ color: kit.INK.chain, roughness: 0.5, shadowSide: THREE.DoubleSide });
+  const put = (o, m) => add(dark(o), m), { holes } = bed(put, kit, paint, ['b', 'b', 'b', 'b', 'a', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b']);
   for (const T of TRESTLES) { feet(put, T); trestle(put, T); }
-  for (let i = 0; i < N; i++) add(dark(FE.segC()), pose3(V(i * L, 0, 0)), { parent: slope });
-  for (const side of [1, -1]) { const r = gutter(paint.rail, side); r.trace(Array.from({ length: 60 }, (_, i) => ({ P: V((N * L * i) / 59, 1.35, side * 9), n: Y }))); slope.add(r); }
-  const link = (i) => { const o = FE.chainLink(((i % 3) + 3) % 3 === 0); o.traverse((n) => { if (n.isMesh) n.material = pale; }); return o; };
-  for (let i = 0; i < 130; i++) { add(link(i), pose3(V(i * 6, -1.85, 0)), { parent: up }); add(link(i), pose3(V(i * 6 + 18, -12.2, 0), Y.clone().negate(), Z), { parent: down }); }
-  const train = rig(kit, s).train(), m = new THREE.Matrix4().makeBasis(X, Z.clone().negate(), Y), place = new THREE.Matrix4().makeRotationZ(Math.PI / 4).setPosition(0, LIFT, 0);
-  const each = (t) => { const x = SPEED * t; up.position.x = x % 18; down.position.x = -(x % 18); train.place(kit.legacy.train.vehicles.map((c) => place.clone().multiply(m.clone().setPosition(235 + x + c, 1.35, 0)))); };
-  return s.play([[0, 0, [170, 190, 0], [-0.75, 0.5, 1], 1150], [0.2, 7.4, [300, 322, 0], [-0.55, 0.45, 1], 1300]], 7.6, { each, done: 3, blur: 3 });
+  rising(put);
+
+  // La voie, point par point : position, direction, haut.
+  const list = [], push = (P, a) => list.push({ P: P.clone(), a, t: V(Math.cos(a), Math.sin(a), 0), n: V(-Math.sin(a), Math.cos(a), 0) });
+  const FLAT = 2 + 58.1 + HEAD, first = LINE.list[0], start = first.P.clone().add(V(-Math.sin(FOOT), Math.cos(FOOT), 0).multiplyScalar(1.35)), knots = [[-900, FLAT, 0], [PLOT - 130, FLAT, 0], [PLOT, 43.9 + HEAD, -0.1], [start.x, start.y, Math.tan(FOOT)]];
+  for (let i = 0; i < 3; i++) { const [x0, y0, m0] = knots[i], [x1, y1, m1] = knots[i + 1], w = x1 - x0, N = Math.round(w / 2); for (let k = 0; k < N; k++) { const u = k / N, v = 1 - u, y = y0 * (1 + 2 * u) * v * v + m0 * w * u * v * v + y1 * u * u * (3 - 2 * u) - m1 * w * u * u * v, d = ((y1 - y0) * 6 * u * v + m0 * w * v * (1 - 3 * u) + m1 * w * u * (3 * u - 2)) / w; push(V(x0 + w * u, y, 0), Math.atan(d)); } }
+  const P = start.clone(); let a = FOOT; push(P, a);
+  const run = (L, turn, ease = 0) => { const n = Math.round(L / 1.5), d = L / n, a0 = a; for (let i = 1; i <= n; i++) { const u = i / n, e = a0 + turn * (ease ? smooth(u) : u), h = (a + e) / 2; P.add(V(Math.cos(h) * d, Math.sin(h) * d, 0)); a = e; push(P, a); } };
+  run(46 * (62 - 1.35) / 62, 46 / 62); run(4 * SEG, 0); const crest = list.length; run(62 * (79 + 1.35) / 79, -62 / 79);
+  run(20, 0); run(150, -52 * Math.PI / 180, 1); const LOW = 84.67;
+  // La ligne droite s'arrête là où la remontée finit juste à la hauteur de la voie d'arrivée.
+  const bottom = (L) => { const keep = list.length, Q = P.clone(), b = a; run(L, 0); run(260, 52 * Math.PI / 180, 1); const y = P.y; list.length = keep; P.copy(Q); a = b; return y; };
+  let lo = 1, hi = 500; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (bottom(m) > LOW) lo = m; else hi = m; } run(lo, 0); run(260, 52 * Math.PI / 180, 1); run(900, 0);
+  let S = 0; list.forEach((q, i) => { if (i) S += q.P.distanceTo(list[i - 1].P); q.s = S; q.k = 0; });
+  const read = reader(list), sOf = (x) => { let b = 0, c = list.length - 1; while (c - b > 1) { const m = (b + c) >> 1; if (list[m].P.x <= x) b = m; else c = m; } const p = list[b], q = list[c]; return p.s + (q.s - p.s) * (x - p.P.x) / (q.P.x - p.P.x || 1); };
+
+  const s0 = sOf(first.P.x), s1 = sOf(LINE.end.x + 20);
+  for (const side of [1, -1]) { const g = gutter(paint.rail, side); g.trace(list.filter((q, i) => i % 2 === 0 || i === list.length - 1).map((q) => ({ P: q.P.clone().addScaledVector(Z, side * 9), n: q.n }))); scene.add(g); }
+  const ties = (from, to) => { const n = Math.round((to - from) / 9.4), proto = dark(FE.tie()); for (let i = 0; i <= n; i++) { const q = read(from + ((to - from) * i) / n); add(i ? proto.clone() : proto, pose3(q.P, q.n, Z)); } const line = hose(2, paint.fresh); line.trace(list.filter((q) => q.s >= from - 4 && q.s <= to + 4).filter((q, i) => i % 3 === 0).map((q) => q.P.clone().addScaledVector(q.n, -DROP))); scene.add(line); };
+  ties(0, s0 - 8); ties(s1 + 6, S);
+
+  // Les supports de la voie. Ceux d'arrivée et du bas : un tube droit dans sa plateforme. Ceux de la descente : un mât, un coude, et deux jambes de force.
+  const deck = new THREE.Group(); deck.position.y = TOP - 9.9; scene.add(deck);
+  const kinds = rig(kit, { ...s, scene: deck, paint: { ...paint, built: paint.fresh } }), lift = (q) => ({ ...q, P: q.P.clone().setY(q.P.y - deck.position.y) });
+  let x = 67.32 - 195.1; const back = []; for (let i = 0; i < 9; i++) { put(FE.platform('b'), along(V(x, 0, 0), X.clone().negate())); back.push(x - 37.6); x -= 75.2; }
+  for (const h of back) { const q = read(sOf(h)); if (Math.abs(q.P.y - FLAT) > 0.6) continue; put(FE.fundament(), pose3(V(h, TOP, 0))); put(FE.tube(58.1), pose3(V(h, 2, 0))); put(FE.hub(true), pose3(V(h, 60.1, 0))); put(FE.mount(), pose3(q.P, q.n, Z)); }
+  { const q = read(sOf(PLOT)); put(FE.hub(true), pose3(V(PLOT, 43.9, 0))); put(FE.mount(), pose3(q.P, q.n, Z)); }
+  for (const h of holes.filter((v) => v > 500)) {
+    let g = sOf(h); for (let i = 0; i < 30; i++) { const q = read(g); g += (h - (q.P.x - q.n.x * 32.1)) * 0.6; } // le boulon à l'aplomb du trou
+    const q = read(g); if (q.P.y > 440) continue;
+    const straight = q.n.y > 0.999, seat = V(h, 9.9, 0); kinds.support(lift(q), seat, paint.fresh, straight ? 'post' : 'elbow');
+    if (q.P.y < 190) continue;
+    const mast = [V(h, 9.9, 0), lift(q).P.addScaledVector(q.n, -32.1)];
+    for (const d of [1, -1]) kinds.brace(mast, kinds.foot(seat, q.P.y > 300 ? 'c' : 'b', d), q.P.y * 0.55, paint.fresh, true);
+  }
+
+  // La chaîne : un maillon à crochet, deux plats, tout autour. Elle monte en haut du canal, passe au sommet, redescend dans celui du bas et tourne sur le pignon.
+  const loop = [], far = [], N = list.length;
+  for (const q of list) if (q.P.x > 2 && q.P.x < LINE.end.x + 14) { loop.push(q.P.clone().addScaledVector(q.n, -3.2)); far.push(q.P.clone().addScaledVector(q.n, -13.55)); }
+  const turn = (from, to, out) => { const c = from.clone().add(to).multiplyScalar(0.5), r = from.clone().sub(c); return Array.from({ length: 9 }, (_, i) => { const u = (Math.PI * (i + 1)) / 10; return c.clone().addScaledVector(r, Math.cos(u)).addScaledVector(out, Math.sin(u) * r.length()); }); };
+  const belt = [...loop, ...turn(loop.at(-1), far.at(-1), X), ...[...far].reverse(), ...turn(far[0], loop[0], X.clone().negate())], dist = [0]; belt.forEach((p, i) => dist.push(dist[i] + p.distanceTo(belt[(i + 1) % belt.length])));
+  const round = dist.at(-1), count = Math.round(round / 18) * 3, step = round / count, on = (d) => { d = ((d % round) + round) % round; let b = 0, c = belt.length; while (c - b > 1) { const m = (b + c) >> 1; if (dist[m] <= d) b = m; else c = m; } return belt[b].clone().lerp(belt[(b + 1) % belt.length], (d - dist[b]) / (dist[b + 1] - dist[b] || 1)); };
+  const model = [true, false].map((h) => { const o = FE.chainLink(h); o.traverse((n) => { if (n.isMesh) { n.material = pale; n.castShadow = n.receiveShadow = true; } }); return o; });
+  const links = Array.from({ length: count }, (_, i) => { const o = model[i % 3 ? 1 : 0].clone(); o.matrixAutoUpdate = false; scene.add(o); return o; });
+
+  // Le train : lancé à l'arrivée, hissé à la vitesse de la chaîne, puis lâché par son propre poids.
+  const train = rig(kit, s).train(), cars = kit.legacy.train.vehicles, H = 1 / 240, run_ = [], off = s0 - 250; let d = off, v = 190, top = 0;
+  const release = list[crest].s + 45;
+  for (let i = 0; i < 20 * 240; i++) { run_.push(d); let g = 0; for (const c of cars) g += read(d + c).t.y / cars.length; v -= PULL * g * H; if (d + cars[0] > s0 && (g > 0 || d < release) && d < release + 200) v = Math.max(v, CHAIN); d += v * H; if (!top && d > release) top = i * H; }
+  const where = (t) => { const i = Math.min(run_.length - 2, Math.max(0, t / H)), k = Math.floor(i); return run_[k] + (run_[k + 1] - run_[k]) * (i - k); };
+  const end = (() => { let i = 0; while (run_[i] < S - 560 && i < run_.length - 1) i++; return i * H; })();
+  const total = Math.round(end * CHAIN / (step * 3)) * step * 3 / CHAIN; // la boucle se referme sur un nombre entier de crochets
+  const each = (t) => {
+    for (let i = 0; i < count; i++) { const o = links[i], q = on(i * step + CHAIN * t), r = on(i * step + CHAIN * t + 3), l = on(i * step + CHAIN * t - 3), dir = r.sub(l).normalize(); o.matrix.copy(pose3(q, V(-dir.y, dir.x, 0), Z)); o.matrixWorldNeedsUpdate = true; }
+    const at = where(t); train.place(cars.map((c) => { const q = read(at + c); return new THREE.Matrix4().makeBasis(q.t, Z.clone().negate(), q.n).setPosition(q.P); }));
+  };
+  const wide = [[330, 205, 0], [-0.42, 0.3, -1], 3000];
+  const film = s.play([[0, 0, ...wide], [0.1, 1.6, [20, 70, 0], [-0.7, 0.42, -1], 1150], [2.6, top - 0.2, [430, 420, 0], [-0.5, 0.3, -1], 1250], [top, top + 1.6, ...wide]], total, { each, done: top * 0.55, blur: 3, loop: true });
+  return film;
 }
 
 /* ---------- Les essieux dans une vrille ---------- */

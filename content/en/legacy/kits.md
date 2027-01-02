@@ -96,4 +96,4 @@ Each kit has its own layout. Eight more can be built with the lift of one of the
 
 ## Buying safely
 
-microcoaster.com is the only official shop. MicroCoaster has no reseller site: if another site sells "MicroCoaster" kits, it is not ours.
+[microcoaster.com](https://microcoaster.com) is the only official shop. MicroCoaster has no reseller site: if another site sells "MicroCoaster" kits, it is not ours.

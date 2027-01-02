@@ -303,7 +303,7 @@ function spacingTool() {
 /** Le clip de spine, qui se presse sur une embase : l'anneau ouvert par le bas, et ses deux jambes. */
 const mount = () => tie(true, true);
 export const INKS = { black, deep, coal, snow };
-export const FE = { tube, jointA, jointB, jointC, jointE, jointF, platform, endPiece, foot, fundament, hub, mount, tie, hose, rail, segC, segD, segB, chainLink, strand, screw, nut, pinOf, group, at, SIDE, TUBE };
+export const FE = { tube, jointA, jointB, jointC, jointE, jointF, platform, endPiece, foot, fundament, hub, mount, tie, hose, rail, segC, segD, segB, liftTop, chainLink, strand, screw, nut, pinOf, group, at, SIDE, TUBE };
 
 /* ---------- Les vues ---------- */
 export function founders(unit) {

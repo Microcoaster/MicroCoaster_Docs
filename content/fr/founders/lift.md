@@ -63,7 +63,7 @@ Un crochet revient tous les trois maillons. Le kit contient 80 maillons à croch
 
 ## La montée
 
-::assembly founders-climb | La chaîne monte le train à vitesse constante, au-dessus des supports
+::assembly founders-climb | Le train arrive au pied du lift, la chaîne le monte jusqu'au sommet, puis il part dans la descente
 
 La chaîne monte dans le canal du haut et redescend dans celui du bas. Ses crochets prennent le train par-dessous et le tirent jusqu'en haut.
 

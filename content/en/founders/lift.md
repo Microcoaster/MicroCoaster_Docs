@@ -63,7 +63,7 @@ A hook comes back every third link. The kit contains 80 links with hook and 160 
 
 ## The climb
 
-::assembly founders-climb | The chain lifts the train at a constant speed, above the supports
+::assembly founders-climb | The train arrives at the foot of the lift, the chain takes it to the summit, then it leaves down the drop
 
 The chain goes up in the top channel and comes back down in the bottom one. Its hooks take the train from below and pull it to the top.
 

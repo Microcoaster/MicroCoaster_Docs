@@ -96,4 +96,4 @@ Chaque kit a son propre circuit. Huit autres se montent avec le lift de l'un de 
 
 ## Acheter en toute sécurité
 
-microcoaster.com est la seule boutique officielle. MicroCoaster n'a aucun site revendeur : si un autre site vend des kits « MicroCoaster », ce n'est pas le nôtre.
+[microcoaster.com](https://microcoaster.com) est la seule boutique officielle. MicroCoaster n'a aucun site revendeur : si un autre site vend des kits « MicroCoaster », ce n'est pas le nôtre.
