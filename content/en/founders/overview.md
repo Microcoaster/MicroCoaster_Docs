@@ -18,13 +18,14 @@ Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a vo
 
 ## What makes it different
 
-- The train was made with 3D printers. The Legacy train is injection moulded.
+- The train is almost the same as the Legacy Series one. Its shapes were designed for resin 3D printing (SLA), while the Legacy train is injection moulded.
+- The other parts are 3D printed from powder (SLS), as in the Legacy Series. Those of the Legacy Series are also polished, so they are smoother.
 - The parts have their own names: Tube, Platform-Extension and Crosstie, where the Legacy Series says Support-Beam, Feet and Track.
 - The tubes are exactly the same as the Support-Beams of the Legacy Series.
 - The rails are PTFE tubes, 3 mm in outer diameter and 1 mm in inner diameter. They clip into the Crossties.
 - The platforms have a thicker body. In each connection, a spring and a small cylindrical ball help to set the angle and hold it.
 - The joints have the same shape, but their collars are smooth inside. Those of the Legacy Series have thin ribs: they touch the tube less and slide on more easily.
-- The lift segments carry the prefix FE. On the shop they come with two flat chain links for each link with hook, where the Legacy segments come with four.
+- The lift segments carry the prefix FE and clip to each other with a different system. On the shop they come with two flat chain links for each link with hook, where the Legacy segments come with four.
 
 ::shots founders-joints-compare | Five Founders joints above the same five Legacy joints | Top, the Founders joints, with smooth collars. Bottom, the same ones in the Legacy Series, with their ribs
 
@@ -38,10 +39,13 @@ The Lift-Unit-1 is electric. A Li-ion 18650 battery powers it and recharges thro
 
 Inside, the electronics come down to two off-the-shelf boards: an "18650 Battery Shield V3", which also handles charging, and a motor speed controller.
 
+The kit also has its own brake run.
+
 ## Assembly
 
 - The layout becomes much more stable once the rails are clipped in.
 - Support the track as much as you can. A track that flexes takes energy from the train. With more braces, the same train reaches the [brake run](/drive/brake-run) much faster.
+- The supports are the parts that break most often. Do not force them when you fit them together or move the layout.
 - A piece of rubber drawer liner under parts of the track stops the layout from sliding on the table.
 - The centre spine does not slide through the brake run. You may have to cut a section of it between the end of the brake run and the base of the lift. Move the brake run close to the base of the lift to cut less.
 

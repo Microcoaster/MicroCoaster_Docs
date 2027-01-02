@@ -18,13 +18,14 @@ Les précommandes ont ouvert le 1er juin 2023. Le kit était affiché à 690 €
 
 ## Ce qui la distingue
 
-- Le train a été fabriqué avec des imprimantes 3D. Le train Legacy est moulé par injection.
+- Le train est presque le même que celui de la Legacy Series. Ses formes ont été dessinées pour l'impression 3D en résine (SLA), alors que le train Legacy est moulé par injection.
+- Les autres pièces sont imprimées en 3D par frittage de poudre (SLS), comme en Legacy Series. Celles de la Legacy Series sont en plus polies, donc plus lisses.
 - Les pièces ont leurs propres noms : Tube, Platform-Extension et Crosstie, là où la Legacy Series dit Support-Beam, Feet et Track.
 - Les tubes sont exactement les mêmes que les Support-Beams de la Legacy Series.
 - Les rails sont des tubes en PTFE de 3 mm de diamètre extérieur et 1 mm de diamètre intérieur. Ils se clipsent dans les Crossties.
 - Les plateformes ont un corps plus épais. Dans chaque liaison, un ressort et une petite bille cylindrique aident à régler l'angle et à le garder.
 - Les joints ont la même forme, mais leurs colliers sont lisses à l'intérieur. Ceux de la Legacy Series ont de fines nervures : ils touchent moins le tube et s'enfilent plus facilement.
-- Les segments du lift portent le préfixe FE. Sur la boutique, ils sont livrés avec deux maillons plats pour un maillon à crochet, là où les segments Legacy en ont quatre.
+- Les segments du lift portent le préfixe FE et se clipsent l'un à l'autre avec un système différent. Sur la boutique, ils sont livrés avec deux maillons plats pour un maillon à crochet, là où les segments Legacy en ont quatre.
 
 ::shots founders-joints-compare | Cinq joints Founders au-dessus des cinq mêmes joints Legacy | En haut, les joints Founders, aux colliers lisses. En bas, les mêmes en Legacy Series, avec leurs nervures
 
@@ -38,10 +39,13 @@ Le Lift-Unit-1 est électrique. Un accu Li-ion 18650 l'alimente et se recharge p
 
 À l'intérieur, l'électronique tient en deux cartes du commerce : un support d'accu « 18650 Battery Shield V3 », qui s'occupe aussi de la charge, et un variateur de vitesse pour moteur.
 
+Le kit a aussi sa propre zone de freinage.
+
 ## Montage
 
 - Le circuit devient bien plus stable une fois les rails clipsés.
 - Soutenez la voie autant que possible. Une voie qui fléchit prend de l'énergie au train. Avec plus de renforts, le même train atteint la [zone de freinage](/drive/brake-run) bien plus vite.
+- Les supports sont les pièces qui cassent le plus souvent. Ne forcez pas dessus en les emboîtant ou en déplaçant le circuit.
 - Un morceau de tapis de tiroir en caoutchouc sous des parties de la voie empêche le circuit de glisser sur la table.
 - La spine centrale ne coulisse pas à travers la zone de freinage. Il faudra peut-être en couper un tronçon entre la fin de la zone de freinage et la base du lift. Rapprochez la zone de freinage de la base du lift pour couper moins.
 
