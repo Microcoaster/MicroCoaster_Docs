@@ -32,6 +32,8 @@ Support the track as much as you can. A track that flexes takes energy from the 
 
 ## The brake run
 
+::assembly founders-brake | With the strip low, the train runs through. Two screws tightened with the Allen key raise it: it rubs under the train, which slows down and stops
+
 It is built and set like the one of the Legacy Series: the segment sits on its supports, then two screws set the strength of the brake. See [Building the brake run](/legacy/manual#6-brake-run-construction) and [Setting the brake](/drive/brake-run#using-it).
 
 The centre spine does not slide through the brake run. You may have to cut a section of it between the end of the brake run and the base of the lift. Move the brake run close to the base of the lift to cut less.

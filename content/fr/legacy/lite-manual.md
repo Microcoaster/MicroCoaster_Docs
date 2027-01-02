@@ -133,7 +133,7 @@ Un coude de deux Joint-A et un Track-B, sans support. Ne serrez pas encore les b
 
 ### 4.1 Du lift au bloc
 
-La spine est le tube noir du milieu de la voie. Elle part du haut du lift, passe sur les sept têtes et finit dans le bloc, où elle se coupe à la longueur. Un [clip de spine](part:legacy-spine-clip) la bloque sur chaque tête.
+La spine est le tube noir du milieu de la voie. Elle part du haut du lift, passe sur les sept têtes et finit dans le bloc, où elle se coupe à la longueur. Un [clip de spine](part:legacy-spine-clip) la bloque sur chaque tête. Une fois posée, elle mesure environ 90 cm sur notre modèle 3D.
 
 ::kitstep lite 4 16
 
@@ -167,7 +167,7 @@ Partez de l'entrée du bloc et revenez-y. Pressez chaque rail dans les bouts des
 
 ::scene lite 20 sans | Les deux rails posés sur tout le circuit
 
-De retour à l'entrée du bloc, coupez chaque rail à la longueur. D'autres gestes utiles sont dans [Les rails](/legacy/track#les-rails).
+De retour à l'entrée du bloc, coupez chaque rail à la longueur. D'autres gestes utiles sont dans [Les rails](/legacy/track#les-rails). Sur notre modèle 3D, le rail de l'intérieur mesure environ 1,17 m et celui de l'extérieur 1,25 m : coupez toujours sur place.
 
 ::scene lite 21 sans | Les rails à l'entrée du bloc du lift, de près
 

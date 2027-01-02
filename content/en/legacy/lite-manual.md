@@ -133,7 +133,7 @@ An elbow of two Joint-A and a Track-B, with no support. Do not tighten the bolts
 
 ### 4.1 From the lift to the unit
 
-The spine is the black tube in the middle of the track. It starts at the top of the lift, runs over the seven heads and ends in the unit, where it is cut to length. A [spine clip](part:legacy-spine-clip) locks it on each head.
+The spine is the black tube in the middle of the track. It starts at the top of the lift, runs over the seven heads and ends in the unit, where it is cut to length. A [spine clip](part:legacy-spine-clip) locks it on each head. Once in place, it measures about 90 cm on our 3D model.
 
 ::kitstep lite 4 16
 
@@ -167,7 +167,7 @@ Start at the entry of the unit and come back to it. Press each rail into the end
 
 ::scene lite 20 sans | The two rails fitted on the whole layout
 
-Back at the entry of the unit, cut each rail to length. More useful moves are in [The rails](/legacy/track#the-rails).
+Back at the entry of the unit, cut each rail to length. More useful moves are in [The rails](/legacy/track#the-rails). On our 3D model, the inner rail measures about 1.17 m and the outer one 1.25 m: always cut in place.
 
 ::scene lite 21 sans | The rails at the entry of the lift unit, close up
 

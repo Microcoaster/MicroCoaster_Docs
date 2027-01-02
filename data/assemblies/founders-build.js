@@ -8,6 +8,7 @@
      founders-segments  deux segments de lift vissés par leurs pattes, puis la chaîne dans son canal
      founders-carry     un support de lift : tube couché, Joint-E, deux jambes, puis le lift clipsé dessus
      founders-climb     le train hissé par la chaîne
+     founders-brake     la bande basse, le train passe ; deux vis serrées, la bande monte, et le train s'arrête
      founders-roll      les essieux qui tournent sous les wagons dans une vrille
    Empilements : photos du kit et cotes de data/scenes/build-legacy.mjs (mêmes entraxes). Cotes en millimètres, la table en y = 0. */
 
@@ -361,6 +362,91 @@ function climb(base, founders) {
   return film;
 }
 
+/* ---------- Le réglage du frein ---------- */
+/* Le segment de freinage comme sur la photo du kit : quatre jambes plantées dans ses colliers, la passerelle derrière, et une bande claire au milieu du
+   canal. Deux vis, dans les blocs du flanc, la bombent vers le haut : elle frotte alors sous le train. Repère : x = 0 à l'entrée du segment, le train va
+   vers les x croissants, les vis sont du côté z > 0. */
+const RUN = { long: 200, legs: [34, 162.4], screws: [51, 179.4], from: 15, to: 185, floor: -5.9 }; // les mêmes places que dans founders-parts.js
+/** La bande : plate au fond du canal, ou bombée entre ses deux vis. `set(a, b)` : la hauteur de son dessus au droit de chaque vis. */
+function strip(material) {
+  const w = 1.75, h = 1.3, r = 0.3, ring = [[-w, r - h], [-w, -r], [-w + r, 0], [w - r, 0], [w, -r], [w, r - h], [w - r, -h], [-w + r, -h], [-w, r - h]], N = 160, rows = ring.length - 1, { from, to, floor, screws: [s0, s1] } = RUN;
+  const P = new Float32Array(rows * 2 * (N + 1) * 3), index = [];
+  for (let e = 0; e < rows; e++) for (let i = 0; i < N; i++) { const a = e * 2 * (N + 1) + i * 2; index.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.BufferAttribute(P, 3)); geometry.setIndex(index);
+  const mesh = new THREE.Mesh(geometry, material); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
+  mesh.set = (a, b) => {
+    let o = 0;
+    for (let e = 0; e < rows; e++) for (let i = 0; i <= N; i++) {
+      const x = from + ((to - from) * i) / N, edge = Math.min(x - from, to - x) / 46, arch = edge < 1 ? Math.sin((edge * Math.PI) / 2) : 1, y = floor + h + (mix(a, b, clamp((x - s0) / (s1 - s0))) - floor - h) * arch;
+      for (const [z, q] of [ring[e], ring[e + 1]]) { P[o++] = x; P[o++] = y + q; P[o++] = z; }
+    }
+    geometry.attributes.position.needsUpdate = true; geometry.computeVertexNormals();
+  };
+  return mesh;
+}
+
+function brake(base, founders) {
+  const s = studio(base, founders, 420), { add, scene, paint, kit } = s, put = (o, m) => add(o, m), HOLE = 23, FACE = FE.SIDE + 3.3, PIN = 23.2;
+  // Le segment à la hauteur de ses quatre jambes : un Tube-C entre deux coudes, le pied sur un Feet-C.
+  const tip = 53, low = SEAT + 13.1, wide = 13.9 + tip - PIN, high = low + Math.sqrt((58.1 + 2 * LEG) ** 2 - wide ** 2), deck = high + 12.5, RAIL = deck + 1.35;
+  put(FE.brakeRun(true), new THREE.Matrix4().setPosition(0, deck, 0));
+  for (const x of RUN.legs) for (const d of [1, -1]) {
+    const foot = V(x, low, d * (13.9 + tip)), top = V(x, high, d * PIN), u = top.clone().sub(foot).normalize(), out = x < 100 ? X.clone().negate() : X, back = out.clone().negate();
+    const pin = (c) => { put(FE.nut(), pose3(c.clone().addScaledVector(back, 3.25), back, Y)); put(FE.screw(1.5, 10, 2.75, 3), pose3(c.clone().addScaledVector(out, 3.25), out, Y)); };
+    put(FE.foot(tip), along(V(x, 0, foot.z), V(0, 0, -d))); put(FE.fundament(), pose3(V(x, SEAT, foot.z))); put(FE.jointA(), pose3(V(x, low - KNEE, foot.z), Y, back));
+    put(FE.jointA(), pose3(foot.clone().addScaledVector(u, KNEE), u.clone().negate(), out)); put(FE.tube(58.1), pose3(foot.clone().addScaledVector(u, LEG), u)); put(FE.jointA(), pose3(top.clone().addScaledVector(u, -KNEE), u, out));
+    put(FE.jointA(), pose3(V(x, high, d * (PIN - KNEE)), V(0, 0, d), back)); pin(foot); pin(top);
+  }
+  // La passerelle, sur ses deux consoles vissées au flanc.
+  for (const x of [66, 130]) put(FE.walkBracket(), new THREE.Matrix4().makeBasis(Z, Y, X.clone().negate()).setPosition(x, deck - 9.6, -FE.SIDE - 15.6));
+  put(FE.walkway(), new THREE.Matrix4().setPosition(26, deck + 12, -FE.SIDE - 15.6));
+
+  // La voie autour : elle descend vers le frein, et repart vers le lift. Chaque hauteur est celle d'un poteau fait de tubes du kit.
+  const TUBES = { '-4': [94.3, 36.2], '-3': [94.3], '-2': [58.1, 22.6], 3: [58.1], 4: [58.1], 5: [58.1], 6: [58.1], 7: [58.1], 8: [58.1] }, post = (k) => 2 + TUBES[k].reduce((a, b) => a + b + 1.5, -1.5) + HEAD, at = (k) => HOLE + 75.2 * k;
+  const knots = [[at(-9), post(-4) + 190], [at(-4), post(-4)], [at(-3), post(-3)], [at(-2), post(-2)], [0, RAIL], [RUN.long, RAIL], [at(3), post(3)], [at(5), post(5)], [at(12), post(5)]], slope = knots.map((q, i) => { if (Math.abs(q[1] - RAIL) < 0.01 || i >= 6) return 0; const p = knots[Math.max(0, i - 1)], n = knots[i + 1]; return (n[1] - p[1]) / (n[0] - p[0]); });
+  const list = [], push = (x, y, m) => { const a = Math.atan(m); list.push({ P: V(x, y, 0), t: V(Math.cos(a), Math.sin(a), 0), n: V(-Math.sin(a), Math.cos(a), 0), k: 0 }); };
+  for (let i = 0; i < knots.length - 1; i++) { const [x0, y0] = knots[i], [x1, y1] = knots[i + 1], m0 = slope[i], m1 = slope[i + 1], w = x1 - x0, N = Math.round(w / 2); for (let k = 0; k < N; k++) { const u = k / N, v = 1 - u; push(x0 + w * u, y0 * (1 + 2 * u) * v * v + m0 * w * u * v * v + y1 * u * u * (3 - 2 * u) - m1 * w * u * u * v, ((y1 - y0) * 6 * u * v + m0 * w * v * (1 - 3 * u) + m1 * w * u * (3 * u - 2)) / w); } }
+  let S = 0; list.forEach((q, i) => { if (i) S += q.P.distanceTo(list[i - 1].P); q.s = S; });
+  const read = reader(list), sOf = (x) => { let b = 0, c = list.length - 1; while (c - b > 1) { const m = (b + c) >> 1; if (list[m].P.x <= x) b = m; else c = m; } return list[b].s + ((list[c].s - list[b].s) * (x - list[b].P.x)) / (list[c].P.x - list[b].P.x); };
+  for (const side of [1, -1]) { const g = gutter(paint.rail, side); g.trace(list.filter((q, i) => i % 2 === 0 || i === list.length - 1).map((q) => ({ P: q.P.clone().addScaledVector(Z, side * 9), n: q.n }))); scene.add(g); }
+  const ties = (from, to) => { const n = Math.round((to - from) / 9.4), proto = FE.tie(); for (let i = 0; i <= n; i++) { const q = read(from + ((to - from) * i) / n); put(i ? proto.clone() : proto, pose3(q.P, q.n, Z)); } const line = hose(2, paint.built); line.trace(list.filter((q) => q.s >= from - 5 && q.s <= to + 5).filter((q, i) => i % 3 === 0).map((q) => q.P.clone().addScaledVector(q.n, -DROP))); scene.add(line); };
+  ties(0, sOf(0) - 6); ties(sOf(RUN.long) + 6, S);
+  for (let k = -9; k < 12; k++) put(FE.platform('b'), along(V(at(k) - 37.6, 0, 0), X));
+  for (const k of Object.keys(TUBES)) {
+    const x = at(+k), q = read(sOf(x)); let y = 2; put(FE.fundament(), pose3(V(x, TOP, 0)));
+    TUBES[k].forEach((long, i) => { if (i) { put(FE.jointC(), pose3(V(x, y + 0.75, 0))); y += 1.5; } put(FE.tube(long), pose3(V(x, y, 0))); y += long; });
+    put(FE.hub(true), pose3(V(x, y, 0))); put(FE.mount(), pose3(q.P, q.n, Z));
+  }
+
+  // La bande, les deux vis et la clé.
+  const pale = new THREE.MeshStandardMaterial({ color: 0xf2efe6, roughness: 0.5, side: THREE.DoubleSide }), band = strip(pale); band.position.y = deck; scene.add(band);
+  const train = rig(kit, s).train(), cars = kit.legacy.train.vehicles; let belly = Infinity;
+  { const q = V(), m = new THREE.Matrix4(); for (const part of kit.legacy.train.parts) { const p = kit.train(part.key).attributes.position; for (const a of part.instances) { m.compose(V(a[0], a[1], a[2]), new THREE.Quaternion(a[3], a[4], a[5], a[6]), V(1, 1, 1)); for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i).applyMatrix4(m); if (Math.abs(q.y) < 1.7) belly = Math.min(belly, q.z); } } } }
+  const LOW = -3, HIGH = belly + 1.35;
+  const heads = RUN.screws.map((x) => { const g = FE.screw(1.5, 7, 2.6, 2.2); g.traverse((n) => { if (n.isMesh) n.material = n.material.clone(); }); return add(g, pose3(V(x, deck - 6.5, FACE), Z, Y)); });
+  const tool = new THREE.Group(), allen = allenKey(paint.metal); allen.scale.setScalar(0.8); allen.rotation.x = Math.PI; tool.add(allen); tool.matrixAutoUpdate = false; scene.add(tool);
+  const T = { out: 2.5, near: 3.9, first: 4.0, second: 8.1, wide: 12.3, back: 13.7, stop: 16.3, end: 18.6 }, BEAT = 0.58, HAND = 0.34, STROKES = 3, TURN = 1.9, OUT = 1.5;
+  /** Trois coups de clé, le grand bras toujours vers le haut ; entre deux, elle ressort de la vis et revient. */
+  const turning = (t, from) => {
+    const u = t - from, v = u - 0.8, one = BEAT + HAND; let turns = 0, swing = 0, off = 0;
+    for (let i = 0; i < STROKES; i++) { const a = i * one; turns += ramp(v, a, a + BEAT); if (i < STROKES - 1) { const w = clamp((v - a - BEAT) / HAND); swing -= smooth(w); off += Math.sin(Math.PI * w); } }
+    const gone = ramp(v, STROKES * one - HAND + 0.1, STROKES * one + 0.4); return { done: turns / STROKES, angle: -1.45 - TURN * (turns + swing), off: 42 * (1 - ramp(u, 0, 0.7)) + 42 * gone + 3.4 * off, shown: u > 0 && gone < 1 };
+  };
+  const nose = sOf(0), stop = sOf(RUN.long - 9), start = nose - 380;
+  const each = (t) => {
+    const runs = [turning(t, T.first), turning(t, T.second)];
+    band.set(mix(LOW, HIGH, runs[0].done), mix(LOW, HIGH, runs[1].done));
+    runs.forEach((r, i) => { heads[i].hold.position.z = FACE + OUT * (1 - r.done); heads[i].turn.rotation.y = -TURN * STROKES * r.done; });
+    const i = runs[1].shown ? 1 : 0, r = runs[i]; tool.visible = r.shown;
+    tool.matrix.copy(pose3(V(RUN.screws[i], deck - 6.5, FACE + OUT * (1 - r.done) + 3.1 + r.off), Z, Y)).multiply(new THREE.Matrix4().makeRotationY(r.angle)); tool.matrixWorldNeedsUpdate = true;
+    // Bande basse, le train file ; bande haute, il ralentit en frottant et s'arrête sur le segment.
+    let d; if (t < T.back - 0.5) d = start + 1000 * clamp(t / T.out) * (1 - 0.1 * clamp(t / T.out)); else { const u = clamp((t - T.back + 0.5) / (T.stop - T.back + 0.5)); d = start + (stop - start) * (1 - (1 - u) ** 2.3); }
+    train.show(t < T.out || t > T.back - 0.5); train.place(cars.map((c) => { const q = read(Math.min(S, d + c)); return new THREE.Matrix4().makeBasis(q.t, Z.clone().negate(), q.n).setPosition(q.P); }));
+  };
+  const all = [[104, 62, 0], [0.34, 0.42, 1], 1300], near = (x, e) => [[x, deck - 3, 4], e, 400];
+  return s.play([[0, 0, ...all], [T.out - 0.2, T.near, ...near(RUN.screws[0] + 8, [0.5, 1.15, 1])], [T.second - 0.5, T.second + 0.6, ...near(RUN.screws[1] - 8, [0.45, 1.15, 1])], [T.wide - 0.2, T.back, [100, 70, 0], [0.62, 0.62, 1], 900]], T.end, { each, done: T.end - 0.1, blur: 6 });
+}
+
 /* ---------- Les essieux dans une vrille ---------- */
 const ROLL = { path: { make: () => ({ roll: [[130, 750, 360]], length: 880 }) }, look: { view: [-0.55, 0.34, 1], ground: (at) => ({ main: [at(-15, 0), at(900, 0)] }), slow: 0.05, beyond: 300, follow: ({ look, read, x }) => {
   const c = V(); for (let i = 0; i < 9; i++) c.addScaledVector(read(x - 70 + (i - 4) * 20).P, 1 / 9);
@@ -368,6 +454,6 @@ const ROLL = { path: { make: () => ({ roll: [[130, 750, 360]], length: 880 }) },
 } } };
 
 export const scenes = (founders) => ({
-  ...Object.fromEntries(Object.entries({ post, brace, joints, ends, track, splice, segments, carry, climb }).map(([k, f]) => [`founders-${k}`, (kit) => f(kit, founders)])),
+  ...Object.fromEntries(Object.entries({ post, brace, joints, ends, track, splice, segments, carry, climb, brake }).map(([k, f]) => [`founders-${k}`, (kit) => f(kit, founders)])),
   'founders-roll': (kit) => { const made = figure(founders(kit), null, null, ROLL); made.scene.children.find((o) => o.isMesh && o.material.isShadowMaterial).position.y = 9.9 - 16.5; const LATE = 3; return { ...made, pose: (t) => made.pose(t + LATE), total: made.total - LATE, done: 4.2, three: undefined }; },
 });

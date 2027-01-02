@@ -32,6 +32,8 @@ Soutenez la voie autant que possible. Une voie qui fléchit prend de l'énergie 
 
 ## La zone de freinage
 
+::assembly founders-brake | Bande basse, le train passe. Deux vis serrées avec la clé Allen la font monter : elle frotte sous le train, qui ralentit et s'arrête
+
 Elle se monte et se règle comme celle de la Legacy Series : le segment se pose sur ses supports, puis deux vis règlent la force du frein. Voir [Construire la zone de freinage](/legacy/manual#6-construire-la-zone-de-freinage) et [Régler le frein](/drive/brake-run#utilisation).
 
 La spine ne coulisse pas à travers la zone de freinage. Il faudra peut-être en couper un tronçon entre la fin de la zone de freinage et la base du lift. Rapprochez la zone de freinage de la base du lift pour couper moins.

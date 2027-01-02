@@ -241,7 +241,7 @@ Continuez avec neuf clips. Si la spine garde sa forme enroulée et repousse les 
 
 ### 9.1 Couper à la zone de freinage
 
-La spine ne traverse pas la zone de freinage. Coupez-la avec un cutter au début du segment et engagez-y le bout. Coupée trop court, elle ne se rallonge qu'avec un [raccord collé](/layout/joining#raccorder-deux-longueurs-de-spine).
+La spine ne traverse pas la zone de freinage. Coupez-la avec un cutter au début du segment et engagez-y le bout. Coupée trop court, elle ne se rallonge qu'avec un [raccord collé](/layout/joining#raccorder-deux-longueurs-de-spine). Sur notre modèle 3D, la partie du lift au frein mesure environ 2,60 m, et celle du frein au bloc du lift environ 46 cm.
 
 ::assembly cut-spine | Présentez la spine à côté du segment et coupez-la à l'entrée. Le bout s'engage dans son logement, et l'autre partie repart de la sortie
 
@@ -321,7 +321,7 @@ Partez du milieu du Track-Bridge et revenez-y. Pressez chaque rail dans les bout
 
 ::scene legacy 37 sans | Les deux rails posés sur tout le circuit
 
-Coupez au milieu du Track-Bridge les deux rails, le gauche et le droit, avec un cutter, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour [mettre le train sur la voie](/legacy/first-run). D'autres gestes utiles sont dans [Les rails](/legacy/track#les-rails).
+Coupez au milieu du Track-Bridge les deux rails, le gauche et le droit, avec un cutter, puis clipsez leurs bouts sur la pièce. Le Track-Bridge est un gros bloc : il offre une grande zone pour clipser les rails sur le dessus, et la spine en dessous. C'est là que les rails se retirent, pour [mettre le train sur la voie](/legacy/first-run). D'autres gestes utiles sont dans [Les rails](/legacy/track#les-rails). Chaque rail mesure environ 3,70 m sur notre modèle 3D : coupez toujours sur place.
 
 ::assembly cut-rail | Les deux rails se coupent au milieu du Track-Bridge, puis leurs bouts se clipsent dessus
 

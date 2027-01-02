@@ -276,12 +276,15 @@ function walkBracket() {
   for (const z of [-3, 3]) more(g, box(1.4, 2.4, -0.6, 15.2, z - 0.4, z + 0.4, 0.1), box(-2.4, 14.4, 0.4, 1.2, z - 0.4, z + 0.4, 0.1), box(-2.4, 2.4, -0.6, 15.2, z - 0.15, z + 0.15, 0.05));
   return g;
 }
-function brakeRun() {
+/** `bare` : pour l'animation du réglage, sans la bande ni les boulons des blocs, les colliers des deux côtés, à l'écart des fentes de deux plateformes. */
+function brakeRun(bare = false) {
   const long = 200, f = straight(), low = half([[2.4, 0], [2.4, -6], [0, -6]].reverse().concat([[SIDE, 0], [SIDE, -11.5], [3.6, -12.5], [0, -12.5]])), g = group(sweep(low, f, 4, long - 4));
   for (let i = 0; i < 18; i++) for (const s of [-1, 1]) more(g, at(hook(s), 4.5 + (i * (long - 9)) / 17, 0, 0));
   const fin = Array.from({ length: 41 }, (_, i) => [30 + (i * 140) / 40, 0.9 * sqrt(max(0.05, 1 - ((i - 20) / 20) ** 4))]);
-  more(g, new THREE.Mesh(rise([...fin, ...[...fin].reverse().map(([x, z]) => [x, -z])], [], -4, 3.2, 0.2), black));
-  for (const x of [30, 166]) { more(g, at(collar(13.9), x, -12.5, 9, PI / 2), box(x - 3, x + 3, -12, -6, SIDE - 0.2, 8), at(box(-4, 4, -5, 5, 0, 3.4, 0.3), x + 17, -6.5, SIDE - 0.1)); for (const k of [-8.5, 8.5]) more(g, at(turned([[0, 0], [1.8, 0], [1.8, 1.4], [0, 1.4]], 32), x + k, -6, SIDE, PI / 2)); }
+  if (!bare) more(g, new THREE.Mesh(rise([...fin, ...[...fin].reverse().map(([x, z]) => [x, -z])], [], -4, 3.2, 0.2), black));
+  if (bare) for (const s of [0, 1]) { const u = (x) => (s ? long - x : x), a = [u(4), u(15)].sort((p, q) => p - q), b = [u(15), u(24)].sort((p, q) => p - q); more(g, box(...a, -6.2, -0.9, -2.6, 2.6, 0.1)); for (const z of [-1, 1]) more(g, box(...b, -6.2, -0.9, z > 0 ? 1.95 : -2.6, z > 0 ? 2.6 : -1.95, 0.05)); } // les deux bouts du canal, et la fente où plonge la bande
+  if (bare) for (const x of [34, 162.4]) more(g, at(collar(13.9), x, -12.5, -9, PI / 2), box(x - 3, x + 3, -12, -6, -8, 0.2 - SIDE));
+  for (const x of bare ? [34, 162.4] : [30, 166]) { more(g, at(collar(13.9), x, -12.5, 9, PI / 2), box(x - 3, x + 3, -12, -6, SIDE - 0.2, 8), at(box(-4, 4, -5, 5, 0, 3.4, 0.3), x + 17, -6.5, SIDE - 0.1)); for (const k of [-8.5, 8.5]) more(g, at(turned([[0, 0], [1.8, 0], [1.8, 1.4], [0, 1.4]], 32), x + k, -6, SIDE, PI / 2)); }
   for (let i = 0; i < 4; i++) more(g, at(turned([[0, 0], [1.9, 0], [1.9, 1.8], [0, 1.8]], 32), 76 + i * 6, -9, SIDE, PI / 2));
   return g;
 }
@@ -303,7 +306,7 @@ function spacingTool() {
 /** Le clip de spine, qui se presse sur une embase : l'anneau ouvert par le bas, et ses deux jambes. */
 const mount = () => tie(true, true);
 export const INKS = { black, deep, coal, snow };
-export const FE = { tube, jointA, jointB, jointC, jointE, jointF, platform, endPiece, foot, fundament, hub, mount, tie, hose, rail, segC, segD, segB, liftTop, chainLink, strand, screw, nut, pinOf, group, at, SIDE, TUBE };
+export const FE = { tube, jointA, jointB, jointC, jointE, jointF, platform, endPiece, foot, fundament, hub, mount, tie, hose, rail, segC, segD, segB, liftTop, chainLink, strand, screw, nut, pinOf, walkway, walkBracket, brakeRun, group, at, SIDE, TUBE };
 
 /* ---------- Les vues ---------- */
 export function founders(unit) {
