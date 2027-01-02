@@ -23,7 +23,7 @@ function crisp(lathe) {
 }
 
 /** Une vis : le dessous de la tête en y = 0, la tige vers -y. */
-function screw(long, steel, dark, hollow) {
+export function screw(long, steel, dark, hollow) {
   const g = new THREE.Group(), add = (geometry, m) => { const o = new THREE.Mesh(geometry, m); o.castShadow = o.receiveShadow = true; g.add(o); };
   const edge = 0.16, turn = (points, m) => { const o = new THREE.LatheGeometry(points.map(([x, y]) => new THREE.Vector2(x, y)), 64); add(crisp(o), m); };
   const ring = new THREE.Shape().absarc(0, 0, R - edge, 0, 2 * Math.PI), corner = (i) => [(KEY / Math.sqrt(3)) * Math.cos((-i * Math.PI) / 3), (KEY / Math.sqrt(3)) * Math.sin((-i * Math.PI) / 3)], hex = new THREE.Path();
@@ -40,9 +40,16 @@ function screw(long, steel, dark, hollow) {
   return g;
 }
 
+/** Les teintes d'une vis : la tête, la tige, le creux de la clé. */
+export const metals = () => [
+  new THREE.MeshStandardMaterial({ color: 0xced3da, roughness: 0.3, metalness: 0.2, shadowSide: THREE.DoubleSide, side: THREE.DoubleSide }),
+  new THREE.MeshStandardMaterial({ color: 0xa9afb8, roughness: 0.36, metalness: 0.25, shadowSide: THREE.DoubleSide, side: THREE.DoubleSide }),
+  new THREE.MeshStandardMaterial({ color: 0x5b6069, roughness: 0.6, side: THREE.DoubleSide }),
+];
+
 function sort(kit) {
   const set = stage(kit, { fov: 15 }, V(), 0, { models: /^$/, shade: 48 }), { scene, camera, look } = set, roll = dice(29);
-  const steel = new THREE.MeshStandardMaterial({ color: 0xced3da, roughness: 0.3, metalness: 0.2, shadowSide: THREE.DoubleSide, side: THREE.DoubleSide }), dark = new THREE.MeshStandardMaterial({ color: 0xa9afb8, roughness: 0.36, metalness: 0.25, shadowSide: THREE.DoubleSide, side: THREE.DoubleSide }), hollow = new THREE.MeshStandardMaterial({ color: 0x5b6069, roughness: 0.6, side: THREE.DoubleSide });
+  const [steel, dark, hollow] = metals();
   const list = [];
   for (let i = 0; i < EACH; i++) for (const long of [4, 5]) {
     const col = i % 3, row = Math.floor(i / 3), side = long === 4 ? -1 : 1;

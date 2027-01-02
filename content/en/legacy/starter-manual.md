@@ -3,7 +3,7 @@ title: Starter Kit manual
 nav: Starter Kit manual
 description: The full Starter Kit build in 3D, step by step, with the parts of each step, the full index and the manual as a PDF.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 prev: legacy/track
 next: legacy/chain
 toc: 2
@@ -59,7 +59,7 @@ Start from the unit: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment
 
 ::scene starter 5 sans | The whole lift, from the unit to the crest, resting on the first trestle
 
-Each joint is screwed with four M2x4 screws, two on each side.
+Each joint is screwed with four M2x4 screws, two on each side. Do not overtighten them: [a screw driven too deep](/help/troubleshooting#a-screw-driven-too-deep) blocks the chain.
 
 ::scene starter 6 sans | Two M2x4 screws in front of their holes, between the Lift-Segment-A and the lift unit
 

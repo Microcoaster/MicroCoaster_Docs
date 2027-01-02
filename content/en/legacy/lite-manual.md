@@ -3,7 +3,7 @@ title: Starter Kit Lite manual
 nav: Starter Kit Lite manual
 description: The full Starter Kit Lite build in 3D, step by step, with the parts of each step and the full index.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-02
 prev: legacy/track
 next: legacy/chain
 toc: 2
@@ -93,7 +93,7 @@ Start from the unit: [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment
 
 ::scene lite 10 sans | The five pieces of the lift, from the unit to the crest
 
-Each joint is screwed with four M2x4 screws, two on each side.
+Each joint is screwed with four M2x4 screws, two on each side. Do not overtighten them: [a screw driven too deep](/help/troubleshooting#a-screw-driven-too-deep) blocks the chain.
 
 ::scene lite 11 sans | Two M2x4 screws in front of their holes, between the Lift-Segment-A and the lift unit
 

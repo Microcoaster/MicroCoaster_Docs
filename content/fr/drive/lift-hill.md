@@ -3,7 +3,7 @@ title: Lift V1
 description: Le lift à chaîne de la Legacy Series, en version électrique ou à manivelle. Son accu, ses commandes, combien de segments utiliser, et que faire quand la chaîne se bloque ou lâche le train.
 forum: propulsion
 photo: lifthill
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Le Lift V1 est le lift à chaîne de la Legacy Series. Il existe en deux versions. La chaîne, les segments et les conseils de cette page valent pour les deux. Seul change ce qui entraîne la chaîne.
@@ -127,7 +127,9 @@ Sur la version électrique, vérifiez le sens de l'accu dans son logement, puis 
 
 ### La chaîne se bloque
 
-Décrochez la chaîne, démontez le lift et cherchez des résidus dans les rainures de la chaîne. Une brosse à dents permet de nettoyer la rainure par laquelle les maillons entrent.
+Vérifiez d'abord les vis des segments : trop longues ou trop serrées, elles bloquent la chaîne. Voir [Une vis trop enfoncée](/help/troubleshooting#une-vis-trop-enfoncee).
+
+Si les vis sont bonnes, décrochez la chaîne, démontez le lift et cherchez des résidus dans les rainures de la chaîne. Une brosse à dents permet de nettoyer la rainure par laquelle les maillons entrent.
 
 ### La chaîne n'accroche pas le train
 

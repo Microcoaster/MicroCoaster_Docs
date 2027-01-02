@@ -52,7 +52,7 @@ Les M2x4 et les M2x5 ont la même tête. Seule la tige change, de 1 mm. Pour les
 ::assembly screw-sort | Une M2x4 et une M2x5 posées sur la tête, puis tout le mélange trié en deux groupes
 
 :::warning Triez les vis avant de commencer
-Les segments du lift prennent les M2x4. Avec des M2x5 à la place, les wagons peuvent se détacher sur le lift.
+Les segments du lift prennent les M2x4. Trop longue, une M2x5 pousse le plastique contre la chaîne, qui se bloque : voir [Une vis trop enfoncée](/help/troubleshooting#une-vis-trop-enfoncee). Les wagons peuvent aussi se détacher sur le lift.
 :::
 
 ## L'alimentation

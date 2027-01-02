@@ -2,7 +2,7 @@
 title: Dépannage
 description: Les problèmes que les propriétaires rencontrent le plus souvent, avec leur cause et leur solution. Train, lift, voie et structure.
 forum: entraide
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Cette page est écrite pour la Legacy Series. Trouvez votre symptôme, essayez la solution. Si cela ne règle pas le problème, posez la question dans le [forum Entraide](forum:f/entraide) : indiquez quel kit vous avez et ce que vous avez déjà essayé, et ajoutez une photo ou une courte vidéo. Pour une pièce cassée ou manquante, allez sur [Support et garantie](/help/support).
@@ -37,13 +37,21 @@ Si la voie plie sous le train, le remède est d'ajouter un support : voir [Les s
 
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
-| La chaîne se bloque | Résidus dans les rainures de la chaîne | Décrochez la chaîne, démontez le lift, nettoyez les rainures |
+| La chaîne se bloque | Vis du lift trop longue ou trop serrée, ou résidus dans les rainures de la chaîne | Vérifiez d'abord les vis : voir [Une vis trop enfoncée](#une-vis-trop-enfoncee). Sinon, décrochez la chaîne, démontez le lift, nettoyez les rainures |
 | La chaîne n'avance pas, ou patine | Chaîne trop longue ou trop courte, ou mal alignée | Ajustez [le nombre de maillons](/legacy/chain#combien-de-maillons) à la longueur du lift. Un tout petit tournevis plat ouvre les maillons |
 | La chaîne n'accroche pas le train | Chaîne posée à l'envers, rail pas bien en place sur le lift, problème de taquet ou de roue sous le train | Vérifiez [le sens de la chaîne](/legacy/chain#le-sens-de-la-chaine), le taquet et les roues. Pincez le rail sur le lift. Placez ce tronçon de voie plus loin |
 | Le train cale au pied du lift | Pas assez de vitesse pour sauter sur le segment droit. Connu sur tous les kits | Aidez-le avec un doigt |
 | Les wagons se détachent sur le lift | Mauvaises vis dans les segments du lift | Utilisez des M2x4 |
 | Le lift reste lent quel que soit le réglage du bouton | Le bouton de vitesse change très peu la vitesse de la chaîne | Rien à corriger : c'est normal |
 | Le lift ne tourne pas | Accu vide ou placé à l'envers | Vérifiez le sens de l'accu, le − du côté où la voie monte, puis chargez-le à part, dans un chargeur. Voir [L'accu du lift](/drive/lift-hill#l-accu) |
+
+### Une vis trop enfoncée
+
+La chaîne redescend à l'intérieur du lift, juste derrière les vis qui tiennent les segments. Une vis trop longue ou trop serrée pousse le plastique vers l'intérieur, et ce plastique appuie sur la chaîne. Le moteur n'a pas assez de force pour la faire passer : elle bute et s'arrête.
+
+Regardez les vis de chaque jonction du lift. Remplacez les M2x5 par des M2x4, et desserrez un peu celles qui sont trop serrées. Pour reconnaître les deux longueurs, voir [Les vis](/start/before-you-build#les-vis).
+
+::assembly screw-jam | Le lift vu par-dessous, coupé à la hauteur des vis. Une M2x5 pousse le plastique contre la chaîne, qui bute. Avec une M2x4, la chaîne tourne
 
 ### La chaîne à l'envers
 

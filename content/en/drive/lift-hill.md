@@ -3,7 +3,7 @@ title: Lift V1
 description: The chain lift of the Legacy Series, electric or hand-cranked. Its cell, its controls, how many segments to use, and what to do when the chain jams or lets the train go.
 forum: propulsion
 photo: lifthill
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 The Lift V1 is the chain lift of the Legacy Series. It comes in two versions. The chain, the segments and the advice on this page apply to both. Only what drives the chain changes.
@@ -127,7 +127,9 @@ On the electric version, check the direction of the cell in its holder, then its
 
 ### The chain jams
 
-Unhook the chain, take the lift apart and look for remains in the chain channels. A toothbrush cleans the channel where the links feed in.
+Check the screws of the segments first: too long or too tight, they block the chain. See [A screw driven too deep](/help/troubleshooting#a-screw-driven-too-deep).
+
+If the screws are right, unhook the chain, take the lift apart and look for remains in the chain channels. A toothbrush cleans the channel where the links feed in.
 
 ### The chain does not grab the train
 

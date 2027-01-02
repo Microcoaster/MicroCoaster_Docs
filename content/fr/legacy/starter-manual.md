@@ -3,7 +3,7 @@ title: Manuel du Starter Kit
 nav: Manuel Starter Kit
 description: Le montage complet du Starter Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et le manuel en PDF.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 prev: legacy/track
 next: legacy/chain
 toc: 2
@@ -59,7 +59,7 @@ Partez du bloc : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](
 
 ::scene starter 5 sans | Le lift entier, du bloc à la crête, posé sur le premier chevalet
 
-Chaque jonction se visse avec quatre vis M2x4, deux de chaque côté.
+Chaque jonction se visse avec quatre vis M2x4, deux de chaque côté. Serrez sans forcer : [une vis trop enfoncée](/help/troubleshooting#une-vis-trop-enfoncee) bloque la chaîne.
 
 ::scene starter 6 sans | Deux vis M2x4 devant leurs trous, entre le Lift-Segment-A et le bloc du lift
 

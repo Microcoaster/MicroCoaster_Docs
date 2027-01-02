@@ -3,7 +3,7 @@ title: Legacy Kit manual
 nav: Legacy Kit manual
 description: The full Legacy Kit build in 3D, step by step, with the parts of each step, the full index and the lift catwalk.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 prev: legacy/track
 next: legacy/chain
 toc: 2
@@ -51,7 +51,7 @@ The top goes together in this order: an elbow of two Joint-A, the Support-A, the
 
 ::scene legacy 4 sans | The top of the trestle, taken apart: elbow, Support-A, Joint-D, elbow
 
-Each joint of the lift is screwed with four M2x4 screws, two on each side. The M2x5, which are longer, are for the catwalks and the front chassis of the train.
+Each joint of the lift is screwed with four M2x4 screws, two on each side. The M2x5, which are longer, are for the catwalks and the front chassis of the train. Do not overtighten them: [a screw driven too deep](/help/troubleshooting#a-screw-driven-too-deep) blocks the chain.
 
 ::scene legacy 5 sans | Two M2x4 screws in front of their holes, between the Lift-Segment-A and the lift unit
 

@@ -2,7 +2,7 @@
 title: Troubleshooting
 description: The problems owners meet most often, with their cause and their fix. Train, lift, track and structure.
 forum: entraide
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 This page is written for the Legacy Series. Find your symptom, try the fix. If it does not solve it, ask in the [Help forum](forum:f/entraide): say which kit you have and what you have already tried, and add a photo or a short video. For a broken or missing part, go to [Support and warranty](/help/support).
@@ -37,13 +37,21 @@ If the track flexes under the train, the fix is to add a support: see [Supports]
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| The chain jams | Remains in the chain channels | Unhook the chain, take the lift apart, clean the channels |
+| The chain jams | Lift screw too long or too tight, or remains in the chain channels | Check the screws first: see [A screw driven too deep](#a-screw-driven-too-deep). Otherwise unhook the chain, take the lift apart, clean the channels |
 | The chain does not move, or slips | Chain too long or too short, or out of line | Adjust [the number of links](/legacy/chain#how-many-links) to the length of the lift. A very small flat screwdriver opens the links |
 | The chain does not grab the train | Chain fitted the wrong way round, rail not fully seated on the lift, chain dog or wheel problem under the train | Check [which way round the chain goes](/legacy/chain#which-way-round-the-chain-goes), the chain dog and the wheels. Squeeze the rail onto the lift. Move that track section further back |
 | The train stalls at the foot of the lift | Not enough speed to jump onto the straight segment. Known on every kit | Help it with a finger |
 | Coaches come apart on the lift | Wrong fasteners in the lift segments | Use M2x4 |
 | The lift stays slow whatever the knob | The speed control changes the speed of the chain very little | Nothing to fix: this is normal |
 | The lift does not turn | Cell flat or put in the wrong way round | Check the direction of the cell, the − on the side where the track climbs, then charge it separately, in a charger. See [The lift's cell](/drive/lift-hill#the-cell) |
+
+### A screw driven too deep
+
+The chain comes back down inside the lift, right behind the screws that hold the segments. A screw that is too long or too tight pushes the plastic inwards, and that plastic presses on the chain. The motor is not strong enough to pull the chain past it: the chain catches and stops.
+
+Look at the screws of every joint of the lift. Replace any M2x5 with an M2x4, and loosen a little the ones that are too tight. To tell the two lengths apart, see [Fasteners](/start/before-you-build#fasteners).
+
+::assembly screw-jam | The lift from below, cut level with the screws. An M2x5 pushes the plastic against the chain, which catches. With an M2x4, the chain runs
 
 ### The chain the wrong way round
 

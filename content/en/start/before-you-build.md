@@ -52,7 +52,7 @@ The M2x4 and the M2x5 have the same head. Only the shank differs, by 1 mm. To te
 ::assembly screw-sort | One M2x4 and one M2x5 standing on their heads, then the whole mix sorted into two groups
 
 :::warning Sort the screws before you start
-The lift segments take the M2x4. With M2x5 instead, the coaches can come apart on the lift.
+The lift segments take the M2x4. An M2x5 is too long: it pushes the plastic against the chain, which jams. See [A screw driven too deep](/help/troubleshooting#a-screw-driven-too-deep). The coaches can also come apart on the lift.
 :::
 
 ## Power

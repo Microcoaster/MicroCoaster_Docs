@@ -3,7 +3,7 @@ title: Manuel du Legacy Kit
 nav: Manuel Legacy Kit
 description: Le montage complet du Legacy Kit en 3D, étape par étape, avec les pièces de chaque étape, l'index complet et la passerelle du lift.
 forum: legacy
-updated: 2027-01-01
+updated: 2027-01-02
 prev: legacy/track
 next: legacy/chain
 toc: 2
@@ -51,7 +51,7 @@ Le sommet se monte dans cet ordre : un coude de deux Joint-A, le Support-A, le [
 
 ::scene legacy 4 sans | Le sommet du chevalet, pièces écartées : coude, Support-A, Joint-D, coude
 
-Chaque jonction du lift se visse avec quatre vis M2x4, deux de chaque côté. Les M2x5, plus longues, servent aux passerelles et au châssis avant du train.
+Chaque jonction du lift se visse avec quatre vis M2x4, deux de chaque côté. Les M2x5, plus longues, servent aux passerelles et au châssis avant du train. Serrez sans forcer : [une vis trop enfoncée](/help/troubleshooting#une-vis-trop-enfoncee) bloque la chaîne.
 
 ::scene legacy 5 sans | Deux vis M2x4 devant leurs trous, entre le Lift-Segment-A et le bloc du lift
 

@@ -3,7 +3,7 @@ title: Manuel du Starter Kit Lite
 nav: Manuel Starter Kit Lite
 description: Le montage complet du Starter Kit Lite en 3D, étape par étape, avec les pièces de chaque étape et l'index complet.
 forum: legacy
-updated: 2026-12-31
+updated: 2027-01-02
 prev: legacy/track
 next: legacy/chain
 toc: 2
@@ -93,7 +93,7 @@ Partez du bloc : [Lift-Segment-A](part:legacy-lift-segment-a), [Lift-Segment-B](
 
 ::scene lite 10 sans | Les cinq pièces du lift, du bloc à la crête
 
-Chaque jonction se visse avec quatre vis M2x4, deux de chaque côté.
+Chaque jonction se visse avec quatre vis M2x4, deux de chaque côté. Serrez sans forcer : [une vis trop enfoncée](/help/troubleshooting#une-vis-trop-enfoncee) bloque la chaîne.
 
 ::scene lite 11 sans | Deux vis M2x4 devant leurs trous, entre le Lift-Segment-A et le bloc du lift
 
