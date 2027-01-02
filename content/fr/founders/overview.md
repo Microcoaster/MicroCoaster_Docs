@@ -25,8 +25,7 @@ Montez la base et les supports d'abord, puis le lift, puis la voie. La chaîne e
 ::circuit img-founders-segments | founders/lift | Le lift et la chaîne | Bloc motorisé, segments et maillons | Visser les segments, monter la chaîne et hisser le train.
 ::circuit img-founders-track | founders/track | Poser la voie | Spine, Crossties et rails | De la spine aux rails, puis le raccord de deux tronçons.
 ::circuit founders-maveriq | founders/train | Le train Maveriq | Quatre wagons, 16 sièges | Ses wagons, ses roues et ses essieux qui tournent avec la voie.
-::circuit img-founders-circuit | founders/layout | Un circuit à construire | Deux loopings, 4,6 m de voie | Un tracé complet en 3D, monté avec la boîte et un seul tube de plus.
-::circuit founders-real | founders/circuit | Un circuit en vrai | Photos et film | Le même montage sur une vraie table, du lift seul au premier tour du train.
+::circuit img-founders-circuit | founders/layout | Le circuit | 5,40 m de voie, film et 3D | Le circuit monté par l'équipe, en photos et en 3D, avec la place de chaque support.
 
 ## Ce qui la distingue
 

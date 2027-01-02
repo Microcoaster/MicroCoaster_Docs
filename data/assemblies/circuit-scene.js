@@ -134,7 +134,7 @@ function round(tools, read, plan, items, marks) {
 function blocked(tools, read, plan, [before, after], marks) {
   const at = read(plan.brake + 20), a = flatten(read(plan.brake).P.clone().addScaledVector(at.t, plan.block.from)), b = a.clone().addScaledVector(flatten(at.t), 75.2 * plan.block.count), { deck } = tools, left = (used) => plan.stock && Object.fromEntries(Object.entries(plan.stock).map(([t, n]) => [t, n - used.filter((x) => x === t).length]));
   const mid = { types: Array(plan.block.count).fill('b'), joints: Array.from({ length: plan.block.count + 1 }, (_, i) => a.clone().lerp(b, i / plan.block.count)) };
-  const one = chain(guide(read, [...before, a], deck), a, left(mid.types)), two = chain(guide(read, [b, ...after(marks)], deck), plan.end, left([...mid.types, ...one.types]));
+  const one = chain(guide(read, [...before, a], deck), a, left(mid.types), plan.fit), two = chain(guide(read, [b, ...after(marks)], deck), plan.end, left([...mid.types, ...one.types]), plan.fit);
   const all = [one, mid, two], bases = all.map((c) => lay(tools, c)), ring = { types: all.flatMap((c) => c.types), joints: all.flatMap((c) => c.joints), slack: Math.max(one.slack, two.slack), miss: [...one.miss, ...two.miss] }, base = { pieces: bases.flatMap((x) => x.pieces), holes: bases.flatMap((x) => x.holes) }, lines = [['loop', ring.types.join('')]];
   const coil = plan.coil && plan.coil(marks);
   if (coil) {
@@ -142,6 +142,15 @@ function blocked(tools, read, plan, [before, after], marks) {
     const start = branch(tools, h0, way(h0), 'e'), stop = branch(tools, h1, way(h1), 'd'), loop = chain(guide(read, [start, ...coil.along, stop], deck), stop, left(ring.types)), more = lay(tools, loop);
     for (const k of ['types', 'joints', 'miss']) ring[k] = ring[k].concat(loop[k]);
     base.pieces.push(...more.pieces); base.holes.push(...more.holes); lines.push(['inner', loop.types.join('')]);
+  }
+  const held = plan.held ? plan.held() : []; // les places libres de la ligne du lift : elles reçoivent une branche, pas de support
+  for (const spur of plan.spurs ? plan.spurs(marks, read) : []) { // les autres lignes, accrochées à ce qui est déjà posé ; sans `to`, la ligne s'arrête là
+    const side = (h, p) => Math.sign(h.side.dot(p.clone().sub(h.at))) || 1;
+    const hook = ([p, toward], model) => { const q = V(...p), h = base.holes.concat(held).filter((x) => !x.slots[side(x, V(...toward))]).reduce((m, x) => (x.at.distanceTo(q) < m.at.distanceTo(q) ? x : m)); return branch(tools, h, side(h, V(...toward)), model); };
+    const start = hook(spur.from, 'e'), stop = spur.to && hook(spur.to, 'd'), line = chain(guide(read, [start, ...spur.along, ...(stop ? [stop] : [])], deck), stop || null, left(ring.types), plan.fit), more = lay(tools, line);
+    for (const k of ['types', 'joints', 'miss']) ring[k] = ring[k].concat(line[k]);
+    ring.slack = Math.max(ring.slack, line.slack);
+    base.pieces.push(...more.pieces); base.holes.push(...more.holes); lines.push([spur.name, line.types.join('')]);
   }
   return { ring, base, lines };
 }
@@ -161,7 +170,7 @@ export function source(kit, plan = PLANS.classic) {
   const data = { ...old, track: { ...old.track, path: line.map((q) => [...q.P, ...q.n]), spine: gap ? [[0, points.findIndex((q) => q.s >= gap[0])], [points.findIndex((q) => q.s >= gap[1]), line.length - 1]] : [[0, line.length - 1]], length: L }, steps: [{ ...old.steps[0], parts: lift }, { parts: heads }, old.steps.find((s) => s.parts.some((l) => l.model === 'chain-link'))] };
   const read = reader(points), thin = points.filter((_, i) => i % 3 === 0 || i === points.length - 1);
   const bare = gap ? RUN : 0, span = L - bare, skip = (u) => { const s = u * span; return s > plan.brake ? s + bare : s; }; // les traverses sautent le segment de freinage
-  const count = Math.floor(span / 9.4), turn = new THREE.Quaternion(), ties = Array.from({ length: count }, (_, i) => { const q = read(skip((i + 0.5) / count)); turn.setFromRotationMatrix(frame(q.P, q.n, q.t)); return [...q.P.toArray(), ...turn.toArray()]; });
+  const count = Math.floor(span / (plan.pitch || 9.4)), turn = new THREE.Quaternion(), ties = Array.from({ length: count }, (_, i) => { const q = read(skip((i + 0.5) / count)); turn.setFromRotationMatrix(frame(q.P, q.n, q.t)); return [...q.P.toArray(), ...turn.toArray()]; });
   data.steps.push({ parts: [{ model: 'tie', instances: ties }] });
   const dress = (tools) => { prefer(plan.dear); try { return place(tools); } finally { prefer(); } };
   const place = (tools) => {

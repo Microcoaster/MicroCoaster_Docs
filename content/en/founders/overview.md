@@ -25,8 +25,7 @@ Start with the base and the supports, then the lift, then the track. The chain a
 ::circuit img-founders-segments | founders/lift | The lift and the chain | Motor unit, segments and links | Screwing the segments, assembling the chain and lifting the train.
 ::circuit img-founders-track | founders/track | Laying the track | Spine, Crossties and rails | From the spine to the rails, then joining two sections.
 ::circuit founders-maveriq | founders/train | The Maveriq train | Four coaches, 16 seats | Its coaches, its wheels and its axles that turn with the track.
-::circuit img-founders-circuit | founders/layout | A layout to build | Two loops, 4.6 m of track | A complete track in 3D, built from the box plus a single extra tube.
-::circuit founders-real | founders/circuit | A real layout | Photos and film | The same build on a real table, from the lift alone to the first lap of the train.
+::circuit img-founders-circuit | founders/layout | The layout | 5.40 m of track, film and 3D | The layout built by the team, in photos and in 3D, with the place of each support.
 
 ## What makes it different
 

@@ -16,7 +16,7 @@ const PI = Math.PI, { at, group } = FE, bar = (k) => () => FE.tube(k), turned = 
 const elbow = (o) => { const n = at(FE.nut(), 0, 14.85, 3.2, PI / 2, 0.35, 0); n.name = 'metal'; return at(at(group(o, n), 0, -7.35, 0), 0, 0, 0, 0, -PI / 2, 0); }; // avec son écrou, au fond du logement
 
 const PARTS = {
-  'platform-a': () => FE.platform('a'), 'platform-b': () => FE.platform('b'), 'platform-c': () => FE.platform('c'),
+  'platform-a': () => FE.platform('a'), 'platform-b': () => FE.platform('b'), 'platform-c': () => FE.platform('c'), 'platform-d': () => turned(FE.endPiece(true)), 'platform-e': () => turned(FE.endPiece(false)),
   'foot-a': () => turned(FE.foot(37.3)), 'foot-b': () => turned(FE.foot(53)), 'foot-c': () => turned(FE.foot(78.4)), 'foot-d': () => turned(FE.foot(119.5)),
   'base-hex': () => FE.fundament(), 'support-a': bar(22.6), 'support-b': bar(36.2), 'support-c': bar(58.1), 'support-d': bar(94.3), 'support-e': bar(152.8),
   'joint-a': () => elbow(FE.jointA()), 'joint-b': () => FE.jointB(), 'joint-c': () => FE.jointC(),

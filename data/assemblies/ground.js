@@ -28,8 +28,8 @@ const nearest = (line, p) => { // le point de la ligne, pas seulement le sommet 
 };
 const corner = (line, p) => { let best = line[0], d = 1e18; for (const q of line) { const e = q.distanceToSquared(p); if (e < d) { d = e; best = q; } } return best; };
 
-/** Les plateformes sous la ligne `line`. `end` : l'accroche où la chaîne doit arriver juste. `stock` : ce qu'il y a dans la boîte, { a, b, c }. Rend { types, joints, off }. */
-export function chain(line, end = null, stock = null) {
+/** Les plateformes sous la ligne `line`. `end` : l'accroche où la chaîne doit arriver juste. `stock` : ce qu'il y a dans la boîte, { a, b, c }. `fit` : l'écart admis entre une pièce et la ligne, par lettre. Rend { types, joints, off }. */
+export function chain(line, end = null, stock = null, fit = FIT) {
   const fits = (types) => !stock || ['a', 'b', 'c'].every((t) => types.filter((x) => x === t).length <= stock[t]);
   const lay = (stop) => {
     const types = [], joints = [line[0].clone()];
@@ -45,7 +45,7 @@ export function chain(line, end = null, stock = null) {
         const to = p.clone().addScaledVector(line[j].clone().sub(p).normalize(), LEN[t]), d = to.clone().sub(p).normalize();
         let bow = 0;
         for (let k = i; k <= j; k++) bow = Math.max(bow, Math.abs(line[k].clone().sub(p).cross(d).y));
-        if (bow > FIT[t]) continue;
+        if (bow > fit[t]) continue;
         step = { t, to, j };
         break;
       }

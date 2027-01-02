@@ -52,12 +52,13 @@ export function steps({ made, fore = [], late = [], lead = 0, marks, plan, read,
   if (groups.some((g, i) => rank.get(g) !== i)) throw new Error('deux supports ont le même numéro');
 
   let order = 0;
+  const spurs = lines.some(([kind]) => kind === 'spur'); // plusieurs lignes accrochées : chaque Platform-D ou E est posée juste avant la sienne
   const entry = (o, plate) => { const x = /^support-(.)$/.exec(o.model); return { ...line(o), order: [order++], plate, ...(x && { letter: x[1].toUpperCase(), length: LENGTH[x[1]] }) }; };
   // Les numéros suivent l'ordre de pose. Une longue base se partage entre plusieurs vues, pour que ses numéros se lisent.
   const N = pieces.length, number = new Map(list.map((o, i) => [o, back ? N - i : i + 1])), lays = share(N, 27), F = 3 + lead,
     span = (kinds) => { let n = 0; for (const [kind, types] of lines) { if (kinds.includes(kind)) return [n + 1, n + types.length]; n += types.length; } return [N, N]; },
     turn = (o) => { if (lead && number.get(o) === 1) return 3; // elle porte le chevalet de la crête
-      const n = number.get(o) || (/-d$/.test(o.model) ? span(['before', 'bend', 'inner'])[1] : span(['after', 'rest', 'inner'])[0]); return F + lays.findIndex(([, last]) => n <= last); };
+      const n = number.get(o) || (spurs ? number.get(flat.slice(flat.indexOf(o)).find((x) => number.has(x))) : /-d$/.test(o.model) ? span(['before', 'bend', 'inner'])[1] : span(['after', 'rest', 'inner'])[0]); return F + lays.findIndex(([, last]) => n <= last); };
   const base = flat.map((o) => entry(o, turn(o))), supports = [];
   order = 0;
 

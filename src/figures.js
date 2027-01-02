@@ -313,6 +313,12 @@ const BUILD = {
     inner: (a, b) => `La petite ligne, de ${a} à ${b}, passe à l'intérieur : une Platform-E l'accroche à la grande au départ, une Platform-D à l'arrivée.`,
     after: (a, b) => `La première ligne s'accroche à celle du lift par une Platform-D. La seconde, de ${a} à ${b}, repart en face, d'une Platform-E, et se referme sur le bloc du lift.`,
     rest: (a, b) => `Une Platform-D accroche la fin du demi-tour à la première ligne. Le retour, de ${a} à ${b}, repart en face, d'une Platform-E, et se referme sur le bloc du lift.`,
+    spurs: {
+      loop: (a, b) => `De ${a} à ${b}, la grande ligne part du bout de celle du lift et se referme sur son bloc.`,
+      side: (a, b) => `De ${a} à ${b}, une ligne passe de l'autre côté du lift. Une Platform-E l'accroche à la ligne du lift, une Platform-D à la grande ligne.`,
+      inner: (a, b) => `De ${a} à ${b}, l'anneau. Une Platform-E et une Platform-D l'accrochent à la grande ligne.`,
+      spur: (a, b) => `De ${a} à ${b}, un bout de ligne sous la première descente, accroché par une Platform-E.`,
+    },
     range: (a, b) => `Plateformes ${a} à ${b}`,
     alt: (a, b) => `La base vue de dessus : les plateformes ${a} à ${b}, chacune avec son numéro et sa lettre`,
     supports: "Chaque support a son numéro, au-dessus de sa tête, et la lettre de chaque tube. Montez-les dans l'ordre, puis tournez chaque tête dans l'axe de la voie.",
@@ -328,6 +334,12 @@ const BUILD = {
     inner: (a, b) => `The short line, from ${a} to ${b}, runs inside: a Platform-E clips it to the large one at the start, a Platform-D at the end.`,
     after: (a, b) => `The first line clips to that of the lift with a Platform-D. The second, from ${a} to ${b}, leaves from the other side, from a Platform-E, and closes on the lift unit.`,
     rest: (a, b) => `A Platform-D clips the end of the half-turn to the first line. The return, from ${a} to ${b}, leaves from the other side, from a Platform-E, and closes on the lift unit.`,
+    spurs: {
+      loop: (a, b) => `From ${a} to ${b}, the main line starts at the end of the lift line and closes on the lift unit.`,
+      side: (a, b) => `From ${a} to ${b}, a line runs on the other side of the lift. A Platform-E clips it to the lift line, a Platform-D to the main line.`,
+      inner: (a, b) => `From ${a} to ${b}, the ring. A Platform-E and a Platform-D clip it to the main line.`,
+      spur: (a, b) => `From ${a} to ${b}, a short length of line under the first drop, clipped on by a Platform-E.`,
+    },
     range: (a, b) => `Platforms ${a} to ${b}`,
     alt: (a, b) => `The base seen from above: platforms ${a} to ${b}, each with its number and its letter`,
     supports: 'Each support has its number, above its head, and the letter of each tube. Build them in order, then turn each head in line with the track.',
@@ -355,7 +367,8 @@ function build(id, lang) {
   const s = load()[id], w = WORDS[lang] || WORDS.en, b = BUILD[lang] || BUILD.en, scene = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'scenes', `${id}.json`), 'utf8'));
   const types = s.lines.map(([, t]) => t.length), N = types.reduce((a, n) => a + n, 0), lite = s.kit === 'lite', fe = s.kit === 'founders', placed = (from, n) => (fe ? founders(pieces(from, n)) : pieces(from, n)), F = 3 + (scene.lead || 0), kinds = s.lines.map(([kind]) => kind), from = N - types[types.length - 1] + 1, last = kinds[kinds.length - 1];
   const all = s.lines.map(([, t]) => t).join(''), cm = (mm) => `${Math.round(mm / 10)} cm`;
-  const text = lite ? [b.lite(N)] : [b.base(N), ...(last === 'loop' ? [b.loop] : b[last] ? [b[last](from, N)] : [])];
+  const spurs = kinds.includes('spur') && s.lines.map(([kind, t], i) => { const a = types.slice(0, i).reduce((x, n) => x + n, 1); return b.spurs[kind](a, a + t.length - 1); });
+  const text = spurs ? [b.base(N), ...spurs] : lite ? [b.lite(N)] : [b.base(N), ...(last === 'loop' ? [b.loop] : b[last] ? [b[last](from, N)] : [])];
   const where = ([rank, hole]) => b.on(lite ? N - rank : rank + 1, all[rank] === 'c' ? (lite ? 3 - hole : hole + 1) : 0);
   const line = (p, i) => {
     const pair = PAIR(p), feet = p.foot ? `${w.feet(p.foot.toUpperCase(), pair ? 2 : 1)}, ${where(p.at)}` : where(p.at), sep = lang === 'fr' ? ' : ' : ': ';

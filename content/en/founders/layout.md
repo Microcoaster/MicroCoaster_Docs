@@ -1,46 +1,72 @@
 ---
-title: A Founders layout to build
-nav: A layout to build
-description: A complete track for the Founders Edition, in 3D: curved drop, two loops, helix and brake run. Dimensions, the place of each support and the on-board view.
+title: The Founders layout
+nav: The layout
+description: The Founders Edition layout built by the team, redrawn in 3D. The ride, photos of the real one, the place of each support and the build step by step.
 forum: founders
+thumb: cat:founders-real-night
 updated: 2027-01-02
 toc: 2
 ---
 
-::assembly founders-circuit | A full lap: curved drop, two loops, hill, helix, brake run and back to the lift. In the 3D view, the hammer button builds the layout part by part
+::assembly founders-circuit | A full lap of the layout. In the 3D view, the hammer button builds it part by part
 
-A long drop, two loops, then a helix at the foot of the lift. This track is a suggestion, drawn and checked in 3D from the parts in the box. It has not been built for real yet.
+The team built this layout with the Founders Edition. Here it is redrawn in 3D, with the place of each support, so that you can build it too. The real one can differ from this drawing by a few centimetres: the spine is flexible, and everyone lays it their own way.
 
 ## The ride
 
-1. **The drop.** It leaves the top of the lift, 47 cm high, and makes a half-turn on the way down.
-2. **The large loop.** 20 cm high, taken at the lowest point of the track, when the train is at its fastest.
-3. **The small loop.** It follows at once, 15 cm high.
-4. **The hill.** It lifts the track by 7 cm.
-5. **The helix.** Almost one and a half turns on the way down, next to the lift unit.
-6. **The brake run.** A 20 cm straight, with its catwalk.
-7. **The final turn.** It takes the train back into the lift, over the lift unit.
+1. **Leaving the lift.** The track dips slightly, then turns right, 47 cm up.
+2. **The spiral.** Almost a full turn to the right, on the way down.
+3. **The teardrop.** A large, steeply banked left turn that climbs back to 29 cm.
+4. **The big hill.** It crosses the layout diagonally, 20 cm high.
+5. **The ring.** A first lap around the outside.
+6. **Under the lift.** The track goes between two supports of the lift, runs along the other side and comes back around its top end.
+7. **The second lap of the ring.** On the inside this time, under the big hill, at the lowest point of the layout.
+8. **The brake run and the return.** A 20 cm straight, then a wide turn to the lift unit.
 
 ::assembly on-ride-founders | The same lap, on board
+
+## The real layout
+
+::video founders-lap
+
+::shots photo founders-real-night founders-real-loop | The first drop seen from below, then from the side | Tall leaning legs hold the spiral, standing on the outside of the curve
+
+::shots photo founders-real-start founders-real-brake | The Maveriq train at the foot of the lift, then on the brake run | The train reaches the foot of the lift by passing over the lift unit. At the end of the lap, the brake run slows it down
 
 ## Dimensions
 
 | | This layout |
 |---|---|
-| Length | 1,450 mm |
-| Depth | 430 mm |
+| Length | 1,210 mm |
+| Depth | 560 mm |
 | Height | 475 mm |
-| Track after the lift crest | 4.61 m |
+| Track after the lift crest | 5.40 m |
 | Tightest radius | 78 mm |
-| Inversions | 2 |
+| Inversions | None |
 
 Length and depth are those of the track. The feet stick out a few centimetres on each side.
 
 ## The parts
 
-Everything comes from the box, plus a single extra [Tube-A](part:founders-tube-a). The layout uses all the Platform-A and all the Platform-B. The rest leaves a margin: 73 of the 90 M3 bolts, and 5.3 m of each rail, lift included.
+The box supplies all the platforms, the lift, the brake run and the Crossties. This drawing supports the track closely: it asks for a few more tubes and joints than the box contains.
 
-You keep some Platform-C, Platform-Extension and Tube-B to brace the track where it sags.
+| Part | In the box | In this layout | To add |
+|---|---|---|---|
+| [Platform-Extension-A](part:founders-platform-extension-a) | 4 | 6 | 2 |
+| [Platform-Extension-B](part:founders-platform-extension-b) | 8 | 10 | 2 |
+| [Platform-Extension-D](part:founders-platform-extension-d) | 4 | 5 | 1 |
+| [Tube-A](part:founders-tube-a) | 6 | 10 | 4 |
+| [Tube-C](part:founders-tube-c) | 17 | 18 | 1 |
+| [Tube-D](part:founders-tube-d) | 17 | 18 | 1 |
+| [Tube-E](part:founders-tube-e) | 17 | 22 | 5 |
+| [Joint-A](part:founders-joint-a) | 150 | 198 | 48 |
+| [Joint-B](part:founders-joint-b) | 14 | 16 | 2 |
+| [Joint-C](part:founders-joint-c) | 22 | 26 | 4 |
+| M3 bolt and nut | 90 | 107 | 17 |
+| [Spine](part:founders-track-spine) | 5 m | 5.20 m | 0.20 m |
+| [Rails](part:founders-rails), each | 6 m | 6.10 m | 0.10 m |
+
+The extra spine and rails are joined with a Spine-Joint and Rail-Joints: see [Laying the track](/founders/track). Four Platform-A, two Platform-C and some Tube-B are left over to brace the track where it sags.
 
 ## The build
 
@@ -50,9 +76,11 @@ The moves are detailed in [The base and the supports](/founders/base), [The lift
 
 ### 1. The lift
 
-Build the lift on its line of platforms, with its four supports: see [The lift and the chain](/founders/lift).
+Build the lift on its line of platforms, with its supports: see [The lift and the chain](/founders/lift). It stands on its own, before there is any track.
 
 ::scene founders-circuit 2 sans | The Founders lift and its supports, before you start the base
+
+::shots photo founders-real-lift | The Founders lift built alone on its line of platforms | The same lift in real life. The spine already sticks out at the top
 
 ### 2. The base
 
@@ -70,17 +98,23 @@ Three Platform-B in a row carry the brake run. Elsewhere, another run of platfor
 
 Each leg is a Tube-C, standing on a Platform-Extension-B. To set the brake, see [The brake run](/founders/track#the-brake-run).
 
-### 5. The track
+### 5. The spine
 
-Lay the spine on the heads in the order of the numbers, from support 1 to the lift unit. Then come the Crossties, and the rails.
+Lay the spine on the heads in the order of the numbers, from support 1 to the lift unit. It is flexible: it shows the curve of the track before the first Crosstie goes on. This is the time to move a support or change its height.
 
-- **The cut.** Allow 4.50 m of spine and two rails of 5.40 m, margin included. The spine stops on one side of the brake run and starts again on the other.
-- **The Crossties.** Clip them at regular intervals, a little over 9 mm from one to the next.
-- **The loops.** Shape each one in full with the bare spine, before you clip the first Crosstie.
+::shots photo founders-real-drop | The bare spine resting on its supports, as it leaves the lift | The bare spine leaving the lift
+
+### 6. The Crossties and the rails
+
+- **The cut.** Allow 5.20 m of spine and two rails of 6.10 m, lift included. The spine stops on one side of the brake run and starts again on the other.
+- **The Crossties.** Clip them at regular intervals, one centimetre from one to the next.
+- **The rails.** Finish the track section by section, starting from the top.
+
+::shots photo founders-real-top founders-real-helix | The finished track at the top of the layout, then the bottom turn, still with its spine alone | On the left, the first drop, finished. On the right, the next turn is waiting for its Crossties
 
 ## Before you start
 
-- **Testing.** Run the train after each element, before shaping the next one.
-- **Speed.** If the train slows down too much in the second loop, support the track better before it: see [Supporting the track](/founders/track#supporting-the-track).
+- **Testing.** The train can already run at the top of the layout while the bottom still has nothing but its spine. Test it after each turn, before finishing the next one.
+- **Speed.** If the train slows down too much before the second lap of the ring, support the track better before it: see [Supporting the track](/founders/track#supporting-the-track).
 
-Show your version in the [Layouts forum](forum:f/circuits). To see a Founders layout on a real table: [A real layout](/founders/circuit).
+Show your version in the [Layouts forum](forum:f/circuits).

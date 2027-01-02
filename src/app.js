@@ -413,6 +413,7 @@ function create() {
 
   // « Tout en bosses » a laissé sa place à un circuit du même kit, au tracé différent.
   app.get(`${langPath}/founders/looping`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/founders/overview`));
+  app.get(`${langPath}/founders/circuit`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/founders/layout`));
   app.get(`${langPath}/layout/hills`, (req, res) => res.redirect(301, `${prefix(langOf(req))}/layout/under-lift`));
 
   // Le nom d'une rubrique seul dans l'adresse mène à sa première page publique.

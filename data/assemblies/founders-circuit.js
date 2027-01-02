@@ -1,5 +1,5 @@
 /* Un circuit Founders Edition complet, avec les pièces de la boîte (page founders/layout) :
-     founders-circuit            le tour : descente en virage, deux loopings, bosse, hélice, freinage, courbe basse
+     founders-circuit            le tour : descente en virage, goutte relevée, grande bosse, passage sous le lift, anneau, freinage
      on-ride-founders            le même tour, vu depuis l'avant du train
      assemble-founders           le montage de la base, des supports et de la voie, autour du lift
    Tracé : founders-path.mjs. Le lift et ses supports : founders-build.js. Les supports du tour : stand.js. Cotes en millimètres. */
@@ -8,7 +8,7 @@ import * as THREE from '/vendor/three/three.module.min.js';
 import { GLTFLoader } from '/vendor/three/addons/GLTFLoader.js';
 import { V, frame, suite } from './rig.js';
 import { SLOT, REACH } from './ground.js';
-import { circuit, source, under } from './circuit-scene.js';
+import { circuit, source } from './circuit-scene.js';
 import { ride } from './ride-scene.js';
 import { liftParts, PLACE } from './founders-build.js';
 import { founders } from './founders-path.mjs';
@@ -67,26 +67,31 @@ function plot() {
 }
 
 const track = rails(), belt = chain(track.lift), fixed = liftParts(), flat = (p) => V(p.x, 0, p.z);
+/* Les places libres de la ligne du lift, sous ses Platform-B qui ne portent pas de chevalet : une autre ligne peut s'y accrocher. */
+const HELD = [249.66];
 export const PLAN = {
-  kit: 'founders', path: (path) => founders(path), plain: true, tilt: 60, slip: 40, spots: [215, 422, 573, 822, 955, 1351, 1741, 1920, 2340, 2559, 2793, 2923, 3130, 3341, [3750, 40], [3960, 30], [4185, 30], 4386], extent: 1700, shade: 1100, still: 9, c: V(180, 150, 200),
+  kit: 'founders', path: (path) => founders(path), plain: true, tilt: 45, slip: 58, spots: [[230, 6], [493, 6], [668, 6], [815, 6], [898, 6], [1080, 70], [1257, 6], [1359, 6], [1526, 6], [1687, 6], [1821, 6], [2009, 6], [2210, 6], [2390, 6], [2581, 6], [2745, 6], [2926, 6], [3120, 6], [3308, 6], [3425, 6], [3629, 6], [3812, 6], [3943, 6], [4173, 6], [4477, 6], [4593, 6], [4743, 6], [4931, 6], [5079, 6]], extent: 1700, shade: 1100, still: 9, c: V(250, 150, -120),
   lift: (steps) => steps[0].parts, heads: () => [],
-  stock: { a: 16, b: 40, c: 7 }, // la boîte, moins la ligne du lift, et quelques Platform-B pour l'hélice
-  dear: { a: 7, b: 1.2, c: 2.6, d: 3, e: 2.5 }, rare: { a: -12, b: -6, c: -50, d: 1 }, // les pièces rares de la boîte coûtent cher : un seul Tube-A dépasse son compte
-  brake: 0, long: RUN.long, slow: brake, block: { from: -14.6, count: 3 }, end: V(67.32 - 195.1),
-  ring: (L, m, read) => [
-    [V(fixed.end), [40, m.loop - 60], ...under(read, m.loop - 60, m.hop + 20, 200), [m.hop + 20, m.helix]],
-    (k) => [[k.last + 10, L - 140]],
+  stock: { a: 16, b: 29, c: 7 }, // la boîte, moins la ligne du lift
+  dear: { a: 7.8, b: 4.7, c: 4.7, d: 2.6, e: 0 }, rare: { a: 18, b: -5, c: -36, d: 14 }, // les pièces rares de la boîte coûtent cher
+  pitch: 10.1, brake: 0, long: RUN.long, slow: brake, block: { from: -14.6, count: 3 }, end: V(67.32 - 195.1),
+  fit: { a: 1e9, b: 14, c: 5 }, // la boîte a surtout des Platform-B : elles suivent les courbes, leur trou sous la voie
+  // La ligne du lift fait le tour de la goutte, suit la grande bosse jusqu'au frein et revient au bloc.
+  ring: (L, m) => [[V(fixed.end), V(610), V(740, 0, 4), V(820, 0, -15), V(868, 0, -60), V(872, 0, -125), V(835, 0, -175), V(750, 0, -190), V(640, 0, -174), V(530, 0, -180), V(457, 0, -196), V(400, 0, -222), [m.hill + 240, m.outer - 10], V(60, 0, -358)], (k) => [[k.last + 10, L - 140]]],
+  held: () => HELD.map((x) => ({ at: V(x), side: V(0, 0, 1), slots: {} })),
+  spurs: (m) => [
+    { name: 'side', from: [[HELD[0], 0, 0], [HELD[0], 0, 100]], to: [[545, 0, 0], [545, 0, 100]], along: [V(250, 0, 105), V(266, 0, 165), V(318, 0, 184), V(470, 0, 178), V(525, 0, 145), V(550, 0, 85)] }, // de l'autre côté du lift, sous la voie
+    { name: 'inner', from: [[150, 0, -330], [125, 0, -220]], to: [[225, 0, -305], [170, 0, -220]], along: [V(90, 0, -292), V(50, 0, -255), V(42, 0, -195), V(75, 0, -148), V(135, 0, -132), V(195, 0, -150), V(222, 0, -195), V(236, 0, -240)] }, // l'anneau
+    { name: 'spur', from: [[660, 0, 10], [660, 0, 120]], along: [V(685, 0, 80), V(694, 0, 165)] }, // le bout de ligne sous la spirale
   ],
-  coil: (m) => ({ c: m.at, from: m.out, to: m.into, along: [[m.helix + 120, m.brake - 150]] }),
   legs: TRESTLES.flatMap((T) => legs(T).map(({ low, high }) => [low, high])),
   grounds: TRESTLES.flatMap((T) => legs(T).map(({ low }) => flat(low))),
   arms: TRESTLES.flatMap((T) => legs(T).map(({ d, low }) => [V(T.x, 0, d * SLOT), flat(low)])),
 };
-{ // les repères du tracé : où freiner, et le centre de l'hélice
-  const { line, marks } = founders(track.path), at = (s) => line.find((q) => q.s >= s), spin = line.filter((q) => q.s > marks.helix + 60 && q.s < marks.brake - 60), mid = (i) => { const v = spin.map((q) => q.P[i]); return (Math.min(...v) + Math.max(...v)) / 2; }, c = V(mid(0), 0, mid(2)), z = at(marks.brake).P[2];
-  PLAN.brake = Math.ceil(marks.brake) + 4;
-  Object.assign(marks, { at: c, out: V(c.x - 60, 0, z), into: V(c.x + 60, 0, z) });
-  PLAN.path = () => ({ line, marks });
+{ // où freiner, lu sur le tracé
+  const made = founders(track.path);
+  PLAN.brake = Math.ceil(made.marks.brake) + 4;
+  PLAN.path = () => made;
 }
 
 const model = (kit, train) => ({ ...kit, base: { deck: 16.5, seat: 4.4, sole: 2 }, parts: new Map([...kit.parts, ...own]), legacy: { ...kit.legacy, train: train.data }, train: train.pieces, founders: {
