@@ -93,6 +93,40 @@ function walk(kit) {
 
 /* ---------- La passerelle du lift ---------- */
 
+/** Le lien, comme la vraie pièce : 9 × 3,4 × 1,7 mm, deux trous, les coins arrondis ; celui du sommet garde deux coins droits. Repère : celui du modèle, à plat sur y = 0. */
+function plate(top) {
+  const [x, z, c, hole] = [4.5, 1.7, 0.95, 1.08], s = new THREE.Shape(), up = top ? 0.02 : c;
+  s.moveTo(-x + c, -z).lineTo(x - c, -z).absarc(x - c, -z + c, c, -Math.PI / 2, 0).lineTo(x, z - up).absarc(x - up, z - up, up, 0, Math.PI / 2).lineTo(-x + up, z).absarc(-x + up, z - up, up, Math.PI / 2, Math.PI).lineTo(-x, -z + c).absarc(-x + c, -z + c, c, Math.PI, 1.5 * Math.PI);
+  for (const side of [-1, 1]) s.holes.push(new THREE.Path().absarc(side * 2.2, 0, hole, 0, 2 * Math.PI, true));
+  return new THREE.ExtrudeGeometry(s, { depth: 1.7, bevelEnabled: false, curveSegments: 18 }).rotateX(Math.PI / 2).translate(0, 1.7, 0);
+}
+
+/** Les deux marches voisines d'un joint s'arrêtent au-dessus du lien et de ses vis. `frames` : les repères des liens. Une marche est un bloc de huit sommets, seul bloc assez large près du joint. */
+function relieve(mesh, frames) {
+  const g = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry, at = g.attributes.position, n = at.count / 3, key = (i) => [0, 1, 2].map((k) => Math.round(at.getComponent(i, k) * 50)).join(), root = new Map(), find = (a) => { while (root.get(a) !== a) a = root.get(a); return a; };
+  for (let f = 0; f < n; f++) { const ks = [0, 1, 2].map((j) => key(f * 3 + j)); for (const k of ks) if (!root.has(k)) root.set(k, k); for (const k of ks) root.set(find(k), find(ks[0])); }
+  const blocks = new Map();
+  for (let f = 0; f < n; f++) { const k = find(key(f * 3)); if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(f); }
+  const out = []; let cut = 0;
+  for (const faces of blocks.values()) {
+    const points = faces.flatMap((f) => [0, 1, 2].map((j) => V().fromBufferAttribute(at, f * 3 + j)));
+    const frame = frames.find((m) => {
+      const inv = m.clone().invert(), b = new THREE.Box3().setFromPoints(points.map((p) => p.clone().applyMatrix4(inv)));
+      return b.max.y - b.min.y > 6 && b.max.x - b.min.x < 9 && b.min.x < 4.6 && b.max.x > -4.6 && b.min.z < 1.85 && b.max.z > -1.85;
+    });
+    if (!frame) { points.forEach((p) => out.push(p)); continue; }
+    const inv = frame.clone().invert(), local = points.map((p) => p.clone().applyMatrix4(inv)), b = new THREE.Box3().setFromPoints(local), way = Math.sign(b.min.z + b.max.z), EDGE = 1.95;
+    const ring = []; for (const p of local) if (p.y < (b.min.y + b.max.y) / 2 && !ring.some((q) => Math.hypot(q.x - p.x, q.z - p.z) < 0.05)) ring.push(p);
+    const mid = ring.reduce((a, p) => a.add(p), V()).divideScalar(ring.length); ring.sort((p, q) => Math.atan2(p.z - mid.z, p.x - mid.x) - Math.atan2(q.z - mid.z, q.x - mid.x));
+    const kept = []; ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length], a = way * p.z - EDGE, c = way * q.z - EDGE; if (a >= 0) kept.push(p); if (a * c < 0) kept.push(p.clone().lerp(q, a / (a - c))); });
+    cut++;
+    const low = kept.map((p) => V(p.x, b.min.y, p.z).applyMatrix4(frame)), high = kept.map((p) => V(p.x, b.max.y, p.z).applyMatrix4(frame));
+    kept.forEach((_, i) => { const j = (i + 1) % kept.length; out.push(low[i], high[i], high[j], low[i], high[j], low[j]); if (i > 1) out.push(low[0], low[i - 1], low[i], high[0], high[i], high[i - 1]); });
+  }
+  mesh.geometry = new THREE.BufferGeometry().setFromPoints(out); mesh.geometry.computeVertexNormals();
+  return cut;
+}
+
 function liftWalk(kit) {
   const data = kit.legacy, turn = (a) => new THREE.Quaternion(a[3], a[4], a[5], a[6]);
   const set = stage(kit, { fov: 15 }, V(270, 190, 0), 420, { models: /^(platform|foot|base|support|joint|hub|tie|bridge|lift)/ });
@@ -110,10 +144,18 @@ function liftWalk(kit) {
   const brackets = parts.filter((l) => l.model === 'catwalk-bracket').map((l) => add('catwalk-bracket', l.at, set.paint.fresh.clone()));
   const pairs = (model, test) => parts.filter((l) => l.model === model && test(l.instances[0])).map((l) => l.instances.map((a) => add(model, a, set.paint.metal)));
   const wall = pairs('screw-m2x5', (a) => a[2] > -10), deck = pairs('screw-m2x5', (a) => a[2] < -10), pins = pairs('screw-m2x4', () => true);
-  const links = parts.filter((l) => /^catwalk-link/.test(l.model)).map((l) => add(l.model, l.at, set.paint.fresh.clone()));
+  const inks = [], links = parts.filter((l) => /^catwalk-link/.test(l.model)).map((l) => { inks.push(set.paint.fresh.clone()); return add(l.model, l.at, inks[inks.length - 1]); });
   const world = new THREE.Group();
   set.scene.add(world);
   const sections = catwalk(kit, set, world);
+  const frames = links.map(({ home, rest }) => new THREE.Matrix4().compose(home, rest, V(1, 1, 1))), eased = sections.map((s) => relieve(s.group.children[0], frames));
+  links.forEach(({ o, home, rest }, k) => {
+    o.clear(); o.scale.setScalar(1);
+    const body = new THREE.Mesh(plate(k === links.length - 1), inks[k]); body.castShadow = body.receiveShadow = true;
+    o.isMesh ? (o.geometry = body.geometry) : o.add(body);
+    // Les deux trous de la paroi, un dans chaque section : ils partent avec elle.
+    for (const side of [-1, 1]) { const dot = new THREE.Mesh(new THREE.CircleGeometry(0.85, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x15161a })); dot.applyMatrix4(new THREE.Matrix4().compose(home, rest, V(1, 1, 1)).multiply(new THREE.Matrix4().makeTranslation(side * 2.2, 0.03, 0))); const here = dot.position.x < home.x ? k : k + 1; sections[here].group.add(dot); }
+  });
   const size = new THREE.Box3().setFromObject(kit.parts.get('screw-m2x5')).max.y * 1000, key = allenKey(new THREE.MeshStandardMaterial({ color: kit.INK.fresh, roughness: 0.4, metalness: 0.3 }));
   key.scale.setScalar(0.6);
   set.scene.add(key);
@@ -181,7 +223,7 @@ function liftWalk(kit) {
     pose(clock.to(from + time * 0.9));
     rooms.set(s, room(set.scene, key, (a, out) => hold(s, a, out), [s.o], { depths: [0, 2.5, 5] }));
   }
-  return { scene: set.scene, camera: set.camera, pose, total: T.end + clock.more, done: T.end + clock.more, blur: 10, fps: 20, info: { rooms: [...rooms.values()].map((a) => a.map((x) => Math.round(x * 57.3))) } };
+  return { scene: set.scene, camera: set.camera, pose, total: T.end + clock.more, done: T.end + clock.more, blur: 10, fps: 20, info: { eased, rooms: [...rooms.values()].map((a) => a.map((x) => Math.round(x * 57.3))) } };
 }
 
 export const WALK = { 'walk-set': walk, 'walk-lift': liftWalk };
