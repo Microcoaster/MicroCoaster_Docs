@@ -72,7 +72,7 @@ const each = (l) => (l.instances || [l.at]).map((a) => ({ model: l.model, at: a 
 export function catwalk(legacy) {
   const all = legacy.steps.find((s) => s.parts.some((l) => l.model === 'catwalk-low')).parts.filter((l) => WALK.test(l.model)).flatMap(each), shift = (l, k) => ({ ...l, at: [l.at[0] + SEG[0] * k, l.at[1] + SEG[1] * k, ...l.at.slice(2)] });
   const straight = (l) => l.at[0] > 117.5 && l.at[0] < 229.9, top = (l) => l.at[0] >= 341.9;
-  return [...all.filter((l) => l.at[0] <= 117.5), ...Array.from({ length: 3 + B }, (_, k) => all.filter(straight).map((l) => shift(l, k))).flat(), ...all.filter((l) => l.at[0] > 337.8 && l.at[0] < 341.9).map((l) => shift(l, 1 + B)), ...all.filter(top).map((l) => shift(l, 1 + B))];
+  return [...all.filter((l) => l.at[0] <= 117.5), ...Array.from({ length: 3 + B }, (_, k) => all.filter(straight).map((l) => shift(l, k))).flat(), ...all.filter(top).map((l) => shift(l, 1 + B))];
 }
 
 /** Le segment de freinage à l'abscisse `s` de la voie, sa passerelle à droite du train, et ses quatre jambes plantées dans la ligne au sol. */
