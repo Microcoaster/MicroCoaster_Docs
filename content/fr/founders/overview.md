@@ -60,7 +60,7 @@ Prix en euros. La boutique des pièces Founders n'est pas ouverte en permanence.
 Le Joint-F Founders est pratiquement la même pièce que le Joint-E Legacy. Dans ses propres circuits, l'équipe utilise 70 % de Joint-B et 30 % de Joint-F.
 
 :::warning Le dessin et la vue 3D ne correspondent pas toujours
-Pour Joint-D, Joint-E, Platform-D et Platform-E, la vue 3D de la boutique Founders montre la pièce Legacy de même lettre, qui est une autre pièce. Fiez-vous au dessin au trait, que suivent les fiches.
+Pour Joint-D et Joint-E, la vue 3D de la boutique Founders montre la pièce Legacy de même lettre, qui est une autre pièce. Fiez-vous au dessin au trait, que suivent les fiches.
 :::
 
 ### Voie

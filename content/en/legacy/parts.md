@@ -29,7 +29,7 @@ Platforms chain to one another on the table. Feet carry a support away from the 
 ::grid legacy platform,foot,base
 
 :::warning Platform-D and Platform-E
-In the Legacy Series, Platform-D is the closed disc and Platform-E the ring. On the Founders Edition the letters are the other way round. Order by the picture, not by the letter.
+In the Legacy Series, Platform-D is the closed disc and Platform-E the ring. Order by the picture, not by the letter.
 :::
 
 ## The track

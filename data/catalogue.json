@@ -771,17 +771,21 @@
    ],
    "images": [
     {
-     "file": "founders-platform-d-drawing",
-     "view": "drawing",
+     "file": "founders-platform-d-3d",
+     "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-D_ShopAsset.jpg"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-D.jpg",
+     "note": {
+      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
+      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
+     }
     }
    ],
    "basis": "shape",
    "role": {
-    "en": "Short end piece of the base, with a ring. It closes a line of platforms on the disc side.",
-    "fr": "Petite pièce d'extrémité de la base, avec un anneau. Elle termine une ligne de plateformes du côté du disque."
+    "en": "Short end piece of the base, with a closed disc. It closes a line of platforms on the ring side.",
+    "fr": "Petite pièce d'extrémité de la base, avec un disque fermé. Elle termine une ligne de plateformes du côté de l'anneau."
    },
    "place": {
     "en": "At the end of a line of platforms.",
@@ -789,12 +793,12 @@
    },
    "notes": [
     {
-     "en": "The 3D render of the shop listing shows the closed disc, not the ring of the drawing. It is not shown here.",
-     "fr": "Le rendu 3D de l'annonce de la boutique montre le disque fermé, pas l'anneau du dessin. Il n'est pas repris ici.",
+     "en": "The line drawing of the shop listing shows the other letter. It is not shown here.",
+     "fr": "Le dessin au trait de l'annonce de la boutique montre l'autre lettre. Il n'est pas repris ici.",
      "internal": true
     }
    ],
-   "twin": "legacy-platform-e"
+   "twin": "legacy-platform-d"
   },
   {
    "id": "founders-platform-e",
@@ -818,17 +822,21 @@
    ],
    "images": [
     {
-     "file": "founders-platform-e-drawing",
-     "view": "drawing",
+     "file": "founders-platform-e-3d",
+     "view": "3d",
      "w": 1080,
      "h": 1080,
-     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-E_ShopAsset.jpg"
+     "src": "https://cdn.shopify.com/s/files/1/0752/4794/4008/files/Platform-E.jpg",
+     "note": {
+      "en": "The shop uses the same 3D render for the Legacy part of this shape.",
+      "fr": "La boutique utilise le même rendu 3D pour la pièce Legacy de même forme."
+     }
     }
    ],
    "basis": "shape",
    "role": {
-    "en": "Short end piece of the base, with a closed disc. It closes a line of platforms on the ring side.",
-    "fr": "Petite pièce d'extrémité de la base, avec un disque fermé. Elle termine une ligne de plateformes du côté de l'anneau."
+    "en": "Short end piece of the base, with a ring. It closes a line of platforms on the disc side.",
+    "fr": "Petite pièce d'extrémité de la base, avec un anneau. Elle termine une ligne de plateformes du côté du disque."
    },
    "place": {
     "en": "At the end of a line of platforms.",
@@ -836,12 +844,12 @@
    },
    "notes": [
     {
-     "en": "The 3D render of the shop listing shows the ring, not the closed disc of the drawing. It is not shown here.",
-     "fr": "Le rendu 3D de l'annonce de la boutique montre l'anneau, pas le disque fermé du dessin. Il n'est pas repris ici.",
+     "en": "The line drawing of the shop listing shows the other letter. It is not shown here.",
+     "fr": "Le dessin au trait de l'annonce de la boutique montre l'autre lettre. Il n'est pas repris ici.",
      "internal": true
     }
    ],
-   "twin": "legacy-platform-d"
+   "twin": "legacy-platform-e"
   },
   {
    "id": "founders-platform-extension-a",
@@ -2069,14 +2077,8 @@
     "en": "At the end of a line of platforms.",
     "fr": "Au bout d'une ligne de plateformes."
    },
-   "notes": [
-    {
-     "en": "Mind the letters: in the Founders Edition, the closed disc is called Platform-E.",
-     "fr": "Attention aux lettres : en Founders Edition, le disque fermé s'appelle Platform-E."
-    }
-   ],
    "alias": "Platform-E",
-   "twin": "founders-platform-e"
+   "twin": "founders-platform-d"
   },
   {
    "id": "legacy-platform-e",
@@ -2122,14 +2124,8 @@
     "en": "At the end of a line of platforms.",
     "fr": "Au bout d'une ligne de plateformes."
    },
-   "notes": [
-    {
-     "en": "Mind the letters: in the Founders Edition, the ring is called Platform-D.",
-     "fr": "Attention aux lettres : en Founders Edition, l'anneau s'appelle Platform-D."
-    }
-   ],
    "alias": "Platform-D",
-   "twin": "founders-platform-d"
+   "twin": "founders-platform-e"
   },
   {
    "id": "legacy-feet-a",
@@ -5788,13 +5784,13 @@
     },
     {
      "qty": 160,
-     "part": "founders-chain-link-hook",
-     "label": "Chain-A"
+     "part": "founders-chain-link-flat",
+     "label": "Chain-Link Flat"
     },
     {
      "qty": 80,
-     "part": "founders-chain-link-flat",
-     "label": "Chain-B"
+     "part": "founders-chain-link-hook",
+     "label": "Chain-Link with Hook"
     },
     {
      "qty": 1,
@@ -5802,7 +5798,7 @@
      "pic": "fe-catwalk"
     },
     {
-     "qty": 4,
+     "qty": 2,
      "label": "Catwalk-Bracket",
      "pic": "fe-catwalk-bracket"
     },

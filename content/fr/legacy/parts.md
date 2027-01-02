@@ -29,7 +29,7 @@ Les plateformes s'enchaînent sur la table. Les pieds portent un support à l'é
 ::grid legacy platform,foot,base
 
 :::warning Platform-D et Platform-E
-Dans la Legacy Series, la Platform-D est le disque fermé et la Platform-E l'anneau. Sur la Founders Edition, les lettres sont inversées. Commandez d'après l'image, pas d'après la lettre.
+Dans la Legacy Series, la Platform-D est le disque fermé et la Platform-E l'anneau. Commandez d'après l'image, pas d'après la lettre.
 :::
 
 ## La voie

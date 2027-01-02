@@ -60,7 +60,7 @@ Prices in euros. The shop for Founders parts is not open all the time. Each part
 The Founders Joint-F is practically the same part as the Legacy Joint-E. In its own layouts, the team uses 70 % of Joint-B and 30 % of Joint-F.
 
 :::warning Drawing and 3D view do not always match
-For Joint-D, Joint-E, Platform-D and Platform-E, the 3D view of the Founders shop shows the Legacy part of the same letter, which is a different part. Rely on the line drawing, which the sheets follow.
+For Joint-D and Joint-E, the 3D view of the Founders shop shows the Legacy part of the same letter, which is a different part. Rely on the line drawing, which the sheets follow.
 :::
 
 ### Track
