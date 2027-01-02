@@ -1077,6 +1077,9 @@ img[data-tone='cutout'] {
   margin-left: auto;
 }
 .prose > .pgo-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
   line-height: 1;
 }
 .prose > .table-wrap + .pgo-line {

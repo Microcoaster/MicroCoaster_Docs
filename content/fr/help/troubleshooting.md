@@ -51,7 +51,11 @@ La chaîne redescend à l'intérieur du lift, juste derrière les vis qui tienne
 
 Vous mettez le lift en marche et rien ne bouge : on croit à une panne électronique. Pourtant, le moteur peut très bien marcher : il est seulement bloqué par la chaîne.
 
-Regardez les vis de chaque jonction du lift. Remplacez les M2x5 par des M2x4, et desserrez un peu celles qui sont trop serrées. Remettez ensuite le lift en marche et poussez un peu la chaîne : si c'était la vis, le moteur repart tout seul. Pour reconnaître les deux longueurs, voir [Les vis](/start/before-you-build#les-vis).
+Regardez les vis de chaque jonction du lift. Remplacez les M2x5 par des M2x4, et desserrez un peu celles qui sont trop serrées. Remettez ensuite le lift en marche et poussez un peu la chaîne : si c'était la vis, le moteur repart tout seul.
+
+Si vous avez la passerelle du lift, vérifiez aussi les vis de ses consoles : elles visent au même endroit. Là, les M2x5 sont les bonnes, mais ne les serrez pas trop.
+
+Pour reconnaître les deux longueurs, voir [Les vis](/start/before-you-build#les-vis).
 
 ::assembly screw-jam | Le lift vu par-dessous, coupé à la hauteur des vis. Une M2x5 pousse le plastique contre la chaîne, qui bute. Avec une M2x4, la chaîne tourne
 

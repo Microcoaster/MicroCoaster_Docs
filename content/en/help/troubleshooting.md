@@ -51,7 +51,11 @@ The chain comes back down inside the lift, right behind the screws that hold the
 
 You switch the lift on and nothing moves: it looks like an electronic fault. Yet the motor may be working perfectly well: the chain is simply holding it back.
 
-Look at the screws of every joint of the lift. Replace any M2x5 with an M2x4, and loosen a little the ones that are too tight. Then switch the lift back on and push the chain a little: if the screw was the cause, the motor starts again by itself. To tell the two lengths apart, see [Fasteners](/start/before-you-build#fasteners).
+Look at the screws of every joint of the lift. Replace any M2x5 with an M2x4, and loosen a little the ones that are too tight. Then switch the lift back on and push the chain a little: if the screw was the cause, the motor starts again by itself.
+
+If you have the lift catwalk, check the screws of its brackets too: they point at the same spot. There the M2x5 are the right ones, but do not overtighten them.
+
+To tell the two lengths apart, see [Fasteners](/start/before-you-build#fasteners).
 
 ::assembly screw-jam | The lift from below, cut level with the screws. An M2x5 pushes the plastic against the chain, which catches. With an M2x4, the chain runs
 

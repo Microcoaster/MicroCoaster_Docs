@@ -347,7 +347,7 @@ Trois logements restent sans colle : le premier, en bas, de la section du pied e
 
 ::assembly walk-lift | Les consoles, les cinq sections, leurs vis par le dessous, puis les liens
 
-1. Vissez chaque console sur le côté du lift avec deux vis M2x5.
+1. Vissez chaque console sur le côté du lift avec deux vis M2x5. Serrez sans forcer : trop enfoncées, elles [bloquent la chaîne](/help/troubleshooting#une-vis-trop-enfoncee).
 2. Posez les sections sur les consoles, en commençant par le haut. Le poteau qui dépasse de chacune descend dans la case vide de la section du dessus.
 3. Vissez les sections par le dessous, avec deux vis M2x5 par console.
 4. Réunissez les sections voisines avec un [lien](part:legacy-catwalk-link) et deux vis M2x4. Il y a deux sortes de liens qui se ressemblent : un pour le sommet, trois pour le reste de la passerelle.

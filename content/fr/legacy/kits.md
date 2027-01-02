@@ -39,7 +39,7 @@ Les prix sont en euros. Le premier prix est le prix de départ, le dernier prix 
 
 Le plus petit kit : un mètre de voie et un lift tourné à la main. Son dernier prix était de 299 €. Il a été annoncé sous le nom Legacy-Lite le 1er avril 2025, présenté le 12 avril et retiré le 23 octobre 2025.
 
-Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Starter Kit Lite](/legacy/lite-manual).
+::go [Fiche du Starter Kit Lite](part:kit-starter-kit-lite) | [Manuel du Starter Kit Lite](/legacy/lite-manual)
 
 ::gallery kit-starter-kit-lite 2,3,4 | En images 3D : le circuit entier, le train au milieu du parcours, et le bloc du lift avec sa manivelle
 
@@ -49,7 +49,7 @@ Fiche : [Starter Kit Lite](part:kit-starter-kit-lite). Manuel : [manuel du Start
 
 Le kit d'entrée à lift motorisé : un circuit compact avec un lift d'un segment droit.
 
-Fiche : [Starter Kit](part:kit-starter-kit). Manuel : [manuel du Starter Kit](/legacy/starter-manual).
+::go [Fiche du Starter Kit](part:kit-starter-kit) | [Manuel du Starter Kit](/legacy/starter-manual)
 
 ::gallery kit-starter-kit 1,2,5 | Le circuit entier, le train dans la première descente, et le bloc du lift avec son bouton et son interrupteur
 
@@ -57,7 +57,7 @@ Fiche : [Starter Kit](part:kit-starter-kit). Manuel : [manuel du Starter Kit](/l
 
 Référence 140325, à partir de 8 ans. Le circuit comprend un lift, un [Immelmann](/layout/immelmann), un [corkscrew](/layout/corkscrew), une [hélice à plat](/layout/helix), une [zone de freinage](/drive/brake-run) et une courbe finale.
 
-Fiche : [Legacy Kit](part:kit-legacy-kit).
+::go [Fiche du Legacy Kit](part:kit-legacy-kit) | [Manuel du Legacy Kit](/legacy/manual)
 
 ::gallery kit-legacy-kit 1,2,7 | Le circuit entier, le train dans la première descente sous le sommet du lift, et le train sur la zone de freinage avec sa passerelle
 
@@ -67,13 +67,11 @@ La passerelle de la zone de freinage est dans la boîte. Celle du lift n'est pas
 
 ::video legacy-unboxing
 
-Les pièces chapitre par chapitre : [fiche du Legacy Kit](/parts/kit-legacy-kit#steps). Chaque pièce avec sa quantité : [index des pièces](/legacy/manual#16-index-des-pieces). Le montage : [Manuel du Legacy Kit](/legacy/manual), après [Les bases du système](/legacy/basics).
-
 ### Legacy Plus Kit
 
 Le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte. Il a été annoncé le 12 avril 2025 sous le nom Legacy+ Kit. Le 17 avril 2025, les premières précommandes européennes du Legacy Kit sont passées à cette version sans supplément. La passerelle du lift n'est pas incluse.
 
-Fiche : [Legacy Plus Kit](part:kit-legacy-plus-kit). Un tracé complet, avec ses dimensions : [Le circuit Legacy Plus](/legacy/plus-layout).
+::go [Fiche du Legacy Plus Kit](part:kit-legacy-plus-kit) | [Le circuit Legacy Plus](/legacy/plus-layout)
 
 ::includes kit-legacy-plus-kit
 

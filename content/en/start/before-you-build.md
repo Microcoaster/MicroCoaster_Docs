@@ -27,13 +27,16 @@ In the box:
 
 Worth having next to you:
 
-- a utility knife, to cut the spine and the rails, and a tape measure;
-- a very small flat screwdriver, the kind used for glasses, to open chain links;
-- hobby tweezers for the train;
-- super glue for the fences of the [catwalks](/legacy/manual#11-brake-run-catwalk-installation). It is not in the box;
-- fine sandpaper for a joint that is too tight;
-- electrical tape for a joint that is too loose;
-- a hair dryer, used gently, to soften a rail that resists.
+::assembly tools-out | The eight tools to get out before you start, in the order of the list
+
+1. a utility knife, to cut the spine and the rails;
+2. a tape measure, to measure the spine and the rails;
+3. a very small flat screwdriver, the kind used for glasses, to open chain links;
+4. hobby tweezers for the train;
+5. super glue for the fences of the [catwalks](/legacy/manual#11-brake-run-catwalk-installation). It is not in the box;
+6. fine sandpaper for a joint that is too tight;
+7. electrical tape for a joint that is too loose;
+8. a hair dryer, used gently, to soften a rail that resists.
 
 An electric precision screwdriver with a set of bits makes the long screwing sessions easier. It is optional.
 

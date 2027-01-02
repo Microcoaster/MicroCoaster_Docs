@@ -5,16 +5,14 @@ description: The next generation of MicroCoaster, in H0, built on mini bricks wi
 forum: zephyr
 status: dev
 photo: cat:zephyr-train-profile
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 :::note In development
 The Zephyr is not on sale. Its features can change before release. Follow the announcements in the [Zephyr forum](forum:f/zephyr).
 :::
 
-::shots zephyr-train-incoming zephyr-train-side zephyr-train-exploded | The Zephyr train, mint and black
-
-Two three-quarter views of the train on its track, then the exploded view that separates the chassis, the seats and the bodies. Renders.
+::shots zephyr-train-incoming zephyr-train-side zephyr-train-exploded | The Zephyr train, mint and black | Two three-quarter views of the train on its track, then the exploded view that separates the chassis, the seats and the bodies. Renders
 
 ## What it is
 

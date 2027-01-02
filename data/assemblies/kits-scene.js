@@ -8,7 +8,7 @@ import { V, rig } from './rig.js';
 import { drive, dressed } from './ride-scene.js';
 
 /** Le kit sans la passerelle du lift, vendue à part. Celle du frein reste : ses consoles et ses vis sont à z < -60. */
-const bare = (data) => ({ ...data, steps: data.steps.map((s) => ({ ...s, parts: s.parts.flatMap((l) => {
+export const bare = (data) => ({ ...data, steps: data.steps.map((s) => ({ ...s, parts: s.parts.flatMap((l) => {
   if (/^(catwalk|railing)-(low|straight|top|link)/.test(l.model)) return [];
   if (!s.parts.some((o) => /^catwalk-low/.test(o.model)) || !/^(catwalk-bracket|screw)/.test(l.model)) return [l];
   const kept = (l.instances || [l.at]).filter((a) => a[2] < -60);

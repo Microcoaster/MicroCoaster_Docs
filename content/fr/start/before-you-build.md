@@ -27,13 +27,16 @@ Dans la boîte :
 
 À avoir à portée de main :
 
-- un cutter, pour couper la spine et les rails, et un mètre ruban ;
-- un très petit tournevis plat, du type utilisé pour les lunettes, pour ouvrir les maillons ;
-- des brucelles (pince fine de modélisme) pour le train ;
-- de la colle cyanoacrylate (super glue) pour les garde-corps des [passerelles](/legacy/manual#11-installer-la-passerelle-de-freinage). Elle n'est pas dans la boîte ;
-- du papier de verre fin pour un joint trop serré ;
-- du ruban isolant pour un joint trop lâche ;
-- un sèche-cheveux, utilisé avec douceur, pour ramollir un rail qui résiste.
+::assembly tools-out | Les huit outils à sortir avant de commencer, dans l'ordre de la liste
+
+1. un cutter, pour couper la spine et les rails ;
+2. un mètre ruban, pour mesurer la spine et les rails ;
+3. un très petit tournevis plat, du type utilisé pour les lunettes, pour ouvrir les maillons ;
+4. des brucelles (pince fine de modélisme) pour le train ;
+5. de la colle cyanoacrylate (super glue) pour les garde-corps des [passerelles](/legacy/manual#11-installer-la-passerelle-de-freinage). Elle n'est pas dans la boîte ;
+6. du papier de verre fin pour un joint trop serré ;
+7. du ruban isolant pour un joint trop lâche ;
+8. un sèche-cheveux, utilisé avec douceur, pour ramollir un rail qui résiste.
 
 Un tournevis électrique de précision avec un jeu d'embouts facilite les longues séances de vissage. Il est facultatif.
 

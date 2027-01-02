@@ -5,16 +5,14 @@ description: La prochaine génération de MicroCoaster, en H0, construite en min
 forum: zephyr
 status: dev
 photo: cat:zephyr-train-profile
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 :::note En développement
 Le Zephyr n'est pas en vente. Ses caractéristiques peuvent changer avant la sortie. Suivez les annonces dans le [forum Zephyr](forum:f/zephyr).
 :::
 
-::shots zephyr-train-incoming zephyr-train-side zephyr-train-exploded | Le train Zephyr, menthe et noir
-
-Deux vues de trois quarts du train sur sa voie, puis la vue éclatée qui sépare le châssis, les sièges et les carrosseries. Images de synthèse.
+::shots zephyr-train-incoming zephyr-train-side zephyr-train-exploded | Le train Zephyr, menthe et noir | Deux vues de trois quarts du train sur sa voie, puis la vue éclatée qui sépare le châssis, les sièges et les carrosseries. Images de synthèse
 
 ## Ce que c'est
 

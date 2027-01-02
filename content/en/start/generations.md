@@ -3,7 +3,7 @@ title: Which generation do I have?
 nav: The three generations
 description: Founders Edition, Legacy Series and Zephyr do not share the same track. Find yours before you follow a guide or order a part.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 MicroCoaster coasters come in three generations. A guide written for one does not apply to the others, and each has its own track.
@@ -20,27 +20,23 @@ MicroCoaster coasters come in three generations. A guide written for one does no
 
 The first kits, sold to the first customers. The train was 3D printed. The parts carry their own names in the shop: Tube A to E, Platform-Extension A to D, Crosstie A, B and C, and lift segments prefixed with FE.
 
-Go to [Founders Edition](/founders/overview).
+::gallery founders-kit 8,7 | The Founders Edition train in its two colours, yellow and grey
 
-::gallery founders-kit 8,7
-
-The Founders Edition train in its two colours, yellow and grey.
-
-Page of the kit: [MicroCoaster Founders Edition](part:founders-kit).
+::go [The Founders Edition page](/founders/overview) | [Founders Edition kit sheet](part:founders-kit)
 
 ## Collectors Edition
 
 Not a generation, but a step between the first two: a black display train sold from November 2024. It stands on a shelf and does not run on a layout.
 
-::gallery collector-edition 1,2
+::gallery collector-edition 1,2 | The Collectors Edition train on its base
 
-Pages: [Collectors Edition](part:collector-edition) and [Collectors Edition with Steel-Wheels](part:collector-edition-steel-wheels).
+::go [Collectors Edition sheet](part:collector-edition) | [Collectors Edition with Steel-Wheels sheet](part:collector-edition-steel-wheels)
 
 ## Legacy Series
 
 The second generation, presented in March 2025. It uses the V-Track system at about 1:78, between H0 and S, with a track gauge of 18.42 mm. The train is injection moulded. If your manual says "V-Track-System ~1:78" on its contents page, you have a Legacy kit.
 
-Go to [Legacy Series kits](/legacy/kits), or straight to the manual of yours:
+Four kits, told apart by their lift and their brake:
 
 | What you have | Your kit | Its assembly |
 | --- | --- | --- |
@@ -49,19 +45,17 @@ Go to [Legacy Series kits](/legacy/kits), or straight to the manual of yours:
 | A motor lift and a brake run | Legacy Kit | [Legacy Kit manual](/legacy/manual) |
 | The same, with two expansions in the box | Legacy Plus Kit | [The Legacy Plus layout](/legacy/plus-layout) |
 
-::gallery kit-legacy-kit 5,3
+::gallery kit-legacy-kit 5,3 | The Legacy Kit, the third of the four kits of the series, between the Starter Kit and the Legacy Plus Kit
 
-The Legacy Kit, the third of the four kits of the series, between the Starter Kit and the Legacy Plus Kit.
+::go [The four Legacy Series kits](/legacy/kits) | [Manuals and guide](/start/manuals)
 
 ## Zephyr
 
 The next generation, in H0, designed around mini bricks with The Atom Brick. It is in development and is not on sale yet.
 
-Go to [Zephyr](/zephyr/overview).
+::shots zephyr-train-hero zephyr-train-front zephyr-train-top | The Zephyr train, mint and black, on its track | The Zephyr train, five mint and black coaches: on a mini brick layout, then from the front and from above. Renders: the train is still in development
 
-::shots zephyr-train-hero zephyr-train-front zephyr-train-top | The Zephyr train, mint and black, on its track
-
-The Zephyr train, five mint and black coaches: on a mini brick layout, then from the front and from above. Renders: the train is still in development.
+::go [The Zephyr page](/zephyr/overview)
 
 ## Can I mix generations?
 

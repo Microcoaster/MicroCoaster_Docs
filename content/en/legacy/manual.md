@@ -347,7 +347,7 @@ Three slots get no glue: the first one, at the bottom, of the foot section and o
 
 ::assembly walk-lift | The brackets, the five sections, their screws from below, then the links
 
-1. Screw each bracket to the side of the lift with two M2x5 screws.
+1. Screw each bracket to the side of the lift with two M2x5 screws. Do not overtighten them: driven too deep, they [block the chain](/help/troubleshooting#a-screw-driven-too-deep).
 2. Set the sections on the brackets, starting from the top. The post that sticks out of each one drops into the empty slot of the section above.
 3. Screw the sections from below, with two M2x5 screws for each bracket.
 4. Join neighbouring sections with a [link](part:legacy-catwalk-link) and two M2x4 screws. There are two kinds of link that look alike: one for the top, three for the rest of the catwalk.

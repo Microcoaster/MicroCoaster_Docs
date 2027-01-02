@@ -531,6 +531,14 @@ function directive(name, args, labels) {
     });
     return `<div class="kindex-box">${blocks.join('')}<div class="kindex-fam kindex-total"><span class="kindex-name">${esc(head[4])}</span><span class="kindex-sum"><b>${cat.kitTotal(kit)}</b> ${esc(labels.parts.index_pieces)}</span></div></div>`;
   }
+  // `::go [Libellé](/page) | [Libellé](part:id)` : où aller depuis une section. Une seule forme, qu'il y ait un lien ou trois.
+  if (name === 'go') {
+    const links = [...args.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)].map(([, text, to]) => {
+      const href = labels.prefix + (to.startsWith('part:') ? `/parts/${to.slice(5)}` : to);
+      return `<a class="pgo" href="${esc(href)}">${esc(typo(labels.lang, text))}${icon('arrow-right')}</a>`;
+    });
+    return links.length ? `<p class="pgo-line">${links.join('')}</p>` : '';
+  }
   if (name === 'sheet') return cat.byId.has(args.trim()) ? `<p class="pgo-line">${sheetLink(labels, args.trim())}</p>` : '';
   if (name === 'kits') return kitsTable(labels);
   if (name === 'timeline') return timeline(labels, args.trim());

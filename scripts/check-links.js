@@ -55,7 +55,9 @@ function checkSources() {
       const heading = line.match(/^(#{2,3}) /);
       if (heading) out.push(`titre de niveau ${heading[1].length}`);
       const directive = line.match(/^::([a-z]+)\b\s*([^|]*)/);
-      if (directive && !line.startsWith(':::')) out.push(`::${directive[1]} ${directive[2].trim()}`.trim());
+      // Les libellés d'un `::go` se traduisent, pas ses adresses.
+      if (directive && directive[1] === 'go') out.push(`::go ${[...line.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]).join(' ')}`);
+      else if (directive && !line.startsWith(':::')) out.push(`::${directive[1]} ${directive[2].trim()}`.trim());
       const callout = line.match(/^:::([a-z]+)/);
       if (callout) out.push(`encart ${callout[1]}`);
       for (const plate of line.matchAll(/\]\((manual:[^)\s]+)\)/g)) out.push(plate[1]);
