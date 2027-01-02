@@ -221,7 +221,7 @@ Elle finit dans la bague du bloc du lift : coupez-la à la longueur au cutter, u
 
 ### 5.1 Traverses du corkscrew
 
-Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'un après l'autre, en partant du haut du lift.
+Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'une après l'autre, en partant du haut du lift.
 
 ::kitstep starter 5 26
 

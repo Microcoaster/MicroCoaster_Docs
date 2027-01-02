@@ -69,7 +69,7 @@ Lay the spine on the heads in the order of the numbers, from support 1 to the li
 
 - **The cut.** Allow 2.55 m of spine and two rails of 2.95 m, margin included. That is about 85 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
 
-## Before you start
+## Before the first lap
 
 - **Base.** One large loop, and a short line inside it for the heart of the spiral, clipped on with a Platform-E and a Platform-D.
 - **Supports.** The track rests on 18 heads, against 10 in the Starter Kit. They are all built in step 3.

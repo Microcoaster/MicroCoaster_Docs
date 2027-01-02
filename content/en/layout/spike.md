@@ -5,7 +5,7 @@ forum: circuits
 updated: 2027-01-02
 ---
 
-A vertical dead-end track. The train backs into it, climbs until it stops, comes down and leaves forwards. A lift does not give it enough speed: it takes a launch, and a switch to send the train into the spike.
+A vertical dead-end track. The train backs into it, climbs until it stops, comes down and leaves forwards. A lift does not give it enough speed: it takes a launch, and a switch to send the train into the spike. Both are [modules to come](/drive/coming-soon).
 
 ::assembly fig-spike | The train backs into the spike, stops in mid-air and leaves
 

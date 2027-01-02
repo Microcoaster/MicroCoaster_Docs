@@ -15,7 +15,7 @@ The build of the [Starter Kit Lite](part:kit-starter-kit-lite) (reference 150325
 
 The [lift catwalk](/legacy/expansions#catwalk-for-the-lift-hill), along the climb, is an expansion sold separately.
 
-::assembly assemble-lite | The whole build, in the order of the manual: the base, the supports, the lift, the spine, the crossties, the rails, the chain, then the train
+::assembly assemble-lite | The whole build, in the order of the manual: the base, the lift, the supports, the spine, the crossties, the rails, the chain, then the train
 
 ::assembly on-ride-lite | One lap on board the Starter Kit Lite, tiny and very quick
 

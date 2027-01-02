@@ -53,7 +53,7 @@ The rails go all the way round, lift included. The spine stops at the lift: it i
 Track already cut for the layout of the manual is too short for these layouts, except for [Under the lift](/layout/under-lift). Two products bring more:
 
 - [Rails&Spine Replacement](part:legacy-rails-spine): two rails and one spine, without crossties;
-- [Track-Bundles](part:legacy-track-bundles): the rails, the spine and some Track-A. Those in the list of a layout are not sold on their own: they come with this set.
+- [Track-Bundles](part:legacy-track-bundles): the rails, the spine and some Track-A. Those in the list of a layout are not sold on their own: they come with this set. Before you order, compare their number with the one in the list.
 
 A set shorter than the cut given extends your track. The rails then meet on a [track bridge](/legacy/expansions#track-bridges), and the spine is [joined](/layout/joining#joining-two-lengths-of-spine).
 

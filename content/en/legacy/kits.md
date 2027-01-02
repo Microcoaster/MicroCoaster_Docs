@@ -1,7 +1,7 @@
 ---
 title: Legacy Series kits
 nav: Kits and contents
-description: What each Legacy Series kit contains, how much track you get, the scale, and what is still on sale today.
+description: What each Legacy Series kit contains, its dimensions, its train and the history of its price.
 forum: legacy
 photo: kit
 updated: 2027-01-02
@@ -33,7 +33,7 @@ Four kits were sold in the Legacy Series, from the smallest to the largest. Each
 
 ::assembly kits-scale | The four layouts at the same scale, each with its train
 
-Prices are in euros. The first price is the starting price, the last price is the last one shown for the kit.
+Prices are in euros. The first is the launch price, the second is the last one shown.
 
 ### Starter Kit Lite
 
@@ -79,7 +79,7 @@ The Legacy Kit with the Length Expansion and the Height Expansion in the box. It
 
 The Starter Kit, the Legacy Kit and the Legacy Plus Kit came with a three-coach train to assemble. A five-coach train and a pre-assembled train were paid options. The Starter Kit Lite was sold in one version only, with a three-coach train.
 
-::gallery kit-legacy-kit 13,14 | The options for train size and assembly
+::shots photo legacy-trains | The three-coach train in front, the five-coach train behind | In front, the three-coach train. Behind, the five-coach one
 
 ## Other layouts with your kit
 

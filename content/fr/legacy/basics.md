@@ -45,9 +45,9 @@ Il sert à mettre deux supports bout à bout. Le Legacy Kit enfonce un Joint-C a
 
 ::assembly head | Track-C : l'embase dans le bout d'un support, puis le clip de spine descendu dans son logement
 
-Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont deux embases rondes, les têtes de voie. Le Track-B est la plus basse, le Track-C la plus haute. Sur chacune, une pièce à deux bras descend dans le logement du sommet : c'est le [clip de spine](part:legacy-spine-clip). Il en faut un par embase.
+Le [Track-B](part:legacy-track-b) et le [Track-C](part:legacy-track-c) sont deux embases rondes, les têtes de voie. Le Track-B est le plus bas, le Track-C le plus haut. Sur chacune, une pièce à deux bras descend dans le logement du sommet : c'est le [clip de spine](part:legacy-spine-clip). Il en faut un par embase.
 
-C'est par ces embases que la voie repose sur la structure. Elles s'enfoncent dans le bout des supports. Les clips de spine se posent ensuite sur ces embases, avec la spine. La spine est la longue pièce qui passe au milieu de la voie. Elle est noire, et se vend avec les rails : [Rails&Spine Replacement](part:legacy-rails-spine).
+C'est par ces embases que la voie repose sur la structure. Le Track-C s'enfonce dans le bout d'un support. Le Track-B se pose sur un [Joint-A](part:legacy-joint-a). Les clips de spine se posent ensuite sur ces embases, avec la spine. La spine est la longue pièce qui passe au milieu de la voie. Elle est noire, et se vend avec les rails : [Rails&Spine Replacement](part:legacy-rails-spine).
 
 ### La voie
 

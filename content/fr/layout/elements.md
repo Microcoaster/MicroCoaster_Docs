@@ -8,7 +8,7 @@ updated: 2027-01-02
 
 Voici des figures à placer dans vos circuits. Chacune a sa page : le train qui la passe, ses pièces, la place de chaque support et son montage complet, de la première plateforme au passage du train.
 
-Toutes sont dessinées avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti. Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les pièces de la Legacy Series savent faire. Trois demandent plus qu'un lift de kit : le looping est trop haut pour les lifts des kits, la flèche et le top hat à 101 degrés ont besoin d'un launch. L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit, en plus petit. Les autres tracés sont des propositions, pas encore testées.
+Toutes sont dessinées avec la voie et le train de la Legacy Series. Le train roule à la vitesse que lui donne sa hauteur, au ralenti. Beaucoup de figures des grands parcs ne passent pas à cette échelle : trop hautes pour le lift, trop longues, ou trop de voie à l'envers sans support. Celles-ci restent dans ce que les pièces de la Legacy Series savent faire. Trois demandent plus qu'un lift de kit : le looping est trop haut pour les lifts des kits, la flèche et le top hat à 101 degrés ont besoin d'un launch, un [module à venir](/drive/coming-soon). L'Immelmann, le corkscrew et l'hélice roulent déjà dans un kit, en plus petit. Les autres tracés sont des propositions, pas encore testées.
 
 ## Bosses et descentes
 

@@ -14,7 +14,7 @@ The lift and drop of the [Legacy Plus](/legacy/plus-layout), then four moments u
 
 1. **The drop.** The one from the Legacy Plus, unchanged.
 2. **The loop.** 17 cm high. It starts a little after the drop, to leave room for a support between the two. It has the shape of [the one on the Looping page](/layout/looping), only smaller.
-3. **[The hill](/layout/elements#hills-and-drops).** 5 cm.
+3. **[The camelback](/layout/camelback).** A hill of 5 cm.
 4. **The wide banked turn.** An almost level half-turn that brings the train back towards the lift.
 5. **[The zero-g roll](/layout/zero-g-roll).** A 17 cm hill during which the train makes a full turn on itself.
 6. **The double [corkscrew](/layout/corkscrew).** Two 10 cm corkscrews in a row. They are tighter than the one in the [complete layout](/layout/classic), because the train has already lost speed.
@@ -73,7 +73,7 @@ Lay the spine on the heads in the order of the numbers, from support 1 to the li
 - **The cut.** Allow 5.30 m of spine and two rails of 5.85 m, margin included. That is about 85 cm more than the Legacy Plus layout: see [The track](/layout/circuits#the-track).
 - **The brake.** This layout has none. After the last element, no straight is long enough for the segment: see [The brake](/layout/circuits#the-brake).
 
-## Before you start
+## Before the first lap
 
 - **Base.** The platforms make a single loop, which starts from the lift line and comes back behind the lift unit.
 - **Supports.** The track rests on 27 heads, against 24 in the Legacy Plus: 24 in step 3, plus 2 on the crest trestle and 1 on support 4 of the Legacy Plus.

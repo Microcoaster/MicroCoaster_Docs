@@ -72,7 +72,7 @@ Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au blo
 - **La coupe.** Comptez 3,70 m de spine et deux rails de 4,15 m, marge comprise. C'est environ 40 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
 - **Le frein.** Ce tracé n'en a pas. Après la dernière figure, aucune ligne droite n'est assez longue pour le segment : voir [Le frein](/layout/circuits#le-frein).
 
-## Avant de vous lancer
+## Avant le premier tour
 
 - **La base.** Une seule boucle de plateformes, en L, qui part de la ligne du lift et revient derrière son bloc.
 - **Les supports.** La voie repose sur 27 têtes, contre 20 dans le Legacy Kit : 25 à l'étape 3, plus 2 sur le grand chevalet du lift.

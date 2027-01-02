@@ -108,7 +108,7 @@ Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au blo
 - **La spine.** Comptez 9 m, marge comprise. Elle s'arrête [à l'entrée du frein](/legacy/manual#9-ajuster-la-spine) et repart à sa sortie.
 - **Les rails.** Deux rails de 10,05 m, marge comprise. Ils traversent le frein sans être coupés. Le lot de 12 m de [Rails&Spine](part:legacy-rails-spine) évite les raccords : voir [La voie](/layout/circuits#la-voie).
 
-## Avant de vous lancer
+## Avant le premier tour
 
 - **La place.** Prévoyez une table de 2 m sur 1 m, avec un accès sur au moins deux côtés.
 - **La hauteur du lift.** Elle vient d'un calcul : le train garde de quoi finir le tour avec la même marge que sur le Legacy Plus. Un train qui frotte ou des rails mal alignés suffisent à la perdre. Voir [Réduire les frottements](/layout/physics#reduire-les-frottements).

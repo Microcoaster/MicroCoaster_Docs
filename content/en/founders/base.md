@@ -41,6 +41,8 @@ Platform-D and Platform-E attach a line to the side of another one. Their tab sl
 
 A [Crosstie-C](part:founders-crosstie-c) plugs straight into a tube, with no elbow: it suits the places where the tube lines up with the track.
 
+For a leaning support, put an elbow at the bottom too: two bolted Joint-A in the Fundament, then the tube, then the top elbow.
+
 ## Bracing a support
 
 ::assembly founders-brace | A foot, its Fundament and its Joint-A, the Joint-B on the tube, then the brace and its two bolts

@@ -23,7 +23,7 @@ The order never changes: the heads, the spine, the crossties, then the rails.
 
 ## The crossties
 
-Clip them on one by one, starting from the top of the lift. Keep the spacing even. Every Track-A must sit balanced, with its clips in line with the rails: the banking of the crossties makes the banking of the track.
+Clip them on one by one, starting from the top of the lift. Keep the spacing even: when the page of your layout gives a figure, follow it. Every Track-A must sit balanced, with its clips in line with the rails: the banking of the crossties makes the banking of the track.
 
 ## Banking a turn
 

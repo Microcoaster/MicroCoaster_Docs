@@ -1,7 +1,7 @@
 {
   "name": "Français",
   "site": {
-    "description": "Documentation officielle MicroCoaster, les montagnes russes miniatures en kit : manuels de montage, pièces et dépannage.",
+    "description": "Documentation MicroCoaster, les montagnes russes miniatures en kit : manuels de montage, pièces et dépannage.",
     "skip": "Aller au contenu",
     "theme": "Changer de thème",
     "language": "Langue",
@@ -216,7 +216,6 @@
     "h_source": "Source",
     "n_legacy": "Legacy Series",
     "n_founders": "Founders Edition",
-    "n_manual": "Autre nom",
     "fam_kits": "Kits et trains",
     "fam_exp": "Extensions et lots",
     "fam_structure": "Structure",

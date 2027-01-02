@@ -7,7 +7,7 @@ thumb: cat:kit-starter-kit-photo-1
 updated: 2027-01-02
 ---
 
-Les pièces portent ici leurs noms de la Legacy Series. Pour la Founders Edition, voir [Une pièce, trois noms](#une-piece-trois-noms).
+Les pièces portent ici leurs noms de la Legacy Series. Pour la Founders Edition, voir [Une pièce, deux noms](#une-piece-deux-noms).
 
 Les noms de pièces et de figures restent en anglais dans les deux langues. Pour les autres mots, le terme anglais des pages anglaises est donné entre parenthèses. Les manuels se lisent depuis [Les manuels et le guide](/start/manuals), et les sujets se retrouvent par ordre alphabétique dans l'[Index général](/start/index).
 
@@ -78,7 +78,7 @@ La voie se pose sur la structure dans cet ordre : la spine, les traverses, les r
 |---|---|---|
 | **Clip de spine** (spine clip) | La pièce qui tient la spine sur un Track-B ou un Track-C. | [Track-B et Track-C](/legacy/basics#track-b-et-track-c) |
 | **Console** (bracket) | La pièce qui porte une passerelle. Elle se visse avec des vis M2x5. | [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage) |
-| **Embase** (mount) | La pièce ronde enfoncée au sommet d'un support, qui reçoit un clip de spine. C'est un Track-B ou un Track-C. Les manuels disent aussi tête. | [Track-B et Track-C](/legacy/basics#track-b-et-track-c) |
+| **Embase** (mount) | La pièce ronde au sommet d'un support, qui reçoit un clip de spine. C'est un Track-B ou un Track-C. Les manuels disent aussi tête. | [Track-B et Track-C](/legacy/basics#track-b-et-track-c) |
 | **Garde-corps** (fence) | La rambarde d'une passerelle. Ses poteaux se collent. | [11. Installer la passerelle de freinage](/legacy/manual#11-installer-la-passerelle-de-freinage) |
 | **Jambe de force** (brace) | Un support en biais, d'un pied à un collier serré sur un poteau. Elle empêche le poteau de pencher. | [Les types de supports](/layout/elements#les-types-de-supports) |
 | **Lien de passerelle** (catwalk link) | La petite pièce qui réunit deux sections de la passerelle du lift, avec des vis M2x4. Il en existe deux sortes qui se ressemblent. | [14. Installer la passerelle du lift](/legacy/manual#14-installer-la-passerelle-du-lift) |
@@ -86,7 +86,7 @@ La voie se pose sur la structure dans cet ordre : la spine, les traverses, les r
 | **Rail** | La voie en a deux. Chaque rail se presse dans les extrémités des traverses, puis se coupe à la longueur. | [12. Installer les rails](/legacy/manual#12-installer-les-rails) |
 | **Segment de freinage** (brake-run segment) | Le frein à friction du kit : une barre réglable frotte sous le train et le ralentit. | [Zone de freinage](/drive/brake-run) |
 | **Spine** | La longue pièce qui passe au milieu de la voie. Les traverses se clipsent dessus. C'est un tube ABS noir, de 4 mm de diamètre extérieur. | [8. Raccorder la spine de la voie](/legacy/manual#8-raccorder-la-spine-de-la-voie) |
-| **Track-B et Track-C** (Track-B and Track-C) | Deux embases rondes, l'une plus haute que l'autre, enfoncées au sommet d'un support. C'est par elles que la voie repose sur la structure. | [Track-B et Track-C](/legacy/basics#track-b-et-track-c) |
+| **Track-B et Track-C** (Track-B and Track-C) | Deux embases rondes, l'une plus haute que l'autre, au sommet d'un support. C'est par elles que la voie repose sur la structure. | [Track-B et Track-C](/legacy/basics#track-b-et-track-c) |
 | **Track-Bridge** | Une pièce de voie posée sur la spine avant le bloc du lift. La pose des rails part d'elle et s'y termine. | [10. Monter la voie](/legacy/manual#10-monter-la-voie) |
 | **Traverse** (crosstie) | La pièce Track-A. Elle se clipse sur la spine, et les deux rails se pressent dans ses extrémités. | [La voie](/legacy/basics#la-voie) |
 | **V-Track** | Le nom du système de voie de la Legacy Series. | [Le système](/legacy/kits#le-systeme) |
@@ -136,7 +136,7 @@ Les noms de figures restent en anglais. Les manuels montent les figures, et la p
 
 ## Un même objet, plusieurs noms
 
-Votre manuel papier et la boutique n'emploient pas toujours le mot retenu sur ce site. Ce tableau fait la correspondance. La correspondance des noms de pièces entre la boutique Legacy et la Founders Edition est [plus bas](#une-piece-trois-noms).
+Votre manuel papier et la boutique n'emploient pas toujours le mot retenu sur ce site. Ce tableau fait la correspondance. La correspondance des noms de pièces entre la boutique Legacy et la Founders Edition est [plus bas](#une-piece-deux-noms).
 
 | Ce que vous lisez | Sur ce site | Où c'est expliqué |
 |---|---|---|
@@ -152,8 +152,8 @@ Votre manuel papier et la boutique n'emploient pas toujours le mot retenu sur ce
 | « Lite-Kit » et Legacy-Lite | Starter Kit Lite | [Starter Kit Lite](/legacy/kits#starter-kit-lite) |
 | « Fundamentals » | les bases, le chapitre 1 des manuels | [Les bases du système](/legacy/basics) |
 
-## Une pièce, trois noms
+## Une pièce, deux noms
 
-Certaines pièces portent un autre nom, ou une autre lettre, sur la Founders Edition et dans les fichiers du manuel du Legacy Kit. Ce tableau vous aide à les reconnaître.
+Certaines pièces portent un autre nom, ou une autre lettre, sur la Founders Edition. Ce tableau vous aide à les reconnaître.
 
 ::names

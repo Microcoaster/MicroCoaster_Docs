@@ -18,7 +18,7 @@ MicroCoaster coasters come in three generations. A guide written for one does no
 
 ## Founders Edition
 
-The first kits, sold to the first customers. The train was 3D printed. The parts carry their own names in the shop: Tube A to E, Platform-Extension A to D, Crosstie A, B and C, and lift segments prefixed with FE.
+The first kits, sold from June 2023. The train was 3D printed. The parts carry their own names in the shop: Tube A to E, Platform-Extension A to D, Crosstie A, B and C, and lift segments prefixed with FE.
 
 ::gallery founders-kit 8,7 | The Founders Edition train in its two colours, yellow and grey
 

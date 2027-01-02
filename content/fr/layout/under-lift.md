@@ -66,7 +66,7 @@ Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au blo
 - **La coupe.** Comptez 2,50 m de spine et deux rails de 3 m, marge comprise. Il reste environ 70 cm de voie. Une fois recoupés, les rails et la spine ne suffisent plus pour remonter le circuit du manuel : il vous faudra alors un lot [Rails&Spine Replacement](part:legacy-rails-spine).
 - **Le frein.** Ce tracé n'en a pas. Après la dernière figure, aucune ligne droite n'est assez longue pour le segment : voir [Le frein](/layout/circuits#le-frein).
 
-## Avant de vous lancer
+## Avant le premier tour
 
 - **La base.** Deux lignes de plateformes, accrochées face à face à celle du lift, là où la voie la traverse. Une Platform-D tient la première, une Platform-E la seconde.
 - **Les supports.** La voie repose sur 16 têtes, contre 20 dans le circuit du manuel : 14 à l'étape 3, plus 2 sur le grand chevalet du lift.

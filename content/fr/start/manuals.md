@@ -99,7 +99,7 @@ Le tableau dit ce qu'il faut avoir lu ou monté avant chaque sujet, et pourquoi.
 |---|---|---|
 | Les bases | Rien | C'est le chapitre 1 |
 | La structure : base, supports, lift | Les bases | Le montage part du bloc du lift : la première plateforme s'y accroche |
-| Track-B et Track-C au sommet des supports | Les supports | Ces pièces s'enfoncent dans le bout d'un support déjà posé |
+| Track-B et Track-C au sommet des supports | Les supports | Ces pièces se posent au sommet d'un support déjà en place |
 | La spine | La structure entière, avec ses Track-B et Track-C | Les clips de spine se posent sur les Track-B et les Track-C |
 | Les traverses | La spine | Les traverses se clipsent sur la spine |
 | Les rails | Les traverses et le Track-Bridge | Les rails se pressent dans les extrémités des traverses. Sur le Legacy Kit, la pose part du Track-Bridge |

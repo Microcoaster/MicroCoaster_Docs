@@ -7,7 +7,7 @@ thumb: cat:kit-starter-kit-photo-1
 updated: 2027-01-01
 ---
 
-Parts have their Legacy Series names here. For the Founders Edition, see [One part, three names](#one-part-three-names).
+Parts have their Legacy Series names here. For the Founders Edition, see [One part, two names](#one-part-two-names).
 
 Part and element names stay in English in both languages. For the other words, the French term of the French pages is given in brackets. The manuals are reached from [The manuals and the guide](/start/manuals), and the subjects are listed in alphabetical order in the [General index](/start/index).
 
@@ -84,12 +84,12 @@ The track goes onto the structure in this order: the spine, the crossties, the r
 | **Catwalk link** (lien de passerelle) | The small part that joins two sections of the lift catwalk, with M2x4 fasteners. There are two kinds that look alike. | [14. Lift hill catwalk installation](/legacy/manual#14-lift-hill-catwalk-installation) |
 | **Crosstie** (traverse) | The part Track-A. It clips onto the spine, and the two rails are pressed into its ends. | [The track](/legacy/basics#the-track) |
 | **Fence** (garde-corps) | The railing of a catwalk. Its posts are glued. | [11. Brake run catwalk installation](/legacy/manual#11-brake-run-catwalk-installation) |
-| **Mount** (embase) | The round part pushed into the top of a support, which takes a spine clip. It is a Track-B or a Track-C. The manuals also say head. | [Track-B and Track-C](/legacy/basics#track-b-and-track-c) |
+| **Mount** (embase) | The round part at the top of a support, which takes a spine clip. It is a Track-B or a Track-C. The manuals also say head. | [Track-B and Track-C](/legacy/basics#track-b-and-track-c) |
 | **Rail** | The track has two. Each rail is pressed into the ends of the crossties, then cut to length. | [12. Rail installation](/legacy/manual#12-rail-installation) |
 | **Spine** | The long part that runs through the middle of the track. The crossties clip onto it. It is a black ABS tube, 4 mm in outer diameter. | [8. Track spine connection](/legacy/manual#8-track-spine-connection) |
 | **Spine clip** (clip de spine) | The part that holds the spine on a Track-B or a Track-C. | [Track-B and Track-C](/legacy/basics#track-b-and-track-c) |
 | **Track** (voie) | The spine, the crossties and the two rails, set on the structure. | [The track](/legacy/basics#the-track) |
-| **Track-B and Track-C** (Track-B et Track-C) | Two round mounts, one taller than the other, pushed into the top of a support. The track rests on the structure through them. | [Track-B and Track-C](/legacy/basics#track-b-and-track-c) |
+| **Track-B and Track-C** (Track-B et Track-C) | Two round mounts, one taller than the other, at the top of a support. The track rests on the structure through them. | [Track-B and Track-C](/legacy/basics#track-b-and-track-c) |
 | **Track-Bridge** | A track part set on the spine before the lift unit. The rails start from it and end at it. | [10. Track assembly](/legacy/manual#10-track-assembly) |
 | **V-Track** | The name of the track system of the Legacy Series. | [The system](/legacy/kits#the-system) |
 
@@ -121,7 +121,7 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 | **Centripetal force** (force centripète) | The force that points to the centre of a curve and keeps the train on its path. | [Forces](/layout/physics#forces) |
 | **Corkscrew** | An inversion in which the track winds like a spring laid on its side. It is built in chapter 4 of the Legacy Kit manual and chapter 3 of the Starter Kit manual. | [Corkscrews](/layout/physics#corkscrews) |
 | **Element** (élément) | A named part of a layout, such as the Immelmann, the corkscrew, the flat helix or the looping. | [Elements](/layout/elements) |
-| **Flat helix** (hélice à plat) | A curve that keeps turning for a full circle, close to the table. It is built in chapter 5 of the Legacy Kit manual. | [Helixes](/layout/physics#helixes) |
+| **Flat helix** (hélice à plat) | A curve that keeps turning for a full circle, close to the table. It is built in chapter 5 of the Legacy Kit manual. | [Helices](/layout/physics#helices) |
 | **Friction** (frottement) | The force that opposes motion between two surfaces in contact. | [Friction](/layout/physics#friction) |
 | **G-forces** (forces g) | The forces the rider feels, counted in g. One g is the acceleration of gravity on Earth, about 9.8 m/s². | [G-forces](/layout/physics#g-forces) |
 | **Gravity** (gravité) | The force that pulls the train and its riders downward. | [Forces](/layout/physics#forces) |
@@ -136,14 +136,14 @@ Element names stay in English. The manuals build the elements, and the page [Coa
 
 ## One thing, several names
 
-Your paper manual and the shop do not always use the word kept on this site. This table matches them. The match of part names between the Legacy shop and the Founders Edition is [further down](#one-part-three-names).
+Your paper manual and the shop do not always use the word kept on this site. This table matches them. The match of part names between the Legacy shop and the Founders Edition is [further down](#one-part-two-names).
 
 | What you read | On this site | Where it is explained |
 |---|---|---|
 | "Required Components" | the parts to take | [Reading a manual page](/start/manuals#reading-a-manual-page) |
 | "potentiometer" | speed control, the "Speed-Controll" knob of the lift unit | [The speed control](/drive/lift-hill#the-speed-control) |
 | "engine" | the motor of the lift unit | [Fitting the chain](/legacy/chain#fitting-the-chain) |
-| "LiPo-18650" | 18650 cell | [The lift unit](/drive/lift-hill#the-cell) |
+| "LiPo-18650" | 18650 cell | [The lift's cell](/drive/lift-hill#the-cell) |
 | "Lift-Unit-2" | lift unit | [The lift unit](/drive/lift-hill#the-electric-version) |
 | T-B and T-C | Track-B and Track-C | [3. Corkscrew construction](/legacy/starter-manual#3-corkscrew-construction) |
 | "Chain-Link Flat" and "Chain-Link with Hook", on the shop | flat link and link with hook | [What the chain is made of](/legacy/chain#what-the-chain-is-made-of) |
@@ -152,8 +152,8 @@ Your paper manual and the shop do not always use the word kept on this site. Thi
 | "Lite-Kit" and Legacy-Lite | Starter Kit Lite | [Starter Kit Lite](/legacy/kits#starter-kit-lite) |
 | "Fundamentals" | the fundamentals, chapter 1 of the manuals | [System fundamentals](/legacy/basics) |
 
-## One part, three names
+## One part, two names
 
-Some parts carry another name, or another letter, on the Founders Edition and in the files of the Legacy Kit manual. This table helps you recognise them.
+Some parts carry another name, or another letter, on the Founders Edition. This table helps you recognise them.
 
 ::names

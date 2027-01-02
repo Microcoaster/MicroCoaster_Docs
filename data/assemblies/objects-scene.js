@@ -71,6 +71,22 @@ Object.assign(SCENES, founders(() => unit), {
   'fe-hex-m3': { view: [-0.35, 1, 0.75], white: true, make: () => [put(allen(2.5, 56, 22, 5), 0, 0, [Math.PI / 2, 0, -0.42])] },
   'fe-hex-m2': { view: [-0.35, 1, 0.75], white: true, fill: 0.85, make: () => [put(allen(1.5, 44, 16, 3.5), 0, 0, [Math.PI / 2, 0, -0.42])] },
 });
+// Le train Legacy à trois et à cinq wagons : les deux wagons en plus sont des wagons du milieu.
+const python = (await (await fetch('/scenes/legacy.json')).json()).train, pythonPieces = await trainPieces(python, THREE);
+function coaches(extra, z) {
+  const g = new THREE.Group(), X = python.vehicles, step = X[2] - X[1], ONE = new THREE.Vector3(1, 1, 1);
+  const line = [[0, X[0]], [1, X[1]], [2, X[2]], ...Array.from({ length: extra }, (_, i) => [2, X[2] + step * (i + 1)]), [3, X[3] + step * extra]];
+  for (const p of python.parts) {
+    const t = python.tones[p.tone], m = new THREE.MeshStandardMaterial({ color: t.color, roughness: t.metal ? 0.38 : t.roughness, metalness: t.metal ? 0.6 : 0 });
+    for (const [i, a] of p.instances.entries()) for (const [of, x] of line) if (of === p.of[i]) {
+      const o = new THREE.Mesh(pythonPieces(p.key), m); o.matrixAutoUpdate = false;
+      o.matrix.makeBasis(V(1, 0, 0), V(0, 0, -1), V(0, 1, 0)).setPosition(x, 0, z).multiply(new THREE.Matrix4().compose(V(a[0], a[1], a[2]), new THREE.Quaternion(a[3], a[4], a[5], a[6]), ONE)); g.add(o);
+    }
+  }
+  g.updateMatrixWorld(true); g.position.y = -new THREE.Box3().setFromObject(g).min.y; // les roues sur le sol
+  return g;
+}
+SCENES['legacy-trains'] = { view: [0.55, 0.5, 0.8], white: true, tint: ['#fbfcfd', '#a8afc2'], ratio: 1.5, fill: 1.08, make: () => [coaches(0, 30), coaches(2, -30)] };
 // Le contenu de la boîte Founders, à plat (image large).
 const cover = await new THREE.TextureLoader().loadAsync('/img/catalogue/founders-box-cover.webp').then((map) => { map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16; return { map, ratio: map.image.width / map.image.height }; });
 SCENES['founders-content'] = { view: [0, 1, 0.36], white: true, tint: ['#fbfcfd', '#a8afc2'], ratio: 1.5, fill: 1.24, make: () => contents({ scene: (id) => SCENES[id].make(), train: () => train(), key: (m) => SCENES[`fe-hex-m${m}`].make()[0], cover }) };

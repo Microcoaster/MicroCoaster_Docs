@@ -1,7 +1,7 @@
 {
   "name": "English",
   "site": {
-    "description": "Official documentation of MicroCoaster, the miniature roller coaster kits: assembly manuals, parts and troubleshooting.",
+    "description": "Documentation of MicroCoaster, the miniature roller coaster kits: assembly manuals, parts and troubleshooting.",
     "skip": "Skip to content",
     "theme": "Switch theme",
     "language": "Language",
@@ -216,7 +216,6 @@
     "h_source": "Source",
     "n_legacy": "Legacy Series",
     "n_founders": "Founders Edition",
-    "n_manual": "Other name",
     "fam_kits": "Kits and trains",
     "fam_exp": "Expansions and bundles",
     "fam_structure": "Structure",

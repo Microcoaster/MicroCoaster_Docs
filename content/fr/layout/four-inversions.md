@@ -14,7 +14,7 @@ Le lift et la descente du [Legacy Plus](/legacy/plus-layout), puis quatre passag
 
 1. **La descente.** C'est celle du Legacy Plus, sans changement.
 2. **Le looping.** 17 cm de haut. Il commence un peu après la descente, pour laisser passer un support entre les deux. Il a la forme de [celui de la page Looping](/layout/looping), en plus petit.
-3. **[La bosse](/layout/elements#bosses-et-descentes).** 5 cm.
+3. **[Le camelback](/layout/camelback).** Une bosse de 5 cm.
 4. **Le grand virage incliné.** Un demi-tour presque à plat, qui ramène le train vers le lift.
 5. **[Le zero-g roll](/layout/zero-g-roll).** Une bosse de 17 cm pendant laquelle le train fait un tour complet sur lui-même.
 6. **Le double [corkscrew](/layout/corkscrew).** Deux corkscrews de 10 cm à la suite. Ils sont plus serrés que celui du [circuit complet](/layout/classic), car le train a déjà perdu de la vitesse.
@@ -73,7 +73,7 @@ Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au blo
 - **La coupe.** Comptez 5,30 m de spine et deux rails de 5,85 m, marge comprise. C'est environ 85 cm de plus que le circuit Legacy Plus : voir [La voie](/layout/circuits#la-voie).
 - **Le frein.** Ce tracé n'en a pas. Après la dernière figure, aucune ligne droite n'est assez longue pour le segment : voir [Le frein](/layout/circuits#le-frein).
 
-## Avant de vous lancer
+## Avant le premier tour
 
 - **La base.** Les plateformes forment une seule boucle, qui part de la ligne du lift et revient derrière son bloc.
 - **Les supports.** La voie repose sur 27 têtes, contre 24 dans le Legacy Plus : 24 à l'étape 3, plus 2 sur le chevalet de la crête et 1 sur le support 4 du Legacy Plus.

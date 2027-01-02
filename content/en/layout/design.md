@@ -10,7 +10,7 @@ This page is written for the Legacy Series. Build the layout of the manual first
 
 ## How much track
 
-A Legacy Kit has 4000 mm of track, of which 500 mm go into the lift and 160 mm into the brake run. Without the lift, about 3500 mm are left to shape, brake run included.
+A Legacy Kit has 4 m of track, of which 50 cm go into the lift and 16 cm into the brake run. Without the lift, about 3.5 m are left to shape, brake run included.
 
 ## How much room
 
@@ -53,13 +53,7 @@ Nineteen shapes to try, from the camelback to the spike, are animated in [Elemen
 
 ## Speed
 
-**A loop takes too much speed.** Rework its shape: a teardrop, with a gradual entrance and exit. Adding a coach is not the answer. A full loop is detailed in [Looping](/layout/looping).
-
-**The train stops in a corkscrew.** Look for a badly clipped part that catches on the rail. The twist may also be too tight: redo it.
-
-**The train does not come back to the lift.** A banked turn placed before a stall can take too much speed. Correct the banking of the lower sections, or raise the hill before rather than the last helix. Loosen the brake so that the train just reaches the lift.
-
-**The layout was running and now it valleys.** The temperature of the room can be the cause, for example around 38 °C (100 °F). Reshape the track.
+Does the train lose too much speed, stop in an element or fail to come back to the lift? The causes and the fixes are in [The train does not finish the lap](/help/troubleshooting#the-train-does-not-finish-the-lap).
 
 ## Going further
 

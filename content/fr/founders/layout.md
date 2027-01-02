@@ -42,13 +42,13 @@ Ce circuit a été monté par l'équipe avec la Founders Edition. Le voici redes
 | Hauteur | 475 mm |
 | Voie après la crête du lift | 5,40 m |
 | Rayon le plus serré | 78 mm |
-| Inversions | Aucune |
+| Inversions | 0 |
 
 La longueur et la profondeur sont celles de la voie. Les pieds dépassent de quelques centimètres de chaque côté.
 
 ## Les pièces
 
-La boîte fournit toutes les plateformes, le lift, la zone de freinage et les Crossties. Ce dessin soutient la voie de près : il demande un peu plus de tubes et de joints que la boîte n'en contient.
+La boîte fournit toutes les plateformes, la zone de freinage et les Crossties. Ce dessin soutient la voie de près : il demande un peu plus de tubes et de joints que la boîte n'en contient.
 
 | Pièce | Dans la boîte | Dans ce circuit | À ajouter |
 |---|---|---|---|
@@ -77,6 +77,19 @@ Les gestes sont détaillés dans [La base et les supports](/founders/base), [Le 
 ### 1. Le lift
 
 Montez le lift sur sa ligne de plateformes, avec ses supports : voir [Le lift et la chaîne](/founders/lift). Il se tient seul, avant toute voie.
+
+Du bas vers le haut : le Lift-Unit-1, deux Lift-Segment-B, quatre Lift-Segment-C, un Lift-Segment-D et le Lift-Top. Quatre vis M2x4 tiennent chaque jonction entre deux segments.
+
+Ses quatre supports, en partant du bloc motorisé :
+
+| Support | Tube du haut, avec son Joint-E | Chaque jambe, de bas en haut | Tube entre les jambes | Pieds |
+|---|---|---|---|---|
+| 1, à 8 cm | Tube-A | Tube-C | Aucun | Platform-Extension-A |
+| 2, à 18 cm | Tube-B | Tube-E | Tube-C | Platform-Extension-B |
+| 3, à 32 cm | Tube-A | Tube-E, Tube-D, Tube-C | Tube-D | Platform-Extension-D |
+| 4, à 45 cm | Tube-B | Tube-E, Tube-E, Tube-D, Tube-A | Tube-D | Platform-Extension-D |
+
+La hauteur est celle du tube du haut. Un Joint-C réunit deux tubes d'une même jambe.
 
 ::scene founders-circuit 2 sans | Le lift Founders et ses supports, avant de commencer la base
 
@@ -112,7 +125,11 @@ Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au blo
 
 ::shots photo founders-real-top founders-real-helix | La voie terminée en haut du circuit, puis le virage du bas, encore avec sa spine seule | À gauche, la première descente terminée. À droite, le virage suivant attend ses Crossties
 
-## Avant de vous lancer
+### 7. La chaîne et le train
+
+Montez la chaîne et posez-la dans le lift : voir [La chaîne](/founders/lift#la-chaine). Posez ensuite [le train Maveriq](/founders/train) sur la voie.
+
+## Avant le premier tour
 
 - **Les essais.** Le train peut déjà rouler sur le haut du circuit pendant que le bas n'a encore que sa spine. Testez-le après chaque virage, avant de terminer le suivant.
 - **La vitesse.** Si le train ralentit trop avant le second tour de l'anneau, soutenez mieux la voie avant lui : voir [Soutenir la voie](/founders/track#soutenir-la-voie).

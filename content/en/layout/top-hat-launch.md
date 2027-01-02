@@ -5,7 +5,7 @@ forum: circuits
 updated: 2027-01-02
 ---
 
-The biggest launched top hats climb straight up, and their drop goes past vertical. A 51 m tower is 65 cm tall at the scale of the Legacy Series. A lift is no longer enough: it takes a launch.
+The biggest launched top hats climb straight up, and their drop goes past vertical. A 51 m tower is 65 cm tall at the scale of the Legacy Series. A lift is no longer enough: it takes a launch, a [module to come](/drive/coming-soon).
 
 ::assembly fig-top-hat-launch | A 90-degree climb, a 101-degree drop
 

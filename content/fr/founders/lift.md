@@ -36,6 +36,7 @@ Du bas vers le haut du lift :
 - **[Lift-Segment-B](part:founders-lift-segment-b)**, court, se courbe vers le haut. C'est le pied du lift.
 - **[Lift-Segment-C](part:founders-lift-segment-c)**, long et droit, fait la pente.
 - **[Lift-Segment-D](part:founders-lift-segment-d)** se courbe vers le bas. C'est le sommet.
+- **Lift-Top** termine le lift, au bout du dernier segment.
 
 ## Porter le lift
 
@@ -67,4 +68,4 @@ Un crochet revient tous les trois maillons. Le kit contient 80 maillons à croch
 
 La chaîne monte dans le canal du haut et redescend dans celui du bas. Ses crochets prennent le train par-dessous et le tirent jusqu'en haut.
 
-Réglé à plus de 80 degrés, le lift oblige à pousser le train à la main au sommet.
+Au-delà de 80 degrés, il faut pousser le train à la main au sommet.

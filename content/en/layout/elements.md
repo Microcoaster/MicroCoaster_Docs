@@ -8,7 +8,7 @@ updated: 2027-01-02
 
 Here are elements to place in your layouts. Each one has its page: the train running through it, its parts, the place of each support and the whole assembly, from the first platform to the first run.
 
-All of them are drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion. Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the Legacy Series parts can do. Three ask for more than a kit lift: the looping is too tall for the kit lifts, the spike and the 101-degree top hat need a launch. The Immelmann, the corkscrew and the helix already run in a kit, in a smaller size. The other shapes are proposals, not tested yet.
+All of them are drawn with the track and the train of the Legacy Series. The train runs at the speed its height gives it, in slow motion. Many elements of the big parks do not work at this scale: too tall for the lift, too long, or too much track upside down without a support. These stay within what the Legacy Series parts can do. Three ask for more than a kit lift: the looping is too tall for the kit lifts, the spike and the 101-degree top hat need a launch, a [module to come](/drive/coming-soon). The Immelmann, the corkscrew and the helix already run in a kit, in a smaller size. The other shapes are proposals, not tested yet.
 
 ## Hills and drops
 

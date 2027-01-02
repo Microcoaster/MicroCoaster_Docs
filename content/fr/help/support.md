@@ -77,7 +77,7 @@ Les deux pièces qui cassent le plus souvent, et comment les ménager : voir [Ce
 - [Pièces détachées Legacy Series](https://microcoaster.com/collections/legacy-series-shop)
 - [Pièces détachées Founders Edition](https://microcoaster.com/collections/founders-edition-parts-collection)
 
-Les boutiques de pièces détachées ne sont pas ouvertes en permanence, et certaines pièces sont parfois en rupture de stock. À quoi correspond chaque pièce : [pièces Legacy](/parts?edition=legacy&group=part), [pièces Founders](/founders/parts).
+Les boutiques de pièces détachées ne sont pas ouvertes en permanence. À quoi correspond chaque pièce : [pièces Legacy](/parts?edition=legacy&group=part), [pièces Founders](/founders/parts).
 
 ## Contact
 
@@ -98,6 +98,6 @@ Pour une pièce cassée, passez plutôt par [un ticket de support](#une-piece-es
 
 ## Livraison et retours
 
-MicroCoaster livre dans le monde entier, sauf dans les pays soumis à des restrictions d'expédition. La livraison est gratuite aux États-Unis et dans l'Union européenne. Ailleurs elle coûte plus cher, et des taxes d'importation locales de 40 à 150 EUR peuvent s'appliquer.
+MicroCoaster livre dans le monde entier, sauf dans les pays soumis à des restrictions d'expédition. La livraison est gratuite aux États-Unis et dans l'Union européenne. Ailleurs elle coûte plus cher, et des taxes d'importation locales de 40 à 150 € peuvent s'appliquer.
 
 Les détails sont dans la [politique de livraison](https://microcoaster.com/policies/shipping-policy). Les retours et remboursements suivent la [politique de remboursement](https://microcoaster.com/policies/refund-policy) : vous avez 14 jours après réception pour demander un retour. Ne renvoyez rien sans avoir d'abord demandé l'accord de l'équipe. Un retour qui n'a pas été demandé au préalable n'est pas accepté.

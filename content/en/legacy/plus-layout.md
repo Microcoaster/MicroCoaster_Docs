@@ -79,7 +79,7 @@ They stand on the added platforms. The way out and the way back cross above the 
 
 ## 5. The spine
 
-One continuous [spine](part:legacy-rails-spine) runs from the top of the lift to the brake segment. A second piece starts again at the exit of the segment and ends in the lift unit. The [Up-curved Track-Bridge](part:legacy-track-bridges) clips into the outbound dip, where the track climbs again.
+One continuous [spine](part:legacy-rails-spine) runs from the top of the lift to the brake segment. A second piece starts again at the exit of the segment and ends in the lift unit. If yours is too short, see [Joining two lengths of spine](/layout/joining#joining-two-lengths-of-spine). The [Up-curved Track-Bridge](part:legacy-track-bridges) clips into the outbound dip, where the track climbs again.
 
 ::kitstep legacy-plus 6
 

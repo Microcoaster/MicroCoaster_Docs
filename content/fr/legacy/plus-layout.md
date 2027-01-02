@@ -79,7 +79,7 @@ Ils se posent sur les plateformes ajoutées. L'aller et le retour se croisent au
 
 ## 5. La spine
 
-Une [spine](part:legacy-rails-spine) continue part du haut du lift et arrive au segment de freinage. Un second morceau repart de la sortie du segment et finit dans le bloc du lift. Le [Track-Bridge Up-curved](part:legacy-track-bridges) se clipse dans le creux de l'aller, là où la voie remonte.
+Une [spine](part:legacy-rails-spine) continue part du haut du lift et arrive au segment de freinage. Un second morceau repart de la sortie du segment et finit dans le bloc du lift. Si la vôtre est trop courte, voir [Raccorder deux longueurs de spine](/layout/joining#raccorder-deux-longueurs-de-spine). Le [Track-Bridge Up-curved](part:legacy-track-bridges) se clipse dans le creux de l'aller, là où la voie remonte.
 
 ::kitstep legacy-plus 6
 

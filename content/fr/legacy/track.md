@@ -23,7 +23,7 @@ L'ordre ne change jamais : les têtes, la spine, les traverses, puis les rails.
 
 ## Les traverses
 
-Clipsez-les une à une, en partant du haut du lift. Gardez un écart régulier. Chaque Track-A doit être posée bien équilibrée, les clips alignés avec les rails : l'inclinaison des traverses fait celle de la voie.
+Clipsez-les une à une, en partant du haut du lift. Gardez un écart régulier : quand la page de votre circuit en donne un, suivez-le. Chaque Track-A doit être posée bien équilibrée, les clips alignés avec les rails : l'inclinaison des traverses fait celle de la voie.
 
 ## Incliner un virage
 

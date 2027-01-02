@@ -265,7 +265,7 @@ Elle finit dans la bague du bloc du lift : coupez-la à la longueur au cutter, u
 
 ### 10.1 Traverses de l'Immelmann
 
-Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'un après l'autre, en partant du haut du lift. Il y en a environ 285 en tout.
+Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'une après l'autre, en partant du haut du lift. Il y en a environ 285 en tout.
 
 ::kitstep legacy 10 31
 

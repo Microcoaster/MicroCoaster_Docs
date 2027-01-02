@@ -5,7 +5,7 @@ forum: circuits
 updated: 2027-01-02
 ---
 
-Les plus grands top hats lancés montent à la verticale, et leur descente passe au-delà. Une tour de 51 m donne 65 cm à l'échelle de la Legacy Series. Un lift n'y suffit plus : il faut un launch.
+Les plus grands top hats lancés montent à la verticale, et leur descente passe au-delà. Une tour de 51 m donne 65 cm à l'échelle de la Legacy Series. Un lift n'y suffit plus : il faut un launch, un [module à venir](/drive/coming-soon).
 
 ::assembly fig-top-hat-launch | Une montée à 90 degrés, une descente à 101 degrés
 

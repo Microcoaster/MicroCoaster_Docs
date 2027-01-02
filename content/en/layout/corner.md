@@ -72,7 +72,7 @@ Lay the spine on the heads in the order of the numbers, from support 1 to the li
 - **The cut.** Allow 3.70 m of spine and two rails of 4.15 m, margin included. That is about 40 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
 - **The brake.** This layout has none. After the last element, no straight is long enough for the segment: see [The brake](/layout/circuits#the-brake).
 
-## Before you start
+## Before the first lap
 
 - **Base.** A single loop of platforms, shaped like an L, which starts from the lift line and comes back behind the lift unit.
 - **Supports.** The track rests on 27 heads, against 20 in the Legacy Kit: 25 in step 3, plus 2 on the tall trestle of the lift.

@@ -11,13 +11,13 @@ Cette page est écrite pour la Legacy Series. Pour une Founders Edition, voir [M
 
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
-| Cale sur le dernier élément | Élément trop haut, traverses mal équilibrées, mauvaises vis dans le lift | Vérifiez que le lift est vissé avec des M2x4 et non des M2x5. Équilibrez chaque traverse et vérifiez l'inclinaison. Refaites l'élément |
+| Cale sur la dernière figure | Figure trop haute, traverses mal équilibrées, mauvaises vis dans le lift | Vérifiez que le lift est vissé avec des M2x4 et non des M2x5. Équilibrez chaque traverse et vérifiez l'inclinaison. Refaites la figure |
 | Lent partout | Pliures dans les rails, clips mal alignés, voie qui fléchit | Réalignez les clips avec les rails, lissez les rails, ajoutez des supports et des renforts |
 | Ne passe pas un looping | La forme du looping fait perdre la vitesse | Reprenez sa forme : une goutte, avec [une entrée et une sortie progressives](/layout/physics#loopings). Ajouter un wagon n'aide pas |
 | S'arrête dans un corkscrew | Une pièce mal clipsée accroche le rail, ou la vrille est trop serrée | Poussez le train à la main pour trouver l'endroit. Reclipsez, régularisez les traverses, refaites la vrille |
-| Ne revient pas sur le lift | Vitesse perdue dans une section inclinée plus tôt dans le circuit | Corrigez l'inclinaison des sections basses, rehaussez la colline qui précède. Desserrez le frein |
+| Ne revient pas sur le lift | Vitesse perdue dans une section inclinée plus tôt dans le circuit | Corrigez l'inclinaison des sections basses, rehaussez la bosse qui précède plutôt que la dernière hélice. Desserrez le frein |
 | S'arrête dans la zone de freinage, avant le lift | Frein trop serré | Desserrez ses deux vis petit à petit : voir [Régler le frein](/drive/brake-run#utilisation) |
-| Roulait bien, reste maintenant coincé dans un creux | Changement de température dans la pièce | Remodelez la voie |
+| Roulait bien, reste maintenant coincé dans un creux | Changement de température dans la pièce, par exemple autour de 38 °C | Remodelez la voie |
 
 ### Une bosse trop haute
 
@@ -71,7 +71,7 @@ Les détails sont dans [Problèmes courants du Lift V1](/drive/lift-hill#problem
 
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
-| Un wagon pend, jeu à l'articulation | Résidu de plastique sur le crochet | Ouvrez et nettoyez le crochet. Si besoin, une toute petite goutte de colle cyanoacrylate (super glue), bien sèche avant d'atteler |
+| Un wagon pend, jeu à l'articulation | Résidu de plastique dans le clip de la rotule | Ouvrez la rotule et nettoyez le clip. Si besoin, une toute petite goutte de colle cyanoacrylate (super glue), bien sèche avant d'atteler |
 | La rotule est desserrée | Clip pas complètement fermé, ou pièce forcée au montage | Pincez un peu le connecteur de l'articulation |
 | Une pièce tombe pendant le montage | La pièce ne s'emboîte pas à fond | [Ouvrez un ticket](/help/support#une-piece-est-cassee) avant de couper ou de coller. Voir [Une pièce ne tient pas en place](/legacy/train#une-piece-ne-tient-pas-en-place) |
 | Clip supérieur coincé après un axe entré dans le mauvais sens | Erreur de montage | Faites levier avec un tournevis fin pour l'enlever |

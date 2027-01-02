@@ -108,10 +108,10 @@ Lay the spine on the heads in the order of the numbers, from support 1 to the li
 - **The spine.** Allow 9 m, margin included. It stops [at the entry of the brake](/legacy/manual#9-track-spine-adjustment) and starts again at its exit.
 - **The rails.** Two rails of 10.05 m, margin included. They go through the brake uncut. The 12 m pack of [Rails&Spine](part:legacy-rails-spine) avoids any join: see [The track](/layout/circuits#the-track).
 
-## Before you start
+## Before the first lap
 
 - **Space.** Plan for a table of 2 m by 1 m, with access from at least two sides.
-- **The height of the lift.** It comes from a calculation: the train has enough left to finish the lap, with the same margin as on the Legacy Plus. A train that rubs or badly aligned rails are enough to lose it. See [Minimizing friction](/layout/physics#minimizing-friction).
+- **The height of the lift.** It comes from a calculation: the train has enough left to finish the lap, with the same margin as on the Legacy Plus. A train that rubs or badly aligned rails are enough to lose it. See [Reducing friction](/layout/physics#reducing-friction).
 - **The motor.** The chain is much longer than that of a Legacy Plus. Try the lift alone, then with the train, before you build the rest.
 - **Supports.** The track rests on 55 heads. At the top of the first loop and of the dive loop, it stays free over 27 and 36 cm: check that it does not move when the train goes by, and add a support if needed.
 - **Testing.** Build and test one element at a time, in the order of the ride. If the train slows down too much in the last corkscrews, replace the second one with a straight.

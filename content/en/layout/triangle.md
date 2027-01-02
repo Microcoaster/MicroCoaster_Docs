@@ -69,7 +69,7 @@ Lay the spine on the heads in the order of the numbers, from support 1 to the li
 - **The cut.** Allow 1.40 m of spine and two rails of 1.75 m, margin included. That is about 45 cm more than the layout of the manual: see [The track](/layout/circuits#the-track).
 - **The rails.** This kit has no Track-Bridge. The rails start and finish [at the entry of the lift unit](/legacy/lite-manual#6-rail-installation).
 
-## Before you start
+## Before the first lap
 
 - **Base.** A single loop of platforms, in a triangle.
 - **Supports.** The track rests on 8 heads, against 7 in the Starter Kit Lite. They are all built in step 3.

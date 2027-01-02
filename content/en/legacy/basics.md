@@ -47,7 +47,7 @@ It joins two supports end to end. The Legacy Kit pushes a Joint-C into the top o
 
 The [Track-B](part:legacy-track-b) and the [Track-C](part:legacy-track-c) are two round mounts, the track heads. The Track-B is the lower one, the Track-C the taller one. On each, a part with two arms comes down into the recess on top: it is the [spine clip](part:legacy-spine-clip). Each mount takes one.
 
-The track rests on the structure through these mounts. They are pushed into the ends of the supports. The spine clips then go on these mounts, with the spine. The spine is the long part that runs through the middle of the track. It is black, and is sold with the rails: [Rails&Spine Replacement](part:legacy-rails-spine).
+The track rests on the structure through these mounts. The Track-C is pushed into the end of a support. The Track-B goes onto a [Joint-A](part:legacy-joint-a). The spine clips then go on these mounts, with the spine. The spine is the long part that runs through the middle of the track. It is black, and is sold with the rails: [Rails&Spine Replacement](part:legacy-rails-spine).
 
 ### The track
 

@@ -1,7 +1,7 @@
 ---
 title: Les kits Legacy Series
 nav: Kits et contenu
-description: Ce que contient chaque kit Legacy Series, la longueur de voie, l'échelle, et ce qui est encore en vente aujourd'hui.
+description: Ce que contient chaque kit Legacy Series, ses dimensions, son train et l'historique de son prix.
 forum: legacy
 photo: kit
 updated: 2027-01-02
@@ -33,7 +33,7 @@ Quatre kits ont été vendus dans la Legacy Series, du plus petit au plus grand.
 
 ::assembly kits-scale | Les quatre circuits à la même échelle, chacun avec son train
 
-Les prix sont en euros. Le premier prix est le prix de départ, le dernier prix est le dernier affiché pour le kit.
+Les prix sont en euros. Le premier est celui du lancement, le second est le dernier affiché.
 
 ### Starter Kit Lite
 
@@ -79,7 +79,7 @@ Le Legacy Kit avec la Length Expansion et la Height Expansion dans la boîte. Il
 
 Le Starter Kit, le Legacy Kit et le Legacy Plus Kit venaient avec un train de trois wagons à monter. Un train de cinq wagons et un train déjà monté étaient des options payantes. Le Starter Kit Lite était vendu en une seule version, avec un train de trois wagons.
 
-::gallery kit-legacy-kit 13,14 | Les options de taille du train et de montage
+::shots photo legacy-trains | Le train de trois wagons devant, celui de cinq wagons derrière | Devant, le train de trois wagons. Derrière, celui de cinq
 
 ## D'autres circuits avec votre kit
 

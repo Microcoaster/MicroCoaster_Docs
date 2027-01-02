@@ -35,7 +35,7 @@ The chain is built with two flat links for one link with a hook. See [The lift a
 
 ::box founders-kit lift,chain,catwalk
 
-The 18650 cell and its charger are not included.
+The 18650 cell is not supplied. It charges inside the lift, through the USB port: the charger to plug into it is not supplied either.
 
 ## The brake run and the train
 

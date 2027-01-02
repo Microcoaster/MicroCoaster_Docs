@@ -15,7 +15,7 @@ Le montage du [Starter Kit Lite](part:kit-starter-kit-lite) (référence 150325,
 
 La [passerelle du lift](/legacy/expansions#passerelle-du-lift), le long de la montée, est une extension vendue à part.
 
-::assembly assemble-lite | Tout le montage, dans l'ordre du manuel : la base, les supports, le lift, la spine, les traverses, les rails, la chaîne, puis le train
+::assembly assemble-lite | Tout le montage, dans l'ordre du manuel : la base, le lift, les supports, la spine, les traverses, les rails, la chaîne, puis le train
 
 ::assembly on-ride-lite | Un tour à bord du Starter Kit Lite, tout petit et très rapide
 
@@ -147,7 +147,7 @@ Tournez chaque tête dans l'axe de la spine, puis serrez les boulons. D'autres g
 
 ### 5.1 Les traverses
 
-Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'un après l'autre, en partant du haut du lift. Gardez un écart régulier, d'environ une largeur de traverse.
+Clipsez les [Track-A](part:legacy-track-a) sur la spine, l'une après l'autre, en partant du haut du lift. Gardez un écart régulier, d'environ une largeur de traverse.
 
 ::kitstep lite 5 18
 

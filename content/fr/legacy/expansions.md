@@ -1,7 +1,7 @@
 ---
 title: Les extensions Legacy Series
 nav: Extensions
-description: Les extensions Length, Height et Brake-Run, la passerelle du lift, les lots de voie et les track bridges, avec le contenu exact de chaque lot.
+description: Les extensions Length, Height et Brake-Run, la passerelle du lift, les lots de voie et les ponts de voie (Track-Bridge), avec le contenu exact de chaque lot.
 forum: legacy
 photo: liftwalk
 updated: 2027-01-02
@@ -66,7 +66,7 @@ En plus de l'extension, il faut cinq Platform-B, deux [Feet-A](part:legacy-feet-
 
 ## Passerelle du lift
 
-La passerelle du lift est une extension vendue à part. Elle n'est dans la boîte d'aucun kit, Legacy Kit compris. Les premières précommandes, au printemps 2025, pouvaient la prendre comme bonus gratuit, à choisir entre la passerelle, la Length Expansion et la Height Expansion. Elle se vend selon le nombre de segments de lift : un pour le Starter Kit, deux pour le Legacy Kit, trois pour le Legacy Plus Kit, quatre et cinq pour vos propres circuits, sous le nom Creator-Mode.
+La passerelle du lift est une extension vendue à part. Elle n'est dans la boîte d'aucun kit, Legacy Kit compris. Elle se vend selon le nombre de segments de lift : un pour le Starter Kit, deux pour le Legacy Kit, trois pour le Legacy Plus Kit, quatre et cinq pour vos propres circuits, sous le nom Creator-Mode.
 
 ::gallery legacy-lift-catwalk 7 | La passerelle au sommet du lift
 
@@ -80,7 +80,7 @@ Elle comprend une plateforme avec garde-corps pour le sommet, des marches pour l
 
 ## Les lots de voie
 
-Rails, spine et traverses Track-A pour allonger un circuit sans nouveaux supports.
+Rails, spine et traverses Track-A pour allonger un circuit. Les supports se commandent à part.
 
 ::gallery legacy-track-bundles 2 | Deux rails, la spine et ses traverses Track-A
 
@@ -90,7 +90,7 @@ Rails, spine et traverses Track-A pour allonger un circuit sans nouveaux support
 
 ## Les ponts de voie
 
-Un pont courbé vers le haut, un droit et un courbé vers le bas.
+Trois Track-Bridge : un pont courbé vers le haut, un droit et un courbé vers le bas.
 
 ::assembly bridge-three | Les trois ponts à leur place : dans un creux, sur une voie droite, sur une bosse
 

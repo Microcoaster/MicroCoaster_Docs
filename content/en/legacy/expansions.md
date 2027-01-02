@@ -66,7 +66,7 @@ On top of the expansion, you need five Platform-B, two [Feet-A](part:legacy-feet
 
 ## Catwalk for the lift hill
 
-The catwalk of the lift is an expansion sold separately. It is not in the box of any kit, the Legacy Kit included. The first pre-orders, in spring 2025, could take it as their free bonus, chosen among the catwalk, the Length Expansion and the Height Expansion. It is sold by number of lift segments: one for the Starter Kit, two for the Legacy Kit, three for the Legacy Plus Kit, four and five for layouts of your own, under the name Creator-Mode.
+The catwalk of the lift is an expansion sold separately. It is not in the box of any kit, the Legacy Kit included. It is sold by number of lift segments: one for the Starter Kit, two for the Legacy Kit, three for the Legacy Plus Kit, four and five for layouts of your own, under the name Creator-Mode.
 
 ::gallery legacy-lift-catwalk 7 | The catwalk at the top of the lift
 
@@ -80,7 +80,7 @@ It has a platform with fences for the top section, steps for the beginning of th
 
 ## Track bundles
 
-Rails, spine and Track-A crossties to lengthen a layout without new supports.
+Rails, spine and Track-A crossties to lengthen a layout. The supports are ordered separately.
 
 ::gallery legacy-track-bundles 2 | Two rails, the spine and its Track-A crossties
 

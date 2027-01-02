@@ -35,7 +35,7 @@ La chaîne se monte avec deux maillons plats pour un maillon à crochet. Voir [L
 
 ::box founders-kit lift,chain,catwalk
 
-L'accu 18650 et son chargeur ne sont pas fournis.
+L'accu 18650 n'est pas fourni. Il se recharge dans le lift, par le port USB : le chargeur à y brancher n'est pas fourni non plus.
 
 ## Le freinage et le train
 

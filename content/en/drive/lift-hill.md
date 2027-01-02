@@ -29,7 +29,7 @@ A chain runs in a groove above and below the lift segments. Some links carry a h
 
 | | |
 | --- | --- |
-| Track used by the lift | 500 mm, out of the 4000 mm of a Legacy Kit |
+| Track used by the lift | 50 cm, out of the 4 m of a Legacy Kit |
 | Chain | Hook links and flat links. No tensioner |
 | Screws of the lift segments | M2x4 |
 
@@ -133,7 +133,7 @@ If the screws are right, unhook the chain, take the lift apart and look for rema
 
 ### The chain does not grab the train
 
-1. Check [which way round the chain goes](/legacy/chain#which-way-round-the-chain-goes). The wrong way round, it never catches the train.
+1. Check [which way round the chain goes](/legacy/chain#which-way-round-the-chain-goes). The wrong way round, its hooks slip under the train.
 2. Check the chain dog under the train, and that no wheel has popped out.
 3. Squeeze the rail so that it sits fully on the lift. This fixes most cases.
 4. If one section of track is the cause, move it further back in the layout.

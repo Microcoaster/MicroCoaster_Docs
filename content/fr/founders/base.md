@@ -41,6 +41,8 @@ Platform-D et Platform-E servent à raccorder une ligne au flanc d'une autre. Le
 
 Une [Crosstie-C](part:founders-crosstie-c) se plante directement dans un tube, sans coude : elle convient là où le tube est dans l'axe de la voie.
 
+Pour un support penché, mettez aussi un coude en bas : deux Joint-A boulonnés dans le Fundament, puis le tube, puis le coude du haut.
+
 ## Étayer un support
 
 ::assembly founders-brace | Un pied, son Fundament et son Joint-A, le Joint-B sur le tube, puis la jambe de force et ses deux boulons

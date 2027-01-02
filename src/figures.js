@@ -161,7 +161,7 @@ function sheet(id, lang) {
 const GUIDE = {
   fr: {
     nth: (n) => (n === 1 ? '1er' : `${n}e`),
-    lane: { main: 'plateforme', ring: "plateforme de l'anneau", second: 'plateforme de la seconde ligne', bridge: 'plateforme du pont' },
+    lane: { main: 'plateforme #', ring: "plateforme # de l'anneau", second: 'plateforme # de la seconde ligne', bridge: 'plateforme # du pont' },
     hole: (n) => `${n === 1 ? '1er' : `${n}e`} trou`,
     left: 'à gauche', right: 'à droite', both: 'un de chaque côté',
     on: (foot, where, side) => `${foot ? `${foot}, ` : ''}${where}${side ? `, ${side}` : ''}`,
@@ -207,7 +207,7 @@ const GUIDE = {
   },
   en: {
     nth: (n) => ['', '1st', '2nd', '3rd'][n] || `${n}th`,
-    lane: { main: 'platform', ring: 'ring platform', second: 'second-line platform', bridge: 'bridge platform' },
+    lane: { main: 'platform #', ring: 'platform # of the ring', second: 'platform # of the second line', bridge: 'platform # of the bridge' },
     hole: (n) => `${['', '1st', '2nd', '3rd'][n]} hole`,
     left: 'on the left', right: 'on the right', both: 'one on each side',
     on: (foot, where, side) => `${foot ? `${foot}, ` : ''}${where}${side ? `, ${side}` : ''}`,
@@ -256,7 +256,7 @@ const GUIDE = {
 /** « plateforme 3, 1er trou » : où tombe une place [rang, trou, côté]. Seule la Platform-C a trois trous. */
 function spot(s, g, [rank, hole]) {
   let i = rank;
-  for (const [kind, types] of s.lines) { if (i < types.length) return `${g.lane[kind]} ${i + 1}${types[i] === 'c' ? `, ${g.hole(hole + 1)}` : ''}`; i -= types.length; }
+  for (const [kind, types] of s.lines) { if (i < types.length) return `${(g.lane[kind] || g.lane.main).replace('#', i + 1)}${types[i] === 'c' ? `, ${g.hole(hole + 1)}` : ''}`; i -= types.length; }
   throw new Error('place hors de la base');
 }
 const sideOf = (g, pair, side) => (pair ? g.both : side > 0 ? g.left : g.right);

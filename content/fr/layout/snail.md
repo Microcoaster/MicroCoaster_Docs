@@ -69,7 +69,7 @@ Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au blo
 
 - **La coupe.** Comptez 2,55 m de spine et deux rails de 2,95 m, marge comprise. C'est environ 85 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
 
-## Avant de vous lancer
+## Avant le premier tour
 
 - **La base.** Une grande boucle, et une petite ligne à l'intérieur pour le cœur de la spirale, accrochée par une Platform-E et une Platform-D.
 - **Les supports.** La voie repose sur 18 têtes, contre 10 dans le Starter Kit. Elles sont toutes montées à l'étape 3.

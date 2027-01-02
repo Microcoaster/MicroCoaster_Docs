@@ -13,8 +13,8 @@
  },
  "types": {
   "support": {
-   "en": "Support beams",
-   "fr": "Poutres de support"
+   "en": "Supports",
+   "fr": "Supports"
   },
   "joint": {
    "en": "Joints",
@@ -117,7 +117,7 @@
    "basis": "manual",
    "role": {
     "en": "Round tube that makes the legs and braces of the structure.",
-    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+    "fr": "Tube rond qui forme les poteaux et les jambes de force de la structure."
    },
    "place": {
     "en": "Between two joints. A joint goes into each end of the tube.",
@@ -170,7 +170,7 @@
    "basis": "manual",
    "role": {
     "en": "Round tube that makes the legs and braces of the structure.",
-    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+    "fr": "Tube rond qui forme les poteaux et les jambes de force de la structure."
    },
    "place": {
     "en": "Between two joints. A joint goes into each end of the tube.",
@@ -223,7 +223,7 @@
    "basis": "manual",
    "role": {
     "en": "Round tube that makes the legs and braces of the structure.",
-    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+    "fr": "Tube rond qui forme les poteaux et les jambes de force de la structure."
    },
    "place": {
     "en": "Between two joints. A joint goes into each end of the tube.",
@@ -276,7 +276,7 @@
    "basis": "manual",
    "role": {
     "en": "Round tube that makes the legs and braces of the structure.",
-    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+    "fr": "Tube rond qui forme les poteaux et les jambes de force de la structure."
    },
    "place": {
     "en": "Between two joints. A joint goes into each end of the tube.",
@@ -329,7 +329,7 @@
    "basis": "manual",
    "role": {
     "en": "Round tube that makes the legs and braces of the structure.",
-    "fr": "Tube rond qui forme les jambes et les contreventements de la structure."
+    "fr": "Tube rond qui forme les poteaux et les jambes de force de la structure."
    },
    "place": {
     "en": "Between two joints. A joint goes into each end of the tube.",
@@ -429,7 +429,7 @@
    "basis": "shape",
    "role": {
     "en": "Collar with an eye on its side. It gives a tube a point where a brace can be bolted.",
-    "fr": "Collier avec un œil sur le côté. Il donne à un tube un point où boulonner un contreventement."
+    "fr": "Collier avec un œil sur le côté. Il donne à un tube un point où boulonner une jambe de force."
    },
    "place": {
     "en": "Slid over a tube, then bolted to a Joint-A through the eye.",
@@ -1804,7 +1804,7 @@
    "basis": "manual",
    "role": {
     "en": "Round tube that makes the legs and braces of the structure, from the lift to the final curve.",
-    "fr": "Tube rond qui forme les jambes et les contreventements de la structure, du lift à la courbe finale."
+    "fr": "Tube rond qui forme les poteaux et les jambes de force de la structure, du lift à la courbe finale."
    },
    "place": {
     "en": "Between two joints. A joint goes into each end of the tube.",
@@ -1851,11 +1851,11 @@
    "basis": "shape",
    "role": {
     "en": "End piece of a support beam: a plug on one side, an eye for a bolt on the other. It is the most used joint in the Legacy Kit.",
-    "fr": "Embout de poutre de support : un tenon d'un côté, un œil pour un boulon de l'autre. C'est le joint le plus utilisé du Legacy Kit."
+    "fr": "Embout de support : un tenon d'un côté, un œil pour un boulon de l'autre. C'est le joint le plus utilisé du Legacy Kit."
    },
    "place": {
     "en": "Pushed into the end of a beam. The eye is bolted to the eye of another joint with an M3x10 bolt and nut.",
-    "fr": "Enfoncé dans l'extrémité d'une poutre. L'œil se boulonne à l'œil d'un autre joint avec un boulon M3x10 et son écrou."
+    "fr": "Enfoncé dans l'extrémité d'un support. L'œil se boulonne à l'œil d'un autre joint avec un boulon M3x10 et son écrou."
    },
    "alias": "Joint-A",
    "twin": "founders-joint-a"
@@ -1893,11 +1893,11 @@
    "basis": "shape",
    "role": {
     "en": "Collar with an eye on its side. It gives a beam a point where a brace can be bolted.",
-    "fr": "Collier avec un œil sur le côté. Il donne à une poutre un point où boulonner un contreventement."
+    "fr": "Collier avec un œil sur le côté. Il donne à un support un point où boulonner une jambe de force."
    },
    "place": {
     "en": "Slid over a beam, then bolted to a Joint-A through the eye.",
-    "fr": "Glissé sur une poutre, puis boulonné à un Joint-A par l'œil."
+    "fr": "Glissé sur un support, puis boulonné à un Joint-A par l'œil."
    },
    "alias": "Joint-B",
    "twin": "founders-joint-b"
@@ -1935,11 +1935,11 @@
    "basis": "shape",
    "role": {
     "en": "Coupler with a plug on each side and a flange in the middle. It joins two beams end to end to make a longer leg.",
-    "fr": "Raccord avec un tenon de chaque côté et une collerette au milieu. Il réunit deux poutres bout à bout pour faire une jambe plus longue."
+    "fr": "Raccord avec un tenon de chaque côté et une collerette au milieu. Il réunit deux supports bout à bout pour faire une jambe plus longue."
    },
    "place": {
     "en": "Between two beams, one plug in each tube.",
-    "fr": "Entre deux poutres, un tenon dans chaque tube."
+    "fr": "Entre deux supports, un tenon dans chaque tube."
    },
    "alias": "Joint-C",
    "twin": "founders-joint-c"
@@ -1981,7 +1981,7 @@
    },
    "place": {
     "en": "Slid over a short beam at the top of a trestle, the clip under the curved lift segment.",
-    "fr": "Glissé sur une poutre courte au sommet d'un chevalet, la pince sous le segment de lift courbe."
+    "fr": "Glissé sur un support court au sommet d'un chevalet, la pince sous le segment de lift courbe."
    },
    "notes": [
     {
@@ -2025,11 +2025,11 @@
    "basis": "shape",
    "role": {
     "en": "Collar with a plug sticking out sideways. It lets a beam branch off another beam.",
-    "fr": "Collier avec un tenon qui sort sur le côté. Il permet de faire partir une poutre d'une autre poutre."
+    "fr": "Collier avec un tenon qui sort sur le côté. Il permet de faire partir un support d'un autre support."
    },
    "place": {
     "en": "Slid over a beam; the side plug goes into the end of a second beam.",
-    "fr": "Glissé sur une poutre ; le tenon latéral entre dans l'extrémité d'une seconde poutre."
+    "fr": "Glissé sur un support ; le tenon latéral entre dans l'extrémité d'un second support."
    },
    "notes": [
     {
@@ -2950,7 +2950,7 @@
     "legacy-series-spare-parts"
    ],
    "shopText": {
-    "en": "Need fresh new rails and spine? \nThis item includes:\n2x Grey Rails\n1x Black Spine\nRails & Spine Replacement Swap out worn rails and spines with this essential upgrade component. Perfect for refreshing your coaster kit's structural integrity.\nWhether you're maintaining a Legacy setup or boosting performance on an existing track, this replacement keeps your ride smooth and reliable. Drop it in, tighten up, and get back to the fun—because the best coasters are the ones that keep running.",
+    "en": "Need fresh new rails and spine? \nThis item includes:\n2x Grey Rails\n1x Black Spine\nRails & Spine Replacement Swap out worn rails and spines with this essential upgrade component. Perfect for refreshing your coaster kit's structural integrity.\nWhether you're maintaining a Legacy setup or boosting performance on an existing track, this replacement keeps your ride smooth and reliable. Drop it in, tighten up, and get back to the fun, because the best coasters are the ones that keep running.",
     "fr": "Besoin de rails et d'une spine neufs ?\nContenu :\n2x rails gris\n1x spine noire\nRemplacez des rails et une spine usés pour redonner à votre circuit toute sa solidité.\nQue vous entreteniez un circuit Legacy ou que vous amélioriez une voie existante, le train roule à nouveau sans accroc. Posez-les, serrez, et c'est reparti."
    },
    "images": [
@@ -3070,7 +3070,7 @@
     "legacy-series-spare-parts"
    ],
    "shopText": {
-    "en": "Used to connect rails and spines between track extensions. If you cut the rails in half, gaps form between segments—these need to be filled with rigid connectors to ensure rail stability.\nIncludes:\n1x Up-Curved Bridge\n1x Straight-Bridge\n1x Down-Curved Bridge",
+    "en": "Used to connect rails and spines between track extensions. If you cut the rails in half, gaps form between segments: these need to be filled with rigid connectors to ensure rail stability.\nIncludes:\n1x Up-Curved Bridge\n1x Straight-Bridge\n1x Down-Curved Bridge",
     "fr": "Ils relient les rails et la spine entre deux tronçons de voie. Quand on coupe les rails, un vide se forme entre les tronçons : ces raccords rigides le comblent et tiennent les rails en place.\nContenu :\n1x raccord courbé vers le haut\n1x raccord droit\n1x raccord courbé vers le bas"
    },
    "images": [
@@ -3160,7 +3160,7 @@
     "legacy-series-spare-parts"
    ],
    "shopText": {
-    "en": "High-performance, precision-crafted train for your MicroCoaster\nThe Python Train is the heart of every MicroCoaster build — engineered for smooth rides, high realism, and uncompromising durability. Designed and manufactured with professional-grade components, it brings miniature roller coasters to life with unmatched detail and performance.\nKey Features\n24 Precision-Machined Stainless Steel Wheels\nEach train features 6 mirror polished wheels per car, delivering ultra-smooth rolling.\nCNC-machined for perfect alignment and maximum contact.\nFront chassis with dual ball bearings\nThe first car’s front axle includes 2 high-quality ball bearings, allowing it to pivot freely and absorb tight curves.\nEnables fluid, realistic movement even through rapid transitions.\nFunctional seat belt restraints\nEvery seat features miniature seat belt restraints that can be manually opened and closed.\nAdds a realistic, interactive detail — perfect for display or adding H0 figures.\nThree-Car configuration\nThe train consists of 3 interlinked cars for a balanced ride experience.\nEach car is connected with flexible yet secure joints, mimicking real coaster dynamics.\nLow center of gravity\nCarefully weighted and engineered for maximum stability at high speeds.\nPrevents derailments and enhances realism during launches, hills, and inversions.\nPOM (Polyoxymethylene) Injection-Molded wheel assemblies\nThe base of each car is molded from high-performance POM plastic.\nOffers excellent wear resistance and structural integrity, even after hundreds of cycles.\nMagnetic compatibility\nReady for future magnetic braking and launch features in upcoming expansion packs.\nMaintenance-Friendly design\nBuilt to be modular, so parts can be swapped or upgraded as MicroCoaster evolves.\nFriction-Optimized wheel geometry\nSlightly profiled wheels minimize rolling resistance while maintaining high grip on curves.\nHand-Assembled Option\nWe offer a hand-assembled and quality-checked for flawless operation.\nPrecision alignment ensures the train glides perfectly — right out of the box.",
+    "en": "High-performance, precision-crafted train for your MicroCoaster\nThe Python Train is the heart of every MicroCoaster build, engineered for smooth rides, high realism, and uncompromising durability. Designed and manufactured with professional-grade components, it brings miniature roller coasters to life with unmatched detail and performance.\nKey Features\n24 Precision-Machined Stainless Steel Wheels\nEach train features 6 mirror polished wheels per car, delivering ultra-smooth rolling.\nCNC-machined for perfect alignment and maximum contact.\nFront chassis with dual ball bearings\nThe first car’s front axle includes 2 high-quality ball bearings, allowing it to pivot freely and absorb tight curves.\nEnables fluid, realistic movement even through rapid transitions.\nFunctional seat belt restraints\nEvery seat features miniature seat belt restraints that can be manually opened and closed.\nAdds a realistic, interactive detail, perfect for display or adding H0 figures.\nThree-Car configuration\nThe train consists of 3 interlinked cars for a balanced ride experience.\nEach car is connected with flexible yet secure joints, mimicking real coaster dynamics.\nLow center of gravity\nCarefully weighted and engineered for maximum stability at high speeds.\nPrevents derailments and enhances realism during launches, hills, and inversions.\nPOM (Polyoxymethylene) Injection-Molded wheel assemblies\nThe base of each car is molded from high-performance POM plastic.\nOffers excellent wear resistance and structural integrity, even after hundreds of cycles.\nMagnetic compatibility\nReady for future magnetic braking and launch features in upcoming expansion packs.\nMaintenance-Friendly design\nBuilt to be modular, so parts can be swapped or upgraded as MicroCoaster evolves.\nFriction-Optimized wheel geometry\nSlightly profiled wheels minimize rolling resistance while maintaining high grip on curves.\nHand-Assembled Option\nWe offer a hand-assembled and quality-checked for flawless operation.\nPrecision alignment ensures the train glides perfectly, right out of the box.",
     "fr": "Un train de précision pour votre MicroCoaster\nLe train Python est le cœur de chaque montage MicroCoaster. Il est conçu pour rouler en douceur, avec beaucoup de réalisme et une grande solidité.\nPoints forts\n24 roues en acier inoxydable usinées avec précision\nChaque wagon a 6 roues polies miroir, qui roulent sans accroc.\nElles sont usinées sur machine CNC, pour un alignement parfait et un contact maximal.\nChâssis avant à deux roulements à billes\nL'essieu avant du premier wagon a 2 roulements à billes de qualité. Il pivote librement et absorbe les virages serrés.\nLe mouvement reste fluide et réaliste, même dans les transitions rapides.\nHarnais qui s'ouvrent\nChaque siège a un harnais miniature, qui s'ouvre et se ferme à la main.\nUn détail réaliste, parfait pour l'exposition ou pour asseoir des figurines H0.\nTrois wagons\nLe train se compose de 3 wagons reliés entre eux, pour un roulement équilibré.\nLes liaisons sont souples et sûres, comme sur de vraies montagnes russes.\nCentre de gravité bas\nLe poids est réparti pour une stabilité maximale à grande vitesse.\nCela évite les déraillements et rend les descentes et les inversions plus réalistes.\nSupports de roues en POM moulé par injection\nLa base de chaque wagon est moulée en POM (polyoxyméthylène), un plastique à hautes performances.\nIl résiste très bien à l'usure et garde sa solidité après des centaines de tours.\nCompatibilité magnétique\nLe train est prêt pour le freinage et le lancement magnétiques des futures extensions.\nEntretien facile\nLe train est modulaire : ses pièces se remplacent ou s'améliorent au fil des évolutions de MicroCoaster.\nRoues au profil optimisé\nLeur léger profil réduit la résistance au roulement et garde une bonne adhérence dans les courbes.\nOption assemblée à la main\nLe train peut être livré assemblé à la main et contrôlé.\nL'alignement est précis : il roule parfaitement dès la sortie de la boîte."
    },
    "images": [
@@ -4247,8 +4247,8 @@
      "fr": "Chaque pièce du montage, avec sa quantité, est dans l'index des pièces du manuel du Starter Kit."
     },
     {
-     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged separately, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
-     "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift est prévue pour le moteur seulement : elle ne charge pas l'accu et, en pratique, elle ne fonctionne pas vraiment."
+     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged separately, in a charger. The USB-C socket of the lift unit does not charge the cell. Do not rely on it to run the lift.",
+     "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift ne charge pas l'accu. Ne comptez pas dessus pour faire tourner le lift."
     }
    ],
    "specs": [
@@ -4598,8 +4598,8 @@
      "fr": "La passerelle du lift n'est pas dans la boîte. C'est une extension vendue à part, la Catwalk for Lift-Hill."
     },
     {
-     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged separately, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
-     "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift est prévue pour le moteur seulement : elle ne charge pas l'accu et, en pratique, elle ne fonctionne pas vraiment."
+     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged separately, in a charger. The USB-C socket of the lift unit does not charge the cell. Do not rely on it to run the lift.",
+     "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift ne charge pas l'accu. Ne comptez pas dessus pour faire tourner le lift."
     }
    ],
    "specs": [
@@ -5330,8 +5330,8 @@
      "fr": "La passerelle du lift n'est pas dans la boîte. Celle qui va avec ce kit est la version à trois segments : les deux segments droits du Legacy Kit et celui de la Height Expansion."
     },
     {
-     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged separately, in a charger. The USB-C socket of the lift unit is meant for the motor only: it does not charge the cell, and in practice it does not really work.",
-     "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift est prévue pour le moteur seulement : elle ne charge pas l'accu et, en pratique, elle ne fonctionne pas vraiment."
+     "en": "The lift unit runs on one 18650 cell, which is not in the box and is charged separately, in a charger. The USB-C socket of the lift unit does not charge the cell. Do not rely on it to run the lift.",
+     "fr": "Le bloc du lift fonctionne avec un accu 18650, qui n'est pas dans la boîte et se charge à part, dans un chargeur. La prise USB-C du bloc du lift ne charge pas l'accu. Ne comptez pas dessus pour faire tourner le lift."
     }
    ],
    "shopText": ""
@@ -5483,7 +5483,7 @@
     }
    ],
    "shopText": {
-    "en": "Laser Sintered Details\nSolid Nylon Material\nDimensions: 154x60x60mm\nStep into the future of model engineering with the Collectors-Edition, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 980 numbered units, this Collectors-Edition is your chance to join a select group of enthusiasts who help turn dreams into reality.",
+    "en": "Laser Sintered Details\nSolid Nylon Material\nDimensions: 154x60x60mm\nStep into the future of model engineering with the Collectors-Edition, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament: it's a statement.\nLimited to only 980 numbered units, this Collectors-Edition is your chance to join a select group of enthusiasts who help turn dreams into reality.",
     "fr": "Détails frittés au laser\nNylon massif\nDimensions : 154 x 60 x 60 mm\nLa Collectors Edition est une pièce exclusive, en série limitée. Fabriquée avec précision par impression 3D SLS, elle est plus qu'un objet de décoration.\nLimitée à 980 exemplaires numérotés, elle vous fait entrer dans un petit cercle de passionnés qui aident à transformer des rêves en réalité."
    }
   },
@@ -5591,7 +5591,7 @@
     }
    ],
    "shopText": {
-    "en": "Step into the future of model engineering with the Collectors-Edition with Steel-Wheels, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament—it's a statement.\nLimited to only 20 numbered units.",
+    "en": "Step into the future of model engineering with the Collectors-Edition with Steel-Wheels, an exclusive, limited-run piece that sets the benchmark for innovative design. Crafted with precision using advanced SLS 3D printing, this model is more than just an ornament: it's a statement.\nLimited to only 20 numbered units.",
     "fr": "La Collectors Edition with Steel-Wheels est une pièce exclusive, en série limitée. Fabriquée avec précision par impression 3D SLS, elle est plus qu'un objet de décoration.\nLimitée à 20 exemplaires numérotés."
    },
    "alias": "Collectors-Edition with Steel-Wheels"

@@ -8,7 +8,7 @@ photo: cat:founders-kit-photo-1
 updated: 2027-01-02
 ---
 
-La Founders Edition est le premier MicroCoaster, vendu aux premiers acheteurs. Elle n'est plus produite. Ses propriétaires peuvent toujours [commander des pièces détachées](/founders/parts).
+La Founders Edition est le premier MicroCoaster. Elle n'est plus produite. Ses propriétaires peuvent toujours [commander des pièces détachées](/founders/parts).
 
 ::shots founders-box-cover | La boîte de la Founders Edition, avec son train jaune | La boîte de la Founders Edition
 
@@ -18,7 +18,7 @@ Les précommandes ont ouvert le 1er juin 2023. Le kit était affiché à 690 €
 
 ## Monter la Founders Edition
 
-Montez la base et les supports d'abord, puis le lift, puis la voie. La chaîne et le train viennent à la fin.
+Montez d'abord le lift, avec ses supports. Viennent ensuite la base et les supports du circuit, puis la voie. La chaîne et le train viennent à la fin.
 
 ::circuit founders-content | founders/box | Que contient la boîte | Toutes les pièces en images | Chaque pièce avec son nom et sa quantité.
 ::circuit img-founders-brace | founders/base | La base et les supports | Plateformes, tubes et joints | Accrocher les plateformes, monter un support, l'étayer et le rallonger.

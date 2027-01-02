@@ -46,7 +46,7 @@ The chain has a direction, the same on every kit. Once fitted, on top of the lif
 
 The order of the steps follows from the way the chain travels. It is pushed by hand only as far as the gear. Once it is engaged there, the motor pulls the rest and brings it back towards the top. The motor stops before the entrance at the top because both ends must stay within reach to be connected.
 
-This step is [chapter 13 of the Legacy Kit manual](/legacy/manual#13-chain-assembly-installation) and [chapter 7 of the Starter Kit manual](/legacy/starter-manual#7-chain-assembly-installation).
+Fitting the chain is [chapter 13 of the Legacy Kit manual](/legacy/manual#13-chain-assembly-installation) and [chapter 7 of the Starter Kit manual](/legacy/starter-manual#7-chain-assembly-installation).
 
 :::note The knob changes little
 The chain moves at almost the same pace whatever the setting: see [The speed control](/drive/lift-hill#the-speed-control).

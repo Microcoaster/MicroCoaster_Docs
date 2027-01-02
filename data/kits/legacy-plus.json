@@ -244,7 +244,8 @@
    "parts": [
     {
      "qty": 1,
-     "part": "legacy-track-bridges"
+     "part": "legacy-track-bridges",
+     "label": "Track-Bridge Up-curved"
     },
     {
      "qty": 1,

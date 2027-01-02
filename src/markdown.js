@@ -420,18 +420,18 @@ function directive(name, args, labels) {
     const cards = SOON.map((m) => { const title = esc(pair(labels, m.name)); return `<li id="${m.id}"><b>${m.page ? `<a href="${labels.prefix}/${m.page}">${title}</a>` : title}</b><p>${esc(pair(labels, m.text))}</p><span class="soon-lock" title="${shut}">${icon('lock')}<span class="sr-only">${shut}</span></span></li>`; });
     return `<ul class="soon">${cards.join('')}</ul>`;
   }
-  // `::names` : la même pièce sous ses trois noms (boutique Legacy, Founders, sources du manuel).
+  // `::names` : la même pièce sous ses deux noms (boutique Legacy, Founders).
   if (name === 'names') {
     const link = (i, text) => `<a class="partlink" href="${labels.prefix}/parts/${i.id}">${thumb(i, 22)}${esc(text || catalogue.title(i, labels.lang))}</a>`;
     const rows = cat.items
-      .filter((i) => i.edition === 'legacy' && i.kind === 'part' && (i.twin || i.alias))
+      .filter((i) => i.edition === 'legacy' && i.kind === 'part' && (i.twin || ['legacy-support-beams', 'legacy-track-a'].includes(i.id)))
       .map((i) => {
-        const twin = i.twin ? cat.byId.get(i.twin) : null;
+        const twin = cat.byId.get(i.twin || (i.id === 'legacy-track-a' ? 'founders-crosstie-a-pack' : ''));
         const fe = i.id === 'legacy-support-beams' ? `<a href="${labels.prefix}/parts?edition=founders&amp;type=support">Tube-A … Tube-E</a>` : twin ? link(twin) : '';
-        return `<tr><td>${link(i)}</td><td data-label="${esc(labels.parts.n_founders)}">${fe}</td><td data-label="${esc(labels.parts.n_manual)}">${i.alias ? `<code>${esc(i.alias)}</code>` : ''}</td></tr>`;
+        return `<tr><td>${link(i)}</td><td data-label="${esc(labels.parts.n_founders)}">${fe}</td></tr>`;
       });
     const h = labels.parts;
-    return `<div class="table-wrap"><table class="${stackClass([h.n_legacy, h.n_founders, h.n_manual])}"><thead><tr><th scope="col">${esc(h.n_legacy)}</th><th scope="col">${esc(h.n_founders)}</th><th scope="col">${esc(h.n_manual)}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+    return `<div class="table-wrap"><table class="${stackClass([h.n_legacy, h.n_founders])}"><thead><tr><th scope="col">${esc(h.n_legacy)}</th><th scope="col">${esc(h.n_founders)}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   }
   // `::includes id` : le contenu d'un lot ou d'une extension, pièce par pièce.
   if (name === 'includes') {
@@ -484,7 +484,7 @@ function directive(name, args, labels) {
     // Une image seule marquée `whole` se montre entière et plus petite, au lieu d'être recadrée en largeur.
     const whole = images.length === 1 && images[0].whole;
     return `<div class="pgallery pgallery-${Math.min(images.length, 3)}${wide ? ' pgallery-wide' : ''}${whole ? ' pgallery-whole' : ''}">${images
-      .map((im) => `<a href="${catalogue.src(im)}" data-zoom aria-label="${zoomLabel(labels, alt(im))}"><img ${sharp(im, images.length === 1 ? '(max-width: 900px) 100vw, 900px' : '(max-width: 700px) 50vw, 450px')} alt="${alt(im)}" width="480" height="480" loading="lazy" decoding="async"></a>`)
+      .map((im, n) => `<a href="${catalogue.src(im)}" data-zoom aria-label="${zoomLabel(labels, alt(im))}"><img ${sharp(im, images.length === 1 ? '(max-width: 900px) 100vw, 900px' : `(max-width: 700px) ${images.length % 2 && n === images.length - 1 ? 100 : 50}vw, 450px`)} alt="${alt(im)}" width="480" height="480" loading="lazy" decoding="async"></a>`)
       .join('')}</div>${credit(labels, caption)}`;
   }
   if (name === 'kitstep') {
@@ -566,7 +566,7 @@ function directive(name, args, labels) {
     const photo = /^photo\s/.test(files);
     const sources = (f, n) => {
       const [small, full] = [`${f}-480.webp`, `${f}.webp`];
-      const sizes = n === 0 && names.length % 2 ? '(max-width: 900px) 100vw, 736px' : '(max-width: 900px) 50vw, 362px';
+      const sizes = n === 0 && names.length % 2 ? '(max-width: 900px) 100vw, 736px' : '(max-width: 900px) 60vw, 362px';
       return `src="/img/catalogue/${small}" srcset="/img/catalogue/${small} ${webpWidth(path.join(dir, small))}w, /img/catalogue/${full} ${webpWidth(path.join(dir, full))}w" sizes="${sizes}"`;
     };
     return `<div class="pgallery pshots${photo ? ' pshots-photo' : ''}">${names
@@ -638,7 +638,7 @@ function directive(name, args, labels) {
     const say = (x) => esc(typo(labels.lang, x));
     const shot = file.replace(/^img-/, '');
     const fig = /^(fig|img)-[a-z-]+$/.test(file) && fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'assembly', `${shot}-840.webp`));
-    const pic = fig ? `<img src="/img/assembly/${shot}-840.webp" sizes="(max-width: 640px) 100vw, 362px" alt="" width="840" height="525" loading="lazy" decoding="async">` : `<img src="/img/circuits/${file}-480.webp" srcset="/img/circuits/${file}-480.webp 480w, /img/circuits/${file}-960.webp 960w" sizes="(max-width: 640px) 100vw, 362px" alt="" width="960" height="600" loading="lazy" decoding="async">`;
+    const pic = fig ? `<img src="/img/assembly/${shot}-840.webp" sizes="(max-width: 640px) 100vw, 424px" alt="" width="840" height="525" loading="lazy" decoding="async">` : `<img src="/img/circuits/${file}-480.webp" srcset="/img/circuits/${file}-480.webp 480w, /img/circuits/${file}-960.webp 960w" sizes="(max-width: 640px) 100vw, 424px" alt="" width="960" height="600" loading="lazy" decoding="async">`;
     if (!fig && (!/^[a-z-]+$/.test(file) || !fs.existsSync(path.join(__dirname, '..', 'assets', 'img', 'circuits', `${file}-960.webp`)))) return '';
     return (
       `<div class="ccard"><a href="${labels.prefix}/${slug}">${pic}` +

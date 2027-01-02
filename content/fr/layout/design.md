@@ -10,7 +10,7 @@ Cette page est écrite pour la Legacy Series. Montez d'abord le circuit du manue
 
 ## Combien de voie
 
-Un Legacy Kit compte 4000 mm de voie, dont 500 mm vont dans le lift et 160 mm dans la zone de freinage. Hors lift, il reste environ 3500 mm à mettre en forme, zone de freinage comprise.
+Un Legacy Kit compte 4 m de voie, dont 50 cm vont dans le lift et 16 cm dans la zone de freinage. Hors lift, il reste environ 3,5 m à mettre en forme, zone de freinage comprise.
 
 ## Quelle place
 
@@ -53,13 +53,7 @@ Dix-neuf formes à essayer, du camelback à la flèche, sont animées dans [Les 
 
 ## La vitesse
 
-**Un looping prend trop de vitesse.** Reprenez sa forme : une goutte, avec une entrée et une sortie progressives. Ajouter un wagon n'est pas la solution. Un looping complet est détaillé dans [Looping](/layout/looping).
-
-**Le train s'arrête dans un corkscrew.** Cherchez une pièce mal clipsée qui accroche le rail. La vrille est peut-être aussi trop serrée : refaites-la.
-
-**Le train ne revient pas au lift.** Un virage incliné placé avant un stall peut prendre trop de vitesse. Corrigez l'inclinaison des sections basses, ou rehaussez la colline qui précède plutôt que la dernière hélice. Desserrez le frein pour que le train atteigne tout juste le lift.
-
-**Le circuit roulait et maintenant le train reste coincé dans un creux.** La température de la pièce peut en être la cause, par exemple autour de 38 °C (100 °F). Reprenez alors la forme de la voie.
+Le train ralentit trop, s'arrête dans une figure ou ne revient pas au lift ? Les causes et les remèdes sont dans [Le train ne finit pas le tour](/help/troubleshooting#le-train-ne-finit-pas-le-tour).
 
 ## Aller plus loin
 

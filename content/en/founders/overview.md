@@ -8,7 +8,7 @@ photo: cat:founders-kit-photo-1
 updated: 2027-01-02
 ---
 
-The Founders Edition is the first MicroCoaster, sold to the first customers. It is no longer produced. Its owners can still [order spare parts](/founders/parts).
+The Founders Edition is the first MicroCoaster. It is no longer produced. Its owners can still [order spare parts](/founders/parts).
 
 ::shots founders-box-cover | The Founders Edition box, with its yellow train | The Founders Edition box
 
@@ -18,7 +18,7 @@ Pre-orders opened on 1 June 2023. The kit was listed at €690 (€590 with a vo
 
 ## Building the Founders Edition
 
-Start with the base and the supports, then the lift, then the track. The chain and the train come last.
+Start with the lift and its supports. Then come the base and the supports of the layout, then the track. The chain and the train come last.
 
 ::circuit founders-content | founders/box | What the box contains | Every part in pictures | Each part with its name and its quantity.
 ::circuit img-founders-brace | founders/base | The base and the supports | Platforms, tubes and joints | Hooking the platforms together, building a support, bracing it and making it longer.

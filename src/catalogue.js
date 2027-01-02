@@ -20,7 +20,6 @@ const TYPE_ORDER = ['kit', 'train', 'display', 'expansion', 'catwalk', 'support'
 
 /** Nom court d'une famille, pour le surtitre d'une carte sur téléphone : le nom entier y passerait sur deux lignes. */
 const TYPE_SHORT = {
-  support: { en: 'Beams', fr: 'Poutres' },
   track: { en: 'Track', fr: 'Voie' },
   rail: { en: 'Rails', fr: 'Rails' },
   foot: { en: 'Feet', fr: 'Pieds' },

@@ -41,7 +41,7 @@ v = √(2·g·h·(1 − p))
 
 Released on a slope, the train therefore climbs a little less high on the other side at each pass.
 
-::assembly energy-swing | The height h turns into speed v, then back again. A line marks each height reached, here with 20 % of the energy lost at each crossing. Time is slowed down
+::assembly energy-swing | The height h turns into speed v, then back again. A line marks each height reached, here with 20% of the energy lost at each crossing. Time is slowed down
 
 Two rules for the designer come from this. No point of the layout can be higher than the top of the lift. And the height the train can still reach goes down all along the lap: a hill can be taller than the one before it, as long as it stays under that limit. A train that just comes back to the foot of the lift has spent in losses exactly the height the lift gave it.
 
@@ -51,7 +51,7 @@ How much lift a layout needs is in [The lift comes first](/layout/design#the-lif
 
 Friction is the force that opposes the motion between two surfaces in contact. On a coaster it acts between the wheels and the rails, and inside the wheels, on their axles. It always takes speed away. It never gives any.
 
-### Friction and Acceleration
+### Friction and acceleration
 
 On a slope, gravity accelerates the train and friction holds it back. The train gains speed when the slope is steep enough for gravity to win, and loses speed on the flat and uphill.
 
@@ -59,7 +59,7 @@ A wheel that does not touch the rail does not turn. When it comes into contact, 
 
 A wheel pressed harder on the rail rubs harder. Friction therefore grows where the g-forces are high: in the valleys, in tight curves and at the bottom of a loop. See [G-forces](/layout/physics#g-forces).
 
-### Minimizing Friction
+### Reducing friction
 
 On a model, the energy goes to four places.
 
@@ -103,7 +103,7 @@ On a model the same rule holds for the train. Its mass sits above the rails. A r
 
 ::assembly roll-axis | The same roll, taken at the same speed. At the back, the track turns around the spine: the line, which follows the riders' hearts, makes a corkscrew. At the front, it turns around the heartline: the line stays straight. Time is slowed down
 
-### Drops and Hills
+### Drops and hills
 
 **A drop** turns height into speed. Without losses the speed at the bottom is v = √(2·g·h). It depends on the height lost, not on the slope and not on the mass of the train. A steeper drop reaches the same speed over less track, so it loses less on the way.
 
@@ -139,7 +139,7 @@ What a corkscrew costs is the twist. The tighter it is, the faster the train has
 
 A train that stops in a corkscrew points to a twist that is too tight: see [Speed](/layout/design#speed).
 
-### Helixes
+### Helices
 
 A [helix](/layout/helix) is a curve that keeps turning for a full circle or more, flat or while descending or climbing.
 
@@ -151,7 +151,7 @@ It behaves like a banked turn that lasts. The side force v²/(r·g) is there the
 
 Place a helix where the train has speed to spare. When the train does not come back to the lift, raise the hill before the last helix rather than the helix itself: see [Speed](/layout/design#speed).
 
-### Banked Turns
+### Banked turns
 
 In a flat curve the rails must push the train sideways, towards the centre. The train leans on its side wheels, and the force tries to tip it outward. The side force, in g, is v²/(r·g).
 
@@ -171,13 +171,13 @@ The banking has to come in gradually, together with the curve. A curve that star
 
 ## Designing
 
-### Calculating Forces
+### Calculating forces
 
 Three assumptions keep the calculation simple.
 
 - g = 9.81 m/s².
 - The train is treated as a single point. Its mass cancels out of every formula: a heavier train is not faster.
-- The losses are given as a percentage of the starting energy. The 20 % used below is an example. Measure your own with the method of [Minimizing Friction](/layout/physics#minimizing-friction).
+- The losses are given as a percentage of the starting energy. The 20% used below is an example. Measure your own with the method of [Reducing friction](/layout/physics#reducing-friction).
 
 The formulas are those of the sections above.
 
@@ -192,10 +192,10 @@ The heights of the example come from the kits. The layout of the Legacy Kit is 3
 | Question | Data | Result |
 |---|---|---|
 | Speed at the bottom of a drop | h = 0.30 m, no losses | √(2 × 9.81 × 0.30) = 2.43 m/s |
-| The same drop with losses | 20 % lost | 2.17 m/s |
-| Speed at the bottom of a smaller drop | h = 0.20 m | 1.98 m/s without losses, 1.77 m/s with 20 % lost |
+| The same drop with losses | 20% lost | 2.17 m/s |
+| Speed at the bottom of a smaller drop | h = 0.20 m | 1.98 m/s without losses, 1.77 m/s with 20% lost |
 | Minimum speed at the top of the loop | r = 0.06 m | √(9.81 × 0.06) = 0.77 m/s |
-| Starting height for the loop | H = 0.31 m, r = 0.06 m | 0.31 + 0.03 = 0.34 m without losses, 0.43 m with 20 % lost |
+| Starting height for the loop | H = 0.31 m, r = 0.06 m | 0.31 + 0.03 = 0.34 m without losses, 0.43 m with 20% lost |
 | Force at the bottom of the loop | start at 0.34 m, valley of r = 0.30 m | 2.58 m/s, then 1 + 2.58²/(0.30 × 9.81) = 3.3 g |
 | Force at the top of the loop | at the minimum speed | 0 g |
 | Force at the top of the loop | start at 0.40 m, no losses | 1.33 m/s at the top, 2 g towards the rails |
@@ -206,8 +206,8 @@ The heights of the example come from the kits. The layout of the Legacy Kit is 3
 
 Four things can be read in these figures.
 
-- **Losses cost less speed than energy.** With 20 % of the energy lost, the speed falls by 11 %, because the speed follows the square root of the energy.
-- **This loop needs height.** The train has to start at least 34 cm above the bottom of the loop, and 43 cm with 20 % lost. This is more than a Legacy Kit layout, which is 35 cm high in all. Under the lift of the kit, draw the loop smaller.
+- **Losses cost less speed than energy.** With 20% of the energy lost, the speed falls by 11%, because the speed follows the square root of the energy.
+- **This loop needs height.** The train has to start at least 34 cm above the bottom of the loop, and 43 cm with 20% lost. This is more than a Legacy Kit layout, which is 35 cm high in all. Under the lift of the kit, draw the loop smaller.
 - **Size does not change the g-forces.** Halve every dimension of an element and the starting height: the speeds fall, the g-forces stay the same. A shape copied from a real coaster gives the same g on the model. Friction does not follow this rule. It weighs more on a small train.
 - **The teardrop is worth it.** The round loop asks for 5 cm more starting height and nearly doubles the load at the bottom.
 
@@ -216,7 +216,7 @@ Four things can be read in these figures.
 A layout is driven first by engineering, but what is seen counts too. Six points matter for the look of the track.
 
 - **Sweeping curves.** Long curves that lead from one element to the next, with no abrupt change of direction.
-- **Smooth transitions.** Gradual passages between drops, turns and inversions. They are also what costs the least speed: see [Minimizing Friction](/layout/physics#minimizing-friction).
+- **Smooth transitions.** Gradual passages between drops, turns and inversions. They are also what costs the least speed: see [Reducing friction](/layout/physics#reducing-friction).
 - **Dynamic elevation changes.** Rises, drops and hills of different heights, for a varied profile.
 - **Balance and symmetry.** Symmetrical elements give harmony. Small variations keep the layout from being monotonous.
 - **Visual focal points.** A large drop or an inversion placed where it draws the eye.
@@ -230,7 +230,7 @@ The physics sets the order of the elements. The tall ones and the fast ones come
 
 ## Dynamics
 
-### Train Design and Weight Distribution
+### Train design and weight distribution
 
 The Legacy Series train has three coaches behind a front chassis. It is 120 mm long and rides on 24 stainless steel wheels.
 

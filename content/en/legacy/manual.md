@@ -293,7 +293,7 @@ The [Track-Bridge](part:legacy-track-bridge) goes right next to the head nearest
 
 Glue the fence to the deck with super glue, which is not included. One drop of about 1 mm per post is enough.
 
-::assembly glue-brake | One drop in each slot, the railing goes down in a single move, and the catwalk will sit on its two brackets
+::assembly glue-brake | One drop in each slot, the fence goes down in a single move, and the catwalk will sit on its two brackets
 
 ### 11.2 The brackets
 
@@ -341,7 +341,7 @@ This catwalk is an expansion sold separately, the [Catwalk for Lift-Hill](part:l
 
 The catwalk has five sections, each with its own fence, glued as in chapter 11. Glue each fence to its section before you fit the section to the lift.
 
-::assembly glue-lift | One drop per slot, the railing on top, then the five sections on the lift. Cross: slot to leave empty, with no glue
+::assembly glue-lift | One drop per slot, the fence on top, then the five sections on the lift. Cross: slot to leave empty, with no glue
 
 Three slots get no glue: the first one, at the bottom, of the foot section and of the two straight sections. At the top of the section below, the last post of the fence sticks out. It drops into the empty slot of the straight section when the two meet. At the foot of the lift, the slot stays empty.
 

@@ -99,7 +99,7 @@ The table says what must be read or built before each subject, and why.
 |---|---|---|
 | The fundamentals | Nothing | They are chapter 1 |
 | The structure: base, supports, lift | The fundamentals | The build starts from the lift unit: the first platform hooks to it |
-| Track-B and Track-C on top of the supports | The supports | These parts are pushed into the end of a support already in place |
+| Track-B and Track-C on top of the supports | The supports | These parts go on top of a support already in place |
 | The spine | The whole structure, with its Track-B and Track-C | The spine clips go onto the Track-B and the Track-C |
 | The crossties | The spine | The crossties clip onto the spine |
 | The rails | The crossties and the Track-Bridge | The rails are pressed into the ends of the crossties. On the Legacy Kit, the work starts at the Track-Bridge |

@@ -69,7 +69,7 @@ Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au blo
 - **La coupe.** Comptez 1,40 m de spine et deux rails de 1,75 m, marge comprise. C'est environ 45 cm de plus que le circuit du manuel : voir [La voie](/layout/circuits#la-voie).
 - **Les rails.** Ce kit n'a pas de Track-Bridge. Les rails commencent et finissent [à l'entrée du bloc](/legacy/lite-manual#6-poser-les-rails).
 
-## Avant de vous lancer
+## Avant le premier tour
 
 - **La base.** Une seule boucle de plateformes, en triangle.
 - **Les supports.** La voie repose sur 8 têtes, contre 7 dans le Starter Kit Lite. Elles sont toutes montées à l'étape 3.

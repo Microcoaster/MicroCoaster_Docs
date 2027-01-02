@@ -18,7 +18,7 @@ Les montagnes russes MicroCoaster existent en trois générations. Un guide écr
 
 ## Founders Edition
 
-Les premiers kits, vendus aux premiers acheteurs. Le train était imprimé en 3D. Les pièces ont leurs propres noms dans la boutique : Tube A à E, Platform-Extension A à D, Crosstie A, B et C, et des segments de lift avec le préfixe FE.
+Les premiers kits, vendus à partir de juin 2023. Le train était imprimé en 3D. Les pièces ont leurs propres noms dans la boutique : Tube A à E, Platform-Extension A à D, Crosstie A, B et C, et des segments de lift avec le préfixe FE.
 
 ::gallery founders-kit 8,7 | Le train de la Founders Edition dans ses deux couleurs, jaune et gris
 

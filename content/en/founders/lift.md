@@ -36,6 +36,7 @@ From the bottom to the top of the lift:
 - **[Lift-Segment-B](part:founders-lift-segment-b)**, short, curves upwards. It is the foot of the lift.
 - **[Lift-Segment-C](part:founders-lift-segment-c)**, long and straight, makes the slope.
 - **[Lift-Segment-D](part:founders-lift-segment-d)** curves downwards. It is the top.
+- **Lift-Top** ends the lift, at the end of the last segment.
 
 ## Carrying the lift
 
@@ -67,4 +68,4 @@ A hook comes back every third link. The kit contains 80 links with hook and 160 
 
 The chain goes up in the top channel and comes back down in the bottom one. Its hooks take the train from below and pull it to the top.
 
-Set at more than 80 degrees, the lift means pushing the train over the top by hand.
+Above 80 degrees, the train has to be pushed over the top by hand.

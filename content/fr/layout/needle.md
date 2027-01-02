@@ -72,7 +72,7 @@ Posez la spine sur les têtes en suivant les numéros, du support 1 jusqu'au blo
 - **La coupe.** Comptez 4,55 m de spine et deux rails de 5,15 m, marge comprise. C'est environ 10 cm de plus que le circuit Legacy Plus : voir [La voie](/layout/circuits#la-voie).
 - **Le frein.** Placez le segment sur la ligne droite avant le virage final, entre les supports 21 et 23, à la place du 22. Il se monte comme au [chapitre 6 du manuel](/legacy/manual#6-construire-la-zone-de-freinage), mais la voie est ici à 5 cm de la table : il lui faut des jambes plus courtes. Le circuit roule aussi sans le segment : gardez alors le support 22. La spine se coupe [à son entrée](/legacy/manual#9-ajuster-la-spine).
 
-## Avant de vous lancer
+## Avant le premier tour
 
 - **La base.** Une ligne part du lift et passe sous le looping. Le retour la croise à cet endroit : une Platform-D l'amène d'un côté, une Platform-E repart de l'autre.
 - **Les supports.** La voie repose sur 29 têtes, contre 24 dans le Legacy Plus : 26 à l'étape 3, plus 2 sur le chevalet de la crête et 1 sur le support 4 du Legacy Plus.

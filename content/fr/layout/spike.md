@@ -5,7 +5,7 @@ forum: circuits
 updated: 2027-01-01
 ---
 
-Une voie verticale en cul-de-sac. Le train y recule, monte jusqu'à s'arrêter, redescend et repart en avant. Un lift ne lui donne pas assez d'élan : il faut un launch, et un aiguillage pour l'amener dans la flèche.
+Une voie verticale en cul-de-sac. Le train y recule, monte jusqu'à s'arrêter, redescend et repart en avant. Un lift ne lui donne pas assez d'élan : il faut un launch, et un aiguillage pour l'amener dans la flèche. Ce sont deux [modules à venir](/drive/coming-soon).
 
 ::assembly fig-spike | Le train recule dans la flèche, s'arrête en l'air et repart
 

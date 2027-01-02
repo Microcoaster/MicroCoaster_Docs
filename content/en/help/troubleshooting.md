@@ -15,9 +15,9 @@ This page is written for the Legacy Series. For a Founders Edition, see [Buildin
 | Slow everywhere | Kinks in the rails, clips out of line, track that flexes | Realign the clips with the rails, smooth the rails, add supports and braces |
 | Does not pass a loop | The shape of the loop drains the speed | Rework its shape: a teardrop, with [a gradual entrance and exit](/layout/physics#loops). Adding a coach does not help |
 | Stops in a corkscrew | A badly clipped part catches the rail, or the twist is too tight | Push the train through by hand to find the spot. Clip again, even out the crossties, redo the twist |
-| Does not come back onto the lift | Speed lost in a banked section earlier in the layout | Correct the banking of the lower sections, raise the hill before. Loosen the brake |
+| Does not come back onto the lift | Speed lost in a banked section earlier in the layout | Correct the banking of the lower sections, raise the hill before rather than the last helix. Loosen the brake |
 | Stops in the brake run, before the lift | Brake too tight | Loosen its two screws a little at a time: see [Setting the brake](/drive/brake-run#using-it) |
-| Ran well, now gets stuck in a valley | Change of temperature in the room | Reshape the track |
+| Ran well, now gets stuck in a valley | Change of temperature in the room, for example around 38 °C (100 °F) | Reshape the track |
 
 ### A hill that is too high
 
@@ -71,7 +71,7 @@ Details in [Common problems of the Lift V1](/drive/lift-hill#common-problems).
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| A coach hangs loose, gap at the joint | Plastic residue on the hook | Open and clean the hook. If needed, a very small drop of super glue, fully dry before coupling |
+| A coach hangs loose, gap at the joint | Plastic residue in the clip of the ball joint | Open the ball joint and clean the clip. If needed, a very small drop of super glue, fully dry before coupling |
 | The ball joint is loose | Clip not fully closed, or part strained during assembly | Squeeze the joint connector a little |
 | A piece falls off during assembly | The piece does not seat fully | [Open a ticket](/help/support#a-part-is-broken) before you cut or glue. See [A piece will not stay on](/legacy/train#a-piece-will-not-stay-on) |
 | Top clip stuck after the axle went in wrong | Assembly error | Lever it off with a thin screwdriver |

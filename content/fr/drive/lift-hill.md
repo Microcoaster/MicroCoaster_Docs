@@ -29,7 +29,7 @@ Une chaîne circule dans une rainure au-dessus et au-dessous des segments du lif
 
 | | |
 | --- | --- |
-| Voie utilisée par le lift | 500 mm, sur les 4000 mm d'un Legacy Kit |
+| Voie utilisée par le lift | 50 cm, sur les 4 m d'un Legacy Kit |
 | Chaîne | Maillons à crochet et maillons plats. Pas de tendeur |
 | Vis des segments du lift | M2x4 |
 
@@ -133,7 +133,7 @@ Si les vis sont bonnes, décrochez la chaîne, démontez le lift et cherchez des
 
 ### La chaîne n'accroche pas le train
 
-1. Vérifiez [le sens de la chaîne](/legacy/chain#le-sens-de-la-chaine). À l'envers, elle n'accroche jamais le train.
+1. Vérifiez [le sens de la chaîne](/legacy/chain#le-sens-de-la-chaine). À l'envers, ses crochets glissent sous le train.
 2. Vérifiez le taquet sous le train, et qu'aucune roue n'est sortie.
 3. Pincez le rail pour qu'il soit bien en place sur le lift. Cela règle la plupart des cas.
 4. Si un tronçon de voie en est la cause, placez-le plus loin dans le circuit.

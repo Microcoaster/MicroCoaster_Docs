@@ -61,7 +61,7 @@ The name of the page is written next to each subject.
 - [Double down](/layout/double-down)
 - [Drawbar](/legacy/train#steps-3-to-5-the-three-coach-chassis) The Legacy train
 - [Drops and hills](/layout/physics#drops-and-hills) Coaster physics
-- [Element](/layout/physics#the-art-of-shaping) Coaster physics
+- [Element](/layout/elements) Elements
 - [Elements, one page each](/layout/elements)
 - [Energy](/layout/physics#energy) Coaster physics
 - [Expansions](/legacy/expansions) Legacy Series expansions
@@ -70,14 +70,15 @@ The name of the page is written next to each subject.
 - [Fence](/legacy/manual#11-brake-run-catwalk-installation) Legacy Kit manual
 - [First run](/legacy/first-run) First run and settings
 - [Flange](/legacy/basics#joint-c) System fundamentals
-- [Flat helix](/layout/physics#helixes) Coaster physics
+- [Flat helix](/layout/physics#helices) Coaster physics
 - [Flat helix, building it](/legacy/manual#5-flat-helix-construction) Legacy Kit manual
 - [Flat link](/legacy/chain#what-the-chain-is-made-of) Assembling and fitting the chain
 - [Foot](/legacy/basics#feet-a-to-platform-a) System fundamentals
 - [Forces](/layout/physics#forces) Coaster physics
+- [Founders layout](/founders/layout)
 - [Four inversions, layout](/layout/four-inversions)
 - [Friction](/layout/physics#friction) Coaster physics
-- [Friction, reducing it](/layout/physics#minimizing-friction) Coaster physics
+- [Friction, reducing it](/layout/physics#reducing-friction) Coaster physics
 - [Front chassis](/legacy/train#step-2-the-front-chassis) The Legacy train
 - [Front cover](/legacy/train#step-8-the-front-cover-and-the-bodies) The Legacy train
 - [Fundament](/legacy/basics#feet-a-to-platform-a) System fundamentals
@@ -89,11 +90,13 @@ The name of the page is written next to each subject.
 - [Hand crank](/drive/lift-hill#the-hand-cranked-version) Lift V1
 - [Heartline](/layout/physics#the-heartline) Coaster physics
 - [Heartline roll](/layout/heartline-roll)
-- [Helixes](/layout/physics#helixes) Coaster physics
+- [Helix](/layout/helix)
+- [Helices](/layout/physics#helices) Coaster physics
 - [Immelmann](/layout/immelmann)
 - [Inertia](/layout/physics#forces) Coaster physics
 - [Inversion](/layout/elements#comparing-the-elements) Elements
 - ["Items" list](/legacy/train#the-parts-of-the-train) The Legacy train
+- [Joining an element](/layout/joining)
 - [Joint too tight or too loose](/legacy/basics#a-joint-too-tight-or-too-loose) System fundamentals
 - [Joint-A](/legacy/basics#joint-a-to-joint-a) System fundamentals
 - [Joint-B](/legacy/basics#joint-a-to-joint-b) System fundamentals
@@ -107,6 +110,7 @@ The name of the page is written next to each subject.
 - [Layout, how much room](/layout/design#how-much-room) Designing a layout
 - [Layout, how much track](/layout/design#how-much-track) Designing a layout
 - [Legacy Kit manual](/legacy/manual)
+- [Legacy Plus layout](/legacy/plus-layout)
 - [Lift](/drive/lift-hill#how-it-works)
 - [Lift catwalk](/legacy/manual#14-lift-hill-catwalk-installation) Legacy Kit manual
 - [Lift segment](/drive/lift-hill#parts) Lift V1
@@ -121,10 +125,11 @@ The name of the page is written next to each subject.
 - [M2x4 and M2x5 fasteners](/start/before-you-build#fasteners) Before you build
 - [Manual](/start/manuals#one-manual-per-kit) The manuals and the guide
 - [Manuals and guide](/start/manuals#one-manual-per-kit) The manuals and the guide
+- [Modules](/drive/coming-soon)
 - [Mount](/legacy/basics#track-b-and-track-c) System fundamentals
 - [Ordering a part](/help/support#spare-parts) Support
 - [Overbanked turn](/layout/overbanked-turn)
-- [Part names across the ranges](/start/glossary#one-part-three-names) Glossary
+- [Part names across the ranges](/start/glossary#one-part-two-names) Glossary
 - [Parts index, Legacy Kit](/legacy/manual#16-parts-index) Legacy Kit manual
 - [Parts index, Starter Kit](/legacy/starter-manual#9-parts-index) Starter Kit manual
 - [Parts index, Starter Kit Lite](/legacy/lite-manual#9-parts-index) Starter Kit Lite manual
@@ -167,6 +172,7 @@ The name of the page is written next to each subject.
 - [Support](/legacy/basics#the-five-support-lengths) System fundamentals
 - [Support and warranty](/help/support)
 - [Support lengths](/legacy/basics#the-five-support-lengths) System fundamentals
+- [Taking apart and storing](/legacy/take-apart)
 - [Tall top hat](/layout/top-hat-tall)
 - [Tools](/start/before-you-build#tools) Before you build
 - [Top hat](/layout/top-hat)
@@ -184,6 +190,7 @@ The name of the page is written next to each subject.
 - [Under the lift, layout](/layout/under-lift)
 - [USB-C socket of the lift unit](/drive/lift-hill#the-cell) Lift V1
 - [V-Track](/legacy/kits#the-system) Legacy Series kits
+- [Warranty](/help/support#the-warranty)
 - [Wheel assembly](/legacy/train#step-1-the-four-wheel-assemblies) The Legacy train
 - [Wheels](/legacy/train#the-wheels) The Legacy train
 - [Zero-g roll](/layout/zero-g-roll)

@@ -45,6 +45,8 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Chevalet](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Circuit complet](/layout/classic)
 - [Circuit de bureau](/layout/compact)
+- [Circuit Founders](/founders/layout)
+- [Circuit Legacy Plus](/legacy/plus-layout)
 - [Circuit, combien de voie](/layout/design#combien-de-voie) Concevoir un circuit
 - [Circuit, quelle place](/layout/design#quelle-place) Concevoir un circuit
 - [Clip de spine](/legacy/basics#track-b-et-track-c) Les bases du système
@@ -56,12 +58,13 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Corkscrew](/layout/corkscrew)
 - [Corkscrew, le monter](/legacy/manual#4-construire-le-corkscrew) Manuel du Legacy Kit
 - [Crête](/drive/lift-hill#fonctionnement) Lift V1
+- [Démonter et ranger](/legacy/take-apart)
 - [Dépannage](/help/troubleshooting)
 - [Dépendances entre les sujets](/start/manuals#ce-qui-depend-de-quoi) Les manuels et le guide
 - [Descentes et bosses](/layout/physics#descentes-et-bosses) La physique d'un coaster
 - [Dive loop](/layout/dive-loop)
 - [Double down](/layout/double-down)
-- [Élément](/layout/physics#l-art-de-la-mise-en-forme) La physique d'un coaster
+- [Élément](/layout/elements) Les figures
 - [Embase](/legacy/basics#track-b-et-track-c) Les bases du système
 - [Emplacement](/legacy/basics#feet-a-sur-platform-a) Les bases du système
 - [Énergie](/layout/physics#l-energie) La physique d'un coaster
@@ -82,6 +85,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Frottement](/layout/physics#le-frottement) La physique d'un coaster
 - [Frottement, le réduire](/layout/physics#reduire-les-frottements) La physique d'un coaster
 - [Fundament](/legacy/basics#feet-a-sur-platform-a) Les bases du système
+- [Garantie](/help/support#la-garantie)
 - [Garde-corps](/legacy/manual#11-installer-la-passerelle-de-freinage) Manuel du Legacy Kit
 - [Générations de produits](/start/generations) Quelle génération ai-je ?
 - [Goupille](/legacy/train#etape-1-les-quatre-ensembles-de-roues) Le train Legacy
@@ -90,6 +94,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Guide](/layout/physics) La physique d'un coaster
 - [Heartline](/layout/physics#la-heartline) La physique d'un coaster
 - [Heartline roll](/layout/heartline-roll)
+- [Hélice](/layout/helix)
 - [Hélice à plat](/layout/physics#helices) La physique d'un coaster
 - [Hélice à plat, la monter](/legacy/manual#5-construire-l-helice-a-plat) Manuel du Legacy Kit
 - [Hélices](/layout/physics#helices) La physique d'un coaster
@@ -127,7 +132,8 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Manuels et guide](/start/manuals#un-manuel-par-kit) Les manuels et le guide
 - [Mise en forme de la voie, les gestes](/layout/design#mettre-la-voie-en-forme) Concevoir un circuit
 - [Mise en forme de la voie, l'aspect](/layout/physics#l-art-de-la-mise-en-forme) La physique d'un coaster
-- [Noms des pièces d'une gamme à l'autre](/start/glossary#une-piece-trois-noms) Glossaire
+- [Modules](/drive/coming-soon)
+- [Noms des pièces d'une gamme à l'autre](/start/glossary#une-piece-deux-noms) Glossaire
 - [Œil](/legacy/basics#joint-a-sur-joint-a) Les bases du système
 - [Ordre de lecture selon le kit](/start/manuals#par-ou-commencer-selon-votre-kit) Les manuels et le guide
 - [Outils](/start/before-you-build#les-outils) Avant de monter
@@ -145,6 +151,7 @@ Le nom de la page est écrit à côté de chaque sujet.
 - [Prise USB-C du bloc du lift](/drive/lift-hill#l-accu) Lift V1
 - [Python coach](/legacy/train#ce-que-c-est) Le train Legacy
 - [Quatre inversions, circuit](/layout/four-inversions)
+- [Raccorder une figure](/layout/joining)
 - [Rail](/legacy/manual#12-installer-les-rails) Manuel du Legacy Kit
 - [Rails, conseils](/legacy/track#les-rails) Poser et former la voie
 - [Rails, les poser](/legacy/manual#12-installer-les-rails) Manuel du Legacy Kit

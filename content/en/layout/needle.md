@@ -72,7 +72,7 @@ Lay the spine on the heads in the order of the numbers, from support 1 to the li
 - **The cut.** Allow 4.55 m of spine and two rails of 5.15 m, margin included. That is about 10 cm more than the Legacy Plus layout: see [The track](/layout/circuits#the-track).
 - **The brake.** Place the segment on the straight before the final turn, between supports 21 and 23, in place of number 22. It is built as in [chapter 6 of the manual](/legacy/manual#6-brake-run-construction), but here the track is 5 cm above the table: it needs shorter legs. The layout also runs without the segment: in that case, keep support 22. The spine is cut [at its entry](/legacy/manual#9-track-spine-adjustment).
 
-## Before you start
+## Before the first lap
 
 - **Base.** One line leaves the lift and runs under the loop. The return crosses it there: a Platform-D brings it in on one side, a Platform-E takes it out on the other.
 - **Supports.** The track rests on 29 heads, against 24 in the Legacy Plus: 26 in step 3, plus 2 on the crest trestle and 1 on support 4 of the Legacy Plus.

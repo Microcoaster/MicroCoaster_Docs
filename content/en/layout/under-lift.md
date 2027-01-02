@@ -66,7 +66,7 @@ Lay the spine on the heads in the order of the numbers, from support 1 to the li
 - **The cut.** Allow 2.50 m of spine and two rails of 3 m, margin included. About 70 cm of track is left over. Once cut, the rails and the spine are too short to rebuild the layout of the manual: you will then need a [Rails&Spine Replacement](part:legacy-rails-spine) set.
 - **The brake.** This layout has none. After the last element, no straight is long enough for the segment: see [The brake](/layout/circuits#the-brake).
 
-## Before you start
+## Before the first lap
 
 - **Base.** Two lines of platforms, clipped face to face to the lift line, where the track crosses it. A Platform-D holds the first, a Platform-E the second.
 - **Supports.** The track rests on 16 heads, against 20 in the layout from the manual: 14 in step 3, plus 2 on the tall trestle of the lift.

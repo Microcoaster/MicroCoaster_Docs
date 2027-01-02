@@ -46,7 +46,7 @@ La chaîne a un sens, le même sur tous les kits. Une fois posée, sur le dessus
 
 L'ordre des étapes suit le trajet de la chaîne. Elle est poussée à la main seulement jusqu'au pignon. Une fois qu'elle y est engagée, c'est le moteur qui tire le reste et le ramène vers le haut. Le moteur s'arrête avant l'entrée du haut parce que les deux bouts doivent rester accessibles pour être reliés.
 
-Cette étape est le [chapitre 13 du manuel du Legacy Kit](/legacy/manual#13-monter-et-installer-la-chaine) et le [chapitre 7 du manuel du Starter Kit](/legacy/starter-manual#7-monter-et-poser-la-chaine).
+La pose de la chaîne est le [chapitre 13 du manuel du Legacy Kit](/legacy/manual#13-monter-et-installer-la-chaine) et le [chapitre 7 du manuel du Starter Kit](/legacy/starter-manual#7-monter-et-poser-la-chaine).
 
 :::note Le bouton change peu de chose
 La chaîne avance presque à la même allure quel que soit le réglage : voir [Le bouton de vitesse](/drive/lift-hill#le-bouton-de-vitesse).

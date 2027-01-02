@@ -53,7 +53,7 @@ Les rails font le tour complet, lift compris. La spine s'arrête au lift : elle 
 Une voie déjà coupée pour le circuit du manuel est trop courte pour ces circuits, sauf pour [Sous le lift](/layout/under-lift). Deux produits en apportent :
 
 - [Rails&Spine Replacement](part:legacy-rails-spine) : deux rails et une spine, sans traverses ;
-- [Track-Bundles](part:legacy-track-bundles) : les rails, la spine et des Track-A. Celles de la liste d'un circuit ne se vendent pas seules : elles viennent avec ce lot.
+- [Track-Bundles](part:legacy-track-bundles) : les rails, la spine et des Track-A. Celles de la liste d'un circuit ne se vendent pas seules : elles viennent avec ce lot. Avant de commander, comparez leur nombre à celui de la liste.
 
 Un lot plus court que la coupe indiquée prolonge votre voie. Les rails se rejoignent alors sur un [pont de voie](/legacy/expansions#les-ponts-de-voie), et la spine se [raccorde](/layout/joining#raccorder-deux-longueurs-de-spine).
 
