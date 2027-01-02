@@ -2,7 +2,7 @@
 title: Before you build
 description: Time, space and tools to plan before you open the bags. For the kits of the Legacy Series.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-02
 photo: workshop
 ---
 
@@ -47,8 +47,12 @@ An electric precision screwdriver with a set of bits makes the long screwing ses
 
 ::cards legacy-m2-screws legacy-bolt-nut
 
-:::warning M2x4 and M2x5 look alike
-Sort them before you start. The lift segments take the M2x4. With M2x5 instead, the coaches can come apart on the lift.
+The M2x4 and the M2x5 have the same head. Only the shank differs, by 1 mm. To tell them apart, stand them on their heads, side by side: the M2x5 is taller.
+
+::assembly screw-sort | One M2x4 and one M2x5 standing on their heads, then the whole mix sorted into two groups
+
+:::warning Sort the screws before you start
+The lift segments take the M2x4. With M2x5 instead, the coaches can come apart on the lift.
 :::
 
 ## Power

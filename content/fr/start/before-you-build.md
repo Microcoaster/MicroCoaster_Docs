@@ -2,7 +2,7 @@
 title: Avant de monter
 description: Le temps, la place et les outils à prévoir avant d'ouvrir les sachets. Pour les kits de la Legacy Series.
 forum: entraide
-updated: 2026-12-31
+updated: 2027-01-02
 photo: workshop
 ---
 
@@ -47,8 +47,12 @@ Un tournevis électrique de précision avec un jeu d'embouts facilite les longue
 
 ::cards legacy-m2-screws legacy-bolt-nut
 
-:::warning Les M2x4 et les M2x5 se ressemblent
-Triez-les avant de commencer. Les segments du lift prennent les M2x4. Avec des M2x5 à la place, les wagons peuvent se détacher sur le lift.
+Les M2x4 et les M2x5 ont la même tête. Seule la tige change, de 1 mm. Pour les reconnaître, posez-les sur la tête, côte à côte : la M2x5 dépasse.
+
+::assembly screw-sort | Une M2x4 et une M2x5 posées sur la tête, puis tout le mélange trié en deux groupes
+
+:::warning Triez les vis avant de commencer
+Les segments du lift prennent les M2x4. Avec des M2x5 à la place, les wagons peuvent se détacher sur le lift.
 :::
 
 ## L'alimentation
