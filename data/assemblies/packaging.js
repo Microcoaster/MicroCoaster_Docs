@@ -184,10 +184,10 @@ export function carton(kit, { w, d, h }) {
   const fold = new THREE.MeshStandardMaterial({ color: 0x7d5a35, roughness: 1 }), score = (to, long, x, y, z, along = 'x') => { const m = new THREE.Mesh(new THREE.BoxGeometry(along === 'x' ? long : 0.9, 0.5, along === 'x' ? 0.9 : long), fold); m.position.set(x, y, z); to.add(m); return m; };
 
   group.add(turn(board(rect(w, d), skin, edge), 0, THICK, d / 2, -Math.PI / 2)); // le fond
-  group.add(turn(board(rect(w, h), skin, edge), 0, 0, d / 2 - THICK), turn(board(rect(w, h), skin, edge), 0, 0, -d / 2));
-  const GAP = 3.8, ear = 44, drop = 40; // l'espace entre les deux parois d'un côté : les oreilles du couvercle y entrent
+  group.add(turn(board(rect(w - 2 * THICK - 5, h), skin, edge), 0, 0, d / 2 - THICK), turn(board(rect(w, h), skin, edge), 0, 0, -d / 2));
+  const GAP = 3.8, ear = 104, drop = 106; // l'espace entre les deux parois d'un côté : les oreilles du couvercle y entrent
   for (const s of [-1, 1]) {
-    group.add(turn(board(rect(d - 2 * THICK, h), skin, edge), s * (w / 2 - THICK / 2) - THICK / 2, 0, 0, 0, Math.PI / 2)); // le côté, et son retour à l'intérieur, plus court devant
+    group.add(turn(board(rect(d - THICK, h), skin, edge), s * (w / 2 - THICK / 2) - THICK / 2, 0, THICK / 2, 0, Math.PI / 2)); // le côté, et son retour à l'intérieur, plus court devant
     const long = d - 2 * THICK - 9; group.add(turn(board(rect(long, h - 1.2), skin, edge), s * (w / 2 - THICK * 1.5 - GAP) - THICK / 2, 0, -4.5, 0, Math.PI / 2));
     const over = new THREE.Mesh(new THREE.BoxGeometry(THICK * 2 + GAP, 1.6, d - 2 * THICK - ear - 16), skin); over.position.set(s * (w / 2 - THICK - GAP / 2), h + 0.2, -(ear + 16) / 2); over.castShadow = over.receiveShadow = true; group.add(over); // le pli du dessus : il s'arrête avant l'avant et laisse la fente de l'oreille
     for (const z of [-d * 0.24, d * 0.24]) { const slot = new THREE.Mesh(new THREE.BoxGeometry(0.6, 3.4, 42), fold); slot.position.set(s * (w / 2 + 0.05), THICK + 1, z); group.add(slot); } // les languettes prises dans le fond
@@ -198,10 +198,14 @@ export function carton(kit, { w, d, h }) {
   lid.add(turn(board(rect(lw, ld), skin, edge), 0, THICK, 0, Math.PI / 2)); // le dessus, de la charnière vers l'avant
   score(group, w, 0, h + 0.2, -d / 2 - 0.2);
   // Le rabat avant, articulé, et ses deux oreilles : elles se replient vers l'arrière, entrent dans les fentes des côtés et bloquent le couvercle.
-  const front = new THREE.Group(), flap = h * 0.72, r = 14, fw = w - 2 * THICK - 1.2; front.position.set(0, 0, d - THICK - 1.2); lid.add(front);
-  front.add(turn(board([[-fw / 2, 0], [fw / 2, 0], [fw / 2, -drop - 4], [fw / 2 - 11, -drop - 12], [fw / 2 - 11, -flap + r], [fw / 2 - 11 - r, -flap], [-fw / 2 + 11 + r, -flap], [-fw / 2 + 11, -flap + r], [-fw / 2 + 11, -drop - 12], [-fw / 2, -drop - 4]], skin, edge), 0, 0, -THICK));
-  const ears = [-1, 1].map((s) => { const pin = new THREE.Group(); pin.position.set((s * fw) / 2, 0, -THICK / 2); const m = board([[0, -3], [s * (ear - 16), -3], [s * ear, -16], [s * ear, -drop + 14], [s * (ear - 12), -drop], [0, -drop]], skin, edge); m.position.z = -THICK / 2; m.material.forEach((q) => { q.side = THREE.DoubleSide; }); pin.add(m); front.add(pin); return pin; });
-  for (const s of [-1, 1]) lid.add(turn(board([[-ld / 2 + 8, 0], [ld / 2 - 12, 0], [ld / 2 - 40, -h * 0.66], [-ld / 2 + 58, -h * 0.66]], skin, edge), s * (w / 2 - THICK * 2.5 - GAP - 2.4) - THICK / 2, 0, ld / 2, 0, Math.PI / 2)); // les rabats de côté, biseautés
+  // Formes relevées sur une boîte postale : oreilles hautes comme le rabat, au bout arrondi ; grands rabats de côté.
+  const front = new THREE.Group(), flap = h - 12, fw = w - 2 * THICK - 1.2; front.position.set(0, 0, d - THICK - 1.2); lid.add(front);
+  front.add(turn(board(rect(fw, flap).map(([x, y]) => [x, -y]), skin, edge), 0, 0, -THICK));
+  const curve = (...b) => Array.from({ length: 13 }, (_, n) => { const u = n / 12, v = 1 - u; return [0, 1].map((a) => v * v * v * b[0][a] + 3 * v * v * u * b[1][a] + 3 * v * u * u * b[2][a] + u * u * u * b[3][a]); });
+  const wing = [[0, -3], ...curve([ear - 20, -22], [ear - 6, -25], [ear, -32], [ear, -44]), ...curve([ear - 2, -62], [ear - 8, -88], [ear - 30, -drop], [ear - 52, -drop]), [0, -drop]];
+  const ears = [-1, 1].map((s) => { const pin = new THREE.Group(); pin.position.set((s * fw) / 2, 0, -THICK / 2); const m = board(wing.map(([x, y]) => [s * x, y]), skin, edge); m.position.z = -THICK / 2; m.material.forEach((q) => { q.side = THREE.DoubleSide; }); pin.add(m); front.add(pin); return pin; });
+  const cheek = [[-ld / 2 + 8, 0], [ld / 2 - 10, 0], ...curve([ld / 2 - 14, -20], [ld / 2 - 22, -h * 0.5], [ld / 2 - 44, -h * 0.86], [ld / 2 - 84, -h * 0.86]), [-ld / 2 + 64, -h * 0.86]];
+  for (const s of [-1, 1]) lid.add(turn(board(cheek, skin, edge), s * (w / 2 - THICK * 2.5 - GAP - 2.4) - THICK / 2, 0, ld / 2, 0, Math.PI / 2)); // les rabats de côté
 
   // L'impression du dessus.
   const px = 5.2, [pc, x] = sheetOf(Math.round(lw * px), Math.round(ld * px)), ink = 'rgba(24,19,16,0.94)';
@@ -215,8 +219,9 @@ export function carton(kit, { w, d, h }) {
   { const roll = dice(5); for (let i = 0; i < 5200; i++) { x.fillStyle = `rgba(196,156,110,${roll() * 0.3})`; x.fillRect(roll() * pc.width, roll() * pc.height, 2 + roll() * 9, 1.2); } }
   x.strokeStyle = 'rgba(84,54,26,0.35)'; x.lineWidth = 3; x.strokeRect(15, 15, pc.width - 30, pc.height - 30);
   const top = new THREE.Mesh(new THREE.PlaneGeometry(lw, ld), new THREE.MeshStandardMaterial({ map: texture(pc), roughness: 0.9 })); top.rotation.x = -Math.PI / 2; top.position.set(0, THICK + 0.15, ld / 2); top.receiveShadow = true; lid.add(top);
-  /** `open` : l'angle du couvercle, en radians ; `fold` : de 0, rabat et oreilles déployés, à 1, pliés et prêts à entrer. */
-  group.lid = (open, fold) => { lid.rotation.x = -open; front.rotation.x = -0.75 * (1 - fold) + (open + 0.02) * fold; ears.forEach((pin, i) => { pin.rotation.y = (i ? 1 : -1) * (Math.PI / 2) * (0.12 + 0.88 * fold); }); };
+  /** `open` : l'angle du couvercle, en radians ; `fold` : de 0, rabat avant déployé, à 1, rabat d'aplomb ; `tuck` : de 0, oreilles ouvertes, à 1, repliées au-dessus des fentes. */
+  group.lid = (open, fold, tuck) => { lid.rotation.x = -open; front.rotation.x = -0.12 * (1 - fold) + Math.min(0.2, open + 0.02) * fold; // il se couche un peu vers l'intérieur pour passer derrière l'avant
+    ears.forEach((pin, i) => { pin.rotation.y = (i ? 1 : -1) * (Math.PI / 2) * (0.3 + 0.7 * tuck); }); };
   return group;
 }
 
