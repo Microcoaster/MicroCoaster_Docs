@@ -63,6 +63,15 @@ Le Lift-Unit-1 est électrique. Un accu Li-ion 18650, non fourni, l'alimente. Il
 
 Le kit a aussi sa propre zone de freinage.
 
+## La chaîne
+
+::assembly founders-chain | Un maillon à crochet, deux maillons plats, puis le crochet suivant
+
+Un crochet revient tous les trois maillons. Le kit contient 80 maillons à crochet et 160 maillons plats.
+
+- Présentez l'axe du maillon au-dessus de la pince du précédent, puis enfoncez-le jusqu'au déclic.
+- Gardez tous les crochets dans le même sens et du même côté de la chaîne.
+
 ## Montage
 
 - Le circuit devient bien plus stable une fois les rails clipsés.

@@ -63,6 +63,15 @@ Inside, the electronics come down to two off-the-shelf boards: an "18650 Battery
 
 The kit also has its own brake run.
 
+## The chain
+
+::assembly founders-chain | One link with hook, two flat links, then the next hook
+
+A hook comes back every third link. The kit contains 80 links with hook and 160 flat links.
+
+- Hold the pin of the link above the clip of the one before, then press it in until it clicks.
+- Keep all the hooks facing the same way, on the same side of the chain.
+
 ## Assembly
 
 - The layout becomes much more stable once the rails are clipped in.

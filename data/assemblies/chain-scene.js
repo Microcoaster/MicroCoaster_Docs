@@ -102,12 +102,13 @@ export const plastic = (color) => new THREE.MeshStandardMaterial({ color, roughn
 
 /* ---------- Première boucle : les maillons ---------- */
 
-function links(kit) {
+/** `every` : un crochet tous les combien de maillons ; 5 sur la Legacy Series, 3 sur la Founders Edition. */
+function links(kit, every = 5) {
   const { scene, camera, look } = studio(kit, { reach: 40, floor: -2 });
   const fresh = new THREE.Color(kit.INK.fresh), built = new THREE.Color(kit.INK.built);
-  // La chaîne vient du bord du cadre. Cinq maillons s'ajoutent, un motif entier, et l'œil avance d'autant : la dernière image
+  // La chaîne vient du bord du cadre. Un motif entier s'ajoute, et l'œil avance d'autant : la dernière image
   // est la première, la boucle n'a pas de raccord.
-  const BACK = 20, COUNT = BACK + 6, STEP = 1.15, MOVE = 1.0, hook = (i) => (i - BACK) % 5 === 0;
+  const BACK = 20, COUNT = BACK + every + 1, STEP = 1.15, MOVE = 1.0, hook = (i) => (i - BACK) % every === 0;
   const items = Array.from({ length: COUNT }, (_, i) => {
     const material = plastic(kit.INK.built);
     const group = new THREE.Group();
@@ -118,7 +119,7 @@ function links(kit) {
     scene.add(group);
     return { group, jaw, material, flex: 0, t0: (i - BACK - 1) * STEP };
   });
-  const total = 5 * STEP;
+  const total = every * STEP;
   const pose = (t) => {
     const flex = Array(COUNT).fill(0);
     items.forEach((item, i) => {
@@ -436,4 +437,4 @@ function lift(kit, lite = false) {
   return { scene, camera, pose, total: T.end, done: T.run, blur: 12, fps: 20, info: { N, pitch, loop, gap: shut[N].distanceTo(shut[0]) } };
 }
 
-export const CHAIN = { 'chain-links': links, 'chain-open': open, 'chain-lift': (kit) => lift(kit), 'chain-lift-lite': (kit) => lift(kit, true) };
+export const CHAIN = { 'chain-links': (kit) => links(kit), 'founders-chain': (kit) => links(kit, 3), 'chain-open': open, 'chain-lift': (kit) => lift(kit), 'chain-lift-lite': (kit) => lift(kit, true) };
